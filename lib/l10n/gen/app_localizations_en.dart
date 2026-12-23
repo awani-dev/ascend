@@ -958,7 +958,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'Your home screen may need a moment to show the new icon.';
+      'The new icon appears shortly after you leave the app.';
 
   @override
   String get notificationColor => 'Notification color';

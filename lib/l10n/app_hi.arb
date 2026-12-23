@@ -279,7 +279,7 @@
   "iconCrescent": "चाँद",
   "iconGateway": "द्वार",
   "iconStar": "तारा",
-  "appIconHint": "होम स्क्रीन पर नया आइकन दिखने में थोड़ा समय लग सकता है।",
+  "appIconHint": "ऐप से बाहर निकलने के थोड़ी देर बाद नया आइकन दिखता है।",
   "notificationColor": "सूचना का रंग",
   "iftarCountdown": "इफ़्तार का काउंटडाउन",
   "iftarCountdownHint": "रोज़े के दिनों में, फ़ज्र से मग़रिब तक।",

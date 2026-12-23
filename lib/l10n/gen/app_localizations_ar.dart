@@ -966,7 +966,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'قد تحتاج شاشتك الرئيسية إلى لحظات لإظهار الأيقونة الجديدة.';
+      'تظهر الأيقونة الجديدة بعد لحظات من مغادرة التطبيق.';
 
   @override
   String get notificationColor => 'لون الإشعار';

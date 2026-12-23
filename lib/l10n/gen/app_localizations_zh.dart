@@ -927,7 +927,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iconStar => '星形';
 
   @override
-  String get appIconHint => '主屏幕可能需要片刻才能显示新图标。';
+  String get appIconHint => '离开应用后不久，新图标就会出现。';
 
   @override
   String get notificationColor => '通知颜色';

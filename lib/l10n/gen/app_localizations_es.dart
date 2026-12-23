@@ -962,7 +962,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'La pantalla de inicio puede tardar un momento en mostrar el nuevo icono.';
+      'El nuevo icono aparece poco después de salir de la app.';
 
   @override
   String get notificationColor => 'Color de notificación';

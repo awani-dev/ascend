@@ -279,7 +279,7 @@
   "iconCrescent": "Croissant",
   "iconGateway": "Portail",
   "iconStar": "Étoile",
-  "appIconHint": "L’écran d’accueil peut mettre un instant à afficher la nouvelle icône.",
+  "appIconHint": "La nouvelle icône apparaît peu après avoir quitté l’app.",
   "notificationColor": "Couleur des notifications",
   "iftarCountdown": "Compte à rebours de l’iftar",
   "iftarCountdownHint": "Les jours où vous jeûnez, du Fajr au Maghrib.",

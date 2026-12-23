@@ -1839,7 +1839,8 @@ protocol AscendHostApi {
   func canVibrate() throws -> Bool
   /// Shows [reminder] now, as the stored plan would. Android only.
   func showReminder(reminder: NativeReminder) throws
-  /// The app icon in use. Null where the user cannot choose one.
+  /// The app icon the user chose. Null where there is no choice. Android
+  /// changes it once the app is out of sight.
   func appIcon() throws -> String?
   func setAppIcon(name: String, completion: @escaping (Result<Void, Error>) -> Void)
   func setKeepScreenOn(enabled: Bool) throws
@@ -2075,7 +2076,8 @@ class AscendHostApiSetup {
     } else {
       showReminderChannel.setMessageHandler(nil)
     }
-    /// The app icon in use. Null where the user cannot choose one.
+    /// The app icon the user chose. Null where there is no choice. Android
+    /// changes it once the app is out of sight.
     let appIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       appIconChannel.setMessageHandler { _, reply in

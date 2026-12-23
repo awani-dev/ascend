@@ -279,7 +279,7 @@
   "iconCrescent": "新月",
   "iconGateway": "拱门",
   "iconStar": "星形",
-  "appIconHint": "主屏幕可能需要片刻才能显示新图标。",
+  "appIconHint": "离开应用后不久，新图标就会出现。",
   "notificationColor": "通知颜色",
   "iftarCountdown": "开斋倒计时",
   "iftarCountdownHint": "在您封斋的日子，从晨礼到昏礼。",

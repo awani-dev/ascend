@@ -25,18 +25,19 @@ class AppIcons(private val context: Context) {
 
     /** The name of the icon in use. */
     var current: String?
-        get() = aliases.entries.firstOrNull { (_, alias) ->
-            when (manager.getComponentEnabledSetting(alias.component)) {
-                PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> alias.enabled
-                else -> manager.getComponentEnabledSetting(alias.component) ==
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-            }
-        }?.key
+        get() = aliases.entries.firstOrNull { isEnabled(it.value) }?.key
         set(name) {
             val chosen = aliases[name] ?: return
             // The new one first, so that the app never lacks an icon.
-            enable(chosen, true)
-            aliases.values.filter { it !== chosen }.forEach { enable(it, false) }
+            if (!isEnabled(chosen)) enable(chosen, true)
+            aliases.values.filter { it !== chosen && isEnabled(it) }.forEach { enable(it, false) }
+        }
+
+    private fun isEnabled(alias: ActivityInfo) =
+        when (manager.getComponentEnabledSetting(alias.component)) {
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> alias.enabled
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+            else -> false
         }
 
     private fun enable(alias: ActivityInfo, isEnabled: Boolean) = manager.setComponentEnabledSetting(

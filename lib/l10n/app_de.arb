@@ -279,7 +279,7 @@
   "iconCrescent": "Mondsichel",
   "iconGateway": "Tor",
   "iconStar": "Stern",
-  "appIconHint": "Der Startbildschirm zeigt das neue Symbol eventuell erst nach einem Moment.",
+  "appIconHint": "Das neue Symbol erscheint kurz nach dem Verlassen der App.",
   "notificationColor": "Farbe der Benachrichtigung",
   "iftarCountdown": "Iftar-Countdown",
   "iftarCountdownHint": "An Fastentagen, von Fajr bis Maghrib.",

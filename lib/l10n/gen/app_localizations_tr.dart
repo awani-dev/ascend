@@ -955,7 +955,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'Yeni simgenin ana ekranda görünmesi biraz sürebilir.';
+      'Yeni simge, uygulamadan çıktıktan kısa süre sonra görünür.';
 
   @override
   String get notificationColor => 'Bildirim rengi';

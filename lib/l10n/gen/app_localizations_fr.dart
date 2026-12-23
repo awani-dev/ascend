@@ -967,7 +967,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'L’écran d’accueil peut mettre un instant à afficher la nouvelle icône.';
+      'La nouvelle icône apparaît peu après avoir quitté l’app.';
 
   @override
   String get notificationColor => 'Couleur des notifications';

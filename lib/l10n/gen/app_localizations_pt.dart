@@ -962,8 +962,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get iconStar => 'Estrela';
 
   @override
-  String get appIconHint =>
-      'A tela inicial pode levar um momento para mostrar o novo ícone.';
+  String get appIconHint => 'O novo ícone aparece pouco depois de sair do app.';
 
   @override
   String get notificationColor => 'Cor da notificação';

@@ -1794,7 +1794,7 @@ abstract class AppLocalizations {
   /// No description provided for @appIconHint.
   ///
   /// In en, this message translates to:
-  /// **'Your home screen may need a moment to show the new icon.'**
+  /// **'The new icon appears shortly after you leave the app.'**
   String get appIconHint;
 
   /// No description provided for @notificationColor.

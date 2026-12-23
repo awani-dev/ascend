@@ -307,7 +307,7 @@
   "iconCrescent": "Crescent",
   "iconGateway": "Gateway",
   "iconStar": "Star",
-  "appIconHint": "Your home screen may need a moment to show the new icon.",
+  "appIconHint": "The new icon appears shortly after you leave the app.",
   "notificationColor": "Notification color",
   "iftarCountdown": "Iftar countdown",
   "iftarCountdownHint": "On days you are fasting, from Fajr to Maghrib.",

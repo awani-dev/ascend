@@ -35,6 +35,7 @@ class AscendNativePlugin :
     private var binding: ActivityPluginBinding? = null
     private var permissionCallback: ((Result<Boolean>) -> Unit)? = null
     private var preview: MediaPlayer? = null
+    private var iconSwitch: IconSwitch? = null
     private val activity: Activity? get() = binding?.activity
 
     override fun onAttachedToEngine(flutter: FlutterPlugin.FlutterPluginBinding) {
@@ -213,11 +214,14 @@ class AscendNativePlugin :
 
     override fun showReminder(reminder: NativeReminder) = Notifications(context).deliver(reminder)
 
-    override fun appIcon(): String? = AppIcons(context).current
+    override fun appIcon(): String? = iconSwitch?.icon ?: AppIcons(context).current
 
-    override fun setAppIcon(name: String, callback: (Result<Unit>) -> Unit) = callback(
-        runCatching { AppIcons(context).current = name },
-    )
+    override fun setAppIcon(name: String, callback: (Result<Unit>) -> Unit) {
+        activity?.let { shown ->
+            iconSwitch?.apply { icon = name } ?: run { iconSwitch = IconSwitch(shown, name) }
+        }
+        callback(Result.success(Unit))
+    }
 
     override fun canVibrate(): Boolean = haptics.supported
 
@@ -286,6 +290,7 @@ class AscendNativePlugin :
     override fun onDetachedFromActivity() {
         binding?.removeRequestPermissionsResultListener(this)
         binding = null
+        iconSwitch = null
         permissionCallback?.invoke(Result.success(false))
         permissionCallback = null
     }

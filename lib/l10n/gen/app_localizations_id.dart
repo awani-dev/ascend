@@ -955,7 +955,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'Layar utama mungkin perlu waktu sebentar untuk menampilkan ikon baru.';
+      'Ikon baru muncul sesaat setelah Anda keluar dari aplikasi.';
 
   @override
   String get notificationColor => 'Warna notifikasi';

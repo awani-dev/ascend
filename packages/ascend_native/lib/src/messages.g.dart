@@ -1937,7 +1937,8 @@ class AscendHostApi {
     ;
   }
 
-  /// The app icon in use. Null where the user cannot choose one.
+  /// The app icon the user chose. Null where there is no choice. Android
+  /// changes it once the app is out of sight.
   Future<String?> appIcon() async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(

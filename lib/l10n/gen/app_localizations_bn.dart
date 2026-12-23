@@ -949,7 +949,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'হোম স্ক্রিনে নতুন আইকন দেখাতে একটু সময় লাগতে পারে।';
+      'অ্যাপ থেকে বের হওয়ার কিছুক্ষণ পর নতুন আইকন দেখা যায়।';
 
   @override
   String get notificationColor => 'বিজ্ঞপ্তির রং';

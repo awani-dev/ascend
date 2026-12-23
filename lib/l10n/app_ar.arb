@@ -279,7 +279,7 @@
   "iconCrescent": "هلال",
   "iconGateway": "بوابة",
   "iconStar": "نجمة",
-  "appIconHint": "قد تحتاج شاشتك الرئيسية إلى لحظات لإظهار الأيقونة الجديدة.",
+  "appIconHint": "تظهر الأيقونة الجديدة بعد لحظات من مغادرة التطبيق.",
   "notificationColor": "لون الإشعار",
   "iftarCountdown": "العد التنازلي للإفطار",
   "iftarCountdownHint": "في أيام صيامك، من الفجر إلى المغرب.",

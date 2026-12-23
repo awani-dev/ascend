@@ -961,7 +961,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'Der Startbildschirm zeigt das neue Symbol eventuell erst nach einem Moment.';
+      'Das neue Symbol erscheint kurz nach dem Verlassen der App.';
 
   @override
   String get notificationColor => 'Farbe der Benachrichtigung';

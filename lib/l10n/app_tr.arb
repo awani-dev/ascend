@@ -279,7 +279,7 @@
   "iconCrescent": "Hilal",
   "iconGateway": "Kapı",
   "iconStar": "Yıldız",
-  "appIconHint": "Yeni simgenin ana ekranda görünmesi biraz sürebilir.",
+  "appIconHint": "Yeni simge, uygulamadan çıktıktan kısa süre sonra görünür.",
   "notificationColor": "Bildirim rengi",
   "iftarCountdown": "İftara geri sayım",
   "iftarCountdownHint": "Oruç tuttuğunuz günlerde, imsaktan akşama kadar.",

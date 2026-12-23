@@ -279,7 +279,7 @@
   "iconCrescent": "Luna creciente",
   "iconGateway": "Portal",
   "iconStar": "Estrella",
-  "appIconHint": "La pantalla de inicio puede tardar un momento en mostrar el nuevo icono.",
+  "appIconHint": "El nuevo icono aparece poco después de salir de la app.",
   "notificationColor": "Color de notificación",
   "iftarCountdown": "Cuenta atrás del iftar",
   "iftarCountdownHint": "Los días que ayunas, de Fajr a Maghrib.",

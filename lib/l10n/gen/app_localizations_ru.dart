@@ -968,7 +968,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'Новый значок может появиться на главном экране не сразу.';
+      'Новый значок появится вскоре после выхода из приложения.';
 
   @override
   String get notificationColor => 'Цвет уведомления';

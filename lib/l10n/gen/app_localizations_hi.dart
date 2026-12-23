@@ -953,7 +953,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get appIconHint =>
-      'होम स्क्रीन पर नया आइकन दिखने में थोड़ा समय लग सकता है।';
+      'ऐप से बाहर निकलने के थोड़ी देर बाद नया आइकन दिखता है।';
 
   @override
   String get notificationColor => 'सूचना का रंग';

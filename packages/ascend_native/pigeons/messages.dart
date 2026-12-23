@@ -405,7 +405,8 @@ abstract class AscendHostApi {
   /// Shows [reminder] now, as the stored plan would. Android only.
   void showReminder(NativeReminder reminder);
 
-  /// The app icon in use. Null where the user cannot choose one.
+  /// The app icon the user chose. Null where there is no choice. Android
+  /// changes it once the app is out of sight.
   String? appIcon();
 
   @asyncCallback
