@@ -1,0 +1,1769 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Ascend';
+
+  @override
+  String get navPrayers => 'Prayers';
+
+  @override
+  String get navQuran => 'Quran';
+
+  @override
+  String get navAthkar => 'Athkar';
+
+  @override
+  String get navAlarms => 'Alarms';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get fajr => 'Fajr';
+
+  @override
+  String get sunrise => 'Sunrise';
+
+  @override
+  String get dhuhr => 'Dhuhr';
+
+  @override
+  String get asr => 'Asr';
+
+  @override
+  String get maghrib => 'Maghrib';
+
+  @override
+  String get isha => 'Isha';
+
+  @override
+  String get midnight => 'Midnight';
+
+  @override
+  String get lastThird => 'Last third of the night';
+
+  @override
+  String minutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds',
+      one: '1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'Next:';
+
+  @override
+  String nextPrayerSpoken(String prayer, String duration, String time) {
+    return '$prayer in $duration, at $time';
+  }
+
+  @override
+  String atTimeOf(String name) {
+    return 'At $name';
+  }
+
+  @override
+  String beforeTime(String offset, String name) {
+    return '$offset before $name';
+  }
+
+  @override
+  String afterTime(String offset, String name) {
+    return '$offset after $name';
+  }
+
+  @override
+  String prayerNow(String prayer) {
+    return 'It is time for $prayer';
+  }
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$day $month $year AH';
+  }
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabi al-Awwal';
+
+  @override
+  String get hijriMonth4 => 'Rabi al-Thani';
+
+  @override
+  String get hijriMonth5 => 'Jumada al-Ula';
+
+  @override
+  String get hijriMonth6 => 'Jumada al-Akhirah';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Shaban';
+
+  @override
+  String get hijriMonth9 => 'Ramadan';
+
+  @override
+  String get hijriMonth10 => 'Shawwal';
+
+  @override
+  String get hijriMonth11 => 'Dhu al-Qadah';
+
+  @override
+  String get hijriMonth12 => 'Dhu al-Hijjah';
+
+  @override
+  String get eventNewYear => 'Islamic New Year';
+
+  @override
+  String get eventAshura => 'Day of Ashura';
+
+  @override
+  String get eventRamadan => 'Start of Ramadan';
+
+  @override
+  String get eventArafah => 'Day of Arafah';
+
+  @override
+  String get eventEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventEidAdha => 'Eid al-Adha';
+
+  @override
+  String get eventWhiteDay => 'White Day';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get monthTable => 'See the whole month';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get chooseLocation => 'Choose location';
+
+  @override
+  String get locationNeeded => 'Choose your location to see prayer times.';
+
+  @override
+  String get timesUnavailable =>
+      'Prayer times cannot be calculated for this day here.';
+
+  @override
+  String untilTime(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String iqamaAt(String time) {
+    return 'Iqama $time';
+  }
+
+  @override
+  String movedTo(String place) {
+    return 'You seem to be in $place.';
+  }
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get qibla => 'Qibla';
+
+  @override
+  String degreesFromNorth(int degrees) {
+    return '$degrees° from north';
+  }
+
+  @override
+  String get noCompass =>
+      'This phone has no compass reading. Use the angle from north.';
+
+  @override
+  String get facingQibla => 'You are facing the Qibla.';
+
+  @override
+  String get compassHint =>
+      'Hold the phone flat and away from metal and magnets.';
+
+  @override
+  String get newAlarm => 'New alarm';
+
+  @override
+  String get noAlarms =>
+      'Set an alarm around a prayer, such as 30 minutes before Fajr. It moves with the prayer time each day.';
+
+  @override
+  String get alarmDeleted => 'Alarm deleted';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get once => 'Once';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get ringsOnce => 'No days chosen, so it rings once.';
+
+  @override
+  String nextRings(String date, String time) {
+    return 'Next rings: $date, $time';
+  }
+
+  @override
+  String get noNextRing => 'Choose your location to see when this rings.';
+
+  @override
+  String get anchor => 'Based on';
+
+  @override
+  String get before => 'Before';
+
+  @override
+  String get after => 'After';
+
+  @override
+  String get offset => 'How long';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get label => 'Label';
+
+  @override
+  String get vibrate => 'Vibrate';
+
+  @override
+  String get snooze => 'Snooze';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get snoozeLength => 'Snooze length';
+
+  @override
+  String get snoozeLimit => 'Snoozes allowed';
+
+  @override
+  String get challenge => 'To dismiss';
+
+  @override
+  String get challengeNone => 'Tap a button';
+
+  @override
+  String get challengeShake => 'Shake the phone';
+
+  @override
+  String get challengeMath => 'Solve a sum';
+
+  @override
+  String get challengeAndroidOnly =>
+      'iPhone alarms always show the system\'s own stop button, so this applies on Android only.';
+
+  @override
+  String get shakeToDismiss => 'Shake the phone to dismiss';
+
+  @override
+  String get solveToDismiss => 'Solve this to dismiss';
+
+  @override
+  String get missedAlarm => 'Missed alarm';
+
+  @override
+  String get openToUpdate => 'Open Ascend to update times';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get choose => 'Choose';
+
+  @override
+  String get sound => 'Sound';
+
+  @override
+  String get soundChime => 'Chime';
+
+  @override
+  String get soundSoft => 'Soft';
+
+  @override
+  String get soundDawn => 'Dawn';
+
+  @override
+  String get pickAudio => 'Add audio from this device';
+
+  @override
+  String get iosSoundLimit =>
+      'iPhone plays notification sounds of 30 seconds or less.';
+
+  @override
+  String increase(String label) {
+    return 'Increase $label';
+  }
+
+  @override
+  String decrease(String label) {
+    return 'Decrease $label';
+  }
+
+  @override
+  String get morningAthkar => 'Morning athkar';
+
+  @override
+  String get eveningAthkar => 'Evening athkar';
+
+  @override
+  String get athkarReminderBody => 'Tap to open Ascend and read.';
+
+  @override
+  String get searchAthkar => 'Search athkar';
+
+  @override
+  String get allAthkar => 'All athkar';
+
+  @override
+  String get timeForThis => 'Now is the time for these';
+
+  @override
+  String get noResults => 'Nothing found';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get startAgain => 'Start again';
+
+  @override
+  String get progress => 'Progress';
+
+  @override
+  String get sessionDone => 'All done. May Allah accept it.';
+
+  @override
+  String get countRepetition => 'Count one repetition';
+
+  @override
+  String get searchQuran => 'Search surahs and verses';
+
+  @override
+  String get surahs => 'Surahs';
+
+  @override
+  String get juz => 'Juz';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get meccan => 'Meccan';
+
+  @override
+  String get medinan => 'Medinan';
+
+  @override
+  String ayahCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verses',
+      one: '1 verse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String juzNumber(int number) {
+    return 'Juz $number';
+  }
+
+  @override
+  String hizbNumber(int number) {
+    return 'Hizb $number';
+  }
+
+  @override
+  String pageNumber(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get noBookmarks => 'Tap a verse while reading to bookmark it.';
+
+  @override
+  String get addBookmark => 'Add bookmark';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get searchSettings => 'Search settings';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get useGps => 'Use my location';
+
+  @override
+  String get locating => 'Finding your location…';
+
+  @override
+  String get searchCity => 'Search for a city';
+
+  @override
+  String get coordinates => 'Coordinates';
+
+  @override
+  String get enterCoordinates => 'Enter coordinates';
+
+  @override
+  String get useCoordinates => 'Use these coordinates';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get timeZone => 'Time zone';
+
+  @override
+  String get invalidCoordinates =>
+      'Latitude must be between −90 and 90, and longitude between −180 and 180.';
+
+  @override
+  String get locationDenied =>
+      'Location access is off for Ascend. Search for your city, or allow access in settings.';
+
+  @override
+  String get locationOff =>
+      'Location is turned off on this phone. Turn it on, or search for your city.';
+
+  @override
+  String get locationFailed =>
+      'Your location could not be found. Try outdoors, or search for your city.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get autoUpdateLocation => 'Update when I travel';
+
+  @override
+  String get autoUpdateLocationHint =>
+      'When off, Ascend asks before changing your location.';
+
+  @override
+  String get checkMethod =>
+      'You changed country. Check the calculation method in settings.';
+
+  @override
+  String get calculation => 'Calculation';
+
+  @override
+  String get method => 'Method';
+
+  @override
+  String get madhab => 'Asr time';
+
+  @override
+  String get madhabShafi => 'Standard (Shafi, Maliki, Hanbali)';
+
+  @override
+  String get madhabHanafi => 'Hanafi (later)';
+
+  @override
+  String get highLatitude => 'High latitudes';
+
+  @override
+  String get automatic => 'Automatic';
+
+  @override
+  String get middleOfNight => 'Middle of the night';
+
+  @override
+  String get seventhOfNight => 'One seventh of the night';
+
+  @override
+  String get twilightAngle => 'Twilight angle';
+
+  @override
+  String get useSuggested => 'Reset to suggested for my region';
+
+  @override
+  String get adjustments => 'Adjust times (minutes)';
+
+  @override
+  String get iqama => 'Iqama';
+
+  @override
+  String get iqamaHint =>
+      'Shows the iqama time at your mosque, counted from the adhan.';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get display => 'Language and display';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get use24Hour => '24-hour clock';
+
+  @override
+  String get arabicDigits => 'Arabic-Indic numerals';
+
+  @override
+  String get firstWeekday => 'First day of the week';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get pureBlack => 'Pure black (OLED)';
+
+  @override
+  String get pureBlackHint => 'Turns pixels off in dark mode.';
+
+  @override
+  String get dynamicColor => 'Wallpaper colors';
+
+  @override
+  String get dynamicColorHint => 'On Android 12 and later.';
+
+  @override
+  String get accentColor => 'Accent color';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get allowReminders => 'Prayer reminders';
+
+  @override
+  String get persistentNotification => 'Always-on countdown';
+
+  @override
+  String get persistentAndroidHint =>
+      'A quiet notification that stays in place with the next prayer. If you swipe it away, it comes back while this is on.';
+
+  @override
+  String get persistentIosHint =>
+      'iPhone does not allow a permanent notification. Ascend uses a Live Activity instead. iOS ends it after about 8 hours, and it returns when you open Ascend. Lock Screen and Home Screen widgets always stay current.';
+
+  @override
+  String get showPersistent => 'Show the countdown';
+
+  @override
+  String get showLiveActivity => 'Show a Live Activity';
+
+  @override
+  String get showAllPrayers => 'List all prayers when expanded';
+
+  @override
+  String get showOnLockScreen => 'Show on lock screen';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String get defaultForAll => 'Default for all prayers';
+
+  @override
+  String get usesDefault => 'Same as default';
+
+  @override
+  String get useDefault => 'Use the default';
+
+  @override
+  String get enabled => 'Remind me';
+
+  @override
+  String get atTime => 'At prayer time';
+
+  @override
+  String get delivery => 'Alert type';
+
+  @override
+  String get deliverySilent => 'Silent';
+
+  @override
+  String get deliveryStandard => 'Sound';
+
+  @override
+  String get deliveryAdhan => 'Full adhan';
+
+  @override
+  String get adhanPlaceholderHint =>
+      'Ascend has no adhan recording and plays a placeholder tone. Add your own recording under Sound.';
+
+  @override
+  String get quietHours => 'Quiet hours';
+
+  @override
+  String get quietHoursHint =>
+      'Reminders still arrive but make no sound. Alarms always ring.';
+
+  @override
+  String get from => 'From';
+
+  @override
+  String get to => 'To';
+
+  @override
+  String get silenceAdhan => 'Silence the adhan';
+
+  @override
+  String get silenceAdhanHint => 'Full adhan alerts arrive silently.';
+
+  @override
+  String get alarmDefaultsHint =>
+      'Used for new alarms. The volume setting applies to all alarms on Android.';
+
+  @override
+  String get volumeRamp => 'Raise volume over';
+
+  @override
+  String get morningEnds => 'Morning ends at';
+
+  @override
+  String get eveningStarts => 'Evening starts at';
+
+  @override
+  String get eveningEnds => 'Evening ends at';
+
+  @override
+  String reminderAfter(String prayer) {
+    return 'Remind me after $prayer';
+  }
+
+  @override
+  String get counter => 'Counter';
+
+  @override
+  String get haptics => 'Vibrate while counting';
+
+  @override
+  String get dailyReset => 'Start again each day';
+
+  @override
+  String get dailyResetHint =>
+      'Morning counts clear at Fajr, evening counts when the evening starts.';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get keepAwake => 'Keep the screen on while reading';
+
+  @override
+  String get resumeReading => 'Remember where I stopped';
+
+  @override
+  String get resumeReadingHint =>
+      'Shows a button that returns to your last verse.';
+
+  @override
+  String get hijriCalendar => 'Hijri calendar';
+
+  @override
+  String get maghribRule =>
+      'The Hijri day begins at Maghrib, so the date changes then.';
+
+  @override
+  String get calendarSystem => 'Calendar';
+
+  @override
+  String get ummAlQura => 'Umm al-Qura';
+
+  @override
+  String get tabular => 'Tabular (calculated)';
+
+  @override
+  String get dayAdjustment => 'Adjust by days';
+
+  @override
+  String get dayAdjustmentHint =>
+      'Use this if the month began on a different day where you live.';
+
+  @override
+  String get reliability => 'Background and reliability';
+
+  @override
+  String get reliabilityAndroid =>
+      'Reminders and alarms use Android\'s exact alarms and are restored after a restart. Some phones stop them unless the items below are allowed.';
+
+  @override
+  String get reliabilityIos =>
+      'iPhone keeps up to 64 upcoming notifications. Ascend refills them whenever you open it and when iOS allows a background refresh, so open the app every few days.';
+
+  @override
+  String get permissions => 'Permissions';
+
+  @override
+  String get permissionNotifications => 'Notifications';
+
+  @override
+  String get permissionNotificationsWhy =>
+      'Needed for reminders and the countdown.';
+
+  @override
+  String get permissionExact => 'Exact alarms';
+
+  @override
+  String get permissionExactWhy => 'Lets reminders arrive at the exact minute.';
+
+  @override
+  String get permissionFullScreen => 'Full-screen alarms';
+
+  @override
+  String get permissionFullScreenWhy =>
+      'Shows a ringing alarm over the lock screen.';
+
+  @override
+  String get permissionSystemAlarms => 'System alarms';
+
+  @override
+  String get permissionSystemAlarmsWhy =>
+      'On iOS 26 and later, alarms ring even in silent mode. Earlier versions send repeated alerts instead.';
+
+  @override
+  String get battery => 'Unrestricted battery';
+
+  @override
+  String get batteryWhy =>
+      'Stops the phone from delaying reminders to save power.';
+
+  @override
+  String get backgroundRefresh => 'Background refresh';
+
+  @override
+  String get backgroundRefreshWhy => 'Lets iOS refill upcoming reminders.';
+
+  @override
+  String makerSettings(String maker) {
+    return '$maker background settings';
+  }
+
+  @override
+  String get makerSettingsWhy =>
+      'This phone may stop background apps. Allow Ascend to start by itself.';
+
+  @override
+  String get allow => 'Allow';
+
+  @override
+  String get allowed => 'Allowed';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get rescheduleNow => 'Reschedule everything now';
+
+  @override
+  String rescheduled(int reminders, int alarms) {
+    return '$reminders reminders and $alarms alarms scheduled';
+  }
+
+  @override
+  String get diagnostics => 'Scheduled next';
+
+  @override
+  String scheduledCount(int count) {
+    return '$count registered with the system';
+  }
+
+  @override
+  String muteOn(String prayer, String day) {
+    return 'Mute $prayer: $day';
+  }
+
+  @override
+  String unmuteOn(String prayer, String day) {
+    return 'Unmute $prayer: $day';
+  }
+
+  @override
+  String mutedOn(String prayer, String day) {
+    return '$prayer reminders off: $day';
+  }
+
+  @override
+  String unmutedOn(String prayer, String day) {
+    return '$prayer reminders on: $day';
+  }
+
+  @override
+  String get fastingToday => 'Fasting today?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get fasting => 'Fasting';
+
+  @override
+  String get notFasting => 'Not fasting';
+
+  @override
+  String get changeAnswer => 'Change answer';
+
+  @override
+  String get northShort => 'N';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get notificationTextHint =>
+      'Text in notifications follows the font size in your phone\'s display settings.';
+
+  @override
+  String get notificationIcon => 'Notification icon';
+
+  @override
+  String get iconMoon => 'Tonight\'s moon';
+
+  @override
+  String get iconPrayer => 'Next prayer';
+
+  @override
+  String get iconArch => 'Ascend arch';
+
+  @override
+  String get notificationColor => 'Notification color';
+
+  @override
+  String get iftarCountdown => 'Iftar countdown';
+
+  @override
+  String get iftarCountdownHint =>
+      'On days you are fasting, from Fajr to Maghrib.';
+
+  @override
+  String get showMoon => 'Moon beside the date';
+
+  @override
+  String get reminderLook => 'What reminders show';
+
+  @override
+  String get reminderCountdownHint =>
+      'On reminders in advance, the time left until the prayer.';
+
+  @override
+  String get popUp => 'Pop up on screen';
+
+  @override
+  String get popUpHint =>
+      'When off, reminders go straight to the notification panel. The full adhan and alarms always pop up, so you can stop them.';
+
+  @override
+  String get removeAfter => 'Remove after';
+
+  @override
+  String get keepUntilDismissed => 'Until dismissed';
+
+  @override
+  String get colorAmber => 'Amber';
+
+  @override
+  String get colorNeutral => 'Neutral';
+
+  @override
+  String get tryNotification => 'Try a notification';
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are off for Ascend. Turn them on in your phone\'s settings.';
+
+  @override
+  String get phoneNotificationSettings => 'Phone notification settings';
+
+  @override
+  String get phoneNotificationSettingsHint =>
+      'Turn single types of notification on or off.';
+
+  @override
+  String get shownDetails => 'Show';
+
+  @override
+  String get showHijriDate => 'Hijri date';
+
+  @override
+  String get showCity => 'City';
+
+  @override
+  String get showSunrise => 'Include sunrise in the list';
+
+  @override
+  String get showCountdown => 'Countdown';
+
+  @override
+  String get showPrayerList => 'All prayer times';
+
+  @override
+  String get showPrayerListHint => 'Needs a wide widget, about 4 columns.';
+
+  @override
+  String get homeWidget => 'Home screen widget';
+
+  @override
+  String get addWidget => 'Add to home screen';
+
+  @override
+  String get addWidgetFailed =>
+      'Your home screen cannot add it from here. Long-press the home screen and choose Widgets.';
+
+  @override
+  String get background => 'Background';
+
+  @override
+  String get opacity => 'Background opacity';
+
+  @override
+  String get askOnHome => 'Ask on the home screen';
+
+  @override
+  String get askOnHomeHint =>
+      'Shows the question and the countdown to Maghrib.';
+
+  @override
+  String get fastingRemindersHint =>
+      'Iftar reminders come on days you answer yes. In Ramadan they also come when you have not answered. Quiet hours make these reminders silent too.';
+
+  @override
+  String get suhoorReminder => 'Before suhoor ends';
+
+  @override
+  String get iftarReminder => 'Before iftar';
+
+  @override
+  String get iftarNowReminder => 'At iftar';
+
+  @override
+  String get fastingDays => 'Days I usually fast';
+
+  @override
+  String get fastingDaysHint =>
+      'The suhoor reminder comes on these days, but never on Eid or the days of Tashriq.';
+
+  @override
+  String get fastMondayThursday => 'Mondays and Thursdays';
+
+  @override
+  String get fastWhiteDays => 'White Days';
+
+  @override
+  String get suhoor => 'Suhoor';
+
+  @override
+  String get iftar => 'Iftar';
+
+  @override
+  String suhoorEndsIn(String time) {
+    return 'Suhoor ends in $time';
+  }
+
+  @override
+  String iftarIn(String time) {
+    return 'Iftar in $time';
+  }
+
+  @override
+  String get breakFast => 'Time to break your fast';
+
+  @override
+  String get remindersOff =>
+      'Prayer reminders are off in the notification settings, so these reminders will not arrive.';
+
+  @override
+  String fastingCountdown(String time) {
+    return 'Maghrib in $time';
+  }
+
+  @override
+  String get fastCompleted => 'Fast completed';
+
+  @override
+  String get nextHolidays => 'Next holidays';
+
+  @override
+  String get holidaysHint =>
+      'Dates are calculated. Local moon sighting may move them by a day or two.';
+
+  @override
+  String inDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countdownMoves => 'Countdown moves to the next prayer';
+
+  @override
+  String get nothingScheduled => 'Nothing is scheduled.';
+
+  @override
+  String get data => 'Your data';
+
+  @override
+  String get exportSettings => 'Back up';
+
+  @override
+  String get exportHint =>
+      'Saves one file with your settings, location, alarms, bookmarks, reading progress and counts. Sounds you added are not included.';
+
+  @override
+  String get exported => 'Backup saved';
+
+  @override
+  String get importSettings => 'Restore a backup';
+
+  @override
+  String get imported => 'Backup restored';
+
+  @override
+  String get importFailed => 'That file is not an Ascend backup.';
+
+  @override
+  String get resetSettings => 'Reset settings';
+
+  @override
+  String get resetHint =>
+      'Restores the defaults. Your location, language, alarms and bookmarks are kept.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get licenses => 'Licenses';
+
+  @override
+  String get credits => 'Credits';
+
+  @override
+  String get offlinePromise =>
+      'Ascend works entirely on your phone. It never connects to the internet.';
+
+  @override
+  String get welcome => 'Welcome to Ascend';
+
+  @override
+  String get whereAreYou => 'Where are you?';
+
+  @override
+  String get locationReason =>
+      'Prayer times depend on your position. It stays on this phone.';
+
+  @override
+  String get howCalculated => 'How are times calculated?';
+
+  @override
+  String get methodReason =>
+      'This is the usual method for your region. Compare it with your mosque and change it if needed.';
+
+  @override
+  String get stayOnTime => 'Stay on time';
+
+  @override
+  String get permissionsReason =>
+      'Allow these so reminders and alarms are never late. You can change them later in settings.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get channelReminders => 'Prayer reminders';
+
+  @override
+  String get channelSilent => 'Silent reminders';
+
+  @override
+  String get channelAdhan => 'Full adhan';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatInterval => 'Every few days';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatDates => 'Chosen dates';
+
+  @override
+  String everyNWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyNDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get howOften => 'How often';
+
+  @override
+  String get startingOn => 'Starting';
+
+  @override
+  String monthlyOn(String days) {
+    return 'Each month: $days';
+  }
+
+  @override
+  String hijriMonthlyOn(String days) {
+    return 'Each Hijri month: $days';
+  }
+
+  @override
+  String get hijriMonths => 'Use Hijri months';
+
+  @override
+  String get monthDayHint => 'Months without a chosen day are skipped.';
+
+  @override
+  String get addDate => 'Add a date';
+
+  @override
+  String get removeDate => 'Remove this date';
+
+  @override
+  String datesChosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '1 date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get differentTimes => 'Different time for each day';
+
+  @override
+  String get noUpcoming => 'No upcoming day. Choose at least one.';
+
+  @override
+  String get clockTime => 'Clock time';
+
+  @override
+  String get ringAt => 'Rings at';
+
+  @override
+  String get duha => 'Duha';
+
+  @override
+  String get fajrEnded => 'The time of Fajr has ended';
+
+  @override
+  String get otherTimes => 'Other times';
+
+  @override
+  String get duhaHint =>
+      'Duha begins about 15 minutes after sunrise and ends about 10 minutes before the sun passes its highest point.';
+
+  @override
+  String get monochrome => 'Monochrome';
+
+  @override
+  String get tasbeeh => 'Tasbeeh';
+
+  @override
+  String get tasbeehHint => 'Count dhikr, with its source';
+
+  @override
+  String get afterPrayer => 'After prayer';
+
+  @override
+  String get beforeSleep => 'Before sleep';
+
+  @override
+  String get goal => 'My goal';
+
+  @override
+  String get noGoal => 'No goal';
+
+  @override
+  String get noNarratedCount =>
+      'No number is narrated for this, so any goal is your own choice.';
+
+  @override
+  String roundsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds done',
+      one: '1 round done',
+      zero: 'No rounds yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayCount(String count) {
+    return 'Today: $count';
+  }
+
+  @override
+  String get undoCount => 'Undo one';
+
+  @override
+  String get moon => 'Moon';
+
+  @override
+  String get moonNew => 'New moon';
+
+  @override
+  String get moonWaxingCrescent => 'Waxing crescent';
+
+  @override
+  String get moonFirstQuarter => 'First quarter';
+
+  @override
+  String get moonWaxingGibbous => 'Waxing gibbous';
+
+  @override
+  String get moonFull => 'Full moon';
+
+  @override
+  String get moonWaningGibbous => 'Waning gibbous';
+
+  @override
+  String get moonLastQuarter => 'Last quarter';
+
+  @override
+  String get moonWaningCrescent => 'Waning crescent';
+
+  @override
+  String moonLit(String percent) {
+    return '$percent lit';
+  }
+
+  @override
+  String get nextPhases => 'Next phases';
+
+  @override
+  String get moonHint =>
+      'Calculated for your time zone. A Hijri month starts with the new crescent, a day or more after the new moon, so the dates differ a little.';
+
+  @override
+  String get chooseDhikr => 'Choose another dhikr';
+
+  @override
+  String get hapticStrength => 'Vibration strength';
+
+  @override
+  String get hapticMilestones => 'Milestones only';
+
+  @override
+  String get hapticMilestonesHint =>
+      'Vibrates when a phrase or a round is finished, not on each count.';
+
+  @override
+  String get hapticHint => 'In silent mode there is no vibration.';
+
+  @override
+  String get hapticUnsupported => 'This device cannot vibrate.';
+
+  @override
+  String resetToDefault(String label) {
+    return 'Reset $label to default';
+  }
+
+  @override
+  String get motionAndProgress => 'Animation and progress';
+
+  @override
+  String get animationSpeed => 'Animation speed';
+
+  @override
+  String get progressThickness => 'Progress bar thickness';
+
+  @override
+  String get tapToTry => 'Tap the number to try it';
+
+  @override
+  String get alarmVolume => 'Alarm volume';
+
+  @override
+  String get adhanVolume => 'Adhan volume';
+
+  @override
+  String get volumeHint =>
+      'A share of your phone’s own volume, which still applies.';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String numberRange(String min, String max) {
+    return 'From $min to $max';
+  }
+
+  @override
+  String get arabicFont => 'Arabic font';
+
+  @override
+  String get interfaceFont => 'App font';
+
+  @override
+  String get phoneFont => 'Phone font';
+
+  @override
+  String get defaultLabel => 'Default';
+
+  @override
+  String get fontSample => 'The best words are the remembrance of Allah.';
+
+  @override
+  String get interfaceFontHint =>
+      'For menus and translations. Page titles keep their own font. Fonts without Arabic letters use the phone’s font for Arabic.';
+
+  @override
+  String get quranFontHint =>
+      'Only fonts with every sign of the Uthmani text are listed.';
+
+  @override
+  String get minutesUnit => 'minutes';
+
+  @override
+  String get hapticFollow => 'Follow the phone’s touch vibration';
+
+  @override
+  String get hapticFollowHint =>
+      'When touch vibration is off in the phone’s settings, counting does not vibrate either.';
+
+  @override
+  String get deliveryVibrate => 'Vibrate only';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get vibrationBrief => 'Short';
+
+  @override
+  String get vibrationNormal => 'Normal';
+
+  @override
+  String get vibrationLong => 'Long';
+
+  @override
+  String get vibrationPulsing => 'Pulsing';
+
+  @override
+  String get dnd => 'Prayer Do Not Disturb';
+
+  @override
+  String get dndSwitch => 'Silence the phone during prayer';
+
+  @override
+  String get dndHint =>
+      'Turns on your phone’s Do Not Disturb for each prayer, then off again. If you turned it on yourself, it stays on.';
+
+  @override
+  String get dndPrayers => 'Prayers';
+
+  @override
+  String get dndTimes => 'Times';
+
+  @override
+  String get dndStart => 'Starts after the adhan';
+
+  @override
+  String get dndLength => 'Lasts';
+
+  @override
+  String get dndFriday => 'Friday prayer lasts';
+
+  @override
+  String get dndTimesHint =>
+      'If you set an iqama time for a prayer, it starts at the iqama. On Friday it starts at Dhuhr.';
+
+  @override
+  String get dndAllows => 'What still comes through';
+
+  @override
+  String get dndPriority => 'What my phone allows';
+
+  @override
+  String get dndAlarmsOnly => 'Alarms only';
+
+  @override
+  String get dndAllowsHint =>
+      'Choose people and apps in the phone’s own Do Not Disturb settings. Ascend’s reminders stay quiet during this time.';
+
+  @override
+  String get permissionDnd => 'Do Not Disturb access';
+
+  @override
+  String get permissionDndWhy => 'Lets Ascend turn Do Not Disturb on and off.';
+
+  @override
+  String get dndTurnsOn => 'Do Not Disturb turns on';
+
+  @override
+  String get dndTurnsOff => 'Do Not Disturb turns off';
+
+  @override
+  String get readingLayout => 'Layout';
+
+  @override
+  String get layoutFlowing => 'Continuous text';
+
+  @override
+  String get pageColor => 'Page color';
+
+  @override
+  String get pageApp => 'App';
+
+  @override
+  String get pageSepia => 'Sepia';
+
+  @override
+  String get pageNight => 'Warm dark';
+
+  @override
+  String get goTo => 'Go to';
+
+  @override
+  String get page => 'Page';
+
+  @override
+  String get textAndPage => 'Text and page';
+
+  @override
+  String get copyVerse => 'Copy verse';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get startReading => 'Start reading';
+
+  @override
+  String quartersOf(String juz) {
+    return 'Quarters of $juz';
+  }
+
+  @override
+  String get bookmarkRemoved => 'Bookmark removed';
+
+  @override
+  String get accuracyHigh => 'High accuracy';
+
+  @override
+  String get accuracyMedium => 'Medium accuracy';
+
+  @override
+  String get accuracyLow => 'Low accuracy';
+
+  @override
+  String get accuracyUnknown => 'This phone does not report its accuracy';
+
+  @override
+  String accuracyWithin(String degrees) {
+    return 'Within about $degrees°';
+  }
+
+  @override
+  String get calibrateHint =>
+      'Move the phone in a figure of eight a few times until this improves.';
+
+  @override
+  String get magnetNearby =>
+      'Something magnetic is close. Move away from metal and speakers, and take off a magnetic case.';
+
+  @override
+  String get compassUnreliable => 'Do not rely on the compass yet.';
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ringsIn(String duration) {
+    return 'Rings in $duration';
+  }
+
+  @override
+  String get vibrateOnlyHint =>
+      'Reminders vibrate instead of playing a sound or the adhan. Alarms still ring.';
+
+  @override
+  String get layoutVerses => 'Verse list';
+
+  @override
+  String get layoutAyah => 'Verse by verse';
+
+  @override
+  String get dailyGoal => 'Daily goal';
+
+  @override
+  String get dailyGoalHint =>
+      'Each verse counts once a day, after you stay on it for a moment. Only you see this.';
+
+  @override
+  String versesToday(String count, String goal) {
+    return '$count of $goal verses today';
+  }
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startStreak => 'Reach today’s goal to start a streak';
+
+  @override
+  String get goalReached => 'Today’s goal is complete';
+
+  @override
+  String surahFinished(String surah) {
+    return '$surah finished';
+  }
+
+  @override
+  String get quranFinished => 'You finished the whole Quran';
+
+  @override
+  String get quranFinishedDetail => 'Your next reading starts now.';
+
+  @override
+  String wholeQuran(String count, String total) {
+    return 'Whole Quran: $count of $total verses';
+  }
+
+  @override
+  String get turnPhone => 'Turn until the Kaaba sits in the frame.';
+
+  @override
+  String get toYourRight => 'to your right';
+
+  @override
+  String get toYourLeft => 'to your left';
+
+  @override
+  String get backToTop => 'Back to top';
+
+  @override
+  String get backToSurahStart => 'Back to the start of the surah';
+
+  @override
+  String get returnToVerse => 'Return';
+
+  @override
+  String get gregorian => 'Gregorian';
+
+  @override
+  String get yourReading => 'Your reading';
+
+  @override
+  String get lastSevenDays => 'Last 7 days';
+
+  @override
+  String get hijri => 'Hijri';
+
+  @override
+  String get monthTitle => 'Monthly times';
+
+  @override
+  String get importHint =>
+      'Replaces your settings, alarms, bookmarks and progress on this phone.';
+
+  @override
+  String get prayerTimes => 'Prayer times';
+
+  @override
+  String get saveAthkar => 'Save';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get suggestions => 'Suggestions';
+
+  @override
+  String get topicDaily => 'Daily life';
+
+  @override
+  String get topicFood => 'Food and fasting';
+
+  @override
+  String get topicHajj => 'Hajj and sacrifice';
+
+  @override
+  String get topicHardship => 'Worry and protection';
+
+  @override
+  String get topicIllness => 'Illness and death';
+
+  @override
+  String get topicPeople => 'People and gatherings';
+
+  @override
+  String get topicPraise => 'Forgiveness and praise';
+
+  @override
+  String get topicPrayer => 'Prayer and mosque';
+
+  @override
+  String get topicSleep => 'Sleep and waking';
+
+  @override
+  String get topicTravel => 'Travel';
+
+  @override
+  String get topicWeather => 'Weather and new moon';
+
+  @override
+  String get unsaveAthkar => 'Remove from saved';
+}

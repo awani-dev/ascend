@@ -1,0 +1,403 @@
+// Regenerate with: dart run pigeon --input pigeons/messages.dart
+import 'package:pigeon/pigeon.dart';
+
+@ConfigurePigeon(
+  PigeonOptions(
+    dartOut: 'lib/src/messages.g.dart',
+    kotlinOut: 'android/src/main/kotlin/app/ascend/bridge/Messages.g.kt',
+    kotlinOptions: KotlinOptions(package: 'app.ascend.bridge'),
+    swiftOut: 'ios/ascend_native/Sources/ascend_native/Messages.g.swift',
+    dartPackageName: 'ascend_native',
+  ),
+)
+enum NativeDelivery { silent, standard, adhan, vibrate }
+
+enum NativeVibration { off, brief, normal, long, pulsing }
+
+enum NativeChallenge { none, shake, math }
+
+enum NativeSettingsTarget {
+  app,
+  notifications,
+  exactAlarms,
+  fullScreenIntent,
+  battery,
+  manufacturer,
+  doNotDisturb,
+}
+
+/// What a short vibration while counting stands for.
+enum NativePulse { count, change, milestone, complete }
+
+enum NativeTriggerKind { reminder, alarm, snooze, refresh, silence }
+
+class NativeReminder {
+  NativeReminder({
+    required this.id,
+    required this.atMs,
+    required this.title,
+    required this.body,
+    required this.delivery,
+    required this.vibration,
+    required this.soundId,
+    required this.volume,
+    this.customSoundPath,
+    this.targetMs,
+  });
+  String id;
+  int atMs;
+  String title;
+  String body;
+  NativeDelivery delivery;
+
+  /// The time a reminder in advance is about. Android counts down to it.
+  int? targetMs;
+
+  /// Android only.
+  NativeVibration vibration;
+  String soundId;
+
+  /// Percent of the stream volume, for audio the app plays itself.
+  int volume;
+  String? customSoundPath;
+}
+
+class NativeAlarm {
+  NativeAlarm({
+    required this.id,
+    required this.atMs,
+    required this.title,
+    required this.body,
+    required this.soundId,
+    required this.vibrate,
+    required this.rampSeconds,
+    required this.volume,
+    required this.snoozeMinutes,
+    required this.maxSnoozes,
+    required this.challenge,
+    this.customSoundPath,
+  });
+  String id;
+  int atMs;
+  String title;
+  String body;
+  String soundId;
+  String? customSoundPath;
+  bool vibrate;
+  int rampSeconds;
+
+  /// Percent of the alarm volume. Android only.
+  int volume;
+  int snoozeMinutes;
+  int maxSnoozes;
+  NativeChallenge challenge;
+}
+
+class NativeTimelineEntry {
+  NativeTimelineEntry({
+    required this.prayerId,
+    required this.name,
+    required this.timeText,
+    required this.atMs,
+    required this.day,
+    required this.moonCycle,
+  });
+  String prayerId;
+  String name;
+  String timeText;
+  int atMs;
+  String day;
+
+  /// The moon at that time, from 0 (new) through 0.5 (full) to 1.
+  double moonCycle;
+}
+
+class NativeHijriLabel {
+  NativeHijriLabel({required this.fromMs, required this.text});
+  int fromMs;
+  String text;
+}
+
+/// Text shown by native UI, already localized by Dart.
+class NativeStrings {
+  NativeStrings({
+    required this.next,
+    required this.snooze,
+    required this.dismiss,
+    required this.stop,
+    required this.shake,
+    required this.solve,
+    required this.missedAlarm,
+    required this.openApp,
+    required this.iftar,
+    required this.channelReminders,
+    required this.channelSilent,
+    required this.channelAdhan,
+    required this.channelAlarms,
+    required this.channelPersistent,
+  });
+  String next;
+  String snooze;
+  String dismiss;
+  String stop;
+  String shake;
+  String solve;
+  String missedAlarm;
+  String openApp;
+  String iftar;
+  String channelReminders;
+  String channelSilent;
+  String channelAdhan;
+  String channelAlarms;
+  String channelPersistent;
+}
+
+enum NativeNotificationIcon { moon, prayer, arch }
+
+enum NativeWidgetTheme { dark, light, accent }
+
+/// How the notifications and the home screen widget look. Sizes are in
+/// sp, colours are ARGB. Android only.
+class NativeStyle {
+  NativeStyle({
+    required this.colorFromWallpaper,
+    required this.usesWallpaper,
+    required this.showCountdown,
+    required this.showFasting,
+    required this.showMoon,
+    required this.icon,
+    required this.accentLight,
+    required this.accentDark,
+    required this.isSouthern,
+    required this.showHijri,
+    required this.showPlace,
+    required this.showSunrise,
+    required this.widgetTheme,
+    required this.widgetBackground,
+    required this.widgetText,
+    required this.widgetAccent,
+    required this.widgetMuted,
+    required this.widgetOpacity,
+    required this.widgetTextSize,
+    required this.widgetShowCountdown,
+    required this.widgetShowHijri,
+    required this.widgetShowPlace,
+    required this.widgetShowPrayers,
+    required this.reminderCountdown,
+    required this.reminderPopUp,
+    required this.reminderOnLockScreen,
+    required this.reminderMinutes,
+    this.color,
+  });
+
+  /// Behind the small icon. Null leaves it to the system.
+  int? color;
+  bool colorFromWallpaper;
+
+  /// Countdowns and highlights in notifications, on light and on dark ones.
+  int accentLight;
+  int accentDark;
+  NativeNotificationIcon icon;
+
+  /// South of the equator the moon is lit from the other side.
+  bool isSouthern;
+
+  /// The widget takes its accent from the wallpaper where Android offers it.
+  bool usesWallpaper;
+  bool showCountdown;
+
+  /// Counts down to iftar during a fast.
+  bool showFasting;
+
+  /// Tonight's moon beside the date.
+  bool showMoon;
+  bool showHijri;
+  bool showPlace;
+  bool showSunrise;
+  NativeWidgetTheme widgetTheme;
+  int widgetBackground;
+  int widgetText;
+  int widgetAccent;
+  int widgetMuted;
+
+  /// Background opacity, 0 to 100.
+  int widgetOpacity;
+  int widgetTextSize;
+  bool widgetShowCountdown;
+  bool widgetShowHijri;
+  bool widgetShowPlace;
+  bool widgetShowPrayers;
+  bool reminderCountdown;
+
+  /// Whether reminders appear over other apps.
+  bool reminderPopUp;
+  bool reminderOnLockScreen;
+
+  /// How long a reminder stays. 0 keeps it until it is dismissed.
+  int reminderMinutes;
+}
+
+/// A day of fasting, from Fajr to Maghrib.
+class NativeFast {
+  NativeFast({required this.startMs, required this.endMs});
+  int startMs;
+  int endMs;
+}
+
+/// A stretch of time in which the phone does not disturb. Android only.
+class NativeSilence {
+  NativeSilence({required this.startMs, required this.endMs});
+  int startMs;
+  int endMs;
+}
+
+class NativePlan {
+  NativePlan({
+    required this.reminders,
+    required this.alarms,
+    required this.timeline,
+    required this.fasts,
+    required this.silences,
+    required this.silenceAlarmsOnly,
+    required this.hijri,
+    required this.strings,
+    required this.placeName,
+    required this.persistentEnabled,
+    required this.persistentExpanded,
+    required this.persistentOnLockScreen,
+    required this.rightToLeft,
+    required this.style,
+  });
+  List<NativeReminder> reminders;
+  List<NativeAlarm> alarms;
+  List<NativeTimelineEntry> timeline;
+  List<NativeFast> fasts;
+  List<NativeSilence> silences;
+
+  /// Lets only alarms through, instead of what the phone itself allows.
+  bool silenceAlarmsOnly;
+  List<NativeHijriLabel> hijri;
+  NativeStrings strings;
+  String placeName;
+  bool persistentEnabled;
+  bool persistentExpanded;
+  bool persistentOnLockScreen;
+  bool rightToLeft;
+  NativeStyle style;
+}
+
+class NativeStatus {
+  NativeStatus({
+    required this.notificationsAllowed,
+    required this.exactAlarmsAllowed,
+    required this.fullScreenAllowed,
+    required this.batteryUnrestricted,
+    required this.systemAlarmsSupported,
+    required this.doNotDisturbAllowed,
+    required this.manufacturer,
+  });
+  bool notificationsAllowed;
+  bool exactAlarmsAllowed;
+  bool fullScreenAllowed;
+
+  /// Android: exempt from battery optimization. iOS: background refresh on.
+  bool batteryUnrestricted;
+
+  /// Android: always. iOS: AlarmKit is available and authorized.
+  bool systemAlarmsSupported;
+
+  /// Android: may turn Do Not Disturb on and off. iOS: never.
+  bool doNotDisturbAllowed;
+  String manufacturer;
+}
+
+class NativePending {
+  NativePending({required this.id, required this.atMs, required this.kind});
+  String id;
+  int atMs;
+  NativeTriggerKind kind;
+}
+
+enum NativeCalibration { unknown, poor, fair, good }
+
+class NativeHeading {
+  NativeHeading({
+    required this.degrees,
+    required this.isTrueNorth,
+    required this.calibration,
+    this.errorDegrees,
+    this.fieldMicrotesla,
+  });
+
+  /// Clockwise from true or magnetic north.
+  double degrees;
+  bool isTrueNorth;
+  NativeCalibration calibration;
+  double? errorDegrees;
+
+  /// Strength of the field around the phone.
+  double? fieldMicrotesla;
+}
+
+class NativeMagneticField {
+  NativeMagneticField({
+    required this.declination,
+    required this.strengthMicrotesla,
+  });
+
+  /// Degrees from true north to magnetic north, positive to the east.
+  double declination;
+  double strengthMicrotesla;
+}
+
+@HostApi()
+abstract class AscendHostApi {
+  /// Stores the Dart entry point used by background re-planning.
+  void registerBackgroundCallback(int callbackHandle);
+
+  /// Called by the background isolate when its re-plan has finished.
+  void backgroundWorkFinished(bool success);
+
+  void applyPlan(NativePlan plan);
+  List<NativePending> pendingTriggers();
+
+  @asyncCallback
+  NativeStatus status();
+
+  @asyncCallback
+  bool requestNotificationPermission();
+
+  /// iOS 26+: asks for AlarmKit access. Android: always true.
+  @asyncCallback
+  bool requestAlarmPermission();
+
+  void openSettings(NativeSettingsTarget target);
+  void previewSound(String soundId, String? customSoundPath, int volume);
+  void stopPreview();
+
+  /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
+  /// only while touch vibration is on in the system settings.
+  void vibrate(NativePulse pulse, int strength, bool followSystem);
+
+  /// Lets the user feel a reminder vibration. Android only.
+  void previewVibration(NativeVibration vibration);
+  bool canVibrate();
+
+  /// Shows [reminder] now, as the stored plan would. Android only.
+  void showReminder(NativeReminder reminder);
+
+  void setKeepScreenOn(bool enabled);
+
+  /// Android only: Flutter's own calls are ignored since Android 16.
+  void showStatusBar(bool visible);
+
+  /// Android: asks the launcher to add the widget. False when it cannot.
+  bool requestPinWidget();
+
+  /// Compass headings while something listens.
+  @asyncCallback
+  Stream<NativeHeading> headings();
+
+  /// The Earth's magnetic field now. Null where the system has no model of it.
+  NativeMagneticField? magneticField(double latitude, double longitude);
+}

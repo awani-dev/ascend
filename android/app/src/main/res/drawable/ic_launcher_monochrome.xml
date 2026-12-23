@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One colour, which themed icons replace with the user's own. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M37.5,73L37.5,55.33C37.5,44.84 44.11,35.5 54,32C63.89,35.5 70.5,44.84 70.5,55.33L70.5,73"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.5" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45.5,75L62.5,75A8.5,8.5 0 0 0 45.5,75Z" />
+</vector>

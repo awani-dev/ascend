@@ -1,0 +1,126 @@
+import 'dart:async';
+
+import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/status_bar.dart';
+import 'package:ascend/core/theme.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:ascend/router.dart';
+import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+class AscendApp extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<AscendApp> createState() => _AscendAppState();
+}
+
+class _AscendAppState extends ConsumerState<AscendApp> {
+  late final AppLifecycleListener _lifecycle;
+  late final GoRouter _router = createRouter(
+    onboarded: () => ref.read(settingsProvider).onboarded,
+  );
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _onOpen);
+    _router.routerDelegate.addListener(_showStatusBar);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onOpen());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _router.routerDelegate.removeListener(_showStatusBar);
+    _router.dispose();
+    super.dispose();
+  }
+
+  /// A page that just opened has not been scrolled yet.
+  void _showStatusBar() => ref.read(statusBarProvider.notifier).show();
+
+  /// Every app open refills the notification window and checks for travel.
+  void _onOpen() {
+    _showStatusBar();
+    ref.read(replanProvider.notifier).request();
+    unawaited(_checkTravel());
+  }
+
+  Future<void> _checkTravel() async {
+    final settings = ref.read(settingsProvider);
+    final old = settings.place;
+    if (!settings.onboarded || old?.source != LocationSource.gps) return;
+    final services = ref.read(servicesProvider);
+    final found = await DetectPlace(services.locator, services.cities)();
+    final place = found.valueOrNull;
+    if (!mounted || place == null || !_hasMoved(old!, place)) return;
+    final controller = ref.read(settingsProvider.notifier);
+    if (settings.autoUpdateLocation) {
+      await controller.setPlace(place);
+      return;
+    }
+    final l10n = lookupAppLocalizations(Locale(settings.display.language.code));
+    _messenger.currentState?.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 10),
+        content: Text(
+          l10n.movedTo(place.nameFor(settings.display.language.code)),
+        ),
+        action: SnackBarAction(
+          label: l10n.update,
+          onPressed: () => unawaited(controller.setPlace(place)),
+        ),
+      ),
+    );
+  }
+
+  /// About 20 km, or any change of time zone.
+  static bool _hasMoved(Place a, Place b) =>
+      a.zoneId != b.zoneId ||
+      (a.point.latitude - b.point.latitude).abs() > 0.2 ||
+      (a.point.longitude - b.point.longitude).abs() > 0.2;
+
+  @override
+  Widget build(BuildContext context) {
+    final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
+    final language = ref.watch(
+      settingsProvider.select((s) => s.display.language),
+    );
+    return DynamicColorBuilder(
+      builder: (light, dark) => MaterialApp.router(
+        onGenerateTitle: (context) => context.l10n.appTitle,
+        debugShowCheckedModeBanner: false,
+        scaffoldMessengerKey: _messenger,
+        routerConfig: _router,
+        locale: Locale(language.code),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        builder: (_, child) => SteadyInsets(
+          child: MotionSpeed(percent: appearance.animationSpeed, child: child!),
+        ),
+        theme: AscendTheme.light(
+          appearance,
+          dynamic: light,
+          language: language,
+        ),
+        darkTheme: AscendTheme.dark(
+          appearance,
+          dynamic: dark,
+          language: language,
+        ),
+        themeMode: switch (appearance.themeMode) {
+          AppThemeMode.system => ThemeMode.system,
+          AppThemeMode.light => ThemeMode.light,
+          AppThemeMode.dark => ThemeMode.dark,
+        },
+      ),
+    );
+  }
+}

@@ -1,0 +1,1702 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'Ascend';
+
+  @override
+  String get navPrayers => '礼拜';
+
+  @override
+  String get navQuran => '古兰经';
+
+  @override
+  String get navAthkar => '记主词';
+
+  @override
+  String get navAlarms => '闹钟';
+
+  @override
+  String get navSettings => '设置';
+
+  @override
+  String get am => '上午';
+
+  @override
+  String get pm => '下午';
+
+  @override
+  String get fajr => '晨礼';
+
+  @override
+  String get sunrise => '日出';
+
+  @override
+  String get dhuhr => '晌礼';
+
+  @override
+  String get asr => '晡礼';
+
+  @override
+  String get maghrib => '昏礼';
+
+  @override
+  String get isha => '宵礼';
+
+  @override
+  String get midnight => '午夜';
+
+  @override
+  String get lastThird => '夜晚最后三分之一';
+
+  @override
+  String minutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 小时',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextLabel => '接下来：';
+
+  @override
+  String nextPrayerSpoken(String prayer, String duration, String time) {
+    return '$prayer还有$duration，时间 $time';
+  }
+
+  @override
+  String atTimeOf(String name) {
+    return '$name时';
+  }
+
+  @override
+  String beforeTime(String offset, String name) {
+    return '$name前$offset';
+  }
+
+  @override
+  String afterTime(String offset, String name) {
+    return '$name后$offset';
+  }
+
+  @override
+  String prayerNow(String prayer) {
+    return '$prayer时间到了';
+  }
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$year年$month$day日';
+  }
+
+  @override
+  String get hijriMonth1 => '穆哈兰姆月';
+
+  @override
+  String get hijriMonth2 => '色法尔月';
+
+  @override
+  String get hijriMonth3 => '赖比尔·敖外鲁月';
+
+  @override
+  String get hijriMonth4 => '赖比尔·阿色尼月';
+
+  @override
+  String get hijriMonth5 => '主马达·敖外鲁月';
+
+  @override
+  String get hijriMonth6 => '主马达·阿色尼月';
+
+  @override
+  String get hijriMonth7 => '赖哲卜月';
+
+  @override
+  String get hijriMonth8 => '舍尔邦月';
+
+  @override
+  String get hijriMonth9 => '莱麦丹月';
+
+  @override
+  String get hijriMonth10 => '闪瓦鲁月';
+
+  @override
+  String get hijriMonth11 => '都尔喀尔德月';
+
+  @override
+  String get hijriMonth12 => '都尔黑哲月';
+
+  @override
+  String get eventNewYear => '伊斯兰新年';
+
+  @override
+  String get eventAshura => '阿舒拉日';
+
+  @override
+  String get eventRamadan => '斋月开始';
+
+  @override
+  String get eventArafah => '阿拉法特日';
+
+  @override
+  String get eventEidFitr => '开斋节';
+
+  @override
+  String get eventEidAdha => '宰牲节';
+
+  @override
+  String get eventWhiteDay => '白日斋';
+
+  @override
+  String get today => '今天';
+
+  @override
+  String get day => '日';
+
+  @override
+  String get previousDay => '前一天';
+
+  @override
+  String get nextDay => '后一天';
+
+  @override
+  String get previousMonth => '上个月';
+
+  @override
+  String get nextMonth => '下个月';
+
+  @override
+  String get monthTable => '查看整月';
+
+  @override
+  String get calendar => '日历';
+
+  @override
+  String get chooseLocation => '选择位置';
+
+  @override
+  String get locationNeeded => '选择您的位置以查看礼拜时间。';
+
+  @override
+  String get timesUnavailable => '无法计算此地当天的礼拜时间。';
+
+  @override
+  String untilTime(String time) {
+    return '至 $time';
+  }
+
+  @override
+  String iqamaAt(String time) {
+    return '成拜 $time';
+  }
+
+  @override
+  String movedTo(String place) {
+    return '您似乎在$place。';
+  }
+
+  @override
+  String get update => '更新';
+
+  @override
+  String get qibla => '朝向';
+
+  @override
+  String degreesFromNorth(int degrees) {
+    return '从北方起 $degrees°';
+  }
+
+  @override
+  String get noCompass => '这部手机没有指南针。请使用从北方起的角度。';
+
+  @override
+  String get facingQibla => '您已面向克尔白。';
+
+  @override
+  String get compassHint => '请将手机放平，远离金属和磁铁。';
+
+  @override
+  String get newAlarm => '新闹钟';
+
+  @override
+  String get noAlarms => '围绕礼拜设置闹钟，例如晨礼前 30 分钟。它每天随礼拜时间变动。';
+
+  @override
+  String get alarmDeleted => '闹钟已删除';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get once => '一次';
+
+  @override
+  String get everyDay => '每天';
+
+  @override
+  String get ringsOnce => '未选择日期，因此只响一次。';
+
+  @override
+  String nextRings(String date, String time) {
+    return '接下来响铃：$date，$time';
+  }
+
+  @override
+  String get noNextRing => '选择位置后可查看响铃时间。';
+
+  @override
+  String get anchor => '依据';
+
+  @override
+  String get before => '之前';
+
+  @override
+  String get after => '之后';
+
+  @override
+  String get offset => '多久';
+
+  @override
+  String get repeat => '重复';
+
+  @override
+  String get label => '标签';
+
+  @override
+  String get vibrate => '振动';
+
+  @override
+  String get snooze => '稍后提醒';
+
+  @override
+  String get dismiss => '关闭';
+
+  @override
+  String get stop => '停止';
+
+  @override
+  String get snoozeLength => '稍后提醒时长';
+
+  @override
+  String get snoozeLimit => '可稍后提醒次数';
+
+  @override
+  String get challenge => '关闭方式';
+
+  @override
+  String get challengeNone => '点按按钮';
+
+  @override
+  String get challengeShake => '摇动手机';
+
+  @override
+  String get challengeMath => '解一道算术题';
+
+  @override
+  String get challengeAndroidOnly => 'iPhone 闹钟总会显示系统的停止按钮，因此此项仅适用于 Android。';
+
+  @override
+  String get shakeToDismiss => '摇动手机以关闭';
+
+  @override
+  String get solveToDismiss => '解出此题以关闭';
+
+  @override
+  String get missedAlarm => '错过的闹钟';
+
+  @override
+  String get openToUpdate => '打开 Ascend 以更新时间';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get choose => '选择';
+
+  @override
+  String get sound => '声音';
+
+  @override
+  String get soundChime => '钟声';
+
+  @override
+  String get soundSoft => '柔和';
+
+  @override
+  String get soundDawn => '黎明';
+
+  @override
+  String get pickAudio => '添加本机音频';
+
+  @override
+  String get iosSoundLimit => 'iPhone 播放的通知声音不超过 30 秒。';
+
+  @override
+  String increase(String label) {
+    return '增加$label';
+  }
+
+  @override
+  String decrease(String label) {
+    return '减少$label';
+  }
+
+  @override
+  String get morningAthkar => '早晨记主词';
+
+  @override
+  String get eveningAthkar => '傍晚记主词';
+
+  @override
+  String get athkarReminderBody => '点按打开 Ascend 诵读。';
+
+  @override
+  String get searchAthkar => '搜索记主词';
+
+  @override
+  String get allAthkar => '全部记主词';
+
+  @override
+  String get timeForThis => '现在正是时候';
+
+  @override
+  String get noResults => '没有结果';
+
+  @override
+  String get textSize => '文字大小';
+
+  @override
+  String get startAgain => '重新开始';
+
+  @override
+  String get progress => '进度';
+
+  @override
+  String get sessionDone => '已全部完成。愿真主接受。';
+
+  @override
+  String get countRepetition => '计一次';
+
+  @override
+  String get searchQuran => '搜索章节和经文';
+
+  @override
+  String get surahs => '章';
+
+  @override
+  String get juz => '卷';
+
+  @override
+  String get bookmarks => '书签';
+
+  @override
+  String get meccan => '麦加章';
+
+  @override
+  String get medinan => '麦地那章';
+
+  @override
+  String ayahCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 节',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String juzNumber(int number) {
+    return '第 $number 卷';
+  }
+
+  @override
+  String hizbNumber(int number) {
+    return '第 $number 希兹布';
+  }
+
+  @override
+  String pageNumber(int number) {
+    return '第 $number 页';
+  }
+
+  @override
+  String get noBookmarks => '阅读时点按经文即可添加书签。';
+
+  @override
+  String get addBookmark => '添加书签';
+
+  @override
+  String get removeBookmark => '移除书签';
+
+  @override
+  String get searchSettings => '搜索设置';
+
+  @override
+  String get location => '位置';
+
+  @override
+  String get useGps => '使用我的位置';
+
+  @override
+  String get locating => '正在查找您的位置…';
+
+  @override
+  String get searchCity => '搜索城市';
+
+  @override
+  String get coordinates => '坐标';
+
+  @override
+  String get enterCoordinates => '输入坐标';
+
+  @override
+  String get useCoordinates => '使用这些坐标';
+
+  @override
+  String get latitude => '纬度';
+
+  @override
+  String get longitude => '经度';
+
+  @override
+  String get timeZone => '时区';
+
+  @override
+  String get invalidCoordinates => '纬度须在 −90 至 90 之间，经度须在 −180 至 180 之间。';
+
+  @override
+  String get locationDenied => 'Ascend 没有位置权限。请搜索您的城市，或在设置中允许访问。';
+
+  @override
+  String get locationOff => '这部手机的定位已关闭。请打开定位或搜索您的城市。';
+
+  @override
+  String get locationFailed => '找不到您的位置。请到室外再试，或搜索您的城市。';
+
+  @override
+  String get openSettings => '打开设置';
+
+  @override
+  String get autoUpdateLocation => '旅行时更新';
+
+  @override
+  String get autoUpdateLocationHint => '关闭时，Ascend 会先询问再更改您的位置。';
+
+  @override
+  String get checkMethod => '您已到另一个国家。请在设置中检查计算方法。';
+
+  @override
+  String get calculation => '计算';
+
+  @override
+  String get method => '方法';
+
+  @override
+  String get madhab => '晡礼时间';
+
+  @override
+  String get madhabShafi => '标准（沙斐仪、马立克、罕百里）';
+
+  @override
+  String get madhabHanafi => '哈乃斐（较晚）';
+
+  @override
+  String get highLatitude => '高纬度';
+
+  @override
+  String get automatic => '自动';
+
+  @override
+  String get middleOfNight => '夜晚一半';
+
+  @override
+  String get seventhOfNight => '夜晚七分之一';
+
+  @override
+  String get twilightAngle => '暮光角度';
+
+  @override
+  String get useSuggested => '恢复本地区建议值';
+
+  @override
+  String get adjustments => '调整时间（分钟）';
+
+  @override
+  String get iqama => '成拜';
+
+  @override
+  String get iqamaHint => '显示您清真寺的成拜时间，从宣礼算起。';
+
+  @override
+  String get off => '关闭';
+
+  @override
+  String get display => '语言与显示';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get use24Hour => '24 小时制';
+
+  @override
+  String get arabicDigits => '阿拉伯-印度数字';
+
+  @override
+  String get firstWeekday => '每周第一天';
+
+  @override
+  String get appearance => '外观';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themeSystem => '跟随手机';
+
+  @override
+  String get themeLight => '浅色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get pureBlack => '纯黑（OLED）';
+
+  @override
+  String get pureBlackHint => '深色模式下关闭像素。';
+
+  @override
+  String get dynamicColor => '壁纸颜色';
+
+  @override
+  String get dynamicColorHint => '适用于 Android 12 及更高版本。';
+
+  @override
+  String get accentColor => '强调色';
+
+  @override
+  String get notifications => '通知';
+
+  @override
+  String get allowReminders => '礼拜提醒';
+
+  @override
+  String get persistentNotification => '常驻倒计时';
+
+  @override
+  String get persistentAndroidHint => '一条安静的通知，始终显示下一次礼拜。此项开启时，划掉后会再次出现。';
+
+  @override
+  String get persistentIosHint =>
+      'iPhone 不允许常驻通知，Ascend 改用实时活动。iOS 约 8 小时后会结束它，打开 Ascend 后会恢复。小组件始终保持最新。';
+
+  @override
+  String get showPersistent => '显示倒计时';
+
+  @override
+  String get showLiveActivity => '显示实时活动';
+
+  @override
+  String get showAllPrayers => '展开时显示全部礼拜';
+
+  @override
+  String get showOnLockScreen => '在锁定屏幕上显示';
+
+  @override
+  String get reminders => '提醒';
+
+  @override
+  String get defaultForAll => '所有礼拜的默认设置';
+
+  @override
+  String get usesDefault => '与默认相同';
+
+  @override
+  String get useDefault => '使用默认设置';
+
+  @override
+  String get enabled => '提醒我';
+
+  @override
+  String get atTime => '礼拜时间到时';
+
+  @override
+  String get delivery => '提醒方式';
+
+  @override
+  String get deliverySilent => '静音';
+
+  @override
+  String get deliveryStandard => '声音';
+
+  @override
+  String get deliveryAdhan => '完整宣礼';
+
+  @override
+  String get adhanPlaceholderHint => 'Ascend 没有宣礼录音，会播放替代音。请在“声音”中添加您自己的录音。';
+
+  @override
+  String get quietHours => '安静时段';
+
+  @override
+  String get quietHoursHint => '提醒会静音送达。闹钟始终会响。';
+
+  @override
+  String get from => '从';
+
+  @override
+  String get to => '到';
+
+  @override
+  String get silenceAdhan => '宣礼静音';
+
+  @override
+  String get silenceAdhanHint => '完整宣礼提醒静音送达。';
+
+  @override
+  String get alarmDefaultsHint => '用于新闹钟。在 Android 上，音量适用于所有闹钟。';
+
+  @override
+  String get volumeRamp => '音量渐强时长';
+
+  @override
+  String get morningEnds => '早晨结束于';
+
+  @override
+  String get eveningStarts => '傍晚开始于';
+
+  @override
+  String get eveningEnds => '傍晚结束于';
+
+  @override
+  String reminderAfter(String prayer) {
+    return '$prayer后提醒我';
+  }
+
+  @override
+  String get counter => '计数器';
+
+  @override
+  String get haptics => '计数时振动';
+
+  @override
+  String get dailyReset => '每天重新开始';
+
+  @override
+  String get dailyResetHint => '早晨计数在晨礼时清零，傍晚计数在傍晚开始时清零。';
+
+  @override
+  String get font => '字体';
+
+  @override
+  String get keepAwake => '阅读时保持屏幕常亮';
+
+  @override
+  String get resumeReading => '记住阅读位置';
+
+  @override
+  String get resumeReadingHint => '显示一个按钮，可返回您上次阅读的经文。';
+
+  @override
+  String get hijriCalendar => '伊斯兰历';
+
+  @override
+  String get maghribRule => '伊斯兰历的一天从昏礼开始，日期在那时更换。';
+
+  @override
+  String get calendarSystem => '日历';
+
+  @override
+  String get ummAlQura => '乌姆古拉历';
+
+  @override
+  String get tabular => '表格历（计算）';
+
+  @override
+  String get dayAdjustment => '调整天数';
+
+  @override
+  String get dayAdjustmentHint => '如果您所在地的月份从另一天开始，请使用此项。';
+
+  @override
+  String get reliability => '后台与可靠性';
+
+  @override
+  String get reliabilityAndroid =>
+      '提醒和闹钟使用 Android 的精确闹钟，重启后会恢复。如果不允许以下各项，有些手机会停止它们。';
+
+  @override
+  String get reliabilityIos =>
+      'iPhone 最多保留 64 条待发通知。打开 Ascend 或 iOS 允许后台刷新时会补充，因此请每隔几天打开一次。';
+
+  @override
+  String get permissions => '权限';
+
+  @override
+  String get permissionNotifications => '通知';
+
+  @override
+  String get permissionNotificationsWhy => '提醒和倒计时需要此权限。';
+
+  @override
+  String get permissionExact => '精确闹钟';
+
+  @override
+  String get permissionExactWhy => '让提醒准时到达。';
+
+  @override
+  String get permissionFullScreen => '全屏闹钟';
+
+  @override
+  String get permissionFullScreenWhy => '在锁定屏幕上方显示正在响铃的闹钟。';
+
+  @override
+  String get permissionSystemAlarms => '系统闹钟';
+
+  @override
+  String get permissionSystemAlarmsWhy =>
+      '在 iOS 26 及更高版本上，静音模式下闹钟也会响。较早版本会发送重复提醒。';
+
+  @override
+  String get battery => '不受限制的电池使用';
+
+  @override
+  String get batteryWhy => '防止手机为省电而延迟提醒。';
+
+  @override
+  String get backgroundRefresh => '后台刷新';
+
+  @override
+  String get backgroundRefreshWhy => '让 iOS 补充后续提醒。';
+
+  @override
+  String makerSettings(String maker) {
+    return '$maker 后台设置';
+  }
+
+  @override
+  String get makerSettingsWhy => '这部手机可能会停止后台应用。请允许 Ascend 自行启动。';
+
+  @override
+  String get allow => '允许';
+
+  @override
+  String get allowed => '已允许';
+
+  @override
+  String get open => '打开';
+
+  @override
+  String get rescheduleNow => '立即重新安排全部';
+
+  @override
+  String rescheduled(int reminders, int alarms) {
+    return '已安排 $reminders 个提醒和 $alarms 个闹钟';
+  }
+
+  @override
+  String get diagnostics => '接下来的安排';
+
+  @override
+  String scheduledCount(int count) {
+    return '系统已登记 $count 个';
+  }
+
+  @override
+  String muteOn(String prayer, String day) {
+    return '将$prayer静音：$day';
+  }
+
+  @override
+  String unmuteOn(String prayer, String day) {
+    return '取消$prayer静音：$day';
+  }
+
+  @override
+  String mutedOn(String prayer, String day) {
+    return '$prayer提醒已关闭：$day';
+  }
+
+  @override
+  String unmutedOn(String prayer, String day) {
+    return '$prayer提醒已开启：$day';
+  }
+
+  @override
+  String get fastingToday => '今天封斋吗？';
+
+  @override
+  String get yes => '是';
+
+  @override
+  String get no => '否';
+
+  @override
+  String get fasting => '封斋中';
+
+  @override
+  String get notFasting => '未封斋';
+
+  @override
+  String get changeAnswer => '更改回答';
+
+  @override
+  String get northShort => '北';
+
+  @override
+  String get preview => '预览';
+
+  @override
+  String get notificationTextHint => '通知文字大小跟随手机的显示字号。';
+
+  @override
+  String get notificationIcon => '通知图标';
+
+  @override
+  String get iconMoon => '今晚的月亮';
+
+  @override
+  String get iconPrayer => '下一次礼拜';
+
+  @override
+  String get iconArch => 'Ascend 拱门';
+
+  @override
+  String get notificationColor => '通知颜色';
+
+  @override
+  String get iftarCountdown => '开斋倒计时';
+
+  @override
+  String get iftarCountdownHint => '在您封斋的日子，从晨礼到昏礼。';
+
+  @override
+  String get showMoon => '日期旁的月亮';
+
+  @override
+  String get reminderLook => '提醒显示的内容';
+
+  @override
+  String get reminderCountdownHint => '提前提醒中，距礼拜的剩余时间。';
+
+  @override
+  String get popUp => '在屏幕上弹出';
+
+  @override
+  String get popUpHint => '关闭时，提醒直接进入通知栏。完整宣礼和闹钟始终会弹出，以便您停止。';
+
+  @override
+  String get removeAfter => '多久后移除';
+
+  @override
+  String get keepUntilDismissed => '直到划掉';
+
+  @override
+  String get colorAmber => '琥珀色';
+
+  @override
+  String get colorNeutral => '中性色';
+
+  @override
+  String get tryNotification => '试发一条通知';
+
+  @override
+  String get notificationsBlocked => 'Ascend 的通知已关闭。请在手机设置中开启。';
+
+  @override
+  String get phoneNotificationSettings => '手机通知设置';
+
+  @override
+  String get phoneNotificationSettingsHint => '分别开启或关闭每类通知。';
+
+  @override
+  String get shownDetails => '显示';
+
+  @override
+  String get showHijriDate => '伊斯兰历日期';
+
+  @override
+  String get showCity => '城市';
+
+  @override
+  String get showSunrise => '列表中包含日出';
+
+  @override
+  String get showCountdown => '倒计时';
+
+  @override
+  String get showPrayerList => '所有礼拜时间';
+
+  @override
+  String get showPrayerListHint => '需要较宽的小组件，约 4 列。';
+
+  @override
+  String get homeWidget => '主屏幕小组件';
+
+  @override
+  String get addWidget => '添加到主屏幕';
+
+  @override
+  String get addWidgetFailed => '您的主屏幕无法从这里添加。请长按主屏幕并选择“小组件”。';
+
+  @override
+  String get background => '背景';
+
+  @override
+  String get opacity => '背景不透明度';
+
+  @override
+  String get askOnHome => '在首页询问';
+
+  @override
+  String get askOnHomeHint => '显示问题以及到昏礼的倒计时。';
+
+  @override
+  String get fastingRemindersHint => '在您回答“是”的日子会有开斋提醒；斋月中未回答也会有。安静时段内同样静音。';
+
+  @override
+  String get suhoorReminder => '封斋饭结束前';
+
+  @override
+  String get iftarReminder => '开斋前';
+
+  @override
+  String get iftarNowReminder => '开斋时';
+
+  @override
+  String get fastingDays => '我通常封斋的日子';
+
+  @override
+  String get fastingDaysHint => '封斋饭提醒会在这些日子送达，但节日和晒肉日除外。';
+
+  @override
+  String get fastMondayThursday => '周一和周四';
+
+  @override
+  String get fastWhiteDays => '白日斋';
+
+  @override
+  String get suhoor => '封斋饭';
+
+  @override
+  String get iftar => '开斋';
+
+  @override
+  String suhoorEndsIn(String time) {
+    return '封斋饭还有 $time 结束';
+  }
+
+  @override
+  String iftarIn(String time) {
+    return '距开斋 $time';
+  }
+
+  @override
+  String get breakFast => '可以开斋了';
+
+  @override
+  String get remindersOff => '礼拜提醒已关闭，因此这些提醒也不会送达。';
+
+  @override
+  String fastingCountdown(String time) {
+    return '距昏礼 $time';
+  }
+
+  @override
+  String get fastCompleted => '斋戒完成';
+
+  @override
+  String get nextHolidays => '接下来的节日';
+
+  @override
+  String get holidaysHint => '日期由计算得出。当地见月可能使其相差一两天。';
+
+  @override
+  String inDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天后',
+      one: '明天',
+      zero: '今天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countdownMoves => '倒计时转到下一次礼拜的时间';
+
+  @override
+  String get nothingScheduled => '没有安排。';
+
+  @override
+  String get data => '您的数据';
+
+  @override
+  String get exportSettings => '备份';
+
+  @override
+  String get exportHint => '将设置、位置、闹钟、书签、阅读进度和计数保存为一个文件。不包含您添加的声音。';
+
+  @override
+  String get exported => '备份已保存';
+
+  @override
+  String get importSettings => '恢复备份';
+
+  @override
+  String get imported => '备份已恢复';
+
+  @override
+  String get importFailed => '该文件不是 Ascend 备份。';
+
+  @override
+  String get resetSettings => '重置设置';
+
+  @override
+  String get resetHint => '恢复为默认值。位置、语言、闹钟和书签会保留。';
+
+  @override
+  String get about => '关于';
+
+  @override
+  String get version => '版本';
+
+  @override
+  String get licenses => '许可';
+
+  @override
+  String get credits => '致谢';
+
+  @override
+  String get offlinePromise => 'Ascend 完全在您的手机上运行，从不连接互联网。';
+
+  @override
+  String get welcome => '欢迎使用 Ascend';
+
+  @override
+  String get whereAreYou => '您在哪里？';
+
+  @override
+  String get locationReason => '礼拜时间取决于您的位置。位置信息只保留在这部手机上。';
+
+  @override
+  String get howCalculated => '如何计算时间？';
+
+  @override
+  String get methodReason => '这是您所在地区的常用方法。请与您的清真寺核对，必要时更改。';
+
+  @override
+  String get stayOnTime => '准时提醒';
+
+  @override
+  String get permissionsReason => '请允许以下各项，以免提醒和闹钟延迟。以后可在设置中更改。';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get continueLabel => '继续';
+
+  @override
+  String get start => '开始';
+
+  @override
+  String get channelReminders => '礼拜提醒';
+
+  @override
+  String get channelSilent => '静音提醒';
+
+  @override
+  String get channelAdhan => '完整宣礼';
+
+  @override
+  String get repeatWeekly => '每周';
+
+  @override
+  String get repeatInterval => '每隔几天';
+
+  @override
+  String get repeatMonthly => '每月';
+
+  @override
+  String get repeatDates => '选定日期';
+
+  @override
+  String everyNWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '每 $count 周',
+      one: '每周',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyNDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '每 $count 天',
+      one: '每天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get howOften => '频率';
+
+  @override
+  String get startingOn => '开始于';
+
+  @override
+  String monthlyOn(String days) {
+    return '每月：$days';
+  }
+
+  @override
+  String hijriMonthlyOn(String days) {
+    return '每个伊斯兰历月：$days';
+  }
+
+  @override
+  String get hijriMonths => '使用伊斯兰历月份';
+
+  @override
+  String get monthDayHint => '没有所选日期的月份会跳过。';
+
+  @override
+  String get addDate => '添加日期';
+
+  @override
+  String get removeDate => '移除此日期';
+
+  @override
+  String datesChosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个日期',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get differentTimes => '每天使用不同时间';
+
+  @override
+  String get noUpcoming => '没有即将到来的日期。请至少选择一天。';
+
+  @override
+  String get clockTime => '时钟时间';
+
+  @override
+  String get ringAt => '响铃时间';
+
+  @override
+  String get duha => '上午拜';
+
+  @override
+  String get fajrEnded => '晨礼时间已结束';
+
+  @override
+  String get otherTimes => '其他时间';
+
+  @override
+  String get duhaHint => '上午拜约在日出后 15 分钟开始，约在太阳过中天前 10 分钟结束。';
+
+  @override
+  String get monochrome => '单色';
+
+  @override
+  String get tasbeeh => '赞念';
+
+  @override
+  String get tasbeehHint => '计数记主词，并附出处';
+
+  @override
+  String get afterPrayer => '礼拜后';
+
+  @override
+  String get beforeSleep => '睡前';
+
+  @override
+  String get goal => '我的目标';
+
+  @override
+  String get noGoal => '无目标';
+
+  @override
+  String get noNarratedCount => '没有传述规定次数，因此目标由您自己选择。';
+
+  @override
+  String roundsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已完成 $count 轮',
+      zero: '尚未完成一轮',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayCount(String count) {
+    return '今天：$count';
+  }
+
+  @override
+  String get undoCount => '撤销一次';
+
+  @override
+  String get moon => '月亮';
+
+  @override
+  String get moonNew => '新月';
+
+  @override
+  String get moonWaxingCrescent => '蛾眉月';
+
+  @override
+  String get moonFirstQuarter => '上弦月';
+
+  @override
+  String get moonWaxingGibbous => '盈凸月';
+
+  @override
+  String get moonFull => '满月';
+
+  @override
+  String get moonWaningGibbous => '亏凸月';
+
+  @override
+  String get moonLastQuarter => '下弦月';
+
+  @override
+  String get moonWaningCrescent => '残月';
+
+  @override
+  String moonLit(String percent) {
+    return '照亮 $percent';
+  }
+
+  @override
+  String get nextPhases => '接下来的月相';
+
+  @override
+  String get moonHint => '按您的时区计算。伊斯兰历月份从见到新月牙开始，比天文新月晚一天或更久，因此日期略有不同。';
+
+  @override
+  String get chooseDhikr => '选择其他记主词';
+
+  @override
+  String get hapticStrength => '振动强度';
+
+  @override
+  String get hapticMilestones => '仅在完成时';
+
+  @override
+  String get hapticMilestonesHint => '在一句或一轮结束时振动，而不是每次计数都振动。';
+
+  @override
+  String get hapticHint => '静音模式下不会振动。';
+
+  @override
+  String get hapticUnsupported => '此设备无法振动。';
+
+  @override
+  String resetToDefault(String label) {
+    return '重置$label';
+  }
+
+  @override
+  String get motionAndProgress => '动画与进度';
+
+  @override
+  String get animationSpeed => '动画速度';
+
+  @override
+  String get progressThickness => '进度条粗细';
+
+  @override
+  String get tapToTry => '点按数字试试';
+
+  @override
+  String get alarmVolume => '闹钟音量';
+
+  @override
+  String get adhanVolume => '宣礼音量';
+
+  @override
+  String get volumeHint => '手机音量的一个比例，手机音量仍然有效。';
+
+  @override
+  String get listen => '试听';
+
+  @override
+  String get custom => '自定义';
+
+  @override
+  String numberRange(String min, String max) {
+    return '$min 至 $max';
+  }
+
+  @override
+  String get arabicFont => '阿拉伯文字体';
+
+  @override
+  String get interfaceFont => '应用字体';
+
+  @override
+  String get phoneFont => '手机字体';
+
+  @override
+  String get defaultLabel => '默认';
+
+  @override
+  String get fontSample => '最美的言语是记念真主。';
+
+  @override
+  String get interfaceFontHint => '用于菜单和译文。页面标题保留自己的字体。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。';
+
+  @override
+  String get quranFontHint => '仅列出包含奥斯曼体全部符号的字体。';
+
+  @override
+  String get minutesUnit => '分钟';
+
+  @override
+  String get hapticFollow => '跟随手机的触感振动';
+
+  @override
+  String get hapticFollowHint => '如果手机设置中关闭了触感振动，计数时也不会振动。';
+
+  @override
+  String get deliveryVibrate => '仅振动';
+
+  @override
+  String get vibration => '振动';
+
+  @override
+  String get vibrationBrief => '短';
+
+  @override
+  String get vibrationNormal => '标准';
+
+  @override
+  String get vibrationLong => '长';
+
+  @override
+  String get vibrationPulsing => '脉冲';
+
+  @override
+  String get dnd => '礼拜时勿扰';
+
+  @override
+  String get dndSwitch => '礼拜时让手机静音';
+
+  @override
+  String get dndHint => '每次礼拜时开启勿扰，之后关闭。如果是您自己开启的，则保持开启。';
+
+  @override
+  String get dndPrayers => '礼拜';
+
+  @override
+  String get dndTimes => '时间';
+
+  @override
+  String get dndStart => '宣礼后多久开始';
+
+  @override
+  String get dndLength => '持续';
+
+  @override
+  String get dndFriday => '主麻拜持续';
+
+  @override
+  String get dndTimesHint => '如果设置了成拜时间，则从成拜开始。周五从晌礼开始。';
+
+  @override
+  String get dndAllows => '仍可打扰的内容';
+
+  @override
+  String get dndPriority => '手机允许的内容';
+
+  @override
+  String get dndAlarmsOnly => '仅闹钟';
+
+  @override
+  String get dndAllowsHint => '请在手机的勿扰设置中选择联系人和应用。此期间 Ascend 的提醒保持静音。';
+
+  @override
+  String get permissionDnd => '勿扰权限';
+
+  @override
+  String get permissionDndWhy => '让 Ascend 开启和关闭勿扰。';
+
+  @override
+  String get dndTurnsOn => '勿扰开启';
+
+  @override
+  String get dndTurnsOff => '勿扰关闭';
+
+  @override
+  String get readingLayout => '版式';
+
+  @override
+  String get layoutFlowing => '连续文本';
+
+  @override
+  String get pageColor => '页面颜色';
+
+  @override
+  String get pageApp => '跟随应用';
+
+  @override
+  String get pageSepia => '复古棕';
+
+  @override
+  String get pageNight => '暖色深色';
+
+  @override
+  String get goTo => '前往';
+
+  @override
+  String get page => '页';
+
+  @override
+  String get textAndPage => '文字与页面';
+
+  @override
+  String get copyVerse => '复制经文';
+
+  @override
+  String get copied => '已复制';
+
+  @override
+  String get startReading => '开始阅读';
+
+  @override
+  String quartersOf(String juz) {
+    return '$juz的四分段';
+  }
+
+  @override
+  String get bookmarkRemoved => '书签已移除';
+
+  @override
+  String get accuracyHigh => '精度高';
+
+  @override
+  String get accuracyMedium => '精度中等';
+
+  @override
+  String get accuracyLow => '精度低';
+
+  @override
+  String get accuracyUnknown => '这部手机不报告精度';
+
+  @override
+  String accuracyWithin(String degrees) {
+    return '误差约 $degrees° 以内';
+  }
+
+  @override
+  String get calibrateHint => '请拿着手机画几次“8”字，直到精度提高。';
+
+  @override
+  String get magnetNearby => '附近有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。';
+
+  @override
+  String get compassUnreliable => '暂时不要依赖指南针。';
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ringsIn(String duration) {
+    return '$duration后响铃';
+  }
+
+  @override
+  String get vibrateOnlyHint => '提醒以振动代替声音或宣礼。闹钟仍会响铃。';
+
+  @override
+  String get layoutVerses => '经文列表';
+
+  @override
+  String get layoutAyah => '逐节阅读';
+
+  @override
+  String get dailyGoal => '每日目标';
+
+  @override
+  String get dailyGoalHint => '在一节经文上稍作停留即计入，每天一次。只有您能看到。';
+
+  @override
+  String versesToday(String count, String goal) {
+    return '今天 $count/$goal 节';
+  }
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续 $count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startStreak => '完成今天的目标，开始连续记录';
+
+  @override
+  String get goalReached => '今天的目标已完成';
+
+  @override
+  String surahFinished(String surah) {
+    return '$surah已读完';
+  }
+
+  @override
+  String get quranFinished => '您已读完整部古兰经';
+
+  @override
+  String get quranFinishedDetail => '下一遍阅读现在开始。';
+
+  @override
+  String wholeQuran(String count, String total) {
+    return '整部古兰经：$count/$total 节';
+  }
+
+  @override
+  String get turnPhone => '转动身体，直到克尔白进入框内。';
+
+  @override
+  String get toYourRight => '向右转';
+
+  @override
+  String get toYourLeft => '向左转';
+
+  @override
+  String get backToTop => '返回顶部';
+
+  @override
+  String get backToSurahStart => '返回本章开头';
+
+  @override
+  String get returnToVerse => '返回';
+
+  @override
+  String get gregorian => '公历';
+
+  @override
+  String get yourReading => '您的阅读';
+
+  @override
+  String get lastSevenDays => '最近 7 天';
+
+  @override
+  String get hijri => '伊斯兰历';
+
+  @override
+  String get monthTitle => '本月时间';
+
+  @override
+  String get importHint => '将替换这部手机上的设置、闹钟、书签和进度。';
+
+  @override
+  String get prayerTimes => '礼拜时间';
+
+  @override
+  String get saveAthkar => '收藏';
+
+  @override
+  String get saved => '已收藏';
+
+  @override
+  String get share => '分享';
+
+  @override
+  String get suggestions => '建议';
+
+  @override
+  String get topicDaily => '日常生活';
+
+  @override
+  String get topicFood => '饮食与斋戒';
+
+  @override
+  String get topicHajj => '朝觐与宰牲';
+
+  @override
+  String get topicHardship => '忧虑与护佑';
+
+  @override
+  String get topicIllness => '疾病与死亡';
+
+  @override
+  String get topicPeople => '待人与聚会';
+
+  @override
+  String get topicPraise => '求恕与赞美';
+
+  @override
+  String get topicPrayer => '礼拜与清真寺';
+
+  @override
+  String get topicSleep => '睡眠与醒来';
+
+  @override
+  String get topicTravel => '旅行';
+
+  @override
+  String get topicWeather => '天气与新月';
+
+  @override
+  String get unsaveAthkar => '取消收藏';
+}

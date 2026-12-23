@@ -1,0 +1,50 @@
+{
+  "about": "Texts left out of the app, and parts trimmed from others. The rule: keep what is in al-Bukhari or Muslim, or what the source note grades sahih or hasan without a known dispute; leave out what hadith scholars dispute or call weak, and words that are not narrated from the Prophet or his Companions. Ids are seen/<order> and <chapter>/<id>.",
+  "remove": {
+    "seen/1": "An opening formula, not a narrated morning or evening dhikr.",
+    "seen/12": "Allahumma inni asbahtu ushhiduka. Hasan to Ibn Baz, weak to al-Albani.",
+    "seen/13": "Evening form of seen/12.",
+    "seen/14": "Allahumma ma asbaha bi min ni'mah. Hasan to Ibn Baz, weak to al-Albani.",
+    "seen/15": "Evening form of seen/14.",
+    "seen/17": "Hasbiyallah seven times. Raised form weak; the other stops at Abu al-Darda.",
+    "seen/21": "Raditu billahi rabban three times, morning and evening. Hasan to Ibn Baz, weak to al-Albani (al-Da'ifah 5020). The words themselves are in Muslim 386 with the adhan, and stay there.",
+    "seen/23": "Asbahna wa asbahal-mulku lillahi rabbil-alamin. Hasan to al-Arna'ut, disputed by others.",
+    "seen/24": "Evening form of seen/23.",
+    "seen/29": "Salawat ten times, morning and evening. The source note itself cites al-Da'ifah 5788. Salawat without a fixed number is in the tasbeeh list.",
+    "11/18": "Entering the home. The chain is disputed. Muslim 2018 establishes mentioning Allah on entering, without this wording.",
+    "48/165": "Congratulation on a birth. Words of al-Hasan al-Basri.",
+    "57/181": "Funeral of a child. Words of al-Hasan al-Basri.",
+    "69/197": "Before breaking the fast. Words of a Companion with a disputed chain.",
+    "99/229": "Entering the market. Hasan to al-Albani, rejected by earlier critics."
+  },
+  "trim": {
+    "15/25": {
+      "why": "The bracketed ending is al-Bayhaqi's addition and is not in al-Bukhari.",
+      "arUntil": ", [",
+      "enUntil": ", verily",
+      "sourceUntil": "، وما بين المعقوفين",
+      "sourceEnUntil": ", Al-Bayhaqi"
+    },
+    "29/124": {
+      "why": "The number three in this narration is disputed; the words are not.",
+      "enCut": " (Three times)",
+      "repeat": 1
+    },
+    "57/180": {
+      "why": "What follows the first sentence is the wording of jurists.",
+      "arUntil": ", وإن قال",
+      "enUntil": "(1)"
+    },
+    "58/182": {
+      "why": "What follows is the wording of jurists.",
+      "arUntil": ", وَإِنْ قَالَ",
+      "enUntil": "(1)",
+      "sourceUntil": "\nالأذكار"
+    },
+    "68/195": {
+      "why": "This phrase is only in al-Darimi's wording.",
+      "arCut": ", وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى",
+      "enCut": ", and in harmony with what our Lord loves and what pleases Him"
+    }
+  }
+}

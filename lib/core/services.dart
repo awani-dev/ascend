@@ -1,0 +1,151 @@
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/data/tz_zone_service.dart';
+import 'package:ascend/core/data/user_backup.dart';
+import 'package:ascend/core/data/user_repositories.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/hijri/data/umm_al_qura_calendar.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/location/data/location_data.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/platform/device_platform.dart';
+import 'package:ascend/platform/native_scheduler.dart';
+import 'package:ascend_native/ascend_native.dart' show AscendHostApi;
+import 'package:flutter/widgets.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Composition root: the only place that knows concrete implementations.
+/// The UI isolate and the background isolate both build one.
+final class AppServices {
+  new({
+    required this.clock,
+    required this.zones,
+    required this.calculator,
+    required this.settings,
+    required this.alarms,
+    required this.athkar,
+    required this.tasbeeh,
+    required this.quran,
+    required this.fasting,
+    required this.cities,
+    required this.locator,
+    required this.device,
+    required this.files,
+    required this.backup,
+    required this.scheduler,
+  }) {
+    reschedule = RescheduleEverything(
+      settings: settings,
+      alarms: alarms,
+      fasting: fasting,
+      scheduleFor: scheduleFor,
+      planner: plannerFor,
+      scheduler: scheduler,
+      clock: clock,
+      limits: device.isAndroid
+          ? PlatformPlanLimits.android
+          : PlatformPlanLimits.ios,
+    );
+  }
+
+  static Future<AppServices> create() async {
+    final directory = await getApplicationSupportDirectory();
+    await initializeDateFormatting();
+    final assets = AssetDatabases(Directory(p.join(directory.path, 'assets')));
+    final user = openUserDatabase(p.join(directory.path, 'ascend.db'));
+    final zones = TzZoneService();
+    final host = AscendHostApi();
+    final files = UserFiles(directory);
+    return AppServices(
+      clock: const SystemClock(),
+      zones: zones,
+      calculator: const AdhanDartCalculator(),
+      settings: PreferencesSettingsRepository(SharedPreferencesAsync()),
+      alarms: SqliteAlarmRepository(user),
+      athkar: SqliteAthkarRepository(assets, user),
+      tasbeeh: SqliteTasbeehRepository(user),
+      quran: SqliteQuranRepository(assets, user),
+      fasting: SqliteFastingRepository(user),
+      cities: SqliteCityRepository(assets),
+      locator: GeolocatorDeviceLocator(zones),
+      device: NativeDevicePlatform(host),
+      files: files,
+      backup: UserBackup(user),
+      scheduler: NativeReminderScheduler(
+        host: host,
+        zones: zones,
+        customSoundPath: files.soundPath,
+      ),
+    );
+  }
+
+  final Clock clock;
+  final ZoneService zones;
+  final PrayerTimesCalculator calculator;
+  final SettingsRepository settings;
+  final AlarmRepository alarms;
+  final AthkarRepository athkar;
+  final TasbeehRepository tasbeeh;
+  final QuranRepository quran;
+  final FastingRepository fasting;
+  final CityRepository cities;
+  final DeviceLocator locator;
+  final DevicePlatform device;
+  final UserFiles files;
+  final UserBackup backup;
+  final ReminderScheduler scheduler;
+  late final RescheduleEverything reschedule;
+
+  PrayerSchedule scheduleFor(Place place, AppSettings settings) =>
+      PrayerSchedule(
+        calculator: calculator,
+        place: place,
+        settings: settings.calculation,
+        zones: zones,
+      );
+
+  EffectiveHijriDate hijriFor(AppSettings settings) =>
+      EffectiveHijriDate(hijriCalendarFor(settings.hijri.system));
+
+  BuildSchedulePlan plannerFor(AppSettings settings) => BuildSchedulePlan(
+    reminders: ReminderPlanner(zones),
+    hijri: hijriFor(settings),
+  );
+}
+
+/// Entry point run by WorkManager and BGTaskScheduler. It only re-plans; the
+/// system alarms it registers are what fire.
+@pragma('vm:entry-point')
+Future<void> backgroundReplan() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  final device = NativeDevicePlatform(AscendHostApi());
+  var success = false;
+  try {
+    final services = await AppServices.create();
+    await services.reschedule();
+    success = true;
+  } finally {
+    await device.backgroundFinished(success: success);
+  }
+}
+
+/// Handle that lets native code start [backgroundReplan] without the UI.
+int? backgroundReplanHandle() =>
+    PluginUtilities.getCallbackHandle(backgroundReplan)?.toRawHandle();

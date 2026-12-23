@@ -1,0 +1,186 @@
+import 'dart:async';
+
+import 'package:ascend/core/format.dart';
+import 'package:ascend/core/services.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Overridden in `main` and in tests.
+final servicesProvider = Provider<AppServices>(
+  (ref) => throw StateError('servicesProvider must be overridden'),
+);
+
+/// Settings read before the first frame, so the theme never flashes.
+final initialSettingsProvider = Provider<AppSettings>(
+  (ref) => const AppSettings(),
+);
+
+final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
+  SettingsController.new,
+);
+
+/// Single path for changing settings: update, persist, re-plan.
+final class SettingsController extends Notifier<AppSettings> {
+  @override
+  AppSettings build() => ref.watch(initialSettingsProvider);
+
+  Future<void> change(AppSettings Function(AppSettings current) edit) async {
+    state = edit(state);
+    await ref.read(servicesProvider).settings.save(state);
+    ref.read(replanProvider.notifier).request();
+  }
+
+  /// Changes the place, and the method too when entering a new country.
+  Future<void> setPlace(Place place, {bool suggestMethod = false}) => change(
+    (s) => s.copyWith(
+      place: place,
+      calculation: suggestMethod
+          ? CalculationSettings.suggestedFor(place.countryCode)
+          : null,
+    ),
+  );
+}
+
+final replanProvider = NotifierProvider<ReplanController, ReplanReport?>(
+  ReplanController.new,
+);
+
+/// Runs [RescheduleEverything], merging bursts of requests into one.
+final class ReplanController extends Notifier<ReplanReport?> {
+  static const _debounce = Duration(milliseconds: 400);
+  Timer? _timer;
+
+  @override
+  ReplanReport? build() {
+    ref.onDispose(() => _timer?.cancel());
+    return null;
+  }
+
+  void request() {
+    _timer?.cancel();
+    _timer = Timer(_debounce, () => unawaited(runNow()));
+  }
+
+  Future<ReplanReport> runNow() async {
+    _timer?.cancel();
+    final report = await ref.read(servicesProvider).reschedule();
+    if (ref.mounted) state = report;
+    return report;
+  }
+}
+
+/// Ticks once a second, on the second, while something is listening.
+final nowProvider = NotifierProvider.autoDispose<NowTicker, DateTime>(
+  NowTicker.new,
+);
+
+final class NowTicker extends Notifier<DateTime> {
+  Timer? _timer;
+
+  @override
+  DateTime build() {
+    ref.onDispose(() => _timer?.cancel());
+    final now = ref.watch(servicesProvider).clock.nowUtc();
+    _arm(now);
+    return now;
+  }
+
+  void _arm(DateTime now) {
+    _timer = Timer(Duration(milliseconds: 1000 - now.millisecond), () {
+      final next = ref.read(servicesProvider).clock.nowUtc();
+      state = next;
+      _arm(next);
+    });
+  }
+}
+
+final scheduleProvider = Provider<PrayerSchedule?>((ref) {
+  final place = ref.watch(settingsProvider.select((s) => s.place));
+  ref.watch(settingsProvider.select((s) => s.calculation));
+  if (place == null) return null;
+  return ref
+      .watch(servicesProvider)
+      .scheduleFor(place, ref.read(settingsProvider));
+});
+
+/// The current and next prayer. Changes only when a prayer time passes.
+final positionProvider = Provider.autoDispose<PrayerPosition?>((ref) {
+  final schedule = ref.watch(scheduleProvider);
+  if (schedule == null) return null;
+  final now = ref.watch(nowProvider);
+  return const GetNextPrayer()(schedule, now).valueOrNull;
+});
+
+/// Local date at the chosen place.
+final todayProvider = Provider.autoDispose<CivilDate>((ref) {
+  final now = ref.watch(nowProvider);
+  final schedule = ref.watch(scheduleProvider);
+  return schedule?.dateAt(now) ??
+      ref.watch(servicesProvider).zones.dateAt(now, 'UTC');
+});
+
+/// The Hijri date in effect, which flips at Maghrib.
+final hijriTodayProvider = Provider.autoDispose<HijriDate?>((ref) {
+  final schedule = ref.watch(scheduleProvider);
+  if (schedule == null) return null;
+  final settings = ref.watch(settingsProvider);
+  return ref
+      .watch(servicesProvider)
+      .hijriFor(settings)(
+        schedule: schedule,
+        now: ref.watch(nowProvider),
+        adjustment: settings.hijri.dayAdjustment,
+      )
+      .valueOrNull;
+});
+
+/// The Hijri date shown for the daytime of a calendar cell.
+final hijriOfDayProvider = Provider.autoDispose.family<HijriDate?, CivilDate>((
+  ref,
+  date,
+) {
+  final hijri = ref.watch(settingsProvider.select((s) => s.hijri));
+  final settings = ref.read(settingsProvider);
+  return ref
+      .watch(servicesProvider)
+      .hijriFor(settings)
+      .forDaytimeOf(date, adjustment: hijri.dayAdjustment)
+      .valueOrNull;
+});
+
+final activeAthkarProvider = Provider.autoDispose<AthkarWindow?>((ref) {
+  final schedule = ref.watch(scheduleProvider);
+  if (schedule == null) return null;
+  return const AthkarWindows().active(
+    schedule,
+    ref.watch(settingsProvider.select((s) => s.athkar)),
+    ref.watch(nowProvider),
+  );
+});
+
+extension FormatterContext on WidgetRef {
+  Formatter formatter(BuildContext context) => Formatter(
+    AppLocalizations.of(context),
+    watch(settingsProvider.select((s) => s.display)),
+    watch(servicesProvider).zones,
+  );
+}
+
+extension LocalizedContext on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
+
+  /// The app's language, as a two letter code.
+  String get languageCode => Localizations.localeOf(this).languageCode;
+
+  /// Whether Arabic names of prayers and surahs need no Latin beside them.
+  bool get readsArabic => const {'ar', 'ur'}.contains(languageCode);
+}

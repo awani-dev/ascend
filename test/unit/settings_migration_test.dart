@@ -1,0 +1,207 @@
+import 'dart:convert';
+
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/athkar/domain/haptics.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Exactly what version 1 wrote to the phone.
+const _version1 = '''
+{
+  "schema": 1,
+  "onboarded": true,
+  "place": {
+    "lat": 36.7538, "lon": 3.0588, "zone": "Africa/Algiers",
+    "name": "Algiers", "nameAr": null, "country": "DZ", "source": "city"
+  },
+  "autoUpdateLocation": true,
+  "calculation": {
+    "method": "tunisian", "madhab": "shafi", "highLatitude": "automatic",
+    "adjustments": {"dhuhr": 7, "maghrib": 3}
+  },
+  "display": {
+    "language": "french", "use24Hour": true, "arabicDigits": false,
+    "firstWeekday": 1
+  },
+  "appearance": {
+    "themeMode": "dark", "pureBlack": true, "dynamicColor": true,
+    "monochrome": true, "seedColor": 4281101923, "athkarFontSize": 31.4
+  },
+  "notifications": {
+    "enabled": true,
+    "persistent": {
+      "enabled": true, "expanded": false, "lockScreen": true,
+      "hijri": true, "place": false, "sunrise": true
+    },
+    "defaults": {
+      "enabled": true, "before": [15], "atTime": true, "after": [],
+      "delivery": "standard", "sound": "chime"
+    },
+    "overrides": {},
+    "extras": {},
+    "quietHours": [1380, 240],
+    "silenceAdhan": false,
+    "mutes": ["2026-12-23|asr"],
+    "iqama": {"fajr": 25},
+    "textSize": "large"
+  },
+  "alarmDefaults": {
+    "sound": "soft", "snooze": 7, "challenge": "math", "ramp": 40
+  },
+  "athkar": {
+    "morningEnd": "asr", "eveningStart": "asr", "eveningEnd": "isha",
+    "haptics": false, "dailyReset": true,
+    "morningReminder": 35, "eveningReminder": null
+  },
+  "quran": {"fontSize": 33.5, "keepAwake": false, "resume": true},
+  "hijri": {"system": "ummAlQura", "adjustment": 1},
+  "widget": {
+    "theme": "light", "opacity": 40, "textSize": "small",
+    "countdown": true, "hijri": false, "place": true, "prayers": true
+  },
+  "customSounds": {"custom_1.mp3": "My adhan"}
+}
+''';
+
+Map<String, Object?> _saved() => jsonDecode(_version1) as Map<String, Object?>;
+
+void main() {
+  test('version 1 settings keep every choice', () {
+    final s = AppSettings.tryParse(_saved()).valueOrNull!;
+
+    // The preset became the size it stood for.
+    expect(s.widget.textSize, 14);
+    expect(s.widget.opacity, 40);
+    // Vibration stays off for whoever had turned it off.
+    expect(s.athkar.haptics.enabled, isFalse);
+    expect(s.athkar.haptics.intensity, HapticSettings.defaultIntensity);
+
+    expect(s.place?.name, 'Algiers');
+    expect(s.calculation.adjustmentFor(Prayer.dhuhr), 7);
+    expect(s.calculation.adjustmentFor(Prayer.maghrib), 3);
+    expect(s.display.language, AppLanguage.french);
+    expect(s.appearance.themeMode, AppThemeMode.dark);
+    // Monochrome was a switch above the wallpaper, and is now an accent.
+    expect(s.appearance.seedColor, AppearanceSettings.monochromeSeed);
+    expect(s.appearance.dynamicColor, isFalse);
+    expect(s.appearance.athkarFontSize, 31.4);
+    expect(s.notifications.iqamaOffsets, {Prayer.fajr: 25});
+    expect(s.notifications.mutes, {'2026-12-23|asr'});
+    expect(s.alarmDefaults.soundId, 'soft');
+    expect(s.alarmDefaults.snooze, const Minutes(7));
+    expect(s.alarmDefaults.rampSeconds, 40);
+    expect(s.athkar.morningReminder, const Minutes(35));
+    expect(s.quran.fontSize, 33.5);
+    expect(s.quran.keepAwake, isFalse);
+    expect(s.hijri.dayAdjustment, 1);
+    expect(s.customSounds, {'custom_1.mp3': 'My adhan'});
+    // Never saved by this file, so the defaults apply.
+    expect(s.fasting.toJson(), const FastingSettings().toJson());
+  });
+
+  test('new settings start with the look and sound the app had', () {
+    final s = AppSettings.tryParse(_saved()).valueOrNull!;
+    expect(s.appearance.arabicFont, ArabicFont.amiri);
+    expect(s.appearance.interfaceFont, InterfaceFont.system);
+    expect(s.quran.font, QuranFont.amiriQuran);
+    expect(s.appearance.animationSpeed, 100);
+    expect(s.appearance.progressThickness, 100);
+    expect(s.alarmDefaults.volume, 100);
+    expect(s.notifications.adhanVolume, 100);
+  });
+
+  test('every preset maps to the sizes it had', () {
+    for (final (name, widget) in [
+      ('small', 14),
+      ('medium', 16),
+      ('large', 19),
+    ]) {
+      final old = _saved();
+      (old['notifications']! as Map)['textSize'] = name;
+      (old['widget']! as Map)['textSize'] = name;
+      final s = AppSettings.tryParse(old).valueOrNull!;
+      expect(s.widget.textSize, widget, reason: name);
+    }
+  });
+
+  test('version 2 settings keep their colours', () {
+    for (final wasMonochrome in [true, false]) {
+      final saved = AppSettings.tryParse(_saved()).valueOrNull!.toJson()
+        ..['schema'] = 2;
+      (saved['appearance']! as Map<String, Object?>).addAll({
+        'monochrome': wasMonochrome,
+        'dynamicColor': true,
+        'seedColor': 0xFF1F5FA8,
+      });
+      final look = AppSettings.tryParse(saved).valueOrNull!.appearance;
+      expect(look.dynamicColor, !wasMonochrome);
+      expect(
+        look.seedColor,
+        wasMonochrome ? AppearanceSettings.monochromeSeed : 0xFF1F5FA8,
+      );
+      expect(look.athkarFontSize, 31.4);
+      expect(look.toJson(), isNot(contains('monochrome')));
+    }
+  });
+
+  test('the first files, without widget or text size, still load', () {
+    final old = _saved()..remove('widget');
+    final notifications = old['notifications']! as Map
+      ..remove('textSize')
+      ..remove('extras');
+    (notifications['persistent'] as Map)
+      ..remove('hijri')
+      ..remove('place')
+      ..remove('sunrise');
+    (old['appearance']! as Map).remove('monochrome');
+    (old['athkar']! as Map)['haptics'] = true;
+    final s = AppSettings.tryParse(old).valueOrNull!;
+    expect(s.notifications.color, NotificationColor.amber);
+    expect(s.notifications.icon, NotificationIcon.moon);
+    expect(s.notifications.persistent.showFasting, isTrue);
+    expect(s.notifications.look.toJson(), const ReminderLook().toJson());
+    expect(s.notifications.persistent.showCountdown, isTrue);
+    expect(s.widget.toJson(), const WidgetSettings().toJson());
+    expect(s.athkar.haptics.enabled, isTrue);
+  });
+
+  test('migrating changes nothing in the file read, and happens once', () {
+    final old = _saved();
+    final s = AppSettings.tryParse(old).valueOrNull!;
+    expect(old, _saved());
+    final saved = s.toJson();
+    expect(saved['schema'], AppSettings.schemaVersion);
+    final again = AppSettings.tryParse(jsonDecode(jsonEncode(saved)));
+    expect(jsonEncode(again.valueOrNull!.toJson()), jsonEncode(saved));
+  });
+
+  test('version 3 settings get the city in the countdown, once', () {
+    final json = jsonDecode(
+      jsonEncode(const AppSettings().toJson()),
+    ) as Map<String, Object?>;
+    ((json['notifications']! as Map)['persistent'] as Map)['place'] = false;
+    // Turned off by the user since then: it stays off.
+    expect(
+      AppSettings.tryParse(json)
+          .valueOrNull!
+          .notifications
+          .persistent
+          .showPlace,
+      isFalse,
+    );
+    json['schema'] = 3;
+    expect(
+      AppSettings.tryParse(json)
+          .valueOrNull!
+          .notifications
+          .persistent
+          .showPlace,
+      isTrue,
+    );
+  });
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sizes follow the font size chosen on the phone. -->
+    <style name="AscendNotificationTitle" parent="@android:style/TextAppearance.Material.Notification.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="AscendNotificationText" parent="@android:style/TextAppearance.Material.Notification">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <!-- The one thing to read at a glance. -->
+    <style name="AscendNotificationCountdown" parent="AscendNotificationTitle">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="AscendNotificationSmallCountdown" parent="AscendNotificationCountdown">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="AscendNotificationCell" parent="AscendNotificationText">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="AscendAlarmTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#9FD8C8</item>
+    </style>
+    <string name="ascend_widget_label">Ascend</string>
+</resources>

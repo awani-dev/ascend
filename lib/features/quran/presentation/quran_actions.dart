@@ -1,0 +1,109 @@
+import 'dart:async';
+
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/share.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// End-of-verse sign followed by the number in Arabic-Indic digits, which the
+/// Quran font draws as one ornament.
+String ayahMarker(int ayah) =>
+    '\u06DD${String.fromCharCodes('$ayah'.codeUnits.map((c) => c + 0x0630))}';
+
+Future<void> toggleBookmark(
+  WidgetRef ref,
+  AyahRef at, {
+  required bool isMarked,
+}) async {
+  // The page may be gone before the write is done.
+  final container = ProviderScope.containerOf(ref.context, listen: false);
+  final services = ref.read(servicesProvider);
+  isMarked
+      ? await services.quran.removeBookmark(at)
+      : await services.quran.addBookmark(
+          QuranBookmark(ref: at, createdAt: services.clock.nowUtc()),
+        );
+  container.invalidate(bookmarksProvider);
+}
+
+/// After a jump to the start of a surah, a way back to [from].
+void offerReturn(
+  BuildContext context,
+  WidgetRef ref,
+  List<Surah> surahs,
+  AyahRef from,
+  ValueChanged<AyahRef> onReturn,
+) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(
+    SnackBar(
+      content: Text(placeName(context, ref.formatter(context), surahs, from)),
+      persist: false,
+      action: SnackBarAction(
+        label: context.l10n.returnToVerse,
+        onPressed: () {
+          if (context.mounted) onReturn(from);
+        },
+      ),
+    ),
+  );
+
+/// The published text, unchanged, with its source below.
+String _quote(Ayah ayah, Surah surah) =>
+    '${ayah.text}\n(${surah.nameArabic} ${ayah.ref.ayah})';
+
+Future<void> shareAyah(Ayah ayah, Surah surah) =>
+    shareText(_quote(ayah, surah));
+
+Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final done = context.l10n.copied;
+  await Clipboard.setData(ClipboardData(text: _quote(ayah, surah)));
+  messenger.showSnackBar(SnackBar(content: Text(done)));
+}
+
+/// Bookmark, copy and share, beside each other.
+class AyahActions extends ConsumerWidget {
+  const new({required this.ayah, required this.surah, super.key});
+
+  final Ayah ayah;
+  final Surah surah;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final isMarked =
+        ref.watch(bookmarksProvider).value?.any((b) => b.ref == ayah.ref) ??
+        false;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton.filledTonal(
+          tooltip: isMarked ? l10n.removeBookmark : l10n.addBookmark,
+          onPressed: () =>
+              unawaited(toggleBookmark(ref, ayah.ref, isMarked: isMarked)),
+          icon: Icon(
+            isMarked
+                ? Icons.bookmark_added_outlined
+                : Icons.bookmark_add_outlined,
+          ),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          tooltip: l10n.copyVerse,
+          onPressed: () => unawaited(copyAyah(context, ayah, surah)),
+          icon: const Icon(Icons.copy_outlined),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          tooltip: l10n.share,
+          onPressed: () => unawaited(shareAyah(ayah, surah)),
+          icon: const Icon(Icons.share_outlined),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,330 @@
+import 'dart:async';
+
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/result.dart';
+import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/platform/device_platform.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+final citySearchProvider = FutureProvider.autoDispose
+    .family<List<Place>, String>(
+      (ref, query) => ref.watch(servicesProvider).cities.search(query),
+    );
+
+class LocationScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(settingsProvider);
+    final place = settings.place;
+    return ScrollPage(
+      title: l10n.location,
+      slivers: [
+        pageList(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          children: [
+            if (place != null)
+              Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
+                  leading: const IconBadge(
+                    Icons.place_outlined,
+                    highlighted: true,
+                  ),
+                  title: Text(place.nameFor(settings.display.language.code)),
+                  subtitle: Text(
+                    '${place.point.latitude.toStringAsFixed(3)}, '
+                    '${place.point.longitude.toStringAsFixed(3)} · '
+                    '${place.zoneId}',
+                    textDirection: TextDirection.ltr,
+                  ),
+                ),
+              ),
+            SettingsColumn(
+              children: [
+                LocationPicker(
+                  onPicked: (place) async {
+                    final entersNewCountry =
+                        place.countryCode != settings.place?.countryCode;
+                    await ref
+                        .read(settingsProvider.notifier)
+                        .setPlace(place, suggestMethod: settings.place == null);
+                    if (entersNewCountry &&
+                        settings.place != null &&
+                        context.mounted) {
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(SnackBar(content: Text(l10n.checkMethod)));
+                    }
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SettingsColumn(
+              children: [
+                SettingSwitch(
+                  title: l10n.autoUpdateLocation,
+                  subtitle: l10n.autoUpdateLocationHint,
+                  value: settings.autoUpdateLocation,
+                  onChanged: (v) =>
+                      ref.change((s) => s.copyWith(autoUpdateLocation: v)),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// GPS, offline city search and manual coordinates. Shared with onboarding.
+class LocationPicker extends ConsumerStatefulWidget {
+  const new({required this.onPicked, super.key});
+  final Future<void> Function(Place place) onPicked;
+
+  @override
+  ConsumerState<LocationPicker> createState() => _LocationPickerState();
+}
+
+class _LocationPickerState extends ConsumerState<LocationPicker> {
+  String _query = '';
+  bool _locating = false;
+  Failure? _failure;
+
+  Future<void> _useGps() async {
+    setState(() {
+      _locating = true;
+      _failure = null;
+    });
+    final services = ref.read(servicesProvider);
+    final result = await DetectPlace(services.locator, services.cities)();
+    if (!mounted) return;
+    setState(() {
+      _locating = false;
+      _failure = result.failureOrNull;
+    });
+    if (result case Ok(:final value)) await widget.onPicked(value);
+  }
+
+  String _message(Failure failure) {
+    final l10n = context.l10n;
+    return switch (failure) {
+      LocationPermissionDenied() => l10n.locationDenied,
+      LocationServiceDisabled() => l10n.locationOff,
+      _ => l10n.locationFailed,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final language = context.languageCode;
+    final query = _query.trim();
+    final cities = query.length < 2
+        ? const <Place>[]
+        : ref.watch(citySearchProvider(query)).value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 8),
+        FilledButton.icon(
+          onPressed: _locating ? null : () => unawaited(_useGps()),
+          icon: const Icon(Icons.my_location_outlined),
+          label: Text(_locating ? l10n.locating : l10n.useGps),
+        ),
+        if (_failure case final failure?)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                _message(failure),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          ),
+        if (_failure case LocationPermissionDenied(permanently: true))
+          TextButton(
+            onPressed: () => unawaited(
+              ref
+                  .read(servicesProvider)
+                  .device
+                  .openSettings(SettingsScreen.app),
+            ),
+            child: Text(l10n.openSettings),
+          ),
+        const SizedBox(height: 16),
+        SearchBar(
+          hintText: l10n.searchCity,
+          elevation: const WidgetStatePropertyAll(0),
+          leading: const Icon(Icons.search_outlined),
+          onChanged: (value) => setState(() => _query = value),
+        ),
+        if (cities != null)
+          for (final city in cities)
+            ListTile(
+              title: Text(city.nameFor(language)),
+              subtitle: Text(
+                '${city.countryCode} · ${city.zoneId}',
+                textDirection: TextDirection.ltr,
+                textAlign: language == 'ar' ? TextAlign.right : null,
+              ),
+              onTap: () async {
+                FocusScope.of(context).unfocus();
+                setState(() => _query = '');
+                await widget.onPicked(city);
+              },
+            ),
+        if (query.length >= 2 && cities != null && cities.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(l10n.noResults, textAlign: TextAlign.center),
+          ),
+        const SizedBox(height: 8),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          shape: const Border(),
+          title: Text(l10n.enterCoordinates),
+          children: [_ManualForm(onPicked: widget.onPicked)],
+        ),
+      ],
+    );
+  }
+}
+
+class _ManualForm extends ConsumerStatefulWidget {
+  const new({required this.onPicked});
+  final Future<void> Function(Place place) onPicked;
+
+  @override
+  ConsumerState<_ManualForm> createState() => _ManualFormState();
+}
+
+class _ManualFormState extends ConsumerState<_ManualForm> {
+  final _latitude = TextEditingController();
+  final _longitude = TextEditingController();
+  String _zone = 'UTC';
+  bool _invalid = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final place = ref.read(settingsProvider).place;
+    if (place != null) {
+      _latitude.text = '${place.point.latitude}';
+      _longitude.text = '${place.point.longitude}';
+      _zone = place.zoneId;
+    } else {
+      unawaited(_readDeviceZone());
+    }
+  }
+
+  Future<void> _readDeviceZone() async {
+    final zone = await ref.read(servicesProvider).locator.deviceZoneId();
+    if (mounted) setState(() => _zone = zone);
+  }
+
+  @override
+  void dispose() {
+    _latitude.dispose();
+    _longitude.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    double parse(TextEditingController c) =>
+        double.tryParse(c.text.trim().replaceAll(',', '.')) ?? double.nan;
+    final point = GeoPoint.tryCreate(parse(_latitude), parse(_longitude));
+    setState(() => _invalid = point is Err);
+    if (point case Ok(:final value)) {
+      final near = await ref.read(servicesProvider).cities.nearest(value);
+      await widget.onPicked(
+        Place(
+          point: value,
+          zoneId: _zone,
+          name:
+              near?.name ??
+              '${value.latitude.toStringAsFixed(2)}, '
+                  '${value.longitude.toStringAsFixed(2)}',
+          arabicName: near?.arabicName,
+          countryCode: near?.countryCode,
+          source: LocationSource.manual,
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    const keyboard = TextInputType.numberWithOptions(
+      signed: true,
+      decimal: true,
+    );
+    InputDecoration decoration(String label) =>
+        InputDecoration(labelText: label);
+    final zones = ref.watch(servicesProvider).zones.zoneIds;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _latitude,
+            keyboardType: keyboard,
+            textDirection: TextDirection.ltr,
+            decoration: decoration(l10n.latitude),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _longitude,
+            keyboardType: keyboard,
+            textDirection: TextDirection.ltr,
+            decoration: decoration(l10n.longitude),
+          ),
+          const SizedBox(height: 12),
+          Autocomplete<String>(
+            key: ValueKey(_zone),
+            initialValue: TextEditingValue(text: _zone),
+            optionsBuilder: (value) => zones.where(
+              (z) => z.toLowerCase().contains(
+                value.text.trim().toLowerCase().replaceAll(' ', '_'),
+              ),
+            ),
+            onSelected: (zone) => setState(() => _zone = zone),
+            fieldViewBuilder: (_, controller, focus, _) => TextField(
+              controller: controller,
+              focusNode: focus,
+              textDirection: TextDirection.ltr,
+              decoration: decoration(l10n.timeZone),
+            ),
+          ),
+          if (_invalid)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l10n.invalidCoordinates,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          const SizedBox(height: 12),
+          FilledButton.tonal(
+            onPressed: () => unawaited(_save()),
+            child: Text(l10n.useCoordinates),
+          ),
+        ],
+      ),
+    );
+  }
+}

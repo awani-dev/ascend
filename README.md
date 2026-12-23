@@ -1,0 +1,227 @@
+# Ascend
+
+Prayer times, Quran, athkar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
+
+[PLAN.md](PLAN.md) has the decision log.
+
+## Setup
+
+Needs Flutter 3.50 or later, JDK 17 and the Android SDK (platform 36). iOS needs a Mac with Xcode 26.
+
+```sh
+flutter pub get
+flutter run
+```
+
+Checks:
+
+```sh
+flutter analyze
+flutter test
+bash tool/check_offline.sh
+flutter build apk --debug
+```
+
+To check what a release really contains, including permissions added by dependencies:
+
+```sh
+flutter build apk --release --split-per-abi
+bash tool/check_offline.sh build/app/intermediates/merged_manifests/release/processReleaseManifest/arm64-v8a/AndroidManifest.xml
+```
+
+Golden images are in `test/widget/goldens` and were made on Windows. Text can render slightly differently on another system. If only those tests fail there, look at the images and run `flutter test --update-goldens test/widget`.
+
+Regenerating files:
+
+| Command | Makes |
+|---|---|
+| `dart run tool/build_assets.dart` | The Quran, city and athkar databases. See [tool/sources/README.md](tool/sources/README.md) |
+| `dart run tool/build_tones.dart` | Notification tones |
+| `flutter gen-l10n` | The texts in `lib/l10n/gen`, after changing an `.arb` file |
+| `powershell -File tool/build_icons.ps1` | App icons, on Windows |
+| `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
+
+## Architecture
+
+```
+ lib/features/<feature>
+   presentation ──▶ domain ◀── data
+   (Riverpod, UI)   (pure Dart)  (SQLite, adhan_dart, hijri_core)
+                       ▲
+                       │ implements ReminderScheduler, AlarmScheduler,
+                       │ PersistentNotificationController
+                  lib/platform
+                       │ Pigeon
+            packages/ascend_native
+              ├─ Kotlin: AlarmManager, foreground services, widget, receivers
+              └─ Swift:  UserNotifications, AlarmKit, ActivityKit, BGTaskScheduler
+
+ app opened ─┐
+ settings ───┤
+ location ───┼─▶ RescheduleEverything ─▶ SchedulePlan ─▶ native side replaces
+ boot, clock ┤                                           everything it had
+ background ─┘
+```
+
+`lib/core/services.dart` is the only place where implementations are chosen. The app and the background isolate both build it.
+
+WorkManager and `BGAppRefreshTask` only refill the plan. They never show a notification or ring an alarm.
+
+## Dependencies
+
+| Package | Used for |
+|---|---|
+| `adhan_dart` | Prayer time calculation |
+| `hijri_core` | Umm al-Qura calendar |
+| `timezone`, `flutter_timezone` | Time zone data and the device's zone |
+| `geolocator` | One-off foreground location |
+| `flutter_riverpod`, `go_router` | State and navigation |
+| `material_ui`, `cupertino_ui`, `dynamic_color` | Interface |
+| `sqlite3`, `shared_preferences`, `path`, `path_provider` | Storage |
+| `cupertino_icons` | Icons for iOS-style controls |
+| `file_picker` | Settings export and import, custom sounds |
+| `intl`, `package_info_plus` | Formatting, version number |
+| `ascend_native` (local) | Alarms, notifications, widgets, sensors |
+
+Data licenses are shown in the app under Settings and stored in `assets/licenses`.
+
+## Android permissions
+
+| Permission | Why |
+|---|---|
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | Prayer times and Qibla. Only while the app is open. Optional: a city can be chosen instead |
+| `POST_NOTIFICATIONS` | Reminders |
+| `USE_EXACT_ALARM`; `SCHEDULE_EXACT_ALARM` up to Android 12L | Ringing at the exact prayer time |
+| `USE_FULL_SCREEN_INTENT` | The alarm screen over the lock screen |
+| `FOREGROUND_SERVICE` with `SPECIAL_USE` and `SYSTEM_EXEMPTED` | The ongoing countdown, and the ringing alarm |
+| `RECEIVE_BOOT_COMPLETED` | Restoring alarms after a restart |
+| `VIBRATE` | Alarms, reminders, and vibration while counting |
+| `ACCESS_NOTIFICATION_POLICY` | Do Not Disturb during prayer. Off until the user turns it on and grants access |
+| `WAKE_LOCK` | Alarms |
+| `ACCESS_NETWORK_STATE` | Added by Android's WorkManager library. It can only see whether a network exists, not use it, and Ascend does not read it |
+
+### Google Play
+
+Each of these needs a declaration in Play Console, and Google decides on it:
+
+- **Exact alarms.** `USE_EXACT_ALARM` is limited to apps whose core purpose is an alarm clock, timer or calendar. Alarms at prayer times are a core feature here. If Google refuses, remove it and drop the `maxSdkVersion` from `SCHEDULE_EXACT_ALARM`. The app already asks for that permission when it is missing.
+- **Full-screen intent.** Granted automatically only to alarm and calling apps. Otherwise users allow it in system settings, and the Reliability screen links there. Without it, an alarm still rings, with a normal notification.
+- **`specialUse` foreground service.** The reason is written in the plugin manifest. Play asks for the same explanation and a short video.
+- **Location.** Describe it as foreground use, processed on the device.
+
+### Release signing
+
+Release builds are signed with the debug key, which Play does not accept. Create your own key and follow [Flutter's signing guide](https://docs.flutter.dev/deployment/android#sign-the-app). Keep the key out of the repository.
+
+## iOS setup in Xcode
+
+The app project, `Info.plist` and app entitlements are configured. The widget extension's files exist, but its target must be added in Xcode:
+
+1. Open `ios/Runner.xcworkspace`. Select the Runner target, then **Signing & Capabilities**, and choose your team. If `app.ascend` is taken, change the bundle ID.
+2. Check that these capabilities are present, and add any that are missing: **App Groups** with `group.app.ascend.shared`, **Time Sensitive Notifications**, and **Background Modes** with *Background fetch*.
+3. **File > New > Target > Widget Extension.** Name it `AscendWidget`, tick *Include Live Activity*, and do not embed a configuration intent. Set its minimum deployment to iOS 16.2.
+4. Delete the Swift files Xcode generated for the target. Add `ios/AscendWidget/AscendWidget.swift` to the target instead.
+5. In the target's build settings, set *Code Signing Entitlements* to `AscendWidget/AscendWidget.entitlements` and *Info.plist File* to `AscendWidget/Info.plist`.
+6. Add the **App Groups** capability to `AscendWidget` with the same group.
+7. In the Runner target's **Build Phases**, move *Embed Foundation Extensions* above *Thin Binary*. This avoids a build cycle error.
+8. If you change the App Group name, change it in both entitlements files, `SharedPlan.swift` and `AscendWidget.swift`.
+
+`Info.plist` already has the background task ID `app.ascend.replan`, `NSSupportsLiveActivities`, and the location and AlarmKit explanations.
+
+## Adhan recordings
+
+No recording of the adhan is included, because none was found with a license that clearly allows it. The "Adhan" sound is a generated placeholder tone.
+
+To add one you have the rights to, replace both files and keep the name:
+
+- `packages/ascend_native/android/src/main/res/raw/ascend_adhan_placeholder.wav`
+- `packages/ascend_native/ios/ascend_native/Sources/ascend_native/Resources/ascend_adhan_placeholder.wav`
+
+iOS plays at most 30 seconds of a notification sound. Users can also pick their own audio file in the app.
+
+## What differs between platforms
+
+- **iOS has no permanent notification.** The closest things are the Live Activity and the widgets. iOS ends a Live Activity after about 8 hours, and it can only be started while the app is open.
+- **iOS allows 64 pending notifications.** Ascend uses up to 60 and refills them when the app opens or iOS grants background time. If the app stays closed for a long time, reminders run out.
+- **iOS alarms** use AlarmKit on iOS 26 and later. Earlier versions get a series of notifications, which silent mode can mute.
+- **Dismiss challenges are Android only.** iOS always shows its own stop button.
+- **On Android 14 and later**, users can swipe the countdown away. Ascend puts it back while the setting is on.
+- **Some Android makers stop background apps.** The Reliability screen links to the settings that matter.
+
+## Needs verification on a real device
+
+Automated tests cover the calculations, planning, storage and screens. They use fakes for the phone itself. The Android release has been installed and opened on one phone, an Honor with Android 16. The checklist below has not been completed. **No iOS code has been compiled**, because that needs a Mac.
+
+Always open a release build on a phone before publishing. Release builds remove unused code, which can cause crashes that debug builds and tests do not show.
+
+iOS, all of it: the build, notifications, AlarmKit, the Live Activity, widgets, background refresh, compass and sounds.
+
+On both platforms:
+
+- [ ] Turn on airplane mode before the first launch. Everything works, using a city from the list.
+- [ ] Set an alarm for a few minutes ahead and lock the phone. It rings and shows its screen.
+- [ ] Close the app from recents and restart the phone. Without opening the app, reminders and alarms still arrive on time.
+- [ ] Change the time zone, then the time. Prayer times and alarms follow.
+- [ ] Watch the Hijri date at Maghrib. It changes at that minute.
+- [ ] Answer yes on the fasting pill. It counts down to Maghrib, then shows the fast as completed. It asks again the next day.
+- [ ] Turn on the system's reduced motion setting. Screens change without animation.
+- [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
+- [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
+- [ ] Android: on a fasting day the countdown shows the time left until iftar, and stops at Maghrib.
+- [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
+- [ ] Android: turn off **Pop up on screen** and tap **Try a notification**. It arrives in the panel without appearing over the app.
+- [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a usual day, the suhoor reminder arrives before Fajr.
+- [ ] Android: add the widget from settings, then change its background, opacity, text size and contents. The widget matches the preview, also when small.
+- [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
+- [ ] Drag the sun along its arc. The sky and time follow, and return on letting go. The page still scrolls from there.
+- [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
+- [ ] Scroll down on the Quran and athkar pages and tap the arrow. The page returns to the top. In a surah it returns to the first verse, and "Return" goes back.
+- [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
+- [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
+- [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
+- [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
+- [ ] Turn off touch vibration in the system settings. Counting still vibrates, unless it is set to follow the phone. In silent mode it never does.
+- [ ] Try each reminder vibration, and `Vibrate only` at a prayer time with the adhan chosen.
+- [ ] Turn on Do Not Disturb during prayer. It goes on and off on time, stays on if you had turned it on yourself, and stays off if you end it early.
+- [ ] Android: set the alarm volume to 40% and let an alarm ring, with and without the volume rise. It is quieter than at 100%, and still audible.
+- [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
+- [ ] Compare the moon page with the sky.
+- [ ] Turn slowly on the Qibla page. The dial follows without trailing, and the phone buzzes once when the Kaaba sits in the frame. The dial is there as the page opens, and the direction and accuracy fade in together.
+- [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
+- [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
+- [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.
+- [ ] iOS: check the default, dark and tinted icons.
+- [ ] Android: swipe the countdown away. It returns.
+- [ ] Android: try each dismiss challenge, and snooze.
+- [ ] iOS: the Live Activity and each widget count down correctly.
+- [ ] iOS: leave the app closed for two days. Reminders continue.
+- [ ] Choose pure black on an OLED screen. The background pixels are off.
+- [ ] Android 12 and later: dynamic colour follows the wallpaper.
+- [ ] Swipe through verses, long ones too (2:282). Swiping is smooth, a verse counts after a moment with a soft pulse, and flicking past does not count.
+- [ ] Reach the reading goal two days in a row. The streak shows 2 days.
+- [ ] Compare the Qibla with a known direction, away from metal.
+- [ ] Hold a magnet or speaker near the phone on the Qibla page. The accuracy falls and a warning appears. A figure of eight brings it back.
+- [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
+- [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.
+- [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.
+- [ ] Turn the phone on its side, and try a tablet. The navigation moves to the side and nothing is cut off.
+- [ ] Switch to each language you know. Reminders, the countdown and the widget follow.
+- [ ] Use TalkBack and VoiceOver on home, alarms and settings.
+- [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
+
+## Known limitations
+
+- If Ascend is force-stopped while its Do Not Disturb is on, it stays on until Ascend is opened or the user turns it off.
+- Prayer times are calculations. Tests compare them with published tables for eight cities, but a mosque may use its own table.
+- Hijri dates follow the Umm al-Qura calendar. Local moon sighting can differ by a day or two, so there is a manual offset. Dates outside 1318–1500 AH are not shown.
+- The Quran has no translation, and there is no page-by-page Mushaf view. No source was found that was both clearly licensed and accurate enough.
+- Athkar have an English translation only. In the other languages they show in Arabic and English, with the names of most chapters in English.
+- The ten languages added last were not reviewed by native speakers. See item 71 in [PLAN.md](PLAN.md).
+- The athkar were checked for authenticity, but not by a scholar. See item 32 in [PLAN.md](PLAN.md).
+- Some library athkar state how often to repeat them only in their text. Their counter is set to one.
+
+## Size and speed
+
+The release APK for current phones (arm64) is about 31 MB, and 29 to 32 MB for the other processor types. About 6 MB of that is the Quran, city and athkar data before compression. A debug APK is much larger, about 190 MB.
+
+The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The Quran, cities and athkar are read from SQLite as needed, not loaded at startup. No profiling on a device has been done.

@@ -1,0 +1,95 @@
+import 'dart:async';
+
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/features/athkar/presentation/haptics.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// How a reminder gets attention: the alert type, vibration and sound.
+class AlertTiles extends ConsumerWidget {
+  const new({
+    required this.delivery,
+    required this.vibration,
+    required this.soundId,
+    required this.onDelivery,
+    required this.onVibration,
+    required this.onSound,
+    this.hasAdhan = false,
+    super.key,
+  });
+
+  final ReminderDelivery delivery;
+  final ReminderVibration vibration;
+  final String soundId;
+  final bool hasAdhan;
+  final ValueChanged<ReminderDelivery> onDelivery;
+  final ValueChanged<ReminderVibration> onVibration;
+  final ValueChanged<String> onSound;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final device = ref.watch(servicesProvider).device;
+    // On iPhone the system alone decides about vibration.
+    final canChoose =
+        device.isAndroid && (ref.watch(canVibrateProvider).value ?? true);
+    // The switch for every reminder leaves no sound to choose here.
+    final overruled =
+        canChoose &&
+        delivery != ReminderDelivery.silent &&
+        ref.watch(settingsProvider.select((s) => s.notifications.vibrateOnly));
+    final onlyVibrates = overruled || delivery == ReminderDelivery.vibrate;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (overruled)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.delivery),
+            subtitle: Text(l10n.deliveryVibrate),
+          )
+        else
+          ChoiceTile<ReminderDelivery>(
+            label: l10n.delivery,
+            value: delivery,
+            options: {
+              ReminderDelivery.silent: l10n.deliverySilent,
+              if (canChoose || onlyVibrates)
+                ReminderDelivery.vibrate: l10n.deliveryVibrate,
+              ReminderDelivery.standard: l10n.deliveryStandard,
+              if (hasAdhan) ReminderDelivery.adhan: l10n.deliveryAdhan,
+            },
+            onChanged: onDelivery,
+          ),
+        if (!overruled && delivery == ReminderDelivery.adhan)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(l10n.adhanPlaceholderHint),
+          ),
+        if (canChoose && delivery != ReminderDelivery.silent)
+          ChoiceTile<ReminderVibration>(
+            label: l10n.vibration,
+            value: onlyVibrates ? vibration.orNormal : vibration,
+            options: {
+              if (!onlyVibrates) ReminderVibration.off: l10n.off,
+              ReminderVibration.brief: l10n.vibrationBrief,
+              ReminderVibration.normal: l10n.vibrationNormal,
+              ReminderVibration.long: l10n.vibrationLong,
+              ReminderVibration.pulsing: l10n.vibrationPulsing,
+            },
+            onChanged: (v) {
+              onVibration(v);
+              // Lets the user feel the choice.
+              unawaited(device.previewVibration(v));
+            },
+          ),
+        if (!overruled &&
+            (delivery == ReminderDelivery.standard ||
+                delivery == ReminderDelivery.adhan))
+          SoundTile(soundId: soundId, onChanged: onSound),
+      ],
+    );
+  }
+}

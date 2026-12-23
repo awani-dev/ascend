@@ -1,0 +1,230 @@
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/moon/domain/moon.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:intl/intl.dart';
+
+/// Formats values according to the user's language, clock and numerals.
+final class Formatter {
+  const new(this.l10n, this.display, this._zones);
+
+  final AppLocalizations l10n;
+  final DisplaySettings display;
+  final ZoneService _zones;
+
+  String get _locale => display.language.code;
+
+  static const _arabicZero = 0x0660;
+
+  /// The zeros of the numerals that dates come with in some languages:
+  /// Western, Arabic, Persian, Devanagari and Bengali.
+  static const _zeros = [0x30, _arabicZero, 0x06F0, 0x0966, 0x09E6];
+
+  /// Writes every digit in [text] with the chosen numerals.
+  String digits(Object text) {
+    final buffer = StringBuffer();
+    for (final unit in '$text'.runes) {
+      final zero = _zeros.where((z) => unit >= z && unit <= z + 9).firstOrNull;
+      buffer.writeCharCode(
+        zero == null
+            ? unit
+            : (display.arabicDigits ? _arabicZero : 0x30) + unit - zero,
+      );
+    }
+    return buffer.toString();
+  }
+
+  String time(DateTime instant, String zoneId) {
+    final wall = _zones.wallClock(instant, zoneId);
+    return minuteOfDay(MinuteOfDay(wall.hour * 60 + wall.minute));
+  }
+
+  String minuteOfDay(MinuteOfDay value) {
+    final minute = value.minute.toString().padLeft(2, '0');
+    if (display.use24Hour) {
+      return digits('${value.hour.toString().padLeft(2, '0')}:$minute');
+    }
+    final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;
+    final period = value.hour < 12 ? l10n.am : l10n.pm;
+    return digits('$hour:$minute $period');
+  }
+
+  /// `1:23:45`, or `23:45` under an hour.
+  String countdown(Duration remaining) {
+    final total = remaining.isNegative ? Duration.zero : remaining;
+    String two(int n) => n.toString().padLeft(2, '0');
+    final minutes = two(total.inMinutes % 60);
+    final seconds = two(total.inSeconds % 60);
+    return digits(
+      total.inHours > 0
+          ? '${total.inHours}:$minutes:$seconds'
+          : '$minutes:$seconds',
+    );
+  }
+
+  /// Spoken form of a countdown, to the minute.
+  String spokenDuration(Duration remaining) {
+    final minutes = remaining.isNegative ? 0 : remaining.inMinutes;
+    return [
+      if (minutes >= 60) l10n.hours(minutes ~/ 60),
+      if (minutes % 60 > 0 || minutes < 60) l10n.minutes(minutes % 60),
+    ].join(' ');
+  }
+
+  /// `2 days 5 hours`, or `5 hours 20 minutes` within a day.
+  String timeLeft(int minutes) {
+    final hours = minutes ~/ 60;
+    final parts = hours >= 24
+        ? [l10n.days(hours ~/ 24), if (hours % 24 > 0) l10n.hours(hours % 24)]
+        : [
+            if (hours > 0) l10n.hours(hours),
+            if (minutes % 60 > 0) l10n.minutes(minutes % 60),
+          ];
+    return digits(
+      parts.join(display.language == AppLanguage.arabic ? ' و' : ' '),
+    );
+  }
+
+  String minutes(int count) => digits(l10n.minutes(count));
+
+  String fullDate(CivilDate date) =>
+      digits(DateFormat.yMMMMEEEEd(_locale).format(date.asUtcMidnight));
+
+  String shortDate(CivilDate date) =>
+      digits(DateFormat.MMMEd(_locale).format(date.asUtcMidnight));
+
+  String month(CivilDate date) =>
+      digits(DateFormat.yMMMM(_locale).format(date.asUtcMidnight));
+
+  /// Two or three letter weekday name. 1 = Monday.
+  String weekdayShort(int weekday) =>
+      DateFormat.E(_locale).format(CivilDate(2024, 1, weekday).asUtcMidnight);
+
+  String weekdayLong(int weekday) =>
+      DateFormat.EEEE(_locale)
+          .format(CivilDate(2024, 1, weekday).asUtcMidnight);
+
+  String hijri(HijriDate date) =>
+      digits(l10n.hijriDate(date.day, hijriMonth(date.month), date.year));
+
+  String hijriMonth(int month) => switch (month) {
+    1 => l10n.hijriMonth1,
+    2 => l10n.hijriMonth2,
+    3 => l10n.hijriMonth3,
+    4 => l10n.hijriMonth4,
+    5 => l10n.hijriMonth5,
+    6 => l10n.hijriMonth6,
+    7 => l10n.hijriMonth7,
+    8 => l10n.hijriMonth8,
+    9 => l10n.hijriMonth9,
+    10 => l10n.hijriMonth10,
+    11 => l10n.hijriMonth11,
+    _ => l10n.hijriMonth12,
+  };
+
+  String prayer(Prayer prayer) => switch (prayer) {
+    Prayer.fajr => l10n.fajr,
+    Prayer.sunrise => l10n.sunrise,
+    Prayer.dhuhr => l10n.dhuhr,
+    Prayer.asr => l10n.asr,
+    Prayer.maghrib => l10n.maghrib,
+    Prayer.isha => l10n.isha,
+  };
+
+  String anchor(AlarmAnchor anchor) => switch (anchor) {
+    PrayerAnchor(prayer: final p) => prayer(p),
+    MidnightAnchor() => l10n.midnight,
+    LastThirdAnchor() => l10n.lastThird,
+    DuhaAnchor() => l10n.duha,
+    ClockAnchor() => l10n.clockTime,
+  };
+
+  String extra(ExtraTime time) => switch (time) {
+    ExtraTime.sunrise => l10n.sunrise,
+    ExtraTime.duha => l10n.duha,
+    ExtraTime.midnight => l10n.midnight,
+    ExtraTime.lastThird => l10n.lastThird,
+  };
+
+  String alarmRule(PrayerAlarm alarm) => alarm.dayTimes.isEmpty
+      ? _rule(alarm.anchor, alarm.baseTime)
+      : '${anchor(alarm.anchor)} · ${l10n.differentTimes}';
+
+  /// The rule in effect on one [weekday].
+  String alarmRuleOn(PrayerAlarm alarm, int weekday) =>
+      _rule(alarm.anchor, alarm.timeOn(weekday));
+
+  String _rule(AlarmAnchor from, int time) {
+    if (from is ClockAnchor) return minuteOfDay(MinuteOfDay(time));
+    final name = anchor(from);
+    return switch (time) {
+      0 => l10n.atTimeOf(name),
+      < 0 => l10n.beforeTime(minutes(-time), name),
+      _ => l10n.afterTime(minutes(time), name),
+    };
+  }
+
+  /// `Mon · Thu`, starting from the first day of the week.
+  String weekdays(Set<int> days) => [
+    for (var i = 0; i < 7; i++)
+      if ((display.firstWeekday - 1 + i) % 7 + 1 case final day
+          when days.contains(day))
+        weekdayShort(day),
+  ].join(' · ');
+
+  String repeat(AlarmRepeat repeat) {
+    String numbers(Set<int> days) =>
+        digits((days.toList()..sort()).join(listSeparator));
+    return switch (repeat) {
+      OnceRepeat() => l10n.once,
+      WeeklyRepeat(:final weekdays, :final every) => [
+        if (every > 1) digits(l10n.everyNWeeks(every)),
+        if (weekdays.length == 7) l10n.everyDay else this.weekdays(weekdays),
+      ].join(': '),
+      IntervalRepeat(:final every) => digits(l10n.everyNDays(every)),
+      MonthlyRepeat(:final days, isHijri: false) => l10n.monthlyOn(
+        numbers(days),
+      ),
+      MonthlyRepeat(:final days) => l10n.hijriMonthlyOn(numbers(days)),
+      DatesRepeat(:final dates) =>
+        dates.length <= 2
+            ? (dates.toList()..sort()).map(shortDate).join(' · ')
+            : digits(l10n.datesChosen(dates.length)),
+    };
+  }
+
+  /// Some scripts have a comma of their own.
+  String get listSeparator => switch (display.language) {
+    AppLanguage.arabic || AppLanguage.urdu => '، ',
+    AppLanguage.chinese => '、',
+    _ => ', ',
+  };
+
+  /// [share] of a whole, from 0 to 1.
+  String percent(double share) => digits('${(share * 100).round()}%');
+
+  String moonPhase(MoonPhase phase) => switch (phase) {
+    MoonPhase.newMoon => l10n.moonNew,
+    MoonPhase.waxingCrescent => l10n.moonWaxingCrescent,
+    MoonPhase.firstQuarter => l10n.moonFirstQuarter,
+    MoonPhase.waxingGibbous => l10n.moonWaxingGibbous,
+    MoonPhase.full => l10n.moonFull,
+    MoonPhase.waningGibbous => l10n.moonWaningGibbous,
+    MoonPhase.lastQuarter => l10n.moonLastQuarter,
+    MoonPhase.waningCrescent => l10n.moonWaningCrescent,
+  };
+
+  String event(IslamicEvent event) => switch (event) {
+    IslamicEvent.newYear => l10n.eventNewYear,
+    IslamicEvent.ashura => l10n.eventAshura,
+    IslamicEvent.ramadanStart => l10n.eventRamadan,
+    IslamicEvent.arafah => l10n.eventArafah,
+    IslamicEvent.eidAlFitr => l10n.eventEidFitr,
+    IslamicEvent.eidAlAdha => l10n.eventEidAdha,
+    IslamicEvent.whiteDay => l10n.eventWhiteDay,
+  };
+}

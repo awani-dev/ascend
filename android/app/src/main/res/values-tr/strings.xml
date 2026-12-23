@@ -1,0 +1,6 @@
+<resources>
+    <string name="shortcut_qibla">Kıble</string>
+    <string name="shortcut_tasbeeh">Tesbih</string>
+    <string name="shortcut_quran">Kur’an</string>
+    <string name="shortcut_alarms">Alarmlar</string>
+</resources>

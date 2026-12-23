@@ -1,0 +1,187 @@
+import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
+import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
+import 'package:ascend/features/athkar/presentation/tasbeeh_screen.dart';
+import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
+import 'package:ascend/features/location/presentation/location_screen.dart';
+import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/quran_reader_screen.dart';
+import 'package:ascend/features/quran/presentation/quran_screen.dart';
+import 'package:ascend/features/settings/presentation/settings_screen.dart';
+import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+GoRouter createRouter({
+  required bool Function() onboarded,
+  String initialLocation = '/',
+}) {
+  // The navigator that covers the navigation bar.
+  final root = GlobalKey<NavigatorState>();
+  return GoRouter(
+    navigatorKey: root,
+    initialLocation: initialLocation,
+    // A link that leads nowhere opens the prayers.
+    onException: (_, _, router) => router.go('/'),
+    redirect: (context, state) =>
+        onboarded() || state.matchedLocation == '/welcome' ? null : '/welcome',
+    routes: [
+      GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => _Shell(shell: shell),
+        branches: [
+          _branch('/quran', const QuranScreen()),
+          _branch('/athkar', const AthkarScreen()),
+          _branch('/', const HomeScreen(), [
+            // Launcher shortcuts open these, and Back then finds the prayers
+            // below them.
+            GoRoute(
+              path: 'qibla',
+              parentNavigatorKey: root,
+              builder: (_, _) => const QiblaScreen(),
+            ),
+            GoRoute(
+              path: 'tasbeeh',
+              parentNavigatorKey: root,
+              builder: (_, _) => const TasbeehScreen(),
+            ),
+          ]),
+          _branch('/alarms', const AlarmsScreen()),
+          _branch('/settings', const SettingsScreen()),
+        ],
+      ),
+      GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),
+      GoRoute(path: '/moon', builder: (_, _) => const MoonScreen()),
+      GoRoute(path: '/month', builder: (_, _) => const MonthScreen()),
+      GoRoute(path: '/location', builder: (_, _) => const LocationScreen()),
+      GoRoute(
+        path: '/reliability',
+        builder: (_, _) => const ReliabilityScreen(),
+      ),
+      GoRoute(
+        path: '/section/:name',
+        builder: (_, state) => SettingsSectionScreen(
+          section: SettingsSection.values.byName(state.pathParameters['name']!),
+        ),
+      ),
+      GoRoute(
+        path: '/tasbeeh/:id',
+        builder: (_, state) =>
+            TasbeehCounterScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/read-athkar/:id',
+        builder: (_, state) =>
+            AthkarReaderScreen(categoryId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/read/:surah/:ayah',
+        builder: (_, state) =>
+            QuranReaderScreen(start: parseAyahRef(state.pathParameters)),
+      ),
+    ],
+  );
+}
+
+AyahRef parseAyahRef(Map<String, String> parameters) => (
+  surah: int.parse(parameters['surah']!),
+  ayah: int.parse(parameters['ayah']!),
+);
+
+StatefulShellBranch _branch(
+  String path,
+  Widget screen, [
+  List<RouteBase> above = const [],
+]) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (_, _) => screen, routes: above)],
+);
+
+class _Shell extends StatelessWidget {
+  const new({required this.shell});
+  final StatefulNavigationShell shell;
+
+  /// Prayers sit in the middle, where either thumb reaches.
+  static const _home = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final current = shell.currentIndex;
+    // In the order of the branches. The icons keep their style; the marker
+    // behind one shows which page is open.
+    final pages = [
+      (Glyph.book, l10n.navQuran),
+      (Glyph.hands, l10n.navAthkar),
+      (Glyph.clock, l10n.navPrayers),
+      (Glyph.alarm, l10n.navAlarms),
+      (Glyph.gear, l10n.navSettings),
+    ];
+    void open(int index) =>
+        shell.goBranch(index, initialLocation: index == current);
+    // Tablets, unfolded phones and landscape: the width has room for the
+    // pages beside the content, and the height has none to spare.
+    final isWide = MediaQuery.sizeOf(context).width >= 600;
+    final isLeftToRight = Directionality.of(context) == TextDirection.ltr;
+    final body = TabFade(index: current, child: shell);
+    return PopScope(
+      // Back returns to the prayers before it leaves the app.
+      canPop: current == _home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(_home);
+      },
+      child: isWide
+          ? Scaffold(
+              body: Row(
+                children: [
+                  NavigationRail(
+                    scrollable: true,
+                    labelType: NavigationRailLabelType.all,
+                    selectedIndex: current,
+                    onDestinationSelected: open,
+                    destinations: [
+                      for (final (index, (glyph, label)) in pages.indexed)
+                        NavigationRailDestination(
+                          icon: NavIcon(glyph, selected: index == current),
+                          label: Text(label),
+                        ),
+                    ],
+                  ),
+                  Expanded(
+                    // The rail already keeps clear of its side of the screen.
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeLeft: isLeftToRight,
+                      removeRight: !isLeftToRight,
+                      child: body,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : Scaffold(
+              body: body,
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: current,
+                onDestinationSelected: open,
+                destinations: [
+                  for (final (index, (glyph, label)) in pages.indexed)
+                    NavigationDestination(
+                      icon: NavIcon(glyph, selected: index == current),
+                      label: label,
+                    ),
+                ],
+              ),
+            ),
+    );
+  }
+}

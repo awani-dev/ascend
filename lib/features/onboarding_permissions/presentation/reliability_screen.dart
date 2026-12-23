@@ -1,0 +1,99 @@
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/trigger_label.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/platform/device_platform.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+final pendingProvider = FutureProvider.autoDispose<List<PendingTrigger>>((ref) {
+  // A finished re-plan changes what is scheduled.
+  ref.watch(replanProvider);
+  return ref.watch(servicesProvider).device.pending();
+});
+
+/// Permission status, a manual re-plan, and what the system has scheduled.
+class ReliabilityScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final zone = ref.watch(settingsProvider.select((s) => s.place?.zoneId));
+    final zones = ref.watch(servicesProvider).zones;
+    final pending = ref.watch(pendingProvider).value ?? const [];
+    final alarms = ref.watch(alarmsProvider).value ?? const [];
+    final device = ref.watch(servicesProvider).device;
+    return ScrollPage(
+      title: l10n.reliability,
+      slivers: [
+        pageList(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          children: [
+            SettingsColumn(
+              children: [
+                Text(
+                  device.isAndroid
+                      ? l10n.reliabilityAndroid
+                      : l10n.reliabilityIos,
+                ),
+                SettingsHeading(l10n.permissions),
+                const PermissionList(),
+                const SizedBox(height: 8),
+                FilledButton.tonalIcon(
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    final report = await ref
+                        .read(replanProvider.notifier)
+                        .runNow();
+                    messenger.showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          format.digits(
+                            l10n.rescheduled(report.reminders, report.alarms),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.refresh_outlined),
+                  label: Text(l10n.rescheduleNow),
+                ),
+                SettingsHeading(l10n.diagnostics),
+                if (pending.isEmpty)
+                  Text(l10n.nothingScheduled)
+                else
+                  Text(format.digits(l10n.scheduledCount(pending.length))),
+                for (final trigger in pending.take(40))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    minTileHeight: 48,
+                    leading: Icon(switch (trigger.kind) {
+                      PendingKind.reminder => Icons.notifications_outlined,
+                      PendingKind.alarm => Icons.alarm_outlined,
+                      PendingKind.snooze => Icons.snooze_outlined,
+                      PendingKind.refresh => Icons.sync_outlined,
+                      PendingKind.silence => Icons.do_not_disturb_on_outlined,
+                    }),
+                    title: Text(
+                      [
+                        format.shortDate(
+                          zones.dateAt(trigger.at, zone ?? 'UTC'),
+                        ),
+                        format.time(trigger.at, zone ?? 'UTC'),
+                      ].join(', '),
+                    ),
+                    subtitle: Text(triggerLabel(trigger, format, alarms)),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

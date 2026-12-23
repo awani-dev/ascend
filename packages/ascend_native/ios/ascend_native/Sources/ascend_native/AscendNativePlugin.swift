@@ -1,0 +1,205 @@
+import AVFoundation
+import CoreLocation
+import Flutter
+import UIKit
+import UserNotifications
+import WidgetKit
+
+public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
+    private var preview: AVAudioPlayer?
+    private lazy var haptics = Haptics()
+
+    public static func register(with registrar: FlutterPluginRegistrar) {
+        let plugin = AscendNativePlugin()
+        AscendHostApiSetup.setUp(binaryMessenger: registrar.messenger(), api: plugin)
+        registrar.addApplicationDelegate(plugin)
+        registrar.publish(plugin)
+    }
+
+    func registerBackgroundCallback(callbackHandle: Int64) throws {
+        BackgroundReplan.callbackHandle = callbackHandle
+        BackgroundReplan.scheduleNext()
+    }
+
+    func backgroundWorkFinished(success: Bool) throws {
+        BackgroundReplan.finished(success)
+    }
+
+    func applyPlan(plan: NativePlan) throws {
+        let systemAlarms = SystemAlarms.isReady
+        ReminderCenter.shared.apply(plan, includeAlarms: !systemAlarms)
+        if systemAlarms { SystemAlarms.apply(plan) }
+        SharedPlanStore.save(plan)
+        WidgetCenter.shared.reloadAllTimelines()
+        PrayerActivityController.sync(plan)
+        PendingRecord.save(plan)
+    }
+
+    func pendingTriggers() throws -> [NativePending] {
+        PendingRecord.load()
+    }
+
+    func status(completion: @escaping (Result<NativeStatus, Error>) -> Void) {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async {
+                completion(
+                    .success(
+                        NativeStatus(
+                            notificationsAllowed: settings.authorizationStatus == .authorized,
+                            exactAlarmsAllowed: true,
+                            fullScreenAllowed: true,
+                            batteryUnrestricted:
+                                UIApplication.shared.backgroundRefreshStatus == .available,
+                            systemAlarmsSupported: SystemAlarms.isReady,
+                            doNotDisturbAllowed: false,
+                            manufacturer: "apple"
+                        )))
+            }
+        }
+    }
+
+    func requestNotificationPermission(completion: @escaping (Result<Bool, Error>) -> Void) {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) {
+            granted, _ in
+            DispatchQueue.main.async { completion(.success(granted)) }
+        }
+    }
+
+    func requestAlarmPermission(completion: @escaping (Result<Bool, Error>) -> Void) {
+        Task { @MainActor in completion(.success(await SystemAlarms.requestPermission())) }
+    }
+
+    func openSettings(target: NativeSettingsTarget) throws {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
+    }
+
+    func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws {
+        guard let url = SoundLibrary.url(id: soundId, customPath: customSoundPath) else { return }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: .duckOthers)
+        preview = try? AVAudioPlayer(contentsOf: url)
+        preview?.volume = Float(volume) / 100
+        preview?.play()
+    }
+
+    func stopPreview() throws {
+        preview?.stop()
+        preview = nil
+    }
+
+    /// iOS always applies its own haptics setting.
+    func vibrate(pulse: NativePulse, strength: Int64, followSystem: Bool) throws {
+        haptics.play(pulse, strength: strength)
+    }
+
+    /// iOS alone decides how notifications vibrate.
+    func previewVibration(vibration: NativeVibration) throws {}
+
+    /// Only the Android settings offer this.
+    func showReminder(reminder: NativeReminder) throws {}
+
+    func canVibrate() throws -> Bool { Haptics.supported }
+
+    func setKeepScreenOn(enabled: Bool) throws {
+        UIApplication.shared.isIdleTimerDisabled = enabled
+    }
+
+    /// Flutter does this itself on iOS.
+    func showStatusBar(visible: Bool) throws {}
+
+    /// iOS lets only the user add widgets.
+    func requestPinWidget() throws -> Bool { false }
+
+    /// iOS corrects headings to true north itself.
+    func magneticField(latitude: Double, longitude: Double) throws -> NativeMagneticField? { nil }
+
+    func headings(sink: MessagesPigeonEventSink<NativeHeading>) -> (() -> Void)? {
+        guard CLLocationManager.headingAvailable() else {
+            sink.error(code: "no_compass", message: "This device has no compass sensor.")
+            return nil
+        }
+        let source = HeadingSource { sink.success($0) }
+        source.start()
+        // The closure keeps the source alive until the stream is cancelled.
+        return { source.stop() }
+    }
+
+    // Flutter forwards UNUserNotificationCenterDelegate calls to plugins.
+
+    public func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler:
+            @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
+    }
+
+    public func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        _ = ReminderCenter.shared.handle(response)
+        completionHandler()
+    }
+}
+
+/// The scheduled window as shown on the diagnostics screen.
+private enum PendingRecord {
+    private static let key = "ascend.pending"
+
+    static func save(_ plan: NativePlan) {
+        let rows =
+            plan.reminders.map { ["r", $0.id, String($0.atMs)] }
+            + plan.alarms.map { ["a", $0.id, String($0.atMs)] }
+        UserDefaults.standard.set(rows, forKey: key)
+    }
+
+    static func load() -> [NativePending] {
+        let now = Int64(Date().timeIntervalSince1970 * 1000)
+        let rows = UserDefaults.standard.array(forKey: key) as? [[String]] ?? []
+        return
+            rows
+            .compactMap { row -> NativePending? in
+                guard row.count == 3, let at = Int64(row[2]), at > now else { return nil }
+                return NativePending(id: row[1], atMs: at, kind: row[0] == "a" ? .alarm : .reminder)
+            }
+            .sorted { $0.atMs < $1.atMs }
+    }
+}
+
+private final class HeadingSource: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private let onHeading: (NativeHeading) -> Void
+
+    init(onHeading: @escaping (NativeHeading) -> Void) {
+        self.onHeading = onHeading
+    }
+
+    func start() {
+        manager.delegate = self
+        manager.startUpdatingHeading()
+    }
+
+    func stop() {
+        manager.stopUpdatingHeading()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        let isTrue = newHeading.trueHeading >= 0
+        // Negative when the heading cannot be trusted at all.
+        let isValid = newHeading.headingAccuracy >= 0
+        onHeading(
+            NativeHeading(
+                degrees: isTrue ? newHeading.trueHeading : newHeading.magneticHeading,
+                isTrueNorth: isTrue,
+                calibration: isValid ? .unknown : .poor,
+                errorDegrees: isValid ? newHeading.headingAccuracy : nil,
+                fieldMicrotesla: nil))
+    }
+
+    func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool {
+        true
+    }
+}

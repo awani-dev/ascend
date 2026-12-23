@@ -1,0 +1,79 @@
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/fasting/presentation/fasting_settings_view.dart';
+import 'package:ascend/features/notifications/presentation/do_not_disturb_view.dart';
+import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
+import 'package:ascend/features/notifications/presentation/surface_settings.dart';
+import 'package:ascend/features/settings/presentation/alarm_defaults_view.dart';
+import 'package:ascend/features/settings/presentation/appearance_view.dart';
+import 'package:ascend/features/settings/presentation/athkar_settings_view.dart';
+import 'package:ascend/features/settings/presentation/calculation_view.dart';
+import 'package:ascend/features/settings/presentation/data_view.dart';
+import 'package:ascend/features/settings/presentation/display_view.dart';
+import 'package:ascend/features/settings/presentation/quran_settings_view.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+
+enum SettingsSection {
+  calculation,
+  display,
+  appearance,
+  notifications,
+  doNotDisturb,
+  widget,
+  alarms,
+  fasting,
+  athkar,
+  quran,
+  hijri,
+  data,
+  about;
+
+  String title(AppLocalizations l) => switch (this) {
+    calculation => l.calculation,
+    display => l.display,
+    appearance => l.appearance,
+    notifications => l.notifications,
+    doNotDisturb => l.dnd,
+    widget => l.homeWidget,
+    fasting => l.fasting,
+    alarms => l.navAlarms,
+    athkar => l.navAthkar,
+    quran => l.navQuran,
+    hijri => l.hijriCalendar,
+    data => l.data,
+    about => l.about,
+  };
+
+  Widget get _view => switch (this) {
+    calculation => const CalculationSettingsView(),
+    display => const DisplaySettingsView(),
+    appearance => const AppearanceSettingsView(),
+    notifications => const NotificationSettingsView(),
+    doNotDisturb => const DoNotDisturbView(),
+    widget => const WidgetSettingsView(),
+    fasting => const FastingSettingsView(),
+    alarms => const AlarmDefaultsView(),
+    athkar => const AthkarSettingsView(),
+    quran => const QuranSettingsView(),
+    hijri => const HijriSettingsView(),
+    data => const DataSettingsView(),
+    about => const AboutSettingsView(),
+  };
+}
+
+class SettingsSectionScreen extends StatelessWidget {
+  const new({required this.section, super.key});
+  final SettingsSection section;
+
+  @override
+  Widget build(BuildContext context) => ScrollPage(
+    title: section.title(context.l10n),
+    slivers: [
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        sliver: SliverToBoxAdapter(child: section._view),
+      ),
+    ],
+  );
+}

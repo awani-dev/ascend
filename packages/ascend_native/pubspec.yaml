@@ -1,0 +1,24 @@
+name: ascend_native
+description: Native scheduling, alarm, widget and sensor bridge for Ascend.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  pigeon: ^31.1.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: app.ascend.bridge
+        pluginClass: AscendNativePlugin
+      ios:
+        pluginClass: AscendNativePlugin

@@ -1,0 +1,9 @@
+City names, coordinates, populations and time zones come from the GeoNames
+"cities15000" extract (https://www.geonames.org), licensed under the Creative
+Commons Attribution 4.0 License: https://creativecommons.org/licenses/by/4.0/
+
+Changes: sections of cities and historical places were removed, and only the
+name, Arabic names, country, coordinates, time zone and population were kept.
+
+The data is provided "as is", without warranty or any representation of
+accuracy, timeliness or completeness.

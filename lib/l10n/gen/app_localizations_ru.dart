@@ -1,0 +1,1792 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'Ascend';
+
+  @override
+  String get navPrayers => 'Намаз';
+
+  @override
+  String get navQuran => 'Коран';
+
+  @override
+  String get navAthkar => 'Азкары';
+
+  @override
+  String get navAlarms => 'Будильники';
+
+  @override
+  String get navSettings => 'Настройки';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get fajr => 'Фаджр';
+
+  @override
+  String get sunrise => 'Восход';
+
+  @override
+  String get dhuhr => 'Зухр';
+
+  @override
+  String get asr => 'Аср';
+
+  @override
+  String get maghrib => 'Магриб';
+
+  @override
+  String get isha => 'Иша';
+
+  @override
+  String get midnight => 'Полночь';
+
+  @override
+  String get lastThird => 'Последняя треть ночи';
+
+  @override
+  String minutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минуты',
+      many: '$count минут',
+      few: '$count минуты',
+      one: '$count минута',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа',
+      many: '$count часов',
+      few: '$count часа',
+      one: '$count час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count секунды',
+      many: '$count секунд',
+      few: '$count секунды',
+      one: '$count секунда',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'Далее:';
+
+  @override
+  String nextPrayerSpoken(String prayer, String duration, String time) {
+    return '$prayer через $duration, в $time';
+  }
+
+  @override
+  String atTimeOf(String name) {
+    return '$name: в это время';
+  }
+
+  @override
+  String beforeTime(String offset, String name) {
+    return '$name: за $offset';
+  }
+
+  @override
+  String afterTime(String offset, String name) {
+    return '$name: спустя $offset';
+  }
+
+  @override
+  String prayerNow(String prayer) {
+    return 'Наступило время: $prayer';
+  }
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$day $month $year г. х.';
+  }
+
+  @override
+  String get hijriMonth1 => 'Мухаррам';
+
+  @override
+  String get hijriMonth2 => 'Сафар';
+
+  @override
+  String get hijriMonth3 => 'Раби аль-авваль';
+
+  @override
+  String get hijriMonth4 => 'Раби ас-сани';
+
+  @override
+  String get hijriMonth5 => 'Джумада аль-уля';
+
+  @override
+  String get hijriMonth6 => 'Джумада аль-ахира';
+
+  @override
+  String get hijriMonth7 => 'Раджаб';
+
+  @override
+  String get hijriMonth8 => 'Шабан';
+
+  @override
+  String get hijriMonth9 => 'Рамадан';
+
+  @override
+  String get hijriMonth10 => 'Шавваль';
+
+  @override
+  String get hijriMonth11 => 'Зуль-каада';
+
+  @override
+  String get hijriMonth12 => 'Зуль-хиджа';
+
+  @override
+  String get eventNewYear => 'Исламский Новый год';
+
+  @override
+  String get eventAshura => 'День Ашура';
+
+  @override
+  String get eventRamadan => 'Начало Рамадана';
+
+  @override
+  String get eventArafah => 'День Арафа';
+
+  @override
+  String get eventEidFitr => 'Ид аль-Фитр';
+
+  @override
+  String get eventEidAdha => 'Ид аль-Адха';
+
+  @override
+  String get eventWhiteDay => 'Белый день';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get day => 'День';
+
+  @override
+  String get previousDay => 'Предыдущий день';
+
+  @override
+  String get nextDay => 'Следующий день';
+
+  @override
+  String get previousMonth => 'Предыдущий месяц';
+
+  @override
+  String get nextMonth => 'Следующий месяц';
+
+  @override
+  String get monthTable => 'Весь месяц';
+
+  @override
+  String get calendar => 'Календарь';
+
+  @override
+  String get chooseLocation => 'Выбрать место';
+
+  @override
+  String get locationNeeded => 'Выберите место, чтобы видеть время намаза.';
+
+  @override
+  String get timesUnavailable =>
+      'Для этого дня здесь нельзя рассчитать время намаза.';
+
+  @override
+  String untilTime(String time) {
+    return 'До $time';
+  }
+
+  @override
+  String iqamaAt(String time) {
+    return 'Икамат $time';
+  }
+
+  @override
+  String movedTo(String place) {
+    return 'Похоже, вы сейчас здесь: $place.';
+  }
+
+  @override
+  String get update => 'Обновить';
+
+  @override
+  String get qibla => 'Кибла';
+
+  @override
+  String degreesFromNorth(int degrees) {
+    return '$degrees° от севера';
+  }
+
+  @override
+  String get noCompass =>
+      'В этом телефоне нет компаса. Используйте угол от севера.';
+
+  @override
+  String get facingQibla => 'Вы стоите лицом к кибле.';
+
+  @override
+  String get compassHint =>
+      'Держите телефон горизонтально, подальше от металла и магнитов.';
+
+  @override
+  String get newAlarm => 'Новый будильник';
+
+  @override
+  String get noAlarms =>
+      'Поставьте будильник относительно намаза, например за 30 минут до фаджра. Он сдвигается каждый день вместе со временем намаза.';
+
+  @override
+  String get alarmDeleted => 'Будильник удалён';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get once => 'Один раз';
+
+  @override
+  String get everyDay => 'Каждый день';
+
+  @override
+  String get ringsOnce => 'Дни не выбраны, поэтому прозвонит один раз.';
+
+  @override
+  String nextRings(String date, String time) {
+    return 'Следующие сигналы: $date, $time';
+  }
+
+  @override
+  String get noNextRing => 'Выберите место, чтобы увидеть, когда он прозвонит.';
+
+  @override
+  String get anchor => 'Относительно';
+
+  @override
+  String get before => 'До';
+
+  @override
+  String get after => 'После';
+
+  @override
+  String get offset => 'На сколько';
+
+  @override
+  String get repeat => 'Повтор';
+
+  @override
+  String get label => 'Название';
+
+  @override
+  String get vibrate => 'Вибрация';
+
+  @override
+  String get snooze => 'Отложить';
+
+  @override
+  String get dismiss => 'Выключить';
+
+  @override
+  String get stop => 'Стоп';
+
+  @override
+  String get snoozeLength => 'Отложить на';
+
+  @override
+  String get snoozeLimit => 'Сколько раз отложить';
+
+  @override
+  String get challenge => 'Чтобы выключить';
+
+  @override
+  String get challengeNone => 'Нажать кнопку';
+
+  @override
+  String get challengeShake => 'Потрясти телефон';
+
+  @override
+  String get challengeMath => 'Решить пример';
+
+  @override
+  String get challengeAndroidOnly =>
+      'Будильники iPhone всегда показывают системную кнопку «Стоп», поэтому это работает только на Android.';
+
+  @override
+  String get shakeToDismiss => 'Потрясите телефон, чтобы выключить';
+
+  @override
+  String get solveToDismiss => 'Решите пример, чтобы выключить';
+
+  @override
+  String get missedAlarm => 'Пропущенный будильник';
+
+  @override
+  String get openToUpdate => 'Откройте Ascend, чтобы обновить время';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get choose => 'Выбрать';
+
+  @override
+  String get sound => 'Звук';
+
+  @override
+  String get soundChime => 'Колокольчик';
+
+  @override
+  String get soundSoft => 'Мягкий';
+
+  @override
+  String get soundDawn => 'Рассвет';
+
+  @override
+  String get pickAudio => 'Добавить аудио с устройства';
+
+  @override
+  String get iosSoundLimit =>
+      'iPhone воспроизводит звуки уведомлений не длиннее 30 секунд.';
+
+  @override
+  String increase(String label) {
+    return 'Увеличить: $label';
+  }
+
+  @override
+  String decrease(String label) {
+    return 'Уменьшить: $label';
+  }
+
+  @override
+  String get morningAthkar => 'Утренние азкары';
+
+  @override
+  String get eveningAthkar => 'Вечерние азкары';
+
+  @override
+  String get athkarReminderBody => 'Нажмите, чтобы открыть Ascend и читать.';
+
+  @override
+  String get searchAthkar => 'Поиск азкаров';
+
+  @override
+  String get allAthkar => 'Все азкары';
+
+  @override
+  String get timeForThis => 'Сейчас их время';
+
+  @override
+  String get noResults => 'Ничего не найдено';
+
+  @override
+  String get textSize => 'Размер текста';
+
+  @override
+  String get startAgain => 'Начать заново';
+
+  @override
+  String get progress => 'Прогресс';
+
+  @override
+  String get sessionDone => 'Всё прочитано. Да примет Аллах.';
+
+  @override
+  String get countRepetition => 'Засчитать повторение';
+
+  @override
+  String get searchQuran => 'Поиск сур и аятов';
+
+  @override
+  String get surahs => 'Суры';
+
+  @override
+  String get juz => 'Джуз';
+
+  @override
+  String get bookmarks => 'Закладки';
+
+  @override
+  String get meccan => 'Мекканская';
+
+  @override
+  String get medinan => 'Мединская';
+
+  @override
+  String ayahCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count аята',
+      many: '$count аятов',
+      few: '$count аята',
+      one: '$count аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String juzNumber(int number) {
+    return 'Джуз $number';
+  }
+
+  @override
+  String hizbNumber(int number) {
+    return 'Хизб $number';
+  }
+
+  @override
+  String pageNumber(int number) {
+    return 'Страница $number';
+  }
+
+  @override
+  String get noBookmarks =>
+      'Нажмите на аят во время чтения, чтобы добавить закладку.';
+
+  @override
+  String get addBookmark => 'Добавить закладку';
+
+  @override
+  String get removeBookmark => 'Удалить закладку';
+
+  @override
+  String get searchSettings => 'Поиск в настройках';
+
+  @override
+  String get location => 'Место';
+
+  @override
+  String get useGps => 'Использовать моё местоположение';
+
+  @override
+  String get locating => 'Определяем местоположение…';
+
+  @override
+  String get searchCity => 'Поиск города';
+
+  @override
+  String get coordinates => 'Координаты';
+
+  @override
+  String get enterCoordinates => 'Ввести координаты';
+
+  @override
+  String get useCoordinates => 'Использовать эти координаты';
+
+  @override
+  String get latitude => 'Широта';
+
+  @override
+  String get longitude => 'Долгота';
+
+  @override
+  String get timeZone => 'Часовой пояс';
+
+  @override
+  String get invalidCoordinates =>
+      'Широта должна быть от −90 до 90, долгота от −180 до 180.';
+
+  @override
+  String get locationDenied =>
+      'У Ascend нет доступа к местоположению. Найдите свой город или разрешите доступ в настройках.';
+
+  @override
+  String get locationOff =>
+      'Геолокация на телефоне выключена. Включите её или найдите свой город.';
+
+  @override
+  String get locationFailed =>
+      'Не удалось определить местоположение. Попробуйте на улице или найдите свой город.';
+
+  @override
+  String get openSettings => 'Открыть настройки';
+
+  @override
+  String get autoUpdateLocation => 'Обновлять в поездках';
+
+  @override
+  String get autoUpdateLocationHint =>
+      'Если выключено, Ascend спросит, прежде чем менять место.';
+
+  @override
+  String get checkMethod =>
+      'Вы в другой стране. Проверьте метод расчёта в настройках.';
+
+  @override
+  String get calculation => 'Расчёт';
+
+  @override
+  String get method => 'Метод';
+
+  @override
+  String get madhab => 'Время асра';
+
+  @override
+  String get madhabShafi =>
+      'Стандартное (шафиитский, маликитский, ханбалитский)';
+
+  @override
+  String get madhabHanafi => 'Ханафитское (позже)';
+
+  @override
+  String get highLatitude => 'Высокие широты';
+
+  @override
+  String get automatic => 'Автоматически';
+
+  @override
+  String get middleOfNight => 'Середина ночи';
+
+  @override
+  String get seventhOfNight => 'Седьмая часть ночи';
+
+  @override
+  String get twilightAngle => 'Угол сумерек';
+
+  @override
+  String get useSuggested => 'Вернуть рекомендуемое для моего региона';
+
+  @override
+  String get adjustments => 'Поправка времени (минуты)';
+
+  @override
+  String get iqama => 'Икамат';
+
+  @override
+  String get iqamaHint =>
+      'Показывает время икамата в вашей мечети, считая от азана.';
+
+  @override
+  String get off => 'Выкл.';
+
+  @override
+  String get display => 'Язык и отображение';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get use24Hour => '24-часовой формат';
+
+  @override
+  String get arabicDigits => 'Арабо-индийские цифры';
+
+  @override
+  String get firstWeekday => 'Первый день недели';
+
+  @override
+  String get appearance => 'Оформление';
+
+  @override
+  String get theme => 'Тема';
+
+  @override
+  String get themeSystem => 'Как в телефоне';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get pureBlack => 'Чистый чёрный (OLED)';
+
+  @override
+  String get pureBlackHint => 'Отключает пиксели в тёмной теме.';
+
+  @override
+  String get dynamicColor => 'Цвета обоев';
+
+  @override
+  String get dynamicColorHint => 'На Android 12 и новее.';
+
+  @override
+  String get accentColor => 'Акцентный цвет';
+
+  @override
+  String get notifications => 'Уведомления';
+
+  @override
+  String get allowReminders => 'Напоминания о намазе';
+
+  @override
+  String get persistentNotification => 'Постоянный отсчёт';
+
+  @override
+  String get persistentAndroidHint =>
+      'Тихое уведомление со следующим намазом, которое остаётся на месте. Если смахнуть его, оно вернётся, пока это включено.';
+
+  @override
+  String get persistentIosHint =>
+      'iPhone не допускает постоянных уведомлений. Ascend использует «Эфир активности». iOS завершает его примерно через 8 часов, он вернётся при открытии Ascend. Виджеты всегда актуальны.';
+
+  @override
+  String get showPersistent => 'Показывать отсчёт';
+
+  @override
+  String get showLiveActivity => 'Показывать «Эфир активности»';
+
+  @override
+  String get showAllPrayers => 'Все намазы в развёрнутом виде';
+
+  @override
+  String get showOnLockScreen => 'Показывать на экране блокировки';
+
+  @override
+  String get reminders => 'Напоминания';
+
+  @override
+  String get defaultForAll => 'По умолчанию для всех намазов';
+
+  @override
+  String get usesDefault => 'Как по умолчанию';
+
+  @override
+  String get useDefault => 'Использовать по умолчанию';
+
+  @override
+  String get enabled => 'Напоминать';
+
+  @override
+  String get atTime => 'Во время намаза';
+
+  @override
+  String get delivery => 'Вид оповещения';
+
+  @override
+  String get deliverySilent => 'Без звука';
+
+  @override
+  String get deliveryStandard => 'Со звуком';
+
+  @override
+  String get deliveryAdhan => 'Полный азан';
+
+  @override
+  String get adhanPlaceholderHint =>
+      'В Ascend нет записи азана, звучит временный сигнал. Добавьте свою запись в разделе «Звук».';
+
+  @override
+  String get quietHours => 'Тихие часы';
+
+  @override
+  String get quietHoursHint =>
+      'Напоминания приходят без звука. Будильники звонят всегда.';
+
+  @override
+  String get from => 'С';
+
+  @override
+  String get to => 'До';
+
+  @override
+  String get silenceAdhan => 'Без звука азана';
+
+  @override
+  String get silenceAdhanHint => 'Полный азан приходит без звука.';
+
+  @override
+  String get alarmDefaultsHint =>
+      'Для новых будильников. Громкость на Android действует для всех будильников.';
+
+  @override
+  String get volumeRamp => 'Нарастание громкости';
+
+  @override
+  String get morningEnds => 'Утро заканчивается';
+
+  @override
+  String get eveningStarts => 'Вечер начинается';
+
+  @override
+  String get eveningEnds => 'Вечер заканчивается';
+
+  @override
+  String reminderAfter(String prayer) {
+    return 'Напоминать после: $prayer';
+  }
+
+  @override
+  String get counter => 'Счётчик';
+
+  @override
+  String get haptics => 'Вибрация при счёте';
+
+  @override
+  String get dailyReset => 'Каждый день заново';
+
+  @override
+  String get dailyResetHint =>
+      'Утренний счёт сбрасывается на фаджр, вечерний — с началом вечера.';
+
+  @override
+  String get font => 'Шрифт';
+
+  @override
+  String get keepAwake => 'Не гасить экран при чтении';
+
+  @override
+  String get resumeReading => 'Помнить место чтения';
+
+  @override
+  String get resumeReadingHint =>
+      'Показывает кнопку, которая вернёт к последнему аяту.';
+
+  @override
+  String get hijriCalendar => 'Календарь хиджры';
+
+  @override
+  String get maghribRule =>
+      'День по хиджре начинается на магриб, тогда и меняется дата.';
+
+  @override
+  String get calendarSystem => 'Календарь';
+
+  @override
+  String get ummAlQura => 'Умм аль-Кура';
+
+  @override
+  String get tabular => 'Табличный (расчётный)';
+
+  @override
+  String get dayAdjustment => 'Поправка в днях';
+
+  @override
+  String get dayAdjustmentHint => 'Если у вас месяц начался в другой день.';
+
+  @override
+  String get reliability => 'Фоновая работа и надёжность';
+
+  @override
+  String get reliabilityAndroid =>
+      'Напоминания и будильники используют точные сигналы Android и восстанавливаются после перезагрузки. Некоторые телефоны останавливают их, если не разрешить указанное ниже.';
+
+  @override
+  String get reliabilityIos =>
+      'iPhone хранит до 64 будущих уведомлений. Ascend пополняет их при открытии и когда iOS разрешает обновление в фоне, поэтому открывайте приложение раз в несколько дней.';
+
+  @override
+  String get permissions => 'Разрешения';
+
+  @override
+  String get permissionNotifications => 'Уведомления';
+
+  @override
+  String get permissionNotificationsWhy => 'Нужны для напоминаний и отсчёта.';
+
+  @override
+  String get permissionExact => 'Точные будильники';
+
+  @override
+  String get permissionExactWhy =>
+      'Чтобы напоминания приходили минута в минуту.';
+
+  @override
+  String get permissionFullScreen => 'Будильники на весь экран';
+
+  @override
+  String get permissionFullScreenWhy =>
+      'Показывает будильник поверх экрана блокировки.';
+
+  @override
+  String get permissionSystemAlarms => 'Системные будильники';
+
+  @override
+  String get permissionSystemAlarmsWhy =>
+      'На iOS 26 и новее будильники звонят даже в беззвучном режиме. Более старые версии присылают повторные оповещения.';
+
+  @override
+  String get battery => 'Батарея без ограничений';
+
+  @override
+  String get batteryWhy =>
+      'Не даёт телефону задерживать напоминания ради экономии заряда.';
+
+  @override
+  String get backgroundRefresh => 'Фоновое обновление';
+
+  @override
+  String get backgroundRefreshWhy =>
+      'Позволяет iOS пополнять будущие напоминания.';
+
+  @override
+  String makerSettings(String maker) {
+    return 'Фоновые настройки $maker';
+  }
+
+  @override
+  String get makerSettingsWhy =>
+      'Телефон может останавливать приложения в фоне. Разрешите Ascend запускаться самостоятельно.';
+
+  @override
+  String get allow => 'Разрешить';
+
+  @override
+  String get allowed => 'Разрешено';
+
+  @override
+  String get open => 'Открыть';
+
+  @override
+  String get rescheduleNow => 'Запланировать всё заново';
+
+  @override
+  String rescheduled(int reminders, int alarms) {
+    return 'Запланировано: напоминаний $reminders, будильников $alarms';
+  }
+
+  @override
+  String get diagnostics => 'Ближайшие по плану';
+
+  @override
+  String scheduledCount(int count) {
+    return 'Зарегистрировано в системе: $count';
+  }
+
+  @override
+  String muteOn(String prayer, String day) {
+    return 'Отключить звук, $prayer: $day';
+  }
+
+  @override
+  String unmuteOn(String prayer, String day) {
+    return 'Включить звук, $prayer: $day';
+  }
+
+  @override
+  String mutedOn(String prayer, String day) {
+    return '$prayer, напоминания выключены: $day';
+  }
+
+  @override
+  String unmutedOn(String prayer, String day) {
+    return '$prayer, напоминания включены: $day';
+  }
+
+  @override
+  String get fastingToday => 'Вы сегодня поститесь?';
+
+  @override
+  String get yes => 'Да';
+
+  @override
+  String get no => 'Нет';
+
+  @override
+  String get fasting => 'Пост';
+
+  @override
+  String get notFasting => 'Без поста';
+
+  @override
+  String get changeAnswer => 'Изменить ответ';
+
+  @override
+  String get northShort => 'С';
+
+  @override
+  String get preview => 'Предпросмотр';
+
+  @override
+  String get notificationTextHint =>
+      'Текст уведомлений следует размеру шрифта в настройках экрана телефона.';
+
+  @override
+  String get notificationIcon => 'Значок уведомления';
+
+  @override
+  String get iconMoon => 'Луна этой ночью';
+
+  @override
+  String get iconPrayer => 'Следующий намаз';
+
+  @override
+  String get iconArch => 'Арка Ascend';
+
+  @override
+  String get notificationColor => 'Цвет уведомления';
+
+  @override
+  String get iftarCountdown => 'Отсчёт до ифтара';
+
+  @override
+  String get iftarCountdownHint => 'В дни поста, от фаджра до магриба.';
+
+  @override
+  String get showMoon => 'Луна рядом с датой';
+
+  @override
+  String get reminderLook => 'Что показывать в напоминаниях';
+
+  @override
+  String get reminderCountdownHint =>
+      'В заблаговременных напоминаниях — время до намаза.';
+
+  @override
+  String get popUp => 'Показывать поверх экрана';
+
+  @override
+  String get popUpHint =>
+      'Если выключено, напоминания сразу уходят в шторку. Полный азан и будильники появляются всегда, чтобы их можно было остановить.';
+
+  @override
+  String get removeAfter => 'Убирать через';
+
+  @override
+  String get keepUntilDismissed => 'Пока не закрыто';
+
+  @override
+  String get colorAmber => 'Янтарный';
+
+  @override
+  String get colorNeutral => 'Нейтральный';
+
+  @override
+  String get tryNotification => 'Проверить уведомление';
+
+  @override
+  String get notificationsBlocked =>
+      'Уведомления для Ascend выключены. Включите их в настройках телефона.';
+
+  @override
+  String get phoneNotificationSettings => 'Настройки уведомлений телефона';
+
+  @override
+  String get phoneNotificationSettingsHint =>
+      'Включайте и выключайте отдельные виды уведомлений.';
+
+  @override
+  String get shownDetails => 'Показывать';
+
+  @override
+  String get showHijriDate => 'Дата по хиджре';
+
+  @override
+  String get showCity => 'Город';
+
+  @override
+  String get showSunrise => 'Восход в списке';
+
+  @override
+  String get showCountdown => 'Отсчёт';
+
+  @override
+  String get showPrayerList => 'Время всех намазов';
+
+  @override
+  String get showPrayerListHint => 'Нужен широкий виджет, около 4 столбцов.';
+
+  @override
+  String get homeWidget => 'Виджет главного экрана';
+
+  @override
+  String get addWidget => 'Добавить на главный экран';
+
+  @override
+  String get addWidgetFailed =>
+      'Ваш главный экран не позволяет добавить виджет отсюда. Нажмите на него и удерживайте, затем выберите «Виджеты».';
+
+  @override
+  String get background => 'Фон';
+
+  @override
+  String get opacity => 'Непрозрачность фона';
+
+  @override
+  String get askOnHome => 'Спрашивать на главной';
+
+  @override
+  String get askOnHomeHint => 'Показывает вопрос и отсчёт до магриба.';
+
+  @override
+  String get fastingRemindersHint =>
+      'Напоминания об ифтаре приходят в дни, когда вы ответили «Да», а в Рамадан и без ответа. В тихие часы они тоже без звука.';
+
+  @override
+  String get suhoorReminder => 'До конца сухура';
+
+  @override
+  String get iftarReminder => 'До ифтара';
+
+  @override
+  String get iftarNowReminder => 'Во время ифтара';
+
+  @override
+  String get fastingDays => 'Дни, когда я обычно пощусь';
+
+  @override
+  String get fastingDaysHint =>
+      'Напоминание о сухуре приходит в эти дни, но никогда в праздники и дни ташрика.';
+
+  @override
+  String get fastMondayThursday => 'Понедельник и четверг';
+
+  @override
+  String get fastWhiteDays => 'Белые дни';
+
+  @override
+  String get suhoor => 'Сухур';
+
+  @override
+  String get iftar => 'Ифтар';
+
+  @override
+  String suhoorEndsIn(String time) {
+    return 'Сухур закончится через $time';
+  }
+
+  @override
+  String iftarIn(String time) {
+    return 'Ифтар через $time';
+  }
+
+  @override
+  String get breakFast => 'Время разговения';
+
+  @override
+  String get remindersOff =>
+      'Напоминания о намазе выключены, поэтому эти тоже не придут.';
+
+  @override
+  String fastingCountdown(String time) {
+    return 'Магриб через $time';
+  }
+
+  @override
+  String get fastCompleted => 'Пост завершён';
+
+  @override
+  String get nextHolidays => 'Ближайшие праздники';
+
+  @override
+  String get holidaysHint =>
+      'Даты рассчитаны. Местное наблюдение луны может сдвинуть их на день-два.';
+
+  @override
+  String inDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Через $days дня',
+      many: 'Через $days дней',
+      few: 'Через $days дня',
+      one: 'Через $days день',
+      zero: 'Сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countdownMoves => 'Отсчёт переходит к следующему намазу';
+
+  @override
+  String get nothingScheduled => 'Ничего не запланировано.';
+
+  @override
+  String get data => 'Ваши данные';
+
+  @override
+  String get exportSettings => 'Создать копию';
+
+  @override
+  String get exportHint =>
+      'Сохраняет в один файл настройки, место, будильники, закладки, прогресс чтения и счётчики. Добавленные вами звуки не входят.';
+
+  @override
+  String get exported => 'Копия сохранена';
+
+  @override
+  String get importSettings => 'Восстановить из копии';
+
+  @override
+  String get imported => 'Данные восстановлены';
+
+  @override
+  String get importFailed => 'Этот файл не является копией Ascend.';
+
+  @override
+  String get resetSettings => 'Сбросить настройки';
+
+  @override
+  String get resetHint =>
+      'Возвращает исходные значения. Место, язык, будильники и закладки сохраняются.';
+
+  @override
+  String get about => 'О приложении';
+
+  @override
+  String get version => 'Версия';
+
+  @override
+  String get licenses => 'Лицензии';
+
+  @override
+  String get credits => 'Благодарности';
+
+  @override
+  String get offlinePromise =>
+      'Ascend работает только на вашем телефоне и никогда не подключается к интернету.';
+
+  @override
+  String get welcome => 'Добро пожаловать в Ascend';
+
+  @override
+  String get whereAreYou => 'Где вы?';
+
+  @override
+  String get locationReason =>
+      'Время намаза зависит от места. Данные о нём остаются на этом телефоне.';
+
+  @override
+  String get howCalculated => 'Как рассчитывать время?';
+
+  @override
+  String get methodReason =>
+      'Это обычный метод в вашем регионе. Сверьтесь со своей мечетью и измените при необходимости.';
+
+  @override
+  String get stayOnTime => 'Всё вовремя';
+
+  @override
+  String get permissionsReason =>
+      'Разрешите это, чтобы напоминания и будильники не опаздывали. Позже можно изменить в настройках.';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get continueLabel => 'Далее';
+
+  @override
+  String get start => 'Начать';
+
+  @override
+  String get channelReminders => 'Напоминания о намазе';
+
+  @override
+  String get channelSilent => 'Напоминания без звука';
+
+  @override
+  String get channelAdhan => 'Полный азан';
+
+  @override
+  String get repeatWeekly => 'Еженедельно';
+
+  @override
+  String get repeatInterval => 'Раз в несколько дней';
+
+  @override
+  String get repeatMonthly => 'Ежемесячно';
+
+  @override
+  String get repeatDates => 'Выбранные даты';
+
+  @override
+  String everyNWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Раз в $count недели',
+      many: 'Раз в $count недель',
+      few: 'Раз в $count недели',
+      one: 'Раз в $count неделю',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyNDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Раз в $count дня',
+      many: 'Раз в $count дней',
+      few: 'Раз в $count дня',
+      one: 'Раз в $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get howOften => 'Как часто';
+
+  @override
+  String get startingOn => 'Начиная с';
+
+  @override
+  String monthlyOn(String days) {
+    return 'Каждый месяц: $days';
+  }
+
+  @override
+  String hijriMonthlyOn(String days) {
+    return 'Каждый месяц хиджры: $days';
+  }
+
+  @override
+  String get hijriMonths => 'Месяцы хиджры';
+
+  @override
+  String get monthDayHint => 'Месяцы без выбранного дня пропускаются.';
+
+  @override
+  String get addDate => 'Добавить дату';
+
+  @override
+  String get removeDate => 'Удалить эту дату';
+
+  @override
+  String datesChosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count даты',
+      many: '$count дат',
+      few: '$count даты',
+      one: '$count дата',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get differentTimes => 'Своё время для каждого дня';
+
+  @override
+  String get noUpcoming => 'Нет ближайших дней. Выберите хотя бы один.';
+
+  @override
+  String get clockTime => 'Точное время';
+
+  @override
+  String get ringAt => 'Звонит в';
+
+  @override
+  String get duha => 'Духа';
+
+  @override
+  String get fajrEnded => 'Время фаджра закончилось';
+
+  @override
+  String get otherTimes => 'Другое время';
+
+  @override
+  String get duhaHint =>
+      'Духа начинается примерно через 15 минут после восхода и заканчивается примерно за 10 минут до того, как солнце пройдёт высшую точку.';
+
+  @override
+  String get monochrome => 'Монохромный';
+
+  @override
+  String get tasbeeh => 'Тасбих';
+
+  @override
+  String get tasbeehHint => 'Счёт зикра с источником';
+
+  @override
+  String get afterPrayer => 'После намаза';
+
+  @override
+  String get beforeSleep => 'Перед сном';
+
+  @override
+  String get goal => 'Моя цель';
+
+  @override
+  String get noGoal => 'Без цели';
+
+  @override
+  String get noNarratedCount =>
+      'Для этого не передано определённого числа, поэтому цель вы выбираете сами.';
+
+  @override
+  String roundsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Завершено $count круга',
+      many: 'Завершено $count кругов',
+      few: 'Завершено $count круга',
+      one: 'Завершён $count круг',
+      zero: 'Пока ни одного круга',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayCount(String count) {
+    return 'Сегодня: $count';
+  }
+
+  @override
+  String get undoCount => 'Отменить один';
+
+  @override
+  String get moon => 'Луна';
+
+  @override
+  String get moonNew => 'Новолуние';
+
+  @override
+  String get moonWaxingCrescent => 'Растущий серп';
+
+  @override
+  String get moonFirstQuarter => 'Первая четверть';
+
+  @override
+  String get moonWaxingGibbous => 'Растущая луна';
+
+  @override
+  String get moonFull => 'Полнолуние';
+
+  @override
+  String get moonWaningGibbous => 'Убывающая луна';
+
+  @override
+  String get moonLastQuarter => 'Последняя четверть';
+
+  @override
+  String get moonWaningCrescent => 'Убывающий серп';
+
+  @override
+  String moonLit(String percent) {
+    return 'Освещено $percent';
+  }
+
+  @override
+  String get nextPhases => 'Следующие фазы';
+
+  @override
+  String get moonHint =>
+      'Рассчитано для вашего часового пояса. Месяц хиджры начинается с нового серпа, через день или позже после новолуния, поэтому даты немного отличаются.';
+
+  @override
+  String get chooseDhikr => 'Выбрать другой зикр';
+
+  @override
+  String get hapticStrength => 'Сила вибрации';
+
+  @override
+  String get hapticMilestones => 'Только важные моменты';
+
+  @override
+  String get hapticMilestonesHint =>
+      'Вибрирует в конце фразы или круга, а не при каждом счёте.';
+
+  @override
+  String get hapticHint => 'В беззвучном режиме вибрации нет.';
+
+  @override
+  String get hapticUnsupported => 'Это устройство не умеет вибрировать.';
+
+  @override
+  String resetToDefault(String label) {
+    return 'Сбросить: $label';
+  }
+
+  @override
+  String get motionAndProgress => 'Анимация и прогресс';
+
+  @override
+  String get animationSpeed => 'Скорость анимации';
+
+  @override
+  String get progressThickness => 'Толщина полосы прогресса';
+
+  @override
+  String get tapToTry => 'Нажмите на число, чтобы проверить';
+
+  @override
+  String get alarmVolume => 'Громкость будильника';
+
+  @override
+  String get adhanVolume => 'Громкость азана';
+
+  @override
+  String get volumeHint =>
+      'Доля от громкости телефона, которая тоже действует.';
+
+  @override
+  String get listen => 'Прослушать';
+
+  @override
+  String get custom => 'Своё значение';
+
+  @override
+  String numberRange(String min, String max) {
+    return 'От $min до $max';
+  }
+
+  @override
+  String get arabicFont => 'Арабский шрифт';
+
+  @override
+  String get interfaceFont => 'Шрифт приложения';
+
+  @override
+  String get phoneFont => 'Шрифт телефона';
+
+  @override
+  String get defaultLabel => 'По умолчанию';
+
+  @override
+  String get fontSample => 'Лучшие слова — поминание Аллаха.';
+
+  @override
+  String get interfaceFontHint =>
+      'Для меню и переводов. Заголовки сохраняют свой шрифт. Если букв нет в шрифте, используется шрифт телефона.';
+
+  @override
+  String get quranFontHint =>
+      'Показаны только шрифты со всеми знаками османского письма.';
+
+  @override
+  String get minutesUnit => 'мин';
+
+  @override
+  String get hapticFollow => 'Как вибрация касаний телефона';
+
+  @override
+  String get hapticFollowHint =>
+      'Если она выключена в настройках телефона, счёт тоже не вибрирует.';
+
+  @override
+  String get deliveryVibrate => 'Только вибрация';
+
+  @override
+  String get vibration => 'Вибрация';
+
+  @override
+  String get vibrationBrief => 'Короткая';
+
+  @override
+  String get vibrationNormal => 'Обычная';
+
+  @override
+  String get vibrationLong => 'Длинная';
+
+  @override
+  String get vibrationPulsing => 'Прерывистая';
+
+  @override
+  String get dnd => 'Не беспокоить во время намаза';
+
+  @override
+  String get dndSwitch => 'Отключать звук телефона на время намаза';
+
+  @override
+  String get dndHint =>
+      'Включает «Не беспокоить» на каждый намаз и затем выключает. Если вы включили режим сами, он останется.';
+
+  @override
+  String get dndPrayers => 'Намазы';
+
+  @override
+  String get dndTimes => 'Время';
+
+  @override
+  String get dndStart => 'Начинается после азана';
+
+  @override
+  String get dndLength => 'Длится';
+
+  @override
+  String get dndFriday => 'Пятничный намаз длится';
+
+  @override
+  String get dndTimesHint =>
+      'Если задано время икамата, начинается с икамата. В пятницу начинается с зухра.';
+
+  @override
+  String get dndAllows => 'Что будет слышно';
+
+  @override
+  String get dndPriority => 'Что разрешает телефон';
+
+  @override
+  String get dndAlarmsOnly => 'Только будильники';
+
+  @override
+  String get dndAllowsHint =>
+      'Выберите людей и приложения в настройках «Не беспокоить». Напоминания Ascend в это время без звука.';
+
+  @override
+  String get permissionDnd => 'Доступ к «Не беспокоить»';
+
+  @override
+  String get permissionDndWhy =>
+      'Позволяет Ascend включать и выключать этот режим.';
+
+  @override
+  String get dndTurnsOn => '«Не беспокоить» включается';
+
+  @override
+  String get dndTurnsOff => '«Не беспокоить» выключается';
+
+  @override
+  String get readingLayout => 'Вид';
+
+  @override
+  String get layoutFlowing => 'Сплошной текст';
+
+  @override
+  String get pageColor => 'Цвет страницы';
+
+  @override
+  String get pageApp => 'Как в приложении';
+
+  @override
+  String get pageSepia => 'Сепия';
+
+  @override
+  String get pageNight => 'Тёплый тёмный';
+
+  @override
+  String get goTo => 'Перейти';
+
+  @override
+  String get page => 'Страница';
+
+  @override
+  String get textAndPage => 'Текст и страница';
+
+  @override
+  String get copyVerse => 'Копировать аят';
+
+  @override
+  String get copied => 'Скопировано';
+
+  @override
+  String get startReading => 'Начать чтение';
+
+  @override
+  String quartersOf(String juz) {
+    return 'Четверти: $juz';
+  }
+
+  @override
+  String get bookmarkRemoved => 'Закладка удалена';
+
+  @override
+  String get accuracyHigh => 'Высокая точность';
+
+  @override
+  String get accuracyMedium => 'Средняя точность';
+
+  @override
+  String get accuracyLow => 'Низкая точность';
+
+  @override
+  String get accuracyUnknown => 'Телефон не сообщает точность';
+
+  @override
+  String accuracyWithin(String degrees) {
+    return 'Точность около $degrees°';
+  }
+
+  @override
+  String get calibrateHint =>
+      'Несколько раз проведите телефоном «восьмёрку», пока точность не улучшится.';
+
+  @override
+  String get magnetNearby =>
+      'Рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол.';
+
+  @override
+  String get compassUnreliable => 'Пока не полагайтесь на компас.';
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ringsIn(String duration) {
+    return 'До сигнала: $duration';
+  }
+
+  @override
+  String get vibrateOnlyHint =>
+      'Напоминания вибрируют вместо звука или азана. Будильники по-прежнему звонят.';
+
+  @override
+  String get layoutVerses => 'Список аятов';
+
+  @override
+  String get layoutAyah => 'Аят за аятом';
+
+  @override
+  String get dailyGoal => 'Цель на день';
+
+  @override
+  String get dailyGoalHint =>
+      'Каждый аят засчитывается раз в день, если немного задержаться на нём. Это видите только вы.';
+
+  @override
+  String versesToday(String count, String goal) {
+    return 'Сегодня аятов: $count из $goal';
+  }
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня подряд',
+      many: '$count дней подряд',
+      few: '$count дня подряд',
+      one: '$count день подряд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startStreak => 'Выполните цель на сегодня, чтобы начать серию';
+
+  @override
+  String get goalReached => 'Цель на сегодня выполнена';
+
+  @override
+  String surahFinished(String surah) {
+    return '$surah: сура прочитана';
+  }
+
+  @override
+  String get quranFinished => 'Вы прочитали весь Коран';
+
+  @override
+  String get quranFinishedDetail => 'Следующее чтение начинается сейчас.';
+
+  @override
+  String wholeQuran(String count, String total) {
+    return 'Весь Коран: $count из $total аятов';
+  }
+
+  @override
+  String get turnPhone => 'Поворачивайтесь, пока Кааба не окажется в рамке.';
+
+  @override
+  String get toYourRight => 'направо';
+
+  @override
+  String get toYourLeft => 'налево';
+
+  @override
+  String get backToTop => 'Наверх';
+
+  @override
+  String get backToSurahStart => 'К началу суры';
+
+  @override
+  String get returnToVerse => 'Вернуться';
+
+  @override
+  String get gregorian => 'Григорианский';
+
+  @override
+  String get yourReading => 'Ваше чтение';
+
+  @override
+  String get lastSevenDays => 'Последние 7 дней';
+
+  @override
+  String get hijri => 'Хиджра';
+
+  @override
+  String get monthTitle => 'Время на месяц';
+
+  @override
+  String get importHint =>
+      'Заменит настройки, будильники, закладки и прогресс на этом телефоне.';
+
+  @override
+  String get prayerTimes => 'Время намаза';
+
+  @override
+  String get saveAthkar => 'Сохранить';
+
+  @override
+  String get saved => 'Сохранённые';
+
+  @override
+  String get share => 'Поделиться';
+
+  @override
+  String get suggestions => 'Предложения';
+
+  @override
+  String get topicDaily => 'Повседневное';
+
+  @override
+  String get topicFood => 'Еда и пост';
+
+  @override
+  String get topicHajj => 'Хадж и жертва';
+
+  @override
+  String get topicHardship => 'Тревога и защита';
+
+  @override
+  String get topicIllness => 'Болезнь и смерть';
+
+  @override
+  String get topicPeople => 'Люди и встречи';
+
+  @override
+  String get topicPraise => 'Прощение и хвала';
+
+  @override
+  String get topicPrayer => 'Намаз и мечеть';
+
+  @override
+  String get topicSleep => 'Сон и пробуждение';
+
+  @override
+  String get topicTravel => 'Путешествие';
+
+  @override
+  String get topicWeather => 'Погода и новолуние';
+
+  @override
+  String get unsaveAthkar => 'Убрать из сохранённых';
+}

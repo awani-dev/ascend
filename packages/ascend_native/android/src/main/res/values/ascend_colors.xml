@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For notifications, which follow the phone's theme and not the app's. -->
+<resources>
+    <color name="ascend_muted">#5B6062</color>
+    <color name="ascend_highlight">#14000000</color>
+</resources>

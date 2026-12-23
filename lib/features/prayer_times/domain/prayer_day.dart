@@ -1,0 +1,113 @@
+import 'package:ascend/core/result.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+
+/// One prayer at one instant (UTC).
+typedef PrayerInstant = ({Prayer prayer, DateTime at, CivilDate day});
+
+typedef DuhaWindow = ({DateTime start, DateTime end});
+
+/// All computed instants (UTC) for one civil day at one place.
+final class PrayerDay {
+  const new({
+    required this.date,
+    required this.times,
+    required this.midnight,
+    required this.lastThird,
+    this.duha,
+  });
+
+  final CivilDate date;
+  final Map<Prayer, DateTime> times;
+
+  /// Middle of the night that begins at this day's Maghrib.
+  final DateTime midnight;
+
+  /// Start of the last third of the night that begins at this day's Maghrib.
+  final DateTime lastThird;
+
+  /// When Duha may be prayed, or null where the day is too short for it.
+  final DuhaWindow? duha;
+
+  DateTime operator [](Prayer prayer) => times[prayer]!;
+
+  DateTime? extra(ExtraTime time) => switch (time) {
+    ExtraTime.sunrise => this[Prayer.sunrise],
+    ExtraTime.duha => duha?.start,
+    ExtraTime.midnight => midnight,
+    ExtraTime.lastThird => lastThird,
+  };
+
+  Iterable<PrayerInstant> get instants =>
+      Prayer.values.map((p) => (prayer: p, at: this[p], day: date));
+}
+
+/// Swappable prayer-time engine. Must compute locally.
+abstract interface class PrayerTimesCalculator {
+  Result<PrayerDay> compute({
+    required CivilDate date,
+    required GeoPoint point,
+    required CalculationSettings settings,
+  });
+}
+
+/// Computes and memoises days for one place and one set of parameters.
+final class PrayerSchedule {
+  new({
+    required this._calculator,
+    required this.place,
+    required this.settings,
+    required this._zones,
+  });
+
+  final PrayerTimesCalculator _calculator;
+  final ZoneService _zones;
+  final Place place;
+  final CalculationSettings settings;
+  final Map<CivilDate, Result<PrayerDay>> _cache = {};
+
+  Result<PrayerDay> day(CivilDate date) => _cache.putIfAbsent(
+    date,
+    () =>
+        _calculator.compute(date: date, point: place.point, settings: settings),
+  );
+
+  CivilDate dateAt(DateTime instant) => _zones.dateAt(instant, place.zoneId);
+
+  /// When clocks at this place show [minute] on [date].
+  DateTime instantAt(CivilDate date, MinuteOfDay minute) =>
+      _zones.instantAt(date, minute, place.zoneId);
+
+  /// Computable days from [first], skipping any the engine cannot resolve.
+  Iterable<PrayerDay> days(CivilDate first, int count) sync* {
+    for (var i = 0; i < count; i++) {
+      if (day(first.addDays(i)) case Ok(:final value)) yield value;
+    }
+  }
+}
+
+/// Where an instant falls in the prayer timeline.
+typedef PrayerPosition = ({PrayerInstant? current, PrayerInstant next});
+
+/// Finds the current and next prayer, including across midnight.
+final class GetNextPrayer {
+  const new();
+
+  Result<PrayerPosition> call(PrayerSchedule schedule, DateTime now) {
+    final today = schedule.dateAt(now);
+    final timeline =
+        schedule
+            .days(today.addDays(-1), 4)
+            .expand((day) => day.instants)
+            .toList()
+          ..sort((a, b) => a.at.compareTo(b.at));
+    PrayerInstant? current;
+    for (final item in timeline) {
+      if (item.at.isAfter(now)) return Ok((current: current, next: item));
+      current = item;
+    }
+    return const Err(PrayerTimesUnavailable());
+  }
+}

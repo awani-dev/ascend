@@ -1,0 +1,290 @@
+package app.ascend.bridge
+
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.net.Uri
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.PowerManager
+import android.os.VibrationEffect
+import android.os.Vibrator
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+
+object Sounds {
+    private val bundled = mapOf(
+        "chime" to R.raw.ascend_chime,
+        "soft" to R.raw.ascend_soft,
+        "dawn" to R.raw.ascend_dawn,
+        "adhan" to R.raw.ascend_adhan_placeholder,
+    )
+
+    fun bundledUri(context: Context, soundId: String): Uri = Uri.parse(
+        "android.resource://${context.packageName}/${bundled[soundId] ?: R.raw.ascend_chime}",
+    )
+
+    /** The user's own file when it still exists, otherwise a bundled tone. */
+    fun uri(context: Context, soundId: String, path: String?): Uri =
+        path?.let(::File)?.takeIf(File::exists)?.let(Uri::fromFile) ?: bundledUri(context, soundId)
+}
+
+/**
+ * Plays alarms and full-length adhan audio. Type `systemExempted`, which
+ * Android grants to apps holding an exact-alarm permission so that they can
+ * keep an alarm going in the background.
+ */
+class RingService : Service() {
+    private val handler = Handler(Looper.getMainLooper())
+    private var player: MediaPlayer? = null
+    private var focus: AudioFocusRequest? = null
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var ringing: Snooze? = null
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_ALARM -> {
+                val alarm = PlanStore.decodeAlarm(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!))
+                ringAlarm(alarm, intent.getIntExtra(EXTRA_COUNT, 0))
+            }
+            ACTION_ADHAN ->
+                playAdhan(PlanStore.decodeReminder(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!)))
+            ACTION_SNOOZE -> snooze()
+            else -> finish()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun ringAlarm(alarm: NativeAlarm, count: Int) {
+        silence()
+        foreground(Notifications(this).alarm(alarm, count))
+        ringing = Snooze(alarm, alarm.atMs, count)
+        wakeLock = getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ascend:ring")
+            .apply { acquire(RING_LIMIT_MS + 5_000) }
+        play(
+            Sounds.uri(this, alarm.soundId, alarm.customSoundPath),
+            Sounds.bundledUri(this, alarm.soundId),
+            AudioAttributes.USAGE_ALARM,
+            loop = true,
+        )
+        ramp(alarm.rampSeconds * 1000, alarm.volume / 100f)
+        if (alarm.vibrate) vibrate()
+        handler.postDelayed(::onUnanswered, RING_LIMIT_MS)
+    }
+
+    private fun playAdhan(reminder: NativeReminder) {
+        // An alarm that is already ringing wins.
+        if (ringing != null) {
+            Notifications(this).showReminder(reminder)
+            return
+        }
+        silence()
+        foreground(Notifications(this).adhan(reminder))
+        val soundId = if (reminder.delivery == NativeDelivery.ADHAN) "adhan" else reminder.soundId
+        play(
+            Sounds.uri(this, soundId, reminder.customSoundPath),
+            Sounds.bundledUri(this, soundId),
+            AudioAttributes.USAGE_NOTIFICATION_RINGTONE,
+            loop = false,
+        )
+        player?.setVolume(reminder.volume / 100f, reminder.volume / 100f)
+        Vibrations.play(this, reminder.vibration)
+        player?.setOnCompletionListener {
+            // Leave the notification behind once the audio ends.
+            silence()
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_DETACH)
+            stopSelf()
+        } ?: finish()
+    }
+
+    private fun play(uri: Uri, fallback: Uri, usage: Int, loop: Boolean) {
+        val attributes = AudioAttributes.Builder()
+            .setUsage(usage)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        requestFocus(attributes)
+        player = listOf(uri, fallback).firstNotNullOfOrNull { candidate ->
+            val attempt = MediaPlayer()
+            try {
+                attempt.setAudioAttributes(attributes)
+                attempt.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
+                attempt.setDataSource(this, candidate)
+                attempt.isLooping = loop
+                attempt.prepare()
+                attempt.start()
+                attempt
+            } catch (_: IOException) {
+                attempt.release()
+                null
+            } catch (_: IllegalStateException) {
+                attempt.release()
+                null
+            }
+        }
+    }
+
+    private fun requestFocus(attributes: AudioAttributes) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+            .setAudioAttributes(attributes)
+            .build()
+            .also { getSystemService(AudioManager::class.java).requestAudioFocus(it) }
+    }
+
+    /** Raises the volume to [loudest], a share of the alarm stream's own. */
+    private fun ramp(durationMs: Long, loudest: Float) {
+        if (durationMs <= 0) {
+            player?.setVolume(loudest, loudest)
+            return
+        }
+        val start = System.currentTimeMillis()
+        val step = object : Runnable {
+            override fun run() {
+                val progress = ((System.currentTimeMillis() - start).toFloat() / durationMs)
+                    .coerceIn(0f, 1f)
+                val volume = MIN_VOLUME + (loudest - MIN_VOLUME) * progress
+                player?.setVolume(volume, volume)
+                if (progress < 1f) handler.postDelayed(this, 250)
+            }
+        }
+        step.run()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun vibrator() = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+
+    @Suppress("DEPRECATION")
+    private fun vibrate() {
+        val pattern = longArrayOf(0, 600, 700)
+        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator().vibrate(VibrationEffect.createWaveform(pattern, 0), attributes)
+        } else {
+            vibrator().vibrate(pattern, 0, attributes)
+        }
+    }
+
+    private fun onUnanswered() {
+        val current = ringing ?: return finish()
+        if (current.count < current.alarm.maxSnoozes) {
+            snooze()
+        } else {
+            Notifications(this).showMissed(current.alarm)
+            finish()
+        }
+    }
+
+    private fun snooze() {
+        ringing?.takeIf { it.count < it.alarm.maxSnoozes }?.let { current ->
+            val store = PlanStore(this)
+            val at = System.currentTimeMillis() + current.alarm.snoozeMinutes * 60_000
+            store.snoozes = store.snoozes.filter { it.alarm.id != current.alarm.id } +
+                Snooze(current.alarm, at, current.count + 1)
+            TriggerScheduler(this).registerAll()
+        }
+        finish()
+    }
+
+    private fun foreground(notification: android.app.Notification) {
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, Notifications.RING_ID, notification, type)
+    }
+
+    private fun silence() {
+        handler.removeCallbacksAndMessages(null)
+        player?.release()
+        player = null
+        vibrator().cancel()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            focus?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
+        }
+        focus = null
+        wakeLock?.takeIf { it.isHeld }?.release()
+        wakeLock = null
+        ringing = null
+    }
+
+    private fun finish() {
+        silence()
+        sendBroadcast(Intent(ACTION_ENDED).setPackage(packageName))
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        silence()
+        super.onDestroy()
+    }
+
+    companion object {
+        const val ACTION_ALARM = "app.ascend.ALARM"
+        const val ACTION_ADHAN = "app.ascend.ADHAN"
+        const val ACTION_SNOOZE = "app.ascend.SNOOZE"
+        const val ACTION_DISMISS = "app.ascend.DISMISS"
+
+        /** Broadcast inside the app when ringing ends for any reason. */
+        const val ACTION_ENDED = "app.ascend.RING_ENDED"
+        const val EXTRA_ITEM = "item"
+        const val EXTRA_COUNT = "count"
+        private const val RING_LIMIT_MS = 10 * 60 * 1000L
+        private const val MIN_VOLUME = 0.08f
+
+        fun startAlarm(context: Context, alarm: NativeAlarm, snoozeCount: Int) = start(
+            context,
+            Intent(context, RingService::class.java).setAction(ACTION_ALARM)
+                .putExtra(EXTRA_ITEM, PlanStore.encodeAlarm(alarm).toString())
+                .putExtra(EXTRA_COUNT, snoozeCount),
+        ) { Notifications(context).let { it.post(Notifications.RING_ID, it.alarm(alarm, snoozeCount)) } }
+
+        fun startAdhan(context: Context, reminder: NativeReminder) = start(
+            context,
+            Intent(context, RingService::class.java).setAction(ACTION_ADHAN)
+                .putExtra(EXTRA_ITEM, PlanStore.encodeReminder(reminder).toString()),
+        ) { Notifications(context).showReminder(reminder) }
+
+        private fun start(context: Context, intent: Intent, onRefused: () -> Unit) {
+            try {
+                ContextCompat.startForegroundService(context, intent)
+            } catch (_: IllegalStateException) {
+                // Happens only without exact-alarm access on Android 12+.
+                onRefused()
+            }
+        }
+
+        /** Adhan audio, unlike alarms, respects silent mode and Do Not Disturb. */
+        fun mayPlayReminderAudio(context: Context): Boolean {
+            val audio = context.getSystemService(AudioManager::class.java)
+            val filter = context.getSystemService(NotificationManager::class.java)
+                .currentInterruptionFilter
+            return audio.ringerMode == AudioManager.RINGER_MODE_NORMAL &&
+                filter <= NotificationManager.INTERRUPTION_FILTER_ALL &&
+                Notifications(context).allowed
+        }
+
+        fun action(context: Context, action: String): PendingIntent = PendingIntent.getService(
+            context,
+            0,
+            Intent(context, RingService::class.java).setAction(action),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+}

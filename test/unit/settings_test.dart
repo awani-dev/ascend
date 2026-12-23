@@ -1,0 +1,260 @@
+import 'dart:convert';
+
+import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/data/user_repositories.dart';
+import 'package:ascend/core/result.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/athkar/domain/haptics.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fakes.dart';
+
+/// Every field differs from its default, so a forgotten field shows up.
+const _custom = AppSettings(
+  onboarded: true,
+  place: algiers,
+  autoUpdateLocation: true,
+  calculation: CalculationSettings(
+    method: PrayerMethod.algerian,
+    madhab: AsrMadhab.hanafi,
+    highLatitude: HighLatitudeMode.twilightAngle,
+    adjustments: {Prayer.fajr: -3, Prayer.isha: 4},
+  ),
+  display: DisplaySettings(
+    language: AppLanguage.arabic,
+    use24Hour: false,
+    arabicDigits: true,
+    firstWeekday: DateTime.monday,
+  ),
+  appearance: AppearanceSettings(
+    themeMode: AppThemeMode.dark,
+    pureBlack: false,
+    dynamicColor: false,
+    seedColor: 0xFF123456,
+    athkarFontSize: 30,
+    arabicFont: ArabicFont.lateef,
+    interfaceFont: InterfaceFont.lora,
+    animationSpeed: 150,
+    progressThickness: 70,
+  ),
+  notifications: NotificationSettings(
+    enabled: false,
+    persistent: PersistentSettings(
+      enabled: false,
+      expanded: false,
+      showOnLockScreen: false,
+      showHijri: false,
+      showPlace: false,
+      showSunrise: false,
+      showCountdown: false,
+      showFasting: false,
+      showMoon: false,
+    ),
+    defaults: ReminderRule(
+      enabled: false,
+      before: {5, 15},
+      atTime: false,
+      after: {10},
+      delivery: ReminderDelivery.adhan,
+      vibration: ReminderVibration.pulsing,
+      soundId: 'soft',
+    ),
+    overrides: {Prayer.fajr: ReminderRule(enabled: false)},
+    extras: {
+      ExtraTime.duha: ReminderRule(before: {10}, atTime: false),
+    },
+    quietHours: (start: MinuteOfDay(1380), end: MinuteOfDay(240)),
+    silenceAdhan: true,
+    vibrateOnly: true,
+    mutes: {'2026-03-10|asr'},
+    iqamaOffsets: {Prayer.dhuhr: 15},
+    icon: NotificationIcon.prayer,
+    color: NotificationColor.neutral,
+    look: ReminderLook(
+      countdown: false,
+      showHijri: true,
+      showPlace: true,
+      popUp: false,
+      onLockScreen: false,
+      minutes: 25,
+    ),
+    adhanVolume: 45,
+  ),
+  alarmDefaults: AlarmDefaults(
+    soundId: 'chime',
+    snooze: Minutes(5),
+    challenge: DismissChallenge.math,
+    rampSeconds: 60,
+    volume: 55,
+  ),
+  athkar: AthkarSettings(
+    morningEnd: MorningEnd.asr,
+    eveningStart: EveningStart.maghrib,
+    eveningEnd: EveningEnd.midnight,
+    haptics: HapticSettings(
+      enabled: false,
+      intensity: 25,
+      milestonesOnly: true,
+      followSystem: true,
+    ),
+    dailyReset: false,
+    morningReminder: Minutes(20),
+    eveningReminder: Minutes(25),
+  ),
+  quran: QuranSettings(
+    fontSize: 40,
+    font: QuranFont.scheherazade,
+    keepAwake: false,
+    resume: false,
+    layout: QuranLayout.verses,
+    page: QuranPage.sepia,
+    dailyGoal: 25,
+  ),
+  hijri: HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
+  fasting: FastingSettings(
+    askOnHome: false,
+    days: {FastDay.mondayThursday, FastDay.whiteDays},
+    suhoorReminder: Minutes(60),
+    iftarReminder: Minutes(30),
+    remindAtIftar: false,
+    delivery: ReminderDelivery.vibrate,
+    vibration: ReminderVibration.long,
+    soundId: 'soft',
+  ),
+  widget: WidgetSettings(
+    theme: WidgetTheme.accent,
+    opacity: 40,
+    textSize: 21,
+    showCountdown: false,
+    showHijri: false,
+    showPlace: false,
+    showPrayers: true,
+  ),
+  doNotDisturb: DoNotDisturbSettings(
+    enabled: true,
+    prayers: {Prayer.isha},
+    startAfter: 5,
+    length: 30,
+    fridayLength: 45,
+    exceptions: DndExceptions.alarmsOnly,
+  ),
+  customSounds: {'custom_1.mp3': 'My adhan'},
+);
+
+void main() {
+  group('settings file', () {
+    test('survives a round trip through text', () {
+      final text = jsonEncode(_custom.toJson());
+      final restored = AppSettings.tryParse(jsonDecode(text)).valueOrNull!;
+      expect(jsonEncode(restored.toJson()), text);
+      expect(restored.place, algiers);
+      expect(
+        restored.notifications.quietHours,
+        _custom.notifications.quietHours,
+      );
+    });
+
+    test(
+      'no custom value equals its default, so the test above is complete',
+      () {
+        final defaults = const AppSettings().toJson();
+        final custom = _custom.toJson();
+        void compare(String path, Object? a, Object? b) {
+          if (a is Map && b is Map && a.isNotEmpty) {
+            for (final key in a.keys) {
+              compare('$path/$key', a[key], b[key]);
+            }
+          } else {
+            expect(jsonEncode(b), isNot(jsonEncode(a)), reason: path);
+          }
+        }
+
+        compare('', defaults..remove('schema'), custom);
+      },
+    );
+
+    test('defaults survive too', () {
+      final json = jsonDecode(jsonEncode(const AppSettings().toJson()));
+      expect(AppSettings.tryParse(json), isA<Ok<AppSettings>>());
+    });
+
+    test('rejects foreign, damaged and future files', () {
+      final damaged = _custom.toJson()..remove('quran');
+      for (final json in <Object?>[
+        null,
+        'text',
+        <Object?>[],
+        <String, Object?>{},
+        <String, Object?>{'schema': 1},
+        <String, Object?>{..._custom.toJson(), 'schema': 99},
+        jsonDecode(jsonEncode(damaged)),
+      ]) {
+        expect(
+          AppSettings.tryParse(json).failureOrNull,
+          isA<InvalidSettingsFile>(),
+        );
+      }
+    });
+  });
+
+  test('an evening window can never be empty', () {
+    final settings = const AthkarSettings(eveningEnd: EveningEnd.maghrib)
+        .copyWith(eveningStart: EveningStart.maghrib);
+    expect(settings.eveningEnd, EveningEnd.isha);
+  });
+
+  test('coordinates are validated', () {
+    expect(GeoPoint.tryCreate(90, 180), isA<Ok<GeoPoint>>());
+    for (final (lat, lon) in [(90.1, 0.0), (0.0, -181.0), (double.nan, 0.0)]) {
+      expect(
+        GeoPoint.tryCreate(lat, lon).failureOrNull,
+        isA<InvalidCoordinates>(),
+      );
+    }
+  });
+
+  group('local storage', () {
+    test('alarms survive a round trip', () async {
+      final repository = SqliteAlarmRepository(openInMemoryUserDatabase());
+      final alarm = PrayerAlarm(
+        id: const AlarmId('x'),
+        anchor: const LastThirdAnchor(),
+        direction: AlarmDirection.after,
+        offset: const Minutes(7),
+        repeat: WeeklyRepeat(
+          const {5, 1},
+          every: 2,
+          start: CivilDate(2026, 3, 9),
+        ),
+        dayTimes: const {5: -45},
+        label: "Tahajjud 'late'",
+        enabled: false,
+        soundId: 'soft',
+        vibrate: false,
+        snooze: const Minutes(3),
+        maxSnoozes: 1,
+        challenge: DismissChallenge.shake,
+        armedFor: DateTime.utc(2026, 3, 10, 4),
+      );
+      await repository.save(alarm);
+      final stored = (await repository.all()).single;
+      expect(stored.toJson(), alarm.toJson());
+      await repository.delete(alarm.id);
+      expect(await repository.all(), isEmpty);
+    });
+  });
+}

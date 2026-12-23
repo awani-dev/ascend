@@ -1,0 +1,3242 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('tr'),
+    Locale('ur'),
+    Locale('zh'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend'**
+  String get appTitle;
+
+  /// No description provided for @navPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers'**
+  String get navPrayers;
+
+  /// No description provided for @navQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get navQuran;
+
+  /// No description provided for @navAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Athkar'**
+  String get navAthkar;
+
+  /// No description provided for @navAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms'**
+  String get navAlarms;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  /// No description provided for @fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get fajr;
+
+  /// No description provided for @sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get sunrise;
+
+  /// No description provided for @dhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get dhuhr;
+
+  /// No description provided for @asr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get asr;
+
+  /// No description provided for @maghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get maghrib;
+
+  /// No description provided for @isha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get isha;
+
+  /// No description provided for @midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get midnight;
+
+  /// No description provided for @lastThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Last third of the night'**
+  String get lastThird;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String minutes(int count);
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String hours(int count);
+
+  /// No description provided for @seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
+  String seconds(int count);
+
+  /// No description provided for @nextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next:'**
+  String get nextLabel;
+
+  /// No description provided for @nextPrayerSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} in {duration}, at {time}'**
+  String nextPrayerSpoken(String prayer, String duration, String time);
+
+  /// No description provided for @atTimeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'At {name}'**
+  String atTimeOf(String name);
+
+  /// No description provided for @beforeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{offset} before {name}'**
+  String beforeTime(String offset, String name);
+
+  /// No description provided for @afterTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{offset} after {name}'**
+  String afterTime(String offset, String name);
+
+  /// No description provided for @prayerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time for {prayer}'**
+  String prayerNow(String prayer);
+
+  /// No description provided for @hijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {month} {year} AH'**
+  String hijriDate(int day, String month, int year);
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Awwal'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Thani'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Ula'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Akhirah'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaban'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get hijriMonth9;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qadah'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get hijriMonth12;
+
+  /// No description provided for @eventNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year'**
+  String get eventNewYear;
+
+  /// No description provided for @eventAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Ashura'**
+  String get eventAshura;
+
+  /// No description provided for @eventRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of Ramadan'**
+  String get eventRamadan;
+
+  /// No description provided for @eventArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get eventArafah;
+
+  /// No description provided for @eventEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get eventEidFitr;
+
+  /// No description provided for @eventEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get eventEidAdha;
+
+  /// No description provided for @eventWhiteDay.
+  ///
+  /// In en, this message translates to:
+  /// **'White Day'**
+  String get eventWhiteDay;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get nextDay;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @monthTable.
+  ///
+  /// In en, this message translates to:
+  /// **'See the whole month'**
+  String get monthTable;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @chooseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location'**
+  String get chooseLocation;
+
+  /// No description provided for @locationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your location to see prayer times.'**
+  String get locationNeeded;
+
+  /// No description provided for @timesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times cannot be calculated for this day here.'**
+  String get timesUnavailable;
+
+  /// No description provided for @untilTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String untilTime(String time);
+
+  /// No description provided for @iqamaAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqama {time}'**
+  String iqamaAt(String time);
+
+  /// No description provided for @movedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be in {place}.'**
+  String movedTo(String place);
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get qibla;
+
+  /// No description provided for @degreesFromNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}° from north'**
+  String degreesFromNorth(int degrees);
+
+  /// No description provided for @noCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no compass reading. Use the angle from north.'**
+  String get noCompass;
+
+  /// No description provided for @facingQibla.
+  ///
+  /// In en, this message translates to:
+  /// **'You are facing the Qibla.'**
+  String get facingQibla;
+
+  /// No description provided for @compassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone flat and away from metal and magnets.'**
+  String get compassHint;
+
+  /// No description provided for @newAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'New alarm'**
+  String get newAlarm;
+
+  /// No description provided for @noAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an alarm around a prayer, such as 30 minutes before Fajr. It moves with the prayer time each day.'**
+  String get noAlarms;
+
+  /// No description provided for @alarmDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm deleted'**
+  String get alarmDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @once.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get once;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @ringsOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'No days chosen, so it rings once.'**
+  String get ringsOnce;
+
+  /// No description provided for @nextRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Next rings: {date}, {time}'**
+  String nextRings(String date, String time);
+
+  /// No description provided for @noNextRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your location to see when this rings.'**
+  String get noNextRing;
+
+  /// No description provided for @anchor.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on'**
+  String get anchor;
+
+  /// No description provided for @before.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get before;
+
+  /// No description provided for @after.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get after;
+
+  /// No description provided for @offset.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get offset;
+
+  /// No description provided for @repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeat;
+
+  /// No description provided for @label.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get label;
+
+  /// No description provided for @vibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate'**
+  String get vibrate;
+
+  /// No description provided for @snooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get snooze;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @snoozeLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze length'**
+  String get snoozeLength;
+
+  /// No description provided for @snoozeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozes allowed'**
+  String get snoozeLimit;
+
+  /// No description provided for @challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'To dismiss'**
+  String get challenge;
+
+  /// No description provided for @challengeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a button'**
+  String get challengeNone;
+
+  /// No description provided for @challengeShake.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake the phone'**
+  String get challengeShake;
+
+  /// No description provided for @challengeMath.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve a sum'**
+  String get challengeMath;
+
+  /// No description provided for @challengeAndroidOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone alarms always show the system\'s own stop button, so this applies on Android only.'**
+  String get challengeAndroidOnly;
+
+  /// No description provided for @shakeToDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake the phone to dismiss'**
+  String get shakeToDismiss;
+
+  /// No description provided for @solveToDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve this to dismiss'**
+  String get solveToDismiss;
+
+  /// No description provided for @missedAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed alarm'**
+  String get missedAlarm;
+
+  /// No description provided for @openToUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Ascend to update times'**
+  String get openToUpdate;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get choose;
+
+  /// No description provided for @sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get sound;
+
+  /// No description provided for @soundChime.
+  ///
+  /// In en, this message translates to:
+  /// **'Chime'**
+  String get soundChime;
+
+  /// No description provided for @soundSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft'**
+  String get soundSoft;
+
+  /// No description provided for @soundDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get soundDawn;
+
+  /// No description provided for @pickAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Add audio from this device'**
+  String get pickAudio;
+
+  /// No description provided for @iosSoundLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone plays notification sounds of 30 seconds or less.'**
+  String get iosSoundLimit;
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase {label}'**
+  String increase(String label);
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease {label}'**
+  String decrease(String label);
+
+  /// No description provided for @morningAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning athkar'**
+  String get morningAthkar;
+
+  /// No description provided for @eveningAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening athkar'**
+  String get eveningAthkar;
+
+  /// No description provided for @athkarReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open Ascend and read.'**
+  String get athkarReminderBody;
+
+  /// No description provided for @searchAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Search athkar'**
+  String get searchAthkar;
+
+  /// No description provided for @allAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'All athkar'**
+  String get allAthkar;
+
+  /// No description provided for @timeForThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Now is the time for these'**
+  String get timeForThis;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get noResults;
+
+  /// No description provided for @textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @startAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get startAgain;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @sessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done. May Allah accept it.'**
+  String get sessionDone;
+
+  /// No description provided for @countRepetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Count one repetition'**
+  String get countRepetition;
+
+  /// No description provided for @searchQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surahs and verses'**
+  String get searchQuran;
+
+  /// No description provided for @surahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get surahs;
+
+  /// No description provided for @juz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get juz;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @meccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get meccan;
+
+  /// No description provided for @medinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get medinan;
+
+  /// No description provided for @ayahCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 verse} other{{count} verses}}'**
+  String ayahCount(int count);
+
+  /// No description provided for @juzNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number}'**
+  String juzNumber(int number);
+
+  /// No description provided for @hizbNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Hizb {number}'**
+  String hizbNumber(int number);
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String pageNumber(int number);
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a verse while reading to bookmark it.'**
+  String get noBookmarks;
+
+  /// No description provided for @addBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bookmark'**
+  String get addBookmark;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @searchSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get searchSettings;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @useGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useGps;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locating;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a city'**
+  String get searchCity;
+
+  /// No description provided for @coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get coordinates;
+
+  /// No description provided for @enterCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter coordinates'**
+  String get enterCoordinates;
+
+  /// No description provided for @useCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these coordinates'**
+  String get useCoordinates;
+
+  /// No description provided for @latitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get latitude;
+
+  /// No description provided for @longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get longitude;
+
+  /// No description provided for @timeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get timeZone;
+
+  /// No description provided for @invalidCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude must be between −90 and 90, and longitude between −180 and 180.'**
+  String get invalidCoordinates;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is off for Ascend. Search for your city, or allow access in settings.'**
+  String get locationDenied;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off on this phone. Turn it on, or search for your city.'**
+  String get locationOff;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be found. Try outdoors, or search for your city.'**
+  String get locationFailed;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @autoUpdateLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Update when I travel'**
+  String get autoUpdateLocation;
+
+  /// No description provided for @autoUpdateLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, Ascend asks before changing your location.'**
+  String get autoUpdateLocationHint;
+
+  /// No description provided for @checkMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed country. Check the calculation method in settings.'**
+  String get checkMethod;
+
+  /// No description provided for @calculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get calculation;
+
+  /// No description provided for @method.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get method;
+
+  /// No description provided for @madhab.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr time'**
+  String get madhab;
+
+  /// No description provided for @madhabShafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard (Shafi, Maliki, Hanbali)'**
+  String get madhabShafi;
+
+  /// No description provided for @madhabHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi (later)'**
+  String get madhabHanafi;
+
+  /// No description provided for @highLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'High latitudes'**
+  String get highLatitude;
+
+  /// No description provided for @automatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get automatic;
+
+  /// No description provided for @middleOfNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle of the night'**
+  String get middleOfNight;
+
+  /// No description provided for @seventhOfNight.
+  ///
+  /// In en, this message translates to:
+  /// **'One seventh of the night'**
+  String get seventhOfNight;
+
+  /// No description provided for @twilightAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Twilight angle'**
+  String get twilightAngle;
+
+  /// No description provided for @useSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to suggested for my region'**
+  String get useSuggested;
+
+  /// No description provided for @adjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust times (minutes)'**
+  String get adjustments;
+
+  /// No description provided for @iqama.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqama'**
+  String get iqama;
+
+  /// No description provided for @iqamaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the iqama time at your mosque, counted from the adhan.'**
+  String get iqamaHint;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @display.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and display'**
+  String get display;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @use24Hour.
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour clock'**
+  String get use24Hour;
+
+  /// No description provided for @arabicDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic-Indic numerals'**
+  String get arabicDigits;
+
+  /// No description provided for @firstWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the week'**
+  String get firstWeekday;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @pureBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure black (OLED)'**
+  String get pureBlack;
+
+  /// No description provided for @pureBlackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns pixels off in dark mode.'**
+  String get pureBlackHint;
+
+  /// No description provided for @dynamicColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallpaper colors'**
+  String get dynamicColor;
+
+  /// No description provided for @dynamicColorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android 12 and later.'**
+  String get dynamicColorHint;
+
+  /// No description provided for @accentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get accentColor;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @allowReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders'**
+  String get allowReminders;
+
+  /// No description provided for @persistentNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Always-on countdown'**
+  String get persistentNotification;
+
+  /// No description provided for @persistentAndroidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet notification that stays in place with the next prayer. If you swipe it away, it comes back while this is on.'**
+  String get persistentAndroidHint;
+
+  /// No description provided for @persistentIosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone does not allow a permanent notification. Ascend uses a Live Activity instead. iOS ends it after about 8 hours, and it returns when you open Ascend. Lock Screen and Home Screen widgets always stay current.'**
+  String get persistentIosHint;
+
+  /// No description provided for @showPersistent.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the countdown'**
+  String get showPersistent;
+
+  /// No description provided for @showLiveActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a Live Activity'**
+  String get showLiveActivity;
+
+  /// No description provided for @showAllPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'List all prayers when expanded'**
+  String get showAllPrayers;
+
+  /// No description provided for @showOnLockScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on lock screen'**
+  String get showOnLockScreen;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @defaultForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Default for all prayers'**
+  String get defaultForAll;
+
+  /// No description provided for @usesDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as default'**
+  String get usesDefault;
+
+  /// No description provided for @useDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the default'**
+  String get useDefault;
+
+  /// No description provided for @enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get enabled;
+
+  /// No description provided for @atTime.
+  ///
+  /// In en, this message translates to:
+  /// **'At prayer time'**
+  String get atTime;
+
+  /// No description provided for @delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert type'**
+  String get delivery;
+
+  /// No description provided for @deliverySilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get deliverySilent;
+
+  /// No description provided for @deliveryStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get deliveryStandard;
+
+  /// No description provided for @deliveryAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Full adhan'**
+  String get deliveryAdhan;
+
+  /// No description provided for @adhanPlaceholderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend has no adhan recording and plays a placeholder tone. Add your own recording under Sound.'**
+  String get adhanPlaceholderHint;
+
+  /// No description provided for @quietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get quietHours;
+
+  /// No description provided for @quietHoursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders still arrive but make no sound. Alarms always ring.'**
+  String get quietHoursHint;
+
+  /// No description provided for @from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get from;
+
+  /// No description provided for @to.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get to;
+
+  /// No description provided for @silenceAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence the adhan'**
+  String get silenceAdhan;
+
+  /// No description provided for @silenceAdhanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Full adhan alerts arrive silently.'**
+  String get silenceAdhanHint;
+
+  /// No description provided for @alarmDefaultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for new alarms. The volume setting applies to all alarms on Android.'**
+  String get alarmDefaultsHint;
+
+  /// No description provided for @volumeRamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise volume over'**
+  String get volumeRamp;
+
+  /// No description provided for @morningEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning ends at'**
+  String get morningEnds;
+
+  /// No description provided for @eveningStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening starts at'**
+  String get eveningStarts;
+
+  /// No description provided for @eveningEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening ends at'**
+  String get eveningEnds;
+
+  /// No description provided for @reminderAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me after {prayer}'**
+  String reminderAfter(String prayer);
+
+  /// No description provided for @counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get counter;
+
+  /// No description provided for @haptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate while counting'**
+  String get haptics;
+
+  /// No description provided for @dailyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again each day'**
+  String get dailyReset;
+
+  /// No description provided for @dailyResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning counts clear at Fajr, evening counts when the evening starts.'**
+  String get dailyResetHint;
+
+  /// No description provided for @font.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get font;
+
+  /// No description provided for @keepAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the screen on while reading'**
+  String get keepAwake;
+
+  /// No description provided for @resumeReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember where I stopped'**
+  String get resumeReading;
+
+  /// No description provided for @resumeReadingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a button that returns to your last verse.'**
+  String get resumeReadingHint;
+
+  /// No description provided for @hijriCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar'**
+  String get hijriCalendar;
+
+  /// No description provided for @maghribRule.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hijri day begins at Maghrib, so the date changes then.'**
+  String get maghribRule;
+
+  /// No description provided for @calendarSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarSystem;
+
+  /// No description provided for @ummAlQura.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura'**
+  String get ummAlQura;
+
+  /// No description provided for @tabular.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabular (calculated)'**
+  String get tabular;
+
+  /// No description provided for @dayAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust by days'**
+  String get dayAdjustment;
+
+  /// No description provided for @dayAdjustmentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this if the month began on a different day where you live.'**
+  String get dayAdjustmentHint;
+
+  /// No description provided for @reliability.
+  ///
+  /// In en, this message translates to:
+  /// **'Background and reliability'**
+  String get reliability;
+
+  /// No description provided for @reliabilityAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and alarms use Android\'s exact alarms and are restored after a restart. Some phones stop them unless the items below are allowed.'**
+  String get reliabilityAndroid;
+
+  /// No description provided for @reliabilityIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone keeps up to 64 upcoming notifications. Ascend refills them whenever you open it and when iOS allows a background refresh, so open the app every few days.'**
+  String get reliabilityIos;
+
+  /// No description provided for @permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissions;
+
+  /// No description provided for @permissionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionNotifications;
+
+  /// No description provided for @permissionNotificationsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for reminders and the countdown.'**
+  String get permissionNotificationsWhy;
+
+  /// No description provided for @permissionExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms'**
+  String get permissionExact;
+
+  /// No description provided for @permissionExactWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets reminders arrive at the exact minute.'**
+  String get permissionExactWhy;
+
+  /// No description provided for @permissionFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen alarms'**
+  String get permissionFullScreen;
+
+  /// No description provided for @permissionFullScreenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a ringing alarm over the lock screen.'**
+  String get permissionFullScreenWhy;
+
+  /// No description provided for @permissionSystemAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'System alarms'**
+  String get permissionSystemAlarms;
+
+  /// No description provided for @permissionSystemAlarmsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'On iOS 26 and later, alarms ring even in silent mode. Earlier versions send repeated alerts instead.'**
+  String get permissionSystemAlarmsWhy;
+
+  /// No description provided for @battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrestricted battery'**
+  String get battery;
+
+  /// No description provided for @batteryWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops the phone from delaying reminders to save power.'**
+  String get batteryWhy;
+
+  /// No description provided for @backgroundRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Background refresh'**
+  String get backgroundRefresh;
+
+  /// No description provided for @backgroundRefreshWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets iOS refill upcoming reminders.'**
+  String get backgroundRefreshWhy;
+
+  /// No description provided for @makerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'{maker} background settings'**
+  String makerSettings(String maker);
+
+  /// No description provided for @makerSettingsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone may stop background apps. Allow Ascend to start by itself.'**
+  String get makerSettingsWhy;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
+  /// No description provided for @allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get allowed;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @rescheduleNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule everything now'**
+  String get rescheduleNow;
+
+  /// No description provided for @rescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{reminders} reminders and {alarms} alarms scheduled'**
+  String rescheduled(int reminders, int alarms);
+
+  /// No description provided for @diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled next'**
+  String get diagnostics;
+
+  /// No description provided for @scheduledCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} registered with the system'**
+  String scheduledCount(int count);
+
+  /// No description provided for @muteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute {prayer}: {day}'**
+  String muteOn(String prayer, String day);
+
+  /// No description provided for @unmuteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute {prayer}: {day}'**
+  String unmuteOn(String prayer, String day);
+
+  /// No description provided for @mutedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} reminders off: {day}'**
+  String mutedOn(String prayer, String day);
+
+  /// No description provided for @unmutedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} reminders on: {day}'**
+  String unmutedOn(String prayer, String day);
+
+  /// No description provided for @fastingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting today?'**
+  String get fastingToday;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @fasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get fasting;
+
+  /// No description provided for @notFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fasting'**
+  String get notFasting;
+
+  /// No description provided for @changeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Change answer'**
+  String get changeAnswer;
+
+  /// No description provided for @northShort.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get northShort;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @notificationTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Text in notifications follows the font size in your phone\'s display settings.'**
+  String get notificationTextHint;
+
+  /// No description provided for @notificationIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification icon'**
+  String get notificationIcon;
+
+  /// No description provided for @iconMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s moon'**
+  String get iconMoon;
+
+  /// No description provided for @iconPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer'**
+  String get iconPrayer;
+
+  /// No description provided for @iconArch.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend arch'**
+  String get iconArch;
+
+  /// No description provided for @notificationColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification color'**
+  String get notificationColor;
+
+  /// No description provided for @iftarCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar countdown'**
+  String get iftarCountdown;
+
+  /// No description provided for @iftarCountdownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On days you are fasting, from Fajr to Maghrib.'**
+  String get iftarCountdownHint;
+
+  /// No description provided for @showMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon beside the date'**
+  String get showMoon;
+
+  /// No description provided for @reminderLook.
+  ///
+  /// In en, this message translates to:
+  /// **'What reminders show'**
+  String get reminderLook;
+
+  /// No description provided for @reminderCountdownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On reminders in advance, the time left until the prayer.'**
+  String get reminderCountdownHint;
+
+  /// No description provided for @popUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop up on screen'**
+  String get popUp;
+
+  /// No description provided for @popUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, reminders go straight to the notification panel. The full adhan and alarms always pop up, so you can stop them.'**
+  String get popUpHint;
+
+  /// No description provided for @removeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove after'**
+  String get removeAfter;
+
+  /// No description provided for @keepUntilDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Until dismissed'**
+  String get keepUntilDismissed;
+
+  /// No description provided for @colorAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get colorAmber;
+
+  /// No description provided for @colorNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get colorNeutral;
+
+  /// No description provided for @tryNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a notification'**
+  String get tryNotification;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Ascend. Turn them on in your phone\'s settings.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @phoneNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone notification settings'**
+  String get phoneNotificationSettings;
+
+  /// No description provided for @phoneNotificationSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn single types of notification on or off.'**
+  String get phoneNotificationSettingsHint;
+
+  /// No description provided for @shownDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get shownDetails;
+
+  /// No description provided for @showHijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date'**
+  String get showHijriDate;
+
+  /// No description provided for @showCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get showCity;
+
+  /// No description provided for @showSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Include sunrise in the list'**
+  String get showSunrise;
+
+  /// No description provided for @showCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get showCountdown;
+
+  /// No description provided for @showPrayerList.
+  ///
+  /// In en, this message translates to:
+  /// **'All prayer times'**
+  String get showPrayerList;
+
+  /// No description provided for @showPrayerListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a wide widget, about 4 columns.'**
+  String get showPrayerListHint;
+
+  /// No description provided for @homeWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen widget'**
+  String get homeWidget;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get addWidget;
+
+  /// No description provided for @addWidgetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home screen cannot add it from here. Long-press the home screen and choose Widgets.'**
+  String get addWidgetFailed;
+
+  /// No description provided for @background.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get background;
+
+  /// No description provided for @opacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Background opacity'**
+  String get opacity;
+
+  /// No description provided for @askOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask on the home screen'**
+  String get askOnHome;
+
+  /// No description provided for @askOnHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the question and the countdown to Maghrib.'**
+  String get askOnHomeHint;
+
+  /// No description provided for @fastingRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar reminders come on days you answer yes. In Ramadan they also come when you have not answered. Quiet hours make these reminders silent too.'**
+  String get fastingRemindersHint;
+
+  /// No description provided for @suhoorReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Before suhoor ends'**
+  String get suhoorReminder;
+
+  /// No description provided for @iftarReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Before iftar'**
+  String get iftarReminder;
+
+  /// No description provided for @iftarNowReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'At iftar'**
+  String get iftarNowReminder;
+
+  /// No description provided for @fastingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days I usually fast'**
+  String get fastingDays;
+
+  /// No description provided for @fastingDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The suhoor reminder comes on these days, but never on Eid or the days of Tashriq.'**
+  String get fastingDaysHint;
+
+  /// No description provided for @fastMondayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Mondays and Thursdays'**
+  String get fastMondayThursday;
+
+  /// No description provided for @fastWhiteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days'**
+  String get fastWhiteDays;
+
+  /// No description provided for @suhoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor'**
+  String get suhoor;
+
+  /// No description provided for @iftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar'**
+  String get iftar;
+
+  /// No description provided for @suhoorEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor ends in {time}'**
+  String suhoorEndsIn(String time);
+
+  /// No description provided for @iftarIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar in {time}'**
+  String iftarIn(String time);
+
+  /// No description provided for @breakFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to break your fast'**
+  String get breakFast;
+
+  /// No description provided for @remindersOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders are off in the notification settings, so these reminders will not arrive.'**
+  String get remindersOff;
+
+  /// No description provided for @fastingCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib in {time}'**
+  String fastingCountdown(String time);
+
+  /// No description provided for @fastCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast completed'**
+  String get fastCompleted;
+
+  /// No description provided for @nextHolidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Next holidays'**
+  String get nextHolidays;
+
+  /// No description provided for @holidaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates are calculated. Local moon sighting may move them by a day or two.'**
+  String get holidaysHint;
+
+  /// No description provided for @inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String inDays(int days);
+
+  /// No description provided for @countdownMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown moves to the next prayer'**
+  String get countdownMoves;
+
+  /// No description provided for @nothingScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is scheduled.'**
+  String get nothingScheduled;
+
+  /// No description provided for @data.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get data;
+
+  /// No description provided for @exportSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get exportSettings;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves one file with your settings, location, alarms, bookmarks, reading progress and counts. Sounds you added are not included.'**
+  String get exportHint;
+
+  /// No description provided for @exported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get exported;
+
+  /// No description provided for @importSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get importSettings;
+
+  /// No description provided for @imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get imported;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is not an Ascend backup.'**
+  String get importFailed;
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset settings'**
+  String get resetSettings;
+
+  /// No description provided for @resetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Restores the defaults. Your location, language, alarms and bookmarks are kept.'**
+  String get resetHint;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get version;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get licenses;
+
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get credits;
+
+  /// No description provided for @offlinePromise.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend works entirely on your phone. It never connects to the internet.'**
+  String get offlinePromise;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Ascend'**
+  String get welcome;
+
+  /// No description provided for @whereAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you?'**
+  String get whereAreYou;
+
+  /// No description provided for @locationReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times depend on your position. It stays on this phone.'**
+  String get locationReason;
+
+  /// No description provided for @howCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'How are times calculated?'**
+  String get howCalculated;
+
+  /// No description provided for @methodReason.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the usual method for your region. Compare it with your mosque and change it if needed.'**
+  String get methodReason;
+
+  /// No description provided for @stayOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay on time'**
+  String get stayOnTime;
+
+  /// No description provided for @permissionsReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow these so reminders and alarms are never late. You can change them later in settings.'**
+  String get permissionsReason;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @channelReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders'**
+  String get channelReminders;
+
+  /// No description provided for @channelSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent reminders'**
+  String get channelSilent;
+
+  /// No description provided for @channelAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Full adhan'**
+  String get channelAdhan;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every few days'**
+  String get repeatInterval;
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get repeatMonthly;
+
+  /// No description provided for @repeatDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen dates'**
+  String get repeatDates;
+
+  /// No description provided for @everyNWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every week} other{Every {count} weeks}}'**
+  String everyNWeeks(int count);
+
+  /// No description provided for @everyNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String everyNDays(int count);
+
+  /// No description provided for @howOften.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get howOften;
+
+  /// No description provided for @startingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get startingOn;
+
+  /// No description provided for @monthlyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Each month: {days}'**
+  String monthlyOn(String days);
+
+  /// No description provided for @hijriMonthlyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Each Hijri month: {days}'**
+  String hijriMonthlyOn(String days);
+
+  /// No description provided for @hijriMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Hijri months'**
+  String get hijriMonths;
+
+  /// No description provided for @monthDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Months without a chosen day are skipped.'**
+  String get monthDayHint;
+
+  /// No description provided for @addDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a date'**
+  String get addDate;
+
+  /// No description provided for @removeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this date'**
+  String get removeDate;
+
+  /// No description provided for @datesChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 date} other{{count} dates}}'**
+  String datesChosen(int count);
+
+  /// No description provided for @differentTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Different time for each day'**
+  String get differentTimes;
+
+  /// No description provided for @noUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming day. Choose at least one.'**
+  String get noUpcoming;
+
+  /// No description provided for @clockTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock time'**
+  String get clockTime;
+
+  /// No description provided for @ringAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings at'**
+  String get ringAt;
+
+  /// No description provided for @duha.
+  ///
+  /// In en, this message translates to:
+  /// **'Duha'**
+  String get duha;
+
+  /// No description provided for @fajrEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The time of Fajr has ended'**
+  String get fajrEnded;
+
+  /// No description provided for @otherTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Other times'**
+  String get otherTimes;
+
+  /// No description provided for @duhaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Duha begins about 15 minutes after sunrise and ends about 10 minutes before the sun passes its highest point.'**
+  String get duhaHint;
+
+  /// No description provided for @monochrome.
+  ///
+  /// In en, this message translates to:
+  /// **'Monochrome'**
+  String get monochrome;
+
+  /// No description provided for @tasbeeh.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbeeh'**
+  String get tasbeeh;
+
+  /// No description provided for @tasbeehHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Count dhikr, with its source'**
+  String get tasbeehHint;
+
+  /// No description provided for @afterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'After prayer'**
+  String get afterPrayer;
+
+  /// No description provided for @beforeSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before sleep'**
+  String get beforeSleep;
+
+  /// No description provided for @goal.
+  ///
+  /// In en, this message translates to:
+  /// **'My goal'**
+  String get goal;
+
+  /// No description provided for @noGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal'**
+  String get noGoal;
+
+  /// No description provided for @noNarratedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'No number is narrated for this, so any goal is your own choice.'**
+  String get noNarratedCount;
+
+  /// No description provided for @roundsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rounds yet} =1{1 round done} other{{count} rounds done}}'**
+  String roundsDone(int count);
+
+  /// No description provided for @todayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {count}'**
+  String todayCount(String count);
+
+  /// No description provided for @undoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo one'**
+  String get undoCount;
+
+  /// No description provided for @moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get moon;
+
+  /// No description provided for @moonNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New moon'**
+  String get moonNew;
+
+  /// No description provided for @moonWaxingCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing crescent'**
+  String get moonWaxingCrescent;
+
+  /// No description provided for @moonFirstQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'First quarter'**
+  String get moonFirstQuarter;
+
+  /// No description provided for @moonWaxingGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing gibbous'**
+  String get moonWaxingGibbous;
+
+  /// No description provided for @moonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full moon'**
+  String get moonFull;
+
+  /// No description provided for @moonWaningGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning gibbous'**
+  String get moonWaningGibbous;
+
+  /// No description provided for @moonLastQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quarter'**
+  String get moonLastQuarter;
+
+  /// No description provided for @moonWaningCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning crescent'**
+  String get moonWaningCrescent;
+
+  /// No description provided for @moonLit.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} lit'**
+  String moonLit(String percent);
+
+  /// No description provided for @nextPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'Next phases'**
+  String get nextPhases;
+
+  /// No description provided for @moonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated for your time zone. A Hijri month starts with the new crescent, a day or more after the new moon, so the dates differ a little.'**
+  String get moonHint;
+
+  /// No description provided for @chooseDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another dhikr'**
+  String get chooseDhikr;
+
+  /// No description provided for @hapticStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration strength'**
+  String get hapticStrength;
+
+  /// No description provided for @hapticMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones only'**
+  String get hapticMilestones;
+
+  /// No description provided for @hapticMilestonesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrates when a phrase or a round is finished, not on each count.'**
+  String get hapticMilestonesHint;
+
+  /// No description provided for @hapticHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In silent mode there is no vibration.'**
+  String get hapticHint;
+
+  /// No description provided for @hapticUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot vibrate.'**
+  String get hapticUnsupported;
+
+  /// No description provided for @resetToDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {label} to default'**
+  String resetToDefault(String label);
+
+  /// No description provided for @motionAndProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Animation and progress'**
+  String get motionAndProgress;
+
+  /// No description provided for @animationSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Animation speed'**
+  String get animationSpeed;
+
+  /// No description provided for @progressThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress bar thickness'**
+  String get progressThickness;
+
+  /// No description provided for @tapToTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the number to try it'**
+  String get tapToTry;
+
+  /// No description provided for @alarmVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm volume'**
+  String get alarmVolume;
+
+  /// No description provided for @adhanVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan volume'**
+  String get adhanVolume;
+
+  /// No description provided for @volumeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A share of your phone’s own volume, which still applies.'**
+  String get volumeHint;
+
+  /// No description provided for @listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listen;
+
+  /// No description provided for @custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// No description provided for @numberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} to {max}'**
+  String numberRange(String min, String max);
+
+  /// No description provided for @arabicFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic font'**
+  String get arabicFont;
+
+  /// No description provided for @interfaceFont.
+  ///
+  /// In en, this message translates to:
+  /// **'App font'**
+  String get interfaceFont;
+
+  /// No description provided for @phoneFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone font'**
+  String get phoneFont;
+
+  /// No description provided for @defaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultLabel;
+
+  /// No description provided for @fontSample.
+  ///
+  /// In en, this message translates to:
+  /// **'The best words are the remembrance of Allah.'**
+  String get fontSample;
+
+  /// No description provided for @interfaceFontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For menus and translations. Page titles keep their own font. Fonts without Arabic letters use the phone’s font for Arabic.'**
+  String get interfaceFontHint;
+
+  /// No description provided for @quranFontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only fonts with every sign of the Uthmani text are listed.'**
+  String get quranFontHint;
+
+  /// No description provided for @minutesUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get minutesUnit;
+
+  /// No description provided for @hapticFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the phone’s touch vibration'**
+  String get hapticFollow;
+
+  /// No description provided for @hapticFollowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When touch vibration is off in the phone’s settings, counting does not vibrate either.'**
+  String get hapticFollowHint;
+
+  /// No description provided for @deliveryVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate only'**
+  String get deliveryVibrate;
+
+  /// No description provided for @vibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get vibration;
+
+  /// No description provided for @vibrationBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get vibrationBrief;
+
+  /// No description provided for @vibrationNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get vibrationNormal;
+
+  /// No description provided for @vibrationLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get vibrationLong;
+
+  /// No description provided for @vibrationPulsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulsing'**
+  String get vibrationPulsing;
+
+  /// No description provided for @dnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Do Not Disturb'**
+  String get dnd;
+
+  /// No description provided for @dndSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence the phone during prayer'**
+  String get dndSwitch;
+
+  /// No description provided for @dndHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns on your phone’s Do Not Disturb for each prayer, then off again. If you turned it on yourself, it stays on.'**
+  String get dndHint;
+
+  /// No description provided for @dndPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers'**
+  String get dndPrayers;
+
+  /// No description provided for @dndTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get dndTimes;
+
+  /// No description provided for @dndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts after the adhan'**
+  String get dndStart;
+
+  /// No description provided for @dndLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasts'**
+  String get dndLength;
+
+  /// No description provided for @dndFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday prayer lasts'**
+  String get dndFriday;
+
+  /// No description provided for @dndTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you set an iqama time for a prayer, it starts at the iqama. On Friday it starts at Dhuhr.'**
+  String get dndTimesHint;
+
+  /// No description provided for @dndAllows.
+  ///
+  /// In en, this message translates to:
+  /// **'What still comes through'**
+  String get dndAllows;
+
+  /// No description provided for @dndPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'What my phone allows'**
+  String get dndPriority;
+
+  /// No description provided for @dndAlarmsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms only'**
+  String get dndAlarmsOnly;
+
+  /// No description provided for @dndAllowsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose people and apps in the phone’s own Do Not Disturb settings. Ascend’s reminders stay quiet during this time.'**
+  String get dndAllowsHint;
+
+  /// No description provided for @permissionDnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Not Disturb access'**
+  String get permissionDnd;
+
+  /// No description provided for @permissionDndWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets Ascend turn Do Not Disturb on and off.'**
+  String get permissionDndWhy;
+
+  /// No description provided for @dndTurnsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Not Disturb turns on'**
+  String get dndTurnsOn;
+
+  /// No description provided for @dndTurnsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Not Disturb turns off'**
+  String get dndTurnsOff;
+
+  /// No description provided for @readingLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get readingLayout;
+
+  /// No description provided for @layoutFlowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous text'**
+  String get layoutFlowing;
+
+  /// No description provided for @pageColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Page color'**
+  String get pageColor;
+
+  /// No description provided for @pageApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get pageApp;
+
+  /// No description provided for @pageSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get pageSepia;
+
+  /// No description provided for @pageNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm dark'**
+  String get pageNight;
+
+  /// No description provided for @goTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to'**
+  String get goTo;
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get page;
+
+  /// No description provided for @textAndPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and page'**
+  String get textAndPage;
+
+  /// No description provided for @copyVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy verse'**
+  String get copyVerse;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @startReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading'**
+  String get startReading;
+
+  /// No description provided for @quartersOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarters of {juz}'**
+  String quartersOf(String juz);
+
+  /// No description provided for @bookmarkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark removed'**
+  String get bookmarkRemoved;
+
+  /// No description provided for @accuracyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High accuracy'**
+  String get accuracyHigh;
+
+  /// No description provided for @accuracyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium accuracy'**
+  String get accuracyMedium;
+
+  /// No description provided for @accuracyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low accuracy'**
+  String get accuracyLow;
+
+  /// No description provided for @accuracyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone does not report its accuracy'**
+  String get accuracyUnknown;
+
+  /// No description provided for @accuracyWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within about {degrees}°'**
+  String accuracyWithin(String degrees);
+
+  /// No description provided for @calibrateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the phone in a figure of eight a few times until this improves.'**
+  String get calibrateHint;
+
+  /// No description provided for @magnetNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Something magnetic is close. Move away from metal and speakers, and take off a magnetic case.'**
+  String get magnetNearby;
+
+  /// No description provided for @compassUnreliable.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not rely on the compass yet.'**
+  String get compassUnreliable;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String days(int count);
+
+  /// No description provided for @ringsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings in {duration}'**
+  String ringsIn(String duration);
+
+  /// No description provided for @vibrateOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders vibrate instead of playing a sound or the adhan. Alarms still ring.'**
+  String get vibrateOnlyHint;
+
+  /// No description provided for @layoutVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse list'**
+  String get layoutVerses;
+
+  /// No description provided for @layoutAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse by verse'**
+  String get layoutAyah;
+
+  /// No description provided for @dailyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get dailyGoal;
+
+  /// No description provided for @dailyGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each verse counts once a day, after you stay on it for a moment. Only you see this.'**
+  String get dailyGoalHint;
+
+  /// No description provided for @versesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {goal} verses today'**
+  String versesToday(String count, String goal);
+
+  /// No description provided for @daysInARow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
+  String daysInARow(int count);
+
+  /// No description provided for @startStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach today’s goal to start a streak'**
+  String get startStreak;
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s goal is complete'**
+  String get goalReached;
+
+  /// No description provided for @surahFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} finished'**
+  String surahFinished(String surah);
+
+  /// No description provided for @quranFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished the whole Quran'**
+  String get quranFinished;
+
+  /// No description provided for @quranFinishedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next reading starts now.'**
+  String get quranFinishedDetail;
+
+  /// No description provided for @wholeQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran: {count} of {total} verses'**
+  String wholeQuran(String count, String total);
+
+  /// No description provided for @turnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn until the Kaaba sits in the frame.'**
+  String get turnPhone;
+
+  /// No description provided for @toYourRight.
+  ///
+  /// In en, this message translates to:
+  /// **'to your right'**
+  String get toYourRight;
+
+  /// No description provided for @toYourLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'to your left'**
+  String get toYourLeft;
+
+  /// No description provided for @backToTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to top'**
+  String get backToTop;
+
+  /// No description provided for @backToSurahStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the start of the surah'**
+  String get backToSurahStart;
+
+  /// No description provided for @returnToVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get returnToVerse;
+
+  /// No description provided for @gregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get gregorian;
+
+  /// No description provided for @yourReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reading'**
+  String get yourReading;
+
+  /// No description provided for @lastSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get lastSevenDays;
+
+  /// No description provided for @hijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get hijri;
+
+  /// No description provided for @monthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly times'**
+  String get monthTitle;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces your settings, alarms, bookmarks and progress on this phone.'**
+  String get importHint;
+
+  /// No description provided for @prayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get prayerTimes;
+
+  /// No description provided for @saveAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAthkar;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get suggestions;
+
+  /// No description provided for @topicDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily life'**
+  String get topicDaily;
+
+  /// No description provided for @topicFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and fasting'**
+  String get topicFood;
+
+  /// No description provided for @topicHajj.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj and sacrifice'**
+  String get topicHajj;
+
+  /// No description provided for @topicHardship.
+  ///
+  /// In en, this message translates to:
+  /// **'Worry and protection'**
+  String get topicHardship;
+
+  /// No description provided for @topicIllness.
+  ///
+  /// In en, this message translates to:
+  /// **'Illness and death'**
+  String get topicIllness;
+
+  /// No description provided for @topicPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People and gatherings'**
+  String get topicPeople;
+
+  /// No description provided for @topicPraise.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness and praise'**
+  String get topicPraise;
+
+  /// No description provided for @topicPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer and mosque'**
+  String get topicPrayer;
+
+  /// No description provided for @topicSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep and waking'**
+  String get topicSleep;
+
+  /// No description provided for @topicTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get topicTravel;
+
+  /// No description provided for @topicWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and new moon'**
+  String get topicWeather;
+
+  /// No description provided for @unsaveAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get unsaveAthkar;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'id',
+    'pt',
+    'ru',
+    'tr',
+    'ur',
+    'zh',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'zh':
+      return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

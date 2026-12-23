@@ -1,0 +1,278 @@
+import 'dart:math';
+
+import 'package:ascend/core/motion.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Icons with parts that move, or that Material lacks.
+enum Glyph {
+  clock,
+  book,
+  hands,
+  alarm,
+  gear,
+  arch,
+  dawn,
+  sunrise,
+  morningSun,
+  afternoonSun,
+  sunset,
+  midnight,
+  lastThird,
+}
+
+/// A [Glyph] sized and coloured like an [Icon], with the line weight of the
+/// outlined Material icons.
+class DrawnIcon extends StatelessWidget {
+  const new(this.glyph, {this.progress = 1, super.key});
+
+  final Glyph glyph;
+
+  /// How far its movement has come. At 1 it looks as it does at rest.
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) => switch (glyph) {
+    // Rings, then settles.
+    Glyph.alarm => Transform.rotate(
+      angle: sin(progress * 6 * pi) * (1 - progress) * 0.35,
+      child: const Icon(Icons.alarm_outlined),
+    ),
+    // Half a turn, after which it looks the same.
+    Glyph.gear => Transform.rotate(
+      angle: Curves.easeInOutCubic.transform(progress) * pi,
+      child: const Icon(Icons.settings_outlined),
+    ),
+    _ => _paint(context),
+  };
+
+  Widget _paint(BuildContext context) {
+    final theme = IconTheme.of(context);
+    return CustomPaint(
+      size: Size.square(theme.size ?? 24),
+      painter: _GlyphPainter(
+        glyph: glyph,
+        progress: progress,
+        color: (theme.color ?? Colors.black).withValues(
+          alpha: (theme.color?.a ?? 1) * (theme.opacity ?? 1),
+        ),
+      ),
+    );
+  }
+}
+
+/// A [DrawnIcon] that moves once each time it becomes [selected].
+class NavIcon extends StatefulWidget {
+  const new(this.glyph, {required this.selected, super.key});
+
+  final Glyph glyph;
+  final bool selected;
+
+  @override
+  State<NavIcon> createState() => _NavIconState();
+}
+
+class _NavIconState extends State<NavIcon> with SingleTickerProviderStateMixin {
+  static const _duration = Duration(milliseconds: 600);
+
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: _duration,
+    value: 1,
+  );
+
+  @override
+  void didUpdateWidget(NavIcon old) {
+    super.didUpdateWidget(old);
+    if (!widget.selected || old.selected) return;
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _controller
+      ..duration = Motion.of(context, _duration)
+      ..forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (_, _) => DrawnIcon(widget.glyph, progress: _controller.value),
+  );
+}
+
+/// Draws on a 24 by 24 grid.
+class _GlyphPainter extends CustomPainter {
+  const new({required this.glyph, required this.progress, required this.color});
+
+  final Glyph glyph;
+  final double progress;
+  final Color color;
+
+  /// The left hand in one line: fingers, wrist, then the thumb.
+  static final Path _hand = Path()
+    ..moveTo(3, 5.5)
+    ..cubicTo(3, 14.5, 5.4, 19.6, 10.6, 20.4)
+    ..lineTo(10.6, 14.6)
+    ..cubicTo(10.6, 12.4, 9.2, 10.8, 7.4, 9.6);
+
+  /// The left page and the spine.
+  static final Path _page = Path()
+    ..moveTo(12, 6.6)
+    ..cubicTo(9.6, 4.9, 6, 4.4, 2.8, 5.2)
+    ..lineTo(2.8, 18.6)
+    ..cubicTo(6, 17.8, 9.6, 18.3, 12, 20)
+    ..close();
+
+  /// The left side of the arch.
+  static final Path _arch = Path()
+    ..moveTo(5.1, 20.6)
+    ..lineTo(5.1, 13.2)
+    ..cubicTo(5.1, 8.8, 7.85, 4.9, 12, 3.4);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24, size.height / 24);
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final eased = Curves.easeOutBack.transform(progress);
+    switch (glyph) {
+      case Glyph.book:
+        // Opens from nearly closed.
+        _mirrored(canvas, () {
+          canvas
+            ..translate(12, 0)
+            ..scale(0.2 + 0.8 * eased, 1)
+            ..translate(-12, 0)
+            ..drawPath(_page, line);
+        });
+      case Glyph.hands:
+        // Rise and open.
+        canvas.translate(0, 3 * (1 - eased));
+        _mirrored(canvas, () {
+          canvas
+            ..translate(12, 20)
+            ..rotate(0.3 * (1 - eased))
+            ..translate(-12, -20)
+            ..drawPath(_hand, line);
+        });
+      case Glyph.arch:
+        // The app icon: the sun rising in an arch.
+        _mirrored(canvas, () => canvas.drawPath(_arch, line));
+        canvas.drawArc(
+          const Rect.fromLTWH(8.5, 18, 7, 7),
+          pi,
+          pi,
+          true,
+          Paint()..color = color,
+        );
+      case Glyph.dawn:
+        _halfSun(canvas, line);
+        _rays(canvas, line, const Offset(12, 17), 8, const [-150, -90, -30]);
+      case Glyph.sunrise || Glyph.sunset:
+        _halfSun(canvas, line);
+        final tip = glyph == Glyph.sunrise ? 3.0 : 9.0;
+        canvas
+          ..drawLine(const Offset(12, 3), const Offset(12, 9), line)
+          ..drawPath(
+            Path()
+              ..moveTo(9, 6)
+              ..lineTo(12, tip)
+              ..lineTo(15, 6),
+            line,
+          );
+      case Glyph.morningSun || Glyph.afternoonSun:
+        // Climbing on one side, going down on the other.
+        final center = Offset(glyph == Glyph.morningSun ? 9 : 15, 11);
+        canvas
+          ..drawLine(const Offset(3, 20.5), const Offset(21, 20.5), line)
+          ..drawCircle(center, 3.2, line);
+        _rays(canvas, line, center, 6.4, const [-180, -135, -90, -45, 0]);
+      case Glyph.midnight:
+        // High in the sky, with a star.
+        _crescent(canvas, line, const Offset(10.6, 13.2), 7.6);
+        canvas
+          ..drawLine(const Offset(18.6, 3), const Offset(18.6, 7.8), line)
+          ..drawLine(const Offset(16.2, 5.4), const Offset(21, 5.4), line);
+      case Glyph.lastThird:
+        // Low over the land, as the night ends.
+        _crescent(canvas, line, const Offset(12, 10), 6.4);
+        canvas.drawLine(const Offset(3, 20.5), const Offset(21, 20.5), line);
+      case Glyph.clock || Glyph.alarm || Glyph.gear:
+        // The long hand goes round once.
+        final angle = Curves.easeInOutCubic.transform(progress) * 2 * pi;
+        const center = Offset(12, 12);
+        canvas
+          ..drawCircle(center, 9, line)
+          ..drawLine(center, const Offset(15.6, 14.2), line)
+          ..drawLine(
+            center,
+            center + Offset(sin(angle), -cos(angle)) * 5,
+            line,
+          );
+    }
+  }
+
+  /// A sun half under the horizon.
+  void _halfSun(Canvas canvas, Paint line) => canvas
+    ..drawLine(const Offset(3, 20.5), const Offset(21, 20.5), line)
+    ..drawArc(
+      Rect.fromCircle(center: const Offset(12, 17), radius: 4),
+      pi,
+      pi,
+      false,
+      line,
+    );
+
+  void _crescent(Canvas canvas, Paint line, Offset center, double radius) =>
+      canvas.drawPath(
+        Path.combine(
+          PathOperation.difference,
+          Path()..addOval(Rect.fromCircle(center: center, radius: radius)),
+          Path()..addOval(
+            Rect.fromCircle(
+              center: center + Offset(radius, -radius) * 0.55,
+              radius: radius * 0.86,
+            ),
+          ),
+        ),
+        line,
+      );
+
+  /// Short lines away from [center], starting at [from], in [degrees].
+  void _rays(
+    Canvas canvas,
+    Paint line,
+    Offset center,
+    double from,
+    List<int> degrees,
+  ) {
+    for (final angle in degrees) {
+      final way = Offset.fromDirection(angle * pi / 180);
+      canvas.drawLine(center + way * from, center + way * (from + 1.2), line);
+    }
+  }
+
+  /// Draws the left half, then its mirror image.
+  void _mirrored(Canvas canvas, VoidCallback draw) {
+    canvas.save();
+    draw();
+    canvas
+      ..restore()
+      ..save()
+      ..translate(24, 0)
+      ..scale(-1, 1);
+    draw();
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_GlyphPainter old) =>
+      old.color != color || old.progress != progress || old.glyph != glyph;
+}

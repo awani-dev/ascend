@@ -1,0 +1,248 @@
+import 'dart:async';
+
+import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
+import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
+import 'package:ascend/features/alarms/presentation/rings_in.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class AlarmsScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final alarms = ref.watch(alarmsProvider).value ?? const [];
+    return ScrollPage(
+      title: l10n.navAlarms,
+      floatingActionButton: FloatingActionButton.large(
+        tooltip: l10n.newAlarm,
+        onPressed: () => unawaited(
+          showAlarmEditor(context, ref.read(alarmsProvider.notifier).draft()),
+        ),
+        child: const Icon(Icons.add_outlined),
+      ),
+      slivers: [
+        if (alarms.isEmpty)
+          pageList(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 128),
+            children: [
+              EmptyState(
+                art: const SkyGlyph(SkyMoment.fajr, size: 132),
+                text: l10n.noAlarms,
+              ),
+              const _Suggestions(),
+            ],
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 128),
+            sliver: SliverList.separated(
+              itemCount: alarms.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (_, index) => _AlarmTile(alarm: alarms[index]),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Ready-made alarms for someone who has none. Each opens in the editor, where
+/// it can be changed before it is saved.
+class _Suggestions extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final draft = ref.read(alarmsProvider.notifier).draft();
+    const daily = WeeklyRepeat(WeeklyRepeat.allDays);
+    final suggestions = [
+      draft.copyWith(offset: const Minutes(30), repeat: daily),
+      draft.copyWith(
+        anchor: const LastThirdAnchor(),
+        offset: const Minutes(0),
+        repeat: daily,
+      ),
+      draft.copyWith(
+        anchor: const PrayerAnchor(Prayer.dhuhr),
+        offset: const Minutes(60),
+        repeat: const WeeklyRepeat({DateTime.friday}),
+      ),
+    ];
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            child: Text(
+              l10n.suggestions,
+              style: context.titleFont(Theme.of(context).textTheme.titleLarge),
+            ),
+          ),
+          for (final alarm in suggestions)
+            ListTile(
+              leading: const IconBadge(Icons.alarm_add_outlined),
+              title: Text(format.alarmRule(alarm)),
+              subtitle: Text(format.repeat(alarm.repeat)),
+              trailing: const Icon(Icons.chevron_right_outlined),
+              onTap: () => unawaited(showAlarmEditor(context, alarm)),
+            ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
+
+class _AlarmTile extends ConsumerWidget {
+  const new({required this.alarm});
+  final PrayerAlarm alarm;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final theme = Theme.of(context);
+    final controller = ref.read(alarmsProvider.notifier);
+    // Watched so the shown time follows settings and the date.
+    final schedule = ref.watch(scheduleProvider);
+    ref.watch(todayProvider);
+    final next = alarm.enabled ? controller.nextTrigger(alarm) : null;
+    // An alarm wears the sky it will ring under.
+    final sky = next == null || schedule == null
+        ? null
+        : Sky.at(schedule, next);
+    final color = sky == null
+        ? theme.colorScheme.onSurfaceVariant
+        : Sky.foreground;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: Dismissible(
+        key: ValueKey(alarm.id.value),
+        background: ColoredBox(
+          color: theme.colorScheme.errorContainer,
+          child: Align(
+            child: Icon(
+              Icons.delete_outlined,
+              color: theme.colorScheme.onErrorContainer,
+            ),
+          ),
+        ),
+        onDismissed: (_) {
+          final messenger = ScaffoldMessenger.of(context);
+          unawaited(controller.delete(alarm.id));
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(l10n.alarmDeleted),
+                persist: false,
+                action: SnackBarAction(
+                  label: l10n.undo,
+                  onPressed: () => unawaited(controller.save(alarm)),
+                ),
+              ),
+            );
+        },
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: BoxDecoration(gradient: sky?.sideways),
+            child: InkWell(
+              onTap: () => unawaited(showAlarmEditor(context, alarm)),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 12, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (next != null)
+                                RingsIn(
+                                  next,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    color: color,
+                                  ),
+                                ),
+                              FadeSwitcher(
+                                child: next != null && schedule != null
+                                    ? Text(
+                                        format.time(
+                                          next,
+                                          schedule.place.zoneId,
+                                        ),
+                                        key: ValueKey(next),
+                                        style: theme.textTheme.displayMedium
+                                            ?.copyWith(
+                                              color: color,
+                                              fontWeight: FontWeight.w300,
+                                              fontFeatures: tabularFigures,
+                                            ),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                              // A clock alarm's rule is the time above.
+                              if (sky == null || alarm.anchor is! ClockAnchor)
+                                Text(
+                                  format.alarmRule(alarm),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: color,
+                                  ),
+                                ),
+                              if (alarm.label.isNotEmpty)
+                                Text(
+                                  alarm.label,
+                                  style: TextStyle(color: color),
+                                ),
+                              Text(
+                                format.repeat(alarm.repeat),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: color,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Semantics(
+                          label: format.alarmRule(alarm),
+                          child: Switch(
+                            value: alarm.enabled,
+                            activeThumbColor: sky?.top,
+                            activeTrackColor: sky == null
+                                ? null
+                                : Sky.foreground,
+                            onChanged: (value) => unawaited(
+                              controller.save(alarm.copyWith(enabled: value)),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
