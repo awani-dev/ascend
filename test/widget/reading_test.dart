@@ -7,6 +7,7 @@ import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -202,14 +203,14 @@ void main() {
     await tester.pumpWidget(app.wrap(const AscendApp()));
     await settle();
     final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
-      ..go('/read/112/1');
+      ..go('/read');
     await settle();
     expect(find.text('0 of 2 verses today'), findsOneWidget);
     await settle(800);
     expect(find.text('1 of 2 verses today'), findsOneWidget);
     expect(app.device.pulses, hasLength(1));
 
-    // Too quick: verse 2 is passed without counting.
+    // Too quick: verse 2 is passed without counting yet.
     for (var i = 0; i < 2; i++) {
       await tester.fling(find.byType(PageView), const Offset(0, -300), 1500);
       await settle(80);
@@ -269,13 +270,21 @@ void main() {
       }
     }
 
-    Future<void> start(WidgetTester tester) async {
+    Future<void> start(
+      WidgetTester tester, {
+      QuranLayout layout = QuranLayout.ayah,
+    }) async {
       tester.view
         ..physicalSize = const Size(400, 800)
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          quran: QuranSettings(layout: layout),
+        ),
         quran: SqliteQuranRepository(assets, openInMemoryUserDatabase()),
         athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
       );
@@ -314,21 +323,179 @@ void main() {
       await stop(tester);
     });
 
-    testWidgets('in a surah it returns to the start, and back', (tester) async {
+    double page(WidgetTester tester) =>
+        tester.widget<PageView>(find.byType(PageView)).controller!.page!;
+
+    Future<Reading> current() async =>
+        (await app.services.quran.readings()).current;
+
+    Future<void> stay(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(seconds: 3));
+        await settle(tester);
+      }
+    }
+
+    testWidgets('looking something up records nothing', (tester) async {
       await start(tester);
-      const arrow = 'Back to the start of the surah';
-      router.go('/read/2/40');
+      router.go('/quran');
       await settle(tester);
-      double page() =>
-          tester.widget<PageView>(find.byType(PageView)).controller!.page!;
-      expect(page(), 7 + 39);
-      await tester.tap(find.byTooltip(arrow));
+      await tester.tap(find.text('Al-Baqara'));
       await settle(tester);
-      expect(page(), 7);
-      expect(find.byTooltip(arrow), findsNothing);
+      expect(page(tester), 7);
+      expect(find.byTooltip('Back to the start of the surah'), findsNothing);
+      await stay(tester);
+      expect(find.textContaining('verses today'), findsNothing);
+      await tester.fling(find.byType(PageView), const Offset(0, -300), 1500);
+      await stay(tester);
+      expect(page(tester), 8);
+      expect((await current()).last, isNull);
+      expect(await app.services.quran.readCounts(), {1: 0});
+      // Neither the list nor home points there.
+      router.go('/quran');
+      await settle(tester);
+      expect(find.text('Start reading'), findsWidgets);
+      expect(find.text('0 of 10 verses today'), findsOneWidget);
+      await stop(tester);
+    });
+
+    testWidgets('continue reading goes on after the last verse read', (
+      tester,
+    ) async {
+      await start(tester);
+      router.go('/');
+      await settle(tester);
+      await tester.tap(find.text('Start reading'));
+      await stay(tester);
+      expect((await current()).last, (surah: 1, ayah: 1));
+      await tester.fling(find.byType(PageView), const Offset(0, -300), 1500);
+      await stay(tester);
+      expect((await current()).last, (surah: 1, ayah: 2));
+      expect(find.text('2 of 10 verses today'), findsOneWidget);
+
+      // Going back over them does not move the place.
+      await tester.fling(find.byType(PageView), const Offset(0, 300), 1500);
+      await stay(tester);
+      expect((await current()).last, (surah: 1, ayah: 2));
+
+      // Neither does a jump, and one tap returns.
+      await tester.tap(find.byTooltip('Go to'));
+      await settle(tester);
+      await tester.tap(find.text('30'));
+      await stay(tester);
+      expect(page(tester), greaterThan(5000));
+      expect(find.text('Your place: Al-Faatiha 2'), findsOneWidget);
+      expect((await current()).last, (surah: 1, ayah: 2));
+      expect(await app.services.quran.readCounts(), {1: 2});
       await tester.tap(find.text('Return'));
       await settle(tester);
-      expect(page(), 7 + 39);
+      expect(page(tester), 1);
+      expect(find.textContaining('Your place'), findsNothing);
+
+      // Something else opened in between changes nothing.
+      router.go('/read/18/10');
+      await stay(tester);
+      router.go('/');
+      await settle(tester);
+      expect(find.text('Al-Faatiha 2'), findsOneWidget);
+      await tester.tap(find.text('Continue reading'));
+      await settle(tester);
+      expect(page(tester), 1);
+      await stop(tester);
+    });
+
+    testWidgets('running text keeps the place after a finished page', (
+      tester,
+    ) async {
+      await start(tester, layout: QuranLayout.flowing);
+      router.go('/read');
+      await settle(tester);
+      expect((await current()).last, isNull);
+      // The stopwatch runs in real time.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 8500)),
+      );
+      for (var i = 0; i < 8 && (await current()).last == null; i++) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -250));
+        await settle(tester);
+      }
+      expect((await current()).last, (surah: 1, ayah: 7));
+      router.go('/quran');
+      await settle(tester);
+      router.go('/read');
+      await settle(tester);
+      // That page is done, so the next one opens.
+      expect(find.text('Al-Baqara'), findsWidgets);
+      await tester.tap(find.byTooltip('Go to'));
+      await settle(tester);
+      await tester.tap(find.text('30'));
+      await settle(tester);
+      expect(find.text('Your place: Al-Faatiha 7'), findsOneWidget);
+      await stop(tester);
+    });
+
+    testWidgets('several readings each keep their place', (tester) async {
+      await start(tester);
+      router.go('/quran');
+      await settle(tester);
+      await tester.tap(find.text('My reading'));
+      await settle(tester);
+      await tester.tap(find.text('New reading'));
+      await settle(tester);
+      final fields = find.descendant(
+        of: find.byType(BottomSheet).last,
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(fields.first, 'Memorizing');
+      await tester.tap(find.byType(DropdownMenu<int>));
+      await settle(tester);
+      await tester.enterText(fields.at(1), 'Al-Mulk');
+      await settle(tester);
+      await tester.tap(find.text('67. Al-Mulk').last);
+      await settle(tester);
+      await tester.ensureVisible(find.text('Save'));
+      await settle(tester);
+      await tester.tap(find.text('Save'));
+      await settle(tester);
+      expect(
+        await current(),
+        isA<Reading>().having((r) => r.name, 'name', 'Memorizing'),
+      );
+      expect((await current()).start, (surah: 67, ayah: 1));
+
+      // The new one goes on, on home too.
+      await tester.tap(find.text('Memorizing').last);
+      await stay(tester);
+      expect((await current()).last, (surah: 67, ayah: 1));
+      router.go('/');
+      await settle(tester);
+      expect(find.text('Memorizing · Al-Mulk 1'), findsOneWidget);
+
+      // The first is where it was.
+      router.go('/quran');
+      await settle(tester);
+      await tester.tap(find.text('Memorizing'));
+      await settle(tester);
+      await tester.tap(find.text('My reading'));
+      await settle(tester);
+      expect(page(tester), 0);
+      expect((await current()).id, 1);
+
+      // Deleting asks first.
+      router.go('/quran');
+      await settle(tester);
+      await tester.tap(find.text('My reading'));
+      await settle(tester);
+      await tester.tap(find.byTooltip('Edit reading').last);
+      await settle(tester);
+      await tester.ensureVisible(find.text('Delete reading'));
+      await settle(tester);
+      await tester.tap(find.text('Delete reading'));
+      await settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete reading'));
+      await settle(tester);
+      expect((await app.services.quran.readings()).all, hasLength(1));
+      expect(find.text('Memorizing'), findsNothing);
       await stop(tester);
     });
 

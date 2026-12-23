@@ -90,10 +90,11 @@ GoRouter createRouter({
         builder: (_, state) =>
             AthkarReaderScreen(categoryId: state.pathParameters['id']!),
       ),
+      GoRoute(path: '/read', builder: (_, _) => const QuranReaderScreen()),
       GoRoute(
         path: '/read/:surah/:ayah',
         builder: (_, state) =>
-            QuranReaderScreen(start: parseAyahRef(state.pathParameters)),
+            QuranReaderScreen(lookUp: parseAyahRef(state.pathParameters)),
       ),
     ],
   );

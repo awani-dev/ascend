@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
@@ -11,7 +10,9 @@ import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
+import 'package:ascend/features/quran/presentation/away_bar.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
@@ -20,22 +21,26 @@ import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One verse fills the page, and a swipe brings the next. A verse that stays
-/// in view for a moment counts as read.
+/// One verse fills the page, and a swipe brings the next. In the current
+/// reading, a verse that stays in view for a moment counts as read.
 class AyahReader extends ConsumerStatefulWidget {
   const new({
     required this.start,
-    required this.surahs,
+    required this.order,
     required this.segments,
     required this.quarters,
+    required this.tracks,
     required this.onMoved,
     super.key,
   });
 
   final AyahRef start;
-  final List<Surah> surahs;
+  final VerseOrder order;
   final List<QuranSegment> segments;
   final List<QuranDivision> quarters;
+
+  /// Whether this goes on in the current reading.
+  final bool tracks;
   final ValueChanged<AyahRef> onMoved;
 
   @override
@@ -43,15 +48,8 @@ class AyahReader extends ConsumerStatefulWidget {
 }
 
 class _AyahReaderState extends ConsumerState<AyahReader> {
-  /// Verses before each surah.
-  late final List<int> _before = () {
-    var sum = 0;
-    return [
-      for (final surah in widget.surahs)
-        (sum += surah.ayahCount) - surah.ayahCount,
-    ];
-  }();
-  late int _index = _indexOf(widget.start);
+  late final VerseOrder _order = widget.order;
+  late int _index = _order.indexOf(widget.start);
   late final _pages = PageController(initialPage: _index);
   bool _showsBar = true;
   Timer? _dwell;
@@ -59,18 +57,6 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
   /// The verse [_dwell] is waiting for.
   AyahRef? _waiting;
   final List<ReadingEvent> _events = [];
-
-  int get _total => _before.last + widget.surahs.last.ayahCount;
-
-  int _indexOf(AyahRef ref) => _before[ref.surah - 1] + ref.ayah - 1;
-
-  AyahRef _refAt(int index) {
-    var surah = widget.surahs.length;
-    while (_before[surah - 1] > index) {
-      surah--;
-    }
-    return (surah: surah, ayah: index - _before[surah - 1] + 1);
-  }
 
   @override
   void dispose() {
@@ -93,24 +79,24 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
     _waiting = null;
     setState(() => _index = index);
     _showBar(shown: !goesOn);
-    widget.onMoved(_refAt(index));
+    widget.onMoved(_order.refAt(index));
   }
 
   /// Starts the clock once the text of the current verse is on screen.
   void _onShown(Ayah ayah) {
-    if (ayah.ref != _refAt(_index) || _waiting == ayah.ref) return;
+    if (!widget.tracks ||
+        ayah.ref != _order.refAt(_index) ||
+        _waiting == ayah.ref) {
+      return;
+    }
     _waiting = ayah.ref;
     _dwell?.cancel();
     _dwell = Timer(timeToRead(ayah.text), () => unawaited(_count(ayah.ref)));
   }
 
   Future<void> _count(AyahRef at) async {
-    final before = await ref.read(readingProvider.future);
-    if (!mounted || (before.today.contains(at) && before.read.contains(at))) {
-      return;
-    }
-    final events = await ref.read(readingProvider.notifier).markRead([at]);
-    if (!mounted) return;
+    final events = await ref.read(readingProvider.notifier).readOn(at, at);
+    if (!mounted || events == null) return;
     ref
         .read(hapticsProvider)
         .play(events.isEmpty ? HapticCue.count : HapticCue.complete);
@@ -119,20 +105,20 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
 
   void _turn(int by) {
     final to = _index + by;
-    if (to < 0 || to >= _total) return;
+    if (to < 0 || to >= _order.total) return;
     final duration = Motion.of(context, Motion.medium);
     duration == Duration.zero
         ? _pages.jumpToPage(to)
         : _pages.animateToPage(to, duration: duration, curve: Motion.curve);
   }
 
-  void _jumpTo(AyahRef to) => _pages.jumpToPage(_indexOf(to));
+  void _jumpTo(AyahRef to) => _pages.jumpToPage(_order.indexOf(to));
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final at = _refAt(_index);
+    final at = _order.refAt(_index);
     final page = widget.segments.pageOf(at);
     final showsBar = _showsBar || MediaQuery.accessibleNavigationOf(context);
     return PageFrame(
@@ -147,10 +133,10 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
               child: PageView.builder(
                 scrollDirection: Axis.vertical,
                 controller: _pages,
-                itemCount: _total,
+                itemCount: _order.total,
                 onPageChanged: _onPage,
                 itemBuilder: (_, index) {
-                  final ref = _refAt(index);
+                  final ref = _order.refAt(index);
                   return _Settle(
                     controller: _pages,
                     index: index,
@@ -159,7 +145,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
                       at: ref,
                       segment:
                           widget.segments[widget.segments.indexOfAyah(ref)],
-                      surah: widget.surahs[ref.surah - 1],
+                      surah: _order.surahs[ref.surah - 1],
                       isCurrent: index == _index,
                       onShown: _onShown,
                       onTurn: _turn,
@@ -170,7 +156,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
             ),
             SlidingReaderBar(
               visible: showsBar,
-              title: widget.surahs[at.surah - 1].name(context),
+              title: _order.surahs[at.surah - 1].name(context),
               subtitle: format.digits(
                 [
                   l10n.pageNumber(page),
@@ -178,27 +164,29 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
                     l10n.juzNumber(widget.quarters.juzOf(at)),
                 ].join(' · '),
               ),
-              progress: (_index + 1) / _total,
-              at: () => _refAt(_index),
+              progress: (_index + 1) / _order.total,
+              at: () => _order.refAt(_index),
               onGoTo: _jumpTo,
             ),
-            const Positioned(left: 0, right: 0, bottom: 0, child: _Footer()),
-            BackToTopButton(
-              visible: at.ayah > 1,
-              tooltip: l10n.backToSurahStart,
-              // Above the goal.
-              bottom: 72,
-              onPressed: () {
-                _jumpTo((surah: at.surah, ayah: 1));
-                offerReturn(context, ref, widget.surahs, at, _jumpTo);
-              },
-            ),
+            if (widget.tracks)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: AwayBar(
+                  order: _order,
+                  first: at,
+                  last: at,
+                  onReturn: _jumpTo,
+                  child: const _Footer(),
+                ),
+              ),
             if (_events.isNotEmpty)
               Positioned.fill(
                 child: _Celebration(
                   key: ObjectKey(_events.first),
                   event: _events.first,
-                  surahs: widget.surahs,
+                  surahs: _order.surahs,
                   onDone: () => setState(() => _events.removeAt(0)),
                 ),
               ),
@@ -315,9 +303,7 @@ class _AyahPageState extends ConsumerState<_AyahPage> {
       });
     }
     final isRead = ref.watch(
-      readingProvider.select(
-        (p) => p.value?.today.contains(widget.at) ?? false,
-      ),
+      readingProvider.select((p) => p.value?.read.contains(widget.at) ?? false),
     );
     final style = ref.quranStyle(size, height: 2.1, color: colors.onSurface);
     final (:basmala, :body) = ayah.layoutParts;

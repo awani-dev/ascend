@@ -1175,9 +1175,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get back => 'Voltar';
 
   @override
-  String get continueLabel => 'Continuar';
-
-  @override
   String get start => 'Começar';
 
   @override
@@ -1588,6 +1585,55 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Minha leitura';
+
+  @override
+  String get readings => 'Leituras';
+
+  @override
+  String get readingsHint =>
+      'Só «Continuar a leitura» guarda o seu lugar e conta para a sua meta. Abrir uma sura, um marcador ou um resultado de pesquisa não muda nada.';
+
+  @override
+  String get newReading => 'Nova leitura';
+
+  @override
+  String get editReading => 'Editar leitura';
+
+  @override
+  String get readingName => 'Nome';
+
+  @override
+  String get readingNameHint => 'Por exemplo, Memorização';
+
+  @override
+  String get startsAt => 'Começa em';
+
+  @override
+  String get lastVerseRead => 'Último versículo lido';
+
+  @override
+  String get surah => 'Sura';
+
+  @override
+  String get verse => 'Versículo';
+
+  @override
+  String get deleteReading => 'Excluir leitura';
+
+  @override
+  String get deleteReadingHint =>
+      'O lugar e o progresso dela serão excluídos. A sua meta e a sua sequência permanecem.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Seu lugar: $place';
+  }
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
   String get startReading => 'Começar a ler';
 
   @override
@@ -1708,9 +1754,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backToTop => 'Voltar ao topo';
-
-  @override
-  String get backToSurahStart => 'Voltar ao início da sura';
 
   @override
   String get returnToVerse => 'Voltar';

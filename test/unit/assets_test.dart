@@ -77,7 +77,7 @@ void main() {
       expect(await quran.search('100%'), isEmpty);
     });
 
-    test('bookmarks and last position persist', () async {
+    test('bookmarks persist', () async {
       const ref = (surah: 18, ayah: 10);
       await quran.addBookmark(
         QuranBookmark(ref: ref, createdAt: DateTime.utc(2026)),
@@ -85,9 +85,6 @@ void main() {
       expect((await quran.bookmarks()).single.ref, ref);
       await quran.removeBookmark(ref);
       expect(await quran.bookmarks(), isEmpty);
-      expect(await quran.lastRead(), isNull);
-      await quran.saveLastRead(ref);
-      expect(await quran.lastRead(), ref);
     });
   });
 

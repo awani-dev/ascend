@@ -10,7 +10,6 @@ class BackToTopButton extends StatelessWidget {
     required this.visible,
     required this.tooltip,
     required this.onPressed,
-    this.bottom = 16,
     super.key,
   });
 
@@ -18,15 +17,12 @@ class BackToTopButton extends StatelessWidget {
   final String tooltip;
   final VoidCallback onPressed;
 
-  /// Distance from the bottom, above the system's own area.
-  final double bottom;
-
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return PositionedDirectional(
       end: 12,
-      bottom: bottom + MediaQuery.paddingOf(context).bottom,
+      bottom: 16 + MediaQuery.paddingOf(context).bottom,
       child: AnimatedSwitcher(
         duration: Motion.of(context, Motion.short),
         switchInCurve: Motion.curve,

@@ -110,7 +110,7 @@ class DataSettingsView extends ConsumerWidget {
   static void _reload(WidgetRef ref) => <ProviderOrFamily>[
     alarmsProvider,
     bookmarksProvider,
-    lastReadProvider,
+    readingsProvider,
     readingProvider,
     tasbeehProvider,
     fastingProvider,

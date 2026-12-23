@@ -193,6 +193,7 @@ On both platforms:
 - [ ] Turn slowly on the Qibla page. The dial follows without trailing, and the phone buzzes once when the Kaaba sits in the frame. The dial is there as the page opens, and the direction and accuracy fade in together.
 - [ ] On home, tap the five prayers. The page with every time and its bell opens, and after Isha it shows tomorrow.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
+- [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
 - [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.

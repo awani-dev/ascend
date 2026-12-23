@@ -1170,9 +1170,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get continueLabel => 'Continue';
-
-  @override
   String get start => 'Start';
 
   @override
@@ -1581,6 +1578,55 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'My reading';
+
+  @override
+  String get readings => 'Readings';
+
+  @override
+  String get readingsHint =>
+      'Only Continue reading keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.';
+
+  @override
+  String get newReading => 'New reading';
+
+  @override
+  String get editReading => 'Edit reading';
+
+  @override
+  String get readingName => 'Name';
+
+  @override
+  String get readingNameHint => 'For example, Memorizing';
+
+  @override
+  String get startsAt => 'Starts at';
+
+  @override
+  String get lastVerseRead => 'Last verse read';
+
+  @override
+  String get surah => 'Surah';
+
+  @override
+  String get verse => 'Verse';
+
+  @override
+  String get deleteReading => 'Delete reading';
+
+  @override
+  String get deleteReadingHint =>
+      'Its place and progress are deleted. Your goal and streak stay.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Your place: $place';
+  }
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
   String get startReading => 'Start reading';
 
   @override
@@ -1701,9 +1747,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToTop => 'Back to top';
-
-  @override
-  String get backToSurahStart => 'Back to the start of the surah';
 
   @override
   String get returnToVerse => 'Return';

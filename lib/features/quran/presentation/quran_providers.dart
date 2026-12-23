@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,10 +22,6 @@ final quartersProvider = FutureProvider<List<QuranDivision>>(
 
 final bookmarksProvider = FutureProvider<List<QuranBookmark>>(
   (ref) => ref.watch(servicesProvider).quran.bookmarks(),
-);
-
-final lastReadProvider = FutureProvider<AyahRef?>(
-  (ref) => ref.watch(servicesProvider).quran.lastRead(),
 );
 
 final segmentAyahsProvider = FutureProvider.autoDispose
@@ -50,8 +47,12 @@ final quranSearchProvider = FutureProvider.autoDispose
       (ref, query) => ref.watch(servicesProvider).quran.search(query),
     );
 
+/// Opens the Quran at [ref] to look something up. This records nothing.
 void openAyah(BuildContext context, AyahRef ref) =>
     unawaited(context.push('/read/${ref.surah}/${ref.ayah}'));
+
+/// Goes on in the current reading, which keeps the place.
+void continueReading(BuildContext context) => unawaited(context.push('/read'));
 
 extension SurahName on Surah {
   String name(BuildContext context) =>
@@ -69,6 +70,11 @@ extension SurahName on Surah {
       format.digits(l10n.ayahCount(ayahCount)),
     ].join(' · ');
   }
+}
+
+extension ReadingName on Reading {
+  String nameIn(BuildContext context) =>
+      name.isEmpty ? context.l10n.firstReading : name;
 }
 
 /// "Al-Baqara 255", in the language of the app.

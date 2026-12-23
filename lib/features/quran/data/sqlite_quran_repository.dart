@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -113,41 +116,76 @@ final class SqliteQuranRepository implements QuranRepository {
   );
 
   @override
-  Future<AyahRef?> lastRead() async {
-    final rows = _user.select(
-      "SELECT text FROM value WHERE key = 'quran.lastRead'",
+  Future<Readings> readings() async {
+    final current = _user.select(
+      "SELECT text FROM value WHERE key = 'quran.reading'",
     );
-    if (rows.isEmpty) return null;
-    final [surah, ayah] = (rows.first['text'] as String)
-        .split(':')
-        .map(int.parse)
-        .toList();
-    return (surah: surah, ayah: ayah);
+    return Readings(
+      [
+        for (final row in _user.select(
+          'SELECT * FROM quran_reading ORDER BY reading',
+        ))
+          Reading.fromJson(
+            row['reading'] as int,
+            jsonDecode(row['json'] as String) as Map<String, Object?>,
+          ),
+      ],
+      currentId: current.isEmpty
+          ? null
+          : int.parse(current.first['text'] as String),
+    );
   }
 
   @override
-  Future<void> saveLastRead(AyahRef ref) async => _user.execute(
-    "INSERT OR REPLACE INTO value VALUES ('quran.lastRead', ?)",
-    ['${ref.surah}:${ref.ayah}'],
+  Future<void> saveReading(Reading reading) async => _store(reading);
+
+  void _store(Reading reading) => _user.execute(
+    'INSERT OR REPLACE INTO quran_reading VALUES (?, ?)',
+    [reading.id, jsonEncode(reading.toJson())],
   );
 
   @override
-  Future<ReadingProgress> progress(CivilDate day) async {
-    Set<AyahRef> refs(String where, Object value) => {
+  Future<void> chooseReading(int id) async => _user.execute(
+    "INSERT OR REPLACE INTO value VALUES ('quran.reading', ?)",
+    ['$id'],
+  );
+
+  @override
+  Future<void> deleteReading(int id) async => _transaction(() {
+    _user
+      ..execute('DELETE FROM quran_reading WHERE reading = ?', [id])
+      // Nothing has the id 0, but the day still counts its verses.
+      ..execute(
+        'UPDATE OR REPLACE quran_read SET reading = 0 WHERE reading = ?',
+        [id],
+      );
+  });
+
+  @override
+  Future<Map<int, int>> readCounts() async => {
+    for (final reading in (await readings()).all)
+      reading.id:
+          _user.select(
+                'SELECT COUNT(*) AS n FROM (SELECT DISTINCT surah, ayah '
+                'FROM quran_read WHERE reading = ? AND round = ?)',
+                [reading.id, reading.round],
+              ).first['n']
+              as int,
+  };
+
+  @override
+  Future<ReadingProgress> progress(CivilDate day, Reading reading) async {
+    Set<AyahRef> refs(String where, List<Object> values) => {
       for (final row in _user.select(
-        'SELECT DISTINCT surah, ayah FROM quran_read WHERE $where = ?',
-        [value],
+        'SELECT DISTINCT surah, ayah FROM quran_read WHERE $where',
+        values,
       ))
         (surah: row['surah'] as int, ayah: row['ayah'] as int),
     };
-    final rows = _user.select(
-      "SELECT text FROM value WHERE key = 'quran.round'",
-    );
-    final round = rows.isEmpty ? 1 : int.parse(rows.first['text'] as String);
     return ReadingProgress(
-      round: round,
-      read: refs('round', round),
-      today: refs('day', '$day'),
+      round: reading.round,
+      read: refs('reading = ? AND round = ?', [reading.id, reading.round]),
+      today: refs('day = ?', ['$day']),
       goalDays: {
         for (final row in _user.select('SELECT day FROM quran_goal_day'))
           CivilDate.parse(row['day'] as String),
@@ -157,33 +195,34 @@ final class SqliteQuranRepository implements QuranRepository {
 
   @override
   Future<void> saveRead(
+    Reading reading,
     Iterable<AyahRef> refs, {
     required CivilDate day,
     required int round,
     required bool reachedGoal,
-    required int nextRound,
-  }) async {
+  }) async => _transaction(() {
+    for (final ref in refs) {
+      _user.execute('INSERT OR IGNORE INTO quran_read VALUES (?, ?, ?, ?, ?)', [
+        reading.id,
+        round,
+        '$day',
+        ref.surah,
+        ref.ayah,
+      ]);
+    }
+    if (reachedGoal) {
+      _user.execute('INSERT OR IGNORE INTO quran_goal_day VALUES (?)', [
+        '$day',
+      ]);
+    }
+    _store(reading);
+  });
+
+  /// Runs all of [action], or none of it.
+  void _transaction(void Function() action) {
     _user.execute('BEGIN IMMEDIATE');
     try {
-      for (final ref in refs) {
-        _user.execute('INSERT OR IGNORE INTO quran_read VALUES (?, ?, ?, ?)', [
-          round,
-          '$day',
-          ref.surah,
-          ref.ayah,
-        ]);
-      }
-      if (reachedGoal) {
-        _user.execute('INSERT OR IGNORE INTO quran_goal_day VALUES (?)', [
-          '$day',
-        ]);
-      }
-      if (nextRound != round) {
-        _user.execute(
-          "INSERT OR REPLACE INTO value VALUES ('quran.round', ?)",
-          ['$nextRound'],
-        );
-      }
+      action();
       _user.execute('COMMIT');
     } on Object {
       _user.execute('ROLLBACK');

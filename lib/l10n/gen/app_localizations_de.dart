@@ -1173,9 +1173,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get back => 'Zurück';
 
   @override
-  String get continueLabel => 'Weiter';
-
-  @override
   String get start => 'Starten';
 
   @override
@@ -1587,6 +1584,55 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Meine Lesung';
+
+  @override
+  String get readings => 'Lesungen';
+
+  @override
+  String get readingsHint =>
+      'Nur „Weiterlesen“ merkt sich deine Stelle und zählt für dein Ziel. Eine Sure, ein Lesezeichen oder ein Suchergebnis zu öffnen ändert nichts.';
+
+  @override
+  String get newReading => 'Neue Lesung';
+
+  @override
+  String get editReading => 'Lesung bearbeiten';
+
+  @override
+  String get readingName => 'Name';
+
+  @override
+  String get readingNameHint => 'Zum Beispiel Auswendiglernen';
+
+  @override
+  String get startsAt => 'Beginnt bei';
+
+  @override
+  String get lastVerseRead => 'Zuletzt gelesener Vers';
+
+  @override
+  String get surah => 'Sure';
+
+  @override
+  String get verse => 'Vers';
+
+  @override
+  String get deleteReading => 'Lesung löschen';
+
+  @override
+  String get deleteReadingHint =>
+      'Ihre Stelle und ihr Fortschritt werden gelöscht. Dein Ziel und deine Serie bleiben.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Deine Stelle: $place';
+  }
+
+  @override
+  String get continueLabel => 'Weiter';
+
+  @override
   String get startReading => 'Mit dem Lesen beginnen';
 
   @override
@@ -1708,9 +1754,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backToTop => 'Nach oben';
-
-  @override
-  String get backToSurahStart => 'Zum Anfang der Sure';
 
   @override
   String get returnToVerse => 'Zurück';

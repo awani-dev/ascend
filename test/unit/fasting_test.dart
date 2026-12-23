@@ -67,7 +67,7 @@ void main() {
       db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),
       isEmpty,
     );
-    expect(db.userVersion, 3);
+    expect(db.userVersion, 4);
   });
 
   test('upgrading drops prayer tracking and keeps alarms', () async {
@@ -88,7 +88,7 @@ void main() {
 
     final db = openUserDatabase(path);
     addTearDown(db.close);
-    expect(db.userVersion, 3);
+    expect(db.userVersion, 4);
     expect(db.select('SELECT id FROM alarm').single['id'], 'a');
     expect(
       db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),

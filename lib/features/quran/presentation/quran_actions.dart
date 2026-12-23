@@ -29,28 +29,6 @@ Future<void> toggleBookmark(
   container.invalidate(bookmarksProvider);
 }
 
-/// After a jump to the start of a surah, a way back to [from].
-void offerReturn(
-  BuildContext context,
-  WidgetRef ref,
-  List<Surah> surahs,
-  AyahRef from,
-  ValueChanged<AyahRef> onReturn,
-) => ScaffoldMessenger.of(context)
-  ..hideCurrentSnackBar()
-  ..showSnackBar(
-    SnackBar(
-      content: Text(placeName(context, ref.formatter(context), surahs, from)),
-      persist: false,
-      action: SnackBarAction(
-        label: context.l10n.returnToVerse,
-        onPressed: () {
-          if (context.mounted) onReturn(from);
-        },
-      ),
-    ),
-  );
-
 /// The published text, unchanged, with its source below.
 String _quote(Ayah ayah, Surah surah) =>
     '${ayah.text}\n(${surah.nameArabic} ${ayah.ref.ayah})';

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
@@ -10,6 +9,8 @@ import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
+import 'package:ascend/features/quran/presentation/away_bar.dart';
 import 'package:ascend/features/quran/presentation/ayah_reader.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -22,20 +23,20 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Reads from [start] in the layout the user picked, and remembers the place.
+/// Goes on in the current reading, or opens the Quran at [lookUp]. Only the
+/// first keeps the place and counts verses.
 class QuranReaderScreen extends ConsumerStatefulWidget {
-  const new({required this.start, super.key});
-  final AyahRef start;
+  const new({this.lookUp, super.key});
+  final AyahRef? lookUp;
 
   @override
   ConsumerState<QuranReaderScreen> createState() => _QuranReaderScreenState();
 }
 
 class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
-  late AyahRef _at = widget.start;
-  Timer? _saveTimer;
+  /// The verse on screen, which another layout goes on from.
+  late AyahRef? _at = widget.lookUp;
   late final DevicePlatform _device = ref.read(servicesProvider).device;
-  late final QuranRepository _quran = ref.read(servicesProvider).quran;
 
   @override
   void initState() {
@@ -43,58 +44,62 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     if (ref.read(settingsProvider).quran.keepAwake) {
       unawaited(_device.keepScreenOn(enabled: true));
     }
-    _save();
   }
 
   @override
   void dispose() {
-    _saveTimer?.cancel();
-    _save();
     unawaited(_device.keepScreenOn(enabled: false));
     super.dispose();
   }
 
-  void _save() => unawaited(_quran.saveLastRead(_at));
-
-  void _onMoved(AyahRef at) {
-    _at = at;
-    _saveTimer?.cancel();
-    _saveTimer = Timer(const Duration(milliseconds: 600), _save);
+  /// The last verse read. A page that was finished gives way to the next one,
+  /// and the end of the Quran to its beginning.
+  static AyahRef _resume(
+    Reading reading,
+    VerseOrder order,
+    List<QuranSegment> segments,
+    QuranLayout layout,
+  ) {
+    final last = reading.last;
+    if (last == null) return reading.start;
+    final isDone = layout == QuranLayout.ayah
+        ? order.indexOf(last) == order.total - 1
+        : segments[segments.indexOfAyah(last)].lastAyah == last.ayah;
+    return isDone ? order.next(reading) : last;
   }
 
   @override
   Widget build(BuildContext context) {
     final segments = ref.watch(segmentsProvider).value;
-    final surahs = ref.watch(surahsProvider).value;
+    final order = ref.watch(verseOrderProvider).value;
+    ref.watch(readingsProvider.select((r) => r.hasValue));
+    final reading = ref.read(readingsProvider).value?.current;
     final quarters = ref.watch(quartersProvider).value ?? const [];
     final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
     final page = ref.watch(settingsProvider.select((s) => s.quran.page));
     final layout = ref.watch(settingsProvider.select((s) => s.quran.layout));
-    return PopScope(
-      onPopInvokedWithResult: (_, _) {
-        _save();
-        ref.invalidate(lastReadProvider);
-      },
-      child: Theme(
-        data: AscendTheme.page(Theme.of(context), appearance, page),
-        child: segments == null || surahs == null
-            ? Scaffold(appBar: AppBar())
-            : layout == QuranLayout.ayah
-            ? AyahReader(
-                start: _at,
-                surahs: surahs,
-                segments: segments,
-                quarters: quarters,
-                onMoved: _onMoved,
-              )
-            : _PageReader(
-                start: _at,
-                surahs: surahs,
-                segments: segments,
-                quarters: quarters,
-                onMoved: _onMoved,
-              ),
-      ),
+    final isReady = segments != null && order != null && reading != null;
+    return Theme(
+      data: AscendTheme.page(Theme.of(context), appearance, page),
+      child: !isReady
+          ? Scaffold(appBar: AppBar())
+          : layout == QuranLayout.ayah
+          ? AyahReader(
+              start: _at ??= _resume(reading, order, segments, layout),
+              order: order,
+              segments: segments,
+              quarters: quarters,
+              tracks: widget.lookUp == null,
+              onMoved: (at) => _at = at,
+            )
+          : _PageReader(
+              start: _at ??= _resume(reading, order, segments, layout),
+              order: order,
+              segments: segments,
+              quarters: quarters,
+              tracks: widget.lookUp == null,
+              onMoved: (at) => _at = at,
+            ),
     );
   }
 }
@@ -105,16 +110,20 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
 class _PageReader extends ConsumerStatefulWidget {
   const new({
     required this.start,
-    required this.surahs,
+    required this.order,
     required this.segments,
     required this.quarters,
+    required this.tracks,
     required this.onMoved,
   });
 
   final AyahRef start;
-  final List<Surah> surahs;
+  final VerseOrder order;
   final List<QuranSegment> segments;
   final List<QuranDivision> quarters;
+
+  /// Whether this goes on in the current reading.
+  final bool tracks;
   final ValueChanged<AyahRef> onMoved;
 
   @override
@@ -141,10 +150,14 @@ class _PageReaderState extends ConsumerState<_PageReader> {
   /// The verse at the scroll origin, and the one the user asked for.
   late AyahRef _origin = widget.start;
   late AyahRef _target = widget.start;
-  late AyahRef _lastRead = widget.start;
+  late AyahRef _here = widget.start;
+
+  /// Runs at the end of the Quran, which nothing scrolls past.
+  Timer? _atEnd;
 
   @override
   void dispose() {
+    _atEnd?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -154,11 +167,12 @@ class _PageReaderState extends ConsumerState<_PageReader> {
     setState(() {
       _origin = at;
       if (mark) _target = at;
-      _lastRead = at;
+      _here = at;
       _top = null;
     });
     _showBar(shown: true);
     widget.onMoved(at);
+    _onTop.reset();
     if (_scroll.hasClients) _scroll.jumpTo(-readerBarHeight(context));
   }
 
@@ -170,22 +184,34 @@ class _PageReaderState extends ConsumerState<_PageReader> {
         .set(visible: shown || MediaQuery.accessibleNavigationOf(context));
   }
 
-  /// Counts the verses of [segment], just scrolled past, unless that was too
-  /// quick to have read them.
-  void _countRead(QuranSegment segment) {
-    final verses = segment.lastAyah - segment.firstAyah + 1;
-    if (_onTop.elapsed < Duration(milliseconds: min(verses * 1200, 20000))) {
-      return;
+  /// The shortest time in which [segment] can be read.
+  static Duration _timeFor(QuranSegment segment) => Duration(
+    milliseconds: min((segment.lastAyah - segment.firstAyah + 1) * 1200, 20000),
+  );
+
+  Future<void> _count(QuranSegment first, QuranSegment last) async {
+    final events = await ref
+        .read(readingProvider.notifier)
+        .readOn(
+          (surah: first.surah, ayah: first.firstAyah),
+          (surah: last.surah, ayah: last.lastAyah),
+        );
+    if (mounted && events != null && events.isNotEmpty) {
+      ref.read(hapticsProvider).play(HapticCue.complete);
     }
-    unawaited(() async {
-      final events = await ref.read(readingProvider.notifier).markRead([
-        for (var ayah = segment.firstAyah; ayah <= segment.lastAyah; ayah++)
-          (surah: segment.surah, ayah: ayah),
-      ]);
-      if (mounted && events.isNotEmpty) {
-        ref.read(hapticsProvider).play(HapticCue.complete);
-      }
-    }());
+  }
+
+  void _watchEnd(ScrollMetrics metrics, List<QuranSegment> segments) {
+    if (metrics.extentAfter > 8) {
+      _atEnd?.cancel();
+      _atEnd = null;
+    } else {
+      final top = segments[_top ?? segments.indexOfAyah(_origin)];
+      _atEnd ??= Timer(
+        _timeFor(top),
+        () => unawaited(_count(top, segments.last)),
+      );
+    }
   }
 
   bool _onScroll(ScrollNotification notification, List<QuranSegment> segments) {
@@ -210,29 +236,37 @@ class _PageReaderState extends ConsumerState<_PageReader> {
         top = index;
       }
     }
-    if (top == null || top == _top) return false;
+    if (widget.tracks) _watchEnd(notification.metrics, segments);
     final left = _top ?? segments.indexOfAyah(_origin);
-    if (top == left + 1) _countRead(segments[left]);
+    // The clock runs on until another segment is at the top.
+    if (top == null || top == left) return false;
+    // Scrolled past, unless that was too quick to have read it.
+    if (widget.tracks &&
+        top == left + 1 &&
+        _onTop.elapsed >= _timeFor(segments[left])) {
+      unawaited(_count(segments[left], segments[left]));
+    }
     _onTop
       ..reset()
       ..start();
     setState(() => _top = top);
     final segment = segments[top];
-    _lastRead = (surah: segment.surah, ayah: segment.firstAyah);
-    widget.onMoved(_lastRead);
+    _here = (surah: segment.surah, ayah: segment.firstAyah);
+    widget.onMoved(_here);
     return false;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final _PageReader(:segments, :surahs, :quarters) = widget;
+    final _PageReader(:segments, :order, :quarters) = widget;
+    final surahs = order.surahs;
     // Text of another size would move the page away from where the user was.
     ref.listen(
       settingsProvider.select(
         (s) => (s.quran.fontSize, s.quran.font, s.quran.layout),
       ),
-      (_, _) => _moveTo(_lastRead),
+      (_, _) => _moveTo(_here),
     );
     final start = segments.indexOfAyah(_origin);
     final marked = segments.indexOfAyah(_target);
@@ -304,18 +338,21 @@ class _PageReaderState extends ConsumerState<_PageReader> {
                 ].join(' · '),
               ),
               progress: top.page / segments.last.page,
-              at: () => _lastRead,
+              at: () => _here,
               onGoTo: (to) => _moveTo(to, mark: true),
             ),
-            BackToTopButton(
-              visible: at.ayah > 1,
-              tooltip: l10n.backToSurahStart,
-              onPressed: () {
-                final from = _lastRead;
-                _moveTo((surah: from.surah, ayah: 1));
-                offerReturn(context, ref, surahs, from, _moveTo);
-              },
-            ),
+            if (widget.tracks)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: AwayBar(
+                  order: order,
+                  first: at,
+                  last: (surah: top.surah, ayah: top.lastAyah),
+                  onReturn: (to) => _moveTo(to, mark: true),
+                ),
+              ),
           ],
         ),
       ),

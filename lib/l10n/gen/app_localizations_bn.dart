@@ -1158,9 +1158,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get back => 'পেছনে';
 
   @override
-  String get continueLabel => 'চালিয়ে যান';
-
-  @override
   String get start => 'শুরু করুন';
 
   @override
@@ -1569,6 +1566,55 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'আমার পাঠ';
+
+  @override
+  String get readings => 'পাঠসমূহ';
+
+  @override
+  String get readingsHint =>
+      'শুধু “পড়া চালিয়ে যান” আপনার স্থান মনে রাখে এবং লক্ষ্যে গণনা হয়। কোনো সূরা, বুকমার্ক বা অনুসন্ধানের ফল খুললে কিছুই বদলায় না।';
+
+  @override
+  String get newReading => 'নতুন পাঠ';
+
+  @override
+  String get editReading => 'পাঠ সম্পাদনা';
+
+  @override
+  String get readingName => 'নাম';
+
+  @override
+  String get readingNameHint => 'যেমন, মুখস্থ';
+
+  @override
+  String get startsAt => 'শুরু';
+
+  @override
+  String get lastVerseRead => 'সর্বশেষ পড়া আয়াত';
+
+  @override
+  String get surah => 'সূরা';
+
+  @override
+  String get verse => 'আয়াত';
+
+  @override
+  String get deleteReading => 'পাঠ মুছুন';
+
+  @override
+  String get deleteReadingHint =>
+      'এর স্থান ও অগ্রগতি মুছে যাবে। আপনার লক্ষ্য ও ধারাবাহিকতা থাকবে।';
+
+  @override
+  String yourPlace(String place) {
+    return 'আপনার স্থান: $place';
+  }
+
+  @override
+  String get continueLabel => 'চালিয়ে যান';
+
+  @override
   String get startReading => 'পড়া শুরু করুন';
 
   @override
@@ -1687,9 +1733,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get backToTop => 'ওপরে ফিরুন';
-
-  @override
-  String get backToSurahStart => 'সূরার শুরুতে ফিরুন';
 
   @override
   String get returnToVerse => 'ফিরে যান';

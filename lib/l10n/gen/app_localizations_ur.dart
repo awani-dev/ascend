@@ -1165,9 +1165,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get back => 'واپس';
 
   @override
-  String get continueLabel => 'جاری رکھیں';
-
-  @override
   String get start => 'شروع کریں';
 
   @override
@@ -1578,6 +1575,55 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'میری تلاوت';
+
+  @override
+  String get readings => 'تلاوتیں';
+
+  @override
+  String get readingsHint =>
+      'صرف «پڑھنا جاری رکھیں» آپ کی جگہ محفوظ رکھتا اور ہدف میں شمار ہوتا ہے۔ کوئی سورت، نشانی یا تلاش کا نتیجہ کھولنے سے کچھ نہیں بدلتا۔';
+
+  @override
+  String get newReading => 'نئی تلاوت';
+
+  @override
+  String get editReading => 'تلاوت میں ترمیم';
+
+  @override
+  String get readingName => 'نام';
+
+  @override
+  String get readingNameHint => 'مثلاً حفظ';
+
+  @override
+  String get startsAt => 'یہاں سے شروع';
+
+  @override
+  String get lastVerseRead => 'آخری پڑھی ہوئی آیت';
+
+  @override
+  String get surah => 'سورت';
+
+  @override
+  String get verse => 'آیت';
+
+  @override
+  String get deleteReading => 'تلاوت حذف کریں';
+
+  @override
+  String get deleteReadingHint =>
+      'اس کی جگہ اور پیش رفت حذف ہو جائے گی۔ آپ کا ہدف اور مسلسل دن باقی رہیں گے۔';
+
+  @override
+  String yourPlace(String place) {
+    return 'آپ کی جگہ: $place';
+  }
+
+  @override
+  String get continueLabel => 'جاری رکھیں';
+
+  @override
   String get startReading => 'پڑھنا شروع کریں';
 
   @override
@@ -1696,9 +1742,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backToTop => 'اوپر جائیں';
-
-  @override
-  String get backToSurahStart => 'سورت کے شروع میں جائیں';
 
   @override
   String get returnToVerse => 'واپس جائیں';

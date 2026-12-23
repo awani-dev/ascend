@@ -2157,12 +2157,6 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get back;
 
-  /// No description provided for @continueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get continueLabel;
-
   /// No description provided for @start.
   ///
   /// In en, this message translates to:
@@ -2859,6 +2853,96 @@ abstract class AppLocalizations {
   /// **'{count} min'**
   String minutesShort(int count);
 
+  /// No description provided for @firstReading.
+  ///
+  /// In en, this message translates to:
+  /// **'My reading'**
+  String get firstReading;
+
+  /// No description provided for @readings.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get readings;
+
+  /// No description provided for @readingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Continue reading keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.'**
+  String get readingsHint;
+
+  /// No description provided for @newReading.
+  ///
+  /// In en, this message translates to:
+  /// **'New reading'**
+  String get newReading;
+
+  /// No description provided for @editReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reading'**
+  String get editReading;
+
+  /// No description provided for @readingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get readingName;
+
+  /// No description provided for @readingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, Memorizing'**
+  String get readingNameHint;
+
+  /// No description provided for @startsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get startsAt;
+
+  /// No description provided for @lastVerseRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Last verse read'**
+  String get lastVerseRead;
+
+  /// No description provided for @surah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get surah;
+
+  /// No description provided for @verse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse'**
+  String get verse;
+
+  /// No description provided for @deleteReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reading'**
+  String get deleteReading;
+
+  /// No description provided for @deleteReadingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its place and progress are deleted. Your goal and streak stay.'**
+  String get deleteReadingHint;
+
+  /// No description provided for @yourPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place: {place}'**
+  String yourPlace(String place);
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
   /// No description provided for @startReading.
   ///
   /// In en, this message translates to:
@@ -3038,12 +3122,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to top'**
   String get backToTop;
-
-  /// No description provided for @backToSurahStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to the start of the surah'**
-  String get backToSurahStart;
 
   /// No description provided for @returnToVerse.
   ///

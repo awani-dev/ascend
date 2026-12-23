@@ -213,7 +213,8 @@ void main() {
         '/calendar',
       ],
       ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
-      ...['/read-athkar/morning', '/read/2/255', '/section/notifications'],
+      ...['/read-athkar/morning', '/read/2/255', '/read'],
+      '/section/notifications',
     ]) {
       router.go(path);
       await settle(tester);

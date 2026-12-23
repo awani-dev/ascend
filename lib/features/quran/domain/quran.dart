@@ -1,4 +1,5 @@
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 
@@ -101,20 +102,31 @@ abstract interface class QuranRepository {
   Future<void> addBookmark(QuranBookmark bookmark);
   Future<void> removeBookmark(AyahRef ref);
 
-  Future<AyahRef?> lastRead();
-  Future<void> saveLastRead(AyahRef ref);
+  Future<Readings> readings();
 
-  /// What was read in the current round and on [day].
-  Future<ReadingProgress> progress(CivilDate day);
+  /// Adds [reading], or replaces the one with its id.
+  Future<void> saveReading(Reading reading);
 
-  /// Records [refs] as read on [day] in [round]. The next verses belong to
-  /// [nextRound], which is higher once the whole Quran was read.
+  /// Makes [id] the reading that goes on next time.
+  Future<void> chooseReading(int id);
+
+  /// The verses read in it still belong to their days.
+  Future<void> deleteReading(int id);
+
+  /// How many verses were read in the current round of every reading, by id.
+  Future<Map<int, int>> readCounts();
+
+  /// What was read in the current round of [reading], and on [day] in all.
+  Future<ReadingProgress> progress(CivilDate day, Reading reading);
+
+  /// Records [refs] as read on [day] in [round], and stores [reading] as it is
+  /// afterwards.
   Future<void> saveRead(
+    Reading reading,
     Iterable<AyahRef> refs, {
     required CivilDate day,
     required int round,
     required bool reachedGoal,
-    required int nextRound,
   });
 }
 

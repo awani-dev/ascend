@@ -1123,9 +1123,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get back => '返回';
 
   @override
-  String get continueLabel => '继续';
-
-  @override
   String get start => '开始';
 
   @override
@@ -1521,6 +1518,53 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get firstReading => '我的阅读';
+
+  @override
+  String get readings => '阅读计划';
+
+  @override
+  String get readingsHint => '只有“继续阅读”会记住您的位置并计入目标。打开章节、书签或搜索结果不会改变任何内容。';
+
+  @override
+  String get newReading => '新建阅读';
+
+  @override
+  String get editReading => '编辑阅读';
+
+  @override
+  String get readingName => '名称';
+
+  @override
+  String get readingNameHint => '例如：背诵';
+
+  @override
+  String get startsAt => '开始于';
+
+  @override
+  String get lastVerseRead => '最后读到的经文';
+
+  @override
+  String get surah => '章';
+
+  @override
+  String get verse => '节';
+
+  @override
+  String get deleteReading => '删除阅读';
+
+  @override
+  String get deleteReadingHint => '其位置和进度将被删除。您的目标和连续天数会保留。';
+
+  @override
+  String yourPlace(String place) {
+    return '您的位置：$place';
+  }
+
+  @override
+  String get continueLabel => '继续';
+
+  @override
   String get startReading => '开始阅读';
 
   @override
@@ -1635,9 +1679,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backToTop => '返回顶部';
-
-  @override
-  String get backToSurahStart => '返回本章开头';
 
   @override
   String get returnToVerse => '返回';

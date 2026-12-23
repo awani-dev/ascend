@@ -1180,9 +1180,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get back => 'Назад';
 
   @override
-  String get continueLabel => 'Далее';
-
-  @override
   String get start => 'Начать';
 
   @override
@@ -1601,6 +1598,55 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Моё чтение';
+
+  @override
+  String get readings => 'Чтения';
+
+  @override
+  String get readingsHint =>
+      'Только «Продолжить чтение» хранит ваше место и засчитывается в цель. Открытие суры, закладки или результата поиска ничего не меняет.';
+
+  @override
+  String get newReading => 'Новое чтение';
+
+  @override
+  String get editReading => 'Изменить чтение';
+
+  @override
+  String get readingName => 'Название';
+
+  @override
+  String get readingNameHint => 'Например, заучивание';
+
+  @override
+  String get startsAt => 'Начинается с';
+
+  @override
+  String get lastVerseRead => 'Последний прочитанный аят';
+
+  @override
+  String get surah => 'Сура';
+
+  @override
+  String get verse => 'Аят';
+
+  @override
+  String get deleteReading => 'Удалить чтение';
+
+  @override
+  String get deleteReadingHint =>
+      'Его место и прогресс будут удалены. Цель и серия дней останутся.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Ваше место: $place';
+  }
+
+  @override
+  String get continueLabel => 'Далее';
+
+  @override
   String get startReading => 'Начать чтение';
 
   @override
@@ -1725,9 +1771,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backToTop => 'Наверх';
-
-  @override
-  String get backToSurahStart => 'К началу суры';
 
   @override
   String get returnToVerse => 'Вернуться';

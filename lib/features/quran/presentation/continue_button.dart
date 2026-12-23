@@ -1,6 +1,7 @@
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,17 +18,17 @@ class ContinueReadingButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final surahs = ref.watch(surahsProvider);
-    final last = ref.watch(lastReadProvider);
+    final readings = ref.watch(readingsProvider);
     if (!surahs.hasValue && surahs.isLoading ||
-        !last.hasValue && last.isLoading) {
+        !readings.hasValue && readings.isLoading) {
       return Semantics(
         label: l10n.navQuran,
         child: const _Shape(isMain: false),
       );
     }
     final list = surahs.value ?? const [];
-    final at = last.value;
-    if (list.isEmpty) {
+    final reading = readings.value?.current;
+    if (list.isEmpty || reading == null) {
       // Without the list of surahs there is no place to name.
       return _Shape(
         isMain: isMain,
@@ -36,13 +37,22 @@ class ContinueReadingButton extends ConsumerWidget {
         onTap: () => context.go('/quran'),
       );
     }
+    final isNew = reading.last == null;
+    final place = placeName(
+      context,
+      ref.formatter(context),
+      list,
+      reading.place,
+    );
     return _Shape(
       isMain: isMain,
-      title: at == null ? l10n.startReading : l10n.continueReading,
-      detail: at == null
-          ? list.first.name(context)
-          : placeName(context, ref.formatter(context), list, at),
-      onTap: () => openAyah(context, at ?? (surah: 1, ayah: 1)),
+      title: isNew ? l10n.startReading : l10n.continueReading,
+      detail: readings.requireValue.all.length > 1
+          ? '${reading.nameIn(context)} · $place'
+          : isNew && reading.place.ayah == 1
+          ? list[reading.place.surah - 1].name(context)
+          : place,
+      onTap: () => continueReading(context),
     );
   }
 }

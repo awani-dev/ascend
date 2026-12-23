@@ -6,10 +6,12 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/goal_card.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/quran_sheets.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/quran/presentation/readings_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +30,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
     final l10n = context.l10n;
     final surahs = ref.watch(surahsProvider).value ?? const [];
     final resume = ref.watch(settingsProvider.select((s) => s.quran.resume));
-    final lastRead = ref.watch(lastReadProvider);
+    final reading = ref.watch(readingsProvider).value?.current;
     final query = _query.trim();
     return DefaultTabController(
       length: 3,
@@ -53,7 +55,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                           onPressed: () async {
                             final to = await showGoTo(
                               context,
-                              at: lastRead.value,
+                              at: reading?.place,
                             );
                             if (to != null && context.mounted) {
                               openAyah(context, to);
@@ -66,12 +68,9 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                   ),
                 ),
                 if (query.isEmpty) ...[
-                  if (resume && lastRead.hasValue && surahs.isNotEmpty)
+                  if (resume && reading != null && surahs.isNotEmpty)
                     SliverToBoxAdapter(
-                      child: _ContinueCard(
-                        surahs: surahs,
-                        last: lastRead.value,
-                      ),
+                      child: _ContinueCard(surahs: surahs, reading: reading),
                     ),
                   if (surahs.isNotEmpty)
                     SliverToBoxAdapter(child: GoalCard(surahs: surahs)),
@@ -132,13 +131,13 @@ class _Tabs extends StatelessWidget {
   }
 }
 
-/// Returns to the last verse read and shows how far that is. Before anything
-/// was read, it opens the beginning.
+/// Goes on in the current reading, shows how far it is, and leads to the
+/// others.
 class _ContinueCard extends ConsumerWidget {
-  const new({required this.surahs, required this.last});
+  const new({required this.surahs, required this.reading});
 
   final List<Surah> surahs;
-  final AyahRef? last;
+  final Reading reading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -146,7 +145,11 @@ class _ContinueCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
-    final at = last ?? (surah: 1, ayah: 1);
+    final at = reading.place;
+    final isNew = reading.last == null;
+    final progress = ref.watch(readingProvider).value;
+    final total = surahs.fold(0, (sum, surah) => sum + surah.ayahCount);
+    final part = (progress?.read.length ?? 0) / total;
     final surah = surahs[at.surah - 1];
     final segments = ref.watch(segmentsProvider).value ?? const [];
     final quarters = ref.watch(quartersProvider).value ?? const [];
@@ -159,12 +162,36 @@ class _ContinueCard extends ConsumerWidget {
         color: colors.primaryContainer,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => openAyah(context, at),
+          onTap: () => continueReading(context),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      isNew ? l10n.startReading : l10n.continueReading,
+                      style: theme.textTheme.labelLarge?.copyWith(color: color),
+                    ),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: color,
+                        minimumSize: const Size(48, 48),
+                        padding: EdgeInsets.zero,
+                      ),
+                      onPressed: () => unawaited(showReadings(context)),
+                      iconAlignment: IconAlignment.end,
+                      icon: const Icon(Icons.unfold_more_outlined),
+                      label: Text(
+                        reading.nameIn(context),
+                        semanticsLabel:
+                            '${l10n.readings}, ${reading.nameIn(context)}',
+                      ),
+                    ),
+                  ],
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -172,15 +199,7 @@ class _ContinueCard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            last == null
-                                ? l10n.startReading
-                                : l10n.continueLabel,
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: color,
-                            ),
-                          ),
-                          Text(
-                            last == null
+                            isNew && at.ayah == 1
                                 ? surah.name(context)
                                 : placeName(context, format, surahs, at),
                             style: displayFont(theme.textTheme.headlineSmall)
@@ -205,7 +224,7 @@ class _ContinueCard extends ConsumerWidget {
                     const SizedBox(width: 12),
                     ExcludeSemantics(
                       child: StarBackdrop(
-                        size: 116,
+                        size: 96,
                         color: color,
                         child: isArabic
                             // The name is already beside it.
@@ -226,7 +245,7 @@ class _ContinueCard extends ConsumerWidget {
                     ),
                   ],
                 ),
-                if (page != null && last != null) ...[
+                if (!isNew) ...[
                   const SizedBox(height: 14),
                   Row(
                     spacing: 12,
@@ -234,7 +253,7 @@ class _ContinueCard extends ConsumerWidget {
                       Expanded(
                         child: ExcludeSemantics(
                           child: LinearProgressIndicator(
-                            value: page / segments.last.page,
+                            value: part,
                             minHeight: 6 * ref.progressThickness,
                             borderRadius: BorderRadius.circular(8),
                             color: color,
@@ -243,7 +262,7 @@ class _ContinueCard extends ConsumerWidget {
                         ),
                       ),
                       Text(
-                        format.percent(page / segments.last.page),
+                        format.percent(part),
                         style: theme.textTheme.labelLarge?.copyWith(
                           color: color,
                         ),
@@ -354,7 +373,9 @@ class _SurahList extends ConsumerWidget {
     final format = ref.formatter(context);
     final isArabic = context.readsArabic;
     final progress = ref.watch(readingProvider).value;
-    final current = ref.watch(lastReadProvider).value?.surah;
+    final current = ref.watch(
+      readingsProvider.select((r) => r.value?.current.place.surah),
+    );
     return ListView.builder(
       padding: _listPadding,
       itemCount: surahs.length,
@@ -398,7 +419,7 @@ class _JuzListState extends ConsumerState<_JuzList> {
     final surahs = widget.surahs;
     final quarters = ref.watch(quartersProvider).value ?? const [];
     if (surahs.isEmpty || quarters.isEmpty) return const SizedBox.shrink();
-    final current = switch (ref.watch(lastReadProvider).value) {
+    final current = switch (ref.watch(readingsProvider).value?.current.place) {
       final at? => quarters.juzOf(at),
       null => null,
     };

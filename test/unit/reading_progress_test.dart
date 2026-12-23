@@ -4,6 +4,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,26 +82,28 @@ void main() {
       AssetDatabases(Directory.systemTemp),
       db,
     );
-    expect((await quran.progress(day)).round, 1);
+    const reading = Reading(id: 1);
+    expect((await quran.progress(day, reading)).round, 1);
     await quran.saveRead(
+      reading.copyWith(last: at(1, 2)),
       [at(1, 1), at(1, 2)],
       day: day,
       round: 1,
       reachedGoal: true,
-      nextRound: 1,
     );
-    final tomorrow = await quran.progress(day.addDays(1));
+    final tomorrow = await quran.progress(day.addDays(1), reading);
     expect(tomorrow.today, isEmpty);
     expect(tomorrow.read, {at(1, 1), at(1, 2)});
     expect(tomorrow.streak(day.addDays(1)), 1);
+    final after = reading.copyWith(last: at(1, 3), round: 2);
     await quran.saveRead(
+      after,
       [at(1, 3)],
       day: day,
       round: 1,
       reachedGoal: false,
-      nextRound: 2,
     );
-    final next = await quran.progress(day);
+    final next = await quran.progress(day, after);
     expect(next.round, 2);
     expect(next.read, isEmpty);
     expect(next.today, hasLength(3));

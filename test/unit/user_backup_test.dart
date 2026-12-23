@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
@@ -6,6 +7,7 @@ import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -30,8 +32,8 @@ void main() {
     );
     old
       ..execute('INSERT INTO bookmark VALUES (2, 255, 1)')
-      ..execute("INSERT INTO value VALUES ('quran.lastRead', '2:255')")
-      ..execute("INSERT INTO quran_read VALUES (1, '2026-12-23', 2, 255)")
+      ..execute("INSERT INTO value VALUES ('quran.reading', '1')")
+      ..execute("INSERT INTO quran_read VALUES (1, 1, '2026-12-23', 2, 255)")
       ..execute("INSERT INTO quran_goal_day VALUES ('2026-12-23')")
       ..execute("INSERT INTO athkar_progress VALUES ('morning', 1, 1)");
   });
@@ -46,7 +48,7 @@ void main() {
     expect((await SqliteTasbeehRepository(other).load())?.counts, {'x': 33});
     for (final table in [
       ...['bookmark', 'value', 'quran_read', 'quran_goal_day'],
-      'athkar_progress',
+      ...['athkar_progress', 'quran_reading'],
     ]) {
       expect(
         other.select('SELECT * FROM $table').rows,
@@ -55,6 +57,41 @@ void main() {
       );
     }
   });
+
+  test(
+    'a backup from before there were several readings still works',
+    () async {
+      final file =
+          jsonDecode(UserBackup(old).write(_settings)) as Map<String, Object?>;
+      final data = {...file['data']! as Map<String, Object?>}
+        ..remove('quran_reading')
+        ..['value'] = [
+          ['quran.lastRead', '2:255'],
+          ['quran.round', '3'],
+        ]
+        ..['quran_read'] = [
+          [3, '2026-12-23', 2, 255],
+        ];
+      String having(Map<String, Object?> data) =>
+          jsonEncode({...file, 'version': 1, 'data': data});
+      final other = openInMemoryUserDatabase();
+      expect(UserBackup(other).restore(having(data)), isNotNull);
+      final quran = SqliteQuranRepository(
+        AssetDatabases(Directory.systemTemp),
+        other,
+      );
+      final reading = (await quran.readings()).current;
+      expect(reading.last, (surah: 2, ayah: 255));
+      expect(reading.round, 3);
+      final progress = await quran.progress(CivilDate(2026, 12, 23), reading);
+      expect(progress.read, {(surah: 2, ayah: 255)});
+      expect(progress.today, hasLength(1));
+      data['value'] = [
+        ['quran.lastRead', 'x'],
+      ];
+      expect(UserBackup(other).restore(having(data)), isNull);
+    },
+  );
 
   test('a file from before backups restores the settings only', () {
     final restored = UserBackup(old).restore(jsonEncode(_settings.toJson()));
@@ -92,7 +129,12 @@ void main() {
       ),
       jsonEncode(
         having('value', [
-          ['quran.lastRead', 'x'],
+          ['quran.reading', 'x'],
+        ]),
+      ),
+      jsonEncode(
+        having('quran_reading', [
+          [1, '{"name": "", "start": "115:1", "round": 1}'],
         ]),
       ),
       // The same key twice fails while writing, after the old rows are gone.

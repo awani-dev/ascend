@@ -1167,9 +1167,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get back => 'Kembali';
 
   @override
-  String get continueLabel => 'Lanjut';
-
-  @override
   String get start => 'Mulai';
 
   @override
@@ -1578,6 +1575,55 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Bacaan saya';
+
+  @override
+  String get readings => 'Bacaan';
+
+  @override
+  String get readingsHint =>
+      'Hanya “Lanjut membaca” yang menyimpan posisi Anda dan dihitung untuk target. Membuka surah, markah, atau hasil pencarian tidak mengubah apa pun.';
+
+  @override
+  String get newReading => 'Bacaan baru';
+
+  @override
+  String get editReading => 'Ubah bacaan';
+
+  @override
+  String get readingName => 'Nama';
+
+  @override
+  String get readingNameHint => 'Misalnya, Hafalan';
+
+  @override
+  String get startsAt => 'Mulai dari';
+
+  @override
+  String get lastVerseRead => 'Ayat terakhir dibaca';
+
+  @override
+  String get surah => 'Surah';
+
+  @override
+  String get verse => 'Ayat';
+
+  @override
+  String get deleteReading => 'Hapus bacaan';
+
+  @override
+  String get deleteReadingHint =>
+      'Posisi dan kemajuannya akan dihapus. Target dan rangkaian hari Anda tetap ada.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Posisi Anda: $place';
+  }
+
+  @override
+  String get continueLabel => 'Lanjut';
+
+  @override
   String get startReading => 'Mulai membaca';
 
   @override
@@ -1697,9 +1743,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backToTop => 'Kembali ke atas';
-
-  @override
-  String get backToSurahStart => 'Kembali ke awal surah';
 
   @override
   String get returnToVerse => 'Kembali';

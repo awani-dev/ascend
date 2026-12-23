@@ -10,6 +10,7 @@ import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/prayer_strip.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -251,8 +252,8 @@ final class _OneSurah extends EmptyQuran {
   ];
 
   @override
-  Future<AyahRef?> lastRead() async {
+  Future<Readings> readings() async {
     await wait?.future;
-    return last;
+    return Readings([Reading(id: 1, last: last)]);
   }
 }

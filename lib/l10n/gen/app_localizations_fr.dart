@@ -1181,9 +1181,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get back => 'Retour';
 
   @override
-  String get continueLabel => 'Continuer';
-
-  @override
   String get start => 'Commencer';
 
   @override
@@ -1594,6 +1591,55 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Ma lecture';
+
+  @override
+  String get readings => 'Lectures';
+
+  @override
+  String get readingsHint =>
+      'Seul « Continuer la lecture » garde votre place et compte pour votre objectif. Ouvrir une sourate, un signet ou un résultat de recherche ne change rien.';
+
+  @override
+  String get newReading => 'Nouvelle lecture';
+
+  @override
+  String get editReading => 'Modifier la lecture';
+
+  @override
+  String get readingName => 'Nom';
+
+  @override
+  String get readingNameHint => 'Par exemple, Mémorisation';
+
+  @override
+  String get startsAt => 'Commence à';
+
+  @override
+  String get lastVerseRead => 'Dernier verset lu';
+
+  @override
+  String get surah => 'Sourate';
+
+  @override
+  String get verse => 'Verset';
+
+  @override
+  String get deleteReading => 'Supprimer la lecture';
+
+  @override
+  String get deleteReadingHint =>
+      'Sa place et sa progression seront supprimées. Votre objectif et votre série restent.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Votre place : $place';
+  }
+
+  @override
+  String get continueLabel => 'Continuer';
+
+  @override
   String get startReading => 'Commencer la lecture';
 
   @override
@@ -1717,9 +1763,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backToTop => 'Revenir en haut';
-
-  @override
-  String get backToSurahStart => 'Revenir au début de la sourate';
 
   @override
   String get returnToVerse => 'Retour';

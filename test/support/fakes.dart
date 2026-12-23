@@ -22,6 +22,7 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/device_platform.dart';
@@ -276,18 +277,25 @@ base class EmptyQuran implements QuranRepository {
   @override
   Future<void> removeBookmark(AyahRef ref) async {}
   @override
-  Future<AyahRef?> lastRead() async => null;
+  Future<Readings> readings() async => Readings(const []);
   @override
-  Future<void> saveLastRead(AyahRef ref) async {}
+  Future<void> saveReading(Reading reading) async {}
   @override
-  Future<ReadingProgress> progress(CivilDate day) async => ReadingProgress();
+  Future<void> chooseReading(int id) async {}
+  @override
+  Future<void> deleteReading(int id) async {}
+  @override
+  Future<Map<int, int>> readCounts() async => const {};
+  @override
+  Future<ReadingProgress> progress(CivilDate day, Reading reading) async =>
+      ReadingProgress();
   @override
   Future<void> saveRead(
+    Reading reading,
     Iterable<AyahRef> refs, {
     required CivilDate day,
     required int round,
     required bool reachedGoal,
-    required int nextRound,
   }) async {}
 }
 

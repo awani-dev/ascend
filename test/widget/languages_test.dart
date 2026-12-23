@@ -27,7 +27,7 @@ const _pages = [
     '/month',
   ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
-  ...['/read-athkar/morning', '/read/2/255'],
+  ...['/read-athkar/morning', '/read/2/255', '/read'],
 ];
 
 /// Every page in every language, on a small phone with larger text. Words

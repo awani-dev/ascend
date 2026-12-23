@@ -1167,9 +1167,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get back => 'Geri';
 
   @override
-  String get continueLabel => 'Devam';
-
-  @override
   String get start => 'Başla';
 
   @override
@@ -1578,6 +1575,55 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get firstReading => 'Okumam';
+
+  @override
+  String get readings => 'Okumalar';
+
+  @override
+  String get readingsHint =>
+      'Yalnızca “Okumaya devam et” yerinizi saklar ve hedefinize sayılır. Bir sure, yer işareti veya arama sonucu açmak hiçbir şeyi değiştirmez.';
+
+  @override
+  String get newReading => 'Yeni okuma';
+
+  @override
+  String get editReading => 'Okumayı düzenle';
+
+  @override
+  String get readingName => 'Ad';
+
+  @override
+  String get readingNameHint => 'Örneğin Ezber';
+
+  @override
+  String get startsAt => 'Başlangıç';
+
+  @override
+  String get lastVerseRead => 'Son okunan ayet';
+
+  @override
+  String get surah => 'Sure';
+
+  @override
+  String get verse => 'Ayet';
+
+  @override
+  String get deleteReading => 'Okumayı sil';
+
+  @override
+  String get deleteReadingHint =>
+      'Yeri ve ilerlemesi silinir. Hedefiniz ve seriniz kalır.';
+
+  @override
+  String yourPlace(String place) {
+    return 'Yeriniz: $place';
+  }
+
+  @override
+  String get continueLabel => 'Devam';
+
+  @override
   String get startReading => 'Okumaya başla';
 
   @override
@@ -1697,9 +1743,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backToTop => 'Başa dön';
-
-  @override
-  String get backToSurahStart => 'Surenin başına dön';
 
   @override
   String get returnToVerse => 'Geri dön';

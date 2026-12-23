@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -10,7 +11,7 @@ final class UserBackup {
   const new(this._db);
   final Database _db;
 
-  static const _version = 1;
+  static const _version = 2;
 
   /// The tables of the user database with their columns.
   static const _tables = {
@@ -18,7 +19,8 @@ final class UserBackup {
     'bookmark': ['surah', 'ayah', 'created'],
     'athkar_progress': ['session', 'dhikr', 'count'],
     'value': ['key', 'text'],
-    'quran_read': ['round', 'day', 'surah', 'ayah'],
+    'quran_reading': ['reading', 'json'],
+    'quran_read': ['reading', 'round', 'day', 'surah', 'ayah'],
     'quran_goal_day': ['day'],
   };
 
@@ -50,14 +52,57 @@ final class UserBackup {
     }
     if (file case {
       'app': 'ascend',
-      'version': _version,
+      'version': final int version && >= 1 && <= _version,
       'settings': final Object settings,
       'data': final Map<String, Object?> data,
     }) {
       final parsed = AppSettings.tryParse(settings).valueOrNull;
-      return parsed != null && _replace(data) ? parsed : null;
+      final rows = version == 1 ? _withReadings(data) : data;
+      return parsed != null && rows != null && _replace(rows) ? parsed : null;
     }
     return AppSettings.tryParse(file).valueOrNull;
+  }
+
+  /// Files of the first version know one reading, whose place is a value.
+  /// Null when it cannot be read.
+  static Map<String, Object?>? _withReadings(Map<String, Object?> data) {
+    if (data case {
+      'value': final List<Object?> values,
+      'quran_read': final List<Object?> read,
+    }) {
+      final kept = <Object?>[];
+      final old = <String, String>{};
+      for (final row in values) {
+        if (row case [
+          final String key && ('quran.lastRead' || 'quran.round'),
+          final String text,
+        ]) {
+          old[key] = text;
+        } else {
+          kept.add(row);
+        }
+      }
+      try {
+        final first = Reading.fromSinglePlace(
+          last: old['quran.lastRead'],
+          round: old['quran.round'],
+        );
+        return {
+          ...data,
+          'value': kept,
+          'quran_reading': [
+            [1, jsonEncode(first.toJson())],
+          ],
+          'quran_read': [
+            for (final row in read)
+              if (row is List<Object?>) [1, ...row] else row,
+          ],
+        };
+      } on FormatException {
+        return null;
+      }
+    }
+    return null;
   }
 
   bool _replace(Map<String, Object?> data) {
@@ -100,6 +145,10 @@ final class UserBackup {
           if (isText ? cell is! String : cell is! int) return false;
         }
         if (table == 'alarm' && !_isAlarm(row.last! as String)) return false;
+        if (table == 'quran_reading' &&
+            !_isReading(row.first! as int, row.last! as String)) {
+          return false;
+        }
         if (table == 'value' &&
             !_isValue(row.first! as String, row.last! as String)) {
           return false;
@@ -118,11 +167,19 @@ final class UserBackup {
     }
   }
 
+  static bool _isReading(int id, String json) {
+    try {
+      Reading.fromJson(id, jsonDecode(json) as Map<String, Object?>);
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
   /// What the shared values look like. The rest is JSON.
   static final _shapes = {
     'fasting.latest': RegExp(r'^\d{4}-\d\d-\d\d\|(yes|no)$'),
-    'quran.lastRead': RegExp(r'^\d+:\d+$'),
-    'quran.round': RegExp(r'^\d+$'),
+    'quran.reading': RegExp(r'^\d+$'),
   };
 
   static bool _isValue(String key, String text) {

@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
@@ -75,7 +77,50 @@ Database _migrate(Database db) {
       ''')
       ..userVersion = 3;
   }
+  if (db.userVersion < 4) _addReadings(db);
   return db;
+}
+
+/// There can be several readings of the Quran. What was read before belongs to
+/// the first.
+void _addReadings(Database db) {
+  db.execute('BEGIN IMMEDIATE');
+  try {
+    // The other connection may have been first.
+    if (db.userVersion < 4) {
+      String? value(String key) =>
+          db.select('SELECT text FROM value WHERE key = ?', [
+                key,
+              ]).firstOrNull?['text']
+              as String?;
+      final first = Reading.fromSinglePlace(
+        last: value('quran.lastRead'),
+        round: value('quran.round'),
+      );
+      db
+        ..execute('''
+          CREATE TABLE quran_reading(reading INTEGER PRIMARY KEY, json TEXT);
+          DROP INDEX quran_read_day;
+          ALTER TABLE quran_read RENAME TO quran_read_old;
+          CREATE TABLE quran_read(reading INTEGER, round INTEGER, day TEXT,
+            surah INTEGER, ayah INTEGER,
+            PRIMARY KEY (reading, round, surah, ayah, day));
+          CREATE INDEX quran_read_day ON quran_read(day);
+          INSERT INTO quran_read
+            SELECT 1, round, day, surah, ayah FROM quran_read_old;
+          DROP TABLE quran_read_old;
+          DELETE FROM value WHERE key IN ('quran.lastRead', 'quran.round');
+        ''')
+        ..execute('INSERT INTO quran_reading VALUES (1, ?)', [
+          jsonEncode(first.toJson()),
+        ])
+        ..userVersion = 4;
+    }
+    db.execute('COMMIT');
+  } on Object {
+    db.execute('ROLLBACK');
+    rethrow;
+  }
 }
 
 /// Escapes LIKE wildcards; use together with `ESCAPE '\'`.
