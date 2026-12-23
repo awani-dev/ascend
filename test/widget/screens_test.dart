@@ -579,8 +579,12 @@ void main() {
     await tester.settle();
     expect(find.text('Isha'), findsNothing);
     await tester.ensureVisible(find.text('City'));
+    await tester.settle();
     await tester.tap(find.text('City'));
     await tester.settle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 900));
+    await tester.settle();
+    expect(find.text('Asr'), findsOneWidget);
     expect(find.text('Algiers'), findsNothing);
     expect(a.store.value.widget.showPlace, isFalse);
 
@@ -591,6 +595,7 @@ void main() {
     // Off in the countdown, then on in reminders.
     for (final (i, shown) in [(0, 0), (1, 1)]) {
       await tester.ensureVisible(find.text('City').at(i));
+      await tester.settle();
       await tester.tap(find.text('City').at(i));
       await tester.settle();
       expect(find.textContaining('Algiers'), findsNWidgets(shown));
@@ -599,11 +604,13 @@ void main() {
     expect(a.store.value.notifications.look.showPlace, isTrue);
 
     await tester.ensureVisible(find.text('Pop up on screen'));
+    await tester.settle();
     await tester.tap(find.text('Pop up on screen'));
     await tester.settle();
     expect(a.store.value.notifications.look.popUp, isFalse);
 
     await tester.ensureVisible(find.text('Try a notification'));
+    await tester.settle();
     await tester.tap(find.text('Try a notification'));
     await tester.settle();
     expect(a.scheduler.shown, hasLength(1));

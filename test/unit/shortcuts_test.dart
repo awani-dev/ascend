@@ -36,6 +36,9 @@ void main() {
         contains('android:scheme="${link.scheme}" android:host="${link.host}"'),
       );
     }
+    // The filter has no DEFAULT category, so a link must name the activity.
+    expect(manifest, isNot(contains('category.DEFAULT')));
+    expect(widgets, contains('.setComponent('));
     expect(manifest, isNot(contains('category.BROWSABLE')));
   });
 }
