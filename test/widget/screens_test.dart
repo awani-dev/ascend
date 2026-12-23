@@ -413,7 +413,7 @@ void main() {
     bool isChosen(Finder choice) =>
         tester.getSemantics(choice).flagsCollection.isSelected.toBoolOrNull()!;
     expect(isChosen(find.text('Dome')), isTrue);
-    expect(isChosen(find.byTooltip('Graphite')), isTrue);
+    expect(isChosen(find.byTooltip('Black')), isTrue);
     await tester.tap(find.byTooltip('Cobalt'));
     await tester.settle();
     await tester.ensureVisible(find.text('Star'));
@@ -427,7 +427,7 @@ void main() {
     expect(isChosen(find.text('Star')), isTrue);
     expect(isChosen(find.text('Dome')), isFalse);
     expect(isChosen(find.byTooltip('Cobalt')), isTrue);
-    expect(isChosen(find.byTooltip('Graphite')), isFalse);
+    expect(isChosen(find.byTooltip('Black')), isFalse);
     await tester.stop();
   });
 

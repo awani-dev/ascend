@@ -23,8 +23,8 @@ class const AppIcon(final AppIconShape shape, final AppIconColor color) {
 
 /// Colours as ARGB values.
 enum AppIconColor {
-  graphite(background: 0xFF16181D, main: 0xFFFFFFFF, accent: 0xFF7FB0FF),
   black(background: 0xFF000000, main: 0xFFFFFFFF, accent: 0xFFFFFFFF),
+  graphite(background: 0xFF16181D, main: 0xFFFFFFFF, accent: 0xFF7FB0FF),
   cobalt(background: 0xFF1D4ED8, main: 0xFFFFFFFF, accent: 0xFFBFD4FF),
   navy(background: 0xFF14213D, main: 0xFFFFFFFF, accent: 0xFF7FB0FF),
   emerald(background: 0xFF065F46, main: 0xFFFFFFFF, accent: 0xFFA7F3D0),

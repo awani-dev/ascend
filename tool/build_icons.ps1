@@ -3,7 +3,7 @@
 #   powershell -File tool/build_icons.ps1
 # The images for the stores are made for the default icon. For another one:
 #   powershell -File tool/build_icons.ps1 -Store star_cobalt
-param([string]$Store = 'dome_graphite')
+param([string]$Store = 'dome_black')
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object Text.UTF8Encoding $false
@@ -27,8 +27,8 @@ $shapes = @(
 )
 # darkMain and darkAccent are for the dark background that iOS supplies.
 $colors = @(
-    @{ id = 'graphite'; back = '#16181D'; main = '#FFFFFF'; accent = '#7FB0FF' }
     @{ id = 'black'; back = '#000000'; main = '#FFFFFF'; accent = '#FFFFFF' }
+    @{ id = 'graphite'; back = '#16181D'; main = '#FFFFFF'; accent = '#7FB0FF' }
     @{ id = 'cobalt'; back = '#1D4ED8'; main = '#FFFFFF'; accent = '#BFD4FF' }
     @{ id = 'navy'; back = '#14213D'; main = '#FFFFFF'; accent = '#7FB0FF' }
     @{ id = 'emerald'; back = '#065F46'; main = '#FFFFFF'; accent = '#A7F3D0' }

@@ -7,7 +7,7 @@
         android:allowBackup="true"
         android:label="Ascend"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher_dome_graphite"
+        android:icon="@mipmap/ic_launcher_dome_black"
         android:supportsRtl="true">
         <activity
             android:name=".AscendActivity"
@@ -42,9 +42,9 @@
             android:name=".MainActivity"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_dome_graphite"
+            android:icon="@mipmap/ic_launcher_dome_black"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="dome_graphite" />
+            <meta-data android:name="app.ascend.icon" android:value="dome_black" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -53,12 +53,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconDomeBlack"
+            android:name=".IconDomeGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_dome_black"
+            android:icon="@mipmap/ic_launcher_dome_graphite"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="dome_black" />
+            <meta-data android:name="app.ascend.icon" android:value="dome_graphite" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -123,12 +123,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconCrescentGraphite"
+            android:name=".IconCrescentBlack"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_crescent_graphite"
+            android:icon="@mipmap/ic_launcher_crescent_black"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="crescent_graphite" />
+            <meta-data android:name="app.ascend.icon" android:value="crescent_black" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -137,12 +137,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconCrescentBlack"
+            android:name=".IconCrescentGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_crescent_black"
+            android:icon="@mipmap/ic_launcher_crescent_graphite"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="crescent_black" />
+            <meta-data android:name="app.ascend.icon" android:value="crescent_graphite" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -207,12 +207,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconGatewayGraphite"
+            android:name=".IconGatewayBlack"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_gateway_graphite"
+            android:icon="@mipmap/ic_launcher_gateway_black"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="gateway_graphite" />
+            <meta-data android:name="app.ascend.icon" android:value="gateway_black" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -221,12 +221,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconGatewayBlack"
+            android:name=".IconGatewayGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_gateway_black"
+            android:icon="@mipmap/ic_launcher_gateway_graphite"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="gateway_black" />
+            <meta-data android:name="app.ascend.icon" android:value="gateway_graphite" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -291,12 +291,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconStarGraphite"
+            android:name=".IconStarBlack"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_star_graphite"
+            android:icon="@mipmap/ic_launcher_star_black"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="star_graphite" />
+            <meta-data android:name="app.ascend.icon" android:value="star_black" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
@@ -305,12 +305,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".IconStarBlack"
+            android:name=".IconStarGraphite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_star_black"
+            android:icon="@mipmap/ic_launcher_star_graphite"
             android:targetActivity=".AscendActivity">
-            <meta-data android:name="app.ascend.icon" android:value="star_black" />
+            <meta-data android:name="app.ascend.icon" android:value="star_graphite" />
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>

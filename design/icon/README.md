@@ -1,6 +1,6 @@
 # The Ascend icon
 
-Four shapes, each in six colours. The user picks both in Settings, Appearance. The default is the dome in graphite.
+Four shapes, each in six colours. The user picks both in Settings, Appearance. The default is the dome in black.
 
 | Shape | Meaning |
 |---|---|
@@ -11,8 +11,8 @@ Four shapes, each in six colours. The user picks both in Settings, Appearance. T
 
 | Colour | Background | Symbol | Accent |
 |---|---|---|---|
-| Graphite (default) | `#16181D` | `#FFFFFF` | `#7FB0FF` |
-| Black | `#000000` | `#FFFFFF` | `#FFFFFF` |
+| Graphite | `#16181D` | `#FFFFFF` | `#7FB0FF` |
+| Black (default) | `#000000` | `#FFFFFF` | `#FFFFFF` |
 | Cobalt | `#1D4ED8` | `#FFFFFF` | `#BFD4FF` |
 | Navy | `#14213D` | `#FFFFFF` | `#7FB0FF` |
 | Emerald | `#065F46` | `#FFFFFF` | `#A7F3D0` |

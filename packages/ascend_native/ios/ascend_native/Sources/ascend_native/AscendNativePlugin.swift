@@ -101,7 +101,7 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     func canVibrate() throws -> Bool { Haptics.supported }
 
     /// iOS calls the default nil, and the others as in the asset catalog.
-    private static let defaultIcon = "dome_graphite"
+    private static let defaultIcon = "dome_black"
 
     func appIcon() throws -> String? {
         guard UIApplication.shared.supportsAlternateIcons else { return nil }

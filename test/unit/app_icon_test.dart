@@ -16,7 +16,7 @@ void main() {
   test('every shape comes in every colour, and the dome is the default', () {
     expect(names, hasLength(24));
     expect(names.toSet(), hasLength(24));
-    expect(names.first, 'dome_graphite');
+    expect(names.first, 'dome_black');
     expect(names.map(AppIcon.named), AppIcon.values);
     expect(AppIcon.named('graphite'), isNull);
     expect(AppIcon.named(null), isNull);

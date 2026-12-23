@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by tool/build_icons.ps1. -->
 <resources>
-    <color name="ic_launcher_graphite">#16181D</color>
     <color name="ic_launcher_black">#000000</color>
+    <color name="ic_launcher_graphite">#16181D</color>
     <color name="ic_launcher_cobalt">#1D4ED8</color>
     <color name="ic_launcher_navy">#14213D</color>
     <color name="ic_launcher_emerald">#065F46</color>
