@@ -1070,11 +1070,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Prayer reminders are off in the notification settings, so these reminders will not arrive.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Maghrib in $time';
-  }
-
-  @override
   String get fastCompleted => 'Fast completed';
 
   @override
@@ -1565,6 +1560,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copied => 'Copied';
+
+  @override
+  String get continueReading => 'Continue reading';
+
+  @override
+  String get highLatitudeHint => 'Another setting for high latitudes may help.';
+
+  @override
+  String get openCalculation => 'Open calculation settings';
+
+  @override
+  String hoursShort(int count) {
+    return '$count h';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
 
   @override
   String get startReading => 'Start reading';

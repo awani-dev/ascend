@@ -5,6 +5,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
@@ -12,31 +13,115 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Days away from today that home is showing.
-final dayOffsetProvider = NotifierProvider.autoDispose<DayOffset, int>(
-  DayOffset.new,
-);
+/// Every time of one day with its bell, and the way to other days. It opens on
+/// the day of the next prayer, so after Isha that is tomorrow.
+class DayScreen extends ConsumerStatefulWidget {
+  const new({super.key});
 
-final class DayOffset extends Notifier<int> {
   @override
-  int build() => 0;
+  ConsumerState<DayScreen> createState() => _DayScreenState();
+}
 
-  void move(int days) => state += days;
-  void reset() => state = 0;
+class _DayScreenState extends ConsumerState<DayScreen> {
+  /// Days away from today.
+  late int _offset;
+  bool _forward = true;
+
+  @override
+  void initState() {
+    super.initState();
+    final next = ref.read(positionProvider)?.next.day;
+    _offset = next?.differenceInDays(ref.read(todayProvider)) ?? 0;
+  }
+
+  void _show(int offset) => setState(() {
+    _forward = offset > _offset;
+    _offset = offset;
+  });
+
+  /// The day as plain text, to send to someone.
+  String _asText(PrayerDay day) {
+    final format = ref.formatter(context);
+    final place = ref.read(scheduleProvider)!.place;
+    final hijri = ref.read(hijriOfDayProvider(day.date));
+    return [
+      '${context.l10n.prayerTimes} · ${place.nameFor(context.languageCode)}',
+      format.fullDate(day.date),
+      if (hijri != null) format.hijri(hijri),
+      '',
+      for (final prayer in Prayer.values)
+        '${format.prayer(prayer)}: ${format.time(day[prayer], place.zoneId)}',
+    ].join('\n');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final date = ref.watch(todayProvider).addDays(_offset);
+    final day = ref.watch(scheduleProvider)?.day(date).valueOrNull;
+    return ScrollPage(
+      title: l10n.prayerTimes,
+      actions: [
+        if (day != null)
+          IconButton(
+            tooltip: l10n.share,
+            onPressed: () => unawaited(shareText(_asText(day))),
+            icon: const Icon(Icons.share_outlined),
+          ),
+        const SizedBox(width: 8),
+      ],
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _DayHeader(date: date, offset: _offset, onShow: _show),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: SlideSwitcher(
+                      forward: _forward,
+                      child: KeyedSubtree(
+                        key: ValueKey(date),
+                        child: day == null
+                            ? Padding(
+                                padding: const EdgeInsets.all(24),
+                                child: Text(l10n.timesUnavailable),
+                              )
+                            : _Times(day),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => unawaited(context.push('/month')),
+                  child: Text(l10n.monthTable),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// The day on show, with a step to the one before and after.
-class DayHeader extends ConsumerWidget {
-  const new({super.key});
+class _DayHeader extends ConsumerWidget {
+  const new({required this.date, required this.offset, required this.onShow});
+
+  final CivilDate date;
+  final int offset;
+  final ValueChanged<int> onShow;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final offset = ref.watch(dayOffsetProvider);
-    final date = ref.watch(todayProvider).addDays(offset);
     final hijri = ref.watch(hijriOfDayProvider(date));
-    final controller = ref.read(dayOffsetProvider.notifier);
     final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -44,13 +129,13 @@ class DayHeader extends ConsumerWidget {
         children: [
           IconButton(
             tooltip: l10n.previousDay,
-            onPressed: () => controller.move(-1),
+            onPressed: () => onShow(offset - 1),
             icon: const Icon(Icons.chevron_left_outlined),
           ),
           Expanded(
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
-              onTap: offset == 0 ? null : controller.reset,
+              onTap: offset == 0 ? null : () => onShow(0),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(
@@ -76,7 +161,7 @@ class DayHeader extends ConsumerWidget {
           ),
           IconButton(
             tooltip: l10n.nextDay,
-            onPressed: () => controller.move(1),
+            onPressed: () => onShow(offset + 1),
             icon: const Icon(Icons.chevron_right_outlined),
           ),
         ],
@@ -85,88 +170,24 @@ class DayHeader extends ConsumerWidget {
   }
 }
 
-/// Every time of the day on show, on one line.
-class DayTimes extends ConsumerStatefulWidget {
-  const new({super.key});
+/// The times of [day], on one line.
+class _Times extends StatelessWidget {
+  const new(this.day);
+  final PrayerDay day;
 
   @override
-  ConsumerState<DayTimes> createState() => _DayTimesState();
-}
-
-class _DayTimesState extends ConsumerState<DayTimes> {
-  CivilDate? _shown;
-  bool _forward = true;
-
-  @override
-  Widget build(BuildContext context) {
-    final schedule = ref.watch(scheduleProvider)!;
-    final offset = ref.watch(dayOffsetProvider);
-    final date = ref.watch(todayProvider).addDays(offset);
-    if (_shown case final shown? when shown != date) {
-      _forward = date.compareTo(shown) > 0;
-    }
-    _shown = date;
-    final day = schedule.day(date).valueOrNull;
-    return SlideSwitcher(
-      forward: _forward,
-      child: KeyedSubtree(key: ValueKey(date), child: _content(day)),
-    );
-  }
-
-  /// The day as plain text, to send to someone.
-  String _asText(PrayerDay day) {
-    final format = ref.formatter(context);
-    final place = ref.read(scheduleProvider)!.place;
-    final hijri = ref.read(hijriOfDayProvider(day.date));
-    final language = context.languageCode;
-    return [
-      '${context.l10n.prayerTimes} · ${place.nameFor(language)}',
-      format.fullDate(day.date),
-      if (hijri != null) format.hijri(hijri),
-      '',
-      for (final prayer in Prayer.values)
-        '${format.prayer(prayer)}: ${format.time(day[prayer], place.zoneId)}',
-    ].join('\n');
-  }
-
-  Widget _content(PrayerDay? day) {
-    if (day == null) {
-      return Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(context.l10n.timesUnavailable),
-      );
-    }
-    return Column(
-      children: [
-        for (final prayer in Prayer.values) ...[
-          _PrayerRow(day: day, prayer: prayer),
-          if (prayer == Prayer.sunrise)
-            if (day.duha case (:final start, :final end))
-              _ExtraRow(time: ExtraTime.duha, at: start, until: end),
-        ],
-        _ExtraRow(time: ExtraTime.midnight, at: day.midnight),
-        _ExtraRow(time: ExtraTime.lastThird, at: day.lastThird),
-        Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
-                  onPressed: () => unawaited(context.push('/month')),
-                  child: Text(context.l10n.monthTable),
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: context.l10n.share,
-              onPressed: () => unawaited(shareText(_asText(day))),
-              icon: const Icon(Icons.share_outlined),
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (final prayer in Prayer.values) ...[
+        _PrayerRow(day: day, prayer: prayer),
+        if (prayer == Prayer.sunrise)
+          if (day.duha case (:final start, :final end))
+            _ExtraRow(time: ExtraTime.duha, at: start, until: end),
       ],
-    );
-  }
+      _ExtraRow(time: ExtraTime.midnight, at: day.midnight),
+      _ExtraRow(time: ExtraTime.lastThird, at: day.lastThird),
+    ],
+  );
 }
 
 class _PrayerRow extends ConsumerWidget {

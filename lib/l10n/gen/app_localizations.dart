@@ -1989,12 +1989,6 @@ abstract class AppLocalizations {
   /// **'Prayer reminders are off in the notification settings, so these reminders will not arrive.'**
   String get remindersOff;
 
-  /// No description provided for @fastingCountdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Maghrib in {time}'**
-  String fastingCountdown(String time);
-
   /// No description provided for @fastCompleted.
   ///
   /// In en, this message translates to:
@@ -2834,6 +2828,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied'**
   String get copied;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get continueReading;
+
+  /// No description provided for @highLatitudeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Another setting for high latitudes may help.'**
+  String get highLatitudeHint;
+
+  /// No description provided for @openCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calculation settings'**
+  String get openCalculation;
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h'**
+  String hoursShort(int count);
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutesShort(int count);
 
   /// No description provided for @startReading.
   ///

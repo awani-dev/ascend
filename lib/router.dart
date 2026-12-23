@@ -11,6 +11,7 @@ import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
@@ -45,6 +46,11 @@ GoRouter createRouter({
           _branch('/', const HomeScreen(), [
             // Launcher shortcuts open these, and Back then finds the prayers
             // below them.
+            GoRoute(
+              path: 'day',
+              parentNavigatorKey: root,
+              builder: (_, _) => const DayScreen(),
+            ),
             GoRoute(
               path: 'qibla',
               parentNavigatorKey: root,

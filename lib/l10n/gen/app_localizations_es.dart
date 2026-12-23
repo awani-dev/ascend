@@ -1075,11 +1075,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los recordatorios de oración están desactivados, así que estos no llegarán.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Maghrib en $time';
-  }
-
-  @override
   String get fastCompleted => 'Ayuno completado';
 
   @override
@@ -1571,6 +1566,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get copied => 'Copiado';
+
+  @override
+  String get continueReading => 'Seguir leyendo';
+
+  @override
+  String get highLatitudeHint =>
+      'Otro ajuste para latitudes altas puede ayudar.';
+
+  @override
+  String get openCalculation => 'Abrir los ajustes de cálculo';
+
+  @override
+  String hoursShort(int count) {
+    return '$count h';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
 
   @override
   String get startReading => 'Empezar a leer';

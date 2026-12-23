@@ -83,6 +83,7 @@ class PrayerStrip extends ConsumerWidget {
         ];
         return InkWell(
           borderRadius: BorderRadius.circular(16),
+          // Opens the page with the bells.
           onTap: onTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

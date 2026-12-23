@@ -1073,11 +1073,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gebetserinnerungen sind aus, daher kommen auch diese nicht.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Maghrib in $time';
-  }
-
-  @override
   String get fastCompleted => 'Fasten vollendet';
 
   @override
@@ -1570,6 +1565,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get copied => 'Kopiert';
+
+  @override
+  String get continueReading => 'Weiterlesen';
+
+  @override
+  String get highLatitudeHint =>
+      'Eine andere Einstellung für hohe Breitengrade kann helfen.';
+
+  @override
+  String get openCalculation => 'Berechnung öffnen';
+
+  @override
+  String hoursShort(int count) {
+    return '$count Std.';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count Min.';
+  }
 
   @override
   String get startReading => 'Mit dem Lesen beginnen';

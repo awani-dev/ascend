@@ -16,7 +16,16 @@ import 'package:material_ui/material_ui.dart';
 import '../support/fakes.dart';
 
 const _pages = [
-  ...['/', '/quran', '/athkar', '/alarms', '/settings', '/calendar', '/month'],
+  ...[
+    '/',
+    '/day',
+    '/quran',
+    '/athkar',
+    '/alarms',
+    '/settings',
+    '/calendar',
+    '/month',
+  ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
   ...['/read-athkar/morning', '/read/2/255'],
 ];

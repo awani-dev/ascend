@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';

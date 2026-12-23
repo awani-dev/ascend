@@ -1067,11 +1067,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Namaz hatırlatmaları kapalı olduğundan bunlar da gelmez.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Akşama $time';
-  }
-
-  @override
   String get fastCompleted => 'Oruç tamamlandı';
 
   @override
@@ -1561,6 +1556,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get copied => 'Kopyalandı';
+
+  @override
+  String get continueReading => 'Okumaya devam et';
+
+  @override
+  String get highLatitudeHint =>
+      'Yüksek enlemler için başka bir ayar yardımcı olabilir.';
+
+  @override
+  String get openCalculation => 'Hesaplama ayarlarını aç';
+
+  @override
+  String hoursShort(int count) {
+    return '$count sa';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count dk';
+  }
 
   @override
   String get startReading => 'Okumaya başla';

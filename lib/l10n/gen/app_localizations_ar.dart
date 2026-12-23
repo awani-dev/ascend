@@ -1076,11 +1076,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تذكيرات الصلاة متوقفة في إعدادات الإشعارات، لذلك لن تصل هذه التذكيرات.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'المغرب بعد $time';
-  }
-
-  @override
   String get fastCompleted => 'اكتمل الصيام';
 
   @override
@@ -1582,6 +1577,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get copied => 'تم النسخ';
+
+  @override
+  String get continueReading => 'تابع القراءة';
+
+  @override
+  String get highLatitudeHint => 'قد يفيد إعداد آخر لخطوط العرض العالية.';
+
+  @override
+  String get openCalculation => 'فتح إعدادات الحساب';
+
+  @override
+  String hoursShort(int count) {
+    return '$count س';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count د';
+  }
 
   @override
   String get startReading => 'ابدأ القراءة';

@@ -1081,11 +1081,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les rappels de prière sont désactivés dans les réglages de notification. Ces rappels n’arriveront donc pas.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Maghrib dans $time';
-  }
-
-  @override
   String get fastCompleted => 'Jeûne terminé';
 
   @override
@@ -1577,6 +1572,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get copied => 'Copié';
+
+  @override
+  String get continueReading => 'Continuer la lecture';
+
+  @override
+  String get highLatitudeHint =>
+      'Un autre réglage pour les hautes latitudes peut aider.';
+
+  @override
+  String get openCalculation => 'Ouvrir les réglages de calcul';
+
+  @override
+  String hoursShort(int count) {
+    return '$count h';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
 
   @override
   String get startReading => 'Commencer la lecture';

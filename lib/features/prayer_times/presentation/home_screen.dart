@@ -4,14 +4,14 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/ui.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/prayer_strip.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +27,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scroll = ScrollController();
   final _skyKey = GlobalKey();
-  final _dayKey = GlobalKey();
 
   /// The part of the sky that is under the status bar, from 0 (overhead) to 1.
   final _under = ValueNotifier<({double from, double to})>((from: 0, to: 0));
@@ -47,23 +46,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         to: down(_scroll.offset + MediaQuery.paddingOf(context).top),
       );
     });
-  }
-
-  /// Brings the full list, with the bells, to the top. After Isha the next
-  /// prayer is tomorrow's, so it shows that day.
-  void _showDay() {
-    final day = _dayKey.currentContext;
-    if (day == null) return;
-    final next = ref.read(positionProvider)?.next.day;
-    final days = next?.differenceInDays(ref.read(todayProvider)) ?? 0;
-    ref.read(dayOffsetProvider.notifier)
-      ..reset()
-      ..move(days);
-    Scrollable.ensureVisible(
-      day,
-      duration: Motion.of(context, Motion.long),
-      curve: Motion.curve,
-    );
   }
 
   @override
@@ -122,7 +104,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       ),
     );
-    if (schedule == null) return Scaffold(body: NoLocation(bar: bar));
+    final hasTimes = ref.watch(positionProvider.select((p) => p != null));
     return Scaffold(
       body: Stack(
         children: [
@@ -131,44 +113,41 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               controller: _scroll,
               child: Column(
                 children: [
-                  NextPrayerPanel(skyKey: _skyKey, bar: bar),
+                  // The key marks the sky, so the page can tell when it has
+                  // scrolled away.
+                  if (hasTimes)
+                    NextPrayerPanel(skyKey: _skyKey, bar: bar)
+                  else
+                    KeyedSubtree(
+                      key: _skyKey,
+                      child: schedule == null
+                          ? NoLocation(bar: bar)
+                          : NoTimes(bar: bar),
+                    ),
                   ReadableWidth(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                       child: Column(
                         children: [
-                          Entrance(
-                            order: 1,
-                            child: PrayerStrip(onTap: _showDay),
-                          ),
-                          const SizedBox(height: 8),
-                          const Entrance(
-                            order: 1,
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              spacing: 16,
-                              runSpacing: 4,
-                              children: [MoonDate(), NotFastingChip()],
-                            ),
-                          ),
-                          const SizedBox(height: 8),
                           const BlockedWarning(),
-                          const Entrance(order: 2, child: FastingPill()),
-                          const Entrance(order: 2, child: DhikrTiles()),
-                          const SizedBox(height: 12),
-                          Entrance(
-                            order: 3,
-                            child: Card(
-                              key: _dayKey,
-                              child: const Padding(
-                                padding: EdgeInsets.all(8),
-                                child: Column(
-                                  children: [DayHeader(), DayTimes()],
-                                ),
+                          if (hasTimes)
+                            Entrance(
+                              order: 1,
+                              child: PrayerStrip(
+                                onTap: () => unawaited(context.push('/day')),
                               ),
                             ),
+                          if (schedule != null)
+                            const Entrance(order: 1, child: _DateLine()),
+                          const Entrance(order: 1, child: FastingQuestion()),
+                          const SizedBox(height: 8),
+                          // The one main button, unless the sky has it.
+                          Entrance(
+                            order: 2,
+                            child: ContinueReadingButton(isMain: hasTimes),
                           ),
+                          const SizedBox(height: 12),
+                          const Entrance(order: 2, child: DhikrTiles()),
                         ],
                       ),
                     ),
@@ -182,6 +161,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
   }
+}
+
+/// The moon and the Hijri date, with the fast at the far end, or below them
+/// when large text leaves no room.
+class _DateLine extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(vertical: 4),
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [MoonDate(), FastingNote()],
+      ),
+    ),
+  );
 }
 
 /// Keeps the clock and battery readable: it has the colours of the sky that is

@@ -198,7 +198,7 @@ void main() {
 
   testWidgets('the wind rests when the sky is out of sight', (tester) async {
     tester.view
-      ..physicalSize = const Size(412, 600)
+      ..physicalSize = const Size(412, 340)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 14));
@@ -223,7 +223,7 @@ void main() {
 
     await tester.pump(const Duration(seconds: 3));
     expect(await passed(), closeTo(1, 0.1));
-    // Past the sky, down the list.
+    // Past the sky.
     final height = tester.getSize(find.byType(SkyStage)).height;
     final scroll = Scrollable.of(tester.element(find.byType(SkyStage))).position
       ..jumpTo(height + 1);

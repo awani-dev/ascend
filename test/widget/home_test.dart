@@ -1,8 +1,16 @@
+import 'dart:async';
+
 import 'package:ascend/app.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_card.dart';
-import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/core/result.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/prayer_strip.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -26,17 +34,29 @@ void main() {
     bool hasPlace = true,
     bool blocked = false,
     double scale = 1,
+    PrayerTimesCalculator calculator = const FixedTimesCalculator(
+      'Africa/Algiers',
+    ),
+    CalculationSettings calculation = const CalculationSettings(),
+    QuranRepository? quran,
+    Size size = const Size(599, 900),
   }) async {
     tester.view
       // The test font is wider than a real one. From 600 on, tabs move aside.
-      ..physicalSize = const Size(599, 900)
+      ..physicalSize = size
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, hour),
-      settings: AppSettings(onboarded: true, place: hasPlace ? algiers : null),
+      calculator: calculator,
+      quran: quran,
+      settings: AppSettings(
+        onboarded: true,
+        place: hasPlace ? algiers : null,
+        calculation: calculation,
+      ),
     );
     app.device.blocked = blocked;
     await tester.pumpWidget(app.wrap(const AscendApp()));
@@ -52,8 +72,10 @@ void main() {
 
   Finder inStrip(String text) =>
       find.descendant(of: find.byType(PrayerStrip), matching: find.text(text));
-  Finder inList(String text) =>
-      find.descendant(of: find.byType(DayTimes), matching: find.text(text));
+  Finder inDay(String text) => find.descendant(
+    of: find.byType(DayScreen),
+    matching: find.textContaining(text),
+  );
 
   testWidgets('the five prayers are on the first screen, side by side', (
     tester,
@@ -68,10 +90,14 @@ void main() {
       tester.getCenter(inStrip('Fajr')).dy,
       tester.getCenter(inStrip('Isha')).dy,
     );
-    // It leads to the full list, with the bells.
+    // It leads to the page with every time and its bell.
     await tester.tap(inStrip('Asr'));
     await settle(tester);
-    expect(tester.getRect(inList('Isha')).bottom, lessThan(900 - 80));
+    expect(inDay('Isha'), findsOneWidget);
+    expect(inDay('Tuesday, March 10'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.byType(DayScreen), findsNothing);
     await stop(tester);
   });
 
@@ -89,13 +115,7 @@ void main() {
     expect(inStrip('Tomorrow'), findsOneWidget);
     await tester.tap(inStrip('Fajr'));
     await settle(tester);
-    expect(
-      find.descendant(
-        of: find.byType(DayHeader),
-        matching: find.textContaining('11'),
-      ),
-      findsOneWidget,
-    );
+    expect(inDay('Wednesday, March 11'), findsOneWidget);
     await stop(tester);
   });
 
@@ -123,8 +143,8 @@ void main() {
   ) async {
     await start(tester, hour: 17);
     final athkar = tester.getRect(find.text('Evening athkar'));
-    final tasbeeh = tester.getRect(find.byType(TasbeehCard));
-    expect(athkar.center.dy, inInclusiveRange(tasbeeh.top, tasbeeh.bottom));
+    final tasbeeh = tester.getRect(find.text('Tasbeeh'));
+    expect(athkar.center.dy, closeTo(tasbeeh.center.dy, 1));
     expect(athkar.right, lessThan(tasbeeh.left));
     await stop(tester);
   });
@@ -134,8 +154,105 @@ void main() {
   ) async {
     await start(tester, hasPlace: false);
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
-    expect(find.byType(TasbeehCard), findsOneWidget);
+    expect(find.text('Start reading'), findsOneWidget);
+    expect(find.text('Tasbeeh'), findsOneWidget);
     expect(find.byType(PrayerStrip), findsNothing);
     await stop(tester);
   });
+
+  testWidgets('home fits a phone without scrolling', (tester) async {
+    await start(tester, hour: 17, size: const Size(412, 915));
+    final page = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    expect(page.position.maxScrollExtent, 0);
+    await stop(tester);
+  });
+
+  testWidgets('the main button starts the Quran, then goes on in it', (
+    tester,
+  ) async {
+    final quran = _OneSurah();
+    await start(tester, quran: quran);
+    expect(find.text('Continue reading'), findsNothing);
+    expect(find.text('Start reading'), findsOneWidget);
+    expect(find.text('Al-Fatihah'), findsOneWidget);
+    await stop(tester);
+    quran.last = (surah: 1, ayah: 5);
+    await start(tester, quran: quran);
+    expect(find.text('Continue reading'), findsOneWidget);
+    expect(find.text('Al-Fatihah 5'), findsOneWidget);
+    await stop(tester);
+  });
+
+  testWidgets('nothing moves when the place in the Quran is found', (
+    tester,
+  ) async {
+    final quran = _OneSurah()..wait = Completer();
+    await start(tester, quran: quran);
+    final before = tester.getRect(find.byType(ContinueReadingButton));
+    expect(find.text('Start reading'), findsNothing);
+    quran.wait!.complete();
+    await settle(tester);
+    expect(find.text('Start reading'), findsOneWidget);
+    expect(tester.getRect(find.byType(ContinueReadingButton)), before);
+    await stop(tester);
+  });
+
+  testWidgets('days without times say so and offer what can help', (
+    tester,
+  ) async {
+    const message = 'Prayer times cannot be calculated for this day here.';
+    await start(tester, calculator: const _NoTimesCalculator());
+    expect(find.text(message), findsOneWidget);
+    // No other rule finds more days than the automatic one.
+    expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
+    expect(find.textContaining('high latitudes'), findsNothing);
+    expect(find.byType(PrayerStrip), findsNothing);
+    expect(find.text('Start reading'), findsOneWidget);
+    await stop(tester);
+    await start(
+      tester,
+      calculator: const _NoTimesCalculator(),
+      calculation: const CalculationSettings(
+        highLatitude: HighLatitudeMode.middleOfNight,
+      ),
+    );
+    await tester.tap(find.text('Open calculation settings'));
+    await settle(tester);
+    expect(find.text('High latitudes'), findsOneWidget);
+    await stop(tester);
+  });
+}
+
+final class _NoTimesCalculator implements PrayerTimesCalculator {
+  const new();
+
+  @override
+  Result<PrayerDay> compute({
+    required CivilDate date,
+    required GeoPoint point,
+    required CalculationSettings settings,
+  }) => const Err(PrayerTimesUnavailable());
+}
+
+final class _OneSurah extends EmptyQuran {
+  AyahRef? last;
+  Completer<void>? wait;
+
+  @override
+  Future<List<Surah>> surahs() async => const [
+    Surah(
+      number: 1,
+      nameArabic: 'الفاتحة',
+      nameLatin: 'Al-Fatihah',
+      meaning: 'The Opening',
+      ayahCount: 7,
+      isMeccan: true,
+    ),
+  ];
+
+  @override
+  Future<AyahRef?> lastRead() async {
+    await wait?.future;
+    return last;
+  }
 }

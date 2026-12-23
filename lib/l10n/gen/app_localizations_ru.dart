@@ -1078,11 +1078,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Напоминания о намазе выключены, поэтому эти тоже не придут.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Магриб через $time';
-  }
-
-  @override
   String get fastCompleted => 'Пост завершён';
 
   @override
@@ -1584,6 +1579,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get copied => 'Скопировано';
+
+  @override
+  String get continueReading => 'Продолжить чтение';
+
+  @override
+  String get highLatitudeHint =>
+      'Может помочь другая настройка для высоких широт.';
+
+  @override
+  String get openCalculation => 'Открыть настройки расчёта';
+
+  @override
+  String hoursShort(int count) {
+    return '$count ч';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count мин';
+  }
 
   @override
   String get startReading => 'Начать чтение';

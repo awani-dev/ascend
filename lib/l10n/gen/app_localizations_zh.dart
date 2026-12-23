@@ -1030,11 +1030,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersOff => '礼拜提醒已关闭，因此这些提醒也不会送达。';
 
   @override
-  String fastingCountdown(String time) {
-    return '距昏礼 $time';
-  }
-
-  @override
   String get fastCompleted => '斋戒完成';
 
   @override
@@ -1505,6 +1500,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get copied => '已复制';
+
+  @override
+  String get continueReading => '继续阅读';
+
+  @override
+  String get highLatitudeHint => '换一种高纬度设置也许可以解决。';
+
+  @override
+  String get openCalculation => '打开计算设置';
+
+  @override
+  String hoursShort(int count) {
+    return '$count 小时';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count 分';
+  }
 
   @override
   String get startReading => '开始阅读';

@@ -89,6 +89,14 @@ final class Formatter {
     );
   }
 
+  /// `6 h 20 min`, for places with little room.
+  String shortDuration(int minutes) => digits(
+    [
+      if (minutes >= 60) l10n.hoursShort(minutes ~/ 60),
+      if (minutes % 60 > 0 || minutes < 60) l10n.minutesShort(minutes % 60),
+    ].join(' '),
+  );
+
   String minutes(int count) => digits(l10n.minutes(count));
 
   String fullDate(CivilDate date) =>

@@ -61,35 +61,23 @@ class MoonDate extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: 48),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 10,
+            spacing: 8,
             children: [
               MoonDisc(
                 cycle: moon.light.cycle,
-                size: 32,
+                size: 30,
                 isSouthern: ref.watch(isSouthernProvider),
                 shade: Sky.night.horizon,
               ),
-              Flexible(
-                child: Wrap(
-                  spacing: 10,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (hijri != null)
-                      Text(
-                        format.hijri(hijri),
-                        style: context
-                            .titleFont(theme.textTheme.titleMedium)
-                            ?.copyWith(fontSize: 19),
-                      ),
-                    Text(
-                      format.shortDate(today),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+              if (hijri != null)
+                Flexible(
+                  child: Text(
+                    format.hijri(hijri),
+                    style: context
+                        .titleFont(theme.textTheme.titleMedium)
+                        ?.copyWith(fontSize: 17),
+                  ),
                 ),
-              ),
             ],
           ),
         ),

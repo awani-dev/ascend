@@ -1058,11 +1058,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get remindersOff => 'নামাজের রিমাইন্ডার বন্ধ, তাই এগুলোও আসবে না।';
 
   @override
-  String fastingCountdown(String time) {
-    return 'মাগরিবের বাকি $time';
-  }
-
-  @override
   String get fastCompleted => 'রোজা সম্পূর্ণ';
 
   @override
@@ -1552,6 +1547,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get copied => 'কপি হয়েছে';
+
+  @override
+  String get continueReading => 'পড়া চালিয়ে যান';
+
+  @override
+  String get highLatitudeHint =>
+      'উচ্চ অক্ষাংশের জন্য অন্য কোনো সেটিং কাজে আসতে পারে।';
+
+  @override
+  String get openCalculation => 'হিসাবের সেটিংস খুলুন';
+
+  @override
+  String hoursShort(int count) {
+    return '$count ঘ';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count মি';
+  }
 
   @override
   String get startReading => 'পড়া শুরু করুন';

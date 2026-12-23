@@ -1065,11 +1065,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'نماز کی یاد دہانیاں بند ہیں، اس لیے یہ بھی نہیں آئیں گی۔';
 
   @override
-  String fastingCountdown(String time) {
-    return 'مغرب میں $time';
-  }
-
-  @override
   String get fastCompleted => 'روزہ مکمل';
 
   @override
@@ -1561,6 +1556,26 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get copied => 'کاپی ہو گیا';
+
+  @override
+  String get continueReading => 'پڑھنا جاری رکھیں';
+
+  @override
+  String get highLatitudeHint =>
+      'بلند عرض البلد کی کوئی دوسری ترتیب مدد دے سکتی ہے۔';
+
+  @override
+  String get openCalculation => 'حساب کی ترتیبات کھولیں';
+
+  @override
+  String hoursShort(int count) {
+    return '$count گھ';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count م';
+  }
 
   @override
   String get startReading => 'پڑھنا شروع کریں';

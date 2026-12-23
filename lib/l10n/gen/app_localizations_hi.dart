@@ -1063,11 +1063,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'नमाज़ के रिमाइंडर बंद हैं, इसलिए ये भी नहीं आएँगे।';
 
   @override
-  String fastingCountdown(String time) {
-    return 'मग़रिब में $time';
-  }
-
-  @override
   String get fastCompleted => 'रोज़ा पूरा हुआ';
 
   @override
@@ -1560,6 +1555,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get copied => 'कॉपी हुआ';
+
+  @override
+  String get continueReading => 'पढ़ना जारी रखें';
+
+  @override
+  String get highLatitudeHint =>
+      'ऊँचे अक्षांशों की कोई दूसरी सेटिंग मदद कर सकती है।';
+
+  @override
+  String get openCalculation => 'गणना की सेटिंग खोलें';
+
+  @override
+  String hoursShort(int count) {
+    return '$count घं';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count मि';
+  }
 
   @override
   String get startReading => 'पढ़ना शुरू करें';

@@ -126,9 +126,10 @@ void main() {
     await settle(tester);
     expect(shared.last, endsWith('(الإخلاص 1)'));
 
-    router.go('/');
+    router.go('/day');
     await settle(tester);
-    await tapOn(tester, find.byTooltip('Share'));
+    await tester.tap(find.byTooltip('Share'));
+    await settle(tester);
     expect(shared.last, startsWith('Prayer times · Algiers\n'));
     expect(shared.last, contains('Asr: 15:45'));
     await stop(tester);
@@ -202,7 +203,15 @@ void main() {
   testWidgets('nothing overflows on its side', (tester) async {
     final router = await start(tester, size: const Size(740, 360));
     for (final path in [
-      ...['/', '/quran', '/athkar', '/alarms', '/settings', '/calendar'],
+      ...[
+        '/',
+        '/day',
+        '/quran',
+        '/athkar',
+        '/alarms',
+        '/settings',
+        '/calendar',
+      ],
       ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
       ...['/read-athkar/morning', '/read/2/255', '/section/notifications'],
     ]) {

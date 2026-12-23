@@ -1067,11 +1067,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Pengingat salat nonaktif, jadi pengingat ini tidak akan datang.';
 
   @override
-  String fastingCountdown(String time) {
-    return 'Magrib dalam $time';
-  }
-
-  @override
   String get fastCompleted => 'Puasa selesai';
 
   @override
@@ -1561,6 +1556,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get copied => 'Disalin';
+
+  @override
+  String get continueReading => 'Lanjut membaca';
+
+  @override
+  String get highLatitudeHint =>
+      'Setelan lain untuk lintang tinggi mungkin membantu.';
+
+  @override
+  String get openCalculation => 'Buka setelan perhitungan';
+
+  @override
+  String hoursShort(int count) {
+    return '$count j';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count mnt';
+  }
 
   @override
   String get startReading => 'Mulai membaca';

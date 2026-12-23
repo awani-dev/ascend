@@ -258,7 +258,7 @@ final class EmptyAthkar implements AthkarRepository {
   Future<void> clearProgress(String sessionKey) async {}
 }
 
-final class EmptyQuran implements QuranRepository {
+base class EmptyQuran implements QuranRepository {
   @override
   Future<List<Surah>> surahs() async => const [];
   @override

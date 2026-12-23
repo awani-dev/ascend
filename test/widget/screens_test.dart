@@ -9,13 +9,13 @@ import 'package:ascend/features/alarms/presentation/alarm_schedule_editor.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
@@ -42,6 +42,12 @@ extension on WidgetTester {
       ..devicePixelRatio = 1;
     addTearDown(view.reset);
     await pumpWidget(app.wrap(const AscendApp()));
+    await settle();
+  }
+
+  /// The page with every time of the day and its bell.
+  Future<void> openDay() async {
+    await tap(find.text('Maghrib'));
     await settle();
   }
 
@@ -82,7 +88,7 @@ void main() {
       await tester.start(a);
       expect(find.text('Algiers'), findsOneWidget);
       expect(find.textContaining('2:45:00'), findsOneWidget);
-      for (final time in ['05:00', '06:30', '12:30', '18:10', '19:40']) {
+      for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
       a.clock.now = a.clock.now.add(const Duration(seconds: 1));
@@ -114,30 +120,25 @@ void main() {
     });
   });
 
-  group('fasting pill', () {
-    Finder pill(String text) => find.descendant(
-      of: find.byType(FastingPill),
-      matching: find.text(text),
-    );
-
+  group('fasting', () {
     testWidgets('one tap answers, then it counts down to Maghrib', (
       tester,
     ) async {
       final a = app(hour: 17);
       await tester.start(a);
-      expect(pill('Fasting today?'), findsOneWidget);
-      await tester.tap(pill('Yes'));
+      expect(find.text('Fasting today?'), findsOneWidget);
+      await tester.tap(find.text('Yes'));
       await tester.settle();
-      expect(pill('Iftar in 1 hour 10 minutes'), findsOneWidget);
+      expect(find.text('Iftar in 1 h 10 min'), findsOneWidget);
       a.clock.now = a.clock.now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(seconds: 1));
-      expect(pill('Iftar in 1 hour 9 minutes'), findsOneWidget);
+      expect(find.text('Iftar in 1 h 9 min'), findsOneWidget);
       expect((await a.services.fasting.latest())?.fasting, isTrue);
 
       a.clock.now = local(_zone, 2026, 3, 10, 18, 10);
       await tester.pump(const Duration(seconds: 1));
       await tester.settle();
-      expect(pill('Fast completed'), findsOneWidget);
+      expect(find.text('Fast completed'), findsOneWidget);
       await tester.stop();
     });
 
@@ -146,17 +147,17 @@ void main() {
     ) async {
       final a = app();
       await tester.start(a);
-      await tester.tap(pill('No'));
+      await tester.tap(find.text('No'));
       await tester.settle();
-      expect(pill('Fasting today?'), findsNothing);
+      expect(find.text('Fasting today?'), findsNothing);
       await tester.tap(find.text('Not fasting'));
       await tester.settle();
-      await tester.tap(pill('Yes'));
+      await tester.tap(find.text('Yes'));
       await tester.settle();
-      expect(pill('Iftar in 5 hours 10 minutes'), findsOneWidget);
-      await tester.tap(pill('Iftar in 5 hours 10 minutes'));
+      expect(find.text('Iftar in 5 h 10 min'), findsOneWidget);
+      await tester.tap(find.text('Iftar in 5 h 10 min'));
       await tester.settle();
-      await tester.tap(pill('No'));
+      await tester.tap(find.text('No'));
       await tester.settle();
       expect(find.text('Not fasting'), findsOneWidget);
       expect((await a.services.fasting.latest())?.fasting, isFalse);
@@ -212,7 +213,7 @@ void main() {
   });
 
   testWidgets('the top bar scrolls away with the page', (tester) async {
-    await tester.start(app(), size: const Size(412, 700));
+    await tester.start(app(), size: const Size(412, 460));
     final before = tester.getTopLeft(find.text('Algiers')).dy;
     await tester.drag(
       find.byType(Scrollable).first,
@@ -241,7 +242,7 @@ void main() {
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.
     expect(ring, findsNothing);
-    final card = find.text('Today: 0');
+    final card = find.text('Tasbeeh');
     await tester.ensureVisible(card);
     await tester.settle();
     final router = GoRouter.of(tester.element(card));
@@ -251,12 +252,12 @@ void main() {
       await tester.tap(ring);
       await tester.settle();
     }
+    expect(find.textContaining('Today: 3'), findsOneWidget);
     router.pop();
     await tester.settle();
-    expect(find.text('Today: 3'), findsOneWidget);
     expect((await a.services.tasbeeh.load())?.of(tasbeehList.first), 3);
 
-    // Counting another text elsewhere makes it the one on home.
+    // Counting another text elsewhere makes it the one home opens.
     final other = tasbeehList[3];
     unawaited(router.push('/tasbeeh/${other.id}'));
     await tester.settle();
@@ -264,8 +265,10 @@ void main() {
     await tester.settle();
     router.pop();
     await tester.settle();
+    await tester.tap(card);
+    await tester.settle();
     expect(find.text(other.steps.first.arabic), findsOneWidget);
-    expect(find.text('Today: 1'), findsOneWidget);
+    expect(find.textContaining('Today: 1'), findsOneWidget);
     expect((await a.services.tasbeeh.load())?.last, other.id);
     await tester.stop();
   });
@@ -298,6 +301,7 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
+    await tester.openDay();
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
     expect(find.byIcon(Icons.notifications_outlined), findsNWidgets(5));
     await tester.ensureVisible(find.byTooltip('Mute Fajr: Tomorrow'));
@@ -622,6 +626,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
+    await tester.openDay();
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
@@ -629,7 +634,7 @@ void main() {
     await tester.pump();
     // During a slide both days would be on screen.
     expect(
-      find.descendant(of: find.byType(DayTimes), matching: find.text('Fajr')),
+      find.descendant(of: find.byType(DayScreen), matching: find.text('Fajr')),
       findsOneWidget,
     );
     await tester.stop();
@@ -771,9 +776,13 @@ void main() {
         }
         bar.onDestinationSelected!(2);
         await tester.settle();
-        Finder inPill(Type type) => find.descendant(
-          of: find.byType(FastingPill),
-          matching: find.byType(type),
+        Finder answer(int index) => find.descendant(
+          of: find.byType(FastingQuestion),
+          matching: find.byType(FilledButton).at(index),
+        );
+        final note = find.descendant(
+          of: find.byType(FastingNote),
+          matching: find.byType(TextButton),
         );
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
@@ -783,15 +792,16 @@ void main() {
           expect(tester.takeException(), isNull, reason: step);
         }
 
-        await tapIn(inPill(FilledButton), 'fasting countdown');
-        await tapIn(inPill(InkWell).first, 'changing the answer');
-        await tapIn(inPill(OutlinedButton), 'not fasting');
-        expect(find.byType(NotFastingChip), findsOneWidget);
+        await tapIn(answer(1), 'fasting countdown');
+        await tapIn(note, 'changing the answer');
+        await tapIn(answer(0), 'not fasting');
+        expect(note, findsOneWidget);
         await tapIn(find.byIcon(Icons.calendar_month_outlined), 'calendar');
         expect(find.byType(CalendarScreen), findsOneWidget);
 
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));
         for (final path in [
+          '/day',
           '/moon',
           '/month',
           '/qibla',
@@ -867,6 +877,7 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     await tester.start(a);
+    await tester.openDay();
     for (final name in ['Sunrise', 'Duha']) {
       final bell = find.byTooltip('Unmute $name: Every day');
       await tester.ensureVisible(bell);
@@ -927,6 +938,10 @@ void main() {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     }
+    await tester.openTab('Prayers');
+    await tester.openDay();
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
     await tester.stop();
   });
