@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Salat berikutnya</string>
+    <string name="ascend_widget_next_hint">Salat berikutnya, waktunya, dan sisa waktunya.</string>
+    <string name="ascend_widget_day">Salat hari ini</string>
+    <string name="ascend_widget_day_hint">Lima waktu salat, yang berikutnya ditandai.</string>
+    <string name="ascend_widget_choose_city">Pilih kota Anda</string>
+    <string name="ascend_widget_tap">Ketuk untuk membuka Ascend</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Следующий намаз</string>
+    <string name="ascend_widget_next_hint">Следующий намаз, его время и сколько осталось.</string>
+    <string name="ascend_widget_day">Намазы сегодня</string>
+    <string name="ascend_widget_day_hint">Время пяти намазов, следующий выделен.</string>
+    <string name="ascend_widget_choose_city">Выберите свой город</string>
+    <string name="ascend_widget_tap">Нажмите, чтобы открыть Ascend</string>
+</resources>

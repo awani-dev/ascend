@@ -14,6 +14,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
@@ -227,7 +228,7 @@ final class FakeDevice implements DevicePlatform {
   Future<MagneticField?> magneticField(GeoPoint at) async =>
       (declination: 2.0, strength: 44.0);
   @override
-  Future<bool> addWidget() async => false;
+  Future<bool> addWidget(HomeWidget widget) async => false;
   @override
   Future<void> registerBackground(int callbackHandle) async {}
   @override

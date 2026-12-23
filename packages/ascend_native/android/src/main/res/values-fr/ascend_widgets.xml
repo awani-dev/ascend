@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Prochaine prière</string>
+    <string name="ascend_widget_next_hint">La prochaine prière, son heure et le temps restant.</string>
+    <string name="ascend_widget_day">Prières du jour</string>
+    <string name="ascend_widget_day_hint">Les heures des cinq prières, la prochaine étant mise en évidence.</string>
+    <string name="ascend_widget_choose_city">Choisissez votre ville</string>
+    <string name="ascend_widget_tap">Touchez pour ouvrir Ascend</string>
+</resources>

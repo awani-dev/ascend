@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">পরের নামাজ</string>
+    <string name="ascend_widget_next_hint">পরবর্তী নামাজ, তার সময় এবং কত সময় বাকি।</string>
+    <string name="ascend_widget_day">আজকের নামাজ</string>
+    <string name="ascend_widget_day_hint">পাঁচ ওয়াক্ত নামাজের সময়, পরেরটি চিহ্নিত।</string>
+    <string name="ascend_widget_choose_city">আপনার শহর বেছে নিন</string>
+    <string name="ascend_widget_tap">Ascend খুলতে ট্যাপ করুন</string>
+</resources>

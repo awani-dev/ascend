@@ -94,7 +94,6 @@
   "shakeToDismiss": "Zum Ausschalten das Handy schütteln",
   "solveToDismiss": "Zum Ausschalten lösen",
   "missedAlarm": "Verpasster Wecker",
-  "openToUpdate": "Ascend öffnen, um die Zeiten zu aktualisieren",
   "save": "Speichern",
   "cancel": "Abbrechen",
   "choose": "Auswählen",
@@ -510,5 +509,11 @@
   "topicWeather": "Wetter und Neumond",
   "unsaveAthkar": "Nicht mehr merken",
   "minutesLeft": "Minuten übrig",
-  "hoursLeft": "Stunden übrig"
+  "hoursLeft": "Stunden übrig",
+  "widgetNextHint": "Das nächste Gebet, seine Zeit und wie lange es noch dauert.",
+  "widgetDay": "Gebete heute",
+  "widgetDayHint": "Alle fünf Gebetszeiten, die nächste hervorgehoben.",
+  "timesNeedUpdate": "Zeiten müssen aktualisiert werden",
+  "tapToOpen": "Tippen, um Ascend zu öffnen",
+  "chooseCity": "Wähle deine Stadt"
 }

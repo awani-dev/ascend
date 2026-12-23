@@ -338,9 +338,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get missedAlarm => 'মিস হওয়া অ্যালার্ম';
 
   @override
-  String get openToUpdate => 'সময় আপডেট করতে Ascend খুলুন';
-
-  @override
   String get save => 'সেভ করুন';
 
   @override
@@ -1757,4 +1754,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hoursLeft => 'ঘণ্টা বাকি';
+
+  @override
+  String get widgetNextHint => 'পরবর্তী নামাজ, তার সময় এবং কত সময় বাকি।';
+
+  @override
+  String get widgetDay => 'আজকের নামাজ';
+
+  @override
+  String get widgetDayHint => 'পাঁচ ওয়াক্ত নামাজের সময়, পরেরটি চিহ্নিত।';
+
+  @override
+  String get timesNeedUpdate => 'সময় আপডেট করা দরকার';
+
+  @override
+  String get tapToOpen => 'Ascend খুলতে ট্যাপ করুন';
+
+  @override
+  String get chooseCity => 'আপনার শহর বেছে নিন';
 }

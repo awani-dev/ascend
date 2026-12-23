@@ -681,12 +681,6 @@ abstract class AppLocalizations {
   /// **'Missed alarm'**
   String get missedAlarm;
 
-  /// No description provided for @openToUpdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Ascend to update times'**
-  String get openToUpdate;
-
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -3182,6 +3176,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'hours left'**
   String get hoursLeft;
+
+  /// No description provided for @widgetNextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The next prayer, its time and how long is left.'**
+  String get widgetNextHint;
+
+  /// No description provided for @widgetDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s prayers'**
+  String get widgetDay;
+
+  /// No description provided for @widgetDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All five prayer times, with the next one marked.'**
+  String get widgetDayHint;
+
+  /// No description provided for @timesNeedUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Times need an update'**
+  String get timesNeedUpdate;
+
+  /// No description provided for @tapToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open Ascend'**
+  String get tapToOpen;
+
+  /// No description provided for @chooseCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city'**
+  String get chooseCity;
 }
 
 class _AppLocalizationsDelegate

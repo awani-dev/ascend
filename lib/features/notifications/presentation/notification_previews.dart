@@ -1,5 +1,4 @@
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
@@ -7,57 +6,13 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/settings/presentation/fine_controls.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/platform/surface_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// A text size for the widget.
-class SurfaceSizeTile extends ConsumerWidget {
-  const new({
-    required this.label,
-    required this.value,
-    required this.defaultValue,
-    required this.onChanged,
-    super.key,
-  });
-
-  final String label;
-  final int value;
-  final int defaultValue;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => SliderTile(
-    label: label,
-    value: value.toDouble(),
-    format: (v) => ref.formatter(context).digits(v.round()),
-    min: SurfaceText.min.toDouble(),
-    max: SurfaceText.max.toDouble(),
-    defaultValue: defaultValue.toDouble(),
-    onChanged: (v) => onChanged(v.round()),
-  );
-}
-
-/// The next prayer as the previews show it.
-typedef _Next = ({String name, String time, String countdown});
-
-_Next? _next(WidgetRef ref, Formatter format) {
-  final next = ref.watch(positionProvider)?.next;
-  final place = ref.watch(settingsProvider.select((s) => s.place));
-  if (next == null || place == null) return null;
-  return (
-    name: '${format.l10n.nextLabel} ${format.prayer(next.prayer)}',
-    time: format.time(next.at, place.zoneId),
-    countdown: format.countdown(next.at.difference(ref.watch(nowProvider))),
-  );
-}
 
 /// What the countdown notification looks like with the current settings.
 class CountdownPreview extends ConsumerWidget {
@@ -67,7 +22,7 @@ class CountdownPreview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final position = ref.watch(positionProvider);
-    final next = _next(ref, format);
+    final next = watchUpcoming(ref, format);
     if (next == null || position == null) return const SizedBox.shrink();
     final shown = ref.watch(
       settingsProvider.select((s) => s.notifications.persistent),
@@ -85,7 +40,7 @@ class CountdownPreview extends ConsumerWidget {
     return _Notification(
       time: shown.showCountdown || endsFast ? next.countdown : null,
       title: endsFast ? '${format.l10n.iftar} · $name' : name,
-      body: _details(
+      body: surfaceDetails(
         ref,
         format,
         hijri: shown.showHijri,
@@ -114,7 +69,7 @@ class ReminderPreview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final position = ref.watch(positionProvider);
-    final next = _next(ref, format);
+    final next = watchUpcoming(ref, format);
     if (next == null || position == null) return const SizedBox.shrink();
     final notifications = ref.watch(
       settingsProvider.select((s) => s.notifications),
@@ -129,24 +84,15 @@ class ReminderPreview extends ConsumerWidget {
       ),
       body: [
         next.time,
-        ..._details(ref, format, hijri: look.showHijri, place: look.showPlace),
+        ...surfaceDetails(
+          ref,
+          format,
+          hijri: look.showHijri,
+          place: look.showPlace,
+        ),
       ].join(' · '),
     );
   }
-}
-
-List<String> _details(
-  WidgetRef ref,
-  Formatter format, {
-  required bool hijri,
-  required bool place,
-}) {
-  final settings = ref.watch(settingsProvider);
-  final today = ref.watch(hijriTodayProvider);
-  return [
-    if (hijri && today != null) format.hijri(today),
-    if (place) ?settings.place?.nameFor(settings.display.language.code),
-  ];
 }
 
 /// The accent of notifications on the current theme.
@@ -180,7 +126,7 @@ class _Notification extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
-    return _Frame(
+    return PreviewFrame(
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -196,7 +142,7 @@ class _Notification extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Ends(
+                  PreviewEnds(
                     start: Text(
                       title,
                       style: TextStyle(
@@ -324,7 +270,7 @@ class _FastRow extends ConsumerWidget {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: _Ends(
+            child: PreviewEnds(
               start: Text(
                 text,
                 style: TextStyle(
@@ -405,7 +351,7 @@ class _Day extends ConsumerWidget {
                   icon,
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _Ends(start: name, end: time),
+                    child: PreviewEnds(start: name, end: time),
                   ),
                 ],
               ),
@@ -421,258 +367,5 @@ class _Day extends ConsumerWidget {
             ],
           )
         : Column(children: [for (final prayer in prayers) item(prayer)]);
-  }
-}
-
-/// What the home screen widget looks like with the current settings.
-class WidgetPreview extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = ref.formatter(context);
-    final next = _next(ref, format);
-    if (next == null) return const SizedBox.shrink();
-    final settings = ref.watch(settingsProvider);
-    final widget = settings.widget;
-    final hijri = ref.watch(hijriTodayProvider);
-    final appearance = settings.appearance;
-    final palette = SurfacePalette.of(
-      widget.theme,
-      appearance,
-      wallpaper: appearance.dynamicColor
-          ? Theme.of(context).colorScheme.primary
-          : null,
-    );
-    final size = widget.textSize.toDouble();
-    TextStyle style(double size, Color color, [FontWeight? weight]) =>
-        TextStyle(
-          fontSize: size,
-          color: color,
-          fontWeight: weight,
-          fontFeatures: tabularFigures,
-        );
-    return _Frame(
-      // A plain wallpaper, so the opacity can be judged.
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF6D8FB3), Color(0xFFC99A7C)],
-          ),
-        ),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: palette.background.withValues(alpha: widget.opacity / 100),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                next.name,
-                style: style(size, palette.text, FontWeight.w700),
-              ),
-              _Ends(
-                start: Text(next.time, style: style(size + 10, palette.accent)),
-                end: widget.showCountdown
-                    ? Text(next.countdown, style: style(size, palette.text))
-                    : null,
-              ),
-              if (widget.showHijri && hijri != null)
-                Text(
-                  format.hijri(hijri),
-                  style: style(size - 3, palette.muted),
-                ),
-              if (widget.showPlace)
-                Text(
-                  settings.place!.nameFor(settings.display.language.code),
-                  style: style(size - 3, palette.muted),
-                ),
-              if (widget.showPrayers) ...[
-                const SizedBox(height: 8),
-                _Prayers(palette: palette, size: size),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Prayers extends ConsumerWidget {
-  const new({required this.palette, required this.size});
-  final SurfacePalette palette;
-  final double size;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = ref.formatter(context);
-    final next = ref.watch(positionProvider)?.next;
-    final schedule = ref.watch(scheduleProvider);
-    if (next == null || schedule == null) return const SizedBox.shrink();
-    final day = schedule.day(next.day).valueOrNull;
-    if (day == null) return const SizedBox.shrink();
-    return Row(
-      children: [
-        for (final prayer in Prayer.obligatory)
-          Expanded(
-            child: Column(
-              children: [
-                Text(
-                  format.prayer(prayer),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: size - 5,
-                    color: prayer == next.prayer
-                        ? palette.accent
-                        : palette.muted,
-                  ),
-                ),
-                Text(
-                  format.time(day[prayer], schedule.place.zoneId),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: size - 3,
-                    color: prayer == next.prayer
-                        ? palette.accent
-                        : palette.text,
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// Marks its child as a picture of something outside the app.
-class _Frame extends StatelessWidget {
-  const new({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Semantics(
-      container: true,
-      label: context.l10n.preview,
-      child: ExcludeSemantics(child: child),
-    ),
-  );
-}
-
-class _Ends extends StatelessWidget {
-  const new({required this.start, this.end});
-  final Widget start;
-  final Widget? end;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => Row(
-      children: [
-        Expanded(
-          child: DefaultTextStyle.merge(
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            child: start,
-          ),
-        ),
-        if (end case final end?) ...[
-          const SizedBox(width: 8),
-          ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.55),
-            child: FittedBox(fit: BoxFit.scaleDown, child: end),
-          ),
-        ],
-      ],
-    ),
-  );
-}
-
-/// Settings of the Android home screen widget.
-class WidgetSettingsView extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final format = ref.formatter(context);
-    final widget = ref.watch(settingsProvider.select((s) => s.widget));
-    void set(WidgetSettings value) =>
-        ref.change((s) => s.copyWith(widget: value));
-    return SettingsColumn(
-      children: [
-        const WidgetPreview(),
-        FilledButton.tonalIcon(
-          onPressed: () async {
-            final messenger = ScaffoldMessenger.of(context);
-            final added = await ref.read(servicesProvider).device.addWidget();
-            if (added) return;
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.addWidgetFailed)),
-            );
-          },
-          icon: const Icon(Icons.add_to_home_screen_outlined),
-          label: Text(l10n.addWidget),
-        ),
-        SettingsHeading(l10n.appearance),
-        ChoiceTile<WidgetTheme>(
-          label: l10n.background,
-          value: widget.theme,
-          options: {
-            WidgetTheme.dark: l10n.themeDark,
-            WidgetTheme.light: l10n.themeLight,
-            WidgetTheme.accent: l10n.accentColor,
-          },
-          onChanged: (v) => set(widget.copyWith(theme: v)),
-        ),
-        SliderTile(
-          label: l10n.opacity,
-          value: widget.opacity.toDouble(),
-          format: (v) => format.percent(v / 100),
-          min: 0,
-          max: 100,
-          defaultValue: WidgetSettings.defaultOpacity.toDouble(),
-          onChanged: (v) => set(widget.copyWith(opacity: v.round())),
-        ),
-        SurfaceSizeTile(
-          label: l10n.textSize,
-          value: widget.textSize,
-          defaultValue: WidgetSettings.defaultTextSize,
-          onChanged: (v) => set(widget.copyWith(textSize: v)),
-        ),
-        SettingsHeading(l10n.shownDetails),
-        SettingSwitch(
-          title: l10n.showCountdown,
-          value: widget.showCountdown,
-          onChanged: (v) => set(widget.copyWith(showCountdown: v)),
-        ),
-        SettingSwitch(
-          title: l10n.showHijriDate,
-          value: widget.showHijri,
-          onChanged: (v) => set(widget.copyWith(showHijri: v)),
-        ),
-        SettingSwitch(
-          title: l10n.showCity,
-          value: widget.showPlace,
-          onChanged: (v) => set(widget.copyWith(showPlace: v)),
-        ),
-        SettingSwitch(
-          title: l10n.showPrayerList,
-          subtitle: l10n.showPrayerListHint,
-          value: widget.showPrayers,
-          onChanged: (v) => set(widget.copyWith(showPrayers: v)),
-        ),
-      ],
-    );
   }
 }

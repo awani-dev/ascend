@@ -335,9 +335,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missedAlarm => '错过的闹钟';
 
   @override
-  String get openToUpdate => '打开 Ascend 以更新时间';
-
-  @override
   String get save => '保存';
 
   @override
@@ -1705,4 +1702,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hoursLeft => '剩余小时';
+
+  @override
+  String get widgetNextHint => '下一次礼拜、时间和剩余时间。';
+
+  @override
+  String get widgetDay => '今日礼拜';
+
+  @override
+  String get widgetDayHint => '五次礼拜的时间，并标出下一次。';
+
+  @override
+  String get timesNeedUpdate => '时间需要更新';
+
+  @override
+  String get tapToOpen => '点按以打开 Ascend';
+
+  @override
+  String get chooseCity => '选择您的城市';
 }

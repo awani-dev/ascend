@@ -4,7 +4,7 @@ import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The widget's colours, shared by the real widget and its preview.
+/// The colours of the widgets, shared by the real ones and their preview.
 final class SurfacePalette {
   const new({
     required this.background,
@@ -16,12 +16,28 @@ final class SurfacePalette {
   factory of(
     WidgetTheme theme,
     AppearanceSettings appearance, {
+    required Brightness phone,
     Color? wallpaper,
   }) {
     ColorScheme scheme(Brightness brightness) => wallpaper == null
         ? AscendTheme.accent(appearance.seedColor, brightness)
         : ColorScheme.fromSeed(seedColor: wallpaper, brightness: brightness);
     switch (theme) {
+      case WidgetTheme.system:
+        if (wallpaper == null) {
+          return SurfacePalette.of(
+            phone == Brightness.dark ? WidgetTheme.dark : WidgetTheme.light,
+            appearance,
+            phone: phone,
+          );
+        }
+        final colors = scheme(phone);
+        return SurfacePalette(
+          background: colors.surfaceContainerLow,
+          text: colors.onSurface,
+          accent: colors.primary,
+          muted: colors.onSurfaceVariant,
+        );
       case WidgetTheme.dark:
         return SurfacePalette(
           background: const Color(0xFF0B0F0E),

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line for the smallest widgets. The text shrinks until it fits. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ascend_name"
+    style="@style/AscendWidgetTitle"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:autoSizeMaxTextSize="20sp"
+    android:autoSizeMinTextSize="10dp"
+    android:autoSizeTextType="uniform"
+    android:gravity="center_vertical|start" />

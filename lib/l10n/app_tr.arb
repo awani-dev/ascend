@@ -94,7 +94,6 @@
   "shakeToDismiss": "Kapatmak için telefonu sallayın",
   "solveToDismiss": "Kapatmak için bunu çözün",
   "missedAlarm": "Kaçırılan alarm",
-  "openToUpdate": "Vakitleri güncellemek için Ascend’i açın",
   "save": "Kaydet",
   "cancel": "İptal",
   "choose": "Seç",
@@ -510,5 +509,11 @@
   "topicWeather": "Hava ve hilal",
   "unsaveAthkar": "Kaydedilenlerden kaldır",
   "minutesLeft": "dakika kaldı",
-  "hoursLeft": "saat kaldı"
+  "hoursLeft": "saat kaldı",
+  "widgetNextHint": "Sıradaki namaz, vakti ve kalan süre.",
+  "widgetDay": "Bugünün namazları",
+  "widgetDayHint": "Beş vaktin saatleri, sıradaki vurgulanır.",
+  "timesNeedUpdate": "Vakitler güncellenmeli",
+  "tapToOpen": "Ascend’i açmak için dokunun",
+  "chooseCity": "Şehrinizi seçin"
 }

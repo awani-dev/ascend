@@ -94,7 +94,6 @@
   "shakeToDismiss": "摇动手机以关闭",
   "solveToDismiss": "解出此题以关闭",
   "missedAlarm": "错过的闹钟",
-  "openToUpdate": "打开 Ascend 以更新时间",
   "save": "保存",
   "cancel": "取消",
   "choose": "选择",
@@ -510,5 +509,11 @@
   "topicWeather": "天气与新月",
   "unsaveAthkar": "取消收藏",
   "minutesLeft": "剩余分钟",
-  "hoursLeft": "剩余小时"
+  "hoursLeft": "剩余小时",
+  "widgetNextHint": "下一次礼拜、时间和剩余时间。",
+  "widgetDay": "今日礼拜",
+  "widgetDayHint": "五次礼拜的时间，并标出下一次。",
+  "timesNeedUpdate": "时间需要更新",
+  "tapToOpen": "点按以打开 Ascend",
+  "chooseCity": "选择您的城市"
 }

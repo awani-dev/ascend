@@ -224,9 +224,9 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(await passed(), closeTo(1, 0.1));
     // Past the sky, down the list.
-    final scroll = Scrollable.of(tester.element(find.byType(SkyStage)))
-        .position;
-    scroll.jumpTo(tester.getSize(find.byType(SkyStage)).height + 1);
+    final height = tester.getSize(find.byType(SkyStage)).height;
+    final scroll = Scrollable.of(tester.element(find.byType(SkyStage))).position
+      ..jumpTo(height + 1);
     await tester.pump();
     expect(await passed(), 0);
     scroll.jumpTo(100);

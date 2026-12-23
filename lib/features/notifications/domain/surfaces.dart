@@ -1,15 +1,13 @@
-/// Limits of the text size in the home screen widget, in sp.
-abstract final class SurfaceText {
-  static const min = 12;
-  static const max = 26;
-}
+/// The widgets that Ascend offers for the home screen.
+enum HomeWidget { next, day }
 
-enum WidgetTheme { dark, light, accent }
+/// [system] follows the light or dark mode and the colours of the phone.
+enum WidgetTheme { system, dark, light, accent }
 
-/// How the home screen widget looks and what it shows.
+/// How the home screen widgets look and what they show.
 final class WidgetSettings {
   const new({
-    this.theme = WidgetTheme.dark,
+    this.theme = WidgetTheme.system,
     this.opacity = defaultOpacity,
     this.textSize = defaultTextSize,
     this.showCountdown = true,
@@ -21,16 +19,15 @@ final class WidgetSettings {
   factory fromJson(Map<String, Object?> json) => WidgetSettings(
     theme: WidgetTheme.values.byName(json['theme']! as String),
     opacity: (json['opacity']! as int).clamp(0, 100),
-    textSize: (json['textSize']! as int).clamp(
-      SurfaceText.min,
-      SurfaceText.max,
-    ),
+    textSize: (json['textSize']! as int).clamp(minTextSize, maxTextSize),
     showCountdown: json['countdown']! as bool,
     showHijri: json['hijri']! as bool,
     showPlace: json['place']! as bool,
     showPrayers: json['prayers']! as bool,
   );
 
+  static const minTextSize = 12;
+  static const maxTextSize = 26;
   static const defaultTextSize = 16;
   static const defaultOpacity = 95;
 

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('the manifest declares the page of every launcher shortcut', () {
+  test('the manifest declares the page of every shortcut and widget', () {
     // In a release, Flutter ignores a link that no intent filter declares.
     // Debug builds follow every link, so they do not show the mistake.
     const main = 'android/app/src/main';
@@ -18,7 +18,17 @@ void main() {
         m[1],
     };
 
-    expect(links, isNotEmpty);
+    // What a tap on a widget opens.
+    final widgets = File(
+      'packages/ascend_native/android/src/main/kotlin/app/ascend/bridge/'
+      'Widgets.kt',
+    ).readAsStringSync();
+    links.addAll([
+      for (final m in RegExp(r'Uri\.parse\("([^"]+)"').allMatches(widgets))
+        Uri.parse(m[1]!),
+    ]);
+
+    expect(links, hasLength(greaterThan(4)));
     expect({for (final link in links) link.path}, declared);
     for (final link in links) {
       expect(

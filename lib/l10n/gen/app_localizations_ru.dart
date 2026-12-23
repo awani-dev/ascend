@@ -349,9 +349,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get missedAlarm => 'Пропущенный будильник';
 
   @override
-  String get openToUpdate => 'Откройте Ascend, чтобы обновить время';
-
-  @override
   String get save => 'Сохранить';
 
   @override
@@ -1795,4 +1792,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hoursLeft => 'осталось часов';
+
+  @override
+  String get widgetNextHint => 'Следующий намаз, его время и сколько осталось.';
+
+  @override
+  String get widgetDay => 'Намазы сегодня';
+
+  @override
+  String get widgetDayHint => 'Время пяти намазов, следующий выделен.';
+
+  @override
+  String get timesNeedUpdate => 'Время нужно обновить';
+
+  @override
+  String get tapToOpen => 'Нажмите, чтобы открыть Ascend';
+
+  @override
+  String get chooseCity => 'Выберите свой город';
 }

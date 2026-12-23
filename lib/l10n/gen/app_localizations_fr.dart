@@ -348,9 +348,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get missedAlarm => 'Alarme manquée';
 
   @override
-  String get openToUpdate => 'Ouvrez Ascend pour actualiser les heures';
-
-  @override
   String get save => 'Enregistrer';
 
   @override
@@ -1787,4 +1784,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hoursLeft => 'heures restantes';
+
+  @override
+  String get widgetNextHint =>
+      'La prochaine prière, son heure et le temps restant.';
+
+  @override
+  String get widgetDay => 'Prières du jour';
+
+  @override
+  String get widgetDayHint =>
+      'Les heures des cinq prières, la prochaine étant mise en évidence.';
+
+  @override
+  String get timesNeedUpdate => 'Heures à actualiser';
+
+  @override
+  String get tapToOpen => 'Touchez pour ouvrir Ascend';
+
+  @override
+  String get chooseCity => 'Choisissez votre ville';
 }

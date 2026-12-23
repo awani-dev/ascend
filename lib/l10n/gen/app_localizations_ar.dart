@@ -355,9 +355,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get missedAlarm => 'منبّه فائت';
 
   @override
-  String get openToUpdate => 'افتح Ascend لتحديث الأوقات';
-
-  @override
   String get save => 'حفظ';
 
   @override
@@ -1797,4 +1794,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hoursLeft => 'الوقت المتبقي بالساعات';
+
+  @override
+  String get widgetNextHint => 'الصلاة التالية ووقتها وكم بقي عليها.';
+
+  @override
+  String get widgetDay => 'صلوات اليوم';
+
+  @override
+  String get widgetDayHint => 'أوقات الصلوات الخمس مع تمييز الصلاة التالية.';
+
+  @override
+  String get timesNeedUpdate => 'الأوقات بحاجة إلى تحديث';
+
+  @override
+  String get tapToOpen => 'اضغط لفتح Ascend';
+
+  @override
+  String get chooseCity => 'اختر مدينتك';
 }

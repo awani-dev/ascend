@@ -126,7 +126,7 @@ class NotificationViews(private val context: Context, private val plan: NativePl
                 context.packageName,
                 if (sideBySide) R.layout.ascend_cell else R.layout.ascend_line,
             )
-            cell.setImageViewResource(R.id.ascend_cell_icon, drawableOf(entry.prayerId))
+            cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
             cell.setTextViewText(R.id.ascend_cell_name, entry.name)
             cell.setTextViewText(R.id.ascend_cell_time, entry.timeText)
             if (entry === next) {
@@ -150,18 +150,9 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         val prayer = now?.next?.takeIf { style?.icon == NativeNotificationIcon.PRAYER }
         return when {
             moon != null -> IconCompat.createWithBitmap(moon)
-            prayer != null -> IconCompat.createWithResource(context, drawableOf(prayer.prayerId))
+            prayer != null -> IconCompat.createWithResource(context, momentIcon(prayer.prayerId))
             else -> IconCompat.createWithResource(context, R.drawable.ascend_ic_notification)
         }
-    }
-
-    private fun drawableOf(prayerId: String) = when (prayerId) {
-        "fajr" -> R.drawable.ascend_time_fajr
-        "sunrise" -> R.drawable.ascend_time_sunrise
-        "dhuhr" -> R.drawable.ascend_time_dhuhr
-        "asr" -> R.drawable.ascend_time_asr
-        "maghrib" -> R.drawable.ascend_time_maghrib
-        else -> R.drawable.ascend_time_isha
     }
 
     /**

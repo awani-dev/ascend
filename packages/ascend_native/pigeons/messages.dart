@@ -128,7 +128,9 @@ class NativeStrings {
     required this.shake,
     required this.solve,
     required this.missedAlarm,
-    required this.openApp,
+    required this.chooseCity,
+    required this.needsUpdate,
+    required this.tapToOpen,
     required this.iftar,
     required this.channelReminders,
     required this.channelSilent,
@@ -143,7 +145,9 @@ class NativeStrings {
   String shake;
   String solve;
   String missedAlarm;
-  String openApp;
+  String chooseCity;
+  String needsUpdate;
+  String tapToOpen;
   String iftar;
   String channelReminders;
   String channelSilent;
@@ -154,9 +158,25 @@ class NativeStrings {
 
 enum NativeNotificationIcon { moon, prayer, arch }
 
-enum NativeWidgetTheme { dark, light, accent }
+enum NativeWidgetKind { next, day }
 
-/// How the notifications and the home screen widget look. Sizes are in
+enum NativeWidgetTheme { system, dark, light, accent }
+
+/// The colours of a widget, as ARGB.
+class NativePalette {
+  NativePalette({
+    required this.background,
+    required this.text,
+    required this.accent,
+    required this.muted,
+  });
+  int background;
+  int text;
+  int accent;
+  int muted;
+}
+
+/// How the notifications and the home screen widgets look. Sizes are in
 /// sp, colours are ARGB. Android only.
 class NativeStyle {
   NativeStyle({
@@ -173,10 +193,8 @@ class NativeStyle {
     required this.showPlace,
     required this.showSunrise,
     required this.widgetTheme,
-    required this.widgetBackground,
-    required this.widgetText,
-    required this.widgetAccent,
-    required this.widgetMuted,
+    required this.widgetInLight,
+    required this.widgetInDark,
     required this.widgetOpacity,
     required this.widgetTextSize,
     required this.widgetShowCountdown,
@@ -215,10 +233,11 @@ class NativeStyle {
   bool showPlace;
   bool showSunrise;
   NativeWidgetTheme widgetTheme;
-  int widgetBackground;
-  int widgetText;
-  int widgetAccent;
-  int widgetMuted;
+
+  /// While the phone is in light and in dark mode. The same twice, unless the
+  /// widget follows the phone.
+  NativePalette widgetInLight;
+  NativePalette widgetInDark;
 
   /// Background opacity, 0 to 100.
   int widgetOpacity;
@@ -392,7 +411,7 @@ abstract class AscendHostApi {
   void showStatusBar(bool visible);
 
   /// Android: asks the launcher to add the widget. False when it cannot.
-  bool requestPinWidget();
+  bool requestPinWidget(NativeWidgetKind kind);
 
   /// Compass headings while something listens.
   @asyncCallback

@@ -94,7 +94,6 @@
   "shakeToDismiss": "Agita el teléfono para descartar",
   "solveToDismiss": "Resuelve esto para descartar",
   "missedAlarm": "Alarma perdida",
-  "openToUpdate": "Abre Ascend para actualizar los horarios",
   "save": "Guardar",
   "cancel": "Cancelar",
   "choose": "Elegir",
@@ -510,5 +509,11 @@
   "topicWeather": "Tiempo y luna nueva",
   "unsaveAthkar": "Quitar de guardados",
   "minutesLeft": "minutos restantes",
-  "hoursLeft": "horas restantes"
+  "hoursLeft": "horas restantes",
+  "widgetNextHint": "La próxima oración, su hora y cuánto falta.",
+  "widgetDay": "Oraciones de hoy",
+  "widgetDayHint": "Las cinco oraciones, con la próxima destacada.",
+  "timesNeedUpdate": "Hay que actualizar los horarios",
+  "tapToOpen": "Toca para abrir Ascend",
+  "chooseCity": "Elige tu ciudad"
 }

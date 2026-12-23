@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">اگلی نماز</string>
+    <string name="ascend_widget_next_hint">اگلی نماز، اس کا وقت اور کتنا وقت باقی ہے۔</string>
+    <string name="ascend_widget_day">آج کی نمازیں</string>
+    <string name="ascend_widget_day_hint">پانچوں نمازوں کے اوقات، اگلی نماز نمایاں۔</string>
+    <string name="ascend_widget_choose_city">اپنا شہر منتخب کریں</string>
+    <string name="ascend_widget_tap">Ascend کھولنے کے لیے تھپتھپائیں</string>
+</resources>

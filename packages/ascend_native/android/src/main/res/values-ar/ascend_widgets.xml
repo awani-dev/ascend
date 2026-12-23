@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">الصلاة التالية</string>
+    <string name="ascend_widget_next_hint">الصلاة التالية ووقتها وكم بقي عليها.</string>
+    <string name="ascend_widget_day">صلوات اليوم</string>
+    <string name="ascend_widget_day_hint">أوقات الصلوات الخمس مع تمييز الصلاة التالية.</string>
+    <string name="ascend_widget_choose_city">اختر مدينتك</string>
+    <string name="ascend_widget_tap">اضغط لفتح Ascend</string>
+</resources>

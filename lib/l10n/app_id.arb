@@ -94,7 +94,6 @@
   "shakeToDismiss": "Goyangkan ponsel untuk mematikan",
   "solveToDismiss": "Selesaikan ini untuk mematikan",
   "missedAlarm": "Alarm terlewat",
-  "openToUpdate": "Buka Ascend untuk memperbarui waktu",
   "save": "Simpan",
   "cancel": "Batal",
   "choose": "Pilih",
@@ -510,5 +509,11 @@
   "topicWeather": "Cuaca dan hilal",
   "unsaveAthkar": "Hapus dari tersimpan",
   "minutesLeft": "menit lagi",
-  "hoursLeft": "jam lagi"
+  "hoursLeft": "jam lagi",
+  "widgetNextHint": "Salat berikutnya, waktunya, dan sisa waktunya.",
+  "widgetDay": "Salat hari ini",
+  "widgetDayHint": "Lima waktu salat, yang berikutnya ditandai.",
+  "timesNeedUpdate": "Waktu perlu diperbarui",
+  "tapToOpen": "Ketuk untuk membuka Ascend",
+  "chooseCity": "Pilih kota Anda"
 }

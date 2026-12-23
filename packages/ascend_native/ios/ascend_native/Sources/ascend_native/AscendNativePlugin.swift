@@ -108,7 +108,7 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     func showStatusBar(visible: Bool) throws {}
 
     /// iOS lets only the user add widgets.
-    func requestPinWidget() throws -> Bool { false }
+    func requestPinWidget(kind: NativeWidgetKind) throws -> Bool { false }
 
     /// iOS corrects headings to true north itself.
     func magneticField(latitude: Double, longitude: Double) throws -> NativeMagneticField? { nil }

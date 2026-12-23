@@ -94,7 +94,6 @@
   "shakeToDismiss": "बंद करने के लिए फ़ोन हिलाएँ",
   "solveToDismiss": "बंद करने के लिए इसे हल करें",
   "missedAlarm": "छूटा हुआ अलार्म",
-  "openToUpdate": "समय अपडेट करने के लिए Ascend खोलें",
   "save": "सेव करें",
   "cancel": "रद्द करें",
   "choose": "चुनें",
@@ -510,5 +509,11 @@
   "topicWeather": "मौसम और नया चाँद",
   "unsaveAthkar": "सेव से हटाएँ",
   "minutesLeft": "मिनट बाकी",
-  "hoursLeft": "घंटे बाकी"
+  "hoursLeft": "घंटे बाकी",
+  "widgetNextHint": "अगली नमाज़, उसका समय और कितना समय बाकी है।",
+  "widgetDay": "आज की नमाज़ें",
+  "widgetDayHint": "पाँचों नमाज़ों का समय, अगली नमाज़ अलग से दिखती है।",
+  "timesNeedUpdate": "समय अपडेट करना होगा",
+  "tapToOpen": "Ascend खोलने के लिए टैप करें",
+  "chooseCity": "अपना शहर चुनें"
 }

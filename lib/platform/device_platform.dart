@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/platform/native_vibration.dart';
 import 'package:ascend_native/ascend_native.dart' as native;
@@ -71,8 +72,8 @@ abstract interface class DevicePlatform {
   /// Null where the system has no model of the Earth's field.
   Future<MagneticField?> magneticField(GeoPoint at);
 
-  /// Asks the launcher to add the widget. False when it cannot.
-  Future<bool> addWidget();
+  /// Asks the launcher to add a widget. False when it cannot.
+  Future<bool> addWidget(HomeWidget widget);
   Future<void> registerBackground(int callbackHandle);
   Future<void> backgroundFinished({required bool success});
 }
@@ -203,7 +204,11 @@ final class NativeDevicePlatform implements DevicePlatform {
   }
 
   @override
-  Future<bool> addWidget() => _host.requestPinWidget();
+  Future<bool> addWidget(HomeWidget widget) =>
+      _host.requestPinWidget(switch (widget) {
+        HomeWidget.next => native.NativeWidgetKind.next,
+        HomeWidget.day => native.NativeWidgetKind.day,
+      });
 
   @override
   Future<void> registerBackground(int callbackHandle) =>

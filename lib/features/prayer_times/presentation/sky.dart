@@ -218,7 +218,7 @@ void paintMoon(
   }
   path.close();
   canvas.drawPath(path, Paint()..color = lit);
-  if (radius < 18) return;
+  if (radius < 12) return;
   // Large enough to show its face: soft grey seas, seen upside down from the
   // south.
   canvas

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">अगली नमाज़</string>
+    <string name="ascend_widget_next_hint">अगली नमाज़, उसका समय और कितना समय बाकी है।</string>
+    <string name="ascend_widget_day">आज की नमाज़ें</string>
+    <string name="ascend_widget_day_hint">पाँचों नमाज़ों का समय, अगली नमाज़ अलग से दिखती है।</string>
+    <string name="ascend_widget_choose_city">अपना शहर चुनें</string>
+    <string name="ascend_widget_tap">Ascend खोलने के लिए टैप करें</string>
+</resources>

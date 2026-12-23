@@ -341,9 +341,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get missedAlarm => 'چھوٹا ہوا الارم';
 
   @override
-  String get openToUpdate => 'اوقات اپ ڈیٹ کرنے کے لیے Ascend کھولیں';
-
-  @override
   String get save => 'محفوظ کریں';
 
   @override
@@ -1766,4 +1763,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get hoursLeft => 'گھنٹے باقی';
+
+  @override
+  String get widgetNextHint => 'اگلی نماز، اس کا وقت اور کتنا وقت باقی ہے۔';
+
+  @override
+  String get widgetDay => 'آج کی نمازیں';
+
+  @override
+  String get widgetDayHint => 'پانچوں نمازوں کے اوقات، اگلی نماز نمایاں۔';
+
+  @override
+  String get timesNeedUpdate => 'اوقات کو اپ ڈیٹ کرنا ہے';
+
+  @override
+  String get tapToOpen => 'Ascend کھولنے کے لیے تھپتھپائیں';
+
+  @override
+  String get chooseCity => 'اپنا شہر منتخب کریں';
 }

@@ -569,6 +569,15 @@ void main() {
       ..go('/section/widget');
     await tester.settle();
     expect(find.text('Algiers'), findsOneWidget);
+    // The other widget: the whole day, with the date and city on one line.
+    await tester.tap(find.text('Today’s prayers'));
+    await tester.settle();
+    expect(find.textContaining('AH · Algiers'), findsOneWidget);
+    expect(find.text('Isha'), findsOneWidget);
+    expect(find.text('All prayer times'), findsNothing);
+    await tester.tap(find.text('Next prayer'));
+    await tester.settle();
+    expect(find.text('Isha'), findsNothing);
     await tester.ensureVisible(find.text('City'));
     await tester.tap(find.text('City'));
     await tester.settle();

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Nächstes Gebet</string>
+    <string name="ascend_widget_next_hint">Das nächste Gebet, seine Zeit und wie lange es noch dauert.</string>
+    <string name="ascend_widget_day">Gebete heute</string>
+    <string name="ascend_widget_day_hint">Alle fünf Gebetszeiten, die nächste hervorgehoben.</string>
+    <string name="ascend_widget_choose_city">Wähle deine Stadt</string>
+    <string name="ascend_widget_tap">Tippen, um Ascend zu öffnen</string>
+</resources>

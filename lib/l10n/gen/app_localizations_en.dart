@@ -343,9 +343,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missedAlarm => 'Missed alarm';
 
   @override
-  String get openToUpdate => 'Open Ascend to update times';
-
-  @override
   String get save => 'Save';
 
   @override
@@ -1772,4 +1769,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hoursLeft => 'hours left';
+
+  @override
+  String get widgetNextHint =>
+      'The next prayer, its time and how long is left.';
+
+  @override
+  String get widgetDay => 'Today’s prayers';
+
+  @override
+  String get widgetDayHint =>
+      'All five prayer times, with the next one marked.';
+
+  @override
+  String get timesNeedUpdate => 'Times need an update';
+
+  @override
+  String get tapToOpen => 'Tap to open Ascend';
+
+  @override
+  String get chooseCity => 'Choose your city';
 }

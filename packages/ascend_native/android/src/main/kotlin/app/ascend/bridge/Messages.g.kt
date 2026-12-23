@@ -633,10 +633,24 @@ enum class NativeNotificationIcon(val raw: Int) {
   }
 }
 
+enum class NativeWidgetKind(val raw: Int) {
+  NEXT(0),
+  DAY(1);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): NativeWidgetKind? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 enum class NativeWidgetTheme(val raw: Int) {
-  DARK(0),
-  LIGHT(1),
-  ACCENT(2);
+  SYSTEM(0),
+  DARK(1),
+  LIGHT(2),
+  ACCENT(3);
 
   companion object {
     private val pigeonValues = values()
@@ -932,7 +946,9 @@ data class NativeStrings (
   val shake: String,
   val solve: String,
   val missedAlarm: String,
-  val openApp: String,
+  val chooseCity: String,
+  val needsUpdate: String,
+  val tapToOpen: String,
   val iftar: String,
   val channelReminders: String,
   val channelSilent: String,
@@ -950,14 +966,16 @@ data class NativeStrings (
       val shake = pigeonVar_list[4] as String
       val solve = pigeonVar_list[5] as String
       val missedAlarm = pigeonVar_list[6] as String
-      val openApp = pigeonVar_list[7] as String
-      val iftar = pigeonVar_list[8] as String
-      val channelReminders = pigeonVar_list[9] as String
-      val channelSilent = pigeonVar_list[10] as String
-      val channelAdhan = pigeonVar_list[11] as String
-      val channelAlarms = pigeonVar_list[12] as String
-      val channelPersistent = pigeonVar_list[13] as String
-      return NativeStrings(next, snooze, dismiss, stop, shake, solve, missedAlarm, openApp, iftar, channelReminders, channelSilent, channelAdhan, channelAlarms, channelPersistent)
+      val chooseCity = pigeonVar_list[7] as String
+      val needsUpdate = pigeonVar_list[8] as String
+      val tapToOpen = pigeonVar_list[9] as String
+      val iftar = pigeonVar_list[10] as String
+      val channelReminders = pigeonVar_list[11] as String
+      val channelSilent = pigeonVar_list[12] as String
+      val channelAdhan = pigeonVar_list[13] as String
+      val channelAlarms = pigeonVar_list[14] as String
+      val channelPersistent = pigeonVar_list[15] as String
+      return NativeStrings(next, snooze, dismiss, stop, shake, solve, missedAlarm, chooseCity, needsUpdate, tapToOpen, iftar, channelReminders, channelSilent, channelAdhan, channelAlarms, channelPersistent)
     }
   }
   fun toList(): List<Any?> {
@@ -969,7 +987,9 @@ data class NativeStrings (
       shake,
       solve,
       missedAlarm,
-      openApp,
+      chooseCity,
+      needsUpdate,
+      tapToOpen,
       iftar,
       channelReminders,
       channelSilent,
@@ -986,7 +1006,7 @@ data class NativeStrings (
       return true
     }
     val other = other as NativeStrings
-    return MessagesPigeonUtils.deepEquals(this.next, other.next) && MessagesPigeonUtils.deepEquals(this.snooze, other.snooze) && MessagesPigeonUtils.deepEquals(this.dismiss, other.dismiss) && MessagesPigeonUtils.deepEquals(this.stop, other.stop) && MessagesPigeonUtils.deepEquals(this.shake, other.shake) && MessagesPigeonUtils.deepEquals(this.solve, other.solve) && MessagesPigeonUtils.deepEquals(this.missedAlarm, other.missedAlarm) && MessagesPigeonUtils.deepEquals(this.openApp, other.openApp) && MessagesPigeonUtils.deepEquals(this.iftar, other.iftar) && MessagesPigeonUtils.deepEquals(this.channelReminders, other.channelReminders) && MessagesPigeonUtils.deepEquals(this.channelSilent, other.channelSilent) && MessagesPigeonUtils.deepEquals(this.channelAdhan, other.channelAdhan) && MessagesPigeonUtils.deepEquals(this.channelAlarms, other.channelAlarms) && MessagesPigeonUtils.deepEquals(this.channelPersistent, other.channelPersistent)
+    return MessagesPigeonUtils.deepEquals(this.next, other.next) && MessagesPigeonUtils.deepEquals(this.snooze, other.snooze) && MessagesPigeonUtils.deepEquals(this.dismiss, other.dismiss) && MessagesPigeonUtils.deepEquals(this.stop, other.stop) && MessagesPigeonUtils.deepEquals(this.shake, other.shake) && MessagesPigeonUtils.deepEquals(this.solve, other.solve) && MessagesPigeonUtils.deepEquals(this.missedAlarm, other.missedAlarm) && MessagesPigeonUtils.deepEquals(this.chooseCity, other.chooseCity) && MessagesPigeonUtils.deepEquals(this.needsUpdate, other.needsUpdate) && MessagesPigeonUtils.deepEquals(this.tapToOpen, other.tapToOpen) && MessagesPigeonUtils.deepEquals(this.iftar, other.iftar) && MessagesPigeonUtils.deepEquals(this.channelReminders, other.channelReminders) && MessagesPigeonUtils.deepEquals(this.channelSilent, other.channelSilent) && MessagesPigeonUtils.deepEquals(this.channelAdhan, other.channelAdhan) && MessagesPigeonUtils.deepEquals(this.channelAlarms, other.channelAlarms) && MessagesPigeonUtils.deepEquals(this.channelPersistent, other.channelPersistent)
   }
 
   override fun hashCode(): Int {
@@ -998,7 +1018,9 @@ data class NativeStrings (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.shake)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.solve)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.missedAlarm)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.openApp)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.chooseCity)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.needsUpdate)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.tapToOpen)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.iftar)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.channelReminders)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.channelSilent)
@@ -1008,12 +1030,65 @@ data class NativeStrings (
     return result
   }
   override fun toString(): String {
-    return "NativeStrings(next=$next, snooze=$snooze, dismiss=$dismiss, stop=$stop, shake=$shake, solve=$solve, missedAlarm=$missedAlarm, openApp=$openApp, iftar=$iftar, channelReminders=$channelReminders, channelSilent=$channelSilent, channelAdhan=$channelAdhan, channelAlarms=$channelAlarms, channelPersistent=$channelPersistent)"
+    return "NativeStrings(next=$next, snooze=$snooze, dismiss=$dismiss, stop=$stop, shake=$shake, solve=$solve, missedAlarm=$missedAlarm, chooseCity=$chooseCity, needsUpdate=$needsUpdate, tapToOpen=$tapToOpen, iftar=$iftar, channelReminders=$channelReminders, channelSilent=$channelSilent, channelAdhan=$channelAdhan, channelAlarms=$channelAlarms, channelPersistent=$channelPersistent)"
   }
 }
 
 /**
- * How the notifications and the home screen widget look. Sizes are in
+ * The colours of a widget, as ARGB.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class NativePalette (
+  val background: Long,
+  val text: Long,
+  val accent: Long,
+  val muted: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): NativePalette {
+      val background = pigeonVar_list[0] as Long
+      val text = pigeonVar_list[1] as Long
+      val accent = pigeonVar_list[2] as Long
+      val muted = pigeonVar_list[3] as Long
+      return NativePalette(background, text, accent, muted)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      background,
+      text,
+      accent,
+      muted,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as NativePalette
+    return MessagesPigeonUtils.deepEquals(this.background, other.background) && MessagesPigeonUtils.deepEquals(this.text, other.text) && MessagesPigeonUtils.deepEquals(this.accent, other.accent) && MessagesPigeonUtils.deepEquals(this.muted, other.muted)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.background)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.text)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.accent)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.muted)
+    return result
+  }
+  override fun toString(): String {
+    return "NativePalette(background=$background, text=$text, accent=$accent, muted=$muted)"
+  }
+}
+
+/**
+ * How the notifications and the home screen widgets look. Sizes are in
  * sp, colours are ARGB. Android only.
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -1039,10 +1114,12 @@ data class NativeStyle (
   val showPlace: Boolean,
   val showSunrise: Boolean,
   val widgetTheme: NativeWidgetTheme,
-  val widgetBackground: Long,
-  val widgetText: Long,
-  val widgetAccent: Long,
-  val widgetMuted: Long,
+  /**
+   * While the phone is in light and in dark mode. The same twice, unless the
+   * widget follows the phone.
+   */
+  val widgetInLight: NativePalette,
+  val widgetInDark: NativePalette,
   /** Background opacity, 0 to 100. */
   val widgetOpacity: Long,
   val widgetTextSize: Long,
@@ -1074,21 +1151,19 @@ data class NativeStyle (
       val showPlace = pigeonVar_list[11] as Boolean
       val showSunrise = pigeonVar_list[12] as Boolean
       val widgetTheme = pigeonVar_list[13] as NativeWidgetTheme
-      val widgetBackground = pigeonVar_list[14] as Long
-      val widgetText = pigeonVar_list[15] as Long
-      val widgetAccent = pigeonVar_list[16] as Long
-      val widgetMuted = pigeonVar_list[17] as Long
-      val widgetOpacity = pigeonVar_list[18] as Long
-      val widgetTextSize = pigeonVar_list[19] as Long
-      val widgetShowCountdown = pigeonVar_list[20] as Boolean
-      val widgetShowHijri = pigeonVar_list[21] as Boolean
-      val widgetShowPlace = pigeonVar_list[22] as Boolean
-      val widgetShowPrayers = pigeonVar_list[23] as Boolean
-      val reminderCountdown = pigeonVar_list[24] as Boolean
-      val reminderPopUp = pigeonVar_list[25] as Boolean
-      val reminderOnLockScreen = pigeonVar_list[26] as Boolean
-      val reminderMinutes = pigeonVar_list[27] as Long
-      return NativeStyle(color, colorFromWallpaper, accentLight, accentDark, icon, isSouthern, usesWallpaper, showCountdown, showFasting, showMoon, showHijri, showPlace, showSunrise, widgetTheme, widgetBackground, widgetText, widgetAccent, widgetMuted, widgetOpacity, widgetTextSize, widgetShowCountdown, widgetShowHijri, widgetShowPlace, widgetShowPrayers, reminderCountdown, reminderPopUp, reminderOnLockScreen, reminderMinutes)
+      val widgetInLight = pigeonVar_list[14] as NativePalette
+      val widgetInDark = pigeonVar_list[15] as NativePalette
+      val widgetOpacity = pigeonVar_list[16] as Long
+      val widgetTextSize = pigeonVar_list[17] as Long
+      val widgetShowCountdown = pigeonVar_list[18] as Boolean
+      val widgetShowHijri = pigeonVar_list[19] as Boolean
+      val widgetShowPlace = pigeonVar_list[20] as Boolean
+      val widgetShowPrayers = pigeonVar_list[21] as Boolean
+      val reminderCountdown = pigeonVar_list[22] as Boolean
+      val reminderPopUp = pigeonVar_list[23] as Boolean
+      val reminderOnLockScreen = pigeonVar_list[24] as Boolean
+      val reminderMinutes = pigeonVar_list[25] as Long
+      return NativeStyle(color, colorFromWallpaper, accentLight, accentDark, icon, isSouthern, usesWallpaper, showCountdown, showFasting, showMoon, showHijri, showPlace, showSunrise, widgetTheme, widgetInLight, widgetInDark, widgetOpacity, widgetTextSize, widgetShowCountdown, widgetShowHijri, widgetShowPlace, widgetShowPrayers, reminderCountdown, reminderPopUp, reminderOnLockScreen, reminderMinutes)
     }
   }
   fun toList(): List<Any?> {
@@ -1107,10 +1182,8 @@ data class NativeStyle (
       showPlace,
       showSunrise,
       widgetTheme,
-      widgetBackground,
-      widgetText,
-      widgetAccent,
-      widgetMuted,
+      widgetInLight,
+      widgetInDark,
       widgetOpacity,
       widgetTextSize,
       widgetShowCountdown,
@@ -1131,7 +1204,7 @@ data class NativeStyle (
       return true
     }
     val other = other as NativeStyle
-    return MessagesPigeonUtils.deepEquals(this.color, other.color) && MessagesPigeonUtils.deepEquals(this.colorFromWallpaper, other.colorFromWallpaper) && MessagesPigeonUtils.deepEquals(this.accentLight, other.accentLight) && MessagesPigeonUtils.deepEquals(this.accentDark, other.accentDark) && MessagesPigeonUtils.deepEquals(this.icon, other.icon) && MessagesPigeonUtils.deepEquals(this.isSouthern, other.isSouthern) && MessagesPigeonUtils.deepEquals(this.usesWallpaper, other.usesWallpaper) && MessagesPigeonUtils.deepEquals(this.showCountdown, other.showCountdown) && MessagesPigeonUtils.deepEquals(this.showFasting, other.showFasting) && MessagesPigeonUtils.deepEquals(this.showMoon, other.showMoon) && MessagesPigeonUtils.deepEquals(this.showHijri, other.showHijri) && MessagesPigeonUtils.deepEquals(this.showPlace, other.showPlace) && MessagesPigeonUtils.deepEquals(this.showSunrise, other.showSunrise) && MessagesPigeonUtils.deepEquals(this.widgetTheme, other.widgetTheme) && MessagesPigeonUtils.deepEquals(this.widgetBackground, other.widgetBackground) && MessagesPigeonUtils.deepEquals(this.widgetText, other.widgetText) && MessagesPigeonUtils.deepEquals(this.widgetAccent, other.widgetAccent) && MessagesPigeonUtils.deepEquals(this.widgetMuted, other.widgetMuted) && MessagesPigeonUtils.deepEquals(this.widgetOpacity, other.widgetOpacity) && MessagesPigeonUtils.deepEquals(this.widgetTextSize, other.widgetTextSize) && MessagesPigeonUtils.deepEquals(this.widgetShowCountdown, other.widgetShowCountdown) && MessagesPigeonUtils.deepEquals(this.widgetShowHijri, other.widgetShowHijri) && MessagesPigeonUtils.deepEquals(this.widgetShowPlace, other.widgetShowPlace) && MessagesPigeonUtils.deepEquals(this.widgetShowPrayers, other.widgetShowPrayers) && MessagesPigeonUtils.deepEquals(this.reminderCountdown, other.reminderCountdown) && MessagesPigeonUtils.deepEquals(this.reminderPopUp, other.reminderPopUp) && MessagesPigeonUtils.deepEquals(this.reminderOnLockScreen, other.reminderOnLockScreen) && MessagesPigeonUtils.deepEquals(this.reminderMinutes, other.reminderMinutes)
+    return MessagesPigeonUtils.deepEquals(this.color, other.color) && MessagesPigeonUtils.deepEquals(this.colorFromWallpaper, other.colorFromWallpaper) && MessagesPigeonUtils.deepEquals(this.accentLight, other.accentLight) && MessagesPigeonUtils.deepEquals(this.accentDark, other.accentDark) && MessagesPigeonUtils.deepEquals(this.icon, other.icon) && MessagesPigeonUtils.deepEquals(this.isSouthern, other.isSouthern) && MessagesPigeonUtils.deepEquals(this.usesWallpaper, other.usesWallpaper) && MessagesPigeonUtils.deepEquals(this.showCountdown, other.showCountdown) && MessagesPigeonUtils.deepEquals(this.showFasting, other.showFasting) && MessagesPigeonUtils.deepEquals(this.showMoon, other.showMoon) && MessagesPigeonUtils.deepEquals(this.showHijri, other.showHijri) && MessagesPigeonUtils.deepEquals(this.showPlace, other.showPlace) && MessagesPigeonUtils.deepEquals(this.showSunrise, other.showSunrise) && MessagesPigeonUtils.deepEquals(this.widgetTheme, other.widgetTheme) && MessagesPigeonUtils.deepEquals(this.widgetInLight, other.widgetInLight) && MessagesPigeonUtils.deepEquals(this.widgetInDark, other.widgetInDark) && MessagesPigeonUtils.deepEquals(this.widgetOpacity, other.widgetOpacity) && MessagesPigeonUtils.deepEquals(this.widgetTextSize, other.widgetTextSize) && MessagesPigeonUtils.deepEquals(this.widgetShowCountdown, other.widgetShowCountdown) && MessagesPigeonUtils.deepEquals(this.widgetShowHijri, other.widgetShowHijri) && MessagesPigeonUtils.deepEquals(this.widgetShowPlace, other.widgetShowPlace) && MessagesPigeonUtils.deepEquals(this.widgetShowPrayers, other.widgetShowPrayers) && MessagesPigeonUtils.deepEquals(this.reminderCountdown, other.reminderCountdown) && MessagesPigeonUtils.deepEquals(this.reminderPopUp, other.reminderPopUp) && MessagesPigeonUtils.deepEquals(this.reminderOnLockScreen, other.reminderOnLockScreen) && MessagesPigeonUtils.deepEquals(this.reminderMinutes, other.reminderMinutes)
   }
 
   override fun hashCode(): Int {
@@ -1150,10 +1223,8 @@ data class NativeStyle (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.showPlace)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.showSunrise)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetTheme)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetBackground)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetText)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetAccent)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetMuted)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetInLight)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetInDark)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetOpacity)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetTextSize)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetShowCountdown)
@@ -1167,7 +1238,7 @@ data class NativeStyle (
     return result
   }
   override fun toString(): String {
-    return "NativeStyle(color=$color, colorFromWallpaper=$colorFromWallpaper, accentLight=$accentLight, accentDark=$accentDark, icon=$icon, isSouthern=$isSouthern, usesWallpaper=$usesWallpaper, showCountdown=$showCountdown, showFasting=$showFasting, showMoon=$showMoon, showHijri=$showHijri, showPlace=$showPlace, showSunrise=$showSunrise, widgetTheme=$widgetTheme, widgetBackground=$widgetBackground, widgetText=$widgetText, widgetAccent=$widgetAccent, widgetMuted=$widgetMuted, widgetOpacity=$widgetOpacity, widgetTextSize=$widgetTextSize, widgetShowCountdown=$widgetShowCountdown, widgetShowHijri=$widgetShowHijri, widgetShowPlace=$widgetShowPlace, widgetShowPrayers=$widgetShowPrayers, reminderCountdown=$reminderCountdown, reminderPopUp=$reminderPopUp, reminderOnLockScreen=$reminderOnLockScreen, reminderMinutes=$reminderMinutes)"
+    return "NativeStyle(color=$color, colorFromWallpaper=$colorFromWallpaper, accentLight=$accentLight, accentDark=$accentDark, icon=$icon, isSouthern=$isSouthern, usesWallpaper=$usesWallpaper, showCountdown=$showCountdown, showFasting=$showFasting, showMoon=$showMoon, showHijri=$showHijri, showPlace=$showPlace, showSunrise=$showSunrise, widgetTheme=$widgetTheme, widgetInLight=$widgetInLight, widgetInDark=$widgetInDark, widgetOpacity=$widgetOpacity, widgetTextSize=$widgetTextSize, widgetShowCountdown=$widgetShowCountdown, widgetShowHijri=$widgetShowHijri, widgetShowPlace=$widgetShowPlace, widgetShowPrayers=$widgetShowPrayers, reminderCountdown=$reminderCountdown, reminderPopUp=$reminderPopUp, reminderOnLockScreen=$reminderOnLockScreen, reminderMinutes=$reminderMinutes)"
   }
 }
 
@@ -1596,75 +1667,85 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
       }
       136.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeWidgetTheme.ofRaw(it.toInt())
+          NativeWidgetKind.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeCalibration.ofRaw(it.toInt())
+          NativeWidgetTheme.ofRaw(it.toInt())
         }
       }
       138.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          NativeReminder.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          NativeCalibration.ofRaw(it.toInt())
         }
       }
       139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeAlarm.fromList(it)
+          NativeReminder.fromList(it)
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeTimelineEntry.fromList(it)
+          NativeAlarm.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHijriLabel.fromList(it)
+          NativeTimelineEntry.fromList(it)
         }
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStrings.fromList(it)
+          NativeHijriLabel.fromList(it)
         }
       }
       143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStyle.fromList(it)
+          NativeStrings.fromList(it)
         }
       }
       144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeFast.fromList(it)
+          NativePalette.fromList(it)
         }
       }
       145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSilence.fromList(it)
+          NativeStyle.fromList(it)
         }
       }
       146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePlan.fromList(it)
+          NativeFast.fromList(it)
         }
       }
       147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStatus.fromList(it)
+          NativeSilence.fromList(it)
         }
       }
       148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePending.fromList(it)
+          NativePlan.fromList(it)
         }
       }
       149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHeading.fromList(it)
+          NativeStatus.fromList(it)
         }
       }
       150.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativePending.fromList(it)
+        }
+      }
+      151.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeHeading.fromList(it)
+        }
+      }
+      152.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMagneticField.fromList(it)
         }
@@ -1702,64 +1783,72 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeWidgetTheme -> {
+      is NativeWidgetKind -> {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeCalibration -> {
+      is NativeWidgetTheme -> {
         stream.write(137)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeReminder -> {
+      is NativeCalibration -> {
         stream.write(138)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is NativeAlarm -> {
+      is NativeReminder -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is NativeTimelineEntry -> {
+      is NativeAlarm -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is NativeHijriLabel -> {
+      is NativeTimelineEntry -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is NativeStrings -> {
+      is NativeHijriLabel -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is NativeStyle -> {
+      is NativeStrings -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is NativeFast -> {
+      is NativePalette -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is NativeSilence -> {
+      is NativeStyle -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is NativePlan -> {
+      is NativeFast -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is NativeStatus -> {
+      is NativeSilence -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is NativePending -> {
+      is NativePlan -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is NativeHeading -> {
+      is NativeStatus -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is NativeMagneticField -> {
+      is NativePending -> {
         stream.write(150)
+        writeValue(stream, value.toList())
+      }
+      is NativeHeading -> {
+        stream.write(151)
+        writeValue(stream, value.toList())
+      }
+      is NativeMagneticField -> {
+        stream.write(152)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1797,7 +1886,7 @@ interface AscendHostApi {
   /** Android only: Flutter's own calls are ignored since Android 16. */
   fun showStatusBar(visible: Boolean)
   /** Android: asks the launcher to add the widget. False when it cannot. */
-  fun requestPinWidget(): Boolean
+  fun requestPinWidget(kind: NativeWidgetKind): Boolean
   /** Compass headings while something listens. */
   fun headings(sink: MessagesPigeonEventSink<NativeHeading>): AutoCloseable?
   /** The Earth's magnetic field now. Null where the system has no model of it. */
@@ -2101,9 +2190,11 @@ interface AscendHostApi {
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.requestPinWidget$separatedMessageChannelSuffix", codec)
         if (api != null) {
-          channel.setMessageHandler { _, reply ->
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val kindArg = args[0] as NativeWidgetKind
             val wrapped: List<Any?> = try {
-              listOf(api.requestPinWidget())
+              listOf(api.requestPinWidget(kindArg))
             } catch (exception: Throwable) {
               MessagesPigeonUtils.wrapError(exception)
             }

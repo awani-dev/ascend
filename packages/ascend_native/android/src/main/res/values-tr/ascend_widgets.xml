@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Sıradaki namaz</string>
+    <string name="ascend_widget_next_hint">Sıradaki namaz, vakti ve kalan süre.</string>
+    <string name="ascend_widget_day">Bugünün namazları</string>
+    <string name="ascend_widget_day_hint">Beş vaktin saatleri, sıradaki vurgulanır.</string>
+    <string name="ascend_widget_choose_city">Şehrinizi seçin</string>
+    <string name="ascend_widget_tap">Ascend’i açmak için dokunun</string>
+</resources>

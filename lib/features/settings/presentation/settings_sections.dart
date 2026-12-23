@@ -3,7 +3,7 @@ import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/fasting/presentation/fasting_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/do_not_disturb_view.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
-import 'package:ascend/features/notifications/presentation/surface_settings.dart';
+import 'package:ascend/features/notifications/presentation/widget_settings_view.dart';
 import 'package:ascend/features/settings/presentation/alarm_defaults_view.dart';
 import 'package:ascend/features/settings/presentation/appearance_view.dart';
 import 'package:ascend/features/settings/presentation/athkar_settings_view.dart';

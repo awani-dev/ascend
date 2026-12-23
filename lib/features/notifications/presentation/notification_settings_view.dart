@@ -6,7 +6,7 @@ import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
-import 'package:ascend/features/notifications/presentation/surface_settings.dart';
+import 'package:ascend/features/notifications/presentation/notification_previews.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';

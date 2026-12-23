@@ -343,9 +343,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get missedAlarm => 'Verpasster Wecker';
 
   @override
-  String get openToUpdate => 'Ascend öffnen, um die Zeiten zu aktualisieren';
-
-  @override
   String get save => 'Speichern';
 
   @override
@@ -1778,4 +1775,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hoursLeft => 'Stunden übrig';
+
+  @override
+  String get widgetNextHint =>
+      'Das nächste Gebet, seine Zeit und wie lange es noch dauert.';
+
+  @override
+  String get widgetDay => 'Gebete heute';
+
+  @override
+  String get widgetDayHint =>
+      'Alle fünf Gebetszeiten, die nächste hervorgehoben.';
+
+  @override
+  String get timesNeedUpdate => 'Zeiten müssen aktualisiert werden';
+
+  @override
+  String get tapToOpen => 'Tippen, um Ascend zu öffnen';
+
+  @override
+  String get chooseCity => 'Wähle deine Stadt';
 }

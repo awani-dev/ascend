@@ -38,6 +38,7 @@ Regenerating files:
 | `dart run tool/build_assets.dart` | The Quran, city and athkar databases. See [tool/sources/README.md](tool/sources/README.md) |
 | `dart run tool/build_tones.dart` | Notification tones |
 | `flutter gen-l10n` | The texts in `lib/l10n/gen`, after changing an `.arb` file |
+| `dart run tool/build_widget_texts.dart` | The texts of the phone's widget pickers, after changing them in an `.arb` file |
 | `powershell -File tool/build_icons.ps1` | App icons, on Windows |
 | `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
 
@@ -53,7 +54,7 @@ Regenerating files:
                   lib/platform
                        │ Pigeon
             packages/ascend_native
-              ├─ Kotlin: AlarmManager, foreground services, widget, receivers
+              ├─ Kotlin: AlarmManager, foreground services, widgets, receivers
               └─ Swift:  UserNotifications, AlarmKit, ActivityKit, BGTaskScheduler
 
  app opened ─┐
@@ -120,7 +121,7 @@ The app project, `Info.plist` and app entitlements are configured. The widget ex
 1. Open `ios/Runner.xcworkspace`. Select the Runner target, then **Signing & Capabilities**, and choose your team. If `app.ascend` is taken, change the bundle ID.
 2. Check that these capabilities are present, and add any that are missing: **App Groups** with `group.app.ascend.shared`, **Time Sensitive Notifications**, and **Background Modes** with *Background fetch*.
 3. **File > New > Target > Widget Extension.** Name it `AscendWidget`, tick *Include Live Activity*, and do not embed a configuration intent. Set its minimum deployment to iOS 16.2.
-4. Delete the Swift files Xcode generated for the target. Add `ios/AscendWidget/AscendWidget.swift` to the target instead.
+4. Delete the Swift files Xcode generated for the target. Add `ios/AscendWidget/AscendWidget.swift` and `ios/AscendWidget/Localizable.xcstrings` to the target instead. The second has the widgets' names in 13 languages.
 5. In the target's build settings, set *Code Signing Entitlements* to `AscendWidget/AscendWidget.entitlements` and *Info.plist File* to `AscendWidget/Info.plist`.
 6. Add the **App Groups** capability to `AscendWidget` with the same group.
 7. In the Runner target's **Build Phases**, move *Embed Foundation Extensions* above *Thin Binary*. This avoids a build cycle error.
@@ -171,7 +172,10 @@ On both platforms:
 - [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
 - [ ] Android: turn off **Pop up on screen** and tap **Try a notification**. It arrives in the panel without appearing over the app.
 - [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a usual day, the suhoor reminder arrives before Fajr.
-- [ ] Android: add the widget from settings, then change its background, opacity, text size and contents. The widget matches the preview, also when small.
+- [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
+- [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
+- [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
+- [ ] Watch the sky on home at different times of day. The clouds drift smoothly, words stay easy to read, and scrolling does not stutter.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
 - [ ] Drag the sun along its arc. The sky and time follow, and return on letting go. The page still scrolls from there.
 - [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
@@ -193,7 +197,7 @@ On both platforms:
 - [ ] iOS: check the default, dark and tinted icons.
 - [ ] Android: swipe the countdown away. It returns.
 - [ ] Android: try each dismiss challenge, and snooze.
-- [ ] iOS: the Live Activity and each widget count down correctly.
+- [ ] iOS: the Live Activity and each widget count down correctly: small, medium, large, and the three on the Lock Screen. Also try the tinted and clear styles. A tap opens the prayer times.
 - [ ] iOS: leave the app closed for two days. Reminders continue.
 - [ ] Choose pure black on an OLED screen. The background pixels are off.
 - [ ] Android 12 and later: dynamic colour follows the wallpaper.

@@ -144,7 +144,9 @@ final class NativeReminderScheduler implements ReminderScheduler {
         shake: l10n.shakeToDismiss,
         solve: l10n.solveToDismiss,
         missedAlarm: l10n.missedAlarm,
-        openApp: l10n.openToUpdate,
+        chooseCity: l10n.chooseCity,
+        needsUpdate: l10n.timesNeedUpdate,
+        tapToOpen: l10n.tapToOpen,
         iftar: l10n.iftar,
         channelReminders: l10n.channelReminders,
         channelSilent: l10n.channelSilent,
@@ -167,7 +169,16 @@ final class NativeReminderScheduler implements ReminderScheduler {
     final notifications = settings.notifications;
     final widget = settings.widget;
     final appearance = settings.appearance;
-    final palette = SurfacePalette.of(widget.theme, appearance);
+    NativePalette palette(Brightness phone) {
+      final colors = SurfacePalette.of(widget.theme, appearance, phone: phone);
+      return NativePalette(
+        background: colors.background.toARGB32(),
+        text: colors.text.toARGB32(),
+        accent: colors.accent.toARGB32(),
+        muted: colors.muted.toARGB32(),
+      );
+    }
+
     int accent(Brightness brightness) => notificationAccent(
       notifications.color,
       brightness,
@@ -198,14 +209,13 @@ final class NativeReminderScheduler implements ReminderScheduler {
       showPlace: notifications.persistent.showPlace,
       showSunrise: notifications.persistent.showSunrise,
       widgetTheme: switch (widget.theme) {
+        WidgetTheme.system => NativeWidgetTheme.system,
         WidgetTheme.dark => NativeWidgetTheme.dark,
         WidgetTheme.light => NativeWidgetTheme.light,
         WidgetTheme.accent => NativeWidgetTheme.accent,
       },
-      widgetBackground: palette.background.toARGB32(),
-      widgetText: palette.text.toARGB32(),
-      widgetAccent: palette.accent.toARGB32(),
-      widgetMuted: palette.muted.toARGB32(),
+      widgetInLight: palette(Brightness.light),
+      widgetInDark: palette(Brightness.dark),
       widgetOpacity: widget.opacity,
       widgetTextSize: widget.textSize,
       widgetShowCountdown: widget.showCountdown,

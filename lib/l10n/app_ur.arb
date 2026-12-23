@@ -94,7 +94,6 @@
   "shakeToDismiss": "بند کرنے کے لیے فون ہلائیں",
   "solveToDismiss": "بند کرنے کے لیے یہ حل کریں",
   "missedAlarm": "چھوٹا ہوا الارم",
-  "openToUpdate": "اوقات اپ ڈیٹ کرنے کے لیے Ascend کھولیں",
   "save": "محفوظ کریں",
   "cancel": "منسوخ کریں",
   "choose": "منتخب کریں",
@@ -510,5 +509,11 @@
   "topicWeather": "موسم اور نیا چاند",
   "unsaveAthkar": "محفوظ سے ہٹائیں",
   "minutesLeft": "منٹ باقی",
-  "hoursLeft": "گھنٹے باقی"
+  "hoursLeft": "گھنٹے باقی",
+  "widgetNextHint": "اگلی نماز، اس کا وقت اور کتنا وقت باقی ہے۔",
+  "widgetDay": "آج کی نمازیں",
+  "widgetDayHint": "پانچوں نمازوں کے اوقات، اگلی نماز نمایاں۔",
+  "timesNeedUpdate": "اوقات کو اپ ڈیٹ کرنا ہے",
+  "tapToOpen": "Ascend کھولنے کے لیے تھپتھپائیں",
+  "chooseCity": "اپنا شہر منتخب کریں"
 }

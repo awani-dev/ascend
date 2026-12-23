@@ -94,7 +94,6 @@
   "shakeToDismiss": "Secouez le téléphone pour arrêter",
   "solveToDismiss": "Résolvez l’addition pour arrêter",
   "missedAlarm": "Alarme manquée",
-  "openToUpdate": "Ouvrez Ascend pour actualiser les heures",
   "save": "Enregistrer",
   "cancel": "Annuler",
   "choose": "Choisir",
@@ -518,5 +517,11 @@
   "topicWeather": "Météo et nouvelle lune",
   "unsaveAthkar": "Retirer des enregistrés",
   "minutesLeft": "minutes restantes",
-  "hoursLeft": "heures restantes"
+  "hoursLeft": "heures restantes",
+  "widgetNextHint": "La prochaine prière, son heure et le temps restant.",
+  "widgetDay": "Prières du jour",
+  "widgetDayHint": "Les heures des cinq prières, la prochaine étant mise en évidence.",
+  "timesNeedUpdate": "Heures à actualiser",
+  "tapToOpen": "Touchez pour ouvrir Ascend",
+  "chooseCity": "Choisissez votre ville"
 }

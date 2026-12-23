@@ -344,9 +344,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get missedAlarm => 'Alarma perdida';
 
   @override
-  String get openToUpdate => 'Abre Ascend para actualizar los horarios';
-
-  @override
   String get save => 'Guardar';
 
   @override
@@ -1778,4 +1775,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hoursLeft => 'horas restantes';
+
+  @override
+  String get widgetNextHint => 'La próxima oración, su hora y cuánto falta.';
+
+  @override
+  String get widgetDay => 'Oraciones de hoy';
+
+  @override
+  String get widgetDayHint => 'Las cinco oraciones, con la próxima destacada.';
+
+  @override
+  String get timesNeedUpdate => 'Hay que actualizar los horarios';
+
+  @override
+  String get tapToOpen => 'Toca para abrir Ascend';
+
+  @override
+  String get chooseCity => 'Elige tu ciudad';
 }

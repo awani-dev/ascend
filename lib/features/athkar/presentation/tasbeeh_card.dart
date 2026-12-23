@@ -57,6 +57,7 @@ class TasbeehCard extends ConsumerWidget {
                         ),
                         Wrap(
                           spacing: 10,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(
                               l10n.tasbeeh,

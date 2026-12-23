@@ -108,7 +108,6 @@
   "shakeToDismiss": "Shake the phone to dismiss",
   "solveToDismiss": "Solve this to dismiss",
   "missedAlarm": "Missed alarm",
-  "openToUpdate": "Open Ascend to update times",
   "save": "Save",
   "cancel": "Cancel",
   "choose": "Choose",
@@ -560,5 +559,11 @@
   "topicWeather": "Weather and new moon",
   "unsaveAthkar": "Remove from saved",
   "minutesLeft": "minutes left",
-  "hoursLeft": "hours left"
+  "hoursLeft": "hours left",
+  "widgetNextHint": "The next prayer, its time and how long is left.",
+  "widgetDay": "Today’s prayers",
+  "widgetDayHint": "All five prayer times, with the next one marked.",
+  "timesNeedUpdate": "Times need an update",
+  "tapToOpen": "Tap to open Ascend",
+  "chooseCity": "Choose your city"
 }

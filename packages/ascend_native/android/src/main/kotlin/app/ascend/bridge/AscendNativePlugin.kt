@@ -3,7 +3,6 @@ package app.ascend.bridge
 import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
-import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -59,6 +58,7 @@ class AscendNativePlugin :
         PlanStore(context).save(plan)
         TriggerScheduler(context).registerAll()
         Surfaces.refresh(context)
+        Widgets.publishPreviews(context, plan)
     }
 
     override fun pendingTriggers(): List<NativePending> = TriggerScheduler(context).pending()
@@ -243,15 +243,13 @@ class AscendNativePlugin :
         controller.hide(WindowInsetsCompat.Type.statusBars())
     }
 
-    override fun requestPinWidget(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
-        val manager = AppWidgetManager.getInstance(context) ?: return false
-        return manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(
-            ComponentName(context, PrayerWidgetProvider::class.java),
-            null,
-            null,
-        )
-    }
+    override fun requestPinWidget(kind: NativeWidgetKind): Boolean = Widgets.pin(
+        context,
+        when (kind) {
+            NativeWidgetKind.NEXT -> WidgetKind.NEXT
+            NativeWidgetKind.DAY -> WidgetKind.DAY
+        },
+    )
 
     override fun headings(sink: MessagesPigeonEventSink<NativeHeading>): AutoCloseable? {
         val compass = Compass(context) { sink.success(it) }

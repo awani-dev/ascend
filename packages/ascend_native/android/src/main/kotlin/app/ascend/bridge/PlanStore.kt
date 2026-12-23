@@ -42,6 +42,11 @@ class PlanStore(context: Context) {
         get() = prefs.getStringSet("registered", emptySet()).orEmpty().toSet()
         set(value) = prefs.edit().putStringSet("registered", value).apply()
 
+    /** What the pictures in the widget picker were last drawn from. */
+    var previewLook: String?
+        get() = prefs.getString("previewLook", null)
+        set(value) = prefs.edit().putString("previewLook", value).apply()
+
     var snoozes: List<Snooze>
         get() {
             val array = JSONArray(prefs.getString("snoozes", "[]"))
@@ -182,8 +187,8 @@ class PlanStore(context: Context) {
             .put("accentLight", s.accentLight).put("accentDark", s.accentDark)
             .put("hijri", s.showHijri).put("place", s.showPlace).put("sunrise", s.showSunrise)
             .put("wTheme", s.widgetTheme.name).put("wWallpaper", s.usesWallpaper)
-            .put("wBackground", s.widgetBackground).put("wText", s.widgetText)
-            .put("wAccent", s.widgetAccent).put("wMuted", s.widgetMuted)
+            .put("wLight", encodePalette(s.widgetInLight))
+            .put("wDark", encodePalette(s.widgetInDark))
             .put("wOpacity", s.widgetOpacity).put("wSize", s.widgetTextSize)
             .put("wCountdown", s.widgetShowCountdown).put("wHijri", s.widgetShowHijri)
             .put("wPlace", s.widgetShowPlace).put("wPrayers", s.widgetShowPrayers)
@@ -207,10 +212,8 @@ class PlanStore(context: Context) {
             showSunrise = o.optBoolean("sunrise", true),
             widgetTheme = NativeWidgetTheme.entries
                 .firstOrNull { it.name == o.optString("wTheme") } ?: NativeWidgetTheme.DARK,
-            widgetBackground = o.optLong("wBackground", 0xFF0B0F0E),
-            widgetText = o.optLong("wText", 0xFFFFFFFF),
-            widgetAccent = o.optLong("wAccent", 0xFF9FD8C8),
-            widgetMuted = o.optLong("wMuted", 0xFFB8C4BF),
+            widgetInLight = decodePalette(o.optJSONObject("wLight") ?: JSONObject()),
+            widgetInDark = decodePalette(o.optJSONObject("wDark") ?: JSONObject()),
             widgetOpacity = o.optLong("wOpacity", 95),
             widgetTextSize = o.optLong("wSize", 16),
             widgetShowCountdown = o.optBoolean("wCountdown", true),
@@ -223,10 +226,22 @@ class PlanStore(context: Context) {
             reminderMinutes = o.optLong("rMinutes", 0),
         )
 
+        private fun encodePalette(p: NativePalette) = JSONObject()
+            .put("background", p.background).put("text", p.text)
+            .put("accent", p.accent).put("muted", p.muted)
+
+        private fun decodePalette(o: JSONObject) = NativePalette(
+            background = o.optLong("background", 0xFF0B0F0E),
+            text = o.optLong("text", 0xFFFFFFFF),
+            accent = o.optLong("accent", 0xFF9FD8C8),
+            muted = o.optLong("muted", 0xFFB8C4BF),
+        )
+
         private fun encodeStrings(s: NativeStrings) = JSONObject()
             .put("next", s.next).put("snooze", s.snooze).put("dismiss", s.dismiss)
             .put("stop", s.stop).put("shake", s.shake).put("solve", s.solve)
-            .put("missed", s.missedAlarm).put("open", s.openApp)
+            .put("missed", s.missedAlarm).put("city", s.chooseCity)
+            .put("update", s.needsUpdate).put("tap", s.tapToOpen)
             .put("chReminders", s.channelReminders).put("chSilent", s.channelSilent)
             .put("chAdhan", s.channelAdhan).put("chAlarms", s.channelAlarms)
             .put("chPersistent", s.channelPersistent).put("iftar", s.iftar)
@@ -239,7 +254,10 @@ class PlanStore(context: Context) {
             shake = o.getString("shake"),
             solve = o.getString("solve"),
             missedAlarm = o.getString("missed"),
-            openApp = o.getString("open"),
+            // Missing in plans stored before an update.
+            chooseCity = o.optString("city", "Choose your city"),
+            needsUpdate = o.optString("update", "Times need an update"),
+            tapToOpen = o.optString("tap", "Tap to open Ascend"),
             channelReminders = o.getString("chReminders"),
             channelSilent = o.getString("chSilent"),
             channelAdhan = o.getString("chAdhan"),

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">Próxima oración</string>
+    <string name="ascend_widget_next_hint">La próxima oración, su hora y cuánto falta.</string>
+    <string name="ascend_widget_day">Oraciones de hoy</string>
+    <string name="ascend_widget_day_hint">Las cinco oraciones, con la próxima destacada.</string>
+    <string name="ascend_widget_choose_city">Elige tu ciudad</string>
+    <string name="ascend_widget_tap">Toca para abrir Ascend</string>
+</resources>

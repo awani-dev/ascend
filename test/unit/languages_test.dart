@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../tool/build_widget_texts.dart' as widget_texts;
 import '../support/fakes.dart';
 
 Map<String, String> _strings(AppLanguage language) {
@@ -125,6 +126,18 @@ void main() {
       final labels = File('android/app/src/main/res/$folder/strings.xml')
           .readAsStringSync();
       expect('<string '.allMatches(labels), hasLength(4), reason: folder);
+    }
+  });
+
+  test('widget pickers show the translations of the app', () {
+    final files = widget_texts.widgetTexts();
+    expect(files, hasLength(AppLanguage.values.length + 1));
+    for (final MapEntry(key: path, value: text) in files.entries) {
+      expect(
+        File(path).readAsStringSync(),
+        text,
+        reason: 'Run dart run tool/build_widget_texts.dart for $path',
+      );
     }
   });
 }

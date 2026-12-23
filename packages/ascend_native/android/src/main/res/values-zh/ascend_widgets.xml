@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ascend_widget_next">下一次礼拜</string>
+    <string name="ascend_widget_next_hint">下一次礼拜、时间和剩余时间。</string>
+    <string name="ascend_widget_day">今日礼拜</string>
+    <string name="ascend_widget_day_hint">五次礼拜的时间，并标出下一次。</string>
+    <string name="ascend_widget_choose_city">选择您的城市</string>
+    <string name="ascend_widget_tap">点按以打开 Ascend</string>
+</resources>

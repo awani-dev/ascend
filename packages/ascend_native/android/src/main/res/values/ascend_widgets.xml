@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/build_widget_texts.dart. -->
+<resources>
+    <string name="ascend_widget_next">Next prayer</string>
+    <string name="ascend_widget_next_hint">The next prayer, its time and how long is left.</string>
+    <string name="ascend_widget_day">Today’s prayers</string>
+    <string name="ascend_widget_day_hint">All five prayer times, with the next one marked.</string>
+    <string name="ascend_widget_choose_city">Choose your city</string>
+    <string name="ascend_widget_tap">Tap to open Ascend</string>
+</resources>

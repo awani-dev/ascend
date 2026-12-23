@@ -340,9 +340,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get missedAlarm => 'Alarm terlewat';
 
   @override
-  String get openToUpdate => 'Buka Ascend untuk memperbarui waktu';
-
-  @override
   String get save => 'Simpan';
 
   @override
@@ -1767,4 +1764,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hoursLeft => 'jam lagi';
+
+  @override
+  String get widgetNextHint => 'Salat berikutnya, waktunya, dan sisa waktunya.';
+
+  @override
+  String get widgetDay => 'Salat hari ini';
+
+  @override
+  String get widgetDayHint => 'Lima waktu salat, yang berikutnya ditandai.';
+
+  @override
+  String get timesNeedUpdate => 'Waktu perlu diperbarui';
+
+  @override
+  String get tapToOpen => 'Ketuk untuk membuka Ascend';
+
+  @override
+  String get chooseCity => 'Pilih kota Anda';
 }

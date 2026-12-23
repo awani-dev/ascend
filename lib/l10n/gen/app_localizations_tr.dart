@@ -341,9 +341,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get missedAlarm => 'Kaçırılan alarm';
 
   @override
-  String get openToUpdate => 'Vakitleri güncellemek için Ascend’i açın';
-
-  @override
   String get save => 'Kaydet';
 
   @override
@@ -1767,4 +1764,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hoursLeft => 'saat kaldı';
+
+  @override
+  String get widgetNextHint => 'Sıradaki namaz, vakti ve kalan süre.';
+
+  @override
+  String get widgetDay => 'Bugünün namazları';
+
+  @override
+  String get widgetDayHint => 'Beş vaktin saatleri, sıradaki vurgulanır.';
+
+  @override
+  String get timesNeedUpdate => 'Vakitler güncellenmeli';
+
+  @override
+  String get tapToOpen => 'Ascend’i açmak için dokunun';
+
+  @override
+  String get chooseCity => 'Şehrinizi seçin';
 }

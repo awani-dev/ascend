@@ -94,7 +94,6 @@
   "shakeToDismiss": "هزّ الهاتف لإيقاف المنبّه",
   "solveToDismiss": "حلّ العملية لإيقاف المنبّه",
   "missedAlarm": "منبّه فائت",
-  "openToUpdate": "افتح Ascend لتحديث الأوقات",
   "save": "حفظ",
   "cancel": "إلغاء",
   "choose": "اختيار",
@@ -518,5 +517,11 @@
   "topicWeather": "الطقس والهلال",
   "unsaveAthkar": "إزالة من المحفوظة",
   "minutesLeft": "الوقت المتبقي بالدقائق",
-  "hoursLeft": "الوقت المتبقي بالساعات"
+  "hoursLeft": "الوقت المتبقي بالساعات",
+  "widgetNextHint": "الصلاة التالية ووقتها وكم بقي عليها.",
+  "widgetDay": "صلوات اليوم",
+  "widgetDayHint": "أوقات الصلوات الخمس مع تمييز الصلاة التالية.",
+  "timesNeedUpdate": "الأوقات بحاجة إلى تحديث",
+  "tapToOpen": "اضغط لفتح Ascend",
+  "chooseCity": "اختر مدينتك"
 }
