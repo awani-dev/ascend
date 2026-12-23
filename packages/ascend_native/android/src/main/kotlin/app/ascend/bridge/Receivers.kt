@@ -41,6 +41,7 @@ class TriggerReceiver : BroadcastReceiver() {
 class SystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in HANDLED) return
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) AppIcons(context).repair()
         TriggerScheduler(context).registerAll()
         Surfaces.refresh(context)
         // Localized times and the rolling window need Dart to re-plan.

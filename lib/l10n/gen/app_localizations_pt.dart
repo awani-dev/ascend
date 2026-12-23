@@ -944,6 +944,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get iconWhite => 'Branco';
 
   @override
+  String get iconBlack => 'Preto';
+
+  @override
+  String get iconEmerald => 'Esmeralda';
+
+  @override
+  String get iconDome => 'Cúpula';
+
+  @override
+  String get iconCrescent => 'Lua crescente';
+
+  @override
+  String get iconGateway => 'Portal';
+
+  @override
+  String get iconStar => 'Estrela';
+
+  @override
   String get appIconHint =>
       'A tela inicial pode levar um momento para mostrar o novo ícone.';
 

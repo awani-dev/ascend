@@ -208,7 +208,7 @@ final class FakeDevice implements DevicePlatform {
   Future<bool> canVibrate() async => true;
   @override
   Future<void> stopPreview() async {}
-  AppIcon? icon = AppIcon.graphite;
+  AppIcon? icon = AppIcon.values.first;
   @override
   Future<AppIcon?> appIcon() async => icon;
   @override

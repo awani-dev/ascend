@@ -1755,6 +1755,42 @@ abstract class AppLocalizations {
   /// **'White'**
   String get iconWhite;
 
+  /// No description provided for @iconBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get iconBlack;
+
+  /// No description provided for @iconEmerald.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald'**
+  String get iconEmerald;
+
+  /// No description provided for @iconDome.
+  ///
+  /// In en, this message translates to:
+  /// **'Dome'**
+  String get iconDome;
+
+  /// No description provided for @iconCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Crescent'**
+  String get iconCrescent;
+
+  /// No description provided for @iconGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway'**
+  String get iconGateway;
+
+  /// No description provided for @iconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get iconStar;
+
   /// No description provided for @appIconHint.
   ///
   /// In en, this message translates to:

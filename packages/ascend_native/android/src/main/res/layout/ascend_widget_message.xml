@@ -11,7 +11,7 @@
         android:layout_height="28dp"
         android:layout_marginBottom="6dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/ascend_ic_notification" />
+        android:src="@drawable/ascend_ic_symbol_dome" />
 
     <TextView
         android:id="@+id/ascend_name"

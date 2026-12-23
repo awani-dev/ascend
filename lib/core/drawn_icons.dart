@@ -10,7 +10,6 @@ enum Glyph {
   hands,
   alarm,
   gear,
-  app,
   dawn,
   sunrise,
   morningSun,
@@ -156,17 +155,6 @@ class _GlyphPainter extends CustomPainter {
             ..translate(-12, -20)
             ..drawPath(_hand, line);
         });
-      case Glyph.app:
-        // The app icon: the sun rising below a peak.
-        canvas
-          ..drawPath(
-            Path()
-              ..moveTo(3.9, 19.6)
-              ..lineTo(12, 5)
-              ..lineTo(20.1, 19.6),
-            line,
-          )
-          ..drawCircle(const Offset(12, 18.2), 2.4, Paint()..color = color);
       case Glyph.dawn:
         _halfSun(canvas, line);
         _rays(canvas, line, const Offset(12, 17), 8, const [-150, -90, -30]);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Ascend, gateway, white</title>
+<rect id="background" width="1024" height="1024" fill="#FFFFFF"/>
+<g id="foreground">
+<path id="main" fill="none" stroke="#14213D" stroke-width="88" stroke-linecap="round" stroke-linejoin="round" d="M 276 744 L 276 528 C 276 404 384 320 512 252 C 640 320 748 404 748 528 L 748 744"/>
+<path id="accent" fill="#2563EB" fill-rule="evenodd" d="M 404 788 L 404 568 C 404 496 456 448 512 412 C 568 448 620 496 620 568 L 620 788 Z"/>
+</g>
+</svg>

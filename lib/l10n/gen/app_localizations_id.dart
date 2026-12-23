@@ -936,6 +936,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get iconWhite => 'Putih';
 
   @override
+  String get iconBlack => 'Hitam';
+
+  @override
+  String get iconEmerald => 'Zamrud';
+
+  @override
+  String get iconDome => 'Kubah';
+
+  @override
+  String get iconCrescent => 'Bulan sabit';
+
+  @override
+  String get iconGateway => 'Gerbang';
+
+  @override
+  String get iconStar => 'Bintang';
+
+  @override
   String get appIconHint =>
       'Layar utama mungkin perlu waktu sebentar untuk menampilkan ikon baru.';
 

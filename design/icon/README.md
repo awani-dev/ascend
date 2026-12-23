@@ -1,16 +1,25 @@
 # The Ascend icon
 
-A peak that is also the letter A, with the sun rising below it.
+Four shapes, each in six colours. The user picks both in Settings, Appearance. The default is the dome in graphite.
 
-| Icon | Background | Peak | Sun |
+| Shape | Meaning |
+|---|---|
+| Dome (default) | The dome of a mosque above the horizon |
+| Crescent | The moon holding the sun: night and day, which set the times of prayer |
+| Gateway | A mihrab arch with a lit doorway |
+| Star | The eight-pointed star of the Quran pages, with an arch cut out |
+
+| Colour | Background | Symbol | Accent |
 |---|---|---|---|
-| Graphite (default) | `#16181D` | `#FFFFFF` | `#FFFFFF` |
+| Graphite (default) | `#16181D` | `#FFFFFF` | `#7FB0FF` |
+| Black | `#000000` | `#FFFFFF` | `#FFFFFF` |
 | Cobalt | `#1D4ED8` | `#FFFFFF` | `#BFD4FF` |
 | Navy | `#14213D` | `#FFFFFF` | `#7FB0FF` |
+| Emerald | `#065F46` | `#FFFFFF` | `#A7F3D0` |
 | White | `#FFFFFF` | `#14213D` | `#2563EB` |
 
-- **Clear space:** keep at least the width of the sun free on every side of the symbol.
-- **Smallest size:** 24 px. In notifications, use the version with thinner lines.
-- **Do not** stretch, rotate or outline it, change its colours, or add shadows or rounded corners. The systems and stores add their own.
-- **Files:** each folder has the master, its three layers (for Apple's Icon Composer), and the images for the App Store and Google Play.
-- **Changes:** edit and run `tool/build_icons.ps1`, which makes every file here and in the Android and iOS projects.
+- **Clear space:** keep at least a tenth of the icon's width free on every side of the symbol.
+- **Smallest size:** 24 px.
+- **Do not** stretch, rotate or outline it, mix the colours, or add shadows or rounded corners. The systems and stores add their own.
+- **Files:** each SVG here is a master, with the background and the symbol in separate groups. `store` has the default icon for the App Store and Google Play, and its layers for Apple's Icon Composer.
+- **Changes:** edit and run `tool/build_icons.ps1`, which makes every file here and in the Android and iOS projects. With `-Store star_cobalt` it makes the store files of another icon.

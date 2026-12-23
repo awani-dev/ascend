@@ -936,6 +936,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get iconWhite => 'Beyaz';
 
   @override
+  String get iconBlack => 'Siyah';
+
+  @override
+  String get iconEmerald => 'Zümrüt';
+
+  @override
+  String get iconDome => 'Kubbe';
+
+  @override
+  String get iconCrescent => 'Hilal';
+
+  @override
+  String get iconGateway => 'Kapı';
+
+  @override
+  String get iconStar => 'Yıldız';
+
+  @override
   String get appIconHint =>
       'Yeni simgenin ana ekranda görünmesi biraz sürebilir.';
 

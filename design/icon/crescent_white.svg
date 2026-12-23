@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Ascend, crescent, white</title>
+<rect id="background" width="1024" height="1024" fill="#FFFFFF"/>
+<g id="foreground">
+<path id="main" fill="#14213D" fill-rule="evenodd" d="M 560 226 C 441.3 203.6 320.9 255.6 255.8 357.4 C 190.7 459.2 194 590.3 264.1 688.6 C 334.2 787 457.1 832.9 574.5 804.6 C 691.9 776.3 780.4 679.5 798 560 C 750 663.6 634.7 718 524.2 689.1 C 413.7 660.3 339.8 556.5 348.6 442.6 C 357.4 328.8 446.4 237.5 560 226 Z"/>
+<path id="accent" fill="#2563EB" fill-rule="evenodd" d="M 764 372 C 764 425 721 468 668 468 C 615 468 572 425 572 372 C 572 319 615 276 668 276 C 721 276 764 319 764 372 Z"/>
+</g>
+</svg>

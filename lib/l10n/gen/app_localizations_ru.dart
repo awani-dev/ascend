@@ -949,6 +949,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get iconWhite => 'Белый';
 
   @override
+  String get iconBlack => 'Чёрный';
+
+  @override
+  String get iconEmerald => 'Изумрудный';
+
+  @override
+  String get iconDome => 'Купол';
+
+  @override
+  String get iconCrescent => 'Полумесяц';
+
+  @override
+  String get iconGateway => 'Арка';
+
+  @override
+  String get iconStar => 'Звезда';
+
+  @override
   String get appIconHint =>
       'Новый значок может появиться на главном экране не сразу.';
 

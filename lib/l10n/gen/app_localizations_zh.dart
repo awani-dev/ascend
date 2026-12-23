@@ -909,6 +909,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iconWhite => '白色';
 
   @override
+  String get iconBlack => '黑色';
+
+  @override
+  String get iconEmerald => '祖母绿';
+
+  @override
+  String get iconDome => '圆顶';
+
+  @override
+  String get iconCrescent => '新月';
+
+  @override
+  String get iconGateway => '拱门';
+
+  @override
+  String get iconStar => '星形';
+
+  @override
   String get appIconHint => '主屏幕可能需要片刻才能显示新图标。';
 
   @override

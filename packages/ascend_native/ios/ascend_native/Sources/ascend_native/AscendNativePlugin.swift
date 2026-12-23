@@ -100,20 +100,16 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
 
     func canVibrate() throws -> Bool { Haptics.supported }
 
-    /// Named as in the asset catalog of the app. The first is the default,
-    /// which iOS calls nil.
-    private static let icons = [
-        "graphite": nil, "cobalt": "AppIconCobalt", "navy": "AppIconNavy", "white": "AppIconWhite",
-    ] as [String: String?]
+    /// iOS calls the default nil, and the others as in the asset catalog.
+    private static let defaultIcon = "dome_graphite"
 
     func appIcon() throws -> String? {
         guard UIApplication.shared.supportsAlternateIcons else { return nil }
-        let current = UIApplication.shared.alternateIconName
-        return Self.icons.first { $0.value == current }?.key
+        return UIApplication.shared.alternateIconName ?? Self.defaultIcon
     }
 
     func setAppIcon(name: String, completion: @escaping (Result<Void, Error>) -> Void) {
-        guard let icon = Self.icons[name] else { return completion(.success(())) }
+        let icon = name == Self.defaultIcon ? nil : name
         UIApplication.shared.setAlternateIconName(icon) { error in
             DispatchQueue.main.async {
                 completion(error.map { .failure($0) } ?? .success(()))

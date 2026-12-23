@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inside the 66dp circle that every launcher shape keeps. Made by tool/build_icons.ps1. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:pathData="M 276 744 L 276 528 C 276 404 384 320 512 252 C 640 320 748 404 748 528 L 748 744"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="88" />
+        <path
+            android:fillColor="#A7F3D0"
+            android:fillType="evenOdd"
+            android:pathData="M 404 788 L 404 568 C 404 496 456 448 512 412 C 568 448 620 496 620 568 L 620 788 Z" />
+    </group>
+</vector>

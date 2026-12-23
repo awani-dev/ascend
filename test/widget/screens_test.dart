@@ -397,32 +397,37 @@ void main() {
     await tester.stop();
   });
 
-  testWidgets('the app icon is chosen in the appearance settings', (
-    tester,
-  ) async {
+  testWidgets('the app icon is chosen by shape and by colour', (tester) async {
     final a = app();
     await tester.start(a);
     GoRouter.of(tester.element(find.byType(NavigationBar)))
         .go('/section/appearance');
     await tester.settle();
     await tester.scrollUntilVisible(
-      find.text('Cobalt'),
+      find.byTooltip('Cobalt'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.text('Cobalt'));
+    await tester.ensureVisible(find.byTooltip('Cobalt'));
     await tester.settle();
-    bool isChosen(String name) => tester
-        .getSemantics(find.text(name))
-        .flagsCollection
-        .isSelected
-        .toBoolOrNull()!;
-    expect(isChosen('Graphite'), isTrue);
-    await tester.tap(find.text('Cobalt'));
+    bool isChosen(Finder choice) =>
+        tester.getSemantics(choice).flagsCollection.isSelected.toBoolOrNull()!;
+    expect(isChosen(find.text('Dome')), isTrue);
+    expect(isChosen(find.byTooltip('Graphite')), isTrue);
+    await tester.tap(find.byTooltip('Cobalt'));
     await tester.settle();
-    expect(a.device.icon, AppIcon.cobalt);
-    expect(isChosen('Cobalt'), isTrue);
-    expect(isChosen('Graphite'), isFalse);
+    await tester.ensureVisible(find.text('Star'));
+    await tester.settle();
+    await tester.tap(find.text('Star'));
+    await tester.settle();
+    expect(
+      a.device.icon,
+      const AppIcon(AppIconShape.star, AppIconColor.cobalt),
+    );
+    expect(isChosen(find.text('Star')), isTrue);
+    expect(isChosen(find.text('Dome')), isFalse);
+    expect(isChosen(find.byTooltip('Cobalt')), isTrue);
+    expect(isChosen(find.byTooltip('Graphite')), isFalse);
     await tester.stop();
   });
 

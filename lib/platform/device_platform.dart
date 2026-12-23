@@ -173,8 +173,7 @@ final class NativeDevicePlatform implements DevicePlatform {
   Future<void> stopPreview() => _host.stopPreview();
 
   @override
-  Future<AppIcon?> appIcon() async =>
-      AppIcon.values.asNameMap()[await _host.appIcon()];
+  Future<AppIcon?> appIcon() async => AppIcon.named(await _host.appIcon());
 
   @override
   Future<void> setAppIcon(AppIcon icon) => _host.setAppIcon(icon.name);

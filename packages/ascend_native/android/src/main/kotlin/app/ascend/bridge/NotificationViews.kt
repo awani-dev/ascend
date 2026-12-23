@@ -151,7 +151,7 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         return when {
             moon != null -> IconCompat.createWithBitmap(moon)
             prayer != null -> IconCompat.createWithResource(context, momentIcon(prayer.prayerId))
-            else -> IconCompat.createWithResource(context, R.drawable.ascend_ic_notification)
+            else -> IconCompat.createWithResource(context, AppIcons(context).symbol)
         }
     }
 

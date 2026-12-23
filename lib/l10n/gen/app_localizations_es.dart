@@ -943,6 +943,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get iconWhite => 'Blanco';
 
   @override
+  String get iconBlack => 'Negro';
+
+  @override
+  String get iconEmerald => 'Esmeralda';
+
+  @override
+  String get iconDome => 'Cúpula';
+
+  @override
+  String get iconCrescent => 'Luna creciente';
+
+  @override
+  String get iconGateway => 'Portal';
+
+  @override
+  String get iconStar => 'Estrella';
+
+  @override
   String get appIconHint =>
       'La pantalla de inicio puede tardar un momento en mostrar el nuevo icono.';
 

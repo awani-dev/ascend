@@ -7,77 +7,102 @@ import 'package:flutter_test/flutter_test.dart';
 String _hex(int color) =>
     '#${(color & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
-String _capital(String name) => name[0].toUpperCase() + name.substring(1);
-
-/// The icons are named in Dart, the Android manifest, Swift and the Xcode
+/// The icons are named and drawn in Dart, the Android project and the Xcode
 /// project. If one lags behind, an icon cannot be chosen.
 void main() {
-  final manifest = File('android/app/src/main/AndroidManifest.xml')
-      .readAsStringSync();
-  final aliases = {
-    for (final alias in RegExp(
-      '<activity-alias.*?</activity-alias>',
-      dotAll: true,
-    ).allMatches(manifest))
-      RegExp('app.ascend.icon" android:value="([a-z]+)"')
-              .firstMatch(alias[0]!)![1]!:
-          alias[0]!,
-  };
+  final names = [for (final icon in AppIcon.values) icon.name];
+  const res = 'android/app/src/main/res';
+
+  test('every shape comes in every colour, and the dome is the default', () {
+    expect(names, hasLength(24));
+    expect(names.toSet(), hasLength(24));
+    expect(names.first, 'dome_graphite');
+    expect(names.map(AppIcon.named), AppIcon.values);
+    expect(AppIcon.named('graphite'), isNull);
+    expect(AppIcon.named(null), isNull);
+  });
 
   test('Android has one entry in the launcher for each icon', () {
-    expect(aliases.keys, AppIcon.values.map((i) => i.name));
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    final aliases = {
+      for (final alias in RegExp(
+        '<activity-alias.*?</activity-alias>',
+        dotAll: true,
+      ).allMatches(manifest))
+        RegExp('app.ascend.icon" android:value="([a-z_]+)"')
+                .firstMatch(alias[0]!)![1]!:
+            alias[0]!,
+    };
+    expect(aliases.keys, names);
     for (final MapEntry(key: name, value: alias) in aliases.entries) {
-      final isDefault = name == AppIcon.graphite.name;
-      expect(alias, contains('android:enabled="$isDefault"'));
+      expect(alias, contains('android:enabled="${name == names.first}"'));
       expect(alias, contains('category.LAUNCHER'));
       expect(alias, contains('@xml/shortcuts'));
-      final icon = isDefault ? 'ic_launcher' : 'ic_launcher_$name';
-      expect(alias, contains('"@mipmap/$icon"'));
-      expect(
-        File('android/app/src/main/res/mipmap-anydpi-v26/$icon.xml')
-            .existsSync(),
-        isTrue,
-      );
+      expect(alias, contains('"@mipmap/ic_launcher_$name"'));
+      for (final file in [
+        'mipmap-anydpi-v26/ic_launcher_$name.xml',
+        'mipmap-xxhdpi/ic_launcher_$name.png',
+        'drawable/ic_launcher_${name}_foreground.xml',
+      ]) {
+        expect(File('$res/$file').existsSync(), isTrue, reason: file);
+      }
     }
-    // The activity must not be a second entry, and the name of the first
+    // The activity must not be one more entry, and the name of the first
     // alias keeps its place on the home screen after an update.
-    expect('category.LAUNCHER'.allMatches(manifest), hasLength(4));
-    expect(aliases['graphite'], contains('android:name=".MainActivity"'));
+    expect('category.LAUNCHER'.allMatches(manifest), hasLength(24));
+    expect(aliases[names.first], contains('android:name=".MainActivity"'));
   });
 
   test('iOS has every icon', () {
-    final swift = File(
+    final plugin = File(
       'packages/ascend_native/ios/ascend_native/Sources/ascend_native/'
       'AscendNativePlugin.swift',
     ).readAsStringSync();
-    final project = File('ios/Runner.xcodeproj/project.pbxproj')
-        .readAsStringSync();
-    for (final icon in AppIcon.values) {
-      final isDefault = icon == AppIcon.graphite;
-      final set = isDefault ? 'AppIcon' : 'AppIcon${_capital(icon.name)}';
-      expect(
-        swift,
-        contains('"${icon.name}": ${isDefault ? 'nil' : '"$set"'}'),
-      );
-      expect(project, contains(set));
-      for (final style in ['light', 'dark', 'tinted']) {
+    expect(plugin, contains('defaultIcon = "${names.first}"'));
+    final alternates = RegExp('ALTERNATE_APPICON_NAMES = "(.*?)"').allMatches(
+      File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(),
+    );
+    expect(alternates, hasLength(3));
+    for (final list in alternates) {
+      expect(list[1]!.split(' '), unorderedEquals(names.skip(1)));
+    }
+    for (final name in names) {
+      final set = name == names.first ? 'AppIcon' : name;
+      for (final file in [
+        'Contents.json',
+        for (final style in ['light', 'dark', 'tinted']) 'AppIcon-$style.png',
+      ]) {
         expect(
-          File('ios/Runner/Assets.xcassets/$set.appiconset/AppIcon-$style.png')
-              .existsSync(),
+          File('ios/Runner/Assets.xcassets/$set.appiconset/$file').existsSync(),
           isTrue,
+          reason: '$set/$file',
         );
       }
     }
   });
 
-  test('the settings draw the icons in their own colours', () {
-    for (final icon in AppIcon.values) {
-      final master = File('design/icon/${icon.name}/master.svg')
-          .readAsStringSync();
-      expect(master, contains('fill="${_hex(icon.background)}"'));
-      expect(master, contains('stroke="${_hex(icon.peak)}"'));
-      expect(master, contains('r="86" fill="${_hex(icon.sun)}"'));
-      expect(master, contains('d="M262 728L512 292L762 728"'));
+  test('the settings draw the icons as the files do', () {
+    for (final AppIcon(:name, :shape, :color) in AppIcon.values) {
+      final master = File('design/icon/$name.svg').readAsStringSync();
+      expect(
+        master,
+        contains('height="1024" fill="${_hex(color.background)}"'),
+      );
+      for (final part in shape.parts) {
+        final paint = _hex(part.isAccent ? color.accent : color.main);
+        final width = part.width?.round();
+        expect(
+          master,
+          contains(
+            width == null
+                ? 'fill="$paint" fill-rule="evenodd" d="${part.path}"'
+                : 'stroke="$paint" stroke-width="$width" '
+                      'stroke-linecap="round" stroke-linejoin="round" '
+                      'd="${part.path}"',
+          ),
+        );
+      }
     }
   });
 

@@ -934,6 +934,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get iconWhite => 'सफ़ेद';
 
   @override
+  String get iconBlack => 'काला';
+
+  @override
+  String get iconEmerald => 'पन्ना हरा';
+
+  @override
+  String get iconDome => 'गुंबद';
+
+  @override
+  String get iconCrescent => 'चाँद';
+
+  @override
+  String get iconGateway => 'द्वार';
+
+  @override
+  String get iconStar => 'तारा';
+
+  @override
   String get appIconHint =>
       'होम स्क्रीन पर नया आइकन दिखने में थोड़ा समय लग सकता है।';
 

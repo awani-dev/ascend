@@ -939,6 +939,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get iconWhite => 'White';
 
   @override
+  String get iconBlack => 'Black';
+
+  @override
+  String get iconEmerald => 'Emerald';
+
+  @override
+  String get iconDome => 'Dome';
+
+  @override
+  String get iconCrescent => 'Crescent';
+
+  @override
+  String get iconGateway => 'Gateway';
+
+  @override
+  String get iconStar => 'Star';
+
+  @override
   String get appIconHint =>
       'Your home screen may need a moment to show the new icon.';
 

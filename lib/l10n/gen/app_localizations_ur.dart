@@ -937,6 +937,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String get iconWhite => 'سفید';
 
   @override
+  String get iconBlack => 'سیاہ';
+
+  @override
+  String get iconEmerald => 'زمردی';
+
+  @override
+  String get iconDome => 'گنبد';
+
+  @override
+  String get iconCrescent => 'ہلال';
+
+  @override
+  String get iconGateway => 'دروازہ';
+
+  @override
+  String get iconStar => 'ستارہ';
+
+  @override
   String get appIconHint =>
       'ہوم اسکرین پر نیا آئیکن ظاہر ہونے میں کچھ لمحے لگ سکتے ہیں۔';
 

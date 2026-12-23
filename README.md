@@ -194,7 +194,7 @@ On both platforms:
 - [ ] On home, tap the five prayers. The page with every time and its bell opens, and after Isha it shows tomorrow.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
-- [ ] Pick each app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
+- [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
 - [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.

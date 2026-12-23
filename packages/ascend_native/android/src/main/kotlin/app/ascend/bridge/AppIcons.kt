@@ -50,6 +50,23 @@ class AppIcons(private val context: Context) {
     )
 
     /**
+     * Brings back the default if an update took away the icon in use, as the
+     * app could no longer be opened.
+     */
+    fun repair() {
+        if (current == null) current = aliases.entries.firstOrNull { it.value.enabled }?.key
+    }
+
+    /** The shape of the icon in use, in one colour. */
+    val symbol: Int
+        get() = when (current?.substringBefore('_')) {
+            "crescent" -> R.drawable.ascend_ic_symbol_crescent
+            "gateway" -> R.drawable.ascend_ic_symbol_gateway
+            "star" -> R.drawable.ascend_ic_symbol_star
+            else -> R.drawable.ascend_ic_symbol_dome
+        }
+
+    /**
      * Opens the app as its icon does, but names the activity itself: an intent
      * to an alias would stop working when the user picks another icon.
      */

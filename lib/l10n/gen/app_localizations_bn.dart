@@ -930,6 +930,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get iconWhite => 'সাদা';
 
   @override
+  String get iconBlack => 'কালো';
+
+  @override
+  String get iconEmerald => 'পান্না সবুজ';
+
+  @override
+  String get iconDome => 'গম্বুজ';
+
+  @override
+  String get iconCrescent => 'চাঁদ';
+
+  @override
+  String get iconGateway => 'তোরণ';
+
+  @override
+  String get iconStar => 'তারা';
+
+  @override
   String get appIconHint =>
       'হোম স্ক্রিনে নতুন আইকন দেখাতে একটু সময় লাগতে পারে।';
 

@@ -72,7 +72,7 @@ class PersistentService : Service() {
 
     private fun placeholder() = androidx.core.app.NotificationCompat
         .Builder(this, "persistent_v1")
-        .setSmallIcon(R.drawable.ascend_ic_notification)
+        .setSmallIcon(R.drawable.ascend_ic_symbol_dome)
         .build()
 
     private fun type() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

@@ -942,6 +942,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get iconWhite => 'Weiß';
 
   @override
+  String get iconBlack => 'Schwarz';
+
+  @override
+  String get iconEmerald => 'Smaragd';
+
+  @override
+  String get iconDome => 'Kuppel';
+
+  @override
+  String get iconCrescent => 'Mondsichel';
+
+  @override
+  String get iconGateway => 'Tor';
+
+  @override
+  String get iconStar => 'Stern';
+
+  @override
   String get appIconHint =>
       'Der Startbildschirm zeigt das neue Symbol eventuell erst nach einem Moment.';
 

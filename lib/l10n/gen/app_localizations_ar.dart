@@ -947,6 +947,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iconWhite => 'أبيض';
 
   @override
+  String get iconBlack => 'أسود';
+
+  @override
+  String get iconEmerald => 'زمردي';
+
+  @override
+  String get iconDome => 'قبة';
+
+  @override
+  String get iconCrescent => 'هلال';
+
+  @override
+  String get iconGateway => 'بوابة';
+
+  @override
+  String get iconStar => 'نجمة';
+
+  @override
   String get appIconHint =>
       'قد تحتاج شاشتك الرئيسية إلى لحظات لإظهار الأيقونة الجديدة.';
 

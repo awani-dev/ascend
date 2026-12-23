@@ -1,4 +1,3 @@
-import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
@@ -10,6 +9,9 @@ import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/settings/domain/app_icon.dart';
+import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
+import 'package:ascend/features/settings/presentation/app_symbol.dart';
 import 'package:ascend/platform/surface_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -224,7 +226,13 @@ class _SmallIcon extends ConsumerWidget {
           NotificationIcon.prayer when next != null => DayMoment.ofPrayer(
             next,
           ).icon,
-          _ => const DrawnIcon(Glyph.app),
+          _ => Builder(
+            builder: (context) => AppSymbol.small(
+              context,
+              ref.watch(appIconProvider).value?.shape ??
+                  AppIconShape.values.first,
+            ),
+          ),
         },
       ),
     );

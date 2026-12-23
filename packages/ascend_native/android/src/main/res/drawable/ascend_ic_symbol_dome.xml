@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app icon in one colour, for notifications. Made by tool/build_icons.ps1. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="728"
+    android:viewportHeight="728">
+    <group
+        android:translateX="-148"
+        android:translateY="-148">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M 376 668 C 262 612 232 500 322 416 C 394 350 486 316 512 208 C 538 316 630 350 702 416 C 792 500 762 612 648 668 Z" />
+        <path
+            android:pathData="M 372 768 L 652 768"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="84" />
+    </group>
+</vector>

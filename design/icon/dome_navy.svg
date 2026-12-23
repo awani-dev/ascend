@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Ascend, dome, navy</title>
+<rect id="background" width="1024" height="1024" fill="#14213D"/>
+<g id="foreground">
+<path id="main" fill="#FFFFFF" fill-rule="evenodd" d="M 376 668 C 262 612 232 500 322 416 C 394 350 486 316 512 208 C 538 316 630 350 702 416 C 792 500 762 612 648 668 Z"/>
+<path id="accent" fill="none" stroke="#7FB0FF" stroke-width="84" stroke-linecap="round" stroke-linejoin="round" d="M 372 768 L 652 768"/>
+</g>
+</svg>
