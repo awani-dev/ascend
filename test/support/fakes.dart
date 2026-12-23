@@ -19,6 +19,7 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -302,6 +303,7 @@ final class TestApp {
   }) : clock = FixedClock(now),
        store = MemorySettings(settings),
        initial = settings {
+    SkyAir.detail = 0.15;
     final db = openInMemoryUserDatabase();
     services = AppServices(
       clock: clock,

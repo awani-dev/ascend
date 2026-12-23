@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:ascend/app.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
@@ -82,6 +83,9 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 120));
       }
+      // The sky as sharp as on a phone.
+      SkyAir.detail = 1.5;
+      await tester.pump(const Duration(milliseconds: 40));
       await expectLater(
         find.byType(AscendApp),
         matchesGoldenFile('goldens/home_$name.png'),

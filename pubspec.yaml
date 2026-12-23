@@ -42,6 +42,8 @@ flutter:
   assets:
     - assets/data/
     - assets/licenses/
+  shaders:
+    - shaders/sky.frag
   fonts:
     - family: Amiri
       fonts:

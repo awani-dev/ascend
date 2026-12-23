@@ -6,7 +6,8 @@ import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_arc.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,9 +27,8 @@ class NextPrayerPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final position = ref.watch(positionProvider);
     final schedule = ref.watch(scheduleProvider);
-    final sky = ref.watch(skyProvider);
     if (position == null || schedule == null) {
-      return ColoredBox(key: skyKey, color: sky.top, child: bar);
+      return ColoredBox(key: skyKey, color: Sky.night.top, child: bar);
     }
     final l10n = context.l10n;
     final format = ref.formatter(context);
@@ -37,7 +37,6 @@ class NextPrayerPanel extends ConsumerWidget {
     final next = position.next;
     final remaining = next.at.difference(now);
     final zone = schedule.place.zoneId;
-    final span = _span(schedule, ref.watch(todayProvider), now);
 
     // While the sun is dragged, the page shows that moment instead of now.
     final preview = ref.watch(skyPreviewProvider);
@@ -74,57 +73,39 @@ class NextPrayerPanel extends ConsumerWidget {
       ),
     );
 
-    return DecoratedBox(
+    return SkyStage(
       key: skyKey,
-      decoration: BoxDecoration(gradient: sky.gradient),
-      child: Column(
-        children: [
-          bar,
-          Semantics(
-            container: true,
-            excludeSemantics: true,
-            label: format.digits(
-              l10n.nextPrayerSpoken(
-                format.prayer(next.prayer),
-                format.spokenDuration(remaining),
-                format.time(next.at, zone),
-              ),
-            ),
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
-                  child: FadeSwitcher(
-                    child: _Title(
-                      key: ValueKey(shown.at),
-                      prayer: shown.prayer,
-                      time: format.time(shown.at, zone),
-                    ),
-                  ),
-                ),
-                if (span == null)
-                  Padding(padding: const EdgeInsets.all(24), child: figure)
-                else
-                  SkyArc(
-                    span: span,
-                    now: now,
-                    preview: preview,
-                    onPreview: ref.read(skyPreviewProvider.notifier).show,
-                    sky: sky,
-                    moon: (
-                      phase: ref
-                          .watch(moonOfDayProvider(ref.watch(todayProvider)))
-                          .light
-                          .cycle,
-                      isSouthern: ref.watch(isSouthernProvider),
-                    ),
-                    child: figure,
-                  ),
-              ],
-            ),
-          ),
-        ],
+      span: _span(schedule, ref.watch(todayProvider), now),
+      now: now,
+      preview: preview,
+      onPreview: ref.read(skyPreviewProvider.notifier).show,
+      skyAt: (at) => Sky.at(schedule, at),
+      moon: (
+        phase: ref
+            .watch(moonOfDayProvider(ref.watch(todayProvider)))
+            .light
+            .cycle,
+        isSouthern: ref.watch(isSouthernProvider),
       ),
+      spoken: format.digits(
+        l10n.nextPrayerSpoken(
+          format.prayer(next.prayer),
+          format.spokenDuration(remaining),
+          format.time(next.at, zone),
+        ),
+      ),
+      bar: bar,
+      title: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+        child: FadeSwitcher(
+          child: _Title(
+            key: ValueKey(shown.at),
+            prayer: shown.prayer,
+            time: format.time(shown.at, zone),
+          ),
+        ),
+      ),
+      figure: figure,
     );
   }
 }

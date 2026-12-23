@@ -7,8 +7,11 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_arc.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,6 +57,32 @@ Future<({double lit, bool right})> _moon(
   );
 }
 
+/// Keeps what would have been painted.
+class _Recorder extends SkyAir {
+  late Air last;
+
+  @override
+  void paint(Canvas canvas, Air air) => last = air;
+}
+
+/// The brightest spot in [area] of a painted picture.
+double _brightest(ByteData pixels, int width, double detail, Rect area) {
+  var most = 0.0;
+  for (var y = area.top * detail; y < area.bottom * detail; y++) {
+    for (var x = area.left * detail; x < area.right * detail; x++) {
+      final at = (y.floor() * width + x.floor()) * 4;
+      final color = Color.fromARGB(
+        255,
+        pixels.getUint8(at),
+        pixels.getUint8(at + 1),
+        pixels.getUint8(at + 2),
+      );
+      most = math.max(most, color.computeLuminance());
+    }
+  }
+  return most;
+}
+
 void main() {
   setUpAll(initializeDateFormatting);
 
@@ -78,6 +107,139 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('clouds and light never make the text hard to read', (
+    tester,
+  ) async {
+    const size = Size(376, 330);
+    const arcHeight = 200.0;
+    const detail = 0.4;
+    SkyAir.detail = detail;
+    final schedule = scheduleIn(algiers);
+    final recorder = _Recorder();
+    double contrast(double luminance) => 1.05 / (luminance + 0.05);
+
+    await tester.runAsync(() async {
+      final program = await ui.FragmentProgram.fromAsset('shaders/sky.frag');
+      final shader = program.fragmentShader();
+      for (var hour = 0; hour < 48; hour++) {
+        // Another day, and so other clouds, for each half hour.
+        final day = schedule.day(CivilDate(2026, 3, 1 + hour)).valueOrNull!;
+        final before = schedule.day(day.date.addDays(-1)).valueOrNull!;
+        final after = schedule.day(day.date.addDays(1)).valueOrNull!;
+        final at = day.midnight.add(Duration(minutes: hour * 30));
+        final (sunrise, sunset) = (day[Prayer.sunrise], day[Prayer.maghrib]);
+        final isDay = !at.isBefore(sunrise) && at.isBefore(sunset);
+        SkyPainter(
+          frame: () => (
+            sky: Sky.at(schedule, at),
+            seconds: hour * 7.0,
+            span: (
+              start: isDay
+                  ? sunrise
+                  : at.isBefore(sunrise)
+                  ? before[Prayer.maghrib]
+                  : sunset,
+              end: isDay
+                  ? sunset
+                  : at.isBefore(sunrise)
+                  ? sunrise
+                  : after[Prayer.sunrise],
+              isDay: isDay,
+              marks: const [],
+            ),
+            at: at,
+            scrolled: 0,
+          ),
+          air: recorder,
+          arcHeight: arcHeight,
+          moon: (phase: 0.5, isSouthern: false),
+          rightToLeft: false,
+          land: Colors.black,
+          repaint: null,
+        ).paint(Canvas(ui.PictureRecorder()), size);
+        final air = recorder.last;
+        final image = SkyAir.render(shader, air);
+        final pixels = (await image.toByteData())!;
+        double worst(Rect area) =>
+            contrast(_brightest(pixels, image.width, detail, area));
+        final figure = air.figure;
+        final center = figure.center.dx;
+        final reason = 'half hour $hour';
+        expect(
+          worst(air.header),
+          greaterThanOrEqualTo(4.5),
+          reason: '$reason, header',
+        );
+        // The words under the countdown are small, and its digits are large.
+        expect(
+          worst(
+            Rect.fromLTRB(
+              center - 55,
+              figure.bottom - 24,
+              center + 55,
+              figure.bottom,
+            ),
+          ),
+          greaterThanOrEqualTo(4.5),
+          reason: '$reason, words',
+        );
+        expect(
+          worst(figure.deflate(8)),
+          greaterThanOrEqualTo(3),
+          reason: '$reason, digits',
+        );
+        image.dispose();
+      }
+      shader.dispose();
+    });
+  });
+
+  testWidgets('the wind rests when the sky is out of sight', (tester) async {
+    tester.view
+      ..physicalSize = const Size(412, 600)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 14));
+    await tester.pumpWidget(app.wrap(const AscendApp()));
+    double seconds() => tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: find.byType(SkyStage),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((paint) => paint.painter)
+        .whereType<SkyPainter>()
+        .single
+        .frame()
+        .seconds;
+    Future<double> passed() async {
+      final before = seconds();
+      await tester.pump(const Duration(seconds: 1));
+      return seconds() - before;
+    }
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(await passed(), closeTo(1, 0.1));
+    // Past the sky, down the list.
+    final scroll = Scrollable.of(tester.element(find.byType(SkyStage)))
+        .position;
+    scroll.jumpTo(tester.getSize(find.byType(SkyStage)).height + 1);
+    await tester.pump();
+    expect(await passed(), 0);
+    scroll.jumpTo(100);
+    await tester.pump();
+    expect(await passed(), greaterThan(0.5));
+    // And when the phone asks for less motion.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pump();
+    expect(await passed(), 0);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   test('the sky follows the prayer times, without jumps', () {
@@ -136,7 +298,7 @@ void main() {
 
       await settle();
       expect(find.text('1:58:00'), findsOneWidget);
-      final box = tester.getRect(find.byType(SkyArc));
+      final box = tester.getRect(find.byType(SkyStage));
       // To the end of the day: right, or left when reading from the right.
       final toEnd = language == AppLanguage.arabic ? -1.0 : 1.0;
       final gesture = await tester.startGesture(box.center);
