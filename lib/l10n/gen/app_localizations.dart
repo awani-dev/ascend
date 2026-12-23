@@ -3170,6 +3170,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from saved'**
   String get unsaveAthkar;
+
+  /// No description provided for @minutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes left'**
+  String get minutesLeft;
+
+  /// No description provided for @hoursLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'hours left'**
+  String get hoursLeft;
 }
 
 class _AppLocalizationsDelegate

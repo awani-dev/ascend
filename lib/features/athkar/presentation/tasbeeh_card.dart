@@ -11,7 +11,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// The last used dhikr on the home page, with how far it is. Opens the counter.
 class TasbeehCard extends ConsumerWidget {
-  const new({super.key});
+  const new({this.isTile = false, super.key});
+
+  /// Half as wide, for a place beside another card.
+  final bool isTile;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,8 +31,11 @@ class TasbeehCard extends ConsumerWidget {
       child: InkWell(
         onTap: () => unawaited(context.push('/tasbeeh/${item.id}')),
         child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 14, 14),
+          padding: isTile
+              ? const EdgeInsets.fromLTRB(14, 10, 14, 12)
+              : const EdgeInsetsDirectional.fromSTEB(20, 12, 14, 14),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Row(
                 children: [
@@ -72,13 +78,18 @@ class TasbeehCard extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  const Icon(Icons.chevron_right_outlined),
+                  if (!isTile) ...[
+                    const SizedBox(width: 12),
+                    const Icon(Icons.chevron_right_outlined),
+                  ],
                 ],
               ),
               if (fills.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(top: 10, end: 6),
+                  padding: EdgeInsetsDirectional.only(
+                    top: isTile ? 6 : 10,
+                    end: isTile ? 0 : 6,
+                  ),
                   child: CountBar(fills),
                 ),
             ],

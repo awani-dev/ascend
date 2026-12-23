@@ -508,5 +508,7 @@
   "topicSleep": "Dormir e acordar",
   "topicTravel": "Viagem",
   "topicWeather": "Clima e lua nova",
-  "unsaveAthkar": "Remover dos salvos"
+  "unsaveAthkar": "Remover dos salvos",
+  "minutesLeft": "minutos restantes",
+  "hoursLeft": "horas restantes"
 }

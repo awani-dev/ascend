@@ -516,5 +516,7 @@
   "topicSleep": "النوم والاستيقاظ",
   "topicTravel": "السفر",
   "topicWeather": "الطقس والهلال",
-  "unsaveAthkar": "إزالة من المحفوظة"
+  "unsaveAthkar": "إزالة من المحفوظة",
+  "minutesLeft": "الوقت المتبقي بالدقائق",
+  "hoursLeft": "الوقت المتبقي بالساعات"
 }

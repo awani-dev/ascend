@@ -516,5 +516,7 @@
   "topicSleep": "Sommeil et réveil",
   "topicTravel": "Voyage",
   "topicWeather": "Météo et nouvelle lune",
-  "unsaveAthkar": "Retirer des enregistrés"
+  "unsaveAthkar": "Retirer des enregistrés",
+  "minutesLeft": "minutes restantes",
+  "hoursLeft": "heures restantes"
 }

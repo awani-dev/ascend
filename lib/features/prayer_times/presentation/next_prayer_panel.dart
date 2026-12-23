@@ -2,8 +2,6 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -13,8 +11,8 @@ import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The next prayer and its countdown in the sky as it is now, with the date
-/// and the fast on the ground below. It reaches both edges of the screen.
+/// The next prayer and its countdown in the sky as it is now. It reaches both
+/// edges of the screen.
 class NextPrayerPanel extends ConsumerWidget {
   const new({required this.bar, required this.skyKey, super.key});
 
@@ -49,103 +47,84 @@ class NextPrayerPanel extends ConsumerWidget {
     final figure = Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(
-          preview == null
-              ? format.countdown(remaining)
-              : format.time(preview, zone),
-          style: text.displayLarge?.copyWith(
-            color: Sky.foreground,
-            fontWeight: FontWeight.w300,
-            fontFeatures: tabularFigures,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              preview == null
+                  ? format.countdown(remaining)
+                  : format.time(preview, zone),
+              style: text.displayLarge?.copyWith(
+                color: Sky.foreground,
+                fontFeatures: tabularFigures,
+                height: 1.1,
+              ),
+            ),
+            // Says what the first number counts.
+            Text(
+              preview != null
+                  ? ''
+                  : remaining.inHours > 0
+                  ? l10n.hoursLeft
+                  : l10n.minutesLeft,
+              style: text.bodyLarge?.copyWith(color: Sky.foreground),
+            ),
+          ],
         ),
       ),
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DecoratedBox(
-          key: skyKey,
-          decoration: BoxDecoration(gradient: sky.gradient),
-          child: Column(
-            children: [
-              bar,
-              Semantics(
-                container: true,
-                excludeSemantics: true,
-                label: format.digits(
-                  l10n.nextPrayerSpoken(
-                    format.prayer(next.prayer),
-                    format.spokenDuration(remaining),
-                    format.time(next.at, zone),
-                  ),
-                ),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
-                      child: FadeSwitcher(
-                        child: _Title(
-                          key: ValueKey(shown.at),
-                          prayer: shown.prayer,
-                          time: format.time(shown.at, zone),
-                        ),
-                      ),
-                    ),
-                    if (span == null)
-                      Padding(padding: const EdgeInsets.all(24), child: figure)
-                    else
-                      SkyArc(
-                        span: span,
-                        now: now,
-                        preview: preview,
-                        onPreview: ref.read(skyPreviewProvider.notifier).show,
-                        sky: sky,
-                        moon: (
-                          phase: ref
-                              .watch(
-                                moonOfDayProvider(ref.watch(todayProvider)),
-                              )
-                              .light
-                              .cycle,
-                          isSouthern: ref.watch(isSouthernProvider),
-                        ),
-                        child: figure,
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (span != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
-            child: _Horizon(span: span),
-          ),
-        const ReadableWidth(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 14, 20, 0),
-            child: SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 4,
-                children: [MoonDate(), NotFastingChip()],
+    return DecoratedBox(
+      key: skyKey,
+      decoration: BoxDecoration(gradient: sky.gradient),
+      child: Column(
+        children: [
+          bar,
+          Semantics(
+            container: true,
+            excludeSemantics: true,
+            label: format.digits(
+              l10n.nextPrayerSpoken(
+                format.prayer(next.prayer),
+                format.spokenDuration(remaining),
+                format.time(next.at, zone),
               ),
             ),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+                  child: FadeSwitcher(
+                    child: _Title(
+                      key: ValueKey(shown.at),
+                      prayer: shown.prayer,
+                      time: format.time(shown.at, zone),
+                    ),
+                  ),
+                ),
+                if (span == null)
+                  Padding(padding: const EdgeInsets.all(24), child: figure)
+                else
+                  SkyArc(
+                    span: span,
+                    now: now,
+                    preview: preview,
+                    onPreview: ref.read(skyPreviewProvider.notifier).show,
+                    sky: sky,
+                    moon: (
+                      phase: ref
+                          .watch(moonOfDayProvider(ref.watch(todayProvider)))
+                          .light
+                          .cycle,
+                      isSouthern: ref.watch(isSouthernProvider),
+                    ),
+                    child: figure,
+                  ),
+              ],
+            ),
           ),
-        ),
-        // As wide as the cards below it.
-        const ReadableWidth(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: FastingPill(),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -245,37 +224,4 @@ SkySpan? _span(PrayerSchedule schedule, CivilDate today, DateTime now) {
     isDay: false,
     marks: [evening[Prayer.isha], morning[Prayer.fajr]],
   );
-}
-
-/// Where the arc starts and ends, with the times.
-class _Horizon extends ConsumerWidget {
-  const new({required this.span});
-  final SkySpan span;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final format = ref.formatter(context);
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
-    final style = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
-    final (first, last) = span.isDay
-        ? (l10n.sunrise, l10n.maghrib)
-        : (l10n.maghrib, l10n.sunrise);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text('$first\n${format.time(span.start, zone)}', style: style),
-        ),
-        Expanded(
-          child: Text(
-            '$last\n${format.time(span.end, zone)}',
-            textAlign: TextAlign.end,
-            style: style,
-          ),
-        ),
-      ],
-    );
-  }
 }

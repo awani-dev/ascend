@@ -11,9 +11,11 @@ import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
+import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
@@ -126,10 +128,10 @@ void main() {
       expect(pill('Fasting today?'), findsOneWidget);
       await tester.tap(pill('Yes'));
       await tester.settle();
-      expect(pill('1:10:00'), findsOneWidget);
-      a.clock.now = a.clock.now.add(const Duration(seconds: 1));
+      expect(pill('Iftar in 1 hour 10 minutes'), findsOneWidget);
+      a.clock.now = a.clock.now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(seconds: 1));
-      expect(pill('1:09:59'), findsOneWidget);
+      expect(pill('Iftar in 1 hour 9 minutes'), findsOneWidget);
       expect((await a.services.fasting.latest())?.fasting, isTrue);
 
       a.clock.now = local(_zone, 2026, 3, 10, 18, 10);
@@ -151,8 +153,8 @@ void main() {
       await tester.settle();
       await tester.tap(pill('Yes'));
       await tester.settle();
-      expect(pill('5:10:00'), findsOneWidget);
-      await tester.tap(pill('5:10:00'));
+      expect(pill('Iftar in 5 hours 10 minutes'), findsOneWidget);
+      await tester.tap(pill('Iftar in 5 hours 10 minutes'));
       await tester.settle();
       await tester.tap(pill('No'));
       await tester.settle();
@@ -273,9 +275,9 @@ void main() {
   ) async {
     await tester.start(app());
     // The last quarter is on 11 March 2026.
-    await tester.ensureVisible(find.textContaining('Waning gibbous'));
+    await tester.ensureVisible(find.byType(MoonDate));
     await tester.settle();
-    await tester.tap(find.textContaining('Waning gibbous'));
+    await tester.tap(find.byType(MoonDate));
     await tester.settle();
     expect(find.textContaining('Tomorrow'), findsOneWidget);
     expect(find.text('Ramadan'), findsOneWidget);
@@ -604,11 +606,16 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
+    await tester.ensureVisible(find.byTooltip('Next day'));
+    await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
     await tester.pump();
     await tester.pump();
     // During a slide both days would be on screen.
-    expect(find.text('Fajr'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(DayTimes), matching: find.text('Fajr')),
+      findsOneWidget,
+    );
     await tester.stop();
   });
 

@@ -1760,4 +1760,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'محفوظ سے ہٹائیں';
+
+  @override
+  String get minutesLeft => 'منٹ باقی';
+
+  @override
+  String get hoursLeft => 'گھنٹے باقی';
 }

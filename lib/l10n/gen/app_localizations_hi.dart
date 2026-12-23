@@ -1759,4 +1759,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'सेव से हटाएँ';
+
+  @override
+  String get minutesLeft => 'मिनट बाकी';
+
+  @override
+  String get hoursLeft => 'घंटे बाकी';
 }

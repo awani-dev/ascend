@@ -4,10 +4,12 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/ui.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_card.dart';
+import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
+import 'package:ascend/features/prayer_times/presentation/prayer_strip.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter/services.dart';
@@ -25,6 +27,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scroll = ScrollController();
   final _skyKey = GlobalKey();
+  final _dayKey = GlobalKey();
 
   /// The part of the sky that is under the status bar, from 0 (overhead) to 1.
   final _under = ValueNotifier<({double from, double to})>((from: 0, to: 0));
@@ -46,6 +49,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
+  /// Brings the full list, with the bells, to the top. After Isha the next
+  /// prayer is tomorrow's, so it shows that day.
+  void _showDay() {
+    final day = _dayKey.currentContext;
+    if (day == null) return;
+    final next = ref.read(positionProvider)?.next.day;
+    final days = next?.differenceInDays(ref.read(todayProvider)) ?? 0;
+    ref.read(dayOffsetProvider.notifier)
+      ..reset()
+      ..move(days);
+    Scrollable.ensureVisible(
+      day,
+      duration: Motion.of(context, Motion.long),
+      curve: Motion.curve,
+    );
+  }
+
   @override
   void dispose() {
     _scroll.dispose();
@@ -61,46 +81,48 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final language = context.languageCode;
     final top = MediaQuery.paddingOf(context).top;
     // Part of the sky, so it scrolls away with it.
-    AppBar bar({required bool isPrimary}) => AppBar(
-      primary: isPrimary,
-      backgroundColor: isPrimary
-          ? ref.watch(skyProvider).top
-          : Colors.transparent,
-      foregroundColor: Sky.foreground,
-      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
-      ),
-      titleSpacing: 12,
-      title: TextButton.icon(
-        style: TextButton.styleFrom(foregroundColor: Sky.foreground),
-        onPressed: () => unawaited(context.push('/location')),
-        icon: const Icon(Icons.place_outlined),
-        label: Text(
-          place?.nameFor(language) ?? l10n.chooseLocation,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
-      actions: [
-        Listener(
-          onPointerDown: (_) => warmUpCompass(context),
-          child: IconButton(
-            tooltip: l10n.qibla,
-            onPressed: () => unawaited(context.push('/qibla')),
-            icon: const Icon(Icons.explore_outlined),
+    final bar = Padding(
+      padding: EdgeInsets.only(top: top),
+      child: SizedBox(
+        height: kToolbarHeight,
+        child: AppBar(
+          primary: false,
+          backgroundColor: Colors.transparent,
+          foregroundColor: Sky.foreground,
+          systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
           ),
+          titleSpacing: 12,
+          title: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Sky.foreground),
+            onPressed: () => unawaited(context.push('/location')),
+            icon: const Icon(Icons.place_outlined),
+            label: Text(
+              place?.nameFor(language) ?? l10n.chooseLocation,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          actions: [
+            Listener(
+              onPointerDown: (_) => warmUpCompass(context),
+              child: IconButton(
+                tooltip: l10n.qibla,
+                onPressed: () => unawaited(context.push('/qibla')),
+                icon: const Icon(Icons.explore_outlined),
+              ),
+            ),
+            IconButton(
+              tooltip: l10n.calendar,
+              onPressed: () => unawaited(context.push('/calendar')),
+              icon: const Icon(Icons.calendar_month_outlined),
+            ),
+            const SizedBox(width: 8),
+          ],
         ),
-        IconButton(
-          tooltip: l10n.calendar,
-          onPressed: () => unawaited(context.push('/calendar')),
-          icon: const Icon(Icons.calendar_month_outlined),
-        ),
-        const SizedBox(width: 8),
-      ],
+      ),
     );
-    if (schedule == null) {
-      return Scaffold(appBar: bar(isPrimary: true), body: const _NoLocation());
-    }
+    if (schedule == null) return Scaffold(body: NoLocation(bar: bar));
     return Scaffold(
       body: Stack(
         children: [
@@ -109,28 +131,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               controller: _scroll,
               child: Column(
                 children: [
-                  NextPrayerPanel(
-                    skyKey: _skyKey,
-                    bar: Padding(
-                      padding: EdgeInsets.only(top: top),
-                      child: SizedBox(
-                        height: kToolbarHeight,
-                        child: bar(isPrimary: false),
-                      ),
-                    ),
-                  ),
-                  const ReadableWidth(
+                  NextPrayerPanel(skyKey: _skyKey, bar: bar),
+                  ReadableWidth(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                       child: Column(
                         children: [
-                          Entrance(order: 1, child: _AthkarCard()),
-                          Entrance(order: 1, child: TasbeehCard()),
-                          SizedBox(height: 12),
                           Entrance(
-                            order: 2,
+                            order: 1,
+                            child: PrayerStrip(onTap: _showDay),
+                          ),
+                          const SizedBox(height: 8),
+                          const Entrance(
+                            order: 1,
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 16,
+                              runSpacing: 4,
+                              children: [MoonDate(), NotFastingChip()],
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          const BlockedWarning(),
+                          const Entrance(order: 2, child: FastingPill()),
+                          const Entrance(order: 2, child: DhikrTiles()),
+                          const SizedBox(height: 12),
+                          Entrance(
+                            order: 3,
                             child: Card(
-                              child: Padding(
+                              key: _dayKey,
+                              child: const Padding(
                                 padding: EdgeInsets.all(8),
                                 child: Column(
                                   children: [DayHeader(), DayTimes()],
@@ -187,69 +218,6 @@ class _StatusStrip extends ConsumerWidget {
                     ],
                   ),
                 ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NoLocation extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(context.l10n.locationNeeded, textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: () => unawaited(context.push('/location')),
-            child: Text(context.l10n.chooseLocation),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-class _AthkarCard extends ConsumerWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final window = ref.watch(activeAthkarProvider);
-    if (window == null) {
-      return const FadeSwitcher(child: SizedBox(width: double.infinity));
-    }
-    final l10n = context.l10n;
-    final format = ref.formatter(context);
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
-    final (moment, title) = switch (window.period) {
-      AthkarPeriod.morning => (SkyMoment.sunrise, l10n.morningAthkar),
-      AthkarPeriod.evening => (SkyMoment.maghrib, l10n.eveningAthkar),
-    };
-    return FadeSwitcher(
-      child: Padding(
-        key: ValueKey(window.period),
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 4,
-            ),
-            leading: SkyGlyph(moment, size: 44),
-            title: Text(title),
-            subtitle: Text(l10n.untilTime(format.time(window.end, zone))),
-            trailing: const Icon(Icons.chevron_right_outlined),
-            onTap: () => unawaited(
-              context.push('/read-athkar/${window.period.categoryId}'),
-            ),
-          ),
         ),
       ),
     );

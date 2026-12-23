@@ -182,6 +182,8 @@ class _PrayerRow extends ConsumerWidget {
     final zone = ref.watch(scheduleProvider)!.place.zoneId;
     final current = ref.watch(positionProvider.select((p) => p?.current));
     final isCurrent = current?.prayer == prayer && current?.day == day.date;
+    final next = ref.watch(positionProvider.select((p) => p?.next));
+    final isNext = next?.prayer == prayer && next?.day == day.date;
     final notifications = ref.watch(
       settingsProvider.select((s) => s.notifications),
     );
@@ -206,6 +208,7 @@ class _PrayerRow extends ConsumerWidget {
               format.time(day[prayer].add(Minutes(iqama).duration), zone),
             ),
       isCurrent: isCurrent,
+      isNext: isNext,
       isMain: prayer.isObligatory,
       isFirst: prayer == Prayer.fajr,
       bell: (color) => prayer == Prayer.sunrise
@@ -226,6 +229,7 @@ class _TimeRow extends ConsumerWidget {
     required this.bell,
     this.note,
     this.isCurrent = false,
+    this.isNext = false,
     this.isMain = false,
     this.isFirst = false,
     this.isLast = false,
@@ -238,7 +242,12 @@ class _TimeRow extends ConsumerWidget {
 
   /// A second line under the time.
   final String? note;
+
+  /// Whether the day has not gone past the time after this one.
   final bool isCurrent;
+
+  /// The next prayer is the marked one, as in the sky and the widgets.
+  final bool isNext;
 
   /// Whether this is one of the five prayers.
   final bool isMain;
@@ -253,14 +262,14 @@ class _TimeRow extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final hasPassed = !ref.watch(nowProvider.select((now) => now.isBefore(at)));
-    final foreground = isCurrent
+    final foreground = isNext
         ? colors.onPrimaryContainer
         : isMain && !hasPassed
         ? colors.onSurface
         : colors.onSurfaceVariant;
     final style = text.titleMedium?.copyWith(
       color: foreground,
-      fontWeight: isCurrent
+      fontWeight: isNext
           ? FontWeight.w700
           : isMain
           ? FontWeight.w600
@@ -287,7 +296,7 @@ class _TimeRow extends ConsumerWidget {
         constraints: BoxConstraints(minHeight: isMain ? 60 : 54),
         padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
         decoration: BoxDecoration(
-          color: colors.primaryContainer.withValues(alpha: isCurrent ? 1 : 0),
+          color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -296,7 +305,7 @@ class _TimeRow extends ConsumerWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isCurrent ? null : colors.surfaceContainer,
+                color: isNext ? null : colors.surfaceContainer,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(3),

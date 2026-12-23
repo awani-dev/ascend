@@ -508,5 +508,7 @@
   "topicSleep": "ঘুম ও জাগরণ",
   "topicTravel": "সফর",
   "topicWeather": "আবহাওয়া ও নতুন চাঁদ",
-  "unsaveAthkar": "সেভ থেকে সরান"
+  "unsaveAthkar": "সেভ থেকে সরান",
+  "minutesLeft": "মিনিট বাকি",
+  "hoursLeft": "ঘণ্টা বাকি"
 }

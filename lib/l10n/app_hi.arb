@@ -508,5 +508,7 @@
   "topicSleep": "सोना और जागना",
   "topicTravel": "सफ़र",
   "topicWeather": "मौसम और नया चाँद",
-  "unsaveAthkar": "सेव से हटाएँ"
+  "unsaveAthkar": "सेव से हटाएँ",
+  "minutesLeft": "मिनट बाकी",
+  "hoursLeft": "घंटे बाकी"
 }

@@ -508,5 +508,7 @@
   "topicSleep": "Schlafen und Aufwachen",
   "topicTravel": "Reise",
   "topicWeather": "Wetter und Neumond",
-  "unsaveAthkar": "Nicht mehr merken"
+  "unsaveAthkar": "Nicht mehr merken",
+  "minutesLeft": "Minuten übrig",
+  "hoursLeft": "Stunden übrig"
 }

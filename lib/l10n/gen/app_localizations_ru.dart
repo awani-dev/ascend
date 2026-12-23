@@ -1789,4 +1789,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Убрать из сохранённых';
+
+  @override
+  String get minutesLeft => 'осталось минут';
+
+  @override
+  String get hoursLeft => 'осталось часов';
 }

@@ -1781,4 +1781,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Retirer des enregistrés';
+
+  @override
+  String get minutesLeft => 'minutes restantes';
+
+  @override
+  String get hoursLeft => 'heures restantes';
 }

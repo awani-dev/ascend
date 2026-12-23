@@ -1761,4 +1761,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Kaydedilenlerden kaldır';
+
+  @override
+  String get minutesLeft => 'dakika kaldı';
+
+  @override
+  String get hoursLeft => 'saat kaldı';
 }

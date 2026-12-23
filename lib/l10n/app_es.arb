@@ -508,5 +508,7 @@
   "topicSleep": "Dormir y despertar",
   "topicTravel": "Viaje",
   "topicWeather": "Tiempo y luna nueva",
-  "unsaveAthkar": "Quitar de guardados"
+  "unsaveAthkar": "Quitar de guardados",
+  "minutesLeft": "minutos restantes",
+  "hoursLeft": "horas restantes"
 }

@@ -1699,4 +1699,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get unsaveAthkar => '取消收藏';
+
+  @override
+  String get minutesLeft => '剩余分钟';
+
+  @override
+  String get hoursLeft => '剩余小时';
 }

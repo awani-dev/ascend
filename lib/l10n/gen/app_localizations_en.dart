@@ -1766,4 +1766,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Remove from saved';
+
+  @override
+  String get minutesLeft => 'minutes left';
+
+  @override
+  String get hoursLeft => 'hours left';
 }

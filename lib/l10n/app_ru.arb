@@ -508,5 +508,7 @@
   "topicSleep": "Сон и пробуждение",
   "topicTravel": "Путешествие",
   "topicWeather": "Погода и новолуние",
-  "unsaveAthkar": "Убрать из сохранённых"
+  "unsaveAthkar": "Убрать из сохранённых",
+  "minutesLeft": "осталось минут",
+  "hoursLeft": "осталось часов"
 }

@@ -1761,4 +1761,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Hapus dari tersimpan';
+
+  @override
+  String get minutesLeft => 'menit lagi';
+
+  @override
+  String get hoursLeft => 'jam lagi';
 }

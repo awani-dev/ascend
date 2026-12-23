@@ -161,12 +161,15 @@ final class FakeDevice implements DevicePlatform {
   @override
   final bool isAndroid;
 
+  /// Whether the phone keeps notifications from showing.
+  bool blocked = false;
+
   /// Vibrations asked for, in order.
   final List<(HapticCue, int)> pulses = [];
 
   @override
   Future<DeviceStatus> status() async => (
-    notifications: true,
+    notifications: !blocked,
     exactAlarms: true,
     fullScreen: false,
     background: true,

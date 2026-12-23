@@ -508,5 +508,7 @@
   "topicSleep": "Uyku ve uyanma",
   "topicTravel": "Yolculuk",
   "topicWeather": "Hava ve hilal",
-  "unsaveAthkar": "Kaydedilenlerden kaldır"
+  "unsaveAthkar": "Kaydedilenlerden kaldır",
+  "minutesLeft": "dakika kaldı",
+  "hoursLeft": "saat kaldı"
 }

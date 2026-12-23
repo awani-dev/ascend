@@ -508,5 +508,7 @@
   "topicSleep": "سونا اور جاگنا",
   "topicTravel": "سفر",
   "topicWeather": "موسم اور نیا چاند",
-  "unsaveAthkar": "محفوظ سے ہٹائیں"
+  "unsaveAthkar": "محفوظ سے ہٹائیں",
+  "minutesLeft": "منٹ باقی",
+  "hoursLeft": "گھنٹے باقی"
 }

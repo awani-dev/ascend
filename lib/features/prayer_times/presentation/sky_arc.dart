@@ -146,7 +146,7 @@ class _SkyArcState extends State<SkyArc> with TickerProviderStateMixin {
         final width = constraints.maxWidth;
         final height =
             [
-              width * 0.5,
+              width * 0.47,
               240.0,
               // Leaves room for the rest when the phone lies on its side.
               MediaQuery.sizeOf(context).height * 0.4,
@@ -221,13 +221,16 @@ class _SkyPainter extends CustomPainter {
   final Color land;
 
   static const landHeight = 26.0;
+  static const _glowRoom = 48.0;
   static const margin = 40.0;
   static const _bodyRadius = 14.0;
 
   @override
   void paint(Canvas canvas, Size size) {
     // The glow must not reach the page below the land.
-    canvas.clipRect(Offset.zero & size);
+    // The glow may reach up behind the title. A little further down than its
+    // own edge, the land leaves no line above the page.
+    canvas.clipRect(Rect.fromLTRB(0, -_glowRoom, size.width, size.height + 1));
     final horizon = size.height - landHeight;
     final center = Offset(size.width / 2, horizon);
     final radiusX = size.width / 2 - margin;

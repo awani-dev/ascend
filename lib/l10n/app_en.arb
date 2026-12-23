@@ -558,5 +558,7 @@
   "topicSleep": "Sleep and waking",
   "topicTravel": "Travel",
   "topicWeather": "Weather and new moon",
-  "unsaveAthkar": "Remove from saved"
+  "unsaveAthkar": "Remove from saved",
+  "minutesLeft": "minutes left",
+  "hoursLeft": "hours left"
 }

@@ -1751,4 +1751,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'সেভ থেকে সরান';
+
+  @override
+  String get minutesLeft => 'মিনিট বাকি';
+
+  @override
+  String get hoursLeft => 'ঘণ্টা বাকি';
 }

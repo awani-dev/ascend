@@ -1772,4 +1772,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'Remover dos salvos';
+
+  @override
+  String get minutesLeft => 'minutos restantes';
+
+  @override
+  String get hoursLeft => 'horas restantes';
 }

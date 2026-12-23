@@ -1791,4 +1791,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unsaveAthkar => 'إزالة من المحفوظة';
+
+  @override
+  String get minutesLeft => 'الوقت المتبقي بالدقائق';
+
+  @override
+  String get hoursLeft => 'الوقت المتبقي بالساعات';
 }

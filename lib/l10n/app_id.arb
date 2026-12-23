@@ -508,5 +508,7 @@
   "topicSleep": "Tidur dan bangun",
   "topicTravel": "Perjalanan",
   "topicWeather": "Cuaca dan hilal",
-  "unsaveAthkar": "Hapus dari tersimpan"
+  "unsaveAthkar": "Hapus dari tersimpan",
+  "minutesLeft": "menit lagi",
+  "hoursLeft": "jam lagi"
 }

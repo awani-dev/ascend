@@ -90,7 +90,7 @@ class FastingPill extends ConsumerWidget {
           ? const SizedBox(width: double.infinity)
           : Padding(
               key: ValueKey(content.runtimeType),
-              padding: const EdgeInsets.only(top: 14),
+              padding: const EdgeInsets.only(bottom: 12),
               child: content,
             ),
     );
@@ -133,7 +133,7 @@ class _Shell extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: SizedBox(width: double.infinity, child: child),
       ),
     ),
@@ -318,16 +318,60 @@ class _Question extends ConsumerWidget {
   }
 }
 
+/// What the fast is doing, on one line with the time of Maghrib.
+class _Line extends StatelessWidget {
+  const new({required this.icon, required this.title, required this.end});
+
+  final Widget icon;
+  final String title;
+  final String end;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      spacing: 10,
+      children: [
+        IconTheme.merge(
+          data: IconThemeData(size: 22, color: theme.colorScheme.primary),
+          child: icon,
+        ),
+        // The time goes below when large text leaves no room beside it.
+        Expanded(
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 10,
+            children: [
+              Text(title, style: theme.textTheme.titleMedium),
+              Text(
+                end,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontFeatures: tabularFigures,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 extension on WidgetRef {
+  String maghribTime(BuildContext context) {
+    final day = watch(_todayTimesProvider);
+    final schedule = watch(scheduleProvider);
+    if (day == null || schedule == null) return '';
+    return formatter(context).time(day[Prayer.maghrib], schedule.place.zoneId);
+  }
+
   /// Such as "Maghrib · 18:50".
   String maghribLabel(BuildContext context) {
     const prayer = Prayer.maghrib;
-    final day = watch(_todayTimesProvider);
-    final schedule = watch(scheduleProvider);
     final format = formatter(context);
-    if (day == null || schedule == null) return format.prayer(prayer);
-    final time = format.time(day[prayer], schedule.place.zoneId);
-    return '${format.prayer(prayer)} \u00B7 $time';
+    return '${format.prayer(prayer)} \u00B7 ${maghribTime(context)}';
   }
 }
 
@@ -340,10 +384,11 @@ class _InProgress extends ConsumerWidget {
     if (day == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final theme = Theme.of(context);
     final now = ref.watch(nowProvider);
     final (fajr, maghrib) = (day[Prayer.fajr], day[Prayer.maghrib]);
     final remaining = maghrib.difference(now);
+    // Started minutes count, so it never says 0 before Maghrib.
+    final minutes = (remaining.inSeconds / 60).ceil();
     // Whole minutes, so the line does not animate every second.
     final progress =
         now.difference(fajr).inMinutes / maghrib.difference(fajr).inMinutes;
@@ -357,19 +402,14 @@ class _InProgress extends ConsumerWidget {
         ),
         hint: l10n.changeAnswer,
         child: Column(
+          spacing: 10,
           children: [
-            _Heading(
-              moment: DayMoment.maghrib,
-              title: l10n.fasting,
-              detail: ref.maghribLabel(context),
-              end: Text(
-                format.countdown(remaining),
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontFeatures: tabularFigures,
-                ),
-              ),
+            _Line(
+              icon: DayMoment.maghrib.icon,
+              // To the minute. Only the countdown in the sky has seconds.
+              title: l10n.iftarIn(format.timeLeft(minutes)),
+              end: ref.maghribTime(context),
             ),
-            const SizedBox(height: 14),
             _FastLine(progress: progress.clamp(0.0, 1.0)),
           ],
         ),
@@ -384,18 +424,13 @@ class _Completed extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _Shell(
     child: Column(
+      spacing: 10,
       children: [
-        _Heading(
-          moment: DayMoment.maghrib,
+        _Line(
+          icon: const Icon(Icons.check_circle_outlined),
           title: context.l10n.fastCompleted,
-          detail: ref.maghribLabel(context),
-          end: Icon(
-            Icons.check_circle_outlined,
-            size: 32,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          end: ref.maghribTime(context),
         ),
-        const SizedBox(height: 14),
         const _FastLine(progress: 1),
       ],
     ),

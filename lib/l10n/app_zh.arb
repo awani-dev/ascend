@@ -508,5 +508,7 @@
   "topicSleep": "睡眠与醒来",
   "topicTravel": "旅行",
   "topicWeather": "天气与新月",
-  "unsaveAthkar": "取消收藏"
+  "unsaveAthkar": "取消收藏",
+  "minutesLeft": "剩余分钟",
+  "hoursLeft": "剩余小时"
 }

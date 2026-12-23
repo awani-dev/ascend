@@ -48,42 +48,50 @@ class MoonDate extends ConsumerWidget {
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final hijri = ref.watch(hijriTodayProvider);
-    final moon = ref.watch(moonOfDayProvider(ref.watch(todayProvider)));
-    return InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: () => unawaited(context.push('/moon')),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MoonDisc(
-              cycle: moon.light.cycle,
-              size: 40,
-              isSouthern: ref.watch(isSouthernProvider),
-              shade: Sky.night.horizon,
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (hijri != null)
-                    Text(
-                      format.hijri(hijri),
-                      style: context.titleFont(theme.textTheme.titleLarge),
-                    ),
-                  Text(
-                    '${format.moonPhase(moon.phase)} · '
-                    '${format.percent(moon.light.lit)}',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
+    final today = ref.watch(todayProvider);
+    final moon = ref.watch(moonOfDayProvider(today));
+    return Semantics(
+      value:
+          '${format.moonPhase(moon.phase)}, '
+          '${format.percent(moon.light.lit)}',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => unawaited(context.push('/moon')),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 10,
+            children: [
+              MoonDisc(
+                cycle: moon.light.cycle,
+                size: 32,
+                isSouthern: ref.watch(isSouthernProvider),
+                shade: Sky.night.horizon,
               ),
-            ),
-          ],
+              Flexible(
+                child: Wrap(
+                  spacing: 10,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (hijri != null)
+                      Text(
+                        format.hijri(hijri),
+                        style: context
+                            .titleFont(theme.textTheme.titleMedium)
+                            ?.copyWith(fontSize: 19),
+                      ),
+                    Text(
+                      format.shortDate(today),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
