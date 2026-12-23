@@ -213,6 +213,12 @@ class AscendNativePlugin :
 
     override fun showReminder(reminder: NativeReminder) = Notifications(context).deliver(reminder)
 
+    override fun appIcon(): String? = AppIcons(context).current
+
+    override fun setAppIcon(name: String, callback: (Result<Unit>) -> Unit) = callback(
+        runCatching { AppIcons(context).current = name },
+    )
+
     override fun canVibrate(): Boolean = haptics.supported
 
     override fun setKeepScreenOn(enabled: Boolean) {

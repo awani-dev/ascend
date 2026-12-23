@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Ascend, navy</title>
+<rect id="background" width="1024" height="1024" fill="#14213D"/>
+<g id="foreground">
+<path id="peak" fill="none" stroke="#FFFFFF" stroke-width="116" stroke-linecap="round" stroke-linejoin="round" d="M262 728L512 292L762 728"/>
+<circle id="sun" cx="512" cy="700" r="86" fill="#7FB0FF"/>
+</g>
+</svg>

@@ -593,7 +593,7 @@ enum NativeTriggerKind: Int, CaseIterable {
 enum NativeNotificationIcon: Int, CaseIterable {
   case moon = 0
   case prayer = 1
-  case arch = 2
+  case app = 2
 }
 
 enum NativeWidgetKind: Int, CaseIterable {
@@ -1839,6 +1839,9 @@ protocol AscendHostApi {
   func canVibrate() throws -> Bool
   /// Shows [reminder] now, as the stored plan would. Android only.
   func showReminder(reminder: NativeReminder) throws
+  /// The app icon in use. Null where the user cannot choose one.
+  func appIcon() throws -> String?
+  func setAppIcon(name: String, completion: @escaping (Result<Void, Error>) -> Void)
   func setKeepScreenOn(enabled: Bool) throws
   /// Android only: Flutter's own calls are ignored since Android 16.
   func showStatusBar(visible: Bool) throws
@@ -2071,6 +2074,37 @@ class AscendHostApiSetup {
       }
     } else {
       showReminderChannel.setMessageHandler(nil)
+    }
+    /// The app icon in use. Null where the user cannot choose one.
+    let appIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      appIconChannel.setMessageHandler { _, reply in
+        do {
+          let result = try api.appIcon()
+          reply(wrapResult(result))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      appIconChannel.setMessageHandler(nil)
+    }
+    let setAppIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.setAppIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      setAppIconChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let nameArg = args[0] as! String
+        api.setAppIcon(name: nameArg) { result in
+          switch result {
+          case .success:
+            reply(wrapResult(nil))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
+        }
+      }
+    } else {
+      setAppIconChannel.setMessageHandler(nil)
     }
     let setKeepScreenOnChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

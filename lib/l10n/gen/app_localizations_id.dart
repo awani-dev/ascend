@@ -918,7 +918,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get iconPrayer => 'Salat berikutnya';
 
   @override
-  String get iconArch => 'Lengkung Ascend';
+  String get iconSymbol => 'Simbol Ascend';
+
+  @override
+  String get appIcon => 'Ikon aplikasi';
+
+  @override
+  String get iconGraphite => 'Grafit';
+
+  @override
+  String get iconCobalt => 'Kobalt';
+
+  @override
+  String get iconNavy => 'Biru tua';
+
+  @override
+  String get iconWhite => 'Putih';
+
+  @override
+  String get appIconHint =>
+      'Layar utama mungkin perlu waktu sebentar untuk menampilkan ikon baru.';
 
   @override
   String get notificationColor => 'Warna notifikasi';

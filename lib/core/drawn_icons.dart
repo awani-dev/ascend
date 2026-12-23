@@ -10,7 +10,7 @@ enum Glyph {
   hands,
   alarm,
   gear,
-  arch,
+  app,
   dawn,
   sunrise,
   morningSun,
@@ -126,12 +126,6 @@ class _GlyphPainter extends CustomPainter {
     ..cubicTo(6, 17.8, 9.6, 18.3, 12, 20)
     ..close();
 
-  /// The left side of the arch.
-  static final Path _arch = Path()
-    ..moveTo(5.1, 20.6)
-    ..lineTo(5.1, 13.2)
-    ..cubicTo(5.1, 8.8, 7.85, 4.9, 12, 3.4);
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24, size.height / 24);
@@ -162,16 +156,17 @@ class _GlyphPainter extends CustomPainter {
             ..translate(-12, -20)
             ..drawPath(_hand, line);
         });
-      case Glyph.arch:
-        // The app icon: the sun rising in an arch.
-        _mirrored(canvas, () => canvas.drawPath(_arch, line));
-        canvas.drawArc(
-          const Rect.fromLTWH(8.5, 18, 7, 7),
-          pi,
-          pi,
-          true,
-          Paint()..color = color,
-        );
+      case Glyph.app:
+        // The app icon: the sun rising below a peak.
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(3.9, 19.6)
+              ..lineTo(12, 5)
+              ..lineTo(20.1, 19.6),
+            line,
+          )
+          ..drawCircle(const Offset(12, 18.2), 2.4, Paint()..color = color);
       case Glyph.dawn:
         _halfSun(canvas, line);
         _rays(canvas, line, const Offset(12, 17), 8, const [-150, -90, -30]);

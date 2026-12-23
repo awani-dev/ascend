@@ -622,7 +622,7 @@ enum class NativeTriggerKind(val raw: Int) {
 enum class NativeNotificationIcon(val raw: Int) {
   MOON(0),
   PRAYER(1),
-  ARCH(2);
+  APP(2);
 
   companion object {
     private val pigeonValues = values()
@@ -1882,6 +1882,9 @@ interface AscendHostApi {
   fun canVibrate(): Boolean
   /** Shows [reminder] now, as the stored plan would. Android only. */
   fun showReminder(reminder: NativeReminder)
+  /** The app icon in use. Null where the user cannot choose one. */
+  fun appIcon(): String?
+  fun setAppIcon(name: String, callback: (Result<Unit>) -> Unit)
   fun setKeepScreenOn(enabled: Boolean)
   /** Android only: Flutter's own calls are ignored since Android 16. */
   fun showStatusBar(visible: Boolean)
@@ -2146,6 +2149,40 @@ interface AscendHostApi {
               MessagesPigeonUtils.wrapError(exception)
             }
             reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.appIcon())
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.setAppIcon$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val nameArg = args[0] as String
+            api.setAppIcon(nameArg) { result: Result<Unit> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(MessagesPigeonUtils.wrapError(error))
+              } else {
+                reply.reply(MessagesPigeonUtils.wrapResult(null))
+              }
+            }
           }
         } else {
           channel.setMessageHandler(null)

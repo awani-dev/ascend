@@ -919,7 +919,26 @@ class AppLocalizationsUr extends AppLocalizations {
   String get iconPrayer => 'اگلی نماز';
 
   @override
-  String get iconArch => 'Ascend محراب';
+  String get iconSymbol => 'Ascend کی علامت';
+
+  @override
+  String get appIcon => 'ایپ آئیکن';
+
+  @override
+  String get iconGraphite => 'گریفائٹ';
+
+  @override
+  String get iconCobalt => 'کوبالٹ';
+
+  @override
+  String get iconNavy => 'گہرا نیلا';
+
+  @override
+  String get iconWhite => 'سفید';
+
+  @override
+  String get appIconHint =>
+      'ہوم اسکرین پر نیا آئیکن ظاہر ہونے میں کچھ لمحے لگ سکتے ہیں۔';
 
   @override
   String get notificationColor => 'اطلاع کا رنگ';

@@ -119,12 +119,10 @@ class TriggerScheduler(private val context: Context) {
             Uri.Builder().scheme("ascend").authority(kind.name.lowercase()).appendPath(id).build().toString()
 
         fun openAppIntent(context: Context): PendingIntent {
-            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
-                ?: Intent()
             return PendingIntent.getActivity(
                 context,
                 1,
-                launch,
+                AppIcons(context).launchIntent(),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }

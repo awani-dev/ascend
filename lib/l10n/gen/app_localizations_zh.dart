@@ -891,7 +891,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iconPrayer => '下一次礼拜';
 
   @override
-  String get iconArch => 'Ascend 拱门';
+  String get iconSymbol => 'Ascend 标志';
+
+  @override
+  String get appIcon => '应用图标';
+
+  @override
+  String get iconGraphite => '石墨';
+
+  @override
+  String get iconCobalt => '钴蓝';
+
+  @override
+  String get iconNavy => '藏青';
+
+  @override
+  String get iconWhite => '白色';
+
+  @override
+  String get appIconHint => '主屏幕可能需要片刻才能显示新图标。';
 
   @override
   String get notificationColor => '通知颜色';

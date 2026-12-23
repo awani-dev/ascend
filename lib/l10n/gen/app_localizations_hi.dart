@@ -916,7 +916,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get iconPrayer => 'अगली नमाज़';
 
   @override
-  String get iconArch => 'Ascend मेहराब';
+  String get iconSymbol => 'Ascend चिह्न';
+
+  @override
+  String get appIcon => 'ऐप आइकन';
+
+  @override
+  String get iconGraphite => 'ग्रेफ़ाइट';
+
+  @override
+  String get iconCobalt => 'कोबाल्ट';
+
+  @override
+  String get iconNavy => 'नेवी';
+
+  @override
+  String get iconWhite => 'सफ़ेद';
+
+  @override
+  String get appIconHint =>
+      'होम स्क्रीन पर नया आइकन दिखने में थोड़ा समय लग सकता है।';
 
   @override
   String get notificationColor => 'सूचना का रंग';

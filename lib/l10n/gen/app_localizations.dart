@@ -1719,11 +1719,47 @@ abstract class AppLocalizations {
   /// **'Next prayer'**
   String get iconPrayer;
 
-  /// No description provided for @iconArch.
+  /// No description provided for @iconSymbol.
   ///
   /// In en, this message translates to:
-  /// **'Ascend arch'**
-  String get iconArch;
+  /// **'Ascend symbol'**
+  String get iconSymbol;
+
+  /// No description provided for @appIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get appIcon;
+
+  /// No description provided for @iconGraphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get iconGraphite;
+
+  /// No description provided for @iconCobalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cobalt'**
+  String get iconCobalt;
+
+  /// No description provided for @iconNavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Navy'**
+  String get iconNavy;
+
+  /// No description provided for @iconWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get iconWhite;
+
+  /// No description provided for @appIconHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home screen may need a moment to show the new icon.'**
+  String get appIconHint;
 
   /// No description provided for @notificationColor.
   ///

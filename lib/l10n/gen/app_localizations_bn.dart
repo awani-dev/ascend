@@ -912,7 +912,26 @@ class AppLocalizationsBn extends AppLocalizations {
   String get iconPrayer => 'পরের নামাজ';
 
   @override
-  String get iconArch => 'Ascend খিলান';
+  String get iconSymbol => 'Ascend প্রতীক';
+
+  @override
+  String get appIcon => 'অ্যাপ আইকন';
+
+  @override
+  String get iconGraphite => 'গ্রাফাইট';
+
+  @override
+  String get iconCobalt => 'কোবাল্ট';
+
+  @override
+  String get iconNavy => 'নেভি';
+
+  @override
+  String get iconWhite => 'সাদা';
+
+  @override
+  String get appIconHint =>
+      'হোম স্ক্রিনে নতুন আইকন দেখাতে একটু সময় লাগতে পারে।';
 
   @override
   String get notificationColor => 'বিজ্ঞপ্তির রং';

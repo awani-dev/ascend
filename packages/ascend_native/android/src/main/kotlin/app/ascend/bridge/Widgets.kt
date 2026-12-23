@@ -90,13 +90,10 @@ object Widgets {
      * Opens the prayers, whichever page the app was on. The activity is named,
      * because its links are closed to intents that only name the app.
      */
-    fun openIntent(context: Context): PendingIntent {
-        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
-        return PendingIntent.getActivity(
-            context,
-            4,
-            Intent(Intent.ACTION_VIEW, Uri.parse("ascend://open/")).setComponent(launch?.component),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-    }
+    fun openIntent(context: Context): PendingIntent = PendingIntent.getActivity(
+        context,
+        4,
+        Intent(Intent.ACTION_VIEW, Uri.parse("ascend://open/")).setComponent(AppIcons(context).launchIntent().component),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
 }

@@ -224,7 +224,7 @@ class _SmallIcon extends ConsumerWidget {
           NotificationIcon.prayer when next != null => DayMoment.ofPrayer(
             next,
           ).icon,
-          _ => const DrawnIcon(Glyph.arch),
+          _ => const DrawnIcon(Glyph.app),
         },
       ),
     );

@@ -24,6 +24,7 @@ import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
+import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter/widgets.dart';
@@ -207,6 +208,11 @@ final class FakeDevice implements DevicePlatform {
   Future<bool> canVibrate() async => true;
   @override
   Future<void> stopPreview() async {}
+  AppIcon? icon = AppIcon.graphite;
+  @override
+  Future<AppIcon?> appIcon() async => icon;
+  @override
+  Future<void> setAppIcon(AppIcon icon) async => this.icon = icon;
   @override
   Future<void> keepScreenOn({required bool enabled}) async {}
 

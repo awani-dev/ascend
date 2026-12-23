@@ -931,7 +931,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get iconPrayer => 'Следующий намаз';
 
   @override
-  String get iconArch => 'Арка Ascend';
+  String get iconSymbol => 'Символ Ascend';
+
+  @override
+  String get appIcon => 'Значок приложения';
+
+  @override
+  String get iconGraphite => 'Графит';
+
+  @override
+  String get iconCobalt => 'Кобальт';
+
+  @override
+  String get iconNavy => 'Тёмно-синий';
+
+  @override
+  String get iconWhite => 'Белый';
+
+  @override
+  String get appIconHint =>
+      'Новый значок может появиться на главном экране не сразу.';
 
   @override
   String get notificationColor => 'Цвет уведомления';

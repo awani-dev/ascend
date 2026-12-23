@@ -16,6 +16,7 @@ import 'package:ascend/features/notifications/presentation/notification_settings
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
+import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
@@ -393,6 +394,35 @@ void main() {
       find.byTooltip('Reset Text size to default').hitTestable(),
       findsNothing,
     );
+    await tester.stop();
+  });
+
+  testWidgets('the app icon is chosen in the appearance settings', (
+    tester,
+  ) async {
+    final a = app();
+    await tester.start(a);
+    GoRouter.of(tester.element(find.byType(NavigationBar)))
+        .go('/section/appearance');
+    await tester.settle();
+    await tester.scrollUntilVisible(
+      find.text('Cobalt'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Cobalt'));
+    await tester.settle();
+    bool isChosen(String name) => tester
+        .getSemantics(find.text(name))
+        .flagsCollection
+        .isSelected
+        .toBoolOrNull()!;
+    expect(isChosen('Graphite'), isTrue);
+    await tester.tap(find.text('Cobalt'));
+    await tester.settle();
+    expect(a.device.icon, AppIcon.cobalt);
+    expect(isChosen('Cobalt'), isTrue);
+    expect(isChosen('Graphite'), isFalse);
     await tester.stop();
   });
 

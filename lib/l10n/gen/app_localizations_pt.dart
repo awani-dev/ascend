@@ -926,7 +926,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String get iconPrayer => 'Próxima oração';
 
   @override
-  String get iconArch => 'Arco do Ascend';
+  String get iconSymbol => 'Símbolo do Ascend';
+
+  @override
+  String get appIcon => 'Ícone do app';
+
+  @override
+  String get iconGraphite => 'Grafite';
+
+  @override
+  String get iconCobalt => 'Cobalto';
+
+  @override
+  String get iconNavy => 'Marinho';
+
+  @override
+  String get iconWhite => 'Branco';
+
+  @override
+  String get appIconHint =>
+      'A tela inicial pode levar um momento para mostrar o novo ícone.';
 
   @override
   String get notificationColor => 'Cor da notificação';

@@ -203,7 +203,7 @@ class PlanStore(context: Context) {
             showFasting = o.optBoolean("fasting", true),
             showMoon = o.optBoolean("moon", true),
             icon = NativeNotificationIcon.entries
-                .firstOrNull { it.name == o.optString("icon") } ?: NativeNotificationIcon.ARCH,
+                .firstOrNull { it.name == o.optString("icon") } ?: NativeNotificationIcon.APP,
             isSouthern = o.optBoolean("southern", false),
             accentLight = o.optLong("accentLight", 0xFF8F4E00),
             accentDark = o.optLong("accentDark", 0xFFFFC56B),

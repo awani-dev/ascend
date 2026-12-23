@@ -918,7 +918,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get iconPrayer => 'Sıradaki namaz';
 
   @override
-  String get iconArch => 'Ascend kemeri';
+  String get iconSymbol => 'Ascend simgesi';
+
+  @override
+  String get appIcon => 'Uygulama simgesi';
+
+  @override
+  String get iconGraphite => 'Grafit';
+
+  @override
+  String get iconCobalt => 'Kobalt';
+
+  @override
+  String get iconNavy => 'Lacivert';
+
+  @override
+  String get iconWhite => 'Beyaz';
+
+  @override
+  String get appIconHint =>
+      'Yeni simgenin ana ekranda görünmesi biraz sürebilir.';
 
   @override
   String get notificationColor => 'Bildirim rengi';

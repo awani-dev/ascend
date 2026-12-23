@@ -159,7 +159,9 @@ enum NotificationIcon {
 
   /// The sun or moon of the next prayer.
   prayer,
-  arch,
+
+  /// The symbol of the app icon.
+  app,
 }
 
 /// The accent of a notification: its icon, countdown and highlights.
@@ -361,7 +363,11 @@ final class NotificationSettings {
         Prayer.values.byName(key): value! as int,
     },
     // Missing in settings saved by earlier versions.
-    icon: NotificationIcon.values.byName(json['icon'] as String? ?? 'moon'),
+    icon: switch (json['icon']) {
+      // Its name when the app icon was an arch.
+      'arch' => NotificationIcon.app,
+      final name => NotificationIcon.values.byName(name as String? ?? 'moon'),
+    },
     color: NotificationColor.values.byName(json['color'] as String? ?? 'amber'),
     look: switch (json['look']) {
       final Map<String, Object?> look => ReminderLook.fromJson(look),

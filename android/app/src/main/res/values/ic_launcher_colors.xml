@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/build_icons.ps1. -->
+<resources>
+    <color name="ic_launcher_background">#16181D</color>
+    <color name="ic_launcher_cobalt_background">#1D4ED8</color>
+    <color name="ic_launcher_navy_background">#14213D</color>
+    <color name="ic_launcher_white_background">#FFFFFF</color>
+</resources>

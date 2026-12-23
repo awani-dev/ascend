@@ -161,7 +161,7 @@ class NotificationSettingsView extends ConsumerWidget {
             options: {
               NotificationIcon.moon: l10n.iconMoon,
               NotificationIcon.prayer: l10n.iconPrayer,
-              NotificationIcon.arch: l10n.iconArch,
+              NotificationIcon.app: l10n.iconSymbol,
             },
             onChanged: (v) => set(settings.copyWith(icon: v)),
           ),

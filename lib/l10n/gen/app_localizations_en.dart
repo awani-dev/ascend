@@ -921,7 +921,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get iconPrayer => 'Next prayer';
 
   @override
-  String get iconArch => 'Ascend arch';
+  String get iconSymbol => 'Ascend symbol';
+
+  @override
+  String get appIcon => 'App icon';
+
+  @override
+  String get iconGraphite => 'Graphite';
+
+  @override
+  String get iconCobalt => 'Cobalt';
+
+  @override
+  String get iconNavy => 'Navy';
+
+  @override
+  String get iconWhite => 'White';
+
+  @override
+  String get appIconHint =>
+      'Your home screen may need a moment to show the new icon.';
 
   @override
   String get notificationColor => 'Notification color';

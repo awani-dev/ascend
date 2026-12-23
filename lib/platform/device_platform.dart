@@ -6,6 +6,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/platform/native_vibration.dart';
 import 'package:ascend_native/ascend_native.dart' as native;
 import 'package:file_picker/file_picker.dart';
@@ -66,6 +67,10 @@ abstract interface class DevicePlatform {
   Future<void> previewVibration(ReminderVibration vibration);
   Future<bool> canVibrate();
   Future<void> keepScreenOn({required bool enabled});
+
+  /// The app icon in use. Null where the user cannot choose one.
+  Future<AppIcon?> appIcon();
+  Future<void> setAppIcon(AppIcon icon);
   Future<void> showStatusBar({required bool visible});
   Stream<CompassSample> headings();
 
@@ -166,6 +171,13 @@ final class NativeDevicePlatform implements DevicePlatform {
 
   @override
   Future<void> stopPreview() => _host.stopPreview();
+
+  @override
+  Future<AppIcon?> appIcon() async =>
+      AppIcon.values.asNameMap()[await _host.appIcon()];
+
+  @override
+  Future<void> setAppIcon(AppIcon icon) => _host.setAppIcon(icon.name);
 
   @override
   Future<void> keepScreenOn({required bool enabled}) =>

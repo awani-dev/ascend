@@ -156,7 +156,7 @@ class NativeStrings {
   String channelPersistent;
 }
 
-enum NativeNotificationIcon { moon, prayer, arch }
+enum NativeNotificationIcon { moon, prayer, app }
 
 enum NativeWidgetKind { next, day }
 
@@ -404,6 +404,12 @@ abstract class AscendHostApi {
 
   /// Shows [reminder] now, as the stored plan would. Android only.
   void showReminder(NativeReminder reminder);
+
+  /// The app icon in use. Null where the user cannot choose one.
+  String? appIcon();
+
+  @asyncCallback
+  void setAppIcon(String name);
 
   void setKeepScreenOn(bool enabled);
 

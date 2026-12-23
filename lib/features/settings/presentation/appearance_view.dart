@@ -2,6 +2,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -81,6 +82,7 @@ class AppearanceSettingsView extends ConsumerWidget {
               ),
           ],
         ),
+        const AppIconPicker(),
         SettingsHeading(l10n.font),
         FontTile<InterfaceFont>(
           label: l10n.interfaceFont,

@@ -200,7 +200,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
       icon: switch (notifications.icon) {
         NotificationIcon.moon => NativeNotificationIcon.moon,
         NotificationIcon.prayer => NativeNotificationIcon.prayer,
-        NotificationIcon.arch => NativeNotificationIcon.arch,
+        NotificationIcon.app => NativeNotificationIcon.app,
       },
       accentLight: accent(Brightness.light),
       accentDark: accent(Brightness.dark),

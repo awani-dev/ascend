@@ -924,7 +924,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get iconPrayer => 'Nächstes Gebet';
 
   @override
-  String get iconArch => 'Ascend-Bogen';
+  String get iconSymbol => 'Ascend-Symbol';
+
+  @override
+  String get appIcon => 'App-Symbol';
+
+  @override
+  String get iconGraphite => 'Graphit';
+
+  @override
+  String get iconCobalt => 'Kobalt';
+
+  @override
+  String get iconNavy => 'Marine';
+
+  @override
+  String get iconWhite => 'Weiß';
+
+  @override
+  String get appIconHint =>
+      'Der Startbildschirm zeigt das neue Symbol eventuell erst nach einem Moment.';
 
   @override
   String get notificationColor => 'Farbe der Benachrichtigung';

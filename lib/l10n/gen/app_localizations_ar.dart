@@ -929,7 +929,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iconPrayer => 'الصلاة التالية';
 
   @override
-  String get iconArch => 'محراب Ascend';
+  String get iconSymbol => 'رمز Ascend';
+
+  @override
+  String get appIcon => 'أيقونة التطبيق';
+
+  @override
+  String get iconGraphite => 'غرافيت';
+
+  @override
+  String get iconCobalt => 'كوبالت';
+
+  @override
+  String get iconNavy => 'كحلي';
+
+  @override
+  String get iconWhite => 'أبيض';
+
+  @override
+  String get appIconHint =>
+      'قد تحتاج شاشتك الرئيسية إلى لحظات لإظهار الأيقونة الجديدة.';
 
   @override
   String get notificationColor => 'لون الإشعار';
