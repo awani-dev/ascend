@@ -273,13 +273,40 @@ class FontTile<T extends AppFont> extends StatelessWidget {
         context: context,
         isScrollControlled: true,
         useSafeArea: true,
-        builder: _sheet,
+        builder: (_) => _FontSheet(
+          label: label,
+          value: value,
+          fonts: fonts,
+          sample: sample,
+          isArabic: isArabic,
+          hint: hint,
+        ),
       );
       if (picked != null) onChanged(picked);
     },
   );
+}
 
-  Widget _sheet(BuildContext context) {
+/// Every font in its own letters. Closes with the one that was tapped.
+class _FontSheet<T extends AppFont> extends StatelessWidget {
+  const new({
+    required this.label,
+    required this.value,
+    required this.fonts,
+    required this.sample,
+    required this.isArabic,
+    required this.hint,
+  });
+
+  final String label;
+  final T value;
+  final List<T> fonts;
+  final String sample;
+  final bool isArabic;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return SafeArea(

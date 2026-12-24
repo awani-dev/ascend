@@ -317,7 +317,6 @@ class _Day extends ConsumerWidget {
     final day = next == null ? null : schedule?.day(next.day).valueOrNull;
     if (next == null || day == null) return const SizedBox.shrink();
     final accent = _accent(context, ref);
-    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     final prayers = [
       for (final prayer in Prayer.values)
         if (prayer != Prayer.sunrise || showSunrise) prayer,
@@ -326,54 +325,80 @@ class _Day extends ConsumerWidget {
     final letters = prayers.fold(0, (sum, p) => sum + format.prayer(p).length);
     final sideBySide =
         letters <= 34 && MediaQuery.textScalerOf(context).scale(1) <= 1.2;
-    Widget item(Prayer prayer) {
-      final isNext = prayer == next.prayer;
-      final color = isNext ? accent : muted;
-      final style = TextStyle(
-        fontSize: sideBySide ? 12 : 14,
-        color: color,
-        fontFeatures: tabularFigures,
-      );
-      final icon = IconTheme(
-        data: IconThemeData(size: sideBySide ? 18 : 16, color: color),
-        child: DayMoment.ofPrayer(prayer).icon,
-      );
-      final name = Text(format.prayer(prayer), maxLines: 1, style: style);
-      final time = Text(
-        format.time(day[prayer], schedule!.place.zoneId),
-        maxLines: 1,
-        style: style,
-      );
-      return Container(
-        padding: sideBySide
-            ? const EdgeInsets.symmetric(vertical: 8, horizontal: 2)
-            : const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
-        decoration: BoxDecoration(
-          color: isNext ? accent.withValues(alpha: 0.16) : null,
-          borderRadius: BorderRadius.circular(12),
+    final items = [
+      for (final prayer in prayers)
+        _DayItem(
+          prayer: prayer,
+          time: format.time(day[prayer], schedule!.place.zoneId),
+          isNext: prayer == next.prayer,
+          accent: accent,
+          sideBySide: sideBySide,
         ),
-        child: sideBySide
-            ? Column(children: [icon, const SizedBox(height: 4), name, time])
-            : Row(
-                children: [
-                  icon,
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: PreviewEnds(start: name, end: time),
-                  ),
-                ],
-              ),
-      );
-    }
-
+    ];
     return sideBySide
         // Longer names get wider columns.
         ? Table(
             defaultColumnWidth: const IntrinsicColumnWidth(flex: 1),
-            children: [
-              TableRow(children: [for (final prayer in prayers) item(prayer)]),
-            ],
+            children: [TableRow(children: items)],
           )
-        : Column(children: [for (final prayer in prayers) item(prayer)]);
+        : Column(children: items);
+  }
+}
+
+class _DayItem extends ConsumerWidget {
+  const new({
+    required this.prayer,
+    required this.time,
+    required this.isNext,
+    required this.accent,
+    required this.sideBySide,
+  });
+
+  final Prayer prayer;
+  final String time;
+  final bool isNext;
+  final Color accent;
+  final bool sideBySide;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final color = isNext
+        ? accent
+        : Theme.of(context).colorScheme.onSurfaceVariant;
+    final style = TextStyle(
+      fontSize: sideBySide ? 12 : 14,
+      color: color,
+      fontFeatures: tabularFigures,
+    );
+    final icon = IconTheme(
+      data: IconThemeData(size: sideBySide ? 18 : 16, color: color),
+      child: DayMoment.ofPrayer(prayer).icon,
+    );
+    final name = Text(
+      ref.formatter(context).prayer(prayer),
+      maxLines: 1,
+      style: style,
+    );
+    final timeText = Text(time, maxLines: 1, style: style);
+    return Container(
+      padding: sideBySide
+          ? const EdgeInsets.symmetric(vertical: 8, horizontal: 2)
+          : const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
+      decoration: BoxDecoration(
+        color: isNext ? accent.withValues(alpha: 0.16) : null,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: sideBySide
+          ? Column(children: [icon, const SizedBox(height: 4), name, timeText])
+          : Row(
+              children: [
+                icon,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: PreviewEnds(start: name, end: timeText),
+                ),
+              ],
+            ),
+    );
   }
 }

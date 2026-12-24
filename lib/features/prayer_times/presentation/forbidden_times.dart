@@ -73,26 +73,6 @@ class ForbiddenTimes extends ConsumerWidget {
     String time(DateTime at) => format.time(at, zone);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    Widget row(String name, String time, {bool isNow = false}) {
-      final style = theme.textTheme.bodyLarge?.copyWith(
-        color: isNow ? theme.colorScheme.primary : null,
-        fontWeight: isNow ? FontWeight.w600 : null,
-      );
-      return MergeSemantics(
-        child: SizedBox(
-          width: double.infinity,
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: 12,
-            children: [
-              Text(name, style: style),
-              Text(time, style: style?.copyWith(fontFeatures: tabularFigures)),
-            ],
-          ),
-        ),
-      );
-    }
-
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -109,16 +89,16 @@ class ForbiddenTimes extends ConsumerWidget {
             ),
             for (final window in day.forbidden) ...[
               if (window.time == ForbiddenTime.sunrise)
-                row(
+                _TimeRow(
                   l10n.afterFajrPrayer,
                   l10n.untilTime(time(day[Prayer.sunrise])),
                 ),
               if (window.time == ForbiddenTime.sunset)
-                row(
+                _TimeRow(
                   l10n.afterAsrPrayer,
                   l10n.untilTime(time(day[Prayer.maghrib])),
                 ),
-              row(
+              _TimeRow(
                 switch (window.time) {
                   ForbiddenTime.sunrise => l10n.sunrise,
                   ForbiddenTime.noon => l10n.sunHighest,
@@ -139,6 +119,36 @@ class ForbiddenTimes extends ConsumerWidget {
               ].join('\n'),
               style: theme.textTheme.bodySmall,
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TimeRow extends StatelessWidget {
+  const new(this.name, this.time, {this.isNow = false});
+
+  final String name;
+  final String time;
+  final bool isNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodyLarge?.copyWith(
+      color: isNow ? theme.colorScheme.primary : null,
+      fontWeight: isNow ? FontWeight.w600 : null,
+    );
+    return MergeSemantics(
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 12,
+          children: [
+            Text(name, style: style),
+            Text(time, style: style?.copyWith(fontFeatures: tabularFigures)),
           ],
         ),
       ),

@@ -126,19 +126,6 @@ class _Question extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // Both look the same, so neither answer is pushed.
-    Widget answer(String label, {required bool fasting}) => FilledButton.tonal(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(56, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-      ),
-      onPressed: () {
-        unawaited(HapticFeedback.selectionClick());
-        ref.read(_changingProvider.notifier).stop();
-        unawaited(ref.read(fastingProvider.notifier).answer(fasting: fasting));
-      },
-      child: Text(label),
-    );
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 4),
       child: OverflowBar(
@@ -155,14 +142,36 @@ class _Question extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              answer(l10n.no, fasting: false),
-              answer(l10n.yes, fasting: true),
+              _Answer(l10n.no, fasting: false),
+              _Answer(l10n.yes, fasting: true),
             ],
           ),
         ],
       ),
     );
   }
+}
+
+/// Both look the same, so neither answer is pushed.
+class _Answer extends ConsumerWidget {
+  const new(this.label, {required this.fasting});
+
+  final String label;
+  final bool fasting;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => FilledButton.tonal(
+    style: FilledButton.styleFrom(
+      minimumSize: const Size(56, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+    ),
+    onPressed: () {
+      unawaited(HapticFeedback.selectionClick());
+      ref.read(_changingProvider.notifier).stop();
+      unawaited(ref.read(fastingProvider.notifier).answer(fasting: fasting));
+    },
+    child: Text(label),
+  );
 }
 
 /// The fast in a few words, for the row of Maghrib: the time left until then,
@@ -180,19 +189,6 @@ class FastingNote extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     if (ref.watch(_changingProvider)) return const SizedBox.shrink();
-    Widget button(String text, {required Color color, String? spoken}) =>
-        Semantics(
-          hint: l10n.changeAnswer,
-          child: TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: color,
-              minimumSize: const Size(48, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-            ),
-            onPressed: ref.read(_changingProvider.notifier).start,
-            child: Text(text, semanticsLabel: spoken),
-          ),
-        );
     switch (ref.watch(fastingStatusProvider)) {
       case FastingStatus.unanswered || FastingStatus.hidden:
         return const SizedBox.shrink();
@@ -205,7 +201,7 @@ class FastingNote extends ConsumerWidget {
           ),
         );
       case FastingStatus.notFasting:
-        return button(l10n.notFasting, color: color);
+        return _ChangeButton(l10n.notFasting, color: color);
       case FastingStatus.completed:
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -236,11 +232,35 @@ class FastingNote extends ConsumerWidget {
             (now) => (maghrib.difference(now).inSeconds / 60).ceil(),
           ),
         );
-        return button(
+        return _ChangeButton(
           l10n.iftarIn(format.shortDuration(minutes)),
           color: activeColor,
           spoken: l10n.iftarIn(format.timeLeft(minutes)),
         );
     }
   }
+}
+
+class _ChangeButton extends ConsumerWidget {
+  const new(this.text, {required this.color, this.spoken});
+
+  final String text;
+  final Color color;
+
+  /// For screen readers, when [text] is shortened.
+  final String? spoken;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Semantics(
+    hint: context.l10n.changeAnswer,
+    child: TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: color,
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+      ),
+      onPressed: ref.read(_changingProvider.notifier).start,
+      child: Text(text, semanticsLabel: spoken),
+    ),
+  );
 }

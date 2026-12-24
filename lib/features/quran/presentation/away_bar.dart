@@ -31,11 +31,22 @@ class AwayBar extends ConsumerWidget {
     final reading = ref.watch(readingsProvider).value?.current;
     final isAway = reading != null && order.isAway(reading, first, last);
     return FadeSwitcher(
-      child: isAway ? _bar(context, ref, reading.place) : child,
+      child: isAway
+          ? _ReturnBar(order: order, place: reading.place, onReturn: onReturn)
+          : child,
     );
   }
+}
 
-  Widget _bar(BuildContext context, WidgetRef ref, AyahRef place) {
+class _ReturnBar extends ConsumerWidget {
+  const new({required this.order, required this.place, required this.onReturn});
+
+  final VerseOrder order;
+  final AyahRef place;
+  final ValueChanged<AyahRef> onReturn;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final format = ref.formatter(context);

@@ -266,7 +266,15 @@ class _Prayers extends ConsumerWidget {
         final isStrip = (widest + 4) * prayers.length <= constraints.maxWidth;
         final cells = [
           for (final p in prayers)
-            _cell(p.prayer, p.name, p.time, p.prayer == next.prayer, isStrip),
+            _Cell(
+              prayer: p.prayer,
+              name: p.name,
+              time: p.time,
+              isNext: p.prayer == next.prayer,
+              isStrip: isStrip,
+              palette: palette,
+              size: size,
+            ),
         ];
         return isStrip
             ? Row(children: [for (final cell in cells) Expanded(child: cell)])
@@ -274,14 +282,31 @@ class _Prayers extends ConsumerWidget {
       },
     );
   }
+}
 
-  Widget _cell(
-    Prayer prayer,
-    String name,
-    String time,
-    bool isNext,
-    bool isStrip,
-  ) {
+class _Cell extends StatelessWidget {
+  const new({
+    required this.prayer,
+    required this.name,
+    required this.time,
+    required this.isNext,
+    required this.isStrip,
+    required this.palette,
+    required this.size,
+  });
+
+  final Prayer prayer;
+  final String name;
+  final String time;
+  final bool isNext;
+
+  /// Side by side with the others, instead of a row of its own.
+  final bool isStrip;
+  final SurfacePalette palette;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
     final icon = IconTheme(
       data: IconThemeData(
         size: 20,

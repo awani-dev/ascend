@@ -72,17 +72,6 @@ class _Shape extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final color = isMain ? colors.onPrimary : colors.onSurface;
-    Widget line(String? text, TextStyle? style, double width) => text != null
-        ? Text(text, style: style?.copyWith(color: color))
-        : Container(
-            width: width,
-            decoration: BoxDecoration(
-              color: colors.secondaryContainer,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            // As high as the words that will be there.
-            child: Text(' ', style: style?.copyWith(height: 1)),
-          );
     return Card(
       color: isMain ? colors.primary : null,
       clipBehavior: Clip.antiAlias,
@@ -104,8 +93,18 @@ class _Shape extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: title == null ? 6 : 0,
                     children: [
-                      line(title, theme.textTheme.titleMedium, 136),
-                      line(detail, theme.textTheme.bodyMedium, 96),
+                      _Line(
+                        title,
+                        style: theme.textTheme.titleMedium,
+                        color: color,
+                        emptyWidth: 136,
+                      ),
+                      _Line(
+                        detail,
+                        style: theme.textTheme.bodyMedium,
+                        color: color,
+                        emptyWidth: 96,
+                      ),
                     ],
                   ),
                 ),
@@ -117,4 +116,33 @@ class _Shape extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A line of text, or a bar in its place while there is none.
+class _Line extends StatelessWidget {
+  const new(
+    this.text, {
+    required this.style,
+    required this.color,
+    required this.emptyWidth,
+  });
+
+  final String? text;
+  final TextStyle? style;
+  final Color color;
+  final double emptyWidth;
+
+  @override
+  Widget build(BuildContext context) => switch (text) {
+    final text? => Text(text, style: style?.copyWith(color: color)),
+    null => Container(
+      width: emptyWidth,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      // As high as the words that will be there.
+      child: Text(' ', style: style?.copyWith(height: 1)),
+    ),
+  };
 }
