@@ -1,19 +1,10 @@
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
-import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/quran/presentation/reading_controller.dart';
-import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
+import 'package:ascend/features/settings/presentation/backup_controller.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -36,37 +27,20 @@ class DataSettingsView extends ConsumerWidget {
           title: Text(l10n.exportSettings),
           subtitle: Text(l10n.exportHint),
           onTap: () async {
-            final settings = ref.read(settingsProvider);
-            final List<String> tooLarge;
+            final List<String?>? tooLarge;
             try {
-              final read = await services.files.readSounds(
-                settings.customSounds.keys,
-              );
-              final icon = await services.device.appIcon();
-              final saved = await services.files.export(
-                services.backup.write(
-                  settings,
-                  sounds: read.sounds,
-                  appIcon: icon?.name,
-                ),
-              );
-              if (!saved) return;
-              tooLarge = read.tooLarge;
+              tooLarge = await ref.read(backupProvider).export();
             } on Exception catch (error, stack) {
               services.log.add(error, stack);
               if (context.mounted) _say(context, l10n.exportFailed);
               return;
             }
-            if (!context.mounted) return;
+            if (tooLarge == null || !context.mounted) return;
             _say(
               context,
               tooLarge.isEmpty
                   ? l10n.exported
-                  : l10n.exportedWithout(
-                      tooLarge
-                          .map((id) => settings.customSounds[id])
-                          .join(' · '),
-                    ),
+                  : l10n.exportedWithout(tooLarge.join(' · ')),
             );
           },
         ),
@@ -78,32 +52,9 @@ class DataSettingsView extends ConsumerWidget {
           onTap: () async {
             final text = await services.files.import();
             if (text == null || !context.mounted) return;
-            final restored = services.backup.restore(text);
-            if (restored == null) {
-              _say(context, l10n.importFailed);
-              return;
-            }
-            final (:settings, :sounds, :appIcon) = restored;
-            final icons = ref.read(appIconProvider.notifier);
-            _reload(ref);
-            final saved = await services.files.writeSounds(sounds);
-            await ref
-                .read(settingsProvider.notifier)
-                .change(
-                  (s) => settings.copyWith(
-                    onboarded: true,
-                    place: settings.place ?? s.place,
-                    customSounds: {
-                      ...s.customSounds,
-                      for (final id in saved) id: ?settings.customSounds[id],
-                    },
-                  ),
-                );
-            if (AppIcon.named(appIcon) case final icon?
-                when icon != await services.device.appIcon()) {
-              await icons.choose(icon);
-            }
-            if (context.mounted) _say(context, l10n.imported);
+            final isBackup = await ref.read(backupProvider).restore(text);
+            if (!context.mounted) return;
+            _say(context, isBackup ? l10n.imported : l10n.importFailed);
           },
         ),
         ListTile(
@@ -135,18 +86,6 @@ class DataSettingsView extends ConsumerWidget {
       ],
     );
   }
-
-  /// Everything that was read from the database before it was replaced.
-  static void _reload(WidgetRef ref) => <ProviderOrFamily>[
-    alarmsProvider,
-    bookmarksProvider,
-    readingsProvider,
-    readingProvider,
-    tasbeehProvider,
-    fastingProvider,
-    savedAthkarProvider,
-    athkarProgressProvider,
-  ].forEach(ref.invalidate);
 }
 
 final _versionProvider = FutureProvider<String>((ref) async {
