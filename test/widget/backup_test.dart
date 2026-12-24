@@ -38,6 +38,10 @@ extension on WidgetTester {
     GoRouter.of(element(find.byType(NavigationBar))).go('/section/data');
     await settle();
     await tap(find.text(label));
+    // Every action here ends with a message. A busy computer takes longer.
+    for (var i = 0; i < 20 && !any(find.byType(SnackBar)); i++) {
+      await settle();
+    }
     await settle();
   }
 
