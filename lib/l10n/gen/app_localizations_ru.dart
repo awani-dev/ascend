@@ -2440,7 +2440,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return 'С точностью до $distance. iPhone не сообщает, сколько спутников использует.';
+    return 'С точностью до $distance. Этот телефон не сообщает, сколько спутников использует.';
   }
 
   @override

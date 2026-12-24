@@ -696,7 +696,7 @@
   "satellites": "Спутники",
   "satellitesSearching": "Поиск",
   "satellitesFound": "С точностью до {distance} · используется {used} из {inView}",
-  "satellitesWithin": "С точностью до {distance}. iPhone не сообщает, сколько спутников использует.",
+  "satellitesWithin": "С точностью до {distance}. Этот телефон не сообщает, сколько спутников использует.",
   "satellitesInView": "Видно: {inView}. Лучше всего работает на улице или у окна.",
   "satellitesLastPosition": "Время с последнего определения места: {time}",
   "satellitesWithout": "Без них кибла здесь может отклоняться на величину до {degrees}°.",

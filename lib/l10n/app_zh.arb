@@ -696,7 +696,7 @@
   "satellites": "卫星",
   "satellitesSearching": "正在搜索",
   "satellitesFound": "误差约 {distance} · 使用 {used}/{inView} 颗",
-  "satellitesWithin": "误差约 {distance}。iPhone 不提供所用卫星的数量。",
+  "satellitesWithin": "误差约 {distance}。本手机不提供所用卫星的数量。",
   "satellitesInView": "可见:{inView}。在室外或窗边效果最好。",
   "satellitesLastPosition": "距上次定位:{time}",
   "satellitesWithout": "没有卫星时,此处的朝向误差最多可达 {degrees}°。",

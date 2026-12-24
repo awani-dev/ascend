@@ -2299,7 +2299,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return '误差约 $distance。iPhone 不提供所用卫星的数量。';
+    return '误差约 $distance。本手机不提供所用卫星的数量。';
   }
 
   @override

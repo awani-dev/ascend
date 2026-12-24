@@ -696,7 +696,7 @@
   "satellites": "Satelliten",
   "satellitesSearching": "Suche",
   "satellitesFound": "Auf {distance} genau · {used} von {inView} genutzt",
-  "satellitesWithin": "Auf {distance} genau. Ein iPhone verrät nicht, wie viele Satelliten es nutzt.",
+  "satellitesWithin": "Auf {distance} genau. Dieses Handy verrät nicht, wie viele Satelliten es nutzt.",
   "satellitesInView": "In Sicht: {inView}. Am besten klappt es draußen oder am Fenster.",
   "satellitesLastPosition": "Zeit seit der letzten Position: {time}",
   "satellitesWithout": "Ohne sie kann die Qibla hier um bis zu {degrees}° abweichen.",

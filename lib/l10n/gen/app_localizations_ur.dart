@@ -2410,7 +2410,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return '$distance کے اندر۔ iPhone یہ نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔';
+    return '$distance کے اندر۔ یہ فون نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔';
   }
 
   @override

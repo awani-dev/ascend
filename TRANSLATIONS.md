@@ -169,7 +169,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | الأقمار الصناعية |
 | satellitesSearching | Searching | جارٍ البحث |
 | satellitesFound | Within {distance} · {used} of {inView} used | ضمن {distance} · المستخدم {used} من {inView} |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | ضمن {distance}. لا يُظهر iPhone عدد الأقمار التي يستخدمها. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | ضمن {distance}. لا يُظهر هذا الهاتف عدد الأقمار التي يستخدمها. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | الظاهرة الآن: {inView}. يعمل أفضل في الخارج أو قرب نافذة. |
 | satellitesLastPosition | Time since the last position: {time} | الوقت منذ آخر تحديد للموقع: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | من دونها قد تنحرف القبلة هنا بما يصل إلى {degrees}°. |
@@ -335,7 +335,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Satellites |
 | satellitesSearching | Searching | Recherche |
 | satellitesFound | Within {distance} · {used} of {inView} used | À {distance} près · {used} sur {inView} utilisés |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | À {distance} près. Un iPhone n’indique pas combien de satellites il utilise. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | À {distance} près. Ce téléphone n’indique pas combien de satellites il utilise. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | Visibles : {inView}. Cela marche mieux dehors ou près d’une fenêtre. |
 | satellitesLastPosition | Time since the last position: {time} | Temps depuis la dernière position : {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sans eux, la Qibla peut être décalée de {degrees}° au plus ici. |
@@ -502,7 +502,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Satélites |
 | satellitesSearching | Searching | Buscando |
 | satellitesFound | Within {distance} · {used} of {inView} used | Con un margen de {distance} · {used} de {inView} en uso |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Con un margen de {distance}. Un iPhone no indica cuántos satélites usa. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | Con un margen de {distance}. Este teléfono no indica cuántos satélites usa. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | A la vista: {inView}. Funciona mejor al aire libre o junto a una ventana. |
 | satellitesLastPosition | Time since the last position: {time} | Tiempo desde la última posición: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sin ellos, la Qibla puede desviarse aquí hasta {degrees}°. |
@@ -668,7 +668,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Satélites |
 | satellitesSearching | Searching | Procurando |
 | satellitesFound | Within {distance} · {used} of {inView} used | Margem de {distance} · {used} de {inView} em uso |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Margem de {distance}. O iPhone não informa quantos satélites usa. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | Margem de {distance}. Este telefone não informa quantos satélites usa. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | À vista: {inView}. Funciona melhor ao ar livre ou perto de uma janela. |
 | satellitesLastPosition | Time since the last position: {time} | Tempo desde a última posição: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sem eles, a Qibla pode ter um desvio de até {degrees}° aqui. |
@@ -833,7 +833,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Satelliten |
 | satellitesSearching | Searching | Suche |
 | satellitesFound | Within {distance} · {used} of {inView} used | Auf {distance} genau · {used} von {inView} genutzt |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Auf {distance} genau. Ein iPhone verrät nicht, wie viele Satelliten es nutzt. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | Auf {distance} genau. Dieses Handy verrät nicht, wie viele Satelliten es nutzt. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | In Sicht: {inView}. Am besten klappt es draußen oder am Fenster. |
 | satellitesLastPosition | Time since the last position: {time} | Zeit seit der letzten Position: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Ohne sie kann die Qibla hier um bis zu {degrees}° abweichen. |
@@ -1000,7 +1000,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Uydular |
 | satellitesSearching | Searching | Aranıyor |
 | satellitesFound | Within {distance} · {used} of {inView} used | {distance} içinde · {inView} uydudan {used} tanesi kullanılıyor |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} içinde. iPhone kaç uydu kullandığını bildirmez. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | {distance} içinde. Bu telefon kaç uydu kullandığını bildirmez. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | Görünen: {inView}. En iyi dışarıda veya pencere yanında çalışır. |
 | satellitesLastPosition | Time since the last position: {time} | Son konumdan bu yana geçen süre: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Onlar olmadan kıble burada {degrees}° kadar sapabilir. |
@@ -1167,7 +1167,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Satelit |
 | satellitesSearching | Searching | Mencari |
 | satellitesFound | Within {distance} · {used} of {inView} used | Dalam {distance} · {used} dari {inView} dipakai |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Dalam {distance}. iPhone tidak memberi tahu berapa satelit yang dipakai. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | Dalam {distance}. Ponsel ini tidak memberi tahu berapa satelit yang dipakai. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | Terlihat: {inView}. Paling baik di luar atau di dekat jendela. |
 | satellitesLastPosition | Time since the last position: {time} | Waktu sejak posisi terakhir: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Tanpa satelit, kiblat di sini bisa meleset hingga {degrees}°. |
@@ -1332,7 +1332,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | Спутники |
 | satellitesSearching | Searching | Поиск |
 | satellitesFound | Within {distance} · {used} of {inView} used | С точностью до {distance} · используется {used} из {inView} |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | С точностью до {distance}. iPhone не сообщает, сколько спутников использует. |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | С точностью до {distance}. Этот телефон не сообщает, сколько спутников использует. |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | Видно: {inView}. Лучше всего работает на улице или у окна. |
 | satellitesLastPosition | Time since the last position: {time} | Время с последнего определения места: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Без них кибла здесь может отклоняться на величину до {degrees}°. |
@@ -1497,7 +1497,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | 卫星 |
 | satellitesSearching | Searching | 正在搜索 |
 | satellitesFound | Within {distance} · {used} of {inView} used | 误差约 {distance} · 使用 {used}/{inView} 颗 |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | 误差约 {distance}。iPhone 不提供所用卫星的数量。 |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | 误差约 {distance}。本手机不提供所用卫星的数量。 |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | 可见:{inView}。在室外或窗边效果最好。 |
 | satellitesLastPosition | Time since the last position: {time} | 距上次定位:{time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | 没有卫星时,此处的朝向误差最多可达 {degrees}°。 |
@@ -1663,7 +1663,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | सैटेलाइट |
 | satellitesSearching | Searching | खोज जारी |
 | satellitesFound | Within {distance} · {used} of {inView} used | {distance} के भीतर · {inView} में से {used} उपयोग में |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} के भीतर। iPhone यह नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है। |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | {distance} के भीतर। यह फ़ोन नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है। |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | दिखाई दे रहे: {inView}। बाहर या खिड़की के पास सबसे अच्छा काम करता है। |
 | satellitesLastPosition | Time since the last position: {time} | पिछली स्थिति के बाद का समय: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | इनके बिना यहाँ क़िबला {degrees}° तक हट सकता है। |
@@ -1829,7 +1829,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | স্যাটেলাইট |
 | satellitesSearching | Searching | খোঁজা হচ্ছে |
 | satellitesFound | Within {distance} · {used} of {inView} used | {distance}-এর মধ্যে · {inView}টির মধ্যে {used}টি ব্যবহৃত |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance}-এর মধ্যে। iPhone কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না। |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | {distance}-এর মধ্যে। এই ফোন কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না। |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | দৃশ্যমান: {inView}। বাইরে বা জানালার কাছে সবচেয়ে ভালো কাজ করে। |
 | satellitesLastPosition | Time since the last position: {time} | শেষ অবস্থানের পর সময়: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | এগুলো ছাড়া এখানে কিবলা {degrees}° পর্যন্ত সরে থাকতে পারে। |
@@ -1995,7 +1995,7 @@ run `flutter gen-l10n`.
 | satellites | Satellites | سیٹلائٹ |
 | satellitesSearching | Searching | تلاش جاری |
 | satellitesFound | Within {distance} · {used} of {inView} used | {distance} کے اندر · {inView} میں سے {used} استعمال میں |
-| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} کے اندر۔ iPhone یہ نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔ |
+| satellitesWithin | Within {distance}. This phone does not tell how many satellites it uses. | {distance} کے اندر۔ یہ فون نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔ |
 | satellitesInView | In view: {inView}. It works best outside or near a window. | نظر میں: {inView}۔ باہر یا کھڑکی کے پاس بہترین کام کرتا ہے۔ |
 | satellitesLastPosition | Time since the last position: {time} | آخری مقام کے بعد کا وقت: {time} |
 | satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | ان کے بغیر یہاں قبلہ {degrees}° تک ہٹ سکتا ہے۔ |

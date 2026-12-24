@@ -696,7 +696,7 @@
   "satellites": "سیٹلائٹ",
   "satellitesSearching": "تلاش جاری",
   "satellitesFound": "{distance} کے اندر · {inView} میں سے {used} استعمال میں",
-  "satellitesWithin": "{distance} کے اندر۔ iPhone یہ نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔",
+  "satellitesWithin": "{distance} کے اندر۔ یہ فون نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔",
   "satellitesInView": "نظر میں: {inView}۔ باہر یا کھڑکی کے پاس بہترین کام کرتا ہے۔",
   "satellitesLastPosition": "آخری مقام کے بعد کا وقت: {time}",
   "satellitesWithout": "ان کے بغیر یہاں قبلہ {degrees}° تک ہٹ سکتا ہے۔",

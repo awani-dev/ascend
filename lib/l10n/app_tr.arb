@@ -696,7 +696,7 @@
   "satellites": "Uydular",
   "satellitesSearching": "Aranıyor",
   "satellitesFound": "{distance} içinde · {inView} uydudan {used} tanesi kullanılıyor",
-  "satellitesWithin": "{distance} içinde. iPhone kaç uydu kullandığını bildirmez.",
+  "satellitesWithin": "{distance} içinde. Bu telefon kaç uydu kullandığını bildirmez.",
   "satellitesInView": "Görünen: {inView}. En iyi dışarıda veya pencere yanında çalışır.",
   "satellitesLastPosition": "Son konumdan bu yana geçen süre: {time}",
   "satellitesWithout": "Onlar olmadan kıble burada {degrees}° kadar sapabilir.",

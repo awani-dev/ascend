@@ -704,7 +704,7 @@
   "satellites": "الأقمار الصناعية",
   "satellitesSearching": "جارٍ البحث",
   "satellitesFound": "ضمن {distance} · المستخدم {used} من {inView}",
-  "satellitesWithin": "ضمن {distance}. لا يُظهر iPhone عدد الأقمار التي يستخدمها.",
+  "satellitesWithin": "ضمن {distance}. لا يُظهر هذا الهاتف عدد الأقمار التي يستخدمها.",
   "satellitesInView": "الظاهرة الآن: {inView}. يعمل أفضل في الخارج أو قرب نافذة.",
   "satellitesLastPosition": "الوقت منذ آخر تحديد للموقع: {time}",
   "satellitesWithout": "من دونها قد تنحرف القبلة هنا بما يصل إلى {degrees}°.",

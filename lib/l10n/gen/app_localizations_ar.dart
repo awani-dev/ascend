@@ -2432,7 +2432,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return 'ضمن $distance. لا يُظهر iPhone عدد الأقمار التي يستخدمها.';
+    return 'ضمن $distance. لا يُظهر هذا الهاتف عدد الأقمار التي يستخدمها.';
   }
 
   @override

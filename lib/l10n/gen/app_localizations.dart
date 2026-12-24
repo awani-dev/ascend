@@ -4296,7 +4296,7 @@ abstract class AppLocalizations {
   /// No description provided for @satellitesWithin.
   ///
   /// In en, this message translates to:
-  /// **'Within {distance}. An iPhone does not tell how many satellites it uses.'**
+  /// **'Within {distance}. This phone does not tell how many satellites it uses.'**
   String satellitesWithin(String distance);
 
   /// No description provided for @satellitesInView.

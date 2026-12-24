@@ -704,7 +704,7 @@
   "satellites": "Satellites",
   "satellitesSearching": "Recherche",
   "satellitesFound": "À {distance} près · {used} sur {inView} utilisés",
-  "satellitesWithin": "À {distance} près. Un iPhone n’indique pas combien de satellites il utilise.",
+  "satellitesWithin": "À {distance} près. Ce téléphone n’indique pas combien de satellites il utilise.",
   "satellitesInView": "Visibles : {inView}. Cela marche mieux dehors ou près d’une fenêtre.",
   "satellitesLastPosition": "Temps depuis la dernière position : {time}",
   "satellitesWithout": "Sans eux, la Qibla peut être décalée de {degrees}° au plus ici.",

@@ -696,7 +696,7 @@
   "satellites": "স্যাটেলাইট",
   "satellitesSearching": "খোঁজা হচ্ছে",
   "satellitesFound": "{distance}-এর মধ্যে · {inView}টির মধ্যে {used}টি ব্যবহৃত",
-  "satellitesWithin": "{distance}-এর মধ্যে। iPhone কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না।",
+  "satellitesWithin": "{distance}-এর মধ্যে। এই ফোন কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না।",
   "satellitesInView": "দৃশ্যমান: {inView}। বাইরে বা জানালার কাছে সবচেয়ে ভালো কাজ করে।",
   "satellitesLastPosition": "শেষ অবস্থানের পর সময়: {time}",
   "satellitesWithout": "এগুলো ছাড়া এখানে কিবলা {degrees}° পর্যন্ত সরে থাকতে পারে।",

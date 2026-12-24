@@ -762,7 +762,7 @@
   "satellitesSearching": "Searching",
   "satellitesFound": "Within {distance} · {used} of {inView} used",
   "@satellitesFound": {"placeholders": {"distance": {"type": "String"}, "used": {"type": "String"}, "inView": {"type": "String"}}},
-  "satellitesWithin": "Within {distance}. An iPhone does not tell how many satellites it uses.",
+  "satellitesWithin": "Within {distance}. This phone does not tell how many satellites it uses.",
   "@satellitesWithin": {"placeholders": {"distance": {"type": "String"}}},
   "satellitesInView": "In view: {inView}. It works best outside or near a window.",
   "@satellitesInView": {"placeholders": {"inView": {"type": "String"}}},

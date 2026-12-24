@@ -696,7 +696,7 @@
   "satellites": "सैटेलाइट",
   "satellitesSearching": "खोज जारी",
   "satellitesFound": "{distance} के भीतर · {inView} में से {used} उपयोग में",
-  "satellitesWithin": "{distance} के भीतर। iPhone यह नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है।",
+  "satellitesWithin": "{distance} के भीतर। यह फ़ोन नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है।",
   "satellitesInView": "दिखाई दे रहे: {inView}। बाहर या खिड़की के पास सबसे अच्छा काम करता है।",
   "satellitesLastPosition": "पिछली स्थिति के बाद का समय: {time}",
   "satellitesWithout": "इनके बिना यहाँ क़िबला {degrees}° तक हट सकता है।",

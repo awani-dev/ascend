@@ -25,6 +25,9 @@ internal class Satellites(
     private var inView: Long? = null
     private var last: Location? = null
 
+    /** How many [last] says it comes from. Null where the phone leaves it out. */
+    private var usedByLast: Long? = null
+
     /** Told about once a second, also while there is no position. */
     private val status = object : GnssStatus.Callback() {
         override fun onSatelliteStatusChanged(status: GnssStatus) {
@@ -59,7 +62,12 @@ internal class Satellites(
     }
 
     override fun onLocationChanged(location: Location) {
+        val count = location.extras?.takeIf { it.containsKey(EXTRA_COUNT) }?.getInt(EXTRA_COUNT)
+        // Some phones, Honor among them, first hand out a remembered position
+        // that no satellite was part of.
+        if (count == 0 && (used ?: 0) == 0L) return
         last = location
+        usedByLast = count?.toLong()
         report(NativeSatelliteState.ON)
     }
 
@@ -70,7 +78,9 @@ internal class Satellites(
     private fun report(state: NativeSatelliteState) = onReading(
         NativeSatellites(
             state = state,
-            used = used,
+            // Not every phone marks the satellites in use, or counts them in the
+            // position. Without either, nothing is claimed.
+            used = maxOf(used ?: 0, usedByLast ?: 0).takeIf { it > 0 },
             inView = inView,
             latitude = last?.latitude,
             longitude = last?.longitude,
@@ -83,5 +93,8 @@ internal class Satellites(
 
     private companion object {
         const val INTERVAL_MS = 1000L
+
+        /** Named in the documentation of [LocationManager.GPS_PROVIDER]. */
+        const val EXTRA_COUNT = "satellites"
     }
 }

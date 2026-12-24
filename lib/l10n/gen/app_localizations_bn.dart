@@ -2397,7 +2397,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return '$distance-এর মধ্যে। iPhone কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না।';
+    return '$distance-এর মধ্যে। এই ফোন কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না।';
   }
 
   @override

@@ -696,7 +696,7 @@
   "satellites": "Satelit",
   "satellitesSearching": "Mencari",
   "satellitesFound": "Dalam {distance} · {used} dari {inView} dipakai",
-  "satellitesWithin": "Dalam {distance}. iPhone tidak memberi tahu berapa satelit yang dipakai.",
+  "satellitesWithin": "Dalam {distance}. Ponsel ini tidak memberi tahu berapa satelit yang dipakai.",
   "satellitesInView": "Terlihat: {inView}. Paling baik di luar atau di dekat jendela.",
   "satellitesLastPosition": "Waktu sejak posisi terakhir: {time}",
   "satellitesWithout": "Tanpa satelit, kiblat di sini bisa meleset hingga {degrees}°.",

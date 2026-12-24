@@ -2410,7 +2410,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return 'Dalam $distance. iPhone tidak memberi tahu berapa satelit yang dipakai.';
+    return 'Dalam $distance. Ponsel ini tidak memberi tahu berapa satelit yang dipakai.';
   }
 
   @override

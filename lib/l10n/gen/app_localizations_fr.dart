@@ -2438,7 +2438,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return 'À $distance près. Un iPhone n’indique pas combien de satellites il utilise.';
+    return 'À $distance près. Ce téléphone n’indique pas combien de satellites il utilise.';
   }
 
   @override

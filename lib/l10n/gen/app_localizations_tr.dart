@@ -2409,7 +2409,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return '$distance içinde. iPhone kaç uydu kullandığını bildirmez.';
+    return '$distance içinde. Bu telefon kaç uydu kullandığını bildirmez.';
   }
 
   @override

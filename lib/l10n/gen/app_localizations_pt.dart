@@ -2418,7 +2418,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String satellitesWithin(String distance) {
-    return 'Margem de $distance. O iPhone não informa quantos satélites usa.';
+    return 'Margem de $distance. Este telefone não informa quantos satélites usa.';
   }
 
   @override

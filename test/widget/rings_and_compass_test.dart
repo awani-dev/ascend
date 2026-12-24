@@ -170,11 +170,11 @@ void main() {
           'Satellites · Low accuracy',
           'Within 60 m · 12 of 31 used',
         ),
-        // An iPhone.
+        // An iPhone, and some others.
         (
           found(algiers.point, used: null, inView: null),
           'Satellites · High accuracy',
-          'Within 5 m. An iPhone does not tell',
+          'Within 5 m. This phone does not tell',
         ),
         (none(.on), 'Satellites · Searching', 'In view: 7.'),
         // The signal was lost.
