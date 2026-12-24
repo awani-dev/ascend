@@ -5,6 +5,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/tz_zone_service.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/data/user_repositories.dart';
+import 'package:ascend/core/error_log.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
@@ -35,6 +36,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The UI isolate and the background isolate both build one.
 final class AppServices {
   new({
+    required this.log,
     required this.clock,
     required this.zones,
     required this.calculator,
@@ -65,7 +67,7 @@ final class AppServices {
     );
   }
 
-  static Future<AppServices> create() async {
+  static Future<AppServices> create(ErrorLog log) async {
     final directory = await getApplicationSupportDirectory();
     await initializeDateFormatting();
     final assets = AssetDatabases(Directory(p.join(directory.path, 'assets')));
@@ -74,6 +76,7 @@ final class AppServices {
     final host = AscendHostApi();
     final files = UserFiles(directory);
     return AppServices(
+      log: log,
       clock: const SystemClock(),
       zones: zones,
       calculator: const AdhanDartCalculator(),
@@ -96,6 +99,7 @@ final class AppServices {
     );
   }
 
+  final ErrorLog log;
   final Clock clock;
   final ZoneService zones;
   final PrayerTimesCalculator calculator;
@@ -130,6 +134,12 @@ final class AppServices {
   );
 }
 
+/// Written by the app and by the background isolate.
+Future<ErrorLog> openErrorLog() async {
+  final directory = await getApplicationSupportDirectory();
+  return ErrorLog(File(p.join(directory.path, 'errors.txt')));
+}
+
 /// Entry point run by WorkManager and BGTaskScheduler. It only re-plans; the
 /// system alarms it registers are what fire.
 @pragma('vm:entry-point')
@@ -137,11 +147,15 @@ Future<void> backgroundReplan() async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
   final device = NativeDevicePlatform(AscendHostApi());
+  final log = await openErrorLog();
   var success = false;
   try {
-    final services = await AppServices.create();
+    final services = await AppServices.create(log);
     await services.reschedule();
     success = true;
+  } on Object catch (error, stack) {
+    // The plan that is in place stays, and the system tries again later.
+    log.add(error, stack);
   } finally {
     await device.backgroundFinished(success: success);
   }

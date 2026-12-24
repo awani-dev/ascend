@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/services.dart';
+import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
@@ -27,7 +31,7 @@ class ReliabilityScreen extends ConsumerWidget {
     final zones = ref.watch(servicesProvider).zones;
     final pending = ref.watch(pendingProvider).value ?? const [];
     final alarms = ref.watch(alarmsProvider).value ?? const [];
-    final device = ref.watch(servicesProvider).device;
+    final AppServices(:device, :log) = ref.watch(servicesProvider);
     return ScrollPage(
       title: l10n.reliability,
       slivers: [
@@ -53,9 +57,14 @@ class ReliabilityScreen extends ConsumerWidget {
                     messenger.showSnackBar(
                       SnackBar(
                         content: Text(
-                          format.digits(
-                            l10n.rescheduled(report.reminders, report.alarms),
-                          ),
+                          report == null
+                              ? l10n.planFailed
+                              : format.digits(
+                                  l10n.rescheduled(
+                                    report.reminders,
+                                    report.alarms,
+                                  ),
+                                ),
                         ),
                       ),
                     );
@@ -88,6 +97,14 @@ class ReliabilityScreen extends ConsumerWidget {
                       ].join(', '),
                     ),
                     subtitle: Text(triggerLabel(trigger, format, alarms)),
+                  ),
+                if (log.read() case final text when text.isNotEmpty)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.share_outlined),
+                    title: Text(l10n.errorLog),
+                    subtitle: Text(l10n.errorLogHint),
+                    onTap: () => unawaited(shareText(text)),
                   ),
               ],
             ),

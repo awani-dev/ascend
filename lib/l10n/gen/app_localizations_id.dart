@@ -2079,4 +2079,68 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Tahun ketika bulan ini tidak memiliki tanggal itu dilewati.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get tryAgain => 'Coba lagi';
+
+  @override
+  String get settingsLostTitle => 'Beberapa setelan rusak';
+
+  @override
+  String get settingsLostBody =>
+      'Setelan itu tidak dapat dibaca dan kembali ke nilai bawaan. Alarm, penanda, dan kemajuan bacaan Anda tidak berubah. Periksa kota dan pengingat Anda.';
+
+  @override
+  String get damagedAlarms =>
+      'Beberapa alarm tersimpan rusak dan tidak akan berbunyi. Hapus lalu atur kembali.';
+
+  @override
+  String get deleteDamagedAlarms => 'Hapus alarm yang rusak';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Alarm Anda tidak dapat dimuat. Tutup Ascend lalu buka kembali.';
+
+  @override
+  String get planFailed => 'Pengingat dan alarm tidak dapat diperbarui';
+
+  @override
+  String get planFailedHint =>
+      'Yang sudah diatur tetap berbunyi. Ketuk untuk mencoba lagi.';
+
+  @override
+  String get errorLog => 'Bagikan catatan kesalahan';
+
+  @override
+  String get errorLogHint =>
+      'Membantu menemukan masalah. Tetap di ponsel ini sampai Anda membagikannya.';
+
+  @override
+  String get startFailed => 'Ascend tidak dapat dimulai';
+
+  @override
+  String get startFailedHint =>
+      'Tidak ada yang dihapus. Coba lagi atau mulai ulang ponsel Anda.';
+
+  @override
+  String get exportFailed => 'Cadangan tidak dapat disimpan.';
+
+  @override
+  String get soundFailed => 'Berkas audio ini tidak dapat ditambahkan.';
+
+  @override
+  String deleteSound(String name) {
+    return 'Hapus $name?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Pengingat dan alarm yang memakainya akan memutar “$sound”.';
+  }
+
+  @override
+  String get deleteLabel => 'Hapus';
 }

@@ -7,6 +7,12 @@ final alarmsProvider =
       AlarmsController.new,
     );
 
+/// Saved alarms that cannot be read, and so do not ring.
+final damagedAlarmsProvider = FutureProvider.autoDispose<List<AlarmId>>((ref) {
+  ref.watch(alarmsProvider);
+  return ref.watch(servicesProvider).alarms.damaged();
+});
+
 final class AlarmsController extends AsyncNotifier<List<PrayerAlarm>> {
   @override
   Future<List<PrayerAlarm>> build() {
@@ -22,6 +28,14 @@ final class AlarmsController extends AsyncNotifier<List<PrayerAlarm>> {
 
   Future<void> delete(AlarmId id) async {
     await ref.read(servicesProvider).alarms.delete(id);
+    await _reload();
+  }
+
+  Future<void> deleteDamaged() async {
+    final alarms = ref.read(servicesProvider).alarms;
+    for (final id in await alarms.damaged()) {
+      await alarms.delete(id);
+    }
     await _reload();
   }
 

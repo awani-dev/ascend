@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Shown only while the phone keeps reminders or alarms from arriving, with
+/// Shown only while something keeps reminders or alarms from arriving, with
 /// the way to fix it.
 class BlockedWarning extends ConsumerStatefulWidget {
   const new({super.key});
@@ -54,7 +54,9 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
     final hasAlarms =
         ref.watch(alarmsProvider).value?.any((alarm) => alarm.enabled) ?? false;
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
+    final hasFailed = ref.watch(planFailedProvider);
     final (icon, text) = switch (status) {
+      _ when hasFailed => (Icons.sync_problem_outlined, l10n.planFailed),
       final s? when !s.notifications => (
         Icons.notifications_off_outlined,
         l10n.notificationsBlocked,
@@ -65,7 +67,7 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
       ),
       _ => (null, ''),
     };
-    if (icon == null || !(hasReminders || hasAlarms)) {
+    if (icon == null || !(hasFailed || hasReminders || hasAlarms)) {
       return const SizedBox.shrink();
     }
     final colors = Theme.of(context).colorScheme;
@@ -79,8 +81,15 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
           iconColor: colors.onErrorContainer,
           leading: Icon(icon),
           title: Text(text, style: Theme.of(context).textTheme.bodyLarge),
-          trailing: const Icon(Icons.chevron_right_outlined),
+          subtitle: hasFailed ? Text(l10n.planFailedHint) : null,
+          trailing: Icon(
+            hasFailed ? Icons.refresh_outlined : Icons.chevron_right_outlined,
+          ),
           onTap: () async {
+            if (hasFailed) {
+              await ref.read(replanProvider.notifier).runNow();
+              return;
+            }
             await context.push('/reliability');
             if (mounted) ref.invalidate(deviceStatusProvider);
           },

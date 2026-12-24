@@ -4,6 +4,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/tz_zone_service.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/data/user_repositories.dart';
+import 'package:ascend/core/error_log.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/services.dart';
@@ -134,8 +135,16 @@ final class RecordingScheduler implements ReminderScheduler {
   final List<SchedulePlan> plans = [];
 
   @override
-  Future<void> apply(SchedulePlan plan, AppSettings settings) async =>
-      plans.add(plan);
+  Future<void> apply(SchedulePlan plan, AppSettings settings) async {
+    if (failures > 0) {
+      failures--;
+      throw StateError('The phone refused the plan.');
+    }
+    plans.add(plan);
+  }
+
+  /// How many of the next plans the phone refuses.
+  int failures = 0;
 
   final List<PlannedReminder> shown = [];
 
@@ -349,12 +358,23 @@ base class EmptyQuran implements QuranRepository {
 
 /// Keeps the exported file instead of asking where to save it.
 final class FakeFiles extends UserFiles {
-  new() : super(Directory.systemTemp.createTempSync('ascend'));
+  new() : this._(Directory.systemTemp.createTempSync('ascend'));
+  new _(this.directory) : super(directory);
+
+  final Directory directory;
 
   String? file;
 
+  /// Set when the phone cannot write or read a file.
+  bool isFull = false;
+
+  @override
+  Future<PickedSound?> pickSound() async =>
+      isFull ? throw const FileSystemException() : null;
+
   @override
   Future<bool> export(String json) async {
+    if (isFull) throw const FileSystemException();
     file = json;
     return true;
   }
@@ -382,8 +402,9 @@ final class TestApp {
       if (scheduler.testAt case final at?)
         (id: 'test|1', at: at, kind: PendingKind.alarm),
     ];
-    final db = openInMemoryUserDatabase();
+    final db = database;
     services = AppServices(
+      log: ErrorLog(File('${files.directory.path}/errors.txt')),
       clock: clock,
       zones: zones,
       calculator: calculator,
@@ -409,6 +430,7 @@ final class TestApp {
   final AppSettings initial;
   final FakeDevice device = FakeDevice();
   final RecordingScheduler scheduler = RecordingScheduler();
+  final FakeLocator locator = FakeLocator(const Err(LocationUnavailable()));
   late final AppServices services;
 
   Widget wrap(Widget child) => ProviderScope(

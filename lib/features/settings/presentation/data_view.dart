@@ -36,18 +36,27 @@ class DataSettingsView extends ConsumerWidget {
           subtitle: Text(l10n.exportHint),
           onTap: () async {
             final settings = ref.read(settingsProvider);
-            final (:sounds, :tooLarge) = await services.files.readSounds(
-              settings.customSounds.keys,
-            );
-            final icon = await services.device.appIcon();
-            final saved = await services.files.export(
-              services.backup.write(
-                settings,
-                sounds: sounds,
-                appIcon: icon?.name,
-              ),
-            );
-            if (!saved || !context.mounted) return;
+            final List<String> tooLarge;
+            try {
+              final read = await services.files.readSounds(
+                settings.customSounds.keys,
+              );
+              final icon = await services.device.appIcon();
+              final saved = await services.files.export(
+                services.backup.write(
+                  settings,
+                  sounds: read.sounds,
+                  appIcon: icon?.name,
+                ),
+              );
+              if (!saved) return;
+              tooLarge = read.tooLarge;
+            } on Exception catch (error, stack) {
+              services.log.add(error, stack);
+              if (context.mounted) _say(context, l10n.exportFailed);
+              return;
+            }
+            if (!context.mounted) return;
             _say(
               context,
               tooLarge.isEmpty

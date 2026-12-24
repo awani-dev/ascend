@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/services.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/location/domain/location.dart';
@@ -32,7 +33,10 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: _onOpen);
     _router.routerDelegate.addListener(_showStatusBar);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onOpen());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onOpen();
+      unawaited(_tellLoss());
+    });
   }
 
   @override
@@ -107,6 +111,34 @@ class _AscendAppState extends ConsumerState<AscendApp> {
         ),
       ),
     );
+  }
+
+  /// Says so once when saved settings could not be read.
+  Future<void> _tellLoss() async {
+    final AppServices(settings: repository, :log) = ref.read(servicesProvider);
+    final lost = await repository.lostParts();
+    final page = _router.routerDelegate.navigatorKey.currentContext;
+    if (!mounted || page == null || !page.mounted) return;
+    final hasPlace = ref.read(settingsProvider).place != null;
+    if (lost.every((part) => part == AppSettings.placePart && hasPlace)) return;
+    log.add('Settings that could not be read: ${lost.join(', ')}');
+    await showDialog<void>(
+      context: page,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.settingsLostTitle),
+        content: Text(context.l10n.settingsLostBody),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(context.l10n.ok),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    // From here on the saved settings are whole again.
+    await ref.read(settingsProvider.notifier).change((s) => s);
+    await repository.acknowledgeLoss();
   }
 
   /// About 20 km, or any change of time zone.

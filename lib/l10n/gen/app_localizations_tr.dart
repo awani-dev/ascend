@@ -2079,4 +2079,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get yearDayHint => 'Bu ayda o günün olmadığı yıllar atlanır.';
+
+  @override
+  String get ok => 'Tamam';
+
+  @override
+  String get tryAgain => 'Tekrar dene';
+
+  @override
+  String get settingsLostTitle => 'Bazı ayarlar bozulmuştu';
+
+  @override
+  String get settingsLostBody =>
+      'Okunamadılar ve varsayılan değerlerine döndüler. Alarmlarınıza, yer işaretlerinize ve okuma ilerlemenize dokunulmadı. Lütfen şehrinizi ve hatırlatmalarınızı kontrol edin.';
+
+  @override
+  String get damagedAlarms =>
+      'Kayıtlı bazı alarmlar bozuk ve çalmayacak. Onları silip yeniden kurun.';
+
+  @override
+  String get deleteDamagedAlarms => 'Bozuk alarmları sil';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Alarmlarınız yüklenemedi. Ascend’i kapatıp yeniden açın.';
+
+  @override
+  String get planFailed => 'Hatırlatmalar ve alarmlar güncellenemedi';
+
+  @override
+  String get planFailedHint =>
+      'Önceden kurulmuş olanlar yine çalar. Tekrar denemek için dokunun.';
+
+  @override
+  String get errorLog => 'Hata kaydını paylaş';
+
+  @override
+  String get errorLogHint =>
+      'Bir sorunu bulmaya yardımcı olur. Siz paylaşana kadar bu telefonda kalır.';
+
+  @override
+  String get startFailed => 'Ascend başlatılamadı';
+
+  @override
+  String get startFailedHint =>
+      'Hiçbir şey silinmedi. Tekrar deneyin veya telefonunuzu yeniden başlatın.';
+
+  @override
+  String get exportFailed => 'Yedek kaydedilemedi.';
+
+  @override
+  String get soundFailed => 'Bu ses dosyası eklenemedi.';
+
+  @override
+  String deleteSound(String name) {
+    return '$name silinsin mi?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Onu kullanan hatırlatmalar ve alarmlar bunun yerine “$sound” sesini çalar.';
+  }
+
+  @override
+  String get deleteLabel => 'Sil';
 }

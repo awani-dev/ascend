@@ -2092,4 +2092,69 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Se omiten los años en que este mes no tiene ese día.';
+
+  @override
+  String get ok => 'Aceptar';
+
+  @override
+  String get tryAgain => 'Reintentar';
+
+  @override
+  String get settingsLostTitle => 'Algunos ajustes estaban dañados';
+
+  @override
+  String get settingsLostBody =>
+      'No se pudieron leer y han vuelto a sus valores predeterminados. Tus alarmas, marcadores y progreso de lectura no han cambiado. Revisa tu ciudad y tus recordatorios.';
+
+  @override
+  String get damagedAlarms =>
+      'Algunas alarmas guardadas están dañadas y no sonarán. Elimínalas y vuelve a crearlas.';
+
+  @override
+  String get deleteDamagedAlarms => 'Eliminar las alarmas dañadas';
+
+  @override
+  String get alarmsNotLoaded =>
+      'No se pudieron cargar tus alarmas. Cierra Ascend y ábrelo de nuevo.';
+
+  @override
+  String get planFailed =>
+      'No se pudieron actualizar los recordatorios y las alarmas';
+
+  @override
+  String get planFailedHint =>
+      'Los que ya estaban programados siguen sonando. Toca para reintentar.';
+
+  @override
+  String get errorLog => 'Compartir el registro de errores';
+
+  @override
+  String get errorLogHint =>
+      'Ayuda a encontrar un problema. Se queda en este teléfono hasta que lo compartas.';
+
+  @override
+  String get startFailed => 'Ascend no pudo iniciarse';
+
+  @override
+  String get startFailedHint =>
+      'No se ha borrado nada. Vuelve a intentarlo o reinicia el teléfono.';
+
+  @override
+  String get exportFailed => 'No se pudo guardar la copia de seguridad.';
+
+  @override
+  String get soundFailed => 'No se pudo añadir este archivo de audio.';
+
+  @override
+  String deleteSound(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Los recordatorios y alarmas que lo usan sonarán con «$sound».';
+  }
+
+  @override
+  String get deleteLabel => 'Eliminar';
 }

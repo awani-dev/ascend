@@ -2077,4 +2077,68 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get yearDayHint =>
       'जिन वर्षों में इस महीने में यह दिन नहीं होता, वे छोड़ दिए जाते हैं।';
+
+  @override
+  String get ok => 'ठीक है';
+
+  @override
+  String get tryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get settingsLostTitle => 'कुछ सेटिंग्स खराब हो गई थीं';
+
+  @override
+  String get settingsLostBody =>
+      'उन्हें पढ़ा नहीं जा सका और वे डिफ़ॉल्ट पर लौट आई हैं। आपके अलार्म, बुकमार्क और पढ़ने की प्रगति नहीं बदली है। कृपया अपना शहर और रिमाइंडर जाँच लें।';
+
+  @override
+  String get damagedAlarms =>
+      'कुछ सहेजे गए अलार्म खराब हैं और नहीं बजेंगे। उन्हें हटाकर फिर से लगाएँ।';
+
+  @override
+  String get deleteDamagedAlarms => 'खराब अलार्म हटाएँ';
+
+  @override
+  String get alarmsNotLoaded =>
+      'आपके अलार्म लोड नहीं हो सके। Ascend को बंद करके फिर खोलें।';
+
+  @override
+  String get planFailed => 'रिमाइंडर और अलार्म अपडेट नहीं हो सके';
+
+  @override
+  String get planFailedHint =>
+      'पहले से लगे हुए फिर भी बजेंगे। दोबारा कोशिश के लिए टैप करें।';
+
+  @override
+  String get errorLog => 'त्रुटि लॉग साझा करें';
+
+  @override
+  String get errorLogHint =>
+      'समस्या ढूँढने में मदद करता है। जब तक आप साझा न करें, यह इसी फ़ोन पर रहता है।';
+
+  @override
+  String get startFailed => 'Ascend शुरू नहीं हो सका';
+
+  @override
+  String get startFailedHint =>
+      'कुछ भी हटाया नहीं गया है। फिर कोशिश करें या फ़ोन रीस्टार्ट करें।';
+
+  @override
+  String get exportFailed => 'बैकअप सहेजा नहीं जा सका।';
+
+  @override
+  String get soundFailed => 'यह ऑडियो फ़ाइल जोड़ी नहीं जा सकी।';
+
+  @override
+  String deleteSound(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'इसका उपयोग करने वाले रिमाइंडर और अलार्म इसकी जगह “$sound” बजाएँगे।';
+  }
+
+  @override
+  String get deleteLabel => 'हटाएँ';
 }

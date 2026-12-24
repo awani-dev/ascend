@@ -2102,4 +2102,69 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Les années où ce mois n’a pas ce jour sont ignorées.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get tryAgain => 'Réessayer';
+
+  @override
+  String get settingsLostTitle => 'Certains réglages étaient endommagés';
+
+  @override
+  String get settingsLostBody =>
+      'Ils n’ont pas pu être lus et sont revenus à leurs valeurs par défaut. Vos alarmes, vos signets et votre lecture n’ont pas été touchés. Vérifiez votre ville et vos rappels.';
+
+  @override
+  String get damagedAlarms =>
+      'Certaines alarmes enregistrées sont endommagées et ne sonneront pas. Supprimez-les et réglez-les à nouveau.';
+
+  @override
+  String get deleteDamagedAlarms => 'Supprimer les alarmes endommagées';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Vos alarmes n’ont pas pu être chargées. Fermez Ascend et ouvrez-le à nouveau.';
+
+  @override
+  String get planFailed =>
+      'Les rappels et les alarmes n’ont pas pu être mis à jour';
+
+  @override
+  String get planFailedHint =>
+      'Ceux déjà réglés sonnent toujours. Touchez pour réessayer.';
+
+  @override
+  String get errorLog => 'Partager le journal des erreurs';
+
+  @override
+  String get errorLogHint =>
+      'Aide à trouver un problème. Il reste sur ce téléphone jusqu’à ce que vous le partagiez.';
+
+  @override
+  String get startFailed => 'Ascend n’a pas pu démarrer';
+
+  @override
+  String get startFailedHint =>
+      'Rien n’a été supprimé. Réessayez ou redémarrez votre téléphone.';
+
+  @override
+  String get exportFailed => 'La sauvegarde n’a pas pu être enregistrée.';
+
+  @override
+  String get soundFailed => 'Ce fichier audio n’a pas pu être ajouté.';
+
+  @override
+  String deleteSound(String name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Les rappels et alarmes qui l’utilisent joueront « $sound » à la place.';
+  }
+
+  @override
+  String get deleteLabel => 'Supprimer';
 }

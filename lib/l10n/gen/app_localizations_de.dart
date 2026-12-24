@@ -2096,4 +2096,69 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Jahre, in denen dieser Monat den Tag nicht hat, werden übersprungen.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get tryAgain => 'Erneut versuchen';
+
+  @override
+  String get settingsLostTitle => 'Einige Einstellungen waren beschädigt';
+
+  @override
+  String get settingsLostBody =>
+      'Sie konnten nicht gelesen werden und stehen wieder auf den Standardwerten. Wecker, Lesezeichen und Lesefortschritt sind unverändert. Bitte prüfe deine Stadt und deine Erinnerungen.';
+
+  @override
+  String get damagedAlarms =>
+      'Einige gespeicherte Wecker sind beschädigt und klingeln nicht. Lösche sie und stelle sie neu.';
+
+  @override
+  String get deleteDamagedAlarms => 'Beschädigte Wecker löschen';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Deine Wecker konnten nicht geladen werden. Schließe Ascend und öffne es erneut.';
+
+  @override
+  String get planFailed =>
+      'Erinnerungen und Wecker konnten nicht aktualisiert werden';
+
+  @override
+  String get planFailedHint =>
+      'Bereits gestellte klingeln weiterhin. Tippe, um es erneut zu versuchen.';
+
+  @override
+  String get errorLog => 'Fehlerprotokoll teilen';
+
+  @override
+  String get errorLogHint =>
+      'Hilft, ein Problem zu finden. Es bleibt auf diesem Telefon, bis du es teilst.';
+
+  @override
+  String get startFailed => 'Ascend konnte nicht starten';
+
+  @override
+  String get startFailedHint =>
+      'Es wurde nichts gelöscht. Versuche es erneut oder starte dein Telefon neu.';
+
+  @override
+  String get exportFailed => 'Die Sicherung konnte nicht gespeichert werden.';
+
+  @override
+  String get soundFailed => 'Diese Audiodatei konnte nicht hinzugefügt werden.';
+
+  @override
+  String deleteSound(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Erinnerungen und Wecker, die ihn verwenden, spielen stattdessen „$sound“.';
+  }
+
+  @override
+  String get deleteLabel => 'Löschen';
 }

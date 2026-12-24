@@ -2006,4 +2006,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get yearDayHint => '该月没有这一天的年份会跳过。';
+
+  @override
+  String get ok => '确定';
+
+  @override
+  String get tryAgain => '重试';
+
+  @override
+  String get settingsLostTitle => '部分设置已损坏';
+
+  @override
+  String get settingsLostBody =>
+      '这些设置无法读取，已恢复为默认值。您的闹钟、书签和阅读进度没有改变。请检查您的城市和提醒。';
+
+  @override
+  String get damagedAlarms => '部分已保存的闹钟已损坏，不会响铃。请删除后重新设置。';
+
+  @override
+  String get deleteDamagedAlarms => '删除损坏的闹钟';
+
+  @override
+  String get alarmsNotLoaded => '无法加载闹钟。请关闭 Ascend 后重新打开。';
+
+  @override
+  String get planFailed => '无法更新提醒和闹钟';
+
+  @override
+  String get planFailedHint => '已设置的仍会响铃。点按重试。';
+
+  @override
+  String get errorLog => '分享错误日志';
+
+  @override
+  String get errorLogHint => '有助于查找问题。在您分享之前，它只保留在此手机上。';
+
+  @override
+  String get startFailed => 'Ascend 无法启动';
+
+  @override
+  String get startFailedHint => '没有删除任何内容。请重试或重启手机。';
+
+  @override
+  String get exportFailed => '无法保存备份。';
+
+  @override
+  String get soundFailed => '无法添加此音频文件。';
+
+  @override
+  String deleteSound(String name) {
+    return '删除“$name”？';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return '使用它的提醒和闹钟将改为播放“$sound”。';
+  }
+
+  @override
+  String get deleteLabel => '删除';
 }

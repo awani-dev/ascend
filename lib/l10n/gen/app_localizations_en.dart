@@ -2086,4 +2086,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Years when this month has no such day are skipped.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get settingsLostTitle => 'Some settings were damaged';
+
+  @override
+  String get settingsLostBody =>
+      'They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders.';
+
+  @override
+  String get damagedAlarms =>
+      'Some saved alarms are damaged and will not ring. Delete them and set them again.';
+
+  @override
+  String get deleteDamagedAlarms => 'Delete damaged alarms';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Your alarms could not be loaded. Close Ascend and open it again.';
+
+  @override
+  String get planFailed => 'Reminders and alarms could not be updated';
+
+  @override
+  String get planFailedHint =>
+      'Those already set still ring. Tap to try again.';
+
+  @override
+  String get errorLog => 'Share error log';
+
+  @override
+  String get errorLogHint =>
+      'Helps to find a problem. It stays on this phone until you share it.';
+
+  @override
+  String get startFailed => 'Ascend could not start';
+
+  @override
+  String get startFailedHint =>
+      'Nothing was deleted. Try again, or restart your phone.';
+
+  @override
+  String get exportFailed => 'The backup could not be saved.';
+
+  @override
+  String get soundFailed => 'This audio file could not be added.';
+
+  @override
+  String deleteSound(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Reminders and alarms that use it will play “$sound” instead.';
+  }
+
+  @override
+  String get deleteLabel => 'Delete';
 }

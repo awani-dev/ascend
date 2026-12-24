@@ -23,6 +23,7 @@ class AlarmsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final saved = ref.watch(alarmsProvider);
     final alarms = _sorted(context, ref);
     return ScrollPage(
       title: l10n.navAlarms,
@@ -42,7 +43,17 @@ class AlarmsScreen extends ConsumerWidget {
         child: const Icon(Icons.add_outlined),
       ),
       slivers: [
-        if (alarms.isEmpty)
+        const SliverToBoxAdapter(child: _DamagedAlarms()),
+        if (saved.hasError)
+          SliverToBoxAdapter(
+            child: EmptyState(
+              icon: Icons.error_outlined,
+              text: l10n.alarmsNotLoaded,
+            ),
+          )
+        else if (!saved.hasValue)
+          const SliverToBoxAdapter()
+        else if (alarms.isEmpty)
           pageList(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 128),
             children: [
@@ -84,6 +95,51 @@ class AlarmsScreen extends ConsumerWidget {
       wallClock: (at) => zones.wallClock(at, schedule?.place.zoneId ?? 'UTC'),
       name: (alarm) =>
           alarm.label.isEmpty ? format.alarmRule(alarm) : alarm.label,
+    );
+  }
+}
+
+/// Says that some alarms cannot ring, instead of leaving them out silently.
+class _DamagedAlarms extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(damagedAlarmsProvider).value?.isEmpty ?? true) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Card(
+        color: colors.errorContainer,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.damagedAlarms,
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: colors.onErrorContainer),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: colors.onErrorContainer,
+                  ),
+                  onPressed: () => unawaited(
+                    ref.read(alarmsProvider.notifier).deleteDamaged(),
+                  ),
+                  child: Text(l10n.deleteDamagedAlarms),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

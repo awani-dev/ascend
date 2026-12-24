@@ -54,9 +54,24 @@ final replanProvider = NotifierProvider<ReplanController, ReplanReport?>(
   ReplanController.new,
 );
 
+/// Whether the last attempt to plan reminders and alarms failed. What was
+/// planned before that still arrives.
+final planFailedProvider = NotifierProvider<PlanFailed, bool>(PlanFailed.new);
+
+final class PlanFailed extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void failed() => state = true;
+  void worked() => state = false;
+}
+
 /// Runs [RescheduleEverything], merging bursts of requests into one.
 final class ReplanController extends Notifier<ReplanReport?> {
   static const _debounce = Duration(milliseconds: 400);
+
+  /// Long enough for the background isolate to let go of the database.
+  static const _retryAfter = Duration(seconds: 2);
   Timer? _timer;
 
   @override
@@ -70,11 +85,29 @@ final class ReplanController extends Notifier<ReplanReport?> {
     _timer = Timer(_debounce, () => unawaited(runNow()));
   }
 
-  Future<ReplanReport> runNow() async {
+  /// Null when it failed, also at the second attempt.
+  Future<ReplanReport?> runNow() async {
     _timer?.cancel();
-    final report = await ref.read(servicesProvider).reschedule();
-    if (ref.mounted) state = report;
-    return report;
+    final services = ref.read(servicesProvider);
+    for (final isLast in [false, true]) {
+      try {
+        final report = await services.reschedule();
+        if (ref.mounted) {
+          state = report;
+          ref.read(planFailedProvider.notifier).worked();
+        }
+        return report;
+      } on PlaceLost {
+        // The pages ask for a place already.
+        return null;
+      } on Object catch (error, stack) {
+        services.log.add(error, stack);
+      }
+      if (!isLast) await Future<void>.delayed(_retryAfter);
+      if (!ref.mounted) return null;
+    }
+    ref.read(planFailedProvider.notifier).failed();
+    return null;
   }
 }
 

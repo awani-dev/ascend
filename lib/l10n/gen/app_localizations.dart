@@ -3752,6 +3752,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Years when this month has no such day are skipped.'**
   String get yearDayHint;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @settingsLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some settings were damaged'**
+  String get settingsLostTitle;
+
+  /// No description provided for @settingsLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders.'**
+  String get settingsLostBody;
+
+  /// No description provided for @damagedAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved alarms are damaged and will not ring. Delete them and set them again.'**
+  String get damagedAlarms;
+
+  /// No description provided for @deleteDamagedAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete damaged alarms'**
+  String get deleteDamagedAlarms;
+
+  /// No description provided for @alarmsNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your alarms could not be loaded. Close Ascend and open it again.'**
+  String get alarmsNotLoaded;
+
+  /// No description provided for @planFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and alarms could not be updated'**
+  String get planFailed;
+
+  /// No description provided for @planFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Those already set still ring. Tap to try again.'**
+  String get planFailedHint;
+
+  /// No description provided for @errorLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Share error log'**
+  String get errorLog;
+
+  /// No description provided for @errorLogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps to find a problem. It stays on this phone until you share it.'**
+  String get errorLogHint;
+
+  /// No description provided for @startFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend could not start'**
+  String get startFailed;
+
+  /// No description provided for @startFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was deleted. Try again, or restart your phone.'**
+  String get startFailedHint;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved.'**
+  String get exportFailed;
+
+  /// No description provided for @soundFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This audio file could not be added.'**
+  String get soundFailed;
+
+  /// No description provided for @deleteSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteSound(String name);
+
+  /// No description provided for @deleteSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and alarms that use it will play “{sound}” instead.'**
+  String deleteSoundHint(String sound);
+
+  /// No description provided for @deleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteLabel;
 }
 
 class _AppLocalizationsDelegate

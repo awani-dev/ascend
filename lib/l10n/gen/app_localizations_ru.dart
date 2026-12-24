@@ -2110,4 +2110,68 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Годы, когда в этом месяце нет такого дня, пропускаются.';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get tryAgain => 'Повторить';
+
+  @override
+  String get settingsLostTitle => 'Некоторые настройки были повреждены';
+
+  @override
+  String get settingsLostBody =>
+      'Их не удалось прочитать, и они сброшены на значения по умолчанию. Будильники, закладки и прогресс чтения не затронуты. Проверьте город и напоминания.';
+
+  @override
+  String get damagedAlarms =>
+      'Некоторые сохранённые будильники повреждены и не прозвонят. Удалите их и создайте заново.';
+
+  @override
+  String get deleteDamagedAlarms => 'Удалить повреждённые будильники';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Не удалось загрузить будильники. Закройте Ascend и откройте снова.';
+
+  @override
+  String get planFailed => 'Не удалось обновить напоминания и будильники';
+
+  @override
+  String get planFailedHint =>
+      'Уже заданные всё равно прозвонят. Нажмите, чтобы повторить.';
+
+  @override
+  String get errorLog => 'Поделиться журналом ошибок';
+
+  @override
+  String get errorLogHint =>
+      'Помогает найти причину сбоя. Остаётся на этом телефоне, пока вы им не поделитесь.';
+
+  @override
+  String get startFailed => 'Не удалось запустить Ascend';
+
+  @override
+  String get startFailedHint =>
+      'Ничего не удалено. Повторите попытку или перезагрузите телефон.';
+
+  @override
+  String get exportFailed => 'Не удалось сохранить резервную копию.';
+
+  @override
+  String get soundFailed => 'Не удалось добавить этот аудиофайл.';
+
+  @override
+  String deleteSound(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Напоминания и будильники с этим звуком будут играть «$sound».';
+  }
+
+  @override
+  String get deleteLabel => 'Удалить';
 }

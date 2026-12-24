@@ -2107,4 +2107,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get yearDayHint =>
       'تُتجاوز السنوات التي لا يوجد فيها هذا اليوم في الشهر.';
+
+  @override
+  String get ok => 'حسنًا';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get settingsLostTitle => 'بعض الإعدادات تالفة';
+
+  @override
+  String get settingsLostBody =>
+      'تعذرت قراءتها فعادت إلى قيمها الافتراضية. لم تتأثر المنبّهات والعلامات وتقدم القراءة. يرجى مراجعة مدينتك وتذكيراتك.';
+
+  @override
+  String get damagedAlarms =>
+      'بعض المنبّهات المحفوظة تالفة ولن ترن. احذفها واضبطها من جديد.';
+
+  @override
+  String get deleteDamagedAlarms => 'حذف المنبّهات التالفة';
+
+  @override
+  String get alarmsNotLoaded =>
+      'تعذر تحميل المنبّهات. أغلق Ascend ثم افتحه من جديد.';
+
+  @override
+  String get planFailed => 'تعذر تحديث التذكيرات والمنبّهات';
+
+  @override
+  String get planFailedHint => 'ما ضُبط من قبل سيرن. اضغط للمحاولة مرة أخرى.';
+
+  @override
+  String get errorLog => 'مشاركة سجل الأخطاء';
+
+  @override
+  String get errorLogHint =>
+      'يساعد في معرفة سبب المشكلة. يبقى على هذا الهاتف حتى تشاركه.';
+
+  @override
+  String get startFailed => 'تعذر تشغيل Ascend';
+
+  @override
+  String get startFailedHint =>
+      'لم يُحذف شيء. حاول مرة أخرى أو أعد تشغيل هاتفك.';
+
+  @override
+  String get exportFailed => 'تعذر حفظ النسخة الاحتياطية.';
+
+  @override
+  String get soundFailed => 'تعذرت إضافة هذا الملف الصوتي.';
+
+  @override
+  String deleteSound(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'التذكيرات والمنبّهات التي تستخدمه ستشغّل «$sound» بدلًا منه.';
+  }
+
+  @override
+  String get deleteLabel => 'حذف';
 }

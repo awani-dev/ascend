@@ -4,6 +4,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
+import 'package:ascend/platform/user_files.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -259,16 +260,56 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
   }
 
   Future<void> _add() async {
-    final picked = await ref.read(servicesProvider).files.pickSound();
-    if (picked == null || !mounted) return;
+    final services = ref.read(servicesProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = context.l10n.soundFailed;
+    final PickedSound? picked;
+    try {
+      picked = await services.files.pickSound();
+    } on Exception catch (error, stack) {
+      services.log.add(error, stack);
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      return;
+    }
+    if (picked case (:final id, :final name) when mounted) {
+      await ref
+          .read(settingsProvider.notifier)
+          .change(
+            (s) => s.copyWith(customSounds: {...s.customSounds, id: name}),
+          );
+      if (mounted) _select(id);
+    }
+  }
+
+  Future<void> _delete(String id, String name) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.deleteSound(name)),
+        content: Text(context.l10n.deleteSoundHint(context.l10n.soundChime)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(context.l10n.deleteLabel),
+          ),
+        ],
+      ),
+    );
+    if (!(confirmed ?? false) || !mounted) return;
+    final services = ref.read(servicesProvider);
+    await services.device.stopPreview();
+    if (!mounted) return;
+    if (_selected == id) setState(() => _selected = bundledSounds.first);
     await ref
         .read(settingsProvider.notifier)
         .change(
-          (s) => s.copyWith(
-            customSounds: {...s.customSounds, picked.id: picked.name},
-          ),
+          (s) => s.copyWith(customSounds: {...s.customSounds}..remove(id)),
         );
-    if (mounted) _select(picked.id);
+    await services.files.deleteSound(id);
   }
 
   @override
@@ -297,6 +338,14 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
                       toggleable: true,
                       value: id,
                       title: Text(soundName(context, custom, id)),
+                      secondary: switch (custom[id]) {
+                        final name? => IconButton(
+                          tooltip: '${l10n.deleteLabel}: $name',
+                          onPressed: () => unawaited(_delete(id, name)),
+                          icon: const Icon(Icons.delete_outlined),
+                        ),
+                        null => null,
+                      },
                     ),
                 ],
               ),

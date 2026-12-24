@@ -33,6 +33,16 @@ class UserFiles {
     return (id: id, name: p.basenameWithoutExtension(file.name));
   }
 
+  Future<void> deleteSound(String id) async {
+    if (!isSoundId(id)) return;
+    final file = File(soundPath(id));
+    try {
+      if (file.existsSync()) await file.delete();
+    } on FileSystemException {
+      // It only takes up space.
+    }
+  }
+
   /// The audio files of [ids], for a backup. Those that do not fit in
   /// [maxBytes] are only named.
   Future<({Map<String, Uint8List> sounds, List<String> tooLarge})> readSounds(

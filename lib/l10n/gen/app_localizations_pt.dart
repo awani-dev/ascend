@@ -2091,4 +2091,68 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get yearDayHint =>
       'Anos em que este mês não tem esse dia são ignorados.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get tryAgain => 'Tentar novamente';
+
+  @override
+  String get settingsLostTitle => 'Alguns ajustes estavam danificados';
+
+  @override
+  String get settingsLostBody =>
+      'Não foi possível lê-los e eles voltaram ao padrão. Seus alarmes, marcadores e progresso de leitura não foram alterados. Verifique sua cidade e seus lembretes.';
+
+  @override
+  String get damagedAlarms =>
+      'Alguns alarmes salvos estão danificados e não vão tocar. Exclua-os e crie-os novamente.';
+
+  @override
+  String get deleteDamagedAlarms => 'Excluir alarmes danificados';
+
+  @override
+  String get alarmsNotLoaded =>
+      'Não foi possível carregar seus alarmes. Feche o Ascend e abra-o novamente.';
+
+  @override
+  String get planFailed => 'Não foi possível atualizar os lembretes e alarmes';
+
+  @override
+  String get planFailedHint =>
+      'Os que já estavam definidos ainda tocam. Toque para tentar novamente.';
+
+  @override
+  String get errorLog => 'Compartilhar registro de erros';
+
+  @override
+  String get errorLogHint =>
+      'Ajuda a encontrar um problema. Fica neste aparelho até você compartilhá-lo.';
+
+  @override
+  String get startFailed => 'Não foi possível iniciar o Ascend';
+
+  @override
+  String get startFailedHint =>
+      'Nada foi apagado. Tente novamente ou reinicie o aparelho.';
+
+  @override
+  String get exportFailed => 'Não foi possível salvar o backup.';
+
+  @override
+  String get soundFailed => 'Não foi possível adicionar este arquivo de áudio.';
+
+  @override
+  String deleteSound(String name) {
+    return 'Excluir $name?';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'Os lembretes e alarmes que o usam tocarão “$sound” no lugar.';
+  }
+
+  @override
+  String get deleteLabel => 'Excluir';
 }

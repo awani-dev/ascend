@@ -2078,4 +2078,68 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get yearDayHint =>
       'جن سالوں میں اس مہینے میں یہ دن نہ ہو وہ چھوڑ دیے جاتے ہیں۔';
+
+  @override
+  String get ok => 'ٹھیک ہے';
+
+  @override
+  String get tryAgain => 'دوبارہ کوشش کریں';
+
+  @override
+  String get settingsLostTitle => 'کچھ ترتیبات خراب ہو گئی تھیں';
+
+  @override
+  String get settingsLostBody =>
+      'انہیں پڑھا نہیں جا سکا اور وہ ڈیفالٹ پر واپس آ گئی ہیں۔ آپ کے الارم، بک مارک اور پڑھنے کی پیش رفت تبدیل نہیں ہوئی۔ براہ کرم اپنا شہر اور یاد دہانیاں دیکھ لیں۔';
+
+  @override
+  String get damagedAlarms =>
+      'کچھ محفوظ الارم خراب ہیں اور نہیں بجیں گے۔ انہیں حذف کر کے دوبارہ لگائیں۔';
+
+  @override
+  String get deleteDamagedAlarms => 'خراب الارم حذف کریں';
+
+  @override
+  String get alarmsNotLoaded =>
+      'آپ کے الارم لوڈ نہیں ہو سکے۔ Ascend بند کر کے دوبارہ کھولیں۔';
+
+  @override
+  String get planFailed => 'یاد دہانیاں اور الارم اپ ڈیٹ نہیں ہو سکے';
+
+  @override
+  String get planFailedHint =>
+      'پہلے سے لگے ہوئے پھر بھی بجیں گے۔ دوبارہ کوشش کے لیے ٹیپ کریں۔';
+
+  @override
+  String get errorLog => 'غلطیوں کا ریکارڈ شیئر کریں';
+
+  @override
+  String get errorLogHint =>
+      'مسئلہ تلاش کرنے میں مدد دیتا ہے۔ جب تک آپ شیئر نہ کریں یہ اسی فون پر رہتا ہے۔';
+
+  @override
+  String get startFailed => 'Ascend شروع نہیں ہو سکا';
+
+  @override
+  String get startFailedHint =>
+      'کچھ حذف نہیں ہوا۔ دوبارہ کوشش کریں یا فون ری اسٹارٹ کریں۔';
+
+  @override
+  String get exportFailed => 'بیک اپ محفوظ نہیں ہو سکا۔';
+
+  @override
+  String get soundFailed => 'یہ آڈیو فائل شامل نہیں ہو سکی۔';
+
+  @override
+  String deleteSound(String name) {
+    return '$name حذف کریں؟';
+  }
+
+  @override
+  String deleteSoundHint(String sound) {
+    return 'جو یاد دہانیاں اور الارم اسے استعمال کرتے ہیں وہ اس کی جگہ “$sound” بجائیں گے۔';
+  }
+
+  @override
+  String get deleteLabel => 'حذف کریں';
 }
