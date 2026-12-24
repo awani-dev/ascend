@@ -618,6 +618,13 @@ enum NativeCalibration: Int, CaseIterable {
   case good = 3
 }
 
+enum NativeSatelliteState: Int, CaseIterable {
+  case on = 0
+  case notAllowed = 1
+  case turnedOff = 2
+  case unavailable = 3
+}
+
 /// Generated class from Pigeon that represents data sent in messages.
 struct NativeReminder: Hashable, CustomStringConvertible {
   var id: String
@@ -1617,6 +1624,74 @@ struct NativeHeading: Hashable, CustomStringConvertible {
 }
 
 /// Generated class from Pigeon that represents data sent in messages.
+struct NativeSatellites: Hashable, CustomStringConvertible {
+  var state: NativeSatelliteState
+  /// How many the last position comes from, and how many are heard. Null
+  /// where the system does not tell.
+  var used: Int64? = nil
+  var inView: Int64? = nil
+  /// The last position since listening began, null until there is one.
+  var latitude: Double? = nil
+  var longitude: Double? = nil
+  var accuracyMeters: Double? = nil
+  var ageSeconds: Int64? = nil
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> NativeSatellites? {
+    let state = pigeonVar_list[0] as! NativeSatelliteState
+    let used: Int64? = nilOrValue(pigeonVar_list[1])
+    let inView: Int64? = nilOrValue(pigeonVar_list[2])
+    let latitude: Double? = nilOrValue(pigeonVar_list[3])
+    let longitude: Double? = nilOrValue(pigeonVar_list[4])
+    let accuracyMeters: Double? = nilOrValue(pigeonVar_list[5])
+    let ageSeconds: Int64? = nilOrValue(pigeonVar_list[6])
+
+    return NativeSatellites(
+      state: state,
+      used: used,
+      inView: inView,
+      latitude: latitude,
+      longitude: longitude,
+      accuracyMeters: accuracyMeters,
+      ageSeconds: ageSeconds
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      state,
+      used,
+      inView,
+      latitude,
+      longitude,
+      accuracyMeters,
+      ageSeconds,
+    ]
+  }
+  static func == (lhs: NativeSatellites, rhs: NativeSatellites) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.state, rhs.state) && MessagesPigeonInternal.deepEquals(lhs.used, rhs.used) && MessagesPigeonInternal.deepEquals(lhs.inView, rhs.inView) && MessagesPigeonInternal.deepEquals(lhs.latitude, rhs.latitude) && MessagesPigeonInternal.deepEquals(lhs.longitude, rhs.longitude) && MessagesPigeonInternal.deepEquals(lhs.accuracyMeters, rhs.accuracyMeters) && MessagesPigeonInternal.deepEquals(lhs.ageSeconds, rhs.ageSeconds)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("NativeSatellites")
+    MessagesPigeonInternal.deepHash(value: state, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: used, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: inView, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: latitude, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: longitude, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: accuracyMeters, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: ageSeconds, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "NativeSatellites(state: \(String(describing: state)), used: \(String(describing: used)), inView: \(String(describing: inView)), latitude: \(String(describing: latitude)), longitude: \(String(describing: longitude)), accuracyMeters: \(String(describing: accuracyMeters)), ageSeconds: \(String(describing: ageSeconds)))"
+  }
+}
+
+/// Generated class from Pigeon that represents data sent in messages.
 struct NativeMagneticField: Hashable, CustomStringConvertible {
   /// Degrees from true north to magnetic north, positive to the east.
   var declination: Double
@@ -1721,32 +1796,40 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
       }
       return nil
     case 139:
-      return NativeReminder.fromList(self.readValue() as! [Any?])
+      let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
+      if let enumResultAsInt = enumResultAsInt {
+        return NativeSatelliteState(rawValue: enumResultAsInt)
+      }
+      return nil
     case 140:
-      return NativeAlarm.fromList(self.readValue() as! [Any?])
+      return NativeReminder.fromList(self.readValue() as! [Any?])
     case 141:
-      return NativeTimelineEntry.fromList(self.readValue() as! [Any?])
+      return NativeAlarm.fromList(self.readValue() as! [Any?])
     case 142:
-      return NativeHijriLabel.fromList(self.readValue() as! [Any?])
+      return NativeTimelineEntry.fromList(self.readValue() as! [Any?])
     case 143:
-      return NativeStrings.fromList(self.readValue() as! [Any?])
+      return NativeHijriLabel.fromList(self.readValue() as! [Any?])
     case 144:
-      return NativePalette.fromList(self.readValue() as! [Any?])
+      return NativeStrings.fromList(self.readValue() as! [Any?])
     case 145:
-      return NativeStyle.fromList(self.readValue() as! [Any?])
+      return NativePalette.fromList(self.readValue() as! [Any?])
     case 146:
-      return NativeFast.fromList(self.readValue() as! [Any?])
+      return NativeStyle.fromList(self.readValue() as! [Any?])
     case 147:
-      return NativeSilence.fromList(self.readValue() as! [Any?])
+      return NativeFast.fromList(self.readValue() as! [Any?])
     case 148:
-      return NativePlan.fromList(self.readValue() as! [Any?])
+      return NativeSilence.fromList(self.readValue() as! [Any?])
     case 149:
-      return NativeStatus.fromList(self.readValue() as! [Any?])
+      return NativePlan.fromList(self.readValue() as! [Any?])
     case 150:
-      return NativePending.fromList(self.readValue() as! [Any?])
+      return NativeStatus.fromList(self.readValue() as! [Any?])
     case 151:
-      return NativeHeading.fromList(self.readValue() as! [Any?])
+      return NativePending.fromList(self.readValue() as! [Any?])
     case 152:
+      return NativeHeading.fromList(self.readValue() as! [Any?])
+    case 153:
+      return NativeSatellites.fromList(self.readValue() as! [Any?])
+    case 154:
       return NativeMagneticField.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -1786,47 +1869,53 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? NativeCalibration {
       super.writeByte(138)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeReminder {
+    } else if let value = value as? NativeSatelliteState {
       super.writeByte(139)
-      super.writeValue(value.toList())
-    } else if let value = value as? NativeAlarm {
+      super.writeValue(value.rawValue)
+    } else if let value = value as? NativeReminder {
       super.writeByte(140)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeTimelineEntry {
+    } else if let value = value as? NativeAlarm {
       super.writeByte(141)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHijriLabel {
+    } else if let value = value as? NativeTimelineEntry {
       super.writeByte(142)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStrings {
+    } else if let value = value as? NativeHijriLabel {
       super.writeByte(143)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePalette {
+    } else if let value = value as? NativeStrings {
       super.writeByte(144)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStyle {
+    } else if let value = value as? NativePalette {
       super.writeByte(145)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeFast {
+    } else if let value = value as? NativeStyle {
       super.writeByte(146)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSilence {
+    } else if let value = value as? NativeFast {
       super.writeByte(147)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePlan {
+    } else if let value = value as? NativeSilence {
       super.writeByte(148)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStatus {
+    } else if let value = value as? NativePlan {
       super.writeByte(149)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePending {
+    } else if let value = value as? NativeStatus {
       super.writeByte(150)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHeading {
+    } else if let value = value as? NativePending {
       super.writeByte(151)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeMagneticField {
+    } else if let value = value as? NativeHeading {
       super.writeByte(152)
+      super.writeValue(value.toList())
+    } else if let value = value as? NativeSatellites {
+      super.writeByte(153)
+      super.writeValue(value.toList())
+    } else if let value = value as? NativeMagneticField {
+      super.writeByte(154)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)
@@ -1888,6 +1977,9 @@ protocol AscendHostApi {
   func requestPinWidget(kind: NativeWidgetKind) throws -> Bool
   /// Compass headings while something listens.
   func headings(sink: MessagesPigeonEventSink<NativeHeading>) -> (() -> Void)?
+  /// Satellites and the position from them while something listens. Asks for
+  /// no permission.
+  func satellites(sink: MessagesPigeonEventSink<NativeSatellites>) -> (() -> Void)?
   /// The Earth's magnetic field now. Null where the system has no model of it.
   func magneticField(latitude: Double, longitude: Double) throws -> NativeMagneticField?
 }
@@ -2234,6 +2326,18 @@ class AscendHostApiSetup {
       onListen: api.map { api in
         { (_: [Any?], sink: MessagesPigeonEventSink<NativeHeading>) in
           return api.headings(sink: sink)
+        }
+      }
+    )
+    /// Satellites and the position from them while something listens. Asks for
+    /// no permission.
+    streamRegistry.setUpCallbackChannel(
+      binaryMessenger: binaryMessenger,
+      channelName: "dev.flutter.pigeon.ascend_native.AscendHostApi.satellites\(channelSuffix)",
+      codec: codec,
+      onListen: api.map { api in
+        { (_: [Any?], sink: MessagesPigeonEventSink<NativeSatellites>) in
+          return api.satellites(sink: sink)
         }
       }
     )

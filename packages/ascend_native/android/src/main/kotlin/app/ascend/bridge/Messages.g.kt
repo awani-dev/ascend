@@ -679,6 +679,21 @@ enum class NativeCalibration(val raw: Int) {
   }
 }
 
+enum class NativeSatelliteState(val raw: Int) {
+  ON(0),
+  NOT_ALLOWED(1),
+  TURNED_OFF(2),
+  UNAVAILABLE(3);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): NativeSatelliteState? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /** Generated class from Pigeon that represents data sent in messages. */
 data class NativeReminder (
   val id: String,
@@ -1617,6 +1632,72 @@ data class NativeHeading (
 }
 
 /** Generated class from Pigeon that represents data sent in messages. */
+data class NativeSatellites (
+  val state: NativeSatelliteState,
+  /**
+   * How many the last position comes from, and how many are heard. Null
+   * where the system does not tell.
+   */
+  val used: Long? = null,
+  val inView: Long? = null,
+  /** The last position since listening began, null until there is one. */
+  val latitude: Double? = null,
+  val longitude: Double? = null,
+  val accuracyMeters: Double? = null,
+  val ageSeconds: Long? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): NativeSatellites {
+      val state = pigeonVar_list[0] as NativeSatelliteState
+      val used = pigeonVar_list[1] as Long?
+      val inView = pigeonVar_list[2] as Long?
+      val latitude = pigeonVar_list[3] as Double?
+      val longitude = pigeonVar_list[4] as Double?
+      val accuracyMeters = pigeonVar_list[5] as Double?
+      val ageSeconds = pigeonVar_list[6] as Long?
+      return NativeSatellites(state, used, inView, latitude, longitude, accuracyMeters, ageSeconds)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      state,
+      used,
+      inView,
+      latitude,
+      longitude,
+      accuracyMeters,
+      ageSeconds,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as NativeSatellites
+    return MessagesPigeonUtils.deepEquals(this.state, other.state) && MessagesPigeonUtils.deepEquals(this.used, other.used) && MessagesPigeonUtils.deepEquals(this.inView, other.inView) && MessagesPigeonUtils.deepEquals(this.latitude, other.latitude) && MessagesPigeonUtils.deepEquals(this.longitude, other.longitude) && MessagesPigeonUtils.deepEquals(this.accuracyMeters, other.accuracyMeters) && MessagesPigeonUtils.deepEquals(this.ageSeconds, other.ageSeconds)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.state)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.used)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.inView)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.latitude)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.longitude)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.accuracyMeters)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.ageSeconds)
+    return result
+  }
+  override fun toString(): String {
+    return "NativeSatellites(state=$state, used=$used, inView=$inView, latitude=$latitude, longitude=$longitude, accuracyMeters=$accuracyMeters, ageSeconds=$ageSeconds)"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
 data class NativeMagneticField (
   /** Degrees from true north to magnetic north, positive to the east. */
   val declination: Double,
@@ -1711,71 +1792,81 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         }
       }
       139.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          NativeReminder.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          NativeSatelliteState.ofRaw(it.toInt())
         }
       }
       140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeAlarm.fromList(it)
+          NativeReminder.fromList(it)
         }
       }
       141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeTimelineEntry.fromList(it)
+          NativeAlarm.fromList(it)
         }
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHijriLabel.fromList(it)
+          NativeTimelineEntry.fromList(it)
         }
       }
       143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStrings.fromList(it)
+          NativeHijriLabel.fromList(it)
         }
       }
       144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePalette.fromList(it)
+          NativeStrings.fromList(it)
         }
       }
       145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStyle.fromList(it)
+          NativePalette.fromList(it)
         }
       }
       146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeFast.fromList(it)
+          NativeStyle.fromList(it)
         }
       }
       147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSilence.fromList(it)
+          NativeFast.fromList(it)
         }
       }
       148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePlan.fromList(it)
+          NativeSilence.fromList(it)
         }
       }
       149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStatus.fromList(it)
+          NativePlan.fromList(it)
         }
       }
       150.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePending.fromList(it)
+          NativeStatus.fromList(it)
         }
       }
       151.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHeading.fromList(it)
+          NativePending.fromList(it)
         }
       }
       152.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeHeading.fromList(it)
+        }
+      }
+      153.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeSatellites.fromList(it)
+        }
+      }
+      154.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMagneticField.fromList(it)
         }
@@ -1825,60 +1916,68 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(138)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeReminder -> {
+      is NativeSatelliteState -> {
         stream.write(139)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is NativeAlarm -> {
+      is NativeReminder -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is NativeTimelineEntry -> {
+      is NativeAlarm -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is NativeHijriLabel -> {
+      is NativeTimelineEntry -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is NativeStrings -> {
+      is NativeHijriLabel -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is NativePalette -> {
+      is NativeStrings -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is NativeStyle -> {
+      is NativePalette -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is NativeFast -> {
+      is NativeStyle -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is NativeSilence -> {
+      is NativeFast -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is NativePlan -> {
+      is NativeSilence -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is NativeStatus -> {
+      is NativePlan -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is NativePending -> {
+      is NativeStatus -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is NativeHeading -> {
+      is NativePending -> {
         stream.write(151)
         writeValue(stream, value.toList())
       }
-      is NativeMagneticField -> {
+      is NativeHeading -> {
         stream.write(152)
+        writeValue(stream, value.toList())
+      }
+      is NativeSatellites -> {
+        stream.write(153)
+        writeValue(stream, value.toList())
+      }
+      is NativeMagneticField -> {
+        stream.write(154)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1932,6 +2031,11 @@ interface AscendHostApi {
   fun requestPinWidget(kind: NativeWidgetKind): Boolean
   /** Compass headings while something listens. */
   fun headings(sink: MessagesPigeonEventSink<NativeHeading>): AutoCloseable?
+  /**
+   * Satellites and the position from them while something listens. Asks for
+   * no permission.
+   */
+  fun satellites(sink: MessagesPigeonEventSink<NativeSatellites>): AutoCloseable?
   /** The Earth's magnetic field now. Null where the system has no model of it. */
   fun magneticField(latitude: Double, longitude: Double): NativeMagneticField?
 
@@ -2322,6 +2426,14 @@ interface AscendHostApi {
         codec,
         if (api == null) null else { _, sink ->
           api.headings(sink)
+        },
+      )
+      streamRegistry.setUpCallbackChannel<NativeSatellites>(
+        binaryMessenger,
+        "dev.flutter.pigeon.ascend_native.AscendHostApi.satellites$separatedMessageChannelSuffix",
+        codec,
+        if (api == null) null else { _, sink ->
+          api.satellites(sink)
         },
       )
       run {

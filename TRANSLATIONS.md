@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 150 texts
+## Arabic (`ar`): 161 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -165,8 +165,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | جرّب هذا إذا لم يصل شيء ما. تبقى إعداداتك كما هي. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | لم يتغيّر شيء لتعذّر حفظ نسخة للرجوع. أفرغ بعض مساحة التخزين وحاول مجددًا. |
 | undoFailed | This could not be undone. | تعذّر التراجع عن هذا. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | اختر موقعك لعرض القبلة. |
+| satellites | Satellites | الأقمار الصناعية |
+| satellitesSearching | Searching | جارٍ البحث |
+| satellitesFound | Within {distance} · {used} of {inView} used | ضمن {distance} · المستخدم {used} من {inView} |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | ضمن {distance}. لا يُظهر iPhone عدد الأقمار التي يستخدمها. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | الظاهرة الآن: {inView}. يعمل أفضل في الخارج أو قرب نافذة. |
+| satellitesLastPosition | Time since the last position: {time} | الوقت منذ آخر تحديد للموقع: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | من دونها قد تنحرف القبلة هنا بما يصل إلى {degrees}°. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | اسمح بموقعك الدقيق لاستخدام الأقمار الصناعية. يبقى على هذا الهاتف. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | الموقع مُعطّل على هذا الهاتف. اضغط لتشغيله. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته. |
 
-## French (`fr`): 150 texts
+## French (`fr`): 161 texts
 
 | Key | English | French |
 |---|---|---|
@@ -320,8 +331,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Essayez ceci si quelque chose n’est pas arrivé. Vos réglages restent tels quels. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Rien n’a été modifié, car le retour en arrière n’a pas pu être enregistré. Libérez de l’espace et réessayez. |
 | undoFailed | This could not be undone. | Impossible d’annuler ceci. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Choisissez votre lieu pour voir la Qibla. |
+| satellites | Satellites | Satellites |
+| satellitesSearching | Searching | Recherche |
+| satellitesFound | Within {distance} · {used} of {inView} used | À {distance} près · {used} sur {inView} utilisés |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | À {distance} près. Un iPhone n’indique pas combien de satellites il utilise. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | Visibles : {inView}. Cela marche mieux dehors ou près d’une fenêtre. |
+| satellitesLastPosition | Time since the last position: {time} | Temps depuis la dernière position : {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sans eux, la Qibla peut être décalée de {degrees}° au plus ici. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Autorisez votre position exacte pour utiliser les satellites. Elle reste sur ce téléphone. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | La localisation est désactivée sur ce téléphone. Touchez pour l’activer. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ce téléphone ne capte pas les satellites. Le lieu que vous avez choisi est utilisé. |
 
-## Spanish (`es`): 151 texts
+## Spanish (`es`): 162 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -476,8 +498,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Pruébalo si algo no llegó. Tus ajustes se quedan como están. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | No se cambió nada, porque no se pudo guardar la forma de volver atrás. Libera espacio e inténtalo de nuevo. |
 | undoFailed | This could not be undone. | No se pudo deshacer. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Elige tu ubicación para ver la Qibla. |
+| satellites | Satellites | Satélites |
+| satellitesSearching | Searching | Buscando |
+| satellitesFound | Within {distance} · {used} of {inView} used | Con un margen de {distance} · {used} de {inView} en uso |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Con un margen de {distance}. Un iPhone no indica cuántos satélites usa. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | A la vista: {inView}. Funciona mejor al aire libre o junto a una ventana. |
+| satellitesLastPosition | Time since the last position: {time} | Tiempo desde la última posición: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sin ellos, la Qibla puede desviarse aquí hasta {degrees}°. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permite tu ubicación exacta para usar los satélites. Se queda en este teléfono. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | La ubicación está desactivada en este teléfono. Toca para activarla. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este teléfono no puede recibir satélites. Se usa el lugar que elegiste. |
 
-## Portuguese (`pt`): 150 texts
+## Portuguese (`pt`): 161 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -631,8 +664,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Tente isto se algo não chegou. Suas configurações ficam como estão. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Nada foi alterado, porque não foi possível guardar o caminho de volta. Libere espaço e tente de novo. |
 | undoFailed | This could not be undone. | Não foi possível desfazer. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Escolha sua localização para ver a Qibla. |
+| satellites | Satellites | Satélites |
+| satellitesSearching | Searching | Procurando |
+| satellitesFound | Within {distance} · {used} of {inView} used | Margem de {distance} · {used} de {inView} em uso |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Margem de {distance}. O iPhone não informa quantos satélites usa. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | À vista: {inView}. Funciona melhor ao ar livre ou perto de uma janela. |
+| satellitesLastPosition | Time since the last position: {time} | Tempo desde a última posição: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Sem eles, a Qibla pode ter um desvio de até {degrees}° aqui. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permita sua localização exata para usar os satélites. Ela fica neste telefone. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | A localização está desativada neste telefone. Toque para ativar. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este telefone não recebe satélites. É usado o lugar que você escolheu. |
 
-## German (`de`): 149 texts
+## German (`de`): 160 texts
 
 | Key | English | German |
 |---|---|---|
@@ -785,8 +829,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Versuche dies, wenn etwas nicht gekommen ist. Deine Einstellungen bleiben, wie sie sind. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Es wurde nichts geändert, weil der Weg zurück nicht gespeichert werden konnte. Gib Speicher frei und versuche es erneut. |
 | undoFailed | This could not be undone. | Das konnte nicht rückgängig gemacht werden. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Wähle deinen Ort, um die Qibla zu sehen. |
+| satellites | Satellites | Satelliten |
+| satellitesSearching | Searching | Suche |
+| satellitesFound | Within {distance} · {used} of {inView} used | Auf {distance} genau · {used} von {inView} genutzt |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Auf {distance} genau. Ein iPhone verrät nicht, wie viele Satelliten es nutzt. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | In Sicht: {inView}. Am besten klappt es draußen oder am Fenster. |
+| satellitesLastPosition | Time since the last position: {time} | Zeit seit der letzten Position: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Ohne sie kann die Qibla hier um bis zu {degrees}° abweichen. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Erlaube deinen genauen Standort, um Satelliten zu nutzen. Er bleibt auf diesem Handy. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | Der Standort ist auf diesem Handy aus. Tippe, um ihn einzuschalten. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Dieses Handy kann keine Satelliten empfangen. Der gewählte Ort wird verwendet. |
 
-## Turkish (`tr`): 151 texts
+## Turkish (`tr`): 162 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -941,8 +996,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Bir şey gelmediyse bunu deneyin. Ayarlarınız olduğu gibi kalır. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Geri dönüş kaydedilemediği için hiçbir şey değiştirilmedi. Biraz yer açıp yeniden deneyin. |
 | undoFailed | This could not be undone. | Bu geri alınamadı. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Kıbleyi görmek için konumunuzu seçin. |
+| satellites | Satellites | Uydular |
+| satellitesSearching | Searching | Aranıyor |
+| satellitesFound | Within {distance} · {used} of {inView} used | {distance} içinde · {inView} uydudan {used} tanesi kullanılıyor |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} içinde. iPhone kaç uydu kullandığını bildirmez. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | Görünen: {inView}. En iyi dışarıda veya pencere yanında çalışır. |
+| satellitesLastPosition | Time since the last position: {time} | Son konumdan bu yana geçen süre: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Onlar olmadan kıble burada {degrees}° kadar sapabilir. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Uyduları kullanmak için tam konumunuza izin verin. Bu telefonda kalır. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | Bu telefonda konum kapalı. Açmak için dokunun. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor. |
 
-## Indonesian (`id`): 151 texts
+## Indonesian (`id`): 162 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -1097,8 +1163,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Coba ini jika ada yang tidak datang. Setelan Anda tetap seperti semula. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Tidak ada yang diubah, karena cara untuk kembali tidak dapat disimpan. Kosongkan penyimpanan lalu coba lagi. |
 | undoFailed | This could not be undone. | Ini tidak dapat diurungkan. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Pilih lokasi Anda untuk melihat kiblat. |
+| satellites | Satellites | Satelit |
+| satellitesSearching | Searching | Mencari |
+| satellitesFound | Within {distance} · {used} of {inView} used | Dalam {distance} · {used} dari {inView} dipakai |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | Dalam {distance}. iPhone tidak memberi tahu berapa satelit yang dipakai. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | Terlihat: {inView}. Paling baik di luar atau di dekat jendela. |
+| satellitesLastPosition | Time since the last position: {time} | Waktu sejak posisi terakhir: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Tanpa satelit, kiblat di sini bisa meleset hingga {degrees}°. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Izinkan lokasi persis Anda untuk memakai satelit. Data tetap di ponsel ini. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | Lokasi di ponsel ini mati. Ketuk untuk menyalakannya. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai. |
 
-## Russian (`ru`): 149 texts
+## Russian (`ru`): 160 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -1251,8 +1328,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Попробуйте, если что-то не пришло. Ваши настройки не изменятся. |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Ничего не изменено: не удалось сохранить возможность вернуть всё назад. Освободите место и попробуйте снова. |
 | undoFailed | This could not be undone. | Не удалось отменить. |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | Выберите место, чтобы увидеть киблу. |
+| satellites | Satellites | Спутники |
+| satellitesSearching | Searching | Поиск |
+| satellitesFound | Within {distance} · {used} of {inView} used | С точностью до {distance} · используется {used} из {inView} |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | С точностью до {distance}. iPhone не сообщает, сколько спутников использует. |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | Видно: {inView}. Лучше всего работает на улице или у окна. |
+| satellitesLastPosition | Time since the last position: {time} | Время с последнего определения места: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | Без них кибла здесь может отклоняться на величину до {degrees}°. |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Разрешите точное местоположение, чтобы использовать спутники. Оно остаётся на этом телефоне. |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | Геолокация на этом телефоне выключена. Нажмите, чтобы включить. |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Этот телефон не принимает спутники. Используется выбранное вами место. |
 
-## Chinese (`zh`): 149 texts
+## Chinese (`zh`): 160 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -1405,8 +1493,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | 如果有提醒没有送达，请试试这个。您的设置保持不变。 |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | 未作任何更改，因为无法保存用于撤销的副本。请释放一些存储空间后重试。 |
 | undoFailed | This could not be undone. | 无法撤销。 |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | 选择您的位置以查看朝向。 |
+| satellites | Satellites | 卫星 |
+| satellitesSearching | Searching | 正在搜索 |
+| satellitesFound | Within {distance} · {used} of {inView} used | 误差约 {distance} · 使用 {used}/{inView} 颗 |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | 误差约 {distance}。iPhone 不提供所用卫星的数量。 |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | 可见:{inView}。在室外或窗边效果最好。 |
+| satellitesLastPosition | Time since the last position: {time} | 距上次定位:{time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | 没有卫星时,此处的朝向误差最多可达 {degrees}°。 |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | 允许使用精确位置才能使用卫星。位置只保留在本手机上。 |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | 本手机的定位已关闭。点按即可开启。 |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | 本手机无法接收卫星信号。将使用您选择的地点。 |
 
-## Hindi (`hi`): 150 texts
+## Hindi (`hi`): 161 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -1560,8 +1659,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | अगर कुछ नहीं आया तो इसे आज़माएँ। आपकी सेटिंग वैसी ही रहती हैं। |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | कुछ नहीं बदला गया, क्योंकि वापस लौटने की प्रति सहेजी नहीं जा सकी। थोड़ी जगह ख़ाली करें और फिर कोशिश करें। |
 | undoFailed | This could not be undone. | इसे वापस नहीं लाया जा सका। |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | क़िबला देखने के लिए अपनी जगह चुनें। |
+| satellites | Satellites | सैटेलाइट |
+| satellitesSearching | Searching | खोज जारी |
+| satellitesFound | Within {distance} · {used} of {inView} used | {distance} के भीतर · {inView} में से {used} उपयोग में |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} के भीतर। iPhone यह नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है। |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | दिखाई दे रहे: {inView}। बाहर या खिड़की के पास सबसे अच्छा काम करता है। |
+| satellitesLastPosition | Time since the last position: {time} | पिछली स्थिति के बाद का समय: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | इनके बिना यहाँ क़िबला {degrees}° तक हट सकता है। |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | सैटेलाइट के लिए अपनी सटीक लोकेशन की अनुमति दें। यह इसी फ़ोन पर रहती है। |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | इस फ़ोन पर लोकेशन बंद है। चालू करने के लिए टैप करें। |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | यह फ़ोन सैटेलाइट नहीं पकड़ सकता। आपकी चुनी हुई जगह उपयोग होती है। |
 
-## Bengali (`bn`): 150 texts
+## Bengali (`bn`): 161 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -1715,8 +1825,19 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | কিছু না এলে এটি চেষ্টা করুন। আপনার সেটিংস যেমন আছে তেমনই থাকে। |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | কিছুই বদলানো হয়নি, কারণ ফিরে যাওয়ার কপি রাখা যায়নি। কিছু জায়গা খালি করে আবার চেষ্টা করুন। |
 | undoFailed | This could not be undone. | এটি ফেরানো যায়নি। |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | কিবলা দেখতে আপনার অবস্থান বেছে নিন। |
+| satellites | Satellites | স্যাটেলাইট |
+| satellitesSearching | Searching | খোঁজা হচ্ছে |
+| satellitesFound | Within {distance} · {used} of {inView} used | {distance}-এর মধ্যে · {inView}টির মধ্যে {used}টি ব্যবহৃত |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance}-এর মধ্যে। iPhone কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না। |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | দৃশ্যমান: {inView}। বাইরে বা জানালার কাছে সবচেয়ে ভালো কাজ করে। |
+| satellitesLastPosition | Time since the last position: {time} | শেষ অবস্থানের পর সময়: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | এগুলো ছাড়া এখানে কিবলা {degrees}° পর্যন্ত সরে থাকতে পারে। |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | স্যাটেলাইট ব্যবহার করতে আপনার সঠিক অবস্থানের অনুমতি দিন। এটি এই ফোনেই থাকে। |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | এই ফোনে অবস্থান বন্ধ আছে। চালু করতে ট্যাপ করুন। |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে। |
 
-## Urdu (`ur`): 150 texts
+## Urdu (`ur`): 161 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -1870,3 +1991,14 @@ run `flutter gen-l10n`.
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | اگر کچھ نہ آیا ہو تو یہ آزمائیں۔ آپ کی ترتیبات ویسی ہی رہتی ہیں۔ |
 | nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | کچھ نہیں بدلا گیا، کیونکہ واپسی کی نقل محفوظ نہ ہو سکی۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔ |
 | undoFailed | This could not be undone. | اسے واپس نہیں کیا جا سکا۔ |
+| qiblaNeedsPlace | Choose your location to see the Qibla. | قبلہ دیکھنے کے لیے اپنا مقام منتخب کریں۔ |
+| satellites | Satellites | سیٹلائٹ |
+| satellitesSearching | Searching | تلاش جاری |
+| satellitesFound | Within {distance} · {used} of {inView} used | {distance} کے اندر · {inView} میں سے {used} استعمال میں |
+| satellitesWithin | Within {distance}. An iPhone does not tell how many satellites it uses. | {distance} کے اندر۔ iPhone یہ نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔ |
+| satellitesInView | In view: {inView}. It works best outside or near a window. | نظر میں: {inView}۔ باہر یا کھڑکی کے پاس بہترین کام کرتا ہے۔ |
+| satellitesLastPosition | Time since the last position: {time} | آخری مقام کے بعد کا وقت: {time} |
+| satellitesWithout | Without them, the Qibla can be off by up to {degrees}° here. | ان کے بغیر یہاں قبلہ {degrees}° تک ہٹ سکتا ہے۔ |
+| satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | سیٹلائٹ استعمال کرنے کے لیے اپنے درست مقام کی اجازت دیں۔ یہ اسی فون پر رہتا ہے۔ |
+| satellitesOff | Location is off on this phone. Tap to turn it on. | اس فون پر مقام بند ہے۔ آن کرنے کے لیے ٹیپ کریں۔ |
+| satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔ |

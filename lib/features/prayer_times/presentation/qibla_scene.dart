@@ -25,8 +25,6 @@ class SceneTones {
             pathNear: tone(0.3),
             accent: scheme.primary,
             ink: Colors.white,
-            globe: tone(0.06),
-            globeLit: tone(0.2),
             hasStars: true,
           )
         : SceneTones._(
@@ -35,8 +33,6 @@ class SceneTones {
             pathNear: tone(0.72),
             accent: scheme.primary,
             ink: scheme.onSurface,
-            globe: tone(0.86),
-            globeLit: tone(0.97),
             hasStars: false,
           );
   }
@@ -47,8 +43,6 @@ class SceneTones {
     required this.pathNear,
     required this.accent,
     required this.ink,
-    required this.globe,
-    required this.globeLit,
     required this.hasStars,
   });
 
@@ -62,8 +56,6 @@ class SceneTones {
 
   /// Letters and marks.
   final Color ink;
-  final Color globe;
-  final Color globeLit;
   final bool hasStars;
 
   @override

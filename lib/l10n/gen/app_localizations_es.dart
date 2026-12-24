@@ -1964,31 +1964,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'Ubicación con un margen de $distance';
-  }
-
-  @override
-  String get locationCityCenter => 'Centro de la ciudad';
-
-  @override
-  String get locationByHand => 'Coordenadas introducidas';
-
-  @override
-  String get locationFromGps => 'Ubicación por GPS';
-
-  @override
-  String get locationUpdateHint => 'Actualízala para ver su precisión.';
-
-  @override
-  String get qiblaUnaffected => 'Suficiente: aquí no cambia la Qibla.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'Aquí puede desviar la Qibla hasta $degrees°.';
-  }
-
-  @override
   String get qiblaTooClose =>
       'Demasiado cerca de la Kaaba para saber la dirección con esto.';
 
@@ -2433,4 +2408,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get undoFailed => 'No se pudo deshacer.';
+
+  @override
+  String get qiblaNeedsPlace => 'Elige tu ubicación para ver la Qibla.';
+
+  @override
+  String get satellites => 'Satélites';
+
+  @override
+  String get satellitesSearching => 'Buscando';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return 'Con un margen de $distance · $used de $inView en uso';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return 'Con un margen de $distance. Un iPhone no indica cuántos satélites usa.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'A la vista: $inView. Funciona mejor al aire libre o junto a una ventana.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'Tiempo desde la última posición: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'Sin ellos, la Qibla puede desviarse aquí hasta $degrees°.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'Permite tu ubicación exacta para usar los satélites. Se queda en este teléfono.';
+
+  @override
+  String get satellitesOff =>
+      'La ubicación está desactivada en este teléfono. Toca para activarla.';
+
+  @override
+  String get satellitesUnavailable =>
+      'Este teléfono no puede recibir satélites. Se usa el lugar que elegiste.';
 }

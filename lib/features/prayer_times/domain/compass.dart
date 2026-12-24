@@ -25,7 +25,8 @@ typedef MagneticField = ({
   double strength,
 });
 
-enum CompassAccuracy { low, medium, high }
+/// How far a sensor can be trusted: the compass, or the satellites.
+enum Accuracy { low, medium, high }
 
 /// A heading from true north, with how far it can be trusted.
 final class CompassReading {
@@ -50,22 +51,22 @@ final class CompassReading {
     };
     final isCorrected = sample.isTrueNorth || earth != null;
     final grades = [
-      if (hasMagnet) CompassAccuracy.low,
+      if (hasMagnet) Accuracy.low,
       if (error != null)
         switch (error) {
-          <= 10 => CompassAccuracy.high,
-          <= 20 => CompassAccuracy.medium,
-          _ => CompassAccuracy.low,
+          <= 10 => Accuracy.high,
+          <= 20 => Accuracy.medium,
+          _ => Accuracy.low,
         },
       ?switch (sample.calibration) {
         Calibration.unknown => null,
-        Calibration.poor => CompassAccuracy.low,
-        Calibration.fair => CompassAccuracy.medium,
-        Calibration.good => CompassAccuracy.high,
+        Calibration.poor => Accuracy.low,
+        Calibration.fair => Accuracy.medium,
+        Calibration.good => Accuracy.high,
       },
     ];
     // Magnetic north can be many degrees from true north.
-    if (grades.isNotEmpty && !isCorrected) grades.add(CompassAccuracy.medium);
+    if (grades.isNotEmpty && !isCorrected) grades.add(Accuracy.medium);
     return CompassReading(
       heading:
           (sample.degrees +
@@ -89,11 +90,11 @@ final class CompassReading {
   final double heading;
 
   /// Null when the phone says nothing about it.
-  final CompassAccuracy? accuracy;
+  final Accuracy? accuracy;
   final double? errorDegrees;
   final bool hasMagnetNearby;
 
-  bool get isReliable => accuracy != CompassAccuracy.low;
+  bool get isReliable => accuracy != Accuracy.low;
 
   /// Degrees to turn to face [bearing], from -180 to 180.
   double turnTo(double bearing) => ((bearing - heading + 540) % 360) - 180;

@@ -118,9 +118,6 @@ final class Place {
 abstract interface class CityRepository {
   Future<List<Place>> search(String query, {int limit = 40});
   Future<Place?> nearest(GeoPoint point);
-
-  /// Where the cities of the world are. Together they draw its land.
-  Future<List<GeoPoint>> points();
 }
 
 /// A measured position, and how far off it may be if the phone says so.
@@ -134,6 +131,12 @@ abstract interface class DeviceLocator {
     required bool exact,
     required bool mayAsk,
   });
+
+  /// Asks for the exact location. False when it is not allowed afterwards.
+  Future<bool> askForExact();
+
+  /// Opens the phone's switch for its location.
+  Future<void> openLocationSwitch();
   Future<String> deviceZoneId();
 }
 

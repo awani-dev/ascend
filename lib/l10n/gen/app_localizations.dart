@@ -3531,48 +3531,6 @@ abstract class AppLocalizations {
   /// **'{number} km'**
   String kilometersShort(String number);
 
-  /// No description provided for @locationWithin.
-  ///
-  /// In en, this message translates to:
-  /// **'Location within {distance}'**
-  String locationWithin(String distance);
-
-  /// No description provided for @locationCityCenter.
-  ///
-  /// In en, this message translates to:
-  /// **'City center'**
-  String get locationCityCenter;
-
-  /// No description provided for @locationByHand.
-  ///
-  /// In en, this message translates to:
-  /// **'Coordinates you entered'**
-  String get locationByHand;
-
-  /// No description provided for @locationFromGps.
-  ///
-  /// In en, this message translates to:
-  /// **'Location from GPS'**
-  String get locationFromGps;
-
-  /// No description provided for @locationUpdateHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Update it to see how exact it is.'**
-  String get locationUpdateHint;
-
-  /// No description provided for @qiblaUnaffected.
-  ///
-  /// In en, this message translates to:
-  /// **'Exact enough: it does not change the Qibla here.'**
-  String get qiblaUnaffected;
-
-  /// No description provided for @qiblaAffected.
-  ///
-  /// In en, this message translates to:
-  /// **'Here this can turn the Qibla by up to {degrees}°.'**
-  String qiblaAffected(String degrees);
-
   /// No description provided for @qiblaTooClose.
   ///
   /// In en, this message translates to:
@@ -4310,6 +4268,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This could not be undone.'**
   String get undoFailed;
+
+  /// No description provided for @qiblaNeedsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your location to see the Qibla.'**
+  String get qiblaNeedsPlace;
+
+  /// No description provided for @satellites.
+  ///
+  /// In en, this message translates to:
+  /// **'Satellites'**
+  String get satellites;
+
+  /// No description provided for @satellitesSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get satellitesSearching;
+
+  /// No description provided for @satellitesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {distance} · {used} of {inView} used'**
+  String satellitesFound(String distance, String used, String inView);
+
+  /// No description provided for @satellitesWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {distance}. An iPhone does not tell how many satellites it uses.'**
+  String satellitesWithin(String distance);
+
+  /// No description provided for @satellitesInView.
+  ///
+  /// In en, this message translates to:
+  /// **'In view: {inView}. It works best outside or near a window.'**
+  String satellitesInView(String inView);
+
+  /// No description provided for @satellitesLastPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Time since the last position: {time}'**
+  String satellitesLastPosition(String time);
+
+  /// No description provided for @satellitesWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Without them, the Qibla can be off by up to {degrees}° here.'**
+  String satellitesWithout(String degrees);
+
+  /// No description provided for @satellitesNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow your exact location to use satellites. It stays on this phone.'**
+  String get satellitesNotAllowed;
+
+  /// No description provided for @satellitesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off on this phone. Tap to turn it on.'**
+  String get satellitesOff;
+
+  /// No description provided for @satellitesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot receive satellites. The place you chose is used.'**
+  String get satellitesUnavailable;
 }
 
 class _AppLocalizationsDelegate

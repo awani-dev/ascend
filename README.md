@@ -97,7 +97,7 @@ Data licenses are shown in the app under Settings and stored in `assets/licenses
 
 | Permission | Why |
 |---|---|
-| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | Prayer times and Qibla. Only while the app is open. Optional: a city can be chosen instead |
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | Prayer times, Qibla and its satellites. Only while the app is open. Optional: a city can be chosen instead |
 | `POST_NOTIFICATIONS` | Reminders |
 | `USE_EXACT_ALARM`; `SCHEDULE_EXACT_ALARM` up to Android 12L | Ringing at the exact prayer time |
 | `USE_FULL_SCREEN_INTENT` | The alarm screen over the lock screen |
@@ -236,6 +236,9 @@ On both platforms:
 - [ ] Swipe through verses, long ones too (2:282). Swiping is smooth, a verse counts after a moment with a soft pulse, and flicking past does not count.
 - [ ] Reach the reading goal two days in a row. The streak shows 2 days.
 - [ ] Compare the Qibla with a known direction, away from metal.
+- [ ] Outside, open the Qibla page. Within a minute or so the satellites are found, and the accuracy and their number change now and then. Indoors it says that it is searching.
+- [ ] Leave the Qibla page or the app. The phone's location sign disappears.
+- [ ] Turn the phone's location off, and take the exact location away from Ascend. The row says what is missing, and a tap leads there.
 - [ ] Hold a magnet or speaker near the phone on the Qibla page. The accuracy falls and a warning appears. A figure of eight brings it back.
 - [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
 - [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.

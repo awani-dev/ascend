@@ -6,9 +6,11 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
+import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +29,9 @@ void main() {
     List<Alarm> alarms = const [],
     double scale = 1,
     Place place = algiers,
+    bool hasPlace = true,
+    bool noCompass = false,
+    SatelliteReading? heard,
   }) async {
     tester.view
       ..physicalSize = const Size(380, 800)
@@ -36,9 +41,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
-      settings: AppSettings(onboarded: true, place: place),
+      settings: AppSettings(onboarded: true, place: hasPlace ? place : null),
     );
-    app.device.compass = compass;
+    app.device
+      ..compass = compass
+      ..heard = heard;
     for (final alarm in alarms) {
       await app.services.alarms.save(alarm);
     }
@@ -48,6 +55,8 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
+    // It is given up on after a while.
+    if (noCompass) await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);
     return app;
   }
@@ -120,47 +129,187 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('the location has its own accuracy, and says what it changes', (
-    tester,
-  ) async {
-    Place at(GeoPoint point, LocationSource source, [double? meters]) => Place(
+  group('satellites', () {
+    SatelliteReading found(
+      GeoPoint point, {
+      double meters = 4,
+      int seconds = 0,
+      int? used = 12,
+      int? inView = 31,
+    }) => SatelliteReading(
+      access: SatelliteAccess.on,
+      used: used,
+      inView: inView,
+      fix: (point: point, accuracyMeters: meters),
+      age: Duration(seconds: seconds),
+    );
+    SatelliteReading none(SatelliteAccess access) =>
+        SatelliteReading(access: access, used: 0, inView: 7);
+    Place city(GeoPoint point) => Place(
       point: point,
       zoneId: 'Africa/Algiers',
       name: 'Here',
-      source: source,
-      accuracyMeters: meters,
+      source: LocationSource.city,
     );
     const jeddah = GeoPoint(21.54, 39.17);
-    const unchanged = 'Exact enough: it does not change the Qibla here.';
-    for (final (place, title, effect) in [
-      (at(algiers.point, .gps, 18), 'Location within 20 m', unchanged),
-      (at(algiers.point, .gps, 2400), 'Location within 3 km', unchanged),
-      (at(algiers.point, .city), 'City center', unchanged),
-      // A few kilometres matter close to Makkah.
-      (
-        at(jeddah, .city),
-        'City center',
-        'Here this can turn the Qibla by up to 13°.',
-      ),
-      (at(jeddah, .gps, 18), 'Location within 20 m', unchanged),
-      (
-        at(const GeoPoint(21.43, 39.83), .city),
-        'City center',
-        'Too close to the Kaaba to tell the direction from this.',
-      ),
-      // Saved before the accuracy was kept.
-      (
-        at(algiers.point, .gps),
-        'Location from GPS',
-        'Update it to see how exact it is.',
-      ),
-      (at(algiers.point, .manual), 'Coordinates you entered', null),
-    ]) {
-      await open(tester, '/qibla', place: place);
-      expect(find.text(title), findsOneWidget);
-      if (effect != null) expect(find.text(effect), findsOneWidget);
+
+    testWidgets('say how exact they are, and how many', (tester) async {
+      for (final (reading, title, text) in [
+        (
+          found(algiers.point),
+          'Satellites · High accuracy',
+          'Within 5 m · 12 of 31 used',
+        ),
+        (
+          found(algiers.point, meters: 22),
+          'Satellites · Medium accuracy',
+          'Within 25 m · 12 of 31 used',
+        ),
+        (
+          found(algiers.point, meters: 60),
+          'Satellites · Low accuracy',
+          'Within 60 m · 12 of 31 used',
+        ),
+        // An iPhone.
+        (
+          found(algiers.point, used: null, inView: null),
+          'Satellites · High accuracy',
+          'Within 5 m. An iPhone does not tell',
+        ),
+        (none(.on), 'Satellites · Searching', 'In view: 7.'),
+        // The signal was lost.
+        (
+          found(algiers.point, seconds: 40),
+          'Satellites · Searching',
+          'Time since the last position: 40 seconds',
+        ),
+        (
+          found(algiers.point, seconds: 130),
+          'Satellites · Searching',
+          'Time since the last position: 2 min',
+        ),
+        // Close to the Kaaba no signal is exact enough.
+        (
+          found(const GeoPoint(21.42249, 39.8252)),
+          'Satellites · High accuracy',
+          'Too close to the Kaaba',
+        ),
+        (none(.unavailable), 'Satellites', 'cannot receive satellites'),
+      ]) {
+        await open(tester, '/qibla', heard: reading);
+        expect(find.text(title), findsOneWidget, reason: text);
+        expect(find.textContaining(text), findsOneWidget);
+        expect(find.textContaining('City center'), findsNothing);
+        await close(tester);
+      }
+    });
+
+    testWidgets('close to Makkah their absence is worth a word', (
+      tester,
+    ) async {
+      const word = 'the Qibla can be off by up to 13°';
+      await open(tester, '/qibla', heard: none(.on), place: city(jeddah));
+      expect(find.textContaining(word), findsOneWidget);
       await close(tester);
-    }
+      await open(tester, '/qibla', heard: found(jeddah), place: city(jeddah));
+      expect(find.textContaining(word), findsNothing);
+      await close(tester);
+      await open(tester, '/qibla', heard: none(.on));
+      expect(find.textContaining('off by'), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('correct the Qibla, and leave the place alone', (tester) async {
+      String angle(GeoPoint from) =>
+          '${qiblaBearing(from).round()}° from north';
+      // Chosen is Algiers, but the phone is in New York.
+      final app = await open(
+        tester,
+        '/qibla',
+        heard: found(newYork.point),
+        noCompass: true,
+      );
+      expect(find.text(angle(newYork.point)), findsOneWidget);
+      expect(app.store.value.place, algiers);
+      await close(tester);
+      // A rough or an old position is not better than the place.
+      for (final reading in [
+        found(newYork.point, meters: 900),
+        found(newYork.point, seconds: 60),
+      ]) {
+        await open(tester, '/qibla', heard: reading, noCompass: true);
+        expect(find.text(angle(algiers.point)), findsOneWidget);
+        await close(tester);
+      }
+    });
+
+    testWidgets('a tap asks for the permission, and never without one', (
+      tester,
+    ) async {
+      final app = await open(tester, '/qibla', heard: none(.notAllowed));
+      final locator = app.locator;
+      expect(locator.askedForExact, 0);
+      // Refused: only the settings of the phone help.
+      locator.allowsExact = false;
+      await tester.tap(find.text('Satellites'));
+      await tester.pumpAndSettle();
+      expect(locator.askedForExact, 1);
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+      expect(app.device.opened, [SystemSettingsTarget.app]);
+      // Allowed: it listens again.
+      locator.allowsExact = true;
+      app.device.heard = found(algiers.point);
+      await tester.tap(find.text('Satellites'));
+      await tester.pumpAndSettle();
+      expect(find.text('Satellites · High accuracy'), findsOneWidget);
+      await close(tester);
+
+      final off = await open(tester, '/qibla', heard: none(.turnedOff));
+      await tester.tap(find.text('Satellites'));
+      await tester.pumpAndSettle();
+      expect(off.locator.openedSwitch, 1);
+      await close(tester);
+    });
+
+    testWidgets('rest while the app or the page is left', (tester) async {
+      final app = await open(tester, '/', heard: found(algiers.point));
+      final device = app.device;
+      expect(device.satelliteStarts, 0);
+      final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
+        ..go('/qibla');
+      await tester.pumpAndSettle();
+      expect((device.satelliteStarts, device.satelliteStops), (1, 0));
+      [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ].forEach(tester.binding.handleAppLifecycleStateChanged);
+      await tester.pump();
+      expect((device.satelliteStarts, device.satelliteStops), (1, 1));
+      [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ].forEach(tester.binding.handleAppLifecycleStateChanged);
+      await tester.pumpAndSettle();
+      expect((device.satelliteStarts, device.satelliteStops), (2, 1));
+      router.go('/');
+      await tester.pumpAndSettle();
+      expect((device.satelliteStarts, device.satelliteStops), (2, 2));
+      await close(tester);
+    });
+  });
+
+  testWidgets('without a place the Qibla page leads to choosing one', (
+    tester,
+  ) async {
+    await open(tester, '/qibla', hasPlace: false, scale: 2);
+    expect(find.text('Choose your location to see the Qibla.'), findsOneWidget);
+    await tester.tap(find.text('Choose location'));
+    await tester.pumpAndSettle();
+    expect(find.text('Use my location'), findsOneWidget);
+    await close(tester);
   });
 
   testWidgets('the Kaaba shows only where the compass can be trusted', (

@@ -164,6 +164,13 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         return { source.stop() }
     }
 
+    func satellites(sink: MessagesPigeonEventSink<NativeSatellites>) -> (() -> Void)? {
+        let source = PositionSource { sink.success($0) }
+        source.start()
+        // The closure keeps the source alive until the stream is cancelled.
+        return { source.stop() }
+    }
+
     // Flutter forwards UNUserNotificationCenterDelegate calls to plugins.
 
     public func userNotificationCenter(
@@ -214,6 +221,62 @@ private enum PendingRecord {
                 return NativePending(id: row[1], atMs: at, kind: row[0] == "a" ? .alarm : .reminder)
             }
             .sorted { $0.atMs < $1.atMs }
+    }
+}
+
+/// The position and how exact it is. iOS does not tell apps about satellites.
+private final class PositionSource: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private let onReading: (NativeSatellites) -> Void
+
+    init(onReading: @escaping (NativeSatellites) -> Void) {
+        self.onReading = onReading
+    }
+
+    func start() {
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        // Setting the delegate reports the permission, and that starts it.
+        manager.delegate = self
+    }
+
+    func stop() {
+        manager.stopUpdatingLocation()
+        manager.delegate = nil
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
+            guard manager.accuracyAuthorization == .fullAccuracy else {
+                return report(.notAllowed)
+            }
+            report(.on)
+            manager.startUpdatingLocation()
+        default:
+            report(.notAllowed)
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        // Negative when the position is not valid.
+        guard let last = locations.last, last.horizontalAccuracy >= 0 else { return }
+        report(.on, last)
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        // It goes on searching by itself. A refusal is reported above.
+    }
+
+    private func report(_ state: NativeSatelliteState, _ last: CLLocation? = nil) {
+        onReading(
+            NativeSatellites(
+                state: state,
+                used: nil,
+                inView: nil,
+                latitude: last?.coordinate.latitude,
+                longitude: last?.coordinate.longitude,
+                accuracyMeters: last?.horizontalAccuracy,
+                ageSeconds: last.map { max(0, Int64(-$0.timestamp.timeIntervalSinceNow)) }))
     }
 }
 

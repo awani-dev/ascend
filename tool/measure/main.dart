@@ -121,7 +121,6 @@ Future<void> _work() async {
     'city search, one letter': () => cities.search('a'),
     'city search, a name': () => cities.search('paris'),
     'nearest city': () => cities.nearest(_algiers.point),
-    'points for the globe': cities.points,
     'athkar search': () => athkar.search('الله'),
     'plan of reminders': services.replanner.run,
     'prayer times of a month': () async => services

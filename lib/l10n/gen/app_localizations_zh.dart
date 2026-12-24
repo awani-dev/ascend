@@ -1880,31 +1880,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return '位置误差在 $distance 以内';
-  }
-
-  @override
-  String get locationCityCenter => '城市中心';
-
-  @override
-  String get locationByHand => '您输入的坐标';
-
-  @override
-  String get locationFromGps => 'GPS 位置';
-
-  @override
-  String get locationUpdateHint => '更新后可查看精确程度。';
-
-  @override
-  String get qiblaUnaffected => '足够精确：不影响此处的朝向。';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return '在此处可能使朝向偏差达 $degrees°。';
-  }
-
-  @override
   String get qiblaTooClose => '离克尔白太近，无法据此确定方向。';
 
   @override
@@ -2307,4 +2282,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get undoFailed => '无法撤销。';
+
+  @override
+  String get qiblaNeedsPlace => '选择您的位置以查看朝向。';
+
+  @override
+  String get satellites => '卫星';
+
+  @override
+  String get satellitesSearching => '正在搜索';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return '误差约 $distance · 使用 $used/$inView 颗';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return '误差约 $distance。iPhone 不提供所用卫星的数量。';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return '可见:$inView。在室外或窗边效果最好。';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return '距上次定位:$time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return '没有卫星时,此处的朝向误差最多可达 $degrees°。';
+  }
+
+  @override
+  String get satellitesNotAllowed => '允许使用精确位置才能使用卫星。位置只保留在本手机上。';
+
+  @override
+  String get satellitesOff => '本手机的定位已关闭。点按即可开启。';
+
+  @override
+  String get satellitesUnavailable => '本手机无法接收卫星信号。将使用您选择的地点。';
 }

@@ -1952,31 +1952,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'مقام $distance کے اندر';
-  }
-
-  @override
-  String get locationCityCenter => 'شہر کا مرکز';
-
-  @override
-  String get locationByHand => 'آپ کے درج کردہ نقاط';
-
-  @override
-  String get locationFromGps => 'GPS سے مقام';
-
-  @override
-  String get locationUpdateHint => 'درستی دیکھنے کے لیے اسے اپ ڈیٹ کریں۔';
-
-  @override
-  String get qiblaUnaffected => 'کافی درست: یہاں قبلہ نہیں بدلتا۔';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'یہاں قبلہ $degrees° تک بدل سکتا ہے۔';
-  }
-
-  @override
   String get qiblaTooClose => 'کعبہ کے بہت قریب: اس سے سمت معلوم نہیں ہو سکتی۔';
 
   @override
@@ -2418,4 +2393,49 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get undoFailed => 'اسے واپس نہیں کیا جا سکا۔';
+
+  @override
+  String get qiblaNeedsPlace => 'قبلہ دیکھنے کے لیے اپنا مقام منتخب کریں۔';
+
+  @override
+  String get satellites => 'سیٹلائٹ';
+
+  @override
+  String get satellitesSearching => 'تلاش جاری';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return '$distance کے اندر · $inView میں سے $used استعمال میں';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return '$distance کے اندر۔ iPhone یہ نہیں بتاتا کہ وہ کتنے سیٹلائٹ استعمال کرتا ہے۔';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'نظر میں: $inView۔ باہر یا کھڑکی کے پاس بہترین کام کرتا ہے۔';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'آخری مقام کے بعد کا وقت: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'ان کے بغیر یہاں قبلہ $degrees° تک ہٹ سکتا ہے۔';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'سیٹلائٹ استعمال کرنے کے لیے اپنے درست مقام کی اجازت دیں۔ یہ اسی فون پر رہتا ہے۔';
+
+  @override
+  String get satellitesOff => 'اس فون پر مقام بند ہے۔ آن کرنے کے لیے ٹیپ کریں۔';
+
+  @override
+  String get satellitesUnavailable =>
+      'یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔';
 }

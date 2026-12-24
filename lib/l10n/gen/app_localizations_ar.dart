@@ -1983,31 +1983,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'الموقع بدقة $distance';
-  }
-
-  @override
-  String get locationCityCenter => 'مركز المدينة';
-
-  @override
-  String get locationByHand => 'إحداثيات أدخلتها';
-
-  @override
-  String get locationFromGps => 'الموقع من GPS';
-
-  @override
-  String get locationUpdateHint => 'حدّثه لتعرف مدى دقته.';
-
-  @override
-  String get qiblaUnaffected => 'دقة كافية: لا تغيّر اتجاه القبلة هنا.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'قد يغيّر هذا اتجاه القبلة هنا حتى $degrees°.';
-  }
-
-  @override
   String get qiblaTooClose =>
       'أنت قريب جدًا من الكعبة، فلا يكفي هذا لتحديد الاتجاه.';
 
@@ -2440,4 +2415,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get undoFailed => 'تعذّر التراجع عن هذا.';
+
+  @override
+  String get qiblaNeedsPlace => 'اختر موقعك لعرض القبلة.';
+
+  @override
+  String get satellites => 'الأقمار الصناعية';
+
+  @override
+  String get satellitesSearching => 'جارٍ البحث';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return 'ضمن $distance · المستخدم $used من $inView';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return 'ضمن $distance. لا يُظهر iPhone عدد الأقمار التي يستخدمها.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'الظاهرة الآن: $inView. يعمل أفضل في الخارج أو قرب نافذة.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'الوقت منذ آخر تحديد للموقع: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'من دونها قد تنحرف القبلة هنا بما يصل إلى $degrees°.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'اسمح بموقعك الدقيق لاستخدام الأقمار الصناعية. يبقى على هذا الهاتف.';
+
+  @override
+  String get satellitesOff => 'الموقع مُعطّل على هذا الهاتف. اضغط لتشغيله.';
+
+  @override
+  String get satellitesUnavailable =>
+      'لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته.';
 }

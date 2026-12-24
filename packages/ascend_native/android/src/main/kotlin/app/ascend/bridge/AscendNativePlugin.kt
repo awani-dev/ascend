@@ -345,6 +345,12 @@ class AscendNativePlugin :
         return AutoCloseable { compass.stop() }
     }
 
+    override fun satellites(sink: MessagesPigeonEventSink<NativeSatellites>): AutoCloseable {
+        val satellites = Satellites(context) { sink.success(it) }
+        satellites.start()
+        return AutoCloseable { satellites.stop() }
+    }
+
     override fun magneticField(latitude: Double, longitude: Double): NativeMagneticField {
         val field = GeomagneticField(
             latitude.toFloat(),

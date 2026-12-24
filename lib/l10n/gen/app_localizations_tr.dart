@@ -1952,32 +1952,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'Konum $distance hassasiyetle';
-  }
-
-  @override
-  String get locationCityCenter => 'Şehir merkezi';
-
-  @override
-  String get locationByHand => 'Girdiğiniz koordinatlar';
-
-  @override
-  String get locationFromGps => 'GPS konumu';
-
-  @override
-  String get locationUpdateHint =>
-      'Ne kadar kesin olduğunu görmek için güncelleyin.';
-
-  @override
-  String get qiblaUnaffected => 'Yeterince kesin: burada kıbleyi değiştirmez.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'Burada kıbleyi $degrees° kadar değiştirebilir.';
-  }
-
-  @override
   String get qiblaTooClose => 'Kâbe’ye çok yakın: yön bundan belirlenemez.';
 
   @override
@@ -2418,4 +2392,49 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get undoFailed => 'Bu geri alınamadı.';
+
+  @override
+  String get qiblaNeedsPlace => 'Kıbleyi görmek için konumunuzu seçin.';
+
+  @override
+  String get satellites => 'Uydular';
+
+  @override
+  String get satellitesSearching => 'Aranıyor';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return '$distance içinde · $inView uydudan $used tanesi kullanılıyor';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return '$distance içinde. iPhone kaç uydu kullandığını bildirmez.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'Görünen: $inView. En iyi dışarıda veya pencere yanında çalışır.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'Son konumdan bu yana geçen süre: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'Onlar olmadan kıble burada $degrees° kadar sapabilir.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'Uyduları kullanmak için tam konumunuza izin verin. Bu telefonda kalır.';
+
+  @override
+  String get satellitesOff => 'Bu telefonda konum kapalı. Açmak için dokunun.';
+
+  @override
+  String get satellitesUnavailable =>
+      'Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor.';
 }

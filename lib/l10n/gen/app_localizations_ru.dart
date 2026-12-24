@@ -1982,31 +1982,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'Место с точностью до $distance';
-  }
-
-  @override
-  String get locationCityCenter => 'Центр города';
-
-  @override
-  String get locationByHand => 'Введённые координаты';
-
-  @override
-  String get locationFromGps => 'Место по GPS';
-
-  @override
-  String get locationUpdateHint => 'Обновите, чтобы увидеть точность.';
-
-  @override
-  String get qiblaUnaffected => 'Достаточно точно: на киблу здесь не влияет.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'Здесь это может сместить киблу до $degrees°.';
-  }
-
-  @override
   String get qiblaTooClose =>
       'Слишком близко к Каабе, чтобы определить направление.';
 
@@ -2448,4 +2423,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get undoFailed => 'Не удалось отменить.';
+
+  @override
+  String get qiblaNeedsPlace => 'Выберите место, чтобы увидеть киблу.';
+
+  @override
+  String get satellites => 'Спутники';
+
+  @override
+  String get satellitesSearching => 'Поиск';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return 'С точностью до $distance · используется $used из $inView';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return 'С точностью до $distance. iPhone не сообщает, сколько спутников использует.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'Видно: $inView. Лучше всего работает на улице или у окна.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'Время с последнего определения места: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'Без них кибла здесь может отклоняться на величину до $degrees°.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'Разрешите точное местоположение, чтобы использовать спутники. Оно остаётся на этом телефоне.';
+
+  @override
+  String get satellitesOff =>
+      'Геолокация на этом телефоне выключена. Нажмите, чтобы включить.';
+
+  @override
+  String get satellitesUnavailable =>
+      'Этот телефон не принимает спутники. Используется выбранное вами место.';
 }

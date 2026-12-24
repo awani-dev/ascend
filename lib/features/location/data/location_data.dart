@@ -52,15 +52,6 @@ final class SqliteCityRepository implements CityRepository {
     return null;
   }
 
-  @override
-  Future<List<GeoPoint>> points() async {
-    final db = await _databases.open('cities.db');
-    return [
-      for (final row in db.select('SELECT lat, lon FROM city'))
-        GeoPoint(row['lat'] as double, row['lon'] as double),
-    ];
-  }
-
   static Place _place(Row row) => Place(
     point: GeoPoint(row['lat'] as double, row['lon'] as double),
     zoneId: row['zone'] as String,
@@ -91,6 +82,20 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
     }
     return 'UTC';
   }
+
+  @override
+  Future<bool> askForExact() async {
+    final permission = await Geolocator.requestPermission();
+    return switch (permission) {
+      LocationPermission.whileInUse || LocationPermission.always =>
+        await Geolocator.getLocationAccuracy() ==
+            LocationAccuracyStatus.precise,
+      _ => false,
+    };
+  }
+
+  @override
+  Future<void> openLocationSwitch() => Geolocator.openLocationSettings();
 
   @override
   Future<Result<LocationFix>> locate({

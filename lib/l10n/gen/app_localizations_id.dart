@@ -1951,31 +1951,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'Lokasi dalam jarak $distance';
-  }
-
-  @override
-  String get locationCityCenter => 'Pusat kota';
-
-  @override
-  String get locationByHand => 'Koordinat yang Anda masukkan';
-
-  @override
-  String get locationFromGps => 'Lokasi dari GPS';
-
-  @override
-  String get locationUpdateHint => 'Perbarui untuk melihat ketepatannya.';
-
-  @override
-  String get qiblaUnaffected => 'Cukup tepat: tidak mengubah kiblat di sini.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'Di sini kiblat bisa bergeser hingga $degrees°.';
-  }
-
-  @override
   String get qiblaTooClose =>
       'Terlalu dekat dengan Kakbah untuk menentukan arah dari ini.';
 
@@ -2418,4 +2393,50 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get undoFailed => 'Ini tidak dapat diurungkan.';
+
+  @override
+  String get qiblaNeedsPlace => 'Pilih lokasi Anda untuk melihat kiblat.';
+
+  @override
+  String get satellites => 'Satelit';
+
+  @override
+  String get satellitesSearching => 'Mencari';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return 'Dalam $distance · $used dari $inView dipakai';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return 'Dalam $distance. iPhone tidak memberi tahu berapa satelit yang dipakai.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'Terlihat: $inView. Paling baik di luar atau di dekat jendela.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'Waktu sejak posisi terakhir: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'Tanpa satelit, kiblat di sini bisa meleset hingga $degrees°.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'Izinkan lokasi persis Anda untuk memakai satelit. Data tetap di ponsel ini.';
+
+  @override
+  String get satellitesOff =>
+      'Lokasi di ponsel ini mati. Ketuk untuk menyalakannya.';
+
+  @override
+  String get satellitesUnavailable =>
+      'Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai.';
 }

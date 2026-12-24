@@ -41,20 +41,17 @@ void main() {
   });
 
   test('accuracy follows the worst sign', () {
-    CompassAccuracy? grade(CompassSample sample, [MagneticField? earth]) =>
+    Accuracy? grade(CompassSample sample, [MagneticField? earth]) =>
         CompassReading.from(sample, earth ?? _earth).accuracy;
 
-    expect(grade(_sample()), CompassAccuracy.high);
-    expect(grade(_sample(error: 5)), CompassAccuracy.high);
-    expect(grade(_sample(error: 15)), CompassAccuracy.medium);
-    expect(grade(_sample(error: 40)), CompassAccuracy.low);
-    expect(
-      grade(_sample(calibration: Calibration.fair)),
-      CompassAccuracy.medium,
-    );
+    expect(grade(_sample()), Accuracy.high);
+    expect(grade(_sample(error: 5)), Accuracy.high);
+    expect(grade(_sample(error: 15)), Accuracy.medium);
+    expect(grade(_sample(error: 40)), Accuracy.low);
+    expect(grade(_sample(calibration: Calibration.fair)), Accuracy.medium);
     expect(
       grade(_sample(error: 5, calibration: Calibration.poor)),
-      CompassAccuracy.low,
+      Accuracy.low,
     );
   });
 
@@ -78,7 +75,7 @@ void main() {
   test('an uncorrected heading is never called highly accurate', () {
     expect(
       CompassReading.from(_sample(error: 3), null).accuracy,
-      CompassAccuracy.medium,
+      Accuracy.medium,
     );
   });
 }

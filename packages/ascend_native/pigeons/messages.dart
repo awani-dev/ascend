@@ -380,6 +380,32 @@ class NativeHeading {
   double? fieldMicrotesla;
 }
 
+enum NativeSatelliteState { on, notAllowed, turnedOff, unavailable }
+
+class NativeSatellites {
+  new({
+    required this.state,
+    this.used,
+    this.inView,
+    this.latitude,
+    this.longitude,
+    this.accuracyMeters,
+    this.ageSeconds,
+  });
+  NativeSatelliteState state;
+
+  /// How many the last position comes from, and how many are heard. Null
+  /// where the system does not tell.
+  int? used;
+  int? inView;
+
+  /// The last position since listening began, null until there is one.
+  double? latitude;
+  double? longitude;
+  double? accuracyMeters;
+  int? ageSeconds;
+}
+
 class NativeMagneticField {
   new({required this.declination, required this.strengthMicrotesla});
 
@@ -449,6 +475,11 @@ abstract class AscendHostApi {
   /// Compass headings while something listens.
   @asyncCallback
   Stream<NativeHeading> headings();
+
+  /// Satellites and the position from them while something listens. Asks for
+  /// no permission.
+  @asyncCallback
+  Stream<NativeSatellites> satellites();
 
   /// The Earth's magnetic field now. Null where the system has no model of it.
   NativeMagneticField? magneticField(double latitude, double longitude);

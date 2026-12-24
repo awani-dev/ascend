@@ -1945,31 +1945,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'অবস্থান $distance এর মধ্যে';
-  }
-
-  @override
-  String get locationCityCenter => 'শহরের কেন্দ্র';
-
-  @override
-  String get locationByHand => 'আপনার দেওয়া স্থানাঙ্ক';
-
-  @override
-  String get locationFromGps => 'GPS থেকে অবস্থান';
-
-  @override
-  String get locationUpdateHint => 'কতটা সঠিক তা দেখতে হালনাগাদ করুন।';
-
-  @override
-  String get qiblaUnaffected => 'যথেষ্ট সঠিক: এখানে কিবলা বদলায় না।';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'এখানে কিবলা $degrees° পর্যন্ত সরতে পারে।';
-  }
-
-  @override
   String get qiblaTooClose => 'কাবার খুব কাছে: এতে দিক নির্ণয় করা যায় না।';
 
   @override
@@ -2405,4 +2380,49 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get undoFailed => 'এটি ফেরানো যায়নি।';
+
+  @override
+  String get qiblaNeedsPlace => 'কিবলা দেখতে আপনার অবস্থান বেছে নিন।';
+
+  @override
+  String get satellites => 'স্যাটেলাইট';
+
+  @override
+  String get satellitesSearching => 'খোঁজা হচ্ছে';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return '$distance-এর মধ্যে · $inViewটির মধ্যে $usedটি ব্যবহৃত';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return '$distance-এর মধ্যে। iPhone কতটি স্যাটেলাইট ব্যবহার করে তা জানায় না।';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'দৃশ্যমান: $inView। বাইরে বা জানালার কাছে সবচেয়ে ভালো কাজ করে।';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'শেষ অবস্থানের পর সময়: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'এগুলো ছাড়া এখানে কিবলা $degrees° পর্যন্ত সরে থাকতে পারে।';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'স্যাটেলাইট ব্যবহার করতে আপনার সঠিক অবস্থানের অনুমতি দিন। এটি এই ফোনেই থাকে।';
+
+  @override
+  String get satellitesOff => 'এই ফোনে অবস্থান বন্ধ আছে। চালু করতে ট্যাপ করুন।';
+
+  @override
+  String get satellitesUnavailable =>
+      'এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে।';
 }

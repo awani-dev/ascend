@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:ascend/core/data/databases.dart';
@@ -23,6 +24,7 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
@@ -174,8 +176,6 @@ final class FakeCities implements CityRepository {
   Future<Place?> nearest(GeoPoint point) async => algiers;
 
   @override
-  Future<List<GeoPoint>> points() async => [algiers.point, newYork.point];
-
   @override
   Future<List<Place>> search(String query, {int limit = 40}) async => [
     for (final place in [algiers, newYork])
@@ -195,6 +195,20 @@ final class FakeLocator implements DeviceLocator {
     asked.add(mayAsk);
     return result;
   }
+
+  /// What the user answers when asked for the exact location.
+  bool allowsExact = true;
+  int askedForExact = 0;
+  int openedSwitch = 0;
+
+  @override
+  Future<bool> askForExact() async {
+    askedForExact++;
+    return allowsExact;
+  }
+
+  @override
+  Future<void> openLocationSwitch() async => openedSwitch++;
 
   /// Whether each call was allowed to ask for the permission.
   final List<bool> asked = [];
@@ -282,6 +296,22 @@ final class FakeDevice implements DevicePlatform {
       final sample? => Stream.value(sample),
       null => const Stream.empty(),
     };
+  }
+
+  /// What the phone hears. Null while it says nothing.
+  SatelliteReading? heard;
+  int satelliteStarts = 0;
+  int satelliteStops = 0;
+  @override
+  Stream<SatelliteReading> satellites() {
+    satelliteStarts++;
+    late final StreamController<SatelliteReading> readings;
+    return (readings = StreamController(
+      onListen: () {
+        if (heard case final reading?) readings.add(reading);
+      },
+      onCancel: () => satelliteStops++,
+    )).stream;
   }
 
   int compassStarts = 0;

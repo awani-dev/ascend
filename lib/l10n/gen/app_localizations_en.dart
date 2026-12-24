@@ -1957,32 +1957,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'Location within $distance';
-  }
-
-  @override
-  String get locationCityCenter => 'City center';
-
-  @override
-  String get locationByHand => 'Coordinates you entered';
-
-  @override
-  String get locationFromGps => 'Location from GPS';
-
-  @override
-  String get locationUpdateHint => 'Update it to see how exact it is.';
-
-  @override
-  String get qiblaUnaffected =>
-      'Exact enough: it does not change the Qibla here.';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'Here this can turn the Qibla by up to $degrees°.';
-  }
-
-  @override
   String get qiblaTooClose =>
       'Too close to the Kaaba to tell the direction from this.';
 
@@ -2424,4 +2398,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undoFailed => 'This could not be undone.';
+
+  @override
+  String get qiblaNeedsPlace => 'Choose your location to see the Qibla.';
+
+  @override
+  String get satellites => 'Satellites';
+
+  @override
+  String get satellitesSearching => 'Searching';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return 'Within $distance · $used of $inView used';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return 'Within $distance. An iPhone does not tell how many satellites it uses.';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'In view: $inView. It works best outside or near a window.';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'Time since the last position: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'Without them, the Qibla can be off by up to $degrees° here.';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'Allow your exact location to use satellites. It stays on this phone.';
+
+  @override
+  String get satellitesOff =>
+      'Location is off on this phone. Tap to turn it on.';
+
+  @override
+  String get satellitesUnavailable =>
+      'This phone cannot receive satellites. The place you chose is used.';
 }

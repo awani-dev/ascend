@@ -271,8 +271,8 @@ alarms page when alarms cannot ring.
   high-latitude rule, time corrections, snooze limit and dismiss challenge.
 - **M19. The Qibla page is a dead end without a city.**
   `features/prayer_times/presentation/qibla_screen.dart:117-121`. It has a text
-  but no button. *You asked me not to touch this page, so I will only do this if
-  you say so.*
+  but no button. *Fixed on 24 December 2026, once you allowed changes to this
+  page.*
 
 **Accessibility**
 
@@ -375,10 +375,10 @@ check. Commits stay small and nothing is merged without your word.
    again. Anything without a measured gain is dropped.
 5. **User experience.** H1, H2, H8, H9, H12, M10, M11, M13–M15, M20–M22 and the
    low ones. Your design stays; anything larger is shown to you first.
-   *Done on 24 December 2026, see item 116 in `PLAN.md`. M19 is open, because the
-   Qibla page stays as it is. The name of the main switch (H8) and the hint of
-   the reset (H9) come with the texts of phase 6. On iOS a reminder still opens
-   the app and not its athkar (L9).*
+   *Done on 24 December 2026, see item 116 in `PLAN.md`. M19 followed with item
+   118. The name of the main switch (H8) and the hint of the reset (H9) came with
+   the texts of phase 6. On iOS a reminder still opens the app and not its
+   athkar (L9).*
 6. **Explanations and wording.** H5, M12, M16–M18. You get the table of current
    and proposed texts before anything is edited. New translations are marked for
    review by native speakers.

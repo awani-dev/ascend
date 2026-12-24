@@ -1951,31 +1951,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String locationWithin(String distance) {
-    return 'स्थान $distance के भीतर';
-  }
-
-  @override
-  String get locationCityCenter => 'शहर का केंद्र';
-
-  @override
-  String get locationByHand => 'आपके दर्ज निर्देशांक';
-
-  @override
-  String get locationFromGps => 'GPS से मिला स्थान';
-
-  @override
-  String get locationUpdateHint => 'सटीकता देखने के लिए इसे अपडेट करें।';
-
-  @override
-  String get qiblaUnaffected => 'काफ़ी सटीक: यहाँ क़िबला नहीं बदलता।';
-
-  @override
-  String qiblaAffected(String degrees) {
-    return 'यहाँ इससे क़िबला $degrees° तक बदल सकता है।';
-  }
-
-  @override
   String get qiblaTooClose => 'काबा के बहुत पास: इससे दिशा तय नहीं हो सकती।';
 
   @override
@@ -2416,4 +2391,50 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get undoFailed => 'इसे वापस नहीं लाया जा सका।';
+
+  @override
+  String get qiblaNeedsPlace => 'क़िबला देखने के लिए अपनी जगह चुनें।';
+
+  @override
+  String get satellites => 'सैटेलाइट';
+
+  @override
+  String get satellitesSearching => 'खोज जारी';
+
+  @override
+  String satellitesFound(String distance, String used, String inView) {
+    return '$distance के भीतर · $inView में से $used उपयोग में';
+  }
+
+  @override
+  String satellitesWithin(String distance) {
+    return '$distance के भीतर। iPhone यह नहीं बताता कि वह कितने सैटेलाइट उपयोग करता है।';
+  }
+
+  @override
+  String satellitesInView(String inView) {
+    return 'दिखाई दे रहे: $inView। बाहर या खिड़की के पास सबसे अच्छा काम करता है।';
+  }
+
+  @override
+  String satellitesLastPosition(String time) {
+    return 'पिछली स्थिति के बाद का समय: $time';
+  }
+
+  @override
+  String satellitesWithout(String degrees) {
+    return 'इनके बिना यहाँ क़िबला $degrees° तक हट सकता है।';
+  }
+
+  @override
+  String get satellitesNotAllowed =>
+      'सैटेलाइट के लिए अपनी सटीक लोकेशन की अनुमति दें। यह इसी फ़ोन पर रहती है।';
+
+  @override
+  String get satellitesOff =>
+      'इस फ़ोन पर लोकेशन बंद है। चालू करने के लिए टैप करें।';
+
+  @override
+  String get satellitesUnavailable =>
+      'यह फ़ोन सैटेलाइट नहीं पकड़ सकता। आपकी चुनी हुई जगह उपयोग होती है।';
 }

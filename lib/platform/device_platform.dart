@@ -3,6 +3,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/platform/native_vibration.dart';
 import 'package:ascend_native/ascend_native.dart' as native;
@@ -74,6 +75,9 @@ abstract interface class DevicePlatform {
   Future<void> setAppIcon(AppIcon icon);
   Future<void> showStatusBar({required bool visible});
   Stream<CompassSample> headings();
+
+  /// The receiver is on while something listens. Asks for no permission.
+  Stream<SatelliteReading> satellites();
 
   /// Null where the system has no model of the Earth's field.
   Future<MagneticField?> magneticField(GeoPoint at);
@@ -216,6 +220,28 @@ final class NativeDevicePlatform implements DevicePlatform {
         native.NativeCalibration.good => Calibration.good,
       },
       field: heading.fieldMicrotesla,
+    ),
+  );
+
+  @override
+  Stream<SatelliteReading> satellites() => _host.satellites().map(
+    (reading) => SatelliteReading(
+      access: switch (reading.state) {
+        native.NativeSatelliteState.on => SatelliteAccess.on,
+        native.NativeSatelliteState.notAllowed => SatelliteAccess.notAllowed,
+        native.NativeSatelliteState.turnedOff => SatelliteAccess.turnedOff,
+        native.NativeSatelliteState.unavailable => SatelliteAccess.unavailable,
+      },
+      used: reading.used,
+      inView: reading.inView,
+      fix: switch ((reading.latitude, reading.longitude)) {
+        (final latitude?, final longitude?) => (
+          point: GeoPoint(latitude, longitude),
+          accuracyMeters: reading.accuracyMeters,
+        ),
+        _ => null,
+      },
+      age: Duration(seconds: reading.ageSeconds ?? 0),
     ),
   );
 

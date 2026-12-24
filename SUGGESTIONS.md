@@ -223,4 +223,3 @@ is in the app already.
 | Recitation of the Quran | Recordings of the whole Quran are far too large to include, and a download would need the internet permission |
 | Times published by mosques, a map of mosques, a community | Need the internet or an account |
 | Shortened and combined prayers while travelling | The schools differ, so the app would have to give a ruling |
-| Changes to the Qibla page | You asked me to leave it alone. Two points are open there: it offers no button when no city is chosen (M19 in `AUDIT.md`), and in Russian at double text size something does not fit |

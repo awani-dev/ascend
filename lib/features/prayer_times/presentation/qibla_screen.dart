@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -9,29 +10,31 @@ import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
-import 'package:ascend/features/prayer_times/presentation/qibla_globe.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_trust.dart';
+import 'package:ascend/features/prayer_times/presentation/satellite_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _samplesProvider = StreamProvider.autoDispose<CompassSample>(
   (ref) => ref.watch(servicesProvider).device.headings(),
 );
 
-/// Kept once known: it depends only on the place.
+/// Kept once known: it depends only on where the user is.
 final _earthFieldProvider = FutureProvider<MagneticField?>((ref) async {
-  final place = ref.watch(settingsProvider.select((s) => s.place));
-  if (place == null) return null;
-  return await ref.watch(servicesProvider).device.magneticField(place.point);
+  final here = ref.watch(hereProvider);
+  if (here == null) return null;
+  return await ref.watch(servicesProvider).device.magneticField(here);
 });
 
 /// Null until the phone gives a direction.
 final compassProvider = Provider.autoDispose<CompassReading?>((ref) {
   final earth = ref.watch(_earthFieldProvider);
   final sample = ref.watch(_samplesProvider).value;
-  // Without the correction the arrow would jump a moment later.
-  if (sample == null || earth.isLoading) return null;
+  // Without the correction the arrow would jump a moment later. While it is
+  // looked up for a new position, the one before serves.
+  if (sample == null || (earth.isLoading && !earth.hasValue)) return null;
   return CompassReading.from(sample, earth.value);
 });
 
@@ -83,9 +86,10 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     );
     // Already known when the sensor was woken in time.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final place = ref.read(settingsProvider).place;
-      if (!mounted || place == null) return;
-      _onReading(ref.read(compassProvider), qiblaBearing(place.point));
+      if (!mounted) return;
+      final here = ref.read(hereProvider);
+      if (here == null) return;
+      _onReading(ref.read(compassProvider), qiblaBearing(here));
     });
   }
 
@@ -114,13 +118,14 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final place = ref.watch(settingsProvider.select((s) => s.place));
-    if (place == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.qibla)),
-        body: Center(child: Text(l10n.locationNeeded)),
-      );
-    }
-    final bearing = qiblaBearing(place.point);
+    final here = ref.watch(hereProvider);
+    if (place == null || here == null) return const _NoPlace();
+    ref.listen(satellitesProvider, (_, now) {
+      if (now.value case final reading?) {
+        ref.read(hereProvider.notifier).follow(reading);
+      }
+    });
+    final bearing = qiblaBearing(here);
     ref.listen(compassProvider, (_, now) => _onReading(now, bearing));
     final quality = ref.watch(
       compassProvider.select<CompassQuality?>(
@@ -136,7 +141,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     final hasNoCompass =
         quality == null &&
         (_gaveUp || ref.watch(_samplesProvider.select((s) => s.hasError)));
-    final isLow = quality?.accuracy == CompassAccuracy.low;
+    final isLow = quality?.accuracy == Accuracy.low;
     final state = hasNoCompass
         ? QiblaState.still
         : quality == null || _heading.value == null || (isLow && !_isAwake)
@@ -199,36 +204,10 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 280),
                         child: switch (state) {
-                          QiblaState.still => Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 360,
-                                ),
-                                child: AspectRatio(
-                                  aspectRatio: 1,
-                                  child: QiblaGlobe(
-                                    from: place.point,
-                                    isLarge: true,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
                           QiblaState.unreliable => const Center(
                             child: FigureEight(size: 200),
                           ),
-                          _ => Align(
-                            alignment: AlignmentDirectional.bottomStart,
-                            child: Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: SizedBox.square(
-                                dimension: 96,
-                                child: QiblaGlobe(from: place.point),
-                              ),
-                            ),
-                          ),
+                          _ => null,
                         },
                       ),
                     ),
@@ -250,6 +229,39 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Before there is a place: what is missing and how to choose it.
+class _NoPlace extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.qibla)),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            spacing: 24,
+            children: [
+              const IconBadge(Icons.add_location_alt_outlined),
+              Text(
+                l10n.qiblaNeedsPlace,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              FilledButton(
+                onPressed: () => unawaited(context.push('/location')),
+                child: Text(l10n.chooseLocation),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

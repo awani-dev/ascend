@@ -340,6 +340,8 @@ enum NativeWidgetTheme { system, dark, light, accent }
 
 enum NativeCalibration { unknown, poor, fair, good }
 
+enum NativeSatelliteState { on, notAllowed, turnedOff, unavailable }
+
 class NativeReminder {
   NativeReminder({
     required this.id,
@@ -1532,6 +1534,91 @@ class NativeHeading {
   }
 }
 
+class NativeSatellites {
+  NativeSatellites({
+    required this.state,
+    this.used,
+    this.inView,
+    this.latitude,
+    this.longitude,
+    this.accuracyMeters,
+    this.ageSeconds,
+  });
+
+  NativeSatelliteState state;
+
+  /// How many the last position comes from, and how many are heard. Null
+  /// where the system does not tell.
+  int? used;
+
+  int? inView;
+
+  /// The last position since listening began, null until there is one.
+  double? latitude;
+
+  double? longitude;
+
+  double? accuracyMeters;
+
+  int? ageSeconds;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      state,
+      used,
+      inView,
+      latitude,
+      longitude,
+      accuracyMeters,
+      ageSeconds,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static NativeSatellites decode(Object result) {
+    result as List<Object?>;
+    return NativeSatellites(
+      state: result[0]! as NativeSatelliteState,
+      used: result[1] as int?,
+      inView: result[2] as int?,
+      latitude: result[3] as double?,
+      longitude: result[4] as double?,
+      accuracyMeters: result[5] as double?,
+      ageSeconds: result[6] as int?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! NativeSatellites || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(state, other.state) &&
+        _deepEquals(used, other.used) &&
+        _deepEquals(inView, other.inView) &&
+        _deepEquals(latitude, other.latitude) &&
+        _deepEquals(longitude, other.longitude) &&
+        _deepEquals(accuracyMeters, other.accuracyMeters) &&
+        _deepEquals(ageSeconds, other.ageSeconds);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'NativeSatellites(state: $state, used: $used, inView: $inView, latitude: $latitude, longitude: $longitude, accuracyMeters: $accuracyMeters, ageSeconds: $ageSeconds)';
+  }
+}
+
 class NativeMagneticField {
   NativeMagneticField({
     required this.declination,
@@ -1619,47 +1706,53 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is NativeCalibration) {
       buffer.putUint8(138);
       writeValue(buffer, value.index);
-    } else if (value is NativeReminder) {
+    } else if (value is NativeSatelliteState) {
       buffer.putUint8(139);
-      writeValue(buffer, value.encode());
-    } else if (value is NativeAlarm) {
+      writeValue(buffer, value.index);
+    } else if (value is NativeReminder) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is NativeTimelineEntry) {
+    } else if (value is NativeAlarm) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is NativeHijriLabel) {
+    } else if (value is NativeTimelineEntry) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStrings) {
+    } else if (value is NativeHijriLabel) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is NativePalette) {
+    } else if (value is NativeStrings) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStyle) {
+    } else if (value is NativePalette) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is NativeFast) {
+    } else if (value is NativeStyle) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is NativeSilence) {
+    } else if (value is NativeFast) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is NativePlan) {
+    } else if (value is NativeSilence) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStatus) {
+    } else if (value is NativePlan) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is NativePending) {
+    } else if (value is NativeStatus) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is NativeHeading) {
+    } else if (value is NativePending) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is NativeMagneticField) {
+    } else if (value is NativeHeading) {
       buffer.putUint8(152);
+      writeValue(buffer, value.encode());
+    } else if (value is NativeSatellites) {
+      buffer.putUint8(153);
+      writeValue(buffer, value.encode());
+    } else if (value is NativeMagneticField) {
+      buffer.putUint8(154);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1700,32 +1793,37 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : NativeCalibration.values[value];
       case 139:
-        return NativeReminder.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : NativeSatelliteState.values[value];
       case 140:
-        return NativeAlarm.decode(readValue(buffer)!);
+        return NativeReminder.decode(readValue(buffer)!);
       case 141:
-        return NativeTimelineEntry.decode(readValue(buffer)!);
+        return NativeAlarm.decode(readValue(buffer)!);
       case 142:
-        return NativeHijriLabel.decode(readValue(buffer)!);
+        return NativeTimelineEntry.decode(readValue(buffer)!);
       case 143:
-        return NativeStrings.decode(readValue(buffer)!);
+        return NativeHijriLabel.decode(readValue(buffer)!);
       case 144:
-        return NativePalette.decode(readValue(buffer)!);
+        return NativeStrings.decode(readValue(buffer)!);
       case 145:
-        return NativeStyle.decode(readValue(buffer)!);
+        return NativePalette.decode(readValue(buffer)!);
       case 146:
-        return NativeFast.decode(readValue(buffer)!);
+        return NativeStyle.decode(readValue(buffer)!);
       case 147:
-        return NativeSilence.decode(readValue(buffer)!);
+        return NativeFast.decode(readValue(buffer)!);
       case 148:
-        return NativePlan.decode(readValue(buffer)!);
+        return NativeSilence.decode(readValue(buffer)!);
       case 149:
-        return NativeStatus.decode(readValue(buffer)!);
+        return NativePlan.decode(readValue(buffer)!);
       case 150:
-        return NativePending.decode(readValue(buffer)!);
+        return NativeStatus.decode(readValue(buffer)!);
       case 151:
-        return NativeHeading.decode(readValue(buffer)!);
+        return NativePending.decode(readValue(buffer)!);
       case 152:
+        return NativeHeading.decode(readValue(buffer)!);
+      case 153:
+        return NativeSatellites.decode(readValue(buffer)!);
+      case 154:
         return NativeMagneticField.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -2173,6 +2271,21 @@ class AscendHostApi {
       arguments: const <Object?>[],
       decodeEvent: (Object? pigeonVar_event) =>
           pigeonVar_event! as NativeHeading,
+    );
+  }
+
+  /// Satellites and the position from them while something listens. Asks for
+  /// no permission.
+  Stream<NativeSatellites> satellites() {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.satellites$pigeonVar_messageChannelSuffix';
+    return _pigeonChannelStream<NativeSatellites>(
+      controlChannelName: pigeonVar_channelName,
+      codec: pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+      arguments: const <Object?>[],
+      decodeEvent: (Object? pigeonVar_event) =>
+          pigeonVar_event! as NativeSatellites,
     );
   }
 
