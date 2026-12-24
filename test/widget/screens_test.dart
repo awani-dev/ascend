@@ -204,6 +204,7 @@ void main() {
       expect(a.device.statusBarVisible, isFalse, reason: path);
     }
     // Another page starts with the bar, and keeps it if it cannot scroll.
+    tester.view.physicalSize = const Size(412, 915);
     router.go('/section/data');
     await tester.settle();
     expect(a.device.statusBarVisible, isTrue);

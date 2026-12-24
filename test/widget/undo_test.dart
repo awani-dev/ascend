@@ -93,4 +93,49 @@ void main() {
       await tester.stop();
     });
   }
+
+  Future<void> openEditor(WidgetTester tester, TestApp app) async {
+    await tester.open(app, '/alarms');
+    await tester.tapOn(find.byType(FloatingActionButton));
+  }
+
+  testWidgets('an alarm editor closed by mistake opens again as it was', (
+    tester,
+  ) async {
+    final app = TestApp(now: now);
+    await openEditor(tester, app);
+    // Nothing was changed, so there is nothing to say.
+    await tester.binding.handlePopRoute();
+    await tester.settle();
+    expect(find.byType(SnackBar), findsNothing);
+
+    await tester.tapOn(find.byType(FloatingActionButton));
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.enterText(find.byType(TextField), 'Suhoor');
+    await tester.settle();
+    await tester.binding.handlePopRoute();
+    await tester.settle();
+    expect(find.byType(TextField), findsNothing);
+    await tester.tapOn(find.text('Keep editing'));
+    expect(find.text('Suhoor'), findsOneWidget);
+    await tester.tapOn(find.text('Save'));
+    expect((await app.services.alarms.all()).single.label, 'Suhoor');
+    expect(
+      find.descendant(
+        of: find.byType(SnackBar),
+        matching: find.textContaining('Rings in'),
+      ),
+      findsOneWidget,
+    );
+    await tester.stop();
+  });
+
+  testWidgets('a saved alarm that cannot ring says so', (tester) async {
+    final app = TestApp(now: now)..device.blocked = true;
+    await openEditor(tester, app);
+    await tester.tapOn(find.text('Save'));
+    // In the message, and on the page as long as it lasts.
+    expect(find.textContaining('Notifications are off'), findsNWidgets(2));
+    await tester.stop();
+  });
 }

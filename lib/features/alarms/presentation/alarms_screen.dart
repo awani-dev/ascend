@@ -13,6 +13,7 @@ import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_order_sheet.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
@@ -46,6 +47,12 @@ class AlarmsScreen extends ConsumerWidget {
       ),
       slivers: [
         const SliverToBoxAdapter(child: _DamagedAlarms()),
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: DeliveryWarning(onlyAlarms: true),
+          ),
+        ),
         if (saved.hasError)
           SliverToBoxAdapter(
             child: EmptyState(

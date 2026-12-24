@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/services.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
@@ -13,25 +15,64 @@ import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> showAlarmEditor(BuildContext context, Alarm alarm) =>
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _AlarmEditor(alarm),
+/// How the user left the editor: with a button, and what to say then.
+typedef _Finished = ({String? message});
+
+/// Edits [alarm]. Closing the sheet without saving is easily done by mistake,
+/// so whatever was changed can be taken up again, as [edited].
+Future<void> showAlarmEditor(
+  BuildContext context,
+  Alarm alarm, {
+  Alarm? edited,
+}) async {
+  var draft = edited ?? alarm;
+  final finished = await showModalBottomSheet<_Finished>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (_) =>
+        _AlarmEditor(alarm, edited: draft, onChanged: (value) => draft = value),
+  );
+  if (!context.mounted) return;
+  final l10n = context.l10n;
+  final SnackBar message;
+  if (finished != null) {
+    final text = finished.message;
+    if (text == null) return;
+    message = SnackBar(content: Text(text));
+  } else {
+    if (jsonEncode(draft.toJson()) == jsonEncode(alarm.toJson())) return;
+    message = SnackBar(
+      content: Text(l10n.notSaved),
+      persist: false,
+      action: SnackBarAction(
+        label: l10n.keepEditing,
+        onPressed: () =>
+            unawaited(showAlarmEditor(context, alarm, edited: draft)),
+      ),
     );
+  }
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(message);
+}
 
 class _AlarmEditor extends ConsumerStatefulWidget {
-  const new(this.initial);
+  const new(this.initial, {required this.edited, required this.onChanged});
+
+  /// The alarm as it is saved.
   final Alarm initial;
+  final Alarm edited;
+  final ValueChanged<Alarm> onChanged;
 
   @override
   ConsumerState<_AlarmEditor> createState() => _AlarmEditorState();
 }
 
 class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
-  late Alarm _alarm = widget.initial;
-  late final _label = TextEditingController(text: widget.initial.label);
+  late Alarm _alarm = widget.edited;
+  late final _label = TextEditingController(text: widget.edited.label);
+  bool _isSaving = false;
 
   @override
   void dispose() {
@@ -39,19 +80,31 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     super.dispose();
   }
 
-  void _set(Alarm alarm) => setState(() => _alarm = alarm);
+  void _set(Alarm alarm) {
+    setState(() => _alarm = alarm);
+    widget.onChanged(alarm);
+  }
 
   Future<void> _save() async {
+    setState(() => _isSaving = true);
     final controller = ref.read(alarmsProvider.notifier);
     final navigator = Navigator.of(context);
-    final device = ref.read(servicesProvider).device;
-    await controller.save(
-      _alarm.copyWith(label: _label.text.trim(), enabled: true),
-    );
+    final format = ref.formatter(context);
+    final AppServices(:device, :clock) = ref.read(servicesProvider);
+    final alarm = _alarm.copyWith(label: _alarm.label.trim(), enabled: true);
+    await controller.save(alarm);
     // Asked here, where the reason is obvious.
-    await device.requestNotifications();
+    final isAllowed = await device.requestNotifications();
     await device.requestAlarms();
-    if (mounted) navigator.pop();
+    if (!mounted) return;
+    final next = controller.nextTrigger(alarm);
+    navigator.pop<_Finished>((
+      message: !isAllowed
+          ? format.l10n.notificationsBlocked
+          : next == null
+          ? null
+          : ringsInText(format, next, clock.nowUtc()),
+    ));
   }
 
   @override
@@ -145,6 +198,7 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                     controller: _label,
                     maxLength: 60,
                     decoration: InputDecoration(labelText: l10n.label),
+                    onChanged: (text) => _set(_alarm.copyWith(label: text)),
                   ),
                   SoundTile(
                     soundId: _alarm.soundId,
@@ -204,7 +258,7 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                         ref.read(alarmsProvider.notifier),
                         widget.initial,
                       );
-                      Navigator.of(context).pop();
+                      Navigator.of(context).pop<_Finished>((message: null));
                     },
                     icon: const Icon(Icons.delete_outlined),
                   ),
@@ -212,7 +266,9 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                 ],
                 Expanded(
                   child: FilledButton(
-                    onPressed: neverRings ? null : () => unawaited(_save()),
+                    onPressed: neverRings || _isSaving
+                        ? null
+                        : () => unawaited(_save()),
                     child: Text(l10n.save),
                   ),
                 ),
