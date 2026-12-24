@@ -284,7 +284,8 @@ alarms page when alarms cannot ring.
 - **M22. Accent colours are read out as "Accent color 3".**
   `features/settings/presentation/appearance_view.dart:68-70`.
 
-**Performance, to be measured in Phase 4**
+**Performance, measured in Phase 4** (results in PLAN.md, decision 115: only M26
+is changed, the others showed nothing to gain)
 
 - **M23. The app waits for services, settings and dates before its first
   frame.** `lib/main.dart:13-14`, `core/services.dart:70`.

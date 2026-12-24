@@ -29,7 +29,9 @@ function Start-Mode([string]$Mode, [int]$Seconds) {
 }
 foreach ($file in $Apk) {
     "== $(Split-Path $file -Leaf)"
-    adb install -r $file | Select-Object -Last 1
+    if (-not (Test-Path $file)) { "There is no $file"; exit 1 }
+    $installed = @(adb install -r $file)
+    if ("$installed" -notmatch "Success") { $installed; exit 1 }
     '', 'seed', '' | ForEach-Object { Start-Mode $_ 10 | Out-Null }
     $drawn = @(); $dart = @(); $run = @()
     for ($n = 0; $n -lt $Starts; $n++) {

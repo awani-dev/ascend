@@ -42,6 +42,14 @@ Regenerating files:
 | `powershell -File tool/build_icons.ps1` | App icons, on Windows |
 | `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
 
+Measuring speed, with a phone connected and left unlocked for about three minutes:
+
+```powershell
+tool\measure\measure.ps1
+```
+
+It builds a copy with its own app ID and data, starts it several times, opens and scrolls the main pages, prints the times and removes the copy. With `-Apk before.apk,after.apk` it compares two builds. Starts vary by 100 ms or more, so let the builds take turns: `-Apk a.apk,b.apk,a.apk,b.apk -Modes @()`.
+
 ## Architecture
 
 ```
