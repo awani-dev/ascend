@@ -145,10 +145,10 @@ class _CountButtonState extends State<CountButton>
 
 /// A line with one part for each phrase of the round.
 class CountBar extends ConsumerWidget {
-  const new(this.fills, {super.key});
+  const new(this.phraseFractions, {super.key});
 
   /// How far each part is, from 0 to 1.
-  final List<double> fills;
+  final List<double> phraseFractions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -158,7 +158,7 @@ class CountBar extends ConsumerWidget {
       child: Row(
         spacing: 5,
         children: [
-          for (final fill in fills)
+          for (final fraction in phraseFractions)
             Expanded(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(height / 2),
@@ -167,7 +167,7 @@ class CountBar extends ConsumerWidget {
                   color: colors.surfaceContainerHighest,
                   alignment: AlignmentDirectional.centerStart,
                   child: TweenAnimationBuilder<double>(
-                    tween: Tween(end: fill),
+                    tween: Tween(end: fraction),
                     duration: Motion.of(context, Motion.medium),
                     curve: Motion.curve,
                     builder: (_, value, _) => FractionallySizedBox(

@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 class DataSettingsView extends ConsumerWidget {
   const new({super.key});
 
-  void _say(BuildContext context, String message) =>
+  void _showMessage(BuildContext context, String message) =>
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
 
@@ -31,11 +31,11 @@ class DataSettingsView extends ConsumerWidget {
               tooLarge = await ref.read(backupProvider).export();
             } on Exception catch (error, stack) {
               services.log.add(error, stack);
-              if (context.mounted) _say(context, l10n.exportFailed);
+              if (context.mounted) _showMessage(context, l10n.exportFailed);
               return;
             }
             if (tooLarge == null || !context.mounted) return;
-            _say(
+            _showMessage(
               context,
               tooLarge.isEmpty
                   ? l10n.exported
@@ -53,7 +53,7 @@ class DataSettingsView extends ConsumerWidget {
             if (text == null || !context.mounted) return;
             final isBackup = await ref.read(backupProvider).restore(text);
             if (!context.mounted) return;
-            _say(context, isBackup ? l10n.imported : l10n.importFailed);
+            _showMessage(context, isBackup ? l10n.imported : l10n.importFailed);
           },
         ),
         ListTile(

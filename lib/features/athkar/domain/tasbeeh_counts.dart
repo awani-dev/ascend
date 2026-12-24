@@ -59,7 +59,7 @@ final class TasbeehCounts {
 
   /// How far each phrase of the round of [item] is, from 0 to 1. Empty when
   /// there is no round.
-  List<double> fills(Tasbeeh item) {
+  List<double> phraseFractions(Tasbeeh item) {
     final fraction = progress(item).fraction;
     if (fraction == null) return const [];
     if (item.steps.length == 1) return [fraction];

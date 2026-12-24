@@ -165,7 +165,7 @@ void main() {
       expect(
         none
             .withExtraBell(ExtraTime.duha, BellMode.sound)
-            .reminds(ExtraTime.duha),
+            .hasReminder(ExtraTime.duha),
         isTrue,
       );
     });
@@ -181,7 +181,7 @@ void main() {
     final json =
         jsonDecode(jsonEncode(settings.toJson())) as Map<String, Object?>;
     final loaded = AppSettings.tryParse(json).valueOrNull!;
-    expect(loaded.notifications.reminds(ExtraTime.duha), isTrue);
+    expect(loaded.notifications.hasReminder(ExtraTime.duha), isTrue);
 
     (json['notifications']! as Map<String, Object?>).remove('extras');
     final older = AppSettings.tryParse(json).valueOrNull!;
@@ -194,7 +194,7 @@ void main() {
       List<double> after(int count) =>
           TasbeehCounts(day: CivilDate(2026, 3, 10))
               .withCount(prayer, count)
-              .fills(prayer);
+              .phraseFractions(prayer);
       expect(after(0), [0, 0, 0, 0]);
       expect(after(33), [1, 0, 0, 0]);
       expect(after(66 + 11), [1, 1, closeTo(1 / 3, 0.001), 0]);
@@ -202,8 +202,11 @@ void main() {
       expect(after(101), [closeTo(1 / 33, 0.001), 0, 0, 0]);
       final free = tasbeehList.firstWhere((t) => t.narratedTotal == null);
       final counts = TasbeehCounts(day: CivilDate(2026, 3, 10));
-      expect(counts.withCount(free, 7).fills(free), isEmpty);
-      expect(counts.withCount(free, 5).withGoal(free, 10).fills(free), [0.5]);
+      expect(counts.withCount(free, 7).phraseFractions(free), isEmpty);
+      expect(
+        counts.withCount(free, 5).withGoal(free, 10).phraseFractions(free),
+        [0.5],
+      );
     });
 
     Tasbeeh item(String id) => tasbeehList.firstWhere((t) => t.id == id);

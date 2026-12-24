@@ -35,7 +35,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     _router.routerDelegate.addListener(_showStatusBar);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _onOpen();
-      unawaited(_tellLoss());
+      unawaited(_showLostSettings());
     });
   }
 
@@ -113,7 +113,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
   }
 
   /// Says so once when saved settings could not be read.
-  Future<void> _tellLoss() async {
+  Future<void> _showLostSettings() async {
     final AppServices(settings: repository, :log) = ref.read(servicesProvider);
     final lost = await repository.lostParts();
     final page = _router.routerDelegate.navigatorKey.currentContext;

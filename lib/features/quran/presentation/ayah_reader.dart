@@ -79,13 +79,13 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
     _waiting = null;
     setState(() => _index = index);
     _showBar(shown: !goesOn);
-    widget.onMoved(_order.refAt(index));
+    widget.onMoved(_order.ayahAt(index));
   }
 
   /// Starts the clock once the text of the current verse is on screen.
   void _onShown(Ayah ayah) {
     if (!widget.tracks ||
-        ayah.ref != _order.refAt(_index) ||
+        ayah.ref != _order.ayahAt(_index) ||
         _waiting == ayah.ref) {
       return;
     }
@@ -97,7 +97,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
   Future<void> _count(AyahRef at) async {
     final events = await ref
         .read(readingProgressProvider.notifier)
-        .readOn(at, at);
+        .recordRead(at, at);
     if (!mounted || events == null) return;
     ref
         .read(hapticsProvider)
@@ -120,7 +120,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final at = _order.refAt(_index);
+    final at = _order.ayahAt(_index);
     final page = widget.segments.pageOf(at);
     final showsBar = _showsBar || MediaQuery.accessibleNavigationOf(context);
     return PageFrame(
@@ -138,7 +138,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
                 itemCount: _order.total,
                 onPageChanged: _onPage,
                 itemBuilder: (_, index) {
-                  final ref = _order.refAt(index);
+                  final ref = _order.ayahAt(index);
                   return SettlingPage(
                     controller: _pages,
                     index: index,
@@ -167,7 +167,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
                 ].join(' · '),
               ),
               progress: (_index + 1) / _order.total,
-              at: () => _order.refAt(_index),
+              at: () => _order.ayahAt(_index),
               onGoTo: _jumpTo,
             ),
             if (widget.tracks)

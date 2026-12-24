@@ -981,8 +981,8 @@ void main() {
       await tester.settle();
       expect(find.text('$name · Sound · Every day'), findsOneWidget);
     }
-    expect(a.store.value.notifications.reminds(ExtraTime.sunrise), isTrue);
-    expect(a.store.value.notifications.reminds(ExtraTime.duha), isTrue);
+    expect(a.store.value.notifications.hasReminder(ExtraTime.sunrise), isTrue);
+    expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
     await tester.stop();
   });
 

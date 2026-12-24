@@ -72,19 +72,19 @@ class AyahPage extends ConsumerStatefulWidget {
 
 class _AyahPageState extends ConsumerState<AyahPage> {
   /// How far past its end a long verse must be pulled to turn the page.
-  static const _pull = 48.0;
-  double _pulled = 0;
+  static const _pullToTurn = 48.0;
+  double _pulledBy = 0;
   bool _hasMore = false;
 
   bool _onScroll(Notification notification) {
-    if (notification is ScrollStartNotification) _pulled = 0;
+    if (notification is ScrollStartNotification) _pulledBy = 0;
     if (notification
         case OverscrollNotification(:final overscroll, :final dragDetails?)
         when dragDetails.primaryDelta != 0) {
-      final before = _pulled;
-      _pulled += overscroll;
-      if (before.abs() < _pull && _pulled.abs() >= _pull) {
-        widget.onTurn(_pulled > 0 ? 1 : -1);
+      final before = _pulledBy;
+      _pulledBy += overscroll;
+      if (before.abs() < _pullToTurn && _pulledBy.abs() >= _pullToTurn) {
+        widget.onTurn(_pulledBy > 0 ? 1 : -1);
       }
     }
     final metrics = switch (notification) {

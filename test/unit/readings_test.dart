@@ -24,9 +24,9 @@ void main() {
   test('verses keep their order across surahs', () {
     expect(order.total, 32);
     for (var i = 0; i < order.total; i++) {
-      expect(order.indexOf(order.refAt(i)), i);
+      expect(order.indexOf(order.ayahAt(i)), i);
     }
-    expect(order.refAt(7), (surah: 2, ayah: 1));
+    expect(order.ayahAt(7), (surah: 2, ayah: 1));
   });
 
   group('a reading', () {
@@ -34,10 +34,11 @@ void main() {
     const at7 = Reading(id: 1, last: (surah: 1, ayah: 7));
 
     test('goes on verse by verse, into the next surah', () {
-      expect(order.goOn(fresh, (surah: 1, ayah: 1), (surah: 1, ayah: 1)), [
-        (surah: 1, ayah: 1),
-      ]);
-      expect(order.goOn(at7, (surah: 2, ayah: 1), (surah: 2, ayah: 1)), [
+      expect(
+        order.newAyahsIn(fresh, (surah: 1, ayah: 1), (surah: 1, ayah: 1)),
+        [(surah: 1, ayah: 1)],
+      );
+      expect(order.newAyahsIn(at7, (surah: 2, ayah: 1), (surah: 2, ayah: 1)), [
         (surah: 2, ayah: 1),
       ]);
     });
@@ -49,25 +50,25 @@ void main() {
         (surah: 1, ayah: 7),
         (surah: 1, ayah: 2),
       ]) {
-        expect(order.goOn(at7, at, at), isEmpty, reason: '$at');
+        expect(order.newAyahsIn(at7, at, at), isEmpty, reason: '$at');
       }
     });
 
     test('forgives three verses turned too quickly, and no more', () {
       const near = (surah: 2, ayah: 4);
       const far = (surah: 2, ayah: 5);
-      expect(order.goOn(at7, near, near), hasLength(4));
-      expect(order.goOn(at7, far, far), isEmpty);
+      expect(order.newAyahsIn(at7, near, near), hasLength(4));
+      expect(order.newAyahsIn(at7, far, far), isEmpty);
       expect(order.isAway(at7, near, near), isFalse);
       expect(order.isAway(at7, far, far), isTrue);
     });
 
     test('counts only the new part of a page', () {
       const middle = Reading(id: 1, last: (surah: 2, ayah: 3));
-      expect(order.goOn(middle, (surah: 2, ayah: 1), (surah: 2, ayah: 5)), [
-        (surah: 2, ayah: 4),
-        (surah: 2, ayah: 5),
-      ]);
+      expect(
+        order.newAyahsIn(middle, (surah: 2, ayah: 1), (surah: 2, ayah: 5)),
+        [(surah: 2, ayah: 4), (surah: 2, ayah: 5)],
+      );
     });
 
     test('begins again after the end', () {
@@ -81,7 +82,7 @@ void main() {
         order.isAway(end, (surah: 1, ayah: 1), (surah: 1, ayah: 1)),
         isFalse,
       );
-      expect(order.goOn(end, (surah: 1, ayah: 1), (surah: 1, ayah: 1)), [
+      expect(order.newAyahsIn(end, (surah: 1, ayah: 1), (surah: 1, ayah: 1)), [
         (surah: 1, ayah: 1),
       ]);
     });

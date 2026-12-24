@@ -189,7 +189,7 @@ class _PageReaderState extends ConsumerState<_PageReader> {
   Future<void> _count(QuranSegment first, QuranSegment last) async {
     final events = await ref
         .read(readingProgressProvider.notifier)
-        .readOn(
+        .recordRead(
           (surah: first.surah, ayah: first.firstAyah),
           (surah: last.surah, ayah: last.lastAyah),
         );

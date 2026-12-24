@@ -31,7 +31,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
   late final AppLifecycleListener _lifecycle;
 
   /// Phone makers known to stop background apps (dontkillmyapp.com).
-  static const _aggressive = {
+  static const _restrictiveMakers = {
     'xiaomi',
     'redmi',
     'poco',
@@ -180,7 +180,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
           ),
         ...shown,
         // Whether the phone lets the app start by itself cannot be read.
-        if (device.isAndroid && _aggressive.contains(maker))
+        if (device.isAndroid && _restrictiveMakers.contains(maker))
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.phone_android_outlined),

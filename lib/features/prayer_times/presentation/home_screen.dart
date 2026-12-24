@@ -30,7 +30,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _skyKey = GlobalKey();
 
   /// The part of the sky that is under the status bar, from 0 (overhead) to 1.
-  final _under = ValueNotifier<({double from, double to})>((from: 0, to: 0));
+  final _behindStatusBar = ValueNotifier<({double from, double to})>((
+    from: 0,
+    to: 0,
+  ));
 
   /// The land at the foot of the sky already has the page's colour.
   static const _land = 24.0;
@@ -42,7 +45,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       final sky = _skyKey.currentContext?.findRenderObject();
       if (sky is! RenderBox || !sky.hasSize) return;
       double down(double y) => (y / (sky.size.height - _land)).clamp(0, 1);
-      _under.value = (
+      _behindStatusBar.value = (
         from: down(_scroll.offset),
         to: down(_scroll.offset + MediaQuery.paddingOf(context).top),
       );
@@ -52,7 +55,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void dispose() {
     _scroll.dispose();
-    _under.dispose();
+    _behindStatusBar.dispose();
     super.dispose();
   }
 
@@ -155,7 +158,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
           ),
-          StatusBarCover(child: _StatusStrip(under: _under)),
+          StatusBarCover(
+            child: _StatusStrip(behindStatusBar: _behindStatusBar),
+          ),
         ],
       ),
     );
@@ -195,30 +200,30 @@ class _DateLine extends StatelessWidget {
 /// Keeps the clock and battery readable: it has the colours of the sky that is
 /// passing below it, and then those of the page.
 class _StatusStrip extends ConsumerWidget {
-  const new({required this.under});
-  final ValueNotifier<({double from, double to})> under;
+  const new({required this.behindStatusBar});
+  final ValueNotifier<({double from, double to})> behindStatusBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sky = ref.watch(skyProvider);
     final theme = Theme.of(context);
     return ValueListenableBuilder(
-      valueListenable: under,
-      builder: (_, under, _) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: under.from < 1
+      valueListenable: behindStatusBar,
+      builder: (_, span, _) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: span.from < 1
             ? SystemUiOverlayStyle.light.copyWith(
                 statusBarColor: Colors.transparent,
               )
             : theme.appBarTheme.systemOverlayStyle!,
         child: DecoratedBox(
-          decoration: under.to == 0
+          decoration: span.to == 0
               ? const BoxDecoration()
               : BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      for (final down in [under.from, under.to])
+                      for (final down in [span.from, span.to])
                         if (down < 1)
                           sky.colorAt(down)
                         else

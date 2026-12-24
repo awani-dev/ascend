@@ -102,7 +102,7 @@ final class AyahOrder {
 
   int indexOf(AyahRef ref) => _before[ref.surah - 1] + ref.ayah - 1;
 
-  AyahRef refAt(int index) {
+  AyahRef ayahAt(int index) {
     var surah = surahs.length;
     while (_before[surah - 1] > index) {
       surah--;
@@ -112,22 +112,22 @@ final class AyahOrder {
 
   /// How many verses may be turned too quickly without losing the way. Some
   /// are only a few letters long.
-  static const _forgiven = 3;
+  static const _skippableAyahs = 3;
 
   /// The verse to read next: after the last one, and after the end of the
   /// Quran its beginning.
   AyahRef next(Reading reading) => switch (reading.last) {
-    final last? => refAt((indexOf(last) + 1) % total),
+    final last? => ayahAt((indexOf(last) + 1) % total),
     null => reading.start,
   };
 
   /// What [reading] gains when the verses from [first] to [last] were read.
   /// Nothing, unless they go on where it stopped.
-  List<AyahRef> goOn(Reading reading, AyahRef first, AyahRef last) {
+  List<AyahRef> newAyahsIn(Reading reading, AyahRef first, AyahRef last) {
     final from = indexOf(next(reading));
     final to = indexOf(last);
-    if (to < from || indexOf(first) > from + _forgiven) return const [];
-    return [for (var i = from; i <= to; i++) refAt(i)];
+    if (to < from || indexOf(first) > from + _skippableAyahs) return const [];
+    return [for (var i = from; i <= to; i++) ayahAt(i)];
   }
 
   /// Whether the verses from [first] to [last] lie too far from the place of
@@ -137,7 +137,7 @@ final class AyahOrder {
     // The end of the Quran is not far from its beginning, which comes next.
     if (at != null && indexOf(first) <= indexOf(at) && at == last) return false;
     final from = indexOf(next(reading));
-    return indexOf(first) > from + _forgiven ||
-        indexOf(last) < from - 1 - _forgiven;
+    return indexOf(first) > from + _skippableAyahs ||
+        indexOf(last) < from - 1 - _skippableAyahs;
   }
 }

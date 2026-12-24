@@ -47,7 +47,7 @@ class ReadingsController extends AsyncNotifier<Readings> {
   Future<void> _reload() async => state = AsyncData(await _quran.readings());
 
   /// The current reading after reading on. It is stored with its verses.
-  void _advance(Reading reading) {
+  void _replaceCurrent(Reading reading) {
     final all = state.requireValue.all;
     state = AsyncData(
       Readings([
@@ -86,7 +86,7 @@ class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
   /// Records that the verses from [first] to [last] were read, and returns
   /// what that achieved. Null when they do not go on from the current place,
   /// because then nothing counts.
-  Future<List<ReadingEvent>?> readOn(AyahRef first, AyahRef last) async {
+  Future<List<ReadingEvent>?> recordRead(AyahRef first, AyahRef last) async {
     final quran = ref.read(servicesProvider).quran;
     final order = await ref.read(ayahOrderProvider.future);
     await ref.read(readingsProvider.future);
@@ -94,7 +94,7 @@ class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
     // From here on nothing can come between reading and writing the state.
     final reading = ref.read(readingsProvider).requireValue.current;
     final before = state.requireValue;
-    final refs = order.goOn(reading, first, last);
+    final refs = order.newAyahsIn(reading, first, last);
     if (refs.isEmpty) return null;
     final day = ref.read(todayProvider);
     final (now, events) = before.after(
@@ -105,7 +105,7 @@ class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
     );
     final after = reading.copyWith(last: refs.last, round: now.round);
     state = AsyncData(now);
-    ref.read(readingsProvider.notifier)._advance(after);
+    ref.read(readingsProvider.notifier)._replaceCurrent(after);
     await quran.saveRead(
       after,
       refs,

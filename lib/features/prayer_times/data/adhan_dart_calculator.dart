@@ -54,7 +54,7 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
   }
 
   /// How long the sun takes to rise by a spear's length, and to sink by it.
-  static const _spear = Duration(minutes: 15);
+  static const _spearLength = Duration(minutes: 15);
   static const _nearNoon = Duration(minutes: 10);
 
   /// The sun itself, without any correction.
@@ -74,7 +74,7 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
   /// itself, so corrections to the shown times cannot move it into the times
   /// when prayer is discouraged.
   static DuhaWindow? _duha(adhan.PrayerTimes sun, DateTime shownSunrise) {
-    final risen = sun.sunrise.toUtc().add(_spear);
+    final risen = sun.sunrise.toUtc().add(_spearLength);
     final start = risen.isBefore(shownSunrise) ? shownSunrise : risen;
     final end = sun.dhuhr.toUtc().subtract(_nearNoon);
     return end.isAfter(start) ? (start: start, end: end) : null;
@@ -107,7 +107,7 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
       ),
       (
         time: ForbiddenTime.sunset,
-        start: sunset.subtract(_spear),
+        start: sunset.subtract(_spearLength),
         end: later(sunset, shown[Prayer.maghrib]!),
       ),
     ];

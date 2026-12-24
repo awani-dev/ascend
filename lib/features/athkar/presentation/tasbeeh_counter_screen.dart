@@ -291,7 +291,7 @@ class _Dock extends ConsumerWidget {
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final (:step, :shown, :target, fraction: _) = counts.progress(item);
-    final fills = counts.fills(item);
+    final phraseFractions = counts.phraseFractions(item);
     final count = counts.of(item);
     final round = counts.roundOf(item);
     final controller = ref.read(tasbeehProvider.notifier);
@@ -313,7 +313,9 @@ class _Dock extends ConsumerWidget {
                     label: step.arabic,
                     count: format.digits(shown),
                     target: target == null ? null : format.digits('/ $target'),
-                    isDone: fills.isNotEmpty && fills.every((f) => f >= 1),
+                    isDone:
+                        phraseFractions.isNotEmpty &&
+                        phraseFractions.every((f) => f >= 1),
                     onTap: () => controller.tap(item),
                   ),
                 ),
@@ -324,10 +326,10 @@ class _Dock extends ConsumerWidget {
                 ),
               ],
             ),
-            if (fills.isNotEmpty)
+            if (phraseFractions.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
-                child: CountBar(fills),
+                child: CountBar(phraseFractions),
               ),
             const SizedBox(height: 6),
             Wrap(

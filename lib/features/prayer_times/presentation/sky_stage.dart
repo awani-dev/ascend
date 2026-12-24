@@ -54,7 +54,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
 
   final _air = SkyAirRenderer();
   final _seconds = ValueNotifier<double>(0);
-  Timer? _wind;
+  Timer? _windTimer;
   late final AppLifecycleListener _lifecycle;
   bool _isInFront = true;
 
@@ -92,7 +92,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       onStateChange: (state) {
         _isInFront = state == AppLifecycleState.resumed;
         if (_isInFront) _air.forget();
-        _runWind();
+        _updateWind();
       },
     );
   }
@@ -102,13 +102,13 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
     super.didChangeDependencies();
     final tickerMode = TickerMode.getValuesNotifier(context);
     if (tickerMode != _tickerMode) {
-      _tickerMode?.removeListener(_runWind);
-      _tickerMode = tickerMode..addListener(_runWind);
+      _tickerMode?.removeListener(_updateWind);
+      _tickerMode = tickerMode..addListener(_updateWind);
     }
     final scroll = Scrollable.maybeOf(context)?.position;
     if (scroll != _scroll) {
-      _scroll?.removeListener(_runWind);
-      _scroll = scroll?..addListener(_runWind);
+      _scroll?.removeListener(_updateWind);
+      _scroll = scroll?..addListener(_updateWind);
     }
     _isStill = MediaQuery.disableAnimationsOf(context);
     _speed = MotionSpeed.of(context) / 100;
@@ -119,7 +119,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
     } else if (_travel.value == 0) {
       _travel.forward();
     }
-    _runWind();
+    _updateWind();
   }
 
   @override
@@ -139,9 +139,9 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    _wind?.cancel();
-    _tickerMode?.removeListener(_runWind);
-    _scroll?.removeListener(_runWind);
+    _windTimer?.cancel();
+    _tickerMode?.removeListener(_updateWind);
+    _scroll?.removeListener(_updateWind);
     _lifecycle.dispose();
     _travel.dispose();
     _return.dispose();
@@ -156,7 +156,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   }
 
   /// Runs the wind only while someone can see it.
-  void _runWind() {
+  void _updateWind() {
     final scrolled = _scrolled;
     final box = scrolled > 0 ? context.findRenderObject() : null;
     final hasLeft =
@@ -167,11 +167,11 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
         !_isStill &&
         (_tickerMode?.value.enabled ?? true);
     if (!runs) {
-      _wind?.cancel();
-      _wind = null;
+      _windTimer?.cancel();
+      _windTimer = null;
       return;
     }
-    _wind ??= Timer.periodic(
+    _windTimer ??= Timer.periodic(
       const Duration(milliseconds: 1000 ~/ _framesPerSecond),
       (_) => _seconds.value += _speed / _framesPerSecond,
     );
@@ -205,7 +205,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
     final passed = _seconds.value - _redAt;
     _redAt = _seconds.value;
     final before = _red;
-    return _red = before == null || _wind == null
+    return _red = before == null || _windTimer == null
         ? target
         : before + (target - before) * (1 - math.exp(-3.5 * passed / _speed));
   }

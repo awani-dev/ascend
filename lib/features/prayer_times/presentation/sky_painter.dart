@@ -120,7 +120,7 @@ class SkyPainter extends CustomPainter {
     }
     void drawWay() {
       if (span == null) return;
-      _drawWay(canvas, path, now, [
+      _drawArc(canvas, path, now, [
         for (final mark in span.marks) fraction(mark.at),
       ], isDay ? light : nightSun);
       _drawSun(
@@ -161,7 +161,7 @@ class SkyPainter extends CustomPainter {
   static const _gapRadius = 26.0;
 
   /// The way so far, brighter towards the sun, and the way to go.
-  void _drawWay(
+  void _drawArc(
     Canvas canvas,
     SkyPath path,
     double now,

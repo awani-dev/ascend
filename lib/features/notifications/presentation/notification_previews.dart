@@ -32,11 +32,11 @@ class CountdownPreview extends ConsumerWidget {
     final schedule = ref.watch(prayerScheduleProvider);
     final day = schedule?.day(position.next.day).valueOrNull;
     final prayer = position.next.prayer;
-    final fasts =
+    final isFasting =
         shown.showFasting &&
         ref.watch(fastingStatusProvider) == FastingStatus.fasting;
-    final endsFast = fasts && prayer == Prayer.maghrib;
-    final maghrib = !fasts || endsFast ? null : day?[Prayer.maghrib];
+    final endsFast = isFasting && prayer == Prayer.maghrib;
+    final maghrib = !isFasting || endsFast ? null : day?[Prayer.maghrib];
     final separator = endsFast ? ' ' : ' · ';
     final name = '${format.prayer(prayer)}$separator${next.time}';
     return _Notification(

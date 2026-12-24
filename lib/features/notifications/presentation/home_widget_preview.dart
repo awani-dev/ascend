@@ -84,9 +84,9 @@ TextStyle _style(double size, Color color, {bool isBold = false}) => TextStyle(
 ) {
   final format = ref.formatter(context);
   final next = ref.watch(prayerPositionProvider)!.next;
-  final fasts = ref.watch(fastingStatusProvider) == FastingStatus.fasting;
+  final isFasting = ref.watch(fastingStatusProvider) == FastingStatus.fasting;
   final name = format.prayer(next.prayer);
-  if (!fasts) return (title: name, iftarAt: null);
+  if (!isFasting) return (title: name, iftarAt: null);
   if (next.prayer == Prayer.maghrib) {
     return (title: '${format.l10n.iftar} · $name', iftarAt: null);
   }

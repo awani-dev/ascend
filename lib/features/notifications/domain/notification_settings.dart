@@ -271,10 +271,10 @@ final class NotificationSettings {
       extras[time] ?? const ReminderRule(enabled: false, before: {});
 
   /// Whether [time] has at least one reminder.
-  bool reminds(ExtraTime time) => extraRule(time).triggers.isNotEmpty;
+  bool hasReminder(ExtraTime time) => extraRule(time).triggers.isNotEmpty;
 
   BellMode extraBell(ExtraTime time) =>
-      reminds(time) ? _modeOf(extraRule(time)) : BellMode.silent;
+      hasReminder(time) ? _bellModeOf(extraRule(time)) : BellMode.silent;
 
   /// Sets the bell of [time] for every day. Silent turns its reminders off.
   NotificationSettings withExtraBell(ExtraTime time, BellMode mode) {
@@ -308,7 +308,7 @@ final class NotificationSettings {
 
   BellMode _usualBell(Prayer prayer) {
     final rule = ruleFor(prayer);
-    return rule.triggers.isEmpty ? BellMode.silent : _modeOf(rule);
+    return rule.triggers.isEmpty ? BellMode.silent : _bellModeOf(rule);
   }
 
   /// Sets the bell on [date] and forgets changes from before [today].
@@ -342,7 +342,7 @@ final class NotificationSettings {
     return on.triggers.isEmpty ? on.copyWith(atTime: true) : on;
   }
 
-  BellMode _modeOf(ReminderRule rule) => switch (rule.delivery) {
+  BellMode _bellModeOf(ReminderRule rule) => switch (rule.delivery) {
     ReminderDelivery.silent => BellMode.silent,
     ReminderDelivery.adhan when silenceAdhan => BellMode.silent,
     _ when vibrateOnly => BellMode.vibrate,

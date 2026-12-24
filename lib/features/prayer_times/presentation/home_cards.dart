@@ -126,7 +126,7 @@ class DhikrButtons extends ConsumerWidget {
           detail: zone == null
               ? null
               : l10n.untilTime(ref.formatter(context).time(end, zone)),
-          fills: const <double>[],
+          phraseFractions: const <double>[],
           isDue: true,
           route: '/read-athkar/${period.categoryId}',
         ),
@@ -135,9 +135,9 @@ class DhikrButtons extends ConsumerWidget {
         label: l10n.tasbeeh,
         detail: last == null ? null : tasbeehName(context, last),
         // An empty line would only be a decoration.
-        fills: last == null || counts!.of(last) == 0
+        phraseFractions: last == null || counts!.of(last) == 0
             ? const <double>[]
-            : counts.fills(last),
+            : counts.phraseFractions(last),
         isDue: false,
         route: last == null ? '/tasbeeh' : '/tasbeeh/${last.id}',
       ),
@@ -152,7 +152,7 @@ class DhikrButtons extends ConsumerWidget {
           icon: button.icon,
           label: button.label,
           detail: button.detail,
-          fills: button.fills,
+          phraseFractions: button.phraseFractions,
           isDue: button.isDue,
           isTall: isWide,
           onTap: () => unawaited(context.push(button.route)),
@@ -177,7 +177,7 @@ class _DhikrButton extends StatefulWidget {
     required this.icon,
     required this.label,
     required this.detail,
-    required this.fills,
+    required this.phraseFractions,
     required this.isDue,
     required this.isTall,
     required this.onTap,
@@ -188,7 +188,7 @@ class _DhikrButton extends StatefulWidget {
   final String? detail;
 
   /// How far each phrase of the round is. Empty when nothing is under way.
-  final List<double> fills;
+  final List<double> phraseFractions;
   final bool isDue;
 
   /// The key stands above the words, or else beside them.
@@ -206,7 +206,8 @@ class _DhikrButtonState extends State<_DhikrButton> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final _DhikrButton(:label, :detail, :fills, :isDue, :isTall) = widget;
+    final _DhikrButton(:label, :detail, :phraseFractions, :isDue, :isTall) =
+        widget;
     final key = AnimatedScale(
       scale: _isPressed ? 0.88 : 1,
       duration: Motion.of(context, Motion.short),
@@ -283,9 +284,9 @@ class _DhikrButtonState extends State<_DhikrButton> {
                       ),
                     ],
                   ),
-                if (fills.isNotEmpty) ...[
+                if (phraseFractions.isNotEmpty) ...[
                   const SizedBox(height: 10),
-                  CountBar(fills),
+                  CountBar(phraseFractions),
                 ],
               ],
             ),
