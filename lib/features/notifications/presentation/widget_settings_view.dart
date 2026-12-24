@@ -9,14 +9,17 @@ import 'package:material_ui/material_ui.dart';
 
 /// Settings of the Android home screen widgets.
 class WidgetSettingsView extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({this.kind = HomeWidget.next, super.key});
+
+  /// The widget to begin with.
+  final HomeWidget kind;
 
   @override
   ConsumerState<WidgetSettingsView> createState() => _WidgetSettingsViewState();
 }
 
 class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
-  var _kind = HomeWidget.next;
+  late var _kind = widget.kind;
 
   Future<void> _add() async {
     final messenger = ScaffoldMessenger.of(context);
@@ -29,7 +32,7 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final widget = ref.watch(settingsProvider.select((s) => s.widget));
+    final look = ref.watch(settingsProvider.select((s) => s.widget));
     void set(WidgetSettings value) =>
         ref.change((s) => s.copyWith(widget: value));
     return SettingsColumn(
@@ -62,56 +65,56 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
         SettingsHeading(l10n.appearance),
         ChoiceTile<WidgetTheme>(
           label: l10n.background,
-          value: widget.theme,
+          value: look.theme,
           options: {
             WidgetTheme.system: l10n.themeSystem,
             WidgetTheme.dark: l10n.themeDark,
             WidgetTheme.light: l10n.themeLight,
             WidgetTheme.accent: l10n.accentColor,
           },
-          onChanged: (v) => set(widget.copyWith(theme: v)),
+          onChanged: (v) => set(look.copyWith(theme: v)),
         ),
         SliderTile(
           label: l10n.opacity,
-          value: widget.opacity.toDouble(),
+          value: look.opacity.toDouble(),
           format: (v) => format.percent(v / 100),
           min: 0,
           max: 100,
           defaultValue: WidgetSettings.defaultOpacity.toDouble(),
-          onChanged: (v) => set(widget.copyWith(opacity: v.round())),
+          onChanged: (v) => set(look.copyWith(opacity: v.round())),
         ),
         SliderTile(
           label: l10n.textSize,
-          value: widget.textSize.toDouble(),
+          value: look.textSize.toDouble(),
           format: (v) => format.digits(v.round()),
           min: WidgetSettings.minTextSize.toDouble(),
           max: WidgetSettings.maxTextSize.toDouble(),
           defaultValue: WidgetSettings.defaultTextSize.toDouble(),
-          onChanged: (v) => set(widget.copyWith(textSize: v.round())),
+          onChanged: (v) => set(look.copyWith(textSize: v.round())),
         ),
         SettingsHeading(l10n.shownDetails),
         SettingSwitch(
           title: l10n.showCountdown,
-          value: widget.showCountdown,
-          onChanged: (v) => set(widget.copyWith(showCountdown: v)),
+          value: look.showCountdown,
+          onChanged: (v) => set(look.copyWith(showCountdown: v)),
         ),
         SettingSwitch(
           title: l10n.showHijriDate,
-          value: widget.showHijri,
-          onChanged: (v) => set(widget.copyWith(showHijri: v)),
+          value: look.showHijri,
+          onChanged: (v) => set(look.copyWith(showHijri: v)),
         ),
         SettingSwitch(
           title: l10n.showCity,
-          value: widget.showPlace,
-          onChanged: (v) => set(widget.copyWith(showPlace: v)),
+          value: look.showPlace,
+          onChanged: (v) => set(look.copyWith(showPlace: v)),
         ),
         // The other widget is about them.
         if (_kind == HomeWidget.next)
           SettingSwitch(
             title: l10n.showPrayerList,
             subtitle: l10n.showPrayerListHint,
-            value: widget.showPrayers,
-            onChanged: (v) => set(widget.copyWith(showPrayers: v)),
+            value: look.showPrayers,
+            onChanged: (v) => set(look.copyWith(showPrayers: v)),
           ),
       ],
     );

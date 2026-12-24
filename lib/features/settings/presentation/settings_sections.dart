@@ -63,8 +63,11 @@ enum SettingsSection {
 }
 
 class SettingsSectionScreen extends StatelessWidget {
-  const new({required this.section, super.key});
+  const new({required this.section, this.view, super.key});
   final SettingsSection section;
+
+  /// Its contents, where they open in a special way.
+  final Widget? view;
 
   @override
   Widget build(BuildContext context) => ScrollPage(
@@ -72,7 +75,7 @@ class SettingsSectionScreen extends StatelessWidget {
     slivers: [
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-        sliver: SliverToBoxAdapter(child: section._view),
+        sliver: SliverToBoxAdapter(child: view ?? section._view),
       ),
     ],
   );

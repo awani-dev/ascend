@@ -62,6 +62,18 @@
                 android:resource="@xml/ascend_widget_day" />
         </receiver>
 
+        <!-- Customizes a widget. The launcher opens it, so it is exported. -->
+        <activity
+            android:name=".WidgetSetupActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".PersistentService"
             android:exported="false"

@@ -19,4 +19,15 @@ void main() {
       ),
     );
   });
+
+  test('both widgets can be customized from the home screen', () {
+    final manifest = File('$main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('android:name=".WidgetSetupActivity"'));
+    for (final name in ['next', 'day']) {
+      final info = File('$main/res/xml/ascend_widget_$name.xml')
+          .readAsStringSync();
+      expect(info, contains('"app.ascend.bridge.WidgetSetupActivity"'));
+      expect(info, contains('reconfigurable|configuration_optional'));
+    }
+  });
 }

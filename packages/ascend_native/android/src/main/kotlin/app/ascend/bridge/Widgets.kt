@@ -11,9 +11,10 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 
-enum class WidgetKind(val provider: Class<out AppWidgetProvider>) {
-    NEXT(PrayerWidgetProvider::class.java),
-    DAY(DayWidgetProvider::class.java),
+/** [settings] is the page of the app that customizes it. */
+enum class WidgetKind(val provider: Class<out AppWidgetProvider>, val settings: Uri) {
+    NEXT(PrayerWidgetProvider::class.java, Uri.parse("ascend://open/widget/next")),
+    DAY(DayWidgetProvider::class.java, Uri.parse("ascend://open/widget/day")),
     ;
 
     fun component(context: Context) = ComponentName(context, provider)
@@ -87,13 +88,17 @@ object Widgets {
     }
 
     /**
-     * Opens the prayers, whichever page the app was on. The activity is named,
-     * because its links are closed to intents that only name the app.
+     * Opens a page of the app. The activity is named, because its links are
+     * closed to intents that only name the app.
      */
+    fun open(context: Context, page: Uri): Intent = Intent(Intent.ACTION_VIEW, page)
+        .setComponent(AppIcons(context).launchIntent().component)
+
+    /** Opens the prayers, whichever page the app was on. */
     fun openIntent(context: Context): PendingIntent = PendingIntent.getActivity(
         context,
         4,
-        Intent(Intent.ACTION_VIEW, Uri.parse("ascend://open/")).setComponent(AppIcons(context).launchIntent().component),
+        open(context, Uri.parse("ascend://open/")),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 }

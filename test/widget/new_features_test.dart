@@ -154,7 +154,11 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    for (final (page, title) in [('qibla', 'Qibla'), ('tasbeeh', 'Tasbeeh')]) {
+    for (final (page, title) in [
+      ('qibla', 'Qibla'),
+      ('tasbeeh', 'Tasbeeh'),
+      ('widget/day', 'Home screen widget'),
+    ]) {
       await tester.binding.handlePushRoute('ascend://open/$page');
       await settle(tester);
       expect(

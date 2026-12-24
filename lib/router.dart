@@ -9,6 +9,8 @@ import 'package:ascend/features/athkar/presentation/tasbeeh_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/notifications/presentation/widget_settings_view.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
@@ -60,6 +62,22 @@ GoRouter createRouter({
               path: 'tasbeeh',
               parentNavigatorKey: root,
               builder: (_, _) => const TasbeehScreen(),
+            ),
+            // Customizing a widget from the home screen leads here.
+            GoRoute(
+              path: 'widget/:kind',
+              parentNavigatorKey: root,
+              builder: (_, state) => SettingsSectionScreen(
+                section: SettingsSection.widget,
+                view: WidgetSettingsView(
+                  // Another widget begins anew.
+                  key: ValueKey(state.pathParameters['kind']),
+                  kind:
+                      HomeWidget.values
+                          .asNameMap()[state.pathParameters['kind']] ??
+                      HomeWidget.next,
+                ),
+              ),
             ),
           ]),
           _branch('/alarms', const AlarmsScreen()),
