@@ -34,6 +34,10 @@ android {
             // to add a release key before publishing.
             signingConfig = signingConfigs.getByName("debug")
         }
+        // Sits beside the real app, with data of its own. See tool/measure.
+        getByName("profile") {
+            applicationIdSuffix = ".measure"
+        }
     }
 }
 
