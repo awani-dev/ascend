@@ -2074,4 +2074,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Für alle, die nicht auf der Hadsch sind';
+
+  @override
+  String get sunset => 'Sonnenuntergang';
+
+  @override
+  String get sunHighest => 'Höchststand der Sonne';
+
+  @override
+  String get afterFajrPrayer => 'Nach dem Fadschr-Gebet';
+
+  @override
+  String get afterAsrPrayer => 'Nach dem Asr-Gebet';
+
+  @override
+  String get forbiddenTimes => 'Verbotene Gebetszeiten';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Keine freiwilligen Gebete bis $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig. Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen.';
 }

@@ -2081,4 +2081,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Pour ceux qui ne sont pas au Hajj';
+
+  @override
+  String get sunset => 'Coucher du soleil';
+
+  @override
+  String get sunHighest => 'Soleil au zénith';
+
+  @override
+  String get afterFajrPrayer => 'Après la prière du Fajr';
+
+  @override
+  String get afterAsrPrayer => 'Après la prière du Asr';
+
+  @override
+  String get forbiddenTimes => 'Moments où la prière est interdite';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Pas de prière surérogatoire jusqu’à $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations.';
 }

@@ -2085,4 +2085,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'لغير الحاج';
+
+  @override
+  String get sunset => 'الغروب';
+
+  @override
+  String get sunHighest => 'قائم الظهيرة';
+
+  @override
+  String get afterFajrPrayer => 'بعد صلاة الفجر';
+
+  @override
+  String get afterAsrPrayer => 'بعد صلاة العصر';
+
+  @override
+  String get forbiddenTimes => 'أوقات النهي عن الصلاة';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'لا صلاة نافلة حتى $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'هذا في صلاة النافلة. وأكثر العلماء على أن الفريضة الفائتة تُصلّى في هذه الأوقات. واختلفوا في ذوات الأسباب كتحية المسجد. ودقائق الشروق والزوال والغروب تقديرية.';
 }

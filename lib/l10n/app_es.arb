@@ -598,5 +598,12 @@
   "noFastingDay": "Este día no se ayuna",
   "fastBeforeRamadanHint": "No se ayuna el día o los dos días antes de Ramadán, salvo quien suele ayunar ese día.",
   "fastEveryDayHint": "Ayunar todos los días está desaconsejado. El mejor ayuno es un día sí y otro no.",
-  "fastArafahHint": "Para quienes no están en el Hajj"
+  "fastArafahHint": "Para quienes no están en el Hajj",
+  "sunset": "Puesta de sol",
+  "sunHighest": "Sol en lo más alto",
+  "afterFajrPrayer": "Después de la oración del Fajr",
+  "afterAsrPrayer": "Después de la oración del Asr",
+  "forbiddenTimes": "Horas en que no se reza",
+  "noVoluntaryUntil": "Sin oraciones voluntarias hasta las {time}",
+  "forbiddenTimesHint": "Se refiere a las oraciones voluntarias. Para la mayoría de los sabios, una oración obligatoria atrasada se reza igualmente. Difieren sobre las oraciones con un motivo, como el saludo a la mezquita. Los minutos de la salida del sol, el mediodía y la puesta son estimaciones."
 }

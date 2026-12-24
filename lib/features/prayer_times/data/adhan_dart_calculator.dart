@@ -38,6 +38,8 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
     if (!_isOrdered([...times.values, nextFajr])) {
       return const Err(PrayerTimesUnavailable());
     }
+    final sun = _sun(date, coordinates);
+    final duha = _duha(sun, times[Prayer.sunrise]!);
     final night = nextFajr.difference(maghrib);
     return Ok(
       PrayerDay(
@@ -45,32 +47,70 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
         times: times,
         midnight: _toMinute(maghrib.add(night ~/ 2)),
         lastThird: _toMinute(maghrib.add(night * 2 ~/ 3)),
-        duha: _duha(date, coordinates, times[Prayer.sunrise]!),
+        duha: duha,
+        forbidden: _forbidden(sun, times, duha),
       ),
     );
   }
+
+  /// How long the sun takes to rise by a spear's length, and to sink by it.
+  static const _spear = Duration(minutes: 15);
+  static const _nearNoon = Duration(minutes: 10);
+
+  /// The sun itself, without any correction.
+  static adhan.PrayerTimes _sun(
+    CivilDate date,
+    adhan.Coordinates coordinates,
+  ) => adhan.PrayerTimes(
+    date: DateTime.utc(date.year, date.month, date.day),
+    coordinates: coordinates,
+    calculationParameters: adhan.CalculationMethodParameters.muslimWorldLeague()
+      ..methodAdjustments = {for (final p in adhan.Prayer.values) p: 0}
+      ..polarCircleResolution = adhan.PolarCircleResolution.aqrabBalad,
+  );
 
   /// From the sun being a spear's length up, about 15 minutes after it rises,
   /// until shortly before it stands at its highest. Measured from the sun
   /// itself, so corrections to the shown times cannot move it into the times
   /// when prayer is discouraged.
-  static DuhaWindow? _duha(
-    CivilDate date,
-    adhan.Coordinates coordinates,
-    DateTime shownSunrise,
-  ) {
-    final sun = adhan.PrayerTimes(
-      date: DateTime.utc(date.year, date.month, date.day),
-      coordinates: coordinates,
-      calculationParameters:
-          adhan.CalculationMethodParameters.muslimWorldLeague()
-            ..methodAdjustments = {for (final p in adhan.Prayer.values) p: 0}
-            ..polarCircleResolution = adhan.PolarCircleResolution.aqrabBalad,
-    );
-    final risen = sun.sunrise.toUtc().add(const Duration(minutes: 15));
+  static DuhaWindow? _duha(adhan.PrayerTimes sun, DateTime shownSunrise) {
+    final risen = sun.sunrise.toUtc().add(_spear);
     final start = risen.isBefore(shownSunrise) ? shownSunrise : risen;
-    final end = sun.dhuhr.toUtc().subtract(const Duration(minutes: 10));
+    final end = sun.dhuhr.toUtc().subtract(_nearNoon);
     return end.isAfter(start) ? (start: start, end: end) : null;
+  }
+
+  /// Begins with the sun itself, and ends no earlier than the time shown for
+  /// the prayer that follows.
+  static List<ForbiddenWindow> _forbidden(
+    adhan.PrayerTimes sun,
+    Map<Prayer, DateTime> shown,
+    DuhaWindow? duha,
+  ) {
+    // On such short days the three would run into each other.
+    if (duha == null) return const [];
+    DateTime later(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
+    final sunrise = sun.sunrise.toUtc();
+    final sunset = sun.maghrib.toUtc();
+    return [
+      (
+        time: ForbiddenTime.sunrise,
+        start: sunrise.isBefore(shown[Prayer.sunrise]!)
+            ? sunrise
+            : shown[Prayer.sunrise]!,
+        end: duha.start,
+      ),
+      (
+        time: ForbiddenTime.noon,
+        start: duha.end,
+        end: later(sun.dhuhr.toUtc(), shown[Prayer.dhuhr]!),
+      ),
+      (
+        time: ForbiddenTime.sunset,
+        start: sunset.subtract(_spear),
+        end: later(sunset, shown[Prayer.maghrib]!),
+      ),
+    ];
   }
 
   static DateTime _toMinute(DateTime t) =>

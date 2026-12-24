@@ -598,5 +598,12 @@
   "noFastingDay": "Bu gün oruç tutulmaz",
   "fastBeforeRamadanHint": "Ramazan’dan bir iki gün önce oruç tutulmaz; o gün oruç tutmayı alışkanlık edinen hariç.",
   "fastEveryDayHint": "Her gün oruç tutmak hoş görülmez. En faziletli oruç gün aşırı tutulandır.",
-  "fastArafahHint": "Hacda olmayanlar için"
+  "fastArafahHint": "Hacda olmayanlar için",
+  "sunset": "Gün batımı",
+  "sunHighest": "Güneş tepedeyken",
+  "afterFajrPrayer": "Sabah namazından sonra",
+  "afterAsrPrayer": "İkindi namazından sonra",
+  "forbiddenTimes": "Kerahat vakitleri",
+  "noVoluntaryUntil": "Saat {time} olana kadar nafile namaz kılınmaz",
+  "forbiddenTimesHint": "Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir."
 }

@@ -655,5 +655,13 @@
   "noFastingDay": "No fasting on this day",
   "fastBeforeRamadanHint": "The last day or two before Ramadan are not fasted, except by someone who usually fasts that day.",
   "fastEveryDayHint": "Fasting every day is discouraged. The best fast is every other day.",
-  "fastArafahHint": "For everyone who is not on Hajj"
+  "fastArafahHint": "For everyone who is not on Hajj",
+  "sunset": "Sunset",
+  "sunHighest": "Sun at its highest",
+  "afterFajrPrayer": "After the Fajr prayer",
+  "afterAsrPrayer": "After the Asr prayer",
+  "forbiddenTimes": "Forbidden prayer times",
+  "noVoluntaryUntil": "No voluntary prayers until {time}",
+  "@noVoluntaryUntil": {"placeholders": {"time": {"type": "String"}}},
+  "forbiddenTimesHint": "This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates."
 }

@@ -606,5 +606,12 @@
   "noFastingDay": "Pas de jeûne ce jour-là",
   "fastBeforeRamadanHint": "On ne jeûne pas le jour ou les deux jours avant Ramadan, sauf si l’on a l’habitude de jeûner ce jour-là.",
   "fastEveryDayHint": "Jeûner tous les jours est déconseillé. Le meilleur jeûne est un jour sur deux.",
-  "fastArafahHint": "Pour ceux qui ne sont pas au Hajj"
+  "fastArafahHint": "Pour ceux qui ne sont pas au Hajj",
+  "sunset": "Coucher du soleil",
+  "sunHighest": "Soleil au zénith",
+  "afterFajrPrayer": "Après la prière du Fajr",
+  "afterAsrPrayer": "Après la prière du Asr",
+  "forbiddenTimes": "Moments où la prière est interdite",
+  "noVoluntaryUntil": "Pas de prière surérogatoire jusqu’à {time}",
+  "forbiddenTimesHint": "Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations."
 }

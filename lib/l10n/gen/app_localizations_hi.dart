@@ -2055,4 +2055,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'उनके लिए जो हज पर नहीं हैं';
+
+  @override
+  String get sunset => 'सूर्यास्त';
+
+  @override
+  String get sunHighest => 'सूरज सबसे ऊपर';
+
+  @override
+  String get afterFajrPrayer => 'फ़ज्र की नमाज़ के बाद';
+
+  @override
+  String get afterAsrPrayer => 'अस्र की नमाज़ के बाद';
+
+  @override
+  String get forbiddenTimes => 'नमाज़ के मना वक़्त';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return '$time तक नफ़्ल नमाज़ नहीं';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'यह नफ़्ल नमाज़ों के बारे में है। ज़्यादातर उलमा के अनुसार छूटी हुई फ़र्ज़ नमाज़ तब भी पढ़ी जाती है। किसी वजह वाली नमाज़ों पर, जैसे तहिय्यतुल मस्जिद, उनकी राय अलग है। सूर्योदय, दोपहर और सूर्यास्त के मिनट अनुमानित हैं।';
 }

@@ -598,5 +598,12 @@
   "noFastingDay": "Neste dia não se jejua",
   "fastBeforeRamadanHint": "Não se jejua um ou dois dias antes do Ramadã, exceto quem costuma jejuar nesse dia.",
   "fastEveryDayHint": "Jejuar todos os dias é desaconselhado. O melhor jejum é dia sim, dia não.",
-  "fastArafahHint": "Para quem não está no Hajj"
+  "fastArafahHint": "Para quem não está no Hajj",
+  "sunset": "Pôr do sol",
+  "sunHighest": "Sol no ponto mais alto",
+  "afterFajrPrayer": "Depois da oração do Fajr",
+  "afterAsrPrayer": "Depois da oração do Asr",
+  "forbiddenTimes": "Horários em que não se ora",
+  "noVoluntaryUntil": "Sem orações voluntárias até {time}",
+  "forbiddenTimesHint": "Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita. Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas."
 }

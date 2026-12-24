@@ -2069,4 +2069,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Para quem não está no Hajj';
+
+  @override
+  String get sunset => 'Pôr do sol';
+
+  @override
+  String get sunHighest => 'Sol no ponto mais alto';
+
+  @override
+  String get afterFajrPrayer => 'Depois da oração do Fajr';
+
+  @override
+  String get afterAsrPrayer => 'Depois da oração do Asr';
+
+  @override
+  String get forbiddenTimes => 'Horários em que não se ora';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Sem orações voluntárias até $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita. Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas.';
 }

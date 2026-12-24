@@ -2058,4 +2058,28 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Bagi yang tidak sedang berhaji';
+
+  @override
+  String get sunset => 'Matahari terbenam';
+
+  @override
+  String get sunHighest => 'Matahari di puncaknya';
+
+  @override
+  String get afterFajrPrayer => 'Setelah salat Subuh';
+
+  @override
+  String get afterAsrPrayer => 'Setelah salat Asar';
+
+  @override
+  String get forbiddenTimes => 'Waktu terlarang untuk salat';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Tidak ada salat sunah sampai $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid. Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan.';
 }

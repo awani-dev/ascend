@@ -2065,4 +2065,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'For everyone who is not on Hajj';
+
+  @override
+  String get sunset => 'Sunset';
+
+  @override
+  String get sunHighest => 'Sun at its highest';
+
+  @override
+  String get afterFajrPrayer => 'After the Fajr prayer';
+
+  @override
+  String get afterAsrPrayer => 'After the Asr prayer';
+
+  @override
+  String get forbiddenTimes => 'Forbidden prayer times';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'No voluntary prayers until $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.';
 }

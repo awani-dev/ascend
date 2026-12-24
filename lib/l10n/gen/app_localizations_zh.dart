@@ -1985,4 +1985,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fastArafahHint => '适用于未在朝觐的人';
+
+  @override
+  String get sunset => '日落';
+
+  @override
+  String get sunHighest => '正午太阳最高时';
+
+  @override
+  String get afterFajrPrayer => '晨礼之后';
+
+  @override
+  String get afterAsrPrayer => '晡礼之后';
+
+  @override
+  String get forbiddenTimes => '禁止礼拜的时间';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return '$time 之前不礼副功拜';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      '这是指副功拜。多数学者认为，延误的主命拜此时仍应礼。对于有缘由的礼拜（如庆贺清真寺拜），学者意见不一。日出、正午和日落的分钟数为估算值。';
 }

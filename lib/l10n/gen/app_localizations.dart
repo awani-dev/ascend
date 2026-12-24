@@ -3710,6 +3710,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For everyone who is not on Hajj'**
   String get fastArafahHint;
+
+  /// No description provided for @sunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get sunset;
+
+  /// No description provided for @sunHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun at its highest'**
+  String get sunHighest;
+
+  /// No description provided for @afterFajrPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'After the Fajr prayer'**
+  String get afterFajrPrayer;
+
+  /// No description provided for @afterAsrPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'After the Asr prayer'**
+  String get afterAsrPrayer;
+
+  /// No description provided for @forbiddenTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Forbidden prayer times'**
+  String get forbiddenTimes;
+
+  /// No description provided for @noVoluntaryUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'No voluntary prayers until {time}'**
+  String noVoluntaryUntil(String time);
+
+  /// No description provided for @forbiddenTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.'**
+  String get forbiddenTimesHint;
 }
 
 class _AppLocalizationsDelegate

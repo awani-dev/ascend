@@ -2046,4 +2046,28 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'যাঁরা হজে নেই তাঁদের জন্য';
+
+  @override
+  String get sunset => 'সূর্যাস্ত';
+
+  @override
+  String get sunHighest => 'সূর্য ঠিক মাথার উপর';
+
+  @override
+  String get afterFajrPrayer => 'ফজরের নামাজের পর';
+
+  @override
+  String get afterAsrPrayer => 'আসরের নামাজের পর';
+
+  @override
+  String get forbiddenTimes => 'নামাজের নিষিদ্ধ সময়';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return '$time পর্যন্ত নফল নামাজ নেই';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'এটি নফল নামাজের জন্য। অধিকাংশ আলেমের মতে দেরি হওয়া ফরজ নামাজ তখনও পড়া হয়। কারণযুক্ত নামাজ, যেমন তাহিয়্যাতুল মসজিদ, নিয়ে তাঁদের মতভেদ আছে। সূর্যোদয়, দুপুর ও সূর্যাস্তের মিনিটগুলো আনুমানিক।';
 }

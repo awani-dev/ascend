@@ -2056,4 +2056,28 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'ان کے لیے جو حج پر نہیں ہیں';
+
+  @override
+  String get sunset => 'غروبِ آفتاب';
+
+  @override
+  String get sunHighest => 'سورج عین سر پر';
+
+  @override
+  String get afterFajrPrayer => 'نمازِ فجر کے بعد';
+
+  @override
+  String get afterAsrPrayer => 'نمازِ عصر کے بعد';
+
+  @override
+  String get forbiddenTimes => 'نماز کے ممنوع اوقات';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return '$time تک نفل نماز نہیں';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'یہ نفل نمازوں کے بارے میں ہے۔ اکثر علماء کے نزدیک رہ جانے والی فرض نماز تب بھی پڑھی جاتی ہے۔ سبب والی نمازوں میں، جیسے تحیۃ المسجد، ان کا اختلاف ہے۔ طلوع، زوال اور غروب کے منٹ اندازاً ہیں۔';
 }

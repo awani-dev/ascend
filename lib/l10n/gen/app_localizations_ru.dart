@@ -2088,4 +2088,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Для тех, кто не совершает хадж';
+
+  @override
+  String get sunset => 'Закат';
+
+  @override
+  String get sunHighest => 'Солнце в зените';
+
+  @override
+  String get afterFajrPrayer => 'После молитвы Фаджр';
+
+  @override
+  String get afterAsrPrayer => 'После молитвы Аср';
+
+  @override
+  String get forbiddenTimes => 'Запретное время для молитвы';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Без добровольных молитв до $time';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Это касается добровольных молитв. По мнению большинства учёных, опоздавшую обязательную молитву совершают и тогда. О молитвах с причиной, например приветствии мечети, мнения расходятся. Минуты на восходе, в полдень и на закате приблизительны.';
 }

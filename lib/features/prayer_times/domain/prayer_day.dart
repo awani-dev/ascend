@@ -9,6 +9,20 @@ typedef PrayerInstant = ({Prayer prayer, DateTime at, CivilDate day});
 
 typedef DuhaWindow = ({DateTime start, DateTime end});
 
+/// The three times in which prayer is forbidden (Muslim 831).
+enum ForbiddenTime {
+  /// From sunrise until the sun is a spear's length up.
+  sunrise,
+
+  /// While the sun stands at its highest.
+  noon,
+
+  /// From the sun being a spear's length above the horizon until it has set.
+  sunset,
+}
+
+typedef ForbiddenWindow = ({ForbiddenTime time, DateTime start, DateTime end});
+
 /// All computed instants (UTC) for one civil day at one place.
 final class PrayerDay {
   const new({
@@ -17,6 +31,7 @@ final class PrayerDay {
     required this.midnight,
     required this.lastThird,
     this.duha,
+    this.forbidden = const [],
   });
 
   final CivilDate date;
@@ -30,6 +45,9 @@ final class PrayerDay {
 
   /// When Duha may be prayed, or null where the day is too short for it.
   final DuhaWindow? duha;
+
+  /// In the order of the day. Empty where the sun does not allow to tell.
+  final List<ForbiddenWindow> forbidden;
 
   DateTime operator [](Prayer prayer) => times[prayer]!;
 

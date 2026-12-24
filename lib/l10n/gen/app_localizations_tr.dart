@@ -2058,4 +2058,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fastArafahHint => 'Hacda olmayanlar için';
+
+  @override
+  String get sunset => 'Gün batımı';
+
+  @override
+  String get sunHighest => 'Güneş tepedeyken';
+
+  @override
+  String get afterFajrPrayer => 'Sabah namazından sonra';
+
+  @override
+  String get afterAsrPrayer => 'İkindi namazından sonra';
+
+  @override
+  String get forbiddenTimes => 'Kerahat vakitleri';
+
+  @override
+  String noVoluntaryUntil(String time) {
+    return 'Saat $time olana kadar nafile namaz kılınmaz';
+  }
+
+  @override
+  String get forbiddenTimesHint =>
+      'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.';
 }

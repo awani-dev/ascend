@@ -598,5 +598,12 @@
   "noFastingDay": "An diesem Tag wird nicht gefastet",
   "fastBeforeRamadanHint": "Ein oder zwei Tage vor Ramadan wird nicht gefastet, außer man fastet an diesem Tag gewöhnlich.",
   "fastEveryDayHint": "Vom täglichen Fasten wird abgeraten. Das beste Fasten ist jeden zweiten Tag.",
-  "fastArafahHint": "Für alle, die nicht auf der Hadsch sind"
+  "fastArafahHint": "Für alle, die nicht auf der Hadsch sind",
+  "sunset": "Sonnenuntergang",
+  "sunHighest": "Höchststand der Sonne",
+  "afterFajrPrayer": "Nach dem Fadschr-Gebet",
+  "afterAsrPrayer": "Nach dem Asr-Gebet",
+  "forbiddenTimes": "Verbotene Gebetszeiten",
+  "noVoluntaryUntil": "Keine freiwilligen Gebete bis {time}",
+  "forbiddenTimesHint": "Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig. Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen."
 }
