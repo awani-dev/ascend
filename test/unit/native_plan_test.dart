@@ -1,4 +1,5 @@
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -44,6 +45,30 @@ void main() {
     ),
     const AppSettings(),
   );
+
+  test('a test alarm is an ordinary alarm with the defaults of new ones', () {
+    const settings = AppSettings(
+      place: algiers,
+      alarmDefaults: AlarmDefaults(
+        soundId: 'soft',
+        snooze: Minutes(4),
+        challenge: DismissChallenge.math,
+        volume: 60,
+        rampSeconds: 5,
+      ),
+    );
+    final test = scheduler.testAlarm(at, settings);
+    expect(test.id, 'test|${at.millisecondsSinceEpoch}');
+    expect(test.atMs, at.millisecondsSinceEpoch);
+    expect(test.title, 'Test alarm');
+    expect(test.body, '18:35');
+    expect(test.soundId, 'soft');
+    expect(test.vibrate, isTrue);
+    expect(test.snoozeMinutes, 4);
+    expect(test.challenge, NativeChallenge.math);
+    expect(test.volume, 60);
+    expect(test.rampSeconds, 5);
+  });
 
   test('only reminders in advance count down, to the time itself', () {
     int? target(ReminderSubject subject) =>

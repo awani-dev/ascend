@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.hardware.GeomagneticField
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
@@ -64,6 +65,18 @@ class AscendNativePlugin :
 
     override fun pendingTriggers(): List<NativePending> = TriggerScheduler(context).pending()
 
+    override fun startAlarmTest(alarm: NativeAlarm) = replaceTest(alarm)
+
+    override fun cancelAlarmTest() = replaceTest(null)
+
+    private fun replaceTest(alarm: NativeAlarm?) {
+        val store = PlanStore(context)
+        store.testAlarm = alarm
+        // A test that rang may have been snoozed.
+        store.snoozes = store.snoozes.filterNot { it.alarm.id.startsWith(TEST_ID) }
+        TriggerScheduler(context).registerAll()
+    }
+
     override fun status(callback: (Result<NativeStatus>) -> Unit) {
         val notifications = context.getSystemService(NotificationManager::class.java)
         callback(
@@ -78,11 +91,35 @@ class AscendNativePlugin :
                         .isIgnoringBatteryOptimizations(context.packageName),
                     systemAlarmsSupported = true,
                     doNotDisturbAllowed = PrayerSilence(context).allowed,
+                    alarmVolumeLow = alarmVolumeLow(),
+                    alarmsSilenced = alarmsSilenced(notifications),
+                    alarmScreenBlocked = Notifications(context).alarmScreenBlocked,
                     manufacturer = Build.MANUFACTURER.lowercase(),
                 ),
             ),
         )
     }
+
+    private fun alarmVolumeLow(): Boolean {
+        val audio = context.getSystemService(AudioManager::class.java)
+        val lowest = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            audio.getStreamMinVolume(AudioManager.STREAM_ALARM)
+        } else {
+            0
+        }
+        return audio.getStreamVolume(AudioManager.STREAM_ALARM) <= lowest
+    }
+
+    private fun alarmsSilenced(notifications: NotificationManager): Boolean =
+        when (notifications.currentInterruptionFilter) {
+            NotificationManager.INTERRUPTION_FILTER_NONE -> true
+            // Only Android 11 and later tell what is let through.
+            NotificationManager.INTERRUPTION_FILTER_PRIORITY ->
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                    notifications.consolidatedNotificationPolicy.priorityCategories and
+                    NotificationManager.Policy.PRIORITY_CATEGORY_ALARMS == 0
+            else -> false
+        }
 
     override fun requestNotificationPermission(callback: (Result<Boolean>) -> Unit) {
         val current = activity
@@ -142,6 +179,21 @@ class AscendNativePlugin :
             NativeSettingsTarget.MANUFACTURER -> manufacturerIntent() ?: details
             NativeSettingsTarget.DO_NOT_DISTURB ->
                 Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+            NativeSettingsTarget.ALARM_VOLUME -> Intent(Settings.ACTION_SOUND_SETTINGS)
+            NativeSettingsTarget.ALARM_SILENCE ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    Intent(Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS)
+                } else {
+                    Intent(Settings.ACTION_SOUND_SETTINGS)
+                }
+            NativeSettingsTarget.ALARM_CHANNEL ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                        .putExtra(Settings.EXTRA_CHANNEL_ID, Notifications.ALARM_CHANNEL)
+                } else {
+                    details
+                }
         }
         if (!launch(wanted)) launch(details)
     }
@@ -302,5 +354,8 @@ class AscendNativePlugin :
 
     private companion object {
         const val REQUEST_CODE = 7341
+
+        /** Dart begins the id of a test with this. */
+        const val TEST_ID = "test|"
     }
 }

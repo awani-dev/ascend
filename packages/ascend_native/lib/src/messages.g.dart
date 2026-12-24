@@ -330,7 +330,10 @@ enum NativeSettingsTarget {
   fullScreenIntent,
   battery,
   manufacturer,
-  doNotDisturb;
+  doNotDisturb,
+  alarmVolume,
+  alarmSilence,
+  alarmChannel;
 }
 
 /// What a short vibration while counting stands for.
@@ -1275,6 +1278,9 @@ class NativeStatus {
     required this.batteryUnrestricted,
     required this.systemAlarmsSupported,
     required this.doNotDisturbAllowed,
+    required this.alarmVolumeLow,
+    required this.alarmsSilenced,
+    required this.alarmScreenBlocked,
     required this.manufacturer,
   });
 
@@ -1293,6 +1299,15 @@ class NativeStatus {
   /// Android: may turn Do Not Disturb on and off. iOS: never.
   bool doNotDisturbAllowed;
 
+  /// Android: the phone's alarm volume is at its lowest. iOS: never known.
+  bool alarmVolumeLow;
+
+  /// Android: Do Not Disturb holds alarms back now. iOS: never known.
+  bool alarmsSilenced;
+
+  /// Android: the channel of alarms is turned off or down. iOS: never.
+  bool alarmScreenBlocked;
+
   String manufacturer;
 
   List<Object?> _toList() {
@@ -1303,6 +1318,9 @@ class NativeStatus {
       batteryUnrestricted,
       systemAlarmsSupported,
       doNotDisturbAllowed,
+      alarmVolumeLow,
+      alarmsSilenced,
+      alarmScreenBlocked,
       manufacturer,
     ];
   }
@@ -1319,7 +1337,10 @@ class NativeStatus {
       batteryUnrestricted: result[3]! as bool,
       systemAlarmsSupported: result[4]! as bool,
       doNotDisturbAllowed: result[5]! as bool,
-      manufacturer: result[6]! as String,
+      alarmVolumeLow: result[6]! as bool,
+      alarmsSilenced: result[7]! as bool,
+      alarmScreenBlocked: result[8]! as bool,
+      manufacturer: result[9]! as String,
     );
   }
 
@@ -1332,7 +1353,7 @@ class NativeStatus {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(notificationsAllowed, other.notificationsAllowed) && _deepEquals(exactAlarmsAllowed, other.exactAlarmsAllowed) && _deepEquals(fullScreenAllowed, other.fullScreenAllowed) && _deepEquals(batteryUnrestricted, other.batteryUnrestricted) && _deepEquals(systemAlarmsSupported, other.systemAlarmsSupported) && _deepEquals(doNotDisturbAllowed, other.doNotDisturbAllowed) && _deepEquals(manufacturer, other.manufacturer);
+    return _deepEquals(notificationsAllowed, other.notificationsAllowed) && _deepEquals(exactAlarmsAllowed, other.exactAlarmsAllowed) && _deepEquals(fullScreenAllowed, other.fullScreenAllowed) && _deepEquals(batteryUnrestricted, other.batteryUnrestricted) && _deepEquals(systemAlarmsSupported, other.systemAlarmsSupported) && _deepEquals(doNotDisturbAllowed, other.doNotDisturbAllowed) && _deepEquals(alarmVolumeLow, other.alarmVolumeLow) && _deepEquals(alarmsSilenced, other.alarmsSilenced) && _deepEquals(alarmScreenBlocked, other.alarmScreenBlocked) && _deepEquals(manufacturer, other.manufacturer);
   }
 
   @override
@@ -1341,7 +1362,7 @@ class NativeStatus {
 
   @override
   String toString() {
-    return 'NativeStatus(notificationsAllowed: $notificationsAllowed, exactAlarmsAllowed: $exactAlarmsAllowed, fullScreenAllowed: $fullScreenAllowed, batteryUnrestricted: $batteryUnrestricted, systemAlarmsSupported: $systemAlarmsSupported, doNotDisturbAllowed: $doNotDisturbAllowed, manufacturer: $manufacturer)';
+    return 'NativeStatus(notificationsAllowed: $notificationsAllowed, exactAlarmsAllowed: $exactAlarmsAllowed, fullScreenAllowed: $fullScreenAllowed, batteryUnrestricted: $batteryUnrestricted, systemAlarmsSupported: $systemAlarmsSupported, doNotDisturbAllowed: $doNotDisturbAllowed, alarmVolumeLow: $alarmVolumeLow, alarmsSilenced: $alarmsSilenced, alarmScreenBlocked: $alarmScreenBlocked, manufacturer: $manufacturer)';
   }
 }
 
@@ -1756,6 +1777,42 @@ class AscendHostApi {
     )
     ;
     return (pigeonVar_replyValue! as List<Object?>).cast<NativePending>();
+  }
+
+  /// Rings [alarm] at its time, beside the plan and in the same way. There is
+  /// one test at a time, and a new plan leaves it alone.
+  Future<void> startAlarmTest(NativeAlarm alarm) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.startAlarmTest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[alarm]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  Future<void> cancelAlarmTest() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<NativeStatus> status() async {

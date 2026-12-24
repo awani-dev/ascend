@@ -576,7 +576,10 @@ enum class NativeSettingsTarget(val raw: Int) {
   FULL_SCREEN_INTENT(3),
   BATTERY(4),
   MANUFACTURER(5),
-  DO_NOT_DISTURB(6);
+  DO_NOT_DISTURB(6),
+  ALARM_VOLUME(7),
+  ALARM_SILENCE(8),
+  ALARM_CHANNEL(9);
 
   companion object {
     private val pigeonValues = values()
@@ -1433,6 +1436,12 @@ data class NativeStatus (
   val systemAlarmsSupported: Boolean,
   /** Android: may turn Do Not Disturb on and off. iOS: never. */
   val doNotDisturbAllowed: Boolean,
+  /** Android: the phone's alarm volume is at its lowest. iOS: never known. */
+  val alarmVolumeLow: Boolean,
+  /** Android: Do Not Disturb holds alarms back now. iOS: never known. */
+  val alarmsSilenced: Boolean,
+  /** Android: the channel of alarms is turned off or down. iOS: never. */
+  val alarmScreenBlocked: Boolean,
   val manufacturer: String
 )
  {
@@ -1444,8 +1453,11 @@ data class NativeStatus (
       val batteryUnrestricted = pigeonVar_list[3] as Boolean
       val systemAlarmsSupported = pigeonVar_list[4] as Boolean
       val doNotDisturbAllowed = pigeonVar_list[5] as Boolean
-      val manufacturer = pigeonVar_list[6] as String
-      return NativeStatus(notificationsAllowed, exactAlarmsAllowed, fullScreenAllowed, batteryUnrestricted, systemAlarmsSupported, doNotDisturbAllowed, manufacturer)
+      val alarmVolumeLow = pigeonVar_list[6] as Boolean
+      val alarmsSilenced = pigeonVar_list[7] as Boolean
+      val alarmScreenBlocked = pigeonVar_list[8] as Boolean
+      val manufacturer = pigeonVar_list[9] as String
+      return NativeStatus(notificationsAllowed, exactAlarmsAllowed, fullScreenAllowed, batteryUnrestricted, systemAlarmsSupported, doNotDisturbAllowed, alarmVolumeLow, alarmsSilenced, alarmScreenBlocked, manufacturer)
     }
   }
   fun toList(): List<Any?> {
@@ -1456,6 +1468,9 @@ data class NativeStatus (
       batteryUnrestricted,
       systemAlarmsSupported,
       doNotDisturbAllowed,
+      alarmVolumeLow,
+      alarmsSilenced,
+      alarmScreenBlocked,
       manufacturer,
     )
   }
@@ -1467,7 +1482,7 @@ data class NativeStatus (
       return true
     }
     val other = other as NativeStatus
-    return MessagesPigeonUtils.deepEquals(this.notificationsAllowed, other.notificationsAllowed) && MessagesPigeonUtils.deepEquals(this.exactAlarmsAllowed, other.exactAlarmsAllowed) && MessagesPigeonUtils.deepEquals(this.fullScreenAllowed, other.fullScreenAllowed) && MessagesPigeonUtils.deepEquals(this.batteryUnrestricted, other.batteryUnrestricted) && MessagesPigeonUtils.deepEquals(this.systemAlarmsSupported, other.systemAlarmsSupported) && MessagesPigeonUtils.deepEquals(this.doNotDisturbAllowed, other.doNotDisturbAllowed) && MessagesPigeonUtils.deepEquals(this.manufacturer, other.manufacturer)
+    return MessagesPigeonUtils.deepEquals(this.notificationsAllowed, other.notificationsAllowed) && MessagesPigeonUtils.deepEquals(this.exactAlarmsAllowed, other.exactAlarmsAllowed) && MessagesPigeonUtils.deepEquals(this.fullScreenAllowed, other.fullScreenAllowed) && MessagesPigeonUtils.deepEquals(this.batteryUnrestricted, other.batteryUnrestricted) && MessagesPigeonUtils.deepEquals(this.systemAlarmsSupported, other.systemAlarmsSupported) && MessagesPigeonUtils.deepEquals(this.doNotDisturbAllowed, other.doNotDisturbAllowed) && MessagesPigeonUtils.deepEquals(this.alarmVolumeLow, other.alarmVolumeLow) && MessagesPigeonUtils.deepEquals(this.alarmsSilenced, other.alarmsSilenced) && MessagesPigeonUtils.deepEquals(this.alarmScreenBlocked, other.alarmScreenBlocked) && MessagesPigeonUtils.deepEquals(this.manufacturer, other.manufacturer)
   }
 
   override fun hashCode(): Int {
@@ -1478,11 +1493,14 @@ data class NativeStatus (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.batteryUnrestricted)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.systemAlarmsSupported)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.doNotDisturbAllowed)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.alarmVolumeLow)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.alarmsSilenced)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.alarmScreenBlocked)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.manufacturer)
     return result
   }
   override fun toString(): String {
-    return "NativeStatus(notificationsAllowed=$notificationsAllowed, exactAlarmsAllowed=$exactAlarmsAllowed, fullScreenAllowed=$fullScreenAllowed, batteryUnrestricted=$batteryUnrestricted, systemAlarmsSupported=$systemAlarmsSupported, doNotDisturbAllowed=$doNotDisturbAllowed, manufacturer=$manufacturer)"
+    return "NativeStatus(notificationsAllowed=$notificationsAllowed, exactAlarmsAllowed=$exactAlarmsAllowed, fullScreenAllowed=$fullScreenAllowed, batteryUnrestricted=$batteryUnrestricted, systemAlarmsSupported=$systemAlarmsSupported, doNotDisturbAllowed=$doNotDisturbAllowed, alarmVolumeLow=$alarmVolumeLow, alarmsSilenced=$alarmsSilenced, alarmScreenBlocked=$alarmScreenBlocked, manufacturer=$manufacturer)"
   }
 }
 
@@ -1865,6 +1883,12 @@ interface AscendHostApi {
   fun backgroundWorkFinished(success: Boolean)
   fun applyPlan(plan: NativePlan)
   fun pendingTriggers(): List<NativePending>
+  /**
+   * Rings [alarm] at its time, beside the plan and in the same way. There is
+   * one test at a time, and a new plan leaves it alone.
+   */
+  fun startAlarmTest(alarm: NativeAlarm)
+  fun cancelAlarmTest()
   fun status(callback: (Result<NativeStatus>) -> Unit)
   fun requestNotificationPermission(callback: (Result<Boolean>) -> Unit)
   /** iOS 26+: asks for AlarmKit access. Android: always true. */
@@ -1969,6 +1993,40 @@ interface AscendHostApi {
           channel.setMessageHandler { _, reply ->
             val wrapped: List<Any?> = try {
               listOf(api.pendingTriggers())
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.startAlarmTest$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val alarmArg = args[0] as NativeAlarm
+            val wrapped: List<Any?> = try {
+              api.startAlarmTest(alarmArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              api.cancelAlarmTest()
+              listOf(null)
             } catch (exception: Throwable) {
               MessagesPigeonUtils.wrapError(exception)
             }

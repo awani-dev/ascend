@@ -1915,4 +1915,47 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get newestFirst => 'Terbaru dulu';
+
+  @override
+  String get testAlarm => 'Uji alarm';
+
+  @override
+  String get testAlarmHint =>
+      'Berbunyi sekali, persis seperti alarm Anda, dengan suara dan pilihan di atas. Alarm Anda tidak berubah. Kunci ponsel untuk melihat layar kunci.';
+
+  @override
+  String get testDelay => 'Berbunyi setelah';
+
+  @override
+  String get startTest => 'Mulai uji';
+
+  @override
+  String get cancelTest => 'Batalkan uji';
+
+  @override
+  String get alarmProblems => 'Yang dapat menghalangi alarm';
+
+  @override
+  String get noAlarmProblems => 'Tidak ditemukan hal yang menghalangi alarm.';
+
+  @override
+  String get alarmVolumeLow => 'Volume alarm paling rendah';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Alarm mungkin tidak terdengar. Naikkan di setelan suara ponsel.';
+
+  @override
+  String get alarmsSilenced => 'Jangan Ganggu menahan alarm';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Alarm tidak bersuara selama mode ini aktif seperti sekarang. Izinkan alarm di setelannya.';
+
+  @override
+  String get alarmScreenBlocked => 'Notifikasi alarm dibatasi';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'Alarm yang berbunyi mungkin tidak muncul di atas layar kunci.';
 }

@@ -557,5 +557,18 @@
   "nameUp": "De A a Z",
   "nameDown": "De Z a A",
   "oldestFirst": "O mais antigo primeiro",
-  "newestFirst": "O mais novo primeiro"
+  "newestFirst": "O mais novo primeiro",
+  "testAlarm": "Testar alarme",
+  "testAlarmHint": "Toca uma vez, tal como os seus alarmes, com o som e as opções acima. Os seus alarmes não mudam. Bloqueie o telefone para ver a tela de bloqueio.",
+  "testDelay": "Toca após",
+  "startTest": "Iniciar teste",
+  "cancelTest": "Cancelar teste",
+  "alarmProblems": "O que pode impedir um alarme",
+  "noAlarmProblems": "Nada encontrado que impeça um alarme.",
+  "alarmVolumeLow": "O volume do alarme está no mínimo",
+  "alarmVolumeLowWhy": "Talvez não ouça um alarme. Aumente-o nas configurações de som do telefone.",
+  "alarmsSilenced": "Não perturbe bloqueia os alarmes",
+  "alarmsSilencedWhy": "Os alarmes ficam em silêncio enquanto estiver ativado assim. Permita-os nas configurações dele.",
+  "alarmScreenBlocked": "As notificações de alarme estão reduzidas",
+  "alarmScreenBlockedWhy": "O alarme pode não aparecer sobre a tela de bloqueio."
 }

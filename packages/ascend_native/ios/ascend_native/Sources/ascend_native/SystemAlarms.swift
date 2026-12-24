@@ -12,6 +12,7 @@ import SwiftUI
 /// silent mode and Focus. Earlier systems use `ReminderCenter`'s alert chain.
 enum SystemAlarms {
     private static let idsKey = "ascend.alarmkit.ids"
+    private static let testKey = "ascend.alarmkit.test"
 
     static var isReady: Bool {
         #if canImport(AlarmKit)
@@ -36,6 +37,35 @@ enum SystemAlarms {
         #if canImport(AlarmKit)
             if #available(iOS 26.0, *) {
                 Task { await schedule(plan) }
+            }
+        #endif
+    }
+
+    /// Its id is kept apart, so a new plan leaves the test alone.
+    static func startTest(_ alarm: NativeAlarm, strings: NativeStrings) {
+        #if canImport(AlarmKit)
+            if #available(iOS 26.0, *) {
+                let id = UUID()
+                UserDefaults.standard.set(id.uuidString, forKey: testKey)
+                Task {
+                    _ = try? await AlarmManager.shared.schedule(
+                        id: id,
+                        configuration: configuration(
+                            for: alarm, at: ReminderCenter.date(alarm.atMs), strings: strings)
+                    )
+                }
+            }
+        #endif
+    }
+
+    static func cancelTest() {
+        #if canImport(AlarmKit)
+            if #available(iOS 26.0, *) {
+                let saved = UserDefaults.standard.string(forKey: testKey)
+                if let id = saved.flatMap(UUID.init(uuidString:)) {
+                    try? AlarmManager.shared.cancel(id: id)
+                }
+                UserDefaults.standard.removeObject(forKey: testKey)
             }
         #endif
     }

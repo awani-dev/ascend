@@ -135,6 +135,16 @@ final class RecordingScheduler implements ReminderScheduler {
     HijriDate? today,
     AppSettings settings,
   ) async => shown.add(reminder);
+
+  /// When the test alarm rings, if there is one.
+  DateTime? testAt;
+
+  @override
+  Future<void> startAlarmTest(DateTime at, AppSettings settings) async =>
+      testAt = at;
+
+  @override
+  Future<void> cancelAlarmTest() async => testAt = null;
 }
 
 final class FakeCities implements CityRepository {
@@ -167,6 +177,13 @@ final class FakeDevice implements DevicePlatform {
 
   /// Whether the phone keeps notifications from showing.
   bool blocked = false;
+  bool fullScreen = false;
+  bool alarmVolumeLow = false;
+  bool alarmsSilenced = false;
+
+  /// What the phone has scheduled.
+  List<PendingTrigger> Function() scheduled = () => const [];
+  final List<SettingsScreen> opened = [];
 
   /// Vibrations asked for, in order.
   final List<(HapticCue, int)> pulses = [];
@@ -175,21 +192,24 @@ final class FakeDevice implements DevicePlatform {
   Future<DeviceStatus> status() async => (
     notifications: !blocked,
     exactAlarms: true,
-    fullScreen: false,
+    fullScreen: fullScreen,
     background: true,
     systemAlarms: false,
     doNotDisturb: false,
+    alarmVolumeLow: alarmVolumeLow,
+    alarmsSilenced: alarmsSilenced,
+    alarmScreenBlocked: false,
     manufacturer: 'google',
   );
 
   @override
-  Future<List<PendingTrigger>> pending() async => const [];
+  Future<List<PendingTrigger>> pending() async => scheduled();
   @override
   Future<bool> requestNotifications() async => true;
   @override
   Future<bool> requestAlarms() async => true;
   @override
-  Future<void> openSettings(SettingsScreen screen) async {}
+  Future<void> openSettings(SettingsScreen screen) async => opened.add(screen);
   @override
   Future<void> previewSound(
     String soundId, {
@@ -319,6 +339,10 @@ final class TestApp {
        store = MemorySettings(settings),
        initial = settings {
     SkyAir.detail = 0.15;
+    device.scheduled = () => [
+      if (scheduler.testAt case final at?)
+        (id: 'test|1', at: at, kind: PendingKind.alarm),
+    ];
     final db = openInMemoryUserDatabase();
     services = AppServices(
       clock: clock,

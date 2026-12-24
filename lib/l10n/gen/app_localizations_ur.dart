@@ -1914,4 +1914,47 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get newestFirst => 'نیا پہلے';
+
+  @override
+  String get testAlarm => 'الارم کی جانچ';
+
+  @override
+  String get testAlarmHint =>
+      'اوپر کی آواز اور اختیارات کے ساتھ، آپ کے الارم کی طرح ایک بار بجتا ہے۔ آپ کے الارم جوں کے توں رہتے ہیں۔ لاک اسکرین دیکھنے کے لیے فون لاک کریں۔';
+
+  @override
+  String get testDelay => 'کتنی دیر بعد بجے';
+
+  @override
+  String get startTest => 'جانچ شروع کریں';
+
+  @override
+  String get cancelTest => 'جانچ منسوخ کریں';
+
+  @override
+  String get alarmProblems => 'الارم کو کیا روک سکتا ہے';
+
+  @override
+  String get noAlarmProblems => 'الارم کو روکنے والی کوئی چیز نہیں ملی۔';
+
+  @override
+  String get alarmVolumeLow => 'الارم کی آواز سب سے کم ہے';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'ہو سکتا ہے الارم سنائی نہ دے۔ فون کی آواز کی ترتیبات میں اسے بڑھائیں۔';
+
+  @override
+  String get alarmsSilenced => 'ڈسٹرب نہ کریں الارم روک رہا ہے';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'جب تک یہ اس طرح آن ہے، الارم خاموش رہیں گے۔ اس کی ترتیبات میں الارم کی اجازت دیں۔';
+
+  @override
+  String get alarmScreenBlocked => 'الارم کی اطلاعات محدود ہیں';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'بجتا الارم شاید لاک اسکرین پر نظر نہ آئے۔';
 }

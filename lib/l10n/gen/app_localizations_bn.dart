@@ -1905,4 +1905,47 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get newestFirst => 'নতুনটি আগে';
+
+  @override
+  String get testAlarm => 'অ্যালার্ম পরীক্ষা';
+
+  @override
+  String get testAlarmHint =>
+      'উপরের শব্দ ও পছন্দ দিয়ে, আপনার অ্যালার্মের মতোই একবার বাজে। আপনার অ্যালার্ম যেমন আছে তেমনই থাকে। লক স্ক্রিন দেখতে ফোন লক করুন।';
+
+  @override
+  String get testDelay => 'কতক্ষণ পরে বাজবে';
+
+  @override
+  String get startTest => 'পরীক্ষা শুরু করুন';
+
+  @override
+  String get cancelTest => 'পরীক্ষা বাতিল করুন';
+
+  @override
+  String get alarmProblems => 'যা অ্যালার্ম আটকাতে পারে';
+
+  @override
+  String get noAlarmProblems => 'অ্যালার্ম আটকানোর মতো কিছু পাওয়া যায়নি।';
+
+  @override
+  String get alarmVolumeLow => 'অ্যালার্মের শব্দ সর্বনিম্নে আছে';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'অ্যালার্ম শুনতে না-ও পেতে পারেন। ফোনের শব্দ সেটিংসে বাড়ান।';
+
+  @override
+  String get alarmsSilenced => 'বিরক্ত করবেন না অ্যালার্ম আটকাচ্ছে';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'এভাবে চালু থাকলে অ্যালার্ম নীরব থাকে। এর সেটিংসে অ্যালার্মের অনুমতি দিন।';
+
+  @override
+  String get alarmScreenBlocked => 'অ্যালার্মের বিজ্ঞপ্তি সীমিত';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'বাজতে থাকা অ্যালার্ম লক স্ক্রিনে না-ও দেখা যেতে পারে।';
 }

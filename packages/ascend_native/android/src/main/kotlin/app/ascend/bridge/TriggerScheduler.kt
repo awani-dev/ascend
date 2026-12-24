@@ -31,7 +31,9 @@ class TriggerScheduler(private val context: Context) {
     }
 
     fun pending(now: Long = System.currentTimeMillis()): List<NativePending> {
-        val plan = store.load() ?: return emptyList()
+        val test = store.testAlarm?.takeIf { it.atMs > now }
+            ?.let { NativePending(it.id, it.atMs, NativeTriggerKind.ALARM) }
+        val plan = store.load() ?: return listOfNotNull(test)
         val reminders = plan.reminders.asSequence().filter { it.atMs > now }.take(MAX_REMINDERS)
             .map { NativePending(it.id, it.atMs, NativeTriggerKind.REMINDER) }
         val alarms = plan.alarms.asSequence().filter { it.atMs > now }.take(MAX_ALARMS)
@@ -49,7 +51,7 @@ class TriggerScheduler(private val context: Context) {
                 )
             }
             .filter { it.atMs > now }
-        return (reminders + alarms + snoozes + refresh + silences).sortedBy { it.atMs }.toList()
+        return (reminders + alarms + listOfNotNull(test) + snoozes + refresh + silences).sortedBy { it.atMs }.toList()
     }
 
     private fun register(trigger: NativePending) {

@@ -557,5 +557,18 @@
   "nameUp": "A bis Z",
   "nameDown": "Z bis A",
   "oldestFirst": "Ältester zuerst",
-  "newestFirst": "Neuester zuerst"
+  "newestFirst": "Neuester zuerst",
+  "testAlarm": "Wecker testen",
+  "testAlarmHint": "Klingelt einmal, genau wie deine Wecker, mit dem Ton und den Einstellungen oben. Deine Wecker bleiben, wie sie sind. Sperre das Handy, um den Sperrbildschirm zu sehen.",
+  "testDelay": "Klingelt nach",
+  "startTest": "Test starten",
+  "cancelTest": "Test abbrechen",
+  "alarmProblems": "Was einen Wecker verhindern kann",
+  "noAlarmProblems": "Nichts gefunden, was einen Wecker verhindert.",
+  "alarmVolumeLow": "Weckerlautstärke ist ganz unten",
+  "alarmVolumeLowWhy": "Du hörst einen Wecker vielleicht nicht. Erhöhe sie in den Toneinstellungen des Handys.",
+  "alarmsSilenced": "„Nicht stören“ hält Wecker zurück",
+  "alarmsSilencedWhy": "Wecker bleiben stumm, solange es so eingeschaltet ist. Erlaube Wecker in den Einstellungen dazu.",
+  "alarmScreenBlocked": "Wecker-Benachrichtigungen sind eingeschränkt",
+  "alarmScreenBlockedWhy": "Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm."
 }

@@ -30,6 +30,12 @@ class Notifications(private val context: Context) {
                     PackageManager.PERMISSION_GRANTED
                 )
 
+    /** Whether the user turned the alarm channel off or down, so that a ringing alarm cannot open. */
+    val alarmScreenBlocked: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            manager.getNotificationChannel(ALARM_CHANNEL)
+                ?.let { it.importance < NotificationManager.IMPORTANCE_HIGH } == true
+
     /** The app's own card. Expanded, long texts wrap. */
     private fun NotificationCompat.Builder.setMessage(
         title: String,
@@ -157,7 +163,7 @@ class Notifications(private val context: Context) {
 
     fun alarm(alarm: NativeAlarm, snoozeCount: Int): Notification {
         val channel = channel(
-            "alarms_v$VERSION",
+            ALARM_CHANNEL,
             strings?.channelAlarms ?: "Alarms",
             NotificationManager.IMPORTANCE_HIGH,
         )
@@ -319,6 +325,7 @@ class Notifications(private val context: Context) {
         /** Raise when a channel's fixed properties change. */
         private const val VERSION = 1
         private const val REMINDER_VERSION = 2
+        const val ALARM_CHANNEL = "alarms_v$VERSION"
         const val PERSISTENT_ID = 1001
         const val RING_ID = 1002
         private const val REMINDER_ID = 1003

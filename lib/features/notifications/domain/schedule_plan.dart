@@ -441,6 +441,12 @@ abstract interface class ReminderScheduler {
     HijriDate? today,
     AppSettings settings,
   );
+
+  /// Rings once at [at], like the user's own alarms and with the defaults of
+  /// new ones. The plan and the saved alarms know nothing about it. It takes
+  /// the place of an earlier test.
+  Future<void> startAlarmTest(DateTime at, AppSettings settings);
+  Future<void> cancelAlarmTest();
 }
 
 /// Outcome of a re-plan, kept for the diagnostics screen.

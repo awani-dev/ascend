@@ -557,5 +557,18 @@
   "nameUp": "A’dan Z’ye",
   "nameDown": "Z’den A’ya",
   "oldestFirst": "Önce en eski",
-  "newestFirst": "Önce en yeni"
+  "newestFirst": "Önce en yeni",
+  "testAlarm": "Alarmı dene",
+  "testAlarmHint": "Yukarıdaki ses ve seçeneklerle, tıpkı alarmların gibi bir kez çalar. Kendi alarmların değişmez. Kilit ekranını görmek için telefonu kilitle.",
+  "testDelay": "Çalma süresi",
+  "startTest": "Denemeyi başlat",
+  "cancelTest": "Denemeyi iptal et",
+  "alarmProblems": "Alarmı engelleyebilecekler",
+  "noAlarmProblems": "Alarmı engelleyecek bir şey bulunamadı.",
+  "alarmVolumeLow": "Alarm sesi en düşükte",
+  "alarmVolumeLowWhy": "Alarmı duymayabilirsin. Telefonun ses ayarlarından yükselt.",
+  "alarmsSilenced": "Rahatsız Etmeyin alarmları engelliyor",
+  "alarmsSilencedWhy": "Bu şekilde açıkken alarmlar sessiz kalır. Ayarlarında alarmlara izin ver.",
+  "alarmScreenBlocked": "Alarm bildirimleri kısıtlanmış",
+  "alarmScreenBlockedWhy": "Çalan alarm kilit ekranında görünmeyebilir."
 }

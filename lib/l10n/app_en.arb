@@ -609,5 +609,18 @@
   "nameUp": "A to Z",
   "nameDown": "Z to A",
   "oldestFirst": "Oldest first",
-  "newestFirst": "Newest first"
+  "newestFirst": "Newest first",
+  "testAlarm": "Test alarm",
+  "testAlarmHint": "Rings once, just like your alarms, with the sound and choices above. Your own alarms stay as they are. Lock the phone to see the lock screen.",
+  "testDelay": "Rings after",
+  "startTest": "Start test",
+  "cancelTest": "Cancel test",
+  "alarmProblems": "What could stop an alarm",
+  "noAlarmProblems": "Nothing found that would stop an alarm.",
+  "alarmVolumeLow": "Alarm volume is at its lowest",
+  "alarmVolumeLowWhy": "You may not hear an alarm. Raise it in the phone’s sound settings.",
+  "alarmsSilenced": "Do Not Disturb holds alarms back",
+  "alarmsSilencedWhy": "Alarms stay silent while it is on like this. Allow alarms in its settings.",
+  "alarmScreenBlocked": "Alarm notifications are turned down",
+  "alarmScreenBlockedWhy": "A ringing alarm may not appear over the lock screen."
 }

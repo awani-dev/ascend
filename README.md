@@ -174,6 +174,9 @@ On both platforms:
 - [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a usual day, the suhoor reminder arrives before Fajr.
 - [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
+- [ ] Settings, Alarms, Test alarm: start one, lock the phone, and check the sound, vibration and lock screen. Snooze it, then cancel it.
+- [ ] iOS: the same, with and without permission for system alarms.
+- [ ] Android: turn the alarm volume all the way down, or Do Not Disturb on without alarms. The Alarms settings name it, and the button opens the right page.
 - [ ] Android: hold a widget and choose its settings. The widget page of the app opens on that widget, and a change shows on the home screen.
 - [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
 - [ ] Watch the sky on home at different times of day. The clouds drift smoothly, words stay easy to read, and scrolling does not stutter.

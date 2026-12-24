@@ -1938,4 +1938,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get newestFirst => 'La plus récente d’abord';
+
+  @override
+  String get testAlarm => 'Tester l’alarme';
+
+  @override
+  String get testAlarmHint =>
+      'Sonne une fois, exactement comme vos alarmes, avec le son et les choix ci-dessus. Vos alarmes ne changent pas. Verrouillez le téléphone pour voir l’écran verrouillé.';
+
+  @override
+  String get testDelay => 'Sonne après';
+
+  @override
+  String get startTest => 'Lancer le test';
+
+  @override
+  String get cancelTest => 'Annuler le test';
+
+  @override
+  String get alarmProblems => 'Ce qui peut bloquer une alarme';
+
+  @override
+  String get noAlarmProblems => 'Rien ne semble pouvoir bloquer une alarme.';
+
+  @override
+  String get alarmVolumeLow => 'Le volume des alarmes est au minimum';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Vous risquez de ne pas entendre une alarme. Augmentez-le dans les réglages du son.';
+
+  @override
+  String get alarmsSilenced => 'Ne pas déranger bloque les alarmes';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Les alarmes restent muettes tant qu’il est activé ainsi. Autorisez-les dans ses réglages.';
+
+  @override
+  String get alarmScreenBlocked => 'Les notifications d’alarme sont réduites';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'L’alarme risque de ne pas s’afficher sur l’écran verrouillé.';
 }

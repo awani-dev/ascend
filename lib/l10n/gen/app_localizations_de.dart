@@ -1928,4 +1928,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get newestFirst => 'Neuester zuerst';
+
+  @override
+  String get testAlarm => 'Wecker testen';
+
+  @override
+  String get testAlarmHint =>
+      'Klingelt einmal, genau wie deine Wecker, mit dem Ton und den Einstellungen oben. Deine Wecker bleiben, wie sie sind. Sperre das Handy, um den Sperrbildschirm zu sehen.';
+
+  @override
+  String get testDelay => 'Klingelt nach';
+
+  @override
+  String get startTest => 'Test starten';
+
+  @override
+  String get cancelTest => 'Test abbrechen';
+
+  @override
+  String get alarmProblems => 'Was einen Wecker verhindern kann';
+
+  @override
+  String get noAlarmProblems => 'Nichts gefunden, was einen Wecker verhindert.';
+
+  @override
+  String get alarmVolumeLow => 'Weckerlautstärke ist ganz unten';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Du hörst einen Wecker vielleicht nicht. Erhöhe sie in den Toneinstellungen des Handys.';
+
+  @override
+  String get alarmsSilenced => '„Nicht stören“ hält Wecker zurück';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Wecker bleiben stumm, solange es so eingeschaltet ist. Erlaube Wecker in den Einstellungen dazu.';
+
+  @override
+  String get alarmScreenBlocked =>
+      'Wecker-Benachrichtigungen sind eingeschränkt';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm.';
 }

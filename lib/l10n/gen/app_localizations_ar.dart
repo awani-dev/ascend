@@ -1944,4 +1944,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get newestFirst => 'الأحدث أولًا';
+
+  @override
+  String get testAlarm => 'تجربة المنبّه';
+
+  @override
+  String get testAlarmHint =>
+      'يرنّ مرة واحدة مثل منبّهاتك تمامًا، بالصوت والخيارات أعلاه. وتبقى منبّهاتك كما هي. اقفل الهاتف لترى شاشة القفل.';
+
+  @override
+  String get testDelay => 'يرنّ بعد';
+
+  @override
+  String get startTest => 'بدء التجربة';
+
+  @override
+  String get cancelTest => 'إلغاء التجربة';
+
+  @override
+  String get alarmProblems => 'ما قد يمنع المنبّه';
+
+  @override
+  String get noAlarmProblems => 'لم نجد ما قد يمنع المنبّه.';
+
+  @override
+  String get alarmVolumeLow => 'مستوى صوت المنبّه في أدنى حدّ';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'قد لا تسمع المنبّه. ارفعه من إعدادات الصوت في الهاتف.';
+
+  @override
+  String get alarmsSilenced => 'وضع عدم الإزعاج يمنع المنبّهات';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'تبقى المنبّهات صامتة ما دام مفعّلًا هكذا. اسمح بالمنبّهات في إعداداته.';
+
+  @override
+  String get alarmScreenBlocked => 'إشعارات المنبّهات مخفّضة';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'قد لا يظهر المنبّه فوق شاشة القفل عند الرنين.';
 }

@@ -110,7 +110,10 @@ enum AlarmDirection {
 
 enum DismissChallenge { none, shake, math }
 
-extension type const AlarmId(String value);
+extension type const AlarmId(String value) {
+  /// The alarm that is only a test. It is never saved.
+  static const test = AlarmId('test');
+}
 
 final class PrayerAlarm {
   const new({

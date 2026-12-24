@@ -1,6 +1,8 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/presentation/alarm_test.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
@@ -67,6 +69,10 @@ class AlarmDefaultsView extends ConsumerWidget {
           defaultValue: const AlarmDefaults().rampSeconds.toDouble(),
           onChanged: (v) => set(defaults.copyWith(rampSeconds: v.round())),
         ),
+        SettingsHeading(l10n.testAlarm),
+        const AlarmTest(),
+        SettingsHeading(l10n.alarmProblems),
+        const PermissionList(onlyProblems: true),
       ],
     );
   }

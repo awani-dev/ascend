@@ -1914,4 +1914,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get newestFirst => 'सबसे नया पहले';
+
+  @override
+  String get testAlarm => 'अलार्म जाँचें';
+
+  @override
+  String get testAlarmHint =>
+      'ऊपर की ध्वनि और विकल्पों के साथ, आपके अलार्म की तरह ही एक बार बजता है। आपके अलार्म वैसे ही रहते हैं। लॉक स्क्रीन देखने के लिए फ़ोन लॉक करें।';
+
+  @override
+  String get testDelay => 'कितनी देर बाद बजे';
+
+  @override
+  String get startTest => 'जाँच शुरू करें';
+
+  @override
+  String get cancelTest => 'जाँच रद्द करें';
+
+  @override
+  String get alarmProblems => 'अलार्म को क्या रोक सकता है';
+
+  @override
+  String get noAlarmProblems => 'अलार्म को रोकने वाली कोई चीज़ नहीं मिली।';
+
+  @override
+  String get alarmVolumeLow => 'अलार्म की आवाज़ सबसे कम है';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'हो सकता है अलार्म सुनाई न दे। इसे फ़ोन की ध्वनि सेटिंग में बढ़ाएँ।';
+
+  @override
+  String get alarmsSilenced => 'परेशान न करें अलार्म रोक रहा है';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'जब तक यह ऐसे चालू है, अलार्म चुप रहेंगे। इसकी सेटिंग में अलार्म की अनुमति दें।';
+
+  @override
+  String get alarmScreenBlocked => 'अलार्म की सूचनाएँ सीमित हैं';
+
+  @override
+  String get alarmScreenBlockedWhy => 'बजता अलार्म शायद लॉक स्क्रीन पर न दिखे।';
 }

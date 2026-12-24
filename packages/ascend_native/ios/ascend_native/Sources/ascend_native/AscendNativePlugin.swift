@@ -7,6 +7,7 @@ import WidgetKit
 
 public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     private var preview: AVAudioPlayer?
+    private var strings: NativeStrings?
     private lazy var haptics = Haptics()
 
     public static func register(with registrar: FlutterPluginRegistrar) {
@@ -26,6 +27,7 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     }
 
     func applyPlan(plan: NativePlan) throws {
+        strings = plan.strings
         let systemAlarms = SystemAlarms.isReady
         ReminderCenter.shared.apply(plan, includeAlarms: !systemAlarms)
         if systemAlarms { SystemAlarms.apply(plan) }
@@ -33,6 +35,23 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         WidgetCenter.shared.reloadAllTimelines()
         PrayerActivityController.sync(plan)
         PendingRecord.save(plan)
+    }
+
+    func startAlarmTest(alarm: NativeAlarm) throws {
+        SystemAlarms.cancelTest()
+        if SystemAlarms.isReady, let strings {
+            ReminderCenter.shared.replaceTest(with: nil)
+            SystemAlarms.startTest(alarm, strings: strings)
+        } else {
+            ReminderCenter.shared.replaceTest(with: alarm)
+        }
+        PendingRecord.saveTest(alarm)
+    }
+
+    func cancelAlarmTest() throws {
+        SystemAlarms.cancelTest()
+        ReminderCenter.shared.replaceTest(with: nil)
+        PendingRecord.saveTest(nil)
     }
 
     func pendingTriggers() throws -> [NativePending] {
@@ -52,6 +71,9 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
                                 UIApplication.shared.backgroundRefreshStatus == .available,
                             systemAlarmsSupported: SystemAlarms.isReady,
                             doNotDisturbAllowed: false,
+                            alarmVolumeLow: false,
+                            alarmsSilenced: false,
+                            alarmScreenBlocked: false,
                             manufacturer: "apple"
                         )))
             }
@@ -165,6 +187,13 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
 /// The scheduled window as shown on the diagnostics screen.
 private enum PendingRecord {
     private static let key = "ascend.pending"
+    private static let testKey = "ascend.pending.test"
+
+    /// Written beside the plan, which never knows about it.
+    static func saveTest(_ alarm: NativeAlarm?) {
+        let row = alarm.map { ["a", $0.id, String($0.atMs)] }
+        UserDefaults.standard.set(row, forKey: testKey)
+    }
 
     static func save(_ plan: NativePlan) {
         let rows =
@@ -175,7 +204,8 @@ private enum PendingRecord {
 
     static func load() -> [NativePending] {
         let now = Int64(Date().timeIntervalSince1970 * 1000)
-        let rows = UserDefaults.standard.array(forKey: key) as? [[String]] ?? []
+        var rows = UserDefaults.standard.array(forKey: key) as? [[String]] ?? []
+        if let test = UserDefaults.standard.stringArray(forKey: testKey) { rows.append(test) }
         return
             rows
             .compactMap { row -> NativePending? in

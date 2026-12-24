@@ -565,5 +565,18 @@
   "nameUp": "De A à Z",
   "nameDown": "De Z à A",
   "oldestFirst": "La plus ancienne d’abord",
-  "newestFirst": "La plus récente d’abord"
+  "newestFirst": "La plus récente d’abord",
+  "testAlarm": "Tester l’alarme",
+  "testAlarmHint": "Sonne une fois, exactement comme vos alarmes, avec le son et les choix ci-dessus. Vos alarmes ne changent pas. Verrouillez le téléphone pour voir l’écran verrouillé.",
+  "testDelay": "Sonne après",
+  "startTest": "Lancer le test",
+  "cancelTest": "Annuler le test",
+  "alarmProblems": "Ce qui peut bloquer une alarme",
+  "noAlarmProblems": "Rien ne semble pouvoir bloquer une alarme.",
+  "alarmVolumeLow": "Le volume des alarmes est au minimum",
+  "alarmVolumeLowWhy": "Vous risquez de ne pas entendre une alarme. Augmentez-le dans les réglages du son.",
+  "alarmsSilenced": "Ne pas déranger bloque les alarmes",
+  "alarmsSilencedWhy": "Les alarmes restent muettes tant qu’il est activé ainsi. Autorisez-les dans ses réglages.",
+  "alarmScreenBlocked": "Les notifications d’alarme sont réduites",
+  "alarmScreenBlockedWhy": "L’alarme risque de ne pas s’afficher sur l’écran verrouillé."
 }

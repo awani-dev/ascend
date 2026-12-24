@@ -24,6 +24,9 @@ enum NativeSettingsTarget {
   battery,
   manufacturer,
   doNotDisturb,
+  alarmVolume,
+  alarmSilence,
+  alarmChannel,
 }
 
 /// What a short vibration while counting stands for.
@@ -313,6 +316,9 @@ class NativeStatus {
     required this.batteryUnrestricted,
     required this.systemAlarmsSupported,
     required this.doNotDisturbAllowed,
+    required this.alarmVolumeLow,
+    required this.alarmsSilenced,
+    required this.alarmScreenBlocked,
     required this.manufacturer,
   });
   bool notificationsAllowed;
@@ -327,6 +333,15 @@ class NativeStatus {
 
   /// Android: may turn Do Not Disturb on and off. iOS: never.
   bool doNotDisturbAllowed;
+
+  /// Android: the phone's alarm volume is at its lowest. iOS: never known.
+  bool alarmVolumeLow;
+
+  /// Android: Do Not Disturb holds alarms back now. iOS: never known.
+  bool alarmsSilenced;
+
+  /// Android: the channel of alarms is turned off or down. iOS: never.
+  bool alarmScreenBlocked;
   String manufacturer;
 }
 
@@ -379,6 +394,11 @@ abstract class AscendHostApi {
 
   void applyPlan(NativePlan plan);
   List<NativePending> pendingTriggers();
+
+  /// Rings [alarm] at its time, beside the plan and in the same way. There is
+  /// one test at a time, and a new plan leaves it alone.
+  void startAlarmTest(NativeAlarm alarm);
+  void cancelAlarmTest();
 
   @asyncCallback
   NativeStatus status();

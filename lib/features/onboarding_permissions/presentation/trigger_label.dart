@@ -21,6 +21,7 @@ String triggerLabel(
   }
   final parts = trigger.id.split('|');
   if (trigger.kind != PendingKind.reminder) {
+    if (parts.first == AlarmId.test.value) return l10n.testAlarm;
     final alarm = alarms.where((a) => a.id.value == parts.first).firstOrNull;
     if (alarm == null) return l10n.navAlarms;
     return alarm.label.isEmpty ? format.alarmRule(alarm) : alarm.label;

@@ -1926,4 +1926,47 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get newestFirst => 'O mais novo primeiro';
+
+  @override
+  String get testAlarm => 'Testar alarme';
+
+  @override
+  String get testAlarmHint =>
+      'Toca uma vez, tal como os seus alarmes, com o som e as opções acima. Os seus alarmes não mudam. Bloqueie o telefone para ver a tela de bloqueio.';
+
+  @override
+  String get testDelay => 'Toca após';
+
+  @override
+  String get startTest => 'Iniciar teste';
+
+  @override
+  String get cancelTest => 'Cancelar teste';
+
+  @override
+  String get alarmProblems => 'O que pode impedir um alarme';
+
+  @override
+  String get noAlarmProblems => 'Nada encontrado que impeça um alarme.';
+
+  @override
+  String get alarmVolumeLow => 'O volume do alarme está no mínimo';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Talvez não ouça um alarme. Aumente-o nas configurações de som do telefone.';
+
+  @override
+  String get alarmsSilenced => 'Não perturbe bloqueia os alarmes';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Os alarmes ficam em silêncio enquanto estiver ativado assim. Permita-os nas configurações dele.';
+
+  @override
+  String get alarmScreenBlocked => 'As notificações de alarme estão reduzidas';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'O alarme pode não aparecer sobre a tela de bloqueio.';
 }

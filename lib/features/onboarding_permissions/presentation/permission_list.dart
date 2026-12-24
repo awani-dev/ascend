@@ -11,10 +11,17 @@ final deviceStatusProvider = FutureProvider.autoDispose<DeviceStatus>(
 
 /// Every permission, why it matters, and a button that fixes it.
 class PermissionList extends ConsumerStatefulWidget {
-  const new({this.onlyDoNotDisturb = false, super.key});
+  const new({
+    this.onlyDoNotDisturb = false,
+    this.onlyProblems = false,
+    super.key,
+  });
 
   /// Shows just the access that prayer Do Not Disturb needs.
   final bool onlyDoNotDisturb;
+
+  /// Leaves out what is fine already.
+  final bool onlyProblems;
 
   @override
   ConsumerState<PermissionList> createState() => _PermissionListState();
@@ -74,70 +81,115 @@ class _PermissionListState extends ConsumerState<PermissionList> {
       onFix: () => open(SettingsScreen.doNotDisturb),
     );
     if (widget.onlyDoNotDisturb) return doNotDisturb;
-    return Column(
-      children: [
+    final tiles = [
+      _PermissionTile(
+        title: l10n.permissionNotifications,
+        reason: l10n.permissionNotificationsWhy,
+        granted: status.notifications,
+        onFix: () async {
+          if (!await device.requestNotifications()) {
+            await open(SettingsScreen.notifications);
+          }
+          _refresh();
+        },
+      ),
+      if (device.isAndroid) ...[
         _PermissionTile(
-          title: l10n.permissionNotifications,
-          reason: l10n.permissionNotificationsWhy,
-          granted: status.notifications,
+          title: l10n.permissionExact,
+          reason: l10n.permissionExactWhy,
+          granted: status.exactAlarms,
+          onFix: () => open(SettingsScreen.exactAlarms),
+        ),
+        _PermissionTile(
+          title: l10n.permissionFullScreen,
+          reason: l10n.permissionFullScreenWhy,
+          granted: status.fullScreen,
+          onFix: () => open(SettingsScreen.fullScreen),
+        ),
+        _PermissionTile(
+          title: l10n.battery,
+          reason: l10n.batteryWhy,
+          granted: status.background,
+          onFix: () => open(SettingsScreen.battery),
+        ),
+        // Only asked for once it is needed.
+        if (usesDnd && !widget.onlyProblems) doNotDisturb,
+        // These are the phone's own, and named only while they are in the way.
+        for (final (isWrong, title, reason, screen) in [
+          (
+            status.alarmVolumeLow,
+            l10n.alarmVolumeLow,
+            l10n.alarmVolumeLowWhy,
+            SettingsScreen.alarmVolume,
+          ),
+          (
+            status.alarmsSilenced,
+            l10n.alarmsSilenced,
+            l10n.alarmsSilencedWhy,
+            SettingsScreen.alarmSilence,
+          ),
+          (
+            status.alarmScreenBlocked,
+            l10n.alarmScreenBlocked,
+            l10n.alarmScreenBlockedWhy,
+            SettingsScreen.alarmChannel,
+          ),
+        ])
+          if (isWrong)
+            _PermissionTile(
+              title: title,
+              reason: reason,
+              granted: false,
+              action: l10n.open,
+              onFix: () => open(screen),
+            ),
+      ] else ...[
+        _PermissionTile(
+          title: l10n.permissionSystemAlarms,
+          reason: l10n.permissionSystemAlarmsWhy,
+          granted: status.systemAlarms,
           onFix: () async {
-            if (!await device.requestNotifications()) {
-              await open(SettingsScreen.notifications);
-            }
+            if (!await device.requestAlarms()) await open(SettingsScreen.app);
             _refresh();
           },
         ),
-        if (device.isAndroid) ...[
-          _PermissionTile(
-            title: l10n.permissionExact,
-            reason: l10n.permissionExactWhy,
-            granted: status.exactAlarms,
-            onFix: () => open(SettingsScreen.exactAlarms),
-          ),
-          _PermissionTile(
-            title: l10n.permissionFullScreen,
-            reason: l10n.permissionFullScreenWhy,
-            granted: status.fullScreen,
-            onFix: () => open(SettingsScreen.fullScreen),
-          ),
-          _PermissionTile(
-            title: l10n.battery,
-            reason: l10n.batteryWhy,
-            granted: status.background,
-            onFix: () => open(SettingsScreen.battery),
-          ),
-          // Only asked for once it is needed.
-          if (usesDnd) doNotDisturb,
-          if (_aggressive.contains(maker))
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.phone_android_outlined),
-              title: Text(
-                l10n.makerSettings(maker[0].toUpperCase() + maker.substring(1)),
-              ),
-              subtitle: Text(l10n.makerSettingsWhy),
-              trailing: TextButton(
-                onPressed: () => unawaited(open(SettingsScreen.manufacturer)),
-                child: Text(l10n.open),
-              ),
+        _PermissionTile(
+          title: l10n.backgroundRefresh,
+          reason: l10n.backgroundRefreshWhy,
+          granted: status.background,
+          onFix: () => open(SettingsScreen.app),
+        ),
+      ],
+    ];
+    final shown = widget.onlyProblems
+        ? tiles.where((tile) => !tile.granted)
+        : tiles;
+    return Column(
+      children: [
+        if (shown.isEmpty)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              Icons.check_circle_outlined,
+              color: Theme.of(context).colorScheme.primary,
             ),
-        ] else ...[
-          _PermissionTile(
-            title: l10n.permissionSystemAlarms,
-            reason: l10n.permissionSystemAlarmsWhy,
-            granted: status.systemAlarms,
-            onFix: () async {
-              if (!await device.requestAlarms()) await open(SettingsScreen.app);
-              _refresh();
-            },
+            title: Text(l10n.noAlarmProblems),
           ),
-          _PermissionTile(
-            title: l10n.backgroundRefresh,
-            reason: l10n.backgroundRefreshWhy,
-            granted: status.background,
-            onFix: () => open(SettingsScreen.app),
+        ...shown,
+        // Whether the phone lets the app start by itself cannot be read.
+        if (device.isAndroid && _aggressive.contains(maker))
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.phone_android_outlined),
+            title: Text(
+              l10n.makerSettings(maker[0].toUpperCase() + maker.substring(1)),
+            ),
+            subtitle: Text(l10n.makerSettingsWhy),
+            trailing: TextButton(
+              onPressed: () => unawaited(open(SettingsScreen.manufacturer)),
+              child: Text(l10n.open),
+            ),
           ),
-        ],
       ],
     );
   }
@@ -149,6 +201,7 @@ class _PermissionTile extends StatelessWidget {
     required this.reason,
     required this.granted,
     required this.onFix,
+    this.action,
   });
 
   final String title;
@@ -156,9 +209,20 @@ class _PermissionTile extends StatelessWidget {
   final bool granted;
   final Future<void> Function() onFix;
 
+  /// What the button says, unless it allows something.
+  final String? action;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    // Beside large text, a button leaves too little room for the words.
+    final isLarge = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final fix = granted
+        ? Text(context.l10n.allowed)
+        : FilledButton.tonal(
+            onPressed: () => unawaited(onFix()),
+            child: Text(action ?? context.l10n.allow),
+          );
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(
@@ -166,13 +230,13 @@ class _PermissionTile extends StatelessWidget {
         color: granted ? colors.primary : colors.error,
       ),
       title: Text(title),
-      subtitle: Text(reason),
-      trailing: granted
-          ? Text(context.l10n.allowed)
-          : FilledButton.tonal(
-              onPressed: () => unawaited(onFix()),
-              child: Text(context.l10n.allow),
-            ),
+      subtitle: isLarge
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [Text(reason), const SizedBox(height: 8), fix],
+            )
+          : Text(reason),
+      trailing: isLarge ? null : fix,
     );
   }
 }

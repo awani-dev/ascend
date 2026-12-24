@@ -1915,4 +1915,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newestFirst => 'Önce en yeni';
+
+  @override
+  String get testAlarm => 'Alarmı dene';
+
+  @override
+  String get testAlarmHint =>
+      'Yukarıdaki ses ve seçeneklerle, tıpkı alarmların gibi bir kez çalar. Kendi alarmların değişmez. Kilit ekranını görmek için telefonu kilitle.';
+
+  @override
+  String get testDelay => 'Çalma süresi';
+
+  @override
+  String get startTest => 'Denemeyi başlat';
+
+  @override
+  String get cancelTest => 'Denemeyi iptal et';
+
+  @override
+  String get alarmProblems => 'Alarmı engelleyebilecekler';
+
+  @override
+  String get noAlarmProblems => 'Alarmı engelleyecek bir şey bulunamadı.';
+
+  @override
+  String get alarmVolumeLow => 'Alarm sesi en düşükte';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Alarmı duymayabilirsin. Telefonun ses ayarlarından yükselt.';
+
+  @override
+  String get alarmsSilenced => 'Rahatsız Etmeyin alarmları engelliyor';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Bu şekilde açıkken alarmlar sessiz kalır. Ayarlarında alarmlara izin ver.';
+
+  @override
+  String get alarmScreenBlocked => 'Alarm bildirimleri kısıtlanmış';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'Çalan alarm kilit ekranında görünmeyebilir.';
 }

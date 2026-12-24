@@ -49,6 +49,38 @@ final class NativeReminderScheduler implements ReminderScheduler {
     return _host.showReminder(toNative(plan, settings).reminders.single);
   }
 
+  @override
+  Future<void> startAlarmTest(DateTime at, AppSettings settings) =>
+      _host.startAlarmTest(testAlarm(at, settings));
+
+  @override
+  Future<void> cancelAlarmTest() => _host.cancelAlarmTest();
+
+  /// Goes through [toNative], so it cannot differ from a planned alarm.
+  NativeAlarm testAlarm(DateTime at, AppSettings settings) {
+    final defaults = settings.alarmDefaults;
+    final clock = _zones.wallClock(at, settings.place?.zoneId ?? 'UTC');
+    final alarm = PrayerAlarm(
+      id: AlarmId.test,
+      anchor: ClockAnchor(MinuteOfDay(clock.hour * 60 + clock.minute)),
+      label: lookupAppLocalizations(Locale(settings.display.language.code))
+          .testAlarm,
+      soundId: defaults.soundId,
+      snooze: defaults.snooze,
+      challenge: defaults.challenge,
+    );
+    final plan = SchedulePlan(
+      reminders: const [],
+      alarms: [(alarm: alarm, at: at)],
+      timeline: const [],
+      hijriChanges: const [],
+      silences: const [],
+    );
+    final native = toNative(plan, settings).alarms.single;
+    // Without a city, the app does not know which clock the phone shows.
+    return settings.place == null ? (native..body = '') : native;
+  }
+
   NativePlan toNative(SchedulePlan plan, AppSettings settings) {
     final language = settings.display.language;
     final l10n = lookupAppLocalizations(Locale(language.code));

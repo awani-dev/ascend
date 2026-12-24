@@ -3464,6 +3464,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Newest first'**
   String get newestFirst;
+
+  /// No description provided for @testAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Test alarm'**
+  String get testAlarm;
+
+  /// No description provided for @testAlarmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings once, just like your alarms, with the sound and choices above. Your own alarms stay as they are. Lock the phone to see the lock screen.'**
+  String get testAlarmHint;
+
+  /// No description provided for @testDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings after'**
+  String get testDelay;
+
+  /// No description provided for @startTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start test'**
+  String get startTest;
+
+  /// No description provided for @cancelTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel test'**
+  String get cancelTest;
+
+  /// No description provided for @alarmProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'What could stop an alarm'**
+  String get alarmProblems;
+
+  /// No description provided for @noAlarmProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found that would stop an alarm.'**
+  String get noAlarmProblems;
+
+  /// No description provided for @alarmVolumeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm volume is at its lowest'**
+  String get alarmVolumeLow;
+
+  /// No description provided for @alarmVolumeLowWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not hear an alarm. Raise it in the phone’s sound settings.'**
+  String get alarmVolumeLowWhy;
+
+  /// No description provided for @alarmsSilenced.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Not Disturb holds alarms back'**
+  String get alarmsSilenced;
+
+  /// No description provided for @alarmsSilencedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms stay silent while it is on like this. Allow alarms in its settings.'**
+  String get alarmsSilencedWhy;
+
+  /// No description provided for @alarmScreenBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm notifications are turned down'**
+  String get alarmScreenBlocked;
+
+  /// No description provided for @alarmScreenBlockedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A ringing alarm may not appear over the lock screen.'**
+  String get alarmScreenBlockedWhy;
 }
 
 class _AppLocalizationsDelegate

@@ -21,6 +21,9 @@ typedef DeviceStatus = ({
   bool background,
   bool systemAlarms,
   bool doNotDisturb,
+  bool alarmVolumeLow,
+  bool alarmsSilenced,
+  bool alarmScreenBlocked,
   String manufacturer,
 });
 
@@ -32,6 +35,9 @@ enum SettingsScreen {
   battery,
   manufacturer,
   doNotDisturb,
+  alarmVolume,
+  alarmSilence,
+  alarmChannel,
 }
 
 enum PendingKind { reminder, alarm, snooze, refresh, silence }
@@ -100,6 +106,9 @@ final class NativeDevicePlatform implements DevicePlatform {
       background: status.batteryUnrestricted,
       systemAlarms: status.systemAlarmsSupported,
       doNotDisturb: status.doNotDisturbAllowed,
+      alarmVolumeLow: status.alarmVolumeLow,
+      alarmsSilenced: status.alarmsSilenced,
+      alarmScreenBlocked: status.alarmScreenBlocked,
       manufacturer: status.manufacturer,
     );
   }
@@ -120,6 +129,9 @@ final class NativeDevicePlatform implements DevicePlatform {
       SettingsScreen.battery => native.NativeSettingsTarget.battery,
       SettingsScreen.manufacturer => native.NativeSettingsTarget.manufacturer,
       SettingsScreen.doNotDisturb => native.NativeSettingsTarget.doNotDisturb,
+      SettingsScreen.alarmVolume => native.NativeSettingsTarget.alarmVolume,
+      SettingsScreen.alarmSilence => native.NativeSettingsTarget.alarmSilence,
+      SettingsScreen.alarmChannel => native.NativeSettingsTarget.alarmChannel,
     },
   );
 

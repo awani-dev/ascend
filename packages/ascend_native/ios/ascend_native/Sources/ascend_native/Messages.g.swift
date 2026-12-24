@@ -572,6 +572,9 @@ enum NativeSettingsTarget: Int, CaseIterable {
   case battery = 4
   case manufacturer = 5
   case doNotDisturb = 6
+  case alarmVolume = 7
+  case alarmSilence = 8
+  case alarmChannel = 9
 }
 
 /// What a short vibration while counting stands for.
@@ -1424,6 +1427,12 @@ struct NativeStatus: Hashable, CustomStringConvertible {
   var systemAlarmsSupported: Bool
   /// Android: may turn Do Not Disturb on and off. iOS: never.
   var doNotDisturbAllowed: Bool
+  /// Android: the phone's alarm volume is at its lowest. iOS: never known.
+  var alarmVolumeLow: Bool
+  /// Android: Do Not Disturb holds alarms back now. iOS: never known.
+  var alarmsSilenced: Bool
+  /// Android: the channel of alarms is turned off or down. iOS: never.
+  var alarmScreenBlocked: Bool
   var manufacturer: String
 
 
@@ -1435,7 +1444,10 @@ struct NativeStatus: Hashable, CustomStringConvertible {
     let batteryUnrestricted = pigeonVar_list[3] as! Bool
     let systemAlarmsSupported = pigeonVar_list[4] as! Bool
     let doNotDisturbAllowed = pigeonVar_list[5] as! Bool
-    let manufacturer = pigeonVar_list[6] as! String
+    let alarmVolumeLow = pigeonVar_list[6] as! Bool
+    let alarmsSilenced = pigeonVar_list[7] as! Bool
+    let alarmScreenBlocked = pigeonVar_list[8] as! Bool
+    let manufacturer = pigeonVar_list[9] as! String
 
     return NativeStatus(
       notificationsAllowed: notificationsAllowed,
@@ -1444,6 +1456,9 @@ struct NativeStatus: Hashable, CustomStringConvertible {
       batteryUnrestricted: batteryUnrestricted,
       systemAlarmsSupported: systemAlarmsSupported,
       doNotDisturbAllowed: doNotDisturbAllowed,
+      alarmVolumeLow: alarmVolumeLow,
+      alarmsSilenced: alarmsSilenced,
+      alarmScreenBlocked: alarmScreenBlocked,
       manufacturer: manufacturer
     )
   }
@@ -1455,6 +1470,9 @@ struct NativeStatus: Hashable, CustomStringConvertible {
       batteryUnrestricted,
       systemAlarmsSupported,
       doNotDisturbAllowed,
+      alarmVolumeLow,
+      alarmsSilenced,
+      alarmScreenBlocked,
       manufacturer,
     ]
   }
@@ -1462,7 +1480,7 @@ struct NativeStatus: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.notificationsAllowed, rhs.notificationsAllowed) && MessagesPigeonInternal.deepEquals(lhs.exactAlarmsAllowed, rhs.exactAlarmsAllowed) && MessagesPigeonInternal.deepEquals(lhs.fullScreenAllowed, rhs.fullScreenAllowed) && MessagesPigeonInternal.deepEquals(lhs.batteryUnrestricted, rhs.batteryUnrestricted) && MessagesPigeonInternal.deepEquals(lhs.systemAlarmsSupported, rhs.systemAlarmsSupported) && MessagesPigeonInternal.deepEquals(lhs.doNotDisturbAllowed, rhs.doNotDisturbAllowed) && MessagesPigeonInternal.deepEquals(lhs.manufacturer, rhs.manufacturer)
+    return MessagesPigeonInternal.deepEquals(lhs.notificationsAllowed, rhs.notificationsAllowed) && MessagesPigeonInternal.deepEquals(lhs.exactAlarmsAllowed, rhs.exactAlarmsAllowed) && MessagesPigeonInternal.deepEquals(lhs.fullScreenAllowed, rhs.fullScreenAllowed) && MessagesPigeonInternal.deepEquals(lhs.batteryUnrestricted, rhs.batteryUnrestricted) && MessagesPigeonInternal.deepEquals(lhs.systemAlarmsSupported, rhs.systemAlarmsSupported) && MessagesPigeonInternal.deepEquals(lhs.doNotDisturbAllowed, rhs.doNotDisturbAllowed) && MessagesPigeonInternal.deepEquals(lhs.alarmVolumeLow, rhs.alarmVolumeLow) && MessagesPigeonInternal.deepEquals(lhs.alarmsSilenced, rhs.alarmsSilenced) && MessagesPigeonInternal.deepEquals(lhs.alarmScreenBlocked, rhs.alarmScreenBlocked) && MessagesPigeonInternal.deepEquals(lhs.manufacturer, rhs.manufacturer)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1473,11 +1491,14 @@ struct NativeStatus: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: batteryUnrestricted, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: systemAlarmsSupported, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: doNotDisturbAllowed, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: alarmVolumeLow, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: alarmsSilenced, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: alarmScreenBlocked, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: manufacturer, hasher: &hasher)
   }
 
   public var description: String {
-    return "NativeStatus(notificationsAllowed: \(String(describing: notificationsAllowed)), exactAlarmsAllowed: \(String(describing: exactAlarmsAllowed)), fullScreenAllowed: \(String(describing: fullScreenAllowed)), batteryUnrestricted: \(String(describing: batteryUnrestricted)), systemAlarmsSupported: \(String(describing: systemAlarmsSupported)), doNotDisturbAllowed: \(String(describing: doNotDisturbAllowed)), manufacturer: \(String(describing: manufacturer)))"
+    return "NativeStatus(notificationsAllowed: \(String(describing: notificationsAllowed)), exactAlarmsAllowed: \(String(describing: exactAlarmsAllowed)), fullScreenAllowed: \(String(describing: fullScreenAllowed)), batteryUnrestricted: \(String(describing: batteryUnrestricted)), systemAlarmsSupported: \(String(describing: systemAlarmsSupported)), doNotDisturbAllowed: \(String(describing: doNotDisturbAllowed)), alarmVolumeLow: \(String(describing: alarmVolumeLow)), alarmsSilenced: \(String(describing: alarmsSilenced)), alarmScreenBlocked: \(String(describing: alarmScreenBlocked)), manufacturer: \(String(describing: manufacturer)))"
   }
 }
 
@@ -1824,6 +1845,10 @@ protocol AscendHostApi {
   func backgroundWorkFinished(success: Bool) throws
   func applyPlan(plan: NativePlan) throws
   func pendingTriggers() throws -> [NativePending]
+  /// Rings [alarm] at its time, beside the plan and in the same way. There is
+  /// one test at a time, and a new plan leaves it alone.
+  func startAlarmTest(alarm: NativeAlarm) throws
+  func cancelAlarmTest() throws
   func status(completion: @escaping (Result<NativeStatus, Error>) -> Void)
   func requestNotificationPermission(completion: @escaping (Result<Bool, Error>) -> Void)
   /// iOS 26+: asks for AlarmKit access. Android: always true.
@@ -1920,6 +1945,36 @@ class AscendHostApiSetup {
       }
     } else {
       pendingTriggersChannel.setMessageHandler(nil)
+    }
+    /// Rings [alarm] at its time, beside the plan and in the same way. There is
+    /// one test at a time, and a new plan leaves it alone.
+    let startAlarmTestChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.startAlarmTest\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      startAlarmTestChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let alarmArg = args[0] as! NativeAlarm
+        do {
+          try api.startAlarmTest(alarm: alarmArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      startAlarmTestChannel.setMessageHandler(nil)
+    }
+    let cancelAlarmTestChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      cancelAlarmTestChannel.setMessageHandler { _, reply in
+        do {
+          try api.cancelAlarmTest()
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      cancelAlarmTestChannel.setMessageHandler(nil)
     }
     let statusChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.status\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

@@ -557,5 +557,18 @@
   "nameUp": "A ke Z",
   "nameDown": "Z ke A",
   "oldestFirst": "Terlama dulu",
-  "newestFirst": "Terbaru dulu"
+  "newestFirst": "Terbaru dulu",
+  "testAlarm": "Uji alarm",
+  "testAlarmHint": "Berbunyi sekali, persis seperti alarm Anda, dengan suara dan pilihan di atas. Alarm Anda tidak berubah. Kunci ponsel untuk melihat layar kunci.",
+  "testDelay": "Berbunyi setelah",
+  "startTest": "Mulai uji",
+  "cancelTest": "Batalkan uji",
+  "alarmProblems": "Yang dapat menghalangi alarm",
+  "noAlarmProblems": "Tidak ditemukan hal yang menghalangi alarm.",
+  "alarmVolumeLow": "Volume alarm paling rendah",
+  "alarmVolumeLowWhy": "Alarm mungkin tidak terdengar. Naikkan di setelan suara ponsel.",
+  "alarmsSilenced": "Jangan Ganggu menahan alarm",
+  "alarmsSilencedWhy": "Alarm tidak bersuara selama mode ini aktif seperti sekarang. Izinkan alarm di setelannya.",
+  "alarmScreenBlocked": "Notifikasi alarm dibatasi",
+  "alarmScreenBlockedWhy": "Alarm yang berbunyi mungkin tidak muncul di atas layar kunci."
 }

@@ -1921,4 +1921,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newestFirst => 'Newest first';
+
+  @override
+  String get testAlarm => 'Test alarm';
+
+  @override
+  String get testAlarmHint =>
+      'Rings once, just like your alarms, with the sound and choices above. Your own alarms stay as they are. Lock the phone to see the lock screen.';
+
+  @override
+  String get testDelay => 'Rings after';
+
+  @override
+  String get startTest => 'Start test';
+
+  @override
+  String get cancelTest => 'Cancel test';
+
+  @override
+  String get alarmProblems => 'What could stop an alarm';
+
+  @override
+  String get noAlarmProblems => 'Nothing found that would stop an alarm.';
+
+  @override
+  String get alarmVolumeLow => 'Alarm volume is at its lowest';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'You may not hear an alarm. Raise it in the phone’s sound settings.';
+
+  @override
+  String get alarmsSilenced => 'Do Not Disturb holds alarms back';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Alarms stay silent while it is on like this. Allow alarms in its settings.';
+
+  @override
+  String get alarmScreenBlocked => 'Alarm notifications are turned down';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'A ringing alarm may not appear over the lock screen.';
 }

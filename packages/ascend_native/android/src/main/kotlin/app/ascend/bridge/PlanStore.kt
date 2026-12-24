@@ -47,6 +47,11 @@ class PlanStore(context: Context) {
         get() = prefs.getString("previewLook", null)
         set(value) = prefs.edit().putString("previewLook", value).apply()
 
+    /** Kept apart from the plan, which never knows about it. */
+    var testAlarm: NativeAlarm?
+        get() = prefs.getString("testAlarm", null)?.let { decodeAlarm(JSONObject(it)) }
+        set(value) = prefs.edit().putString("testAlarm", value?.let { encodeAlarm(it).toString() }).apply()
+
     var snoozes: List<Snooze>
         get() {
             val array = JSONArray(prefs.getString("snoozes", "[]"))

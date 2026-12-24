@@ -1944,4 +1944,48 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get newestFirst => 'Сначала новые';
+
+  @override
+  String get testAlarm => 'Проверка будильника';
+
+  @override
+  String get testAlarmHint =>
+      'Звонит один раз, точно как ваши будильники, со звуком и настройками выше. Ваши будильники не меняются. Заблокируйте телефон, чтобы увидеть экран блокировки.';
+
+  @override
+  String get testDelay => 'Прозвонит через';
+
+  @override
+  String get startTest => 'Начать проверку';
+
+  @override
+  String get cancelTest => 'Отменить проверку';
+
+  @override
+  String get alarmProblems => 'Что может помешать будильнику';
+
+  @override
+  String get noAlarmProblems =>
+      'Ничего, что помешало бы будильнику, не найдено.';
+
+  @override
+  String get alarmVolumeLow => 'Громкость будильника на минимуме';
+
+  @override
+  String get alarmVolumeLowWhy =>
+      'Вы можете не услышать будильник. Прибавьте её в настройках звука телефона.';
+
+  @override
+  String get alarmsSilenced => 'Режим «Не беспокоить» блокирует будильники';
+
+  @override
+  String get alarmsSilencedWhy =>
+      'Пока он включён так, будильники молчат. Разрешите их в его настройках.';
+
+  @override
+  String get alarmScreenBlocked => 'Уведомления будильника ограничены';
+
+  @override
+  String get alarmScreenBlockedWhy =>
+      'Звонящий будильник может не появиться поверх экрана блокировки.';
 }

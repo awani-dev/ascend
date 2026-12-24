@@ -1850,4 +1850,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get newestFirst => '最新的在前';
+
+  @override
+  String get testAlarm => '测试闹钟';
+
+  @override
+  String get testAlarmHint => '使用上面的声音和选项响铃一次，与您的闹钟完全相同。您的闹钟不会改变。锁定手机即可查看锁屏效果。';
+
+  @override
+  String get testDelay => '多久后响铃';
+
+  @override
+  String get startTest => '开始测试';
+
+  @override
+  String get cancelTest => '取消测试';
+
+  @override
+  String get alarmProblems => '可能妨碍闹钟的因素';
+
+  @override
+  String get noAlarmProblems => '未发现会妨碍闹钟的因素。';
+
+  @override
+  String get alarmVolumeLow => '闹钟音量已调到最低';
+
+  @override
+  String get alarmVolumeLowWhy => '您可能听不到闹钟。请在手机的声音设置中调高。';
+
+  @override
+  String get alarmsSilenced => '勿扰模式阻止了闹钟';
+
+  @override
+  String get alarmsSilencedWhy => '此模式这样开启时，闹钟不会发声。请在其设置中允许闹钟。';
+
+  @override
+  String get alarmScreenBlocked => '闹钟通知受限';
+
+  @override
+  String get alarmScreenBlockedWhy => '响铃的闹钟可能不会显示在锁屏上。';
 }

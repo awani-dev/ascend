@@ -15,6 +15,9 @@ final class ReminderCenter: NSObject {
     private static let chainSpacing: TimeInterval = 40
     private static let maxChainedAlarms = 3
 
+    /// Dart gives the alarm of a test an id that begins with "test|".
+    private static let testPrefix = "alarm|test|"
+
     private let center = UNUserNotificationCenter.current()
 
     func apply(_ plan: NativePlan, includeAlarms: Bool) {
@@ -31,10 +34,24 @@ final class ReminderCenter: NSObject {
             .map { (Self.date($0.atMs), request(for: $0)) }
             .filter { $0.0 > now }
             .prefix(max(0, room))
-        // A pending snooze was asked for by the user and must survive.
+        // A pending snooze or test was asked for by the user and must survive.
         center.getPendingNotificationRequests { [center] pending in
-            let stale = pending.map(\.identifier).filter { !$0.hasPrefix("snooze|") }
+            let stale = pending.map(\.identifier).filter {
+                !$0.hasPrefix("snooze|") && !$0.hasPrefix(Self.testPrefix)
+            }
             center.removePendingNotificationRequests(withIdentifiers: stale)
+            for (_, request) in requests { center.add(request) }
+        }
+    }
+
+    func replaceTest(with alarm: NativeAlarm?) {
+        let requests = alarm.map { chain(for: $0) } ?? []
+        // Adds only once the old test is gone, or it could remove the new one.
+        center.getPendingNotificationRequests { [center] pending in
+            let old = pending.map(\.identifier).filter {
+                $0.hasPrefix(Self.testPrefix) || $0.hasPrefix("snooze|test|")
+            }
+            center.removePendingNotificationRequests(withIdentifiers: old)
             for (_, request) in requests { center.add(request) }
         }
     }

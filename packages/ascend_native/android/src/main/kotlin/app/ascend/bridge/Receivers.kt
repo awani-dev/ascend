@@ -16,8 +16,12 @@ class TriggerReceiver : BroadcastReceiver() {
                 ?.takeIf { now - it.atMs < STALE_AFTER_MS }
                 ?.let { Notifications(context).deliver(it) }
 
-            "alarm" -> store.load()?.alarms?.firstOrNull { it.id == id }
-                ?.let { RingService.startAlarm(context, it, snoozeCount = 0) }
+            "alarm" -> {
+                val test = store.testAlarm?.takeIf { it.id == id }
+                if (test != null) store.testAlarm = null
+                (test ?: store.load()?.alarms?.firstOrNull { it.id == id })
+                    ?.let { RingService.startAlarm(context, it, snoozeCount = 0) }
+            }
 
             "snooze" -> store.snoozes.firstOrNull { it.alarm.id == id }?.let { snooze ->
                 store.snoozes = store.snoozes - snooze

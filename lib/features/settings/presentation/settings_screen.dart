@@ -86,6 +86,7 @@ List<_Entry> _entries(AppLocalizations l, {required bool isAndroid}) => [
       l.challenge,
       l.alarmVolume,
       l.volumeRamp,
+      l.testAlarm,
     ],
     path: '/section/${SettingsSection.alarms.name}',
   ),

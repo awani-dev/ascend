@@ -557,5 +557,18 @@
   "nameUp": "A 到 Z",
   "nameDown": "Z 到 A",
   "oldestFirst": "最旧的在前",
-  "newestFirst": "最新的在前"
+  "newestFirst": "最新的在前",
+  "testAlarm": "测试闹钟",
+  "testAlarmHint": "使用上面的声音和选项响铃一次，与您的闹钟完全相同。您的闹钟不会改变。锁定手机即可查看锁屏效果。",
+  "testDelay": "多久后响铃",
+  "startTest": "开始测试",
+  "cancelTest": "取消测试",
+  "alarmProblems": "可能妨碍闹钟的因素",
+  "noAlarmProblems": "未发现会妨碍闹钟的因素。",
+  "alarmVolumeLow": "闹钟音量已调到最低",
+  "alarmVolumeLowWhy": "您可能听不到闹钟。请在手机的声音设置中调高。",
+  "alarmsSilenced": "勿扰模式阻止了闹钟",
+  "alarmsSilencedWhy": "此模式这样开启时，闹钟不会发声。请在其设置中允许闹钟。",
+  "alarmScreenBlocked": "闹钟通知受限",
+  "alarmScreenBlockedWhy": "响铃的闹钟可能不会显示在锁屏上。"
 }
