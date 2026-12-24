@@ -18,7 +18,6 @@ enum Glyph {
   midnight,
   lastThird,
   bell,
-  bellVibrate,
   bellSilent,
 }
 
@@ -134,14 +133,6 @@ class _GlyphPainter extends CustomPainter {
     ..moveTo(10.8, 21)
     ..lineTo(13.2, 21);
 
-  /// A jagged line on the left, as on the sign for a vibrating phone.
-  static final Path _shaking = Path()
-    ..moveTo(2.6, 6.6)
-    ..lineTo(1.2, 9.3)
-    ..lineTo(3, 12)
-    ..lineTo(1.2, 14.7)
-    ..lineTo(2.6, 17.4);
-
   /// The left page and the spine.
   static final Path _page = Path()
     ..moveTo(12, 6.6)
@@ -214,17 +205,6 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(const Offset(3, 20.5), const Offset(21, 20.5), line);
       case Glyph.bell:
         canvas.drawPath(_bell, line);
-      case Glyph.bellVibrate:
-        // A smaller bell between the waves of its shaking.
-        canvas
-          ..save()
-          ..translate(12, 12)
-          ..scale(0.74)
-          ..translate(-12, -12)
-          ..drawPath(_bell, line..strokeWidth = 2 / 0.74)
-          ..restore();
-        line.strokeWidth = 2;
-        _mirrored(canvas, () => canvas.drawPath(_shaking, line));
       case Glyph.bellSilent:
         // A gap along one side keeps the stroke apart from the bell.
         canvas

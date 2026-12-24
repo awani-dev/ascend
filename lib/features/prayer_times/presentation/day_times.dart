@@ -569,7 +569,7 @@ class _BellIcon extends StatelessWidget {
     data: IconThemeData(color: color),
     child: AnimatedSwitcher(
       duration: Motion.of(context, Motion.medium),
-      // The new bell swings and comes to rest.
+      // The new icon swings and comes to rest.
       transitionBuilder: (child, animation) => FadeTransition(
         opacity: animation,
         child: AnimatedBuilder(
@@ -582,11 +582,14 @@ class _BellIcon extends StatelessWidget {
           child: child,
         ),
       ),
-      child: DrawnIcon(switch (mode) {
-        BellMode.sound => Glyph.bell,
-        BellMode.vibrate => Glyph.bellVibrate,
-        BellMode.silent => Glyph.bellSilent,
-      }, key: ValueKey(mode)),
+      child: KeyedSubtree(
+        key: ValueKey(mode),
+        child: switch (mode) {
+          BellMode.sound => const DrawnIcon(Glyph.bell),
+          BellMode.vibrate => const Icon(Icons.vibration_outlined),
+          BellMode.silent => const DrawnIcon(Glyph.bellSilent),
+        },
+      ),
     ),
   );
 }
