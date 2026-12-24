@@ -729,8 +729,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dailyReset => 'প্রতিদিন নতুন করে শুরু';
 
   @override
-  String get dailyResetHint =>
-      'সকালের গণনা ফজরে, আর সন্ধ্যার গণনা সন্ধ্যা শুরু হলে মুছে যায়।';
+  String get dailyResetHint => 'সকাল ও সন্ধ্যার গণনা ফজরে মুছে যায়।';
 
   @override
   String get font => 'ফন্ট';

@@ -214,7 +214,7 @@
   "counter": "Penghitung",
   "haptics": "Bergetar saat menghitung",
   "dailyReset": "Mulai lagi setiap hari",
-  "dailyResetHint": "Hitungan pagi dihapus saat Subuh, hitungan petang saat petang dimulai.",
+  "dailyResetHint": "Hitungan pagi dan petang dihapus saat Subuh.",
   "font": "Font",
   "keepAwake": "Layar tetap menyala saat membaca",
   "resumeReading": "Ingat tempat terakhir saya",

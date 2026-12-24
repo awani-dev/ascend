@@ -235,7 +235,7 @@
   "counter": "Counter",
   "haptics": "Vibrate while counting",
   "dailyReset": "Start again each day",
-  "dailyResetHint": "Morning counts clear at Fajr, evening counts when the evening starts.",
+  "dailyResetHint": "Morning and evening counts clear at Fajr.",
   "font": "Font",
   "keepAwake": "Keep the screen on while reading",
   "resumeReading": "Remember where I stopped",

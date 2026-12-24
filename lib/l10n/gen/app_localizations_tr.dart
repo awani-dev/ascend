@@ -732,8 +732,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dailyReset => 'Her gün baştan başla';
 
   @override
-  String get dailyResetHint =>
-      'Sabah sayıları imsakta, akşam sayıları akşam başlayınca sıfırlanır.';
+  String get dailyResetHint => 'Sabah ve akşam sayıları imsakta sıfırlanır.';
 
   @override
   String get font => 'Yazı tipi';

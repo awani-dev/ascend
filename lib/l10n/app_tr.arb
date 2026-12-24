@@ -214,7 +214,7 @@
   "counter": "Sayaç",
   "haptics": "Sayarken titreş",
   "dailyReset": "Her gün baştan başla",
-  "dailyResetHint": "Sabah sayıları imsakta, akşam sayıları akşam başlayınca sıfırlanır.",
+  "dailyResetHint": "Sabah ve akşam sayıları imsakta sıfırlanır.",
   "font": "Yazı tipi",
   "keepAwake": "Okurken ekranı açık tut",
   "resumeReading": "Kaldığım yeri hatırla",

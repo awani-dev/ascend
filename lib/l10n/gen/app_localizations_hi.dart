@@ -732,8 +732,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dailyReset => 'हर दिन फिर से शुरू';
 
   @override
-  String get dailyResetHint =>
-      'सुबह की गिनती फ़ज्र पर और शाम की गिनती शाम शुरू होने पर मिट जाती है।';
+  String get dailyResetHint => 'सुबह और शाम की गिनती फ़ज्र पर मिट जाती है।';
 
   @override
   String get font => 'फ़ॉन्ट';

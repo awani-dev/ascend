@@ -736,8 +736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyReset => 'Start again each day';
 
   @override
-  String get dailyResetHint =>
-      'Morning counts clear at Fajr, evening counts when the evening starts.';
+  String get dailyResetHint => 'Morning and evening counts clear at Fajr.';
 
   @override
   String get font => 'Font';

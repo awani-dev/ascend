@@ -214,7 +214,7 @@
   "counter": "计数器",
   "haptics": "计数时振动",
   "dailyReset": "每天重新开始",
-  "dailyResetHint": "早晨计数在晨礼时清零，傍晚计数在傍晚开始时清零。",
+  "dailyResetHint": "早晨和傍晚的计数在晨礼时清零。",
   "font": "字体",
   "keepAwake": "阅读时保持屏幕常亮",
   "resumeReading": "记住阅读位置",

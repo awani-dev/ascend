@@ -737,8 +737,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dailyReset => 'Jeden Tag neu beginnen';
 
   @override
-  String get dailyResetHint =>
-      'Der Morgen beginnt bei Fajr von vorn, der Abend mit seinem Beginn.';
+  String get dailyResetHint => 'Morgen und Abend beginnen bei Fajr von vorn.';
 
   @override
   String get font => 'Schrift';

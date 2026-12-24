@@ -715,7 +715,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyReset => '每天重新开始';
 
   @override
-  String get dailyResetHint => '早晨计数在晨礼时清零，傍晚计数在傍晚开始时清零。';
+  String get dailyResetHint => '早晨和傍晚的计数在晨礼时清零。';
 
   @override
   String get font => '字体';

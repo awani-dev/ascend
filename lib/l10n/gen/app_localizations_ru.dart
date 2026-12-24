@@ -747,7 +747,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'Утренний счёт сбрасывается на фаджр, вечерний — с началом вечера.';
+      'Утренний и вечерний счёт сбрасывается на фаджр.';
 
   @override
   String get font => 'Шрифт';

@@ -214,7 +214,7 @@
   "counter": "Contador",
   "haptics": "Vibrar ao contar",
   "dailyReset": "Recomeçar a cada dia",
-  "dailyResetHint": "As contagens da manhã zeram em Fajr; as da tarde, quando ela começa.",
+  "dailyResetHint": "As contagens da manhã e da tarde zeram em Fajr.",
   "font": "Fonte",
   "keepAwake": "Manter a tela ligada durante a leitura",
   "resumeReading": "Lembrar onde parei",

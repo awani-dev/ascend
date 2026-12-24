@@ -1404,7 +1404,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyResetHint.
   ///
   /// In en, this message translates to:
-  /// **'Morning counts clear at Fajr, evening counts when the evening starts.'**
+  /// **'Morning and evening counts clear at Fajr.'**
   String get dailyResetHint;
 
   /// No description provided for @font.

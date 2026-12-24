@@ -749,8 +749,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dailyReset => 'البدء من جديد كل يوم';
 
   @override
-  String get dailyResetHint =>
-      'يُصفَّر عدّاد الصباح عند الفجر، وعدّاد المساء عند بداية المساء.';
+  String get dailyResetHint => 'يُصفَّر عدّاد الصباح والمساء عند الفجر.';
 
   @override
   String get font => 'الخط';

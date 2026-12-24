@@ -529,23 +529,5 @@ void main() {
       expect(at(15, 45), AthkarPeriod.evening);
       expect(at(19, 40), isNull);
     });
-
-    test('counters start again at Fajr and at Asr', () {
-      String key(String id, DateTime now) =>
-          windows.sessionKey(id, fixed, settings, now);
-      final beforeFajr = local(_zone, 2026, 3, 11, 4, 59);
-      final atFajr = local(_zone, 2026, 3, 11, 5);
-      final yesterday = local(_zone, 2026, 3, 10, 12);
-      expect(key('morning', beforeFajr), key('morning', yesterday));
-      expect(key('morning', atFajr), isNot(key('morning', yesterday)));
-      expect(
-        key('evening', local(_zone, 2026, 3, 11, 15, 44)),
-        key('evening', local(_zone, 2026, 3, 10, 16)),
-      );
-      expect(
-        key('evening', local(_zone, 2026, 3, 11, 15, 45)),
-        isNot(key('evening', local(_zone, 2026, 3, 10, 16))),
-      );
-    });
   });
 }

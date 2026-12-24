@@ -214,7 +214,7 @@
   "counter": "Compteur",
   "haptics": "Vibrer pendant le comptage",
   "dailyReset": "Recommencer chaque jour",
-  "dailyResetHint": "Le compteur du matin repart à Fajr, celui du soir au début du soir.",
+  "dailyResetHint": "Les compteurs du matin et du soir repartent à Fajr.",
   "font": "Police",
   "keepAwake": "Garder l’écran allumé pendant la lecture",
   "resumeReading": "Retenir où je me suis arrêté",

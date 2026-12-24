@@ -740,7 +740,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'As contagens da manhã zeram em Fajr; as da tarde, quando ela começa.';
+      'As contagens da manhã e da tarde zeram em Fajr.';
 
   @override
   String get font => 'Fonte';

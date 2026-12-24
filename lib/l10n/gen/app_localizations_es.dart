@@ -739,7 +739,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'Las cuentas de la mañana se borran en Fajr y las de la tarde cuando esta empieza.';
+      'Las cuentas de la mañana y de la tarde se borran en Fajr.';
 
   @override
   String get font => 'Fuente';

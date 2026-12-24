@@ -734,8 +734,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dailyReset => 'ہر روز نئے سرے سے';
 
   @override
-  String get dailyResetHint =>
-      'صبح کی گنتی فجر پر اور شام کی گنتی شام شروع ہونے پر صاف ہو جاتی ہے۔';
+  String get dailyResetHint => 'صبح اور شام کی گنتی فجر پر صاف ہو جاتی ہے۔';
 
   @override
   String get font => 'فونٹ';

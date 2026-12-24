@@ -112,6 +112,10 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final session = ref.watch(athkarSessionProvider(widget.categoryId));
+    // A list left open overnight goes back to its beginning with its counts.
+    ref.listen(athkarSessionProvider(widget.categoryId), (_, _) {
+      if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
+    });
     final items =
         ref.watch(athkarItemsProvider(widget.categoryId)).value ?? const [];
     final saved = ref.watch(athkarProgressProvider(session));

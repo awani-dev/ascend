@@ -214,7 +214,7 @@
   "counter": "Zähler",
   "haptics": "Beim Zählen vibrieren",
   "dailyReset": "Jeden Tag neu beginnen",
-  "dailyResetHint": "Der Morgen beginnt bei Fajr von vorn, der Abend mit seinem Beginn.",
+  "dailyResetHint": "Morgen und Abend beginnen bei Fajr von vorn.",
   "font": "Schrift",
   "keepAwake": "Bildschirm beim Lesen anlassen",
   "resumeReading": "Letzte Stelle merken",

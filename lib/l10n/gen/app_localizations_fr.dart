@@ -744,7 +744,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'Le compteur du matin repart à Fajr, celui du soir au début du soir.';
+      'Les compteurs du matin et du soir repartent à Fajr.';
 
   @override
   String get font => 'Police';

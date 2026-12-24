@@ -209,6 +209,10 @@ final class AthkarWindows {
   }
 
   /// Identifies a reading session. A new key means the counters start again.
+  ///
+  /// Every set starts again at Fajr, once for each Hijri date. That date
+  /// changes at Maghrib, in the middle of the evening athkar, while at Fajr
+  /// the evening is surely over and the next one has not been started early.
   String sessionKey(
     String categoryId,
     PrayerSchedule schedule,
@@ -217,13 +221,9 @@ final class AthkarWindows {
   ) {
     if (!settings.dailyReset) return '$categoryId|always';
     final today = schedule.dateAt(now);
-    final day = schedule.day(today).valueOrNull;
-    if (day == null) return '$categoryId|$today';
-    final start = categoryId == AthkarCategory.eveningId
-        ? evening(day, settings).start
-        : morning(day, settings).start;
-    final sessionDay = now.isBefore(start) ? today.addDays(-1) : today;
-    return '$categoryId|$sessionDay';
+    final fajr = schedule.day(today).valueOrNull?[Prayer.fajr];
+    final isNight = fajr != null && now.isBefore(fajr);
+    return '$categoryId|${isNight ? today.addDays(-1) : today}';
   }
 }
 

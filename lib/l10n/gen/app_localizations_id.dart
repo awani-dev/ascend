@@ -732,8 +732,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dailyReset => 'Mulai lagi setiap hari';
 
   @override
-  String get dailyResetHint =>
-      'Hitungan pagi dihapus saat Subuh, hitungan petang saat petang dimulai.';
+  String get dailyResetHint => 'Hitungan pagi dan petang dihapus saat Subuh.';
 
   @override
   String get font => 'Font';
