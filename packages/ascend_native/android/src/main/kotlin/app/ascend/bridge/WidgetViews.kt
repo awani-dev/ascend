@@ -86,6 +86,9 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         val next = now?.next
         if (plan == null || next == null) return messages()
         val pieces = Pieces(plan, now!!, next, size)
+        // A large widget is read from further away.
+        val large = Pieces(plan, now, next, size + 8)
+        val largest = Pieces(plan, now, next, size + 16)
         // The plain name, where "Iftar" does not fit beside it.
         val plain = Pieces(plan, now, next, size, callsItIftar = false)
         return when (kind) {
@@ -101,6 +104,9 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 pieces.header(),
                 pieces.header(hasDetails = true, day = Day.STRIP).takeIf { plan.style.widgetShowPrayers },
                 pieces.header(day = Day.STRIP).takeIf { plan.style.widgetShowPrayers },
+                large.column(hasDetails = true),
+                large.header(hasDetails = true),
+                largest.column(hasDetails = true),
             )
             WidgetKind.DAY -> listOf(
                 pieces.header(hasDetails = true, day = Day.STRIP, hasIftar = true),
@@ -113,22 +119,26 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 pieces.only(Day.STRIP),
                 pieces.only(Day.NAMES),
                 pieces.only(Day.LIST),
+                pieces.only(Day.PLAIN),
                 pieces.compact(),
                 plain.compact(),
             ) + if (size > USUAL_SIZE) {
                 // Smaller letters are better than leaving out the prayers.
                 val usual = Pieces(plan, now, next, USUAL_SIZE)
-                listOf(usual.header(day = Day.STRIP), usual.only(Day.NAMES), usual.only(Day.LIST))
+                listOf(
+                    usual.header(day = Day.STRIP),
+                    usual.only(Day.NAMES),
+                    usual.only(Day.LIST),
+                    usual.only(Day.PLAIN),
+                )
             } else {
                 emptyList()
             }
-        }.plus(line("${next.name} \u00B7 ${next.timeText}"))
-            .distinctBy { it.size }
-            .also { check(it.size <= MOST_CHOICES) }
+        }.distinctBy { it.size }.take(MOST_CHOICES - 1) + line("${next.name} \u00B7 ${next.timeText}")
     }
 
     /** How the prayers of the day are arranged. */
-    private enum class Day { STRIP, NAMES, LIST }
+    private enum class Day { STRIP, NAMES, LIST, PLAIN }
 
     private inner class Pieces(
         private val plan: NativePlan,
@@ -210,25 +220,33 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             )
             return frame(
                 head,
-                day?.let(::prayers),
+                day?.let { prayers(it, isBelow = true) },
                 iftar?.takeIf { hasIftar && it !== next }?.let(::iftarLine),
             )
         }
 
         fun only(day: Day): Choice = frame(prayers(day))
 
-        private fun prayers(day: Day): Part {
-            val isList = day == Day.LIST
+        private fun prayers(day: Day, isBelow: Boolean = false): Part {
+            val isPlain = day == Day.PLAIN
+            val isList = day == Day.LIST || isPlain
+            // Between the prayers and a headline.
+            val gap = if (isBelow) 8 else 0
             val views = views(
                 if (isList) R.layout.ascend_widget_list else R.layout.ascend_widget_strip,
             )
+            views.pad(R.id.ascend_prayers, top = gap)
             val cells = now.coming { it.prayerId != "sunrise" }.map { entry ->
                 val isNext = entry === next
                 val cell = RemoteViews(
                     context.packageName,
-                    if (isList) R.layout.ascend_widget_row else R.layout.ascend_widget_cell,
+                    when {
+                        isPlain -> R.layout.ascend_widget_row_plain
+                        isList -> R.layout.ascend_widget_row
+                        else -> R.layout.ascend_widget_cell
+                    },
                 )
-                val lettering = if (isList) size else size - 4
+                val lettering = if (isPlain) size - 3 else if (isList) size else size - 4
                 val name = cell.write(
                     R.id.ascend_cell_name,
                     entry.name,
@@ -238,12 +256,14 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 val time = cell.write(
                     R.id.ascend_cell_time,
                     entry.timeText,
-                    if (isList) size else size - 2,
+                    if (isPlain) size - 3 else if (isList) size else size - 2,
                     if (isNext) accent else text,
                 )
-                cell.show(R.id.ascend_cell_icon, day != Day.NAMES)
-                cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
-                cell.paint(R.id.ascend_cell_icon, "setColorFilter", if (isNext) accent else muted)
+                if (!isPlain) {
+                    cell.show(R.id.ascend_cell_icon, day != Day.NAMES)
+                    cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
+                    cell.paint(R.id.ascend_cell_icon, "setColorFilter", if (isNext) accent else muted)
+                }
                 if (isNext) {
                     cell.show(R.id.ascend_highlight, true)
                     cell.paint(R.id.ascend_highlight, "setColorFilter", accent)
@@ -253,20 +273,22 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                         "${plan.strings.next} ${entry.name} ${entry.timeText}",
                     )
                 }
-                if (isList) {
-                    Part(cell, name.width + time.width + 68, maxOf(name.height, 20f) + 12)
+                if (isPlain) {
+                    Part(cell, name.width + time.width + 24, name.height + 8)
+                } else if (isList) {
+                    Part(cell, name.width + time.width + 68, maxOf(name.height, 20f) + 8)
                 } else {
                     val icon = if (day == Day.NAMES) 0 else 24
                     Part(cell, maxOf(name.width, time.width) + 4, name.height + time.height + icon + 18)
                 }
             }
-            cells.forEach { views.addView(R.id.ascend_prayers, it.views) }
+            views.fill(R.id.ascend_prayers, cells)
             // In a strip all cells are as wide as the widest one.
             val widest = cells.maxOf { it.width }
             return if (isList) {
-                Part(views, widest, 8 + cells.size * cells.maxOf { it.height })
+                Part(views, widest, gap + cells.size * cells.maxOf { it.height })
             } else {
-                Part(views, cells.size * widest, 8 + cells.maxOf { it.height })
+                Part(views, cells.size * widest, gap + cells.maxOf { it.height })
             }
         }
 
@@ -319,11 +341,11 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
     private fun line(value: String): Choice {
         val views = views(R.layout.ascend_widget_line)
         views.write(R.id.ascend_name, value, size, text, isBold = true)
-        return frame(Part(views, 40f, 16f))
+        return frame(Part(views, 40f, 16f), isTight = true)
     }
 
     /** Puts [parts] below each other on the chosen background. */
-    private fun frame(vararg parts: Part?): Choice {
+    private fun frame(vararg parts: Part?, isTight: Boolean = false): Choice {
         val present = parts.filterNotNull()
         val views = RemoteViews(context.packageName, R.layout.ascend_widget)
         views.setInt(
@@ -337,15 +359,34 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             "setImageAlpha",
             ((style?.widgetOpacity ?: 95) * 255 / 100).toInt(),
         )
-        present.forEach { views.addView(R.id.ascend_content, it.views) }
+        val side = if (isTight) 10 else SIDE
+        val edge = if (isTight) 2 else TOP
+        views.pad(R.id.ascend_content, side, edge, edge)
+        views.fill(R.id.ascend_content, present)
         views.setOnClickPendingIntent(android.R.id.background, Widgets.openIntent(context))
         return Choice(
-            SizeF(present.maxOf { it.width } + 2 * SIDE, present.sumOf { it.height } + 2 * TOP),
+            SizeF(present.maxOf { it.width } + 2 * side, present.sumOf { it.height } + 2 * edge),
             views,
         )
     }
 
     private fun views(layout: Int) = RemoteViews(context.packageName, layout)
+
+    /**
+     * Puts [parts] into [view], and only them. The launcher keeps the views of a
+     * widget when it is refreshed or resized, because every arrangement has the
+     * same frame, so what they held before has to go first.
+     */
+    private fun RemoteViews.fill(view: Int, parts: List<Part>) {
+        removeAllViews(view)
+        parts.forEach { addView(view, it.views) }
+    }
+
+    /** The room inside [view], in dp. */
+    private fun RemoteViews.pad(view: Int, side: Int = 0, top: Int = 0, bottom: Int = 0) {
+        fun px(dp: Int) = (dp * metrics.density).toInt()
+        setViewPadding(view, px(side), px(top), px(side), px(bottom))
+    }
 
     /** Shows [value], or nothing if it is empty, and returns the space it takes. */
     private fun RemoteViews.write(
