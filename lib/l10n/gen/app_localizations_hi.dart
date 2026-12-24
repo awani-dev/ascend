@@ -1047,7 +1047,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askOnHome => 'होम पेज पर पूछें';
 
   @override
-  String get askOnHomeHint => 'सवाल और मग़रिब तक का काउंटडाउन दिखाता है।';
+  String get askOnHomeHint =>
+      'योजना से बाहर के हर दिन पूछता है। योजना के दिनों में मग़रिब तक की उलटी गिनती बिना पूछे दिखती है।';
 
   @override
   String get fastingRemindersHint =>

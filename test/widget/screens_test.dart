@@ -77,7 +77,7 @@ void main() {
       onboarded: true,
       place: algiers,
       // This day is in Ramadan, so a plan with it would not ask.
-      fasting: FastingSettings(plan: FastingPlan(days: {})),
+      fasting: FastingSettings(askOnHome: true, plan: FastingPlan(days: {})),
     ),
     int hour = 13,
     int minute = 0,
@@ -851,7 +851,10 @@ void main() {
         await tester.start(
           app(
             settings: settings.copyWith(
-              fasting: const FastingSettings(plan: FastingPlan(days: {})),
+              fasting: const FastingSettings(
+                askOnHome: true,
+                plan: FastingPlan(days: {}),
+              ),
             ),
           ),
           size: size,

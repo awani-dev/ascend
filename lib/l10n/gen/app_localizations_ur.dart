@@ -1049,7 +1049,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get askOnHome => 'ہوم پیج پر پوچھیں';
 
   @override
-  String get askOnHomeHint => 'سوال اور مغرب تک الٹی گنتی دکھاتا ہے۔';
+  String get askOnHomeHint =>
+      'منصوبے سے باہر ہر دن پوچھتا ہے۔ منصوبے کے دنوں میں مغرب تک کی الٹی گنتی بغیر پوچھے دکھائی دیتی ہے۔';
 
   @override
   String get fastingRemindersHint =>

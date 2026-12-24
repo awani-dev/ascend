@@ -1063,7 +1063,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get askOnHome => 'Спрашивать на главной';
 
   @override
-  String get askOnHomeHint => 'Показывает вопрос и отсчёт до магриба.';
+  String get askOnHomeHint =>
+      'Спрашивает каждый день вне вашего плана. В дни плана отсчёт до Магриба идёт без вопроса.';
 
   @override
   String get fastingRemindersHint =>

@@ -236,7 +236,7 @@ final class FastingPlan {
 
 final class FastingSettings {
   const new({
-    this.askOnHome = true,
+    this.askOnHome = false,
     this.plan = const FastingPlan(),
     this.suhoorReminder = const Minutes(45),
     this.iftarReminder = const Minutes(15),
@@ -252,7 +252,8 @@ final class FastingSettings {
       _ => null,
     };
     return FastingSettings(
-      askOnHome: json['askOnHome']! as bool,
+      // Missing before it was off by default, when it was called askOnHome.
+      askOnHome: json['askDaily'] as bool? ?? false,
       plan: FastingPlan.fromJson(json),
       suhoorReminder: minutes('suhoor'),
       iftarReminder: minutes('iftar'),
@@ -271,6 +272,7 @@ final class FastingSettings {
   static const minReminder = 5;
   static const maxReminder = 180;
 
+  /// Whether home asks on days that are not in the plan.
   final bool askOnHome;
 
   /// On its days the user is taken to fast until they answer no.
@@ -309,7 +311,7 @@ final class FastingSettings {
   );
 
   Map<String, Object?> toJson() => {
-    'askOnHome': askOnHome,
+    'askDaily': askOnHome,
     ...plan.toJson(),
     'suhoor': suhoorReminder?.value,
     'iftar': iftarReminder?.value,

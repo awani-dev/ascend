@@ -309,7 +309,7 @@
   "background": "Arrière-plan",
   "opacity": "Opacité de l’arrière-plan",
   "askOnHome": "Demander sur l’accueil",
-  "askOnHomeHint": "Affiche la question et le compte à rebours jusqu’au Maghrib.",
+  "askOnHomeHint": "Demande chaque jour hors de votre plan. Les jours du plan affichent le décompte jusqu’au Maghrib sans question.",
   "fastingRemindersHint": "Ces rappels arrivent les jours de votre plan. Ceux de l’iftar arrivent aussi les autres jours où vous répondez oui. Les heures calmes les rendent silencieux.",
   "suhoorReminder": "Avant la fin du souhour",
   "iftarReminder": "Avant l’iftar",

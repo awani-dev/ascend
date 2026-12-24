@@ -144,6 +144,26 @@ void main() {
     await tester.stop();
   });
 
+  testWidgets('home does not ask unless the user wants that', (tester) async {
+    await tester.start(app());
+    expect(find.text('Fasting today?'), findsNothing);
+    expect(find.textContaining('Iftar in'), findsNothing);
+    await tester.stop();
+  });
+
+  testWidgets('one tap leads back to the current month', (tester) async {
+    await tester.start(app(), size: const Size(400, 900));
+    await openPlan(tester);
+    expect(find.byIcon(Icons.today_outlined), findsNothing);
+    await tap(tester, find.byTooltip('Next month'));
+    await tap(tester, find.byTooltip('Next month'));
+    expect(find.text('July 2026'), findsOneWidget);
+    await tap(tester, find.byIcon(Icons.today_outlined));
+    expect(find.text('May 2026'), findsOneWidget);
+    expect(find.byIcon(Icons.today_outlined), findsNothing);
+    await tester.stop();
+  });
+
   testWidgets('on Eid home says so and asks nothing', (tester) async {
     // 10 Dhu al-Hijjah 1447.
     final a = TestApp(now: local(_zone, 2026, 5, 27, 13));

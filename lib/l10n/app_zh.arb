@@ -309,7 +309,7 @@
   "background": "背景",
   "opacity": "背景不透明度",
   "askOnHome": "在首页询问",
-  "askOnHomeHint": "显示问题以及到昏礼的倒计时。",
+  "askOnHomeHint": "在计划以外的日子每天询问。计划中的日子会直接显示到昏礼的倒计时。",
   "fastingRemindersHint": "这些提醒会在计划中的日子送达。其他日子回答“是”时，也会有开斋提醒。安静时段内同样静音。",
   "suhoorReminder": "封斋饭结束前",
   "iftarReminder": "开斋前",

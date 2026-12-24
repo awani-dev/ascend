@@ -1017,7 +1017,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askOnHome => '在首页询问';
 
   @override
-  String get askOnHomeHint => '显示问题以及到昏礼的倒计时。';
+  String get askOnHomeHint => '在计划以外的日子每天询问。计划中的日子会直接显示到昏礼的倒计时。';
 
   @override
   String get fastingRemindersHint =>

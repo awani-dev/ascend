@@ -309,7 +309,7 @@
   "background": "Arka plan",
   "opacity": "Arka plan opaklığı",
   "askOnHome": "Ana sayfada sor",
-  "askOnHomeHint": "Soruyu ve akşama geri sayımı gösterir.",
+  "askOnHomeHint": "Planınız dışındaki her gün sorar. Plandaki günlerde akşama geri sayım sorulmadan görünür.",
   "fastingRemindersHint": "Bu hatırlatmalar planınızdaki günlerde gelir. İftar hatırlatmaları evet dediğiniz diğer günlerde de gelir. Sessiz saatler bunları da sessizleştirir.",
   "suhoorReminder": "Sahur bitmeden önce",
   "iftarReminder": "İftardan önce",

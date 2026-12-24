@@ -337,7 +337,7 @@
   "background": "Background",
   "opacity": "Background opacity",
   "askOnHome": "Ask on the home screen",
-  "askOnHomeHint": "Shows the question and the countdown to Maghrib.",
+  "askOnHomeHint": "Asks each day outside your plan. Days of the plan count down to Maghrib without it.",
   "fastingRemindersHint": "These reminders come on the days of your plan. The iftar ones also come on other days when you answer yes. Quiet hours make them silent too.",
   "suhoorReminder": "Before suhoor ends",
   "iftarReminder": "Before iftar",

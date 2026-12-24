@@ -1066,7 +1066,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get askOnHomeHint =>
-      'Affiche la question et le compte à rebours jusqu’au Maghrib.';
+      'Demande chaque jour hors de votre plan. Les jours du plan affichent le décompte jusqu’au Maghrib sans question.';
 
   @override
   String get fastingRemindersHint =>

@@ -1060,7 +1060,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get askOnHome => 'السؤال في الشاشة الرئيسية';
 
   @override
-  String get askOnHomeHint => 'يعرض السؤال والعد التنازلي إلى المغرب.';
+  String get askOnHomeHint =>
+      'يسألك كل يوم خارج خطتك. أما أيام الخطة فيظهر فيها العدّ إلى المغرب من دون سؤال.';
 
   @override
   String get fastingRemindersHint =>

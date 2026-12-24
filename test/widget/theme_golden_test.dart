@@ -111,7 +111,7 @@ void main() {
       settings: const AppSettings(
         onboarded: true,
         place: algiers,
-        fasting: FastingSettings(plan: FastingPlan(days: {})),
+        fasting: FastingSettings(askOnHome: true, plan: FastingPlan(days: {})),
       ),
     );
     await tester.pumpWidget(app.wrap(const AscendApp()));

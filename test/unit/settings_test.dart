@@ -129,7 +129,7 @@ final _custom = AppSettings(
   ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   fasting: FastingSettings(
-    askOnHome: false,
+    askOnHome: true,
     plan: FastingPlan(
       days: const {FastDay.whiteDays, FastDay.ashura},
       weekdays: const {DateTime.monday, DateTime.saturday},

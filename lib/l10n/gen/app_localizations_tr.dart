@@ -1051,7 +1051,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get askOnHome => 'Ana sayfada sor';
 
   @override
-  String get askOnHomeHint => 'Soruyu ve akşama geri sayımı gösterir.';
+  String get askOnHomeHint =>
+      'Planınız dışındaki her gün sorar. Plandaki günlerde akşama geri sayım sorulmadan görünür.';
 
   @override
   String get fastingRemindersHint =>

@@ -1974,7 +1974,7 @@ abstract class AppLocalizations {
   /// No description provided for @askOnHomeHint.
   ///
   /// In en, this message translates to:
-  /// **'Shows the question and the countdown to Maghrib.'**
+  /// **'Asks each day outside your plan. Days of the plan count down to Maghrib without it.'**
   String get askOnHomeHint;
 
   /// No description provided for @fastingRemindersHint.

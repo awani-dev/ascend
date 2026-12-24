@@ -71,6 +71,15 @@ const _version1 = '''
 Map<String, Object?> _saved() => jsonDecode(_version1) as Map<String, Object?>;
 
 void main() {
+  test('the question about fasting is off, also after an update', () {
+    const settings = FastingSettings();
+    expect(settings.askOnHome, isFalse);
+    final saved = settings.toJson()
+      ..remove('askDaily')
+      ..['askOnHome'] = true;
+    expect(FastingSettings.fromJson(saved).askOnHome, isFalse);
+  });
+
   test('version 1 settings keep every choice', () {
     final s = AppSettings.tryParse(_saved()).valueOrNull!;
 

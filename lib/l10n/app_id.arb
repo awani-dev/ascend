@@ -309,7 +309,7 @@
   "background": "Latar",
   "opacity": "Opasitas latar",
   "askOnHome": "Tanyakan di beranda",
-  "askOnHomeHint": "Menampilkan pertanyaan dan hitung mundur ke Magrib.",
+  "askOnHomeHint": "Bertanya setiap hari di luar rencana Anda. Hari dalam rencana langsung menampilkan hitung mundur ke Magrib.",
   "fastingRemindersHint": "Pengingat ini datang pada hari-hari dalam rencana Anda. Pengingat buka puasa juga datang pada hari lain saat Anda menjawab ya. Jam tenang membuatnya senyap juga.",
   "suhoorReminder": "Sebelum sahur berakhir",
   "iftarReminder": "Sebelum buka puasa",

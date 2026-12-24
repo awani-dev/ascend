@@ -1057,7 +1057,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get askOnHome => 'Auf der Startseite fragen';
 
   @override
-  String get askOnHomeHint => 'Zeigt die Frage und den Countdown bis Maghrib.';
+  String get askOnHomeHint =>
+      'Fragt an jedem Tag außerhalb deines Plans. An Tagen des Plans läuft der Countdown bis Maghrib ohne Frage.';
 
   @override
   String get fastingRemindersHint =>

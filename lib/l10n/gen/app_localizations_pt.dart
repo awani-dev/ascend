@@ -1059,7 +1059,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get askOnHome => 'Perguntar na tela inicial';
 
   @override
-  String get askOnHomeHint => 'Mostra a pergunta e a contagem até Maghrib.';
+  String get askOnHomeHint =>
+      'Pergunta a cada dia fora do seu plano. Os dias do plano mostram a contagem até o Maghrib sem perguntar.';
 
   @override
   String get fastingRemindersHint =>

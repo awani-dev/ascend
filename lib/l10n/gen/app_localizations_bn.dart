@@ -1043,7 +1043,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get askOnHome => 'হোম পেজে জিজ্ঞেস করুন';
 
   @override
-  String get askOnHomeHint => 'প্রশ্ন ও মাগরিব পর্যন্ত কাউন্টডাউন দেখায়।';
+  String get askOnHomeHint =>
+      'পরিকল্পনার বাইরের প্রতিদিন জিজ্ঞেস করে। পরিকল্পনার দিনে মাগরিব পর্যন্ত কাউন্টডাউন না জিজ্ঞেস করেই দেখায়।';
 
   @override
   String get fastingRemindersHint =>

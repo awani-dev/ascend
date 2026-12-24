@@ -1051,7 +1051,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get askOnHomeHint =>
-      'Menampilkan pertanyaan dan hitung mundur ke Magrib.';
+      'Bertanya setiap hari di luar rencana Anda. Hari dalam rencana langsung menampilkan hitung mundur ke Magrib.';
 
   @override
   String get fastingRemindersHint =>

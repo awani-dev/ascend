@@ -77,15 +77,12 @@ final hijriLookupProvider =
     });
 
 final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
-  if (!ref.watch(settingsProvider.select((s) => s.fasting.askOnHome))) {
-    return FastingStatus.hidden;
-  }
   final day = ref.watch(_todayTimesProvider);
   final answer = ref.watch(fastingProvider);
   // Nothing is shown until the stored answer is known, so it never flickers.
   if (day == null || answer.isLoading) return FastingStatus.hidden;
   final today = ref.watch(todayProvider);
-  return FastingStatus.resolve(
+  final status = FastingStatus.resolve(
     answer: answer.value,
     isPlanned: ref.watch(plannedFastProvider(today)),
     isForbidden: FastingPlan.isForbidden(ref.watch(hijriOfDayProvider(today))),
@@ -93,10 +90,14 @@ final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
     now: ref.watch(nowProvider),
     maghrib: day[Prayer.maghrib],
   );
+  final asks = ref.watch(settingsProvider.select((s) => s.fasting.askOnHome));
+  return status == FastingStatus.unanswered && !asks
+      ? FastingStatus.hidden
+      : status;
 });
 
-/// Asks once a day, with both answers one tap away. Takes no room once it is
-/// answered, or on a day of the plan, which needs no answer.
+/// Asks once a day if the user wants that, with both answers one tap away. A
+/// day of the plan needs no answer, but it can be changed here.
 class FastingQuestion extends ConsumerWidget {
   const new({super.key});
 

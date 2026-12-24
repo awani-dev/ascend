@@ -309,7 +309,7 @@
   "background": "Fundo",
   "opacity": "Opacidade do fundo",
   "askOnHome": "Perguntar na tela inicial",
-  "askOnHomeHint": "Mostra a pergunta e a contagem até Maghrib.",
+  "askOnHomeHint": "Pergunta a cada dia fora do seu plano. Os dias do plano mostram a contagem até o Maghrib sem perguntar.",
   "fastingRemindersHint": "Estes lembretes chegam nos dias do seu plano. Os do iftar chegam também em outros dias quando você responde sim. As horas de silêncio também os silenciam.",
   "suhoorReminder": "Antes do fim do suhur",
   "iftarReminder": "Antes do iftar",

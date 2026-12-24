@@ -1054,7 +1054,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askOnHomeHint =>
-      'Shows the question and the countdown to Maghrib.';
+      'Asks each day outside your plan. Days of the plan count down to Maghrib without it.';
 
   @override
   String get fastingRemindersHint =>

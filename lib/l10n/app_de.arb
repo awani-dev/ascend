@@ -309,7 +309,7 @@
   "background": "Hintergrund",
   "opacity": "Deckkraft des Hintergrunds",
   "askOnHome": "Auf der Startseite fragen",
-  "askOnHomeHint": "Zeigt die Frage und den Countdown bis Maghrib.",
+  "askOnHomeHint": "Fragt an jedem Tag außerhalb deines Plans. An Tagen des Plans läuft der Countdown bis Maghrib ohne Frage.",
   "fastingRemindersHint": "Diese Erinnerungen kommen an den Tagen deines Plans. Die zum Iftar kommen auch an anderen Tagen, wenn du Ja antwortest. Ruhezeiten machen auch sie lautlos.",
   "suhoorReminder": "Vor dem Ende von Suhur",
   "iftarReminder": "Vor dem Iftar",
