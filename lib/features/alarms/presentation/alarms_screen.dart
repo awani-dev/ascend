@@ -56,7 +56,7 @@ class AlarmsScreen extends ConsumerWidget {
         if (saved.hasError)
           SliverToBoxAdapter(
             child: EmptyState(
-              icon: Icons.error_outlined,
+              icon: Icons.error_outline_outlined,
               text: l10n.alarmsNotLoaded,
             ),
           )

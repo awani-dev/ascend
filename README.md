@@ -225,6 +225,10 @@ On both platforms:
 - [ ] iOS: check the default, dark and tinted icons.
 - [ ] Android: swipe the countdown away. It returns.
 - [ ] Android: try each dismiss challenge, and snooze.
+- [ ] Android: with the largest text of the phone, let an alarm with each challenge ring. Every button can be reached. In place of shaking, a sum can be solved. A wrong sum says so.
+- [ ] Android: tap a reminder of the morning athkar, with the app closed and with it open. Those athkar open, and Back leads to the others. A notice of a missed alarm opens the alarms.
+- [ ] Android: change the vibration of reminders a few times. The phone's notification settings for Ascend show one "Prayer reminders" for each kind in use, not one for each kind ever tried.
+- [ ] Reset the settings, then take it back under **Your data**. Everything is as before, and the alarms are registered again.
 - [ ] iOS: the Live Activity and each widget count down correctly: small, medium, large, and the three on the Lock Screen. Also try the tinted and clear styles. A tap opens the prayer times.
 - [ ] iOS: leave the app closed for two days. Reminders continue.
 - [ ] Choose pure black on an OLED screen. The background pixels are off.

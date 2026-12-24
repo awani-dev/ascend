@@ -47,8 +47,11 @@ Future<void> showAlarmEditor(
       persist: false,
       action: SnackBarAction(
         label: l10n.keepEditing,
-        onPressed: () =>
-            unawaited(showAlarmEditor(context, alarm, edited: draft)),
+        onPressed: () {
+          // The alarm may be gone from the page by then.
+          if (!context.mounted) return;
+          unawaited(showAlarmEditor(context, alarm, edited: draft));
+        },
       ),
     );
   }

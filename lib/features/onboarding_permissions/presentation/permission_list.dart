@@ -237,7 +237,7 @@ class _PermissionTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(
-        granted ? Icons.check_circle_outlined : Icons.error_outlined,
+        granted ? Icons.check_circle_outlined : Icons.error_outline_outlined,
         color: granted ? colors.primary : colors.error,
       ),
       title: Text(title),

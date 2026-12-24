@@ -126,7 +126,7 @@ class FastingNote extends ConsumerWidget {
           ),
         );
       case FastingStatus.notFasting:
-        return _ChangeButton(l10n.notFasting, color: color);
+        return _ChangeButton(l10n.notFasting, color: color, hasSign: true);
       case FastingStatus.completed:
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -167,7 +167,12 @@ class FastingNote extends ConsumerWidget {
 }
 
 class _ChangeButton extends ConsumerWidget {
-  const new(this.text, {required this.color, this.spoken});
+  const new(
+    this.text, {
+    required this.color,
+    this.spoken,
+    this.hasSign = false,
+  });
 
   final String text;
   final Color color;
@@ -175,12 +180,15 @@ class _ChangeButton extends ConsumerWidget {
   /// For screen readers, when [text] is shortened.
   final String? spoken;
 
+  /// Whether to show that it can be changed, for a text that looks like the
+  /// plain words beside other times.
+  final bool hasSign;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
     hint: context.l10n.changeAnswer,
     child: TextButton.icon(
-      // Without a sign, it looks like the plain words beside other times.
-      icon: const Icon(Icons.edit_outlined, size: 16),
+      icon: hasSign ? const Icon(Icons.edit_outlined, size: 16) : null,
       iconAlignment: IconAlignment.end,
       style: TextButton.styleFrom(
         foregroundColor: color,

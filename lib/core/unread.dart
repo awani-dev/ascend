@@ -28,12 +28,12 @@ class Unread extends StatelessWidget {
       child: isRow
           ? ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.error_outlined),
+              leading: const Icon(Icons.error_outline_outlined),
               title: Text(l10n.notLoaded),
               trailing: retry,
             )
           : EmptyState(
-              icon: Icons.error_outlined,
+              icon: Icons.error_outline_outlined,
               text: l10n.notLoaded,
               action: retry,
             ),

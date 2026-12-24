@@ -44,7 +44,7 @@ class _StartFailedAppState extends State<StartFailedApp> {
               children: [
                 Expanded(
                   child: EmptyState(
-                    icon: Icons.error_outlined,
+                    icon: Icons.error_outline_outlined,
                     text: '${l10n.startFailed}\n\n${l10n.startFailedHint}',
                   ),
                 ),
