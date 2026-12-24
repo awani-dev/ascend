@@ -102,14 +102,21 @@ class RingService : Service() {
             AudioAttributes.USAGE_NOTIFICATION_RINGTONE,
             loop = false,
         )
-        player?.setVolume(reminder.volume / 100f, reminder.volume / 100f)
+        val playing = player
+        if (playing == null) {
+            // The reminder matters more than its sound.
+            finish()
+            Notifications(this).showReminder(reminder)
+            return
+        }
+        playing.setVolume(reminder.volume / 100f, reminder.volume / 100f)
         Vibrations.play(this, reminder.vibration)
-        player?.setOnCompletionListener {
+        playing.setOnCompletionListener {
             // Leave the notification behind once the audio ends.
             silence()
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_DETACH)
             stopSelf()
-        } ?: finish()
+        }
     }
 
     private fun play(uri: Uri, fallback: Uri, usage: Int, loop: Boolean) {
@@ -184,7 +191,7 @@ class RingService : Service() {
         if (current.count < current.alarm.maxSnoozes) {
             snooze()
         } else {
-            Notifications(this).showMissed(current.alarm)
+            Notifications(this).showMissed(listOf(current.alarm))
             finish()
         }
     }
@@ -246,7 +253,7 @@ class RingService : Service() {
         const val ACTION_ENDED = "app.ascend.RING_ENDED"
         const val EXTRA_ITEM = "item"
         const val EXTRA_COUNT = "count"
-        private const val RING_LIMIT_MS = 10 * 60 * 1000L
+        const val RING_LIMIT_MS = 10 * 60 * 1000L
         private const val MIN_VOLUME = 0.08f
 
         fun startAlarm(context: Context, alarm: NativeAlarm, snoozeCount: Int) = start(

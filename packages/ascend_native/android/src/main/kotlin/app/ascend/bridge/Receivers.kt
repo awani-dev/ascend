@@ -3,6 +3,7 @@ package app.ascend.bridge
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 
 /** Fires at the exact moment of a reminder, alarm, snooze or redraw. */
 class TriggerReceiver : BroadcastReceiver() {
@@ -46,6 +47,7 @@ class SystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in HANDLED) return
         if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) AppIcons(context).repair()
+        catchUp(context)
         TriggerScheduler(context).registerAll()
         Surfaces.refresh(context)
         // WorkManager and Dart need the files that are still locked.
@@ -53,6 +55,22 @@ class SystemEventReceiver : BroadcastReceiver() {
         if (!BootStorage.isUnlocked(context)) return
         // Localized times and the rolling window need Dart to re-plan.
         ReplanWorker.runSoon(context)
+    }
+
+    /** Deals once with the alarms that were due while the phone was off. */
+    private fun catchUp(context: Context) {
+        val store = PlanStore(context)
+        val boot = Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0)
+        if (store.bootCount == boot) return
+        store.bootCount = boot
+        val missed = TriggerScheduler(context).missed()
+        val latest = missed.lastOrNull() ?: return
+        // It would still be ringing if the phone had been on.
+        val isStillDue = System.currentTimeMillis() - latest.atMs < RingService.RING_LIMIT_MS
+        if (isStillDue) RingService.startAlarm(context, latest.alarm, latest.count)
+        Notifications(context).showMissed(
+            (if (isStillDue) missed.dropLast(1) else missed).map { it.alarm },
+        )
     }
 
     private companion object {

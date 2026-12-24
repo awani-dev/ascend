@@ -32,6 +32,20 @@ class TriggerScheduler(private val context: Context) {
         PrayerSilence(context).refresh(store.load())
     }
 
+    /**
+     * Alarms that were due while the phone was off, oldest first. One that rang
+     * is no longer registered. Ask before [registerAll], which forgets them.
+     */
+    fun missed(now: Long = System.currentTimeMillis()): List<Snooze> {
+        val registered = store.registeredUris
+        val alarms = store.load()?.alarms.orEmpty()
+            .filter { uriFor(NativeTriggerKind.ALARM, it.id) in registered }
+            .map { Snooze(it, it.atMs, count = 0) }
+        val snoozes = store.snoozes
+            .filter { uriFor(NativeTriggerKind.SNOOZE, it.alarm.id) in registered }
+        return (alarms + snoozes).filter { it.atMs <= now }.sortedBy { it.atMs }
+    }
+
     fun pending(now: Long = System.currentTimeMillis()): List<NativePending> {
         val test = store.testAlarm?.takeIf { it.atMs > now }
             ?.let { NativePending(it.id, it.atMs, NativeTriggerKind.ALARM) }

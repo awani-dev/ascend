@@ -40,6 +40,11 @@ class PlanStore(context: Context) {
         get() = prefs.getStringSet("registered", emptySet()).orEmpty().toSet()
         set(value) = prefs.edit().putStringSet("registered", value).apply()
 
+    /** Which start of the phone the triggers were last registered in. */
+    var bootCount: Int
+        get() = prefs.getInt("bootCount", 0)
+        set(value) = prefs.edit().putInt("bootCount", value).apply()
+
     /** What the pictures in the widget picker were last drawn from. */
     var previewLook: String?
         get() = prefs.getString("previewLook", null)

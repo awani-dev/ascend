@@ -197,14 +197,21 @@ class Notifications(private val context: Context) {
         return builder.addAction(0, strings?.dismiss ?: "Dismiss", dismiss).build()
     }
 
-    fun showMissed(alarm: NativeAlarm) = post(
-        MISSED_ID,
-        builder(silentChannel())
-            .setMessage(strings?.missedAlarm ?: "Missed alarm", alarm.title)
-            .setContentIntent(TriggerScheduler.openAppIntent(context))
-            .setAutoCancel(true)
-            .build(),
-    )
+    /** One notification for all [alarms], oldest first. The newest are named. */
+    fun showMissed(alarms: List<NativeAlarm>) {
+        if (alarms.isEmpty()) return
+        val names = alarms.takeLast(MISSED_LINES).reversed().joinToString("\n") {
+            listOf(it.title, it.body).filter(String::isNotEmpty).joinToString(" \u00B7 ")
+        }
+        post(
+            MISSED_ID,
+            builder(silentChannel())
+                .setMessage(strings?.missedAlarm ?: "Missed alarm", names)
+                .setContentIntent(TriggerScheduler.openAppIntent(context))
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
 
     /** Ongoing next-prayer notification. The countdown ticks in System UI. */
     fun persistent(plan: NativePlan): Notification? {
@@ -331,5 +338,6 @@ class Notifications(private val context: Context) {
         private const val REMINDER_ID = 1003
         private const val MISSED_ID = 1004
         private const val TIMED_ID = 1005
+        private const val MISSED_LINES = 4
     }
 }
