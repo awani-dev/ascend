@@ -77,6 +77,10 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
 
   final ZoneService _zones;
 
+  /// For a rough place, one that the phone found this recently will do. Then
+  /// nothing has to be switched on to find it again.
+  static const _recent = Duration(minutes: 30);
+
   @override
   Future<String> deviceZoneId() async {
     try {
@@ -107,6 +111,11 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
           permanently: permission == LocationPermission.deniedForever,
         ),
       );
+    }
+    final known = exact ? null : await Geolocator.getLastKnownPosition();
+    if (known != null &&
+        DateTime.now().difference(known.timestamp).abs() < _recent) {
+      return _fix(known);
     }
     // The Qibla near Makkah needs an exact place. Indoors that can take too
     // long, and then a rough one will do, as the page shows how rough it is.
