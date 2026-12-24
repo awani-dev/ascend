@@ -18,7 +18,6 @@ import '../support/fakes.dart';
 const _pages = [
   ...[
     '/',
-    '/day',
     '/quran',
     '/athkar',
     '/alarms',

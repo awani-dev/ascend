@@ -4,8 +4,10 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/day_list.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
@@ -129,20 +131,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: Column(
                         children: [
                           const BlockedWarning(),
+                          const ForbiddenNow(),
                           // The one main button, unless the sky has it.
                           Entrance(
                             order: 1,
                             child: ContinueReadingButton(isMain: hasTimes),
                           ),
-                          if (schedule != null)
-                            const Entrance(order: 1, child: _DateLine())
-                          else
-                            const Padding(
-                              padding: EdgeInsets.only(top: 12),
-                              child: Entrance(order: 1, child: CounterTile()),
-                            ),
-                          if (hasTimes)
-                            const Entrance(order: 2, child: DayList()),
+                          const SizedBox(height: 8),
+                          const Entrance(order: 1, child: DhikrButtons()),
+                          if (hasTimes) ...[
+                            const SizedBox(height: 4),
+                            const Entrance(order: 2, child: _DateLine()),
+                            const Entrance(order: 2, child: DayTimes()),
+                          ],
                         ],
                       ),
                     ),
@@ -158,22 +159,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-/// The moon and the Hijri date, with the dhikr counter at the far end.
+/// The moon and the Hijri date, with the fast of today beside it, or the
+/// question about it below.
 class _DateLine extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => const Row(
-    children: [
-      Expanded(
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: MoonDate(),
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const MoonDate(),
+              FastingNote(
+                color: colors.onSurfaceVariant,
+                activeColor: colors.primary,
+              ),
+            ],
+          ),
         ),
-      ),
-      CounterButton(),
-    ],
-  );
+        const FastingQuestion(),
+      ],
+    );
+  }
 }
 
 /// Keeps the clock and battery readable: it has the colours of the sky that is

@@ -4,9 +4,12 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -85,38 +88,124 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
   }
 }
 
-/// Opens the dhikr counter with the dhikr that was used last. An icon at the
-/// end of a line, or a [CounterTile] where there is no such line.
-class CounterButton extends ConsumerWidget {
+/// The morning and evening athkar and the dhikr counter, side by side. The
+/// athkar that are due now stand out.
+class DhikrButtons extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => IconButton(
-    tooltip: context.l10n.tasbeeh,
-    onPressed: _opener(context, ref),
-    icon: const Icon(Icons.touch_app_outlined),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final due = ref.watch(activeAthkarProvider)?.period;
+    // The counter opens with the dhikr that was used last.
+    final last = ref.watch(tasbeehProvider.select((t) => t.value?.current));
+    final buttons = [
+      for (final period in AthkarPeriod.values)
+        (
+          icon: DayMoment.ofPrayer(switch (period) {
+            AthkarPeriod.morning => Prayer.sunrise,
+            AthkarPeriod.evening => Prayer.maghrib,
+          }).icon,
+          label: switch (period) {
+            AthkarPeriod.morning => l10n.morningAthkar,
+            AthkarPeriod.evening => l10n.eveningAthkar,
+          },
+          isDue: period == due,
+          route: '/read-athkar/${period.categoryId}',
+        ),
+      (
+        icon: const Icon(Icons.touch_app_outlined),
+        label: l10n.tasbeeh,
+        isDue: false,
+        route: last == null ? '/tasbeeh' : '/tasbeeh/${last.id}',
+      ),
+    ];
+    // Large words need the whole width.
+    final isWide = MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.3;
+    final children = [
+      for (final button in buttons)
+        _DhikrButton(
+          icon: button.icon,
+          label: button.label,
+          isDue: button.isDue,
+          isTall: isWide,
+          onTap: () => unawaited(context.push(button.route)),
+        ),
+    ];
+    return isWide
+        ? IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [for (final child in children) Expanded(child: child)],
+            ),
+          )
+        : Column(spacing: 8, children: children);
+  }
 }
 
-class CounterTile extends ConsumerWidget {
-  const new({super.key});
+class _DhikrButton extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.label,
+    required this.isDue,
+    required this.isTall,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final String label;
+  final bool isDue;
+
+  /// The icon stands above the label, or else beside it.
+  final bool isTall;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: ListTile(
-      leading: const Icon(Icons.touch_app_outlined),
-      title: Text(context.l10n.tasbeeh),
-      onTap: _opener(context, ref),
-    ),
-  );
-}
-
-VoidCallback _opener(BuildContext context, WidgetRef ref) {
-  final item = ref.watch(tasbeehProvider.select((t) => t.value?.current));
-  return () => unawaited(
-    context.push(item == null ? '/tasbeeh' : '/tasbeeh/${item.id}'),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final color = isDue ? colors.onPrimaryContainer : colors.onSurface;
+    final image = IconTheme.merge(
+      data: IconThemeData(size: 26, color: color),
+      child: icon,
+    );
+    final text = Text(
+      label,
+      textAlign: isTall ? TextAlign.center : null,
+      style: theme.textTheme.labelLarge?.copyWith(color: color),
+    );
+    return Semantics(
+      button: true,
+      selected: isDue,
+      child: Card(
+        color: isDue ? colors.primaryContainer : null,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isTall ? 6 : 16,
+              vertical: 12,
+            ),
+            child: isTall
+                ? Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 6,
+                    children: [image, text],
+                  )
+                : Row(
+                    spacing: 16,
+                    children: [
+                      image,
+                      Expanded(child: text),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The sky with a message and one button, where the countdown would be.

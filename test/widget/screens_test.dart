@@ -17,7 +17,7 @@ import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -45,12 +45,6 @@ extension on WidgetTester {
       ..devicePixelRatio = 1;
     addTearDown(view.reset);
     await pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-  }
-
-  /// The page with every time of the day and its bell.
-  Future<void> openDay() async {
-    await tap(find.text('Maghrib'));
     await settle();
   }
 
@@ -250,7 +244,7 @@ void main() {
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.
     expect(ring, findsNothing);
-    final card = find.byTooltip('Dhikr counter');
+    final card = find.text('Dhikr counter');
     await tester.ensureVisible(card);
     await tester.settle();
     final router = GoRouter.of(tester.element(card));
@@ -309,7 +303,6 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
-    await tester.openDay();
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
     expect(find.byIcon(Icons.notifications_outlined), findsNWidgets(5));
     await tester.ensureVisible(find.byTooltip('Mute Fajr: Tomorrow'));
@@ -668,7 +661,6 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
-    await tester.openDay();
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
@@ -676,7 +668,7 @@ void main() {
     await tester.pump();
     // During a slide both days would be on screen.
     expect(
-      find.descendant(of: find.byType(DayScreen), matching: find.text('Fajr')),
+      find.descendant(of: find.byType(DayTimes), matching: find.text('Fajr')),
       findsOneWidget,
     );
     await tester.stop();
@@ -897,7 +889,6 @@ void main() {
 
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));
         for (final path in [
-          '/day',
           '/fasting',
           '/moon',
           '/month',
@@ -974,7 +965,6 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     await tester.start(a);
-    await tester.openDay();
     for (final name in ['Sunrise', 'Duha']) {
       final bell = find.byTooltip('Unmute $name: Every day');
       await tester.ensureVisible(bell);
@@ -1036,7 +1026,6 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     }
     await tester.openTab('Prayers');
-    await tester.openDay();
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();

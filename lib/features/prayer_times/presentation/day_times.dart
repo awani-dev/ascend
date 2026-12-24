@@ -5,39 +5,27 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Every time of one day with its bell, and the way to other days. It opens on
-/// the day of the next prayer, so after Isha that is tomorrow.
-class DayScreen extends ConsumerStatefulWidget {
+/// Every time of one day with its bell, the way to other days, and the times
+/// when prayer is forbidden. It follows the next prayer, so after Isha it shows
+/// tomorrow, until another day is chosen.
+class DayTimes extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  ConsumerState<DayScreen> createState() => _DayScreenState();
+  ConsumerState<DayTimes> createState() => _DayTimesState();
 }
 
-class _DayScreenState extends ConsumerState<DayScreen> {
-  /// Days away from today.
-  late int _offset;
+class _DayTimesState extends ConsumerState<DayTimes> {
+  CivilDate? _chosen;
   bool _forward = true;
-
-  @override
-  void initState() {
-    super.initState();
-    final next = ref.read(positionProvider)?.next.day;
-    _offset = next?.differenceInDays(ref.read(todayProvider)) ?? 0;
-  }
-
-  void _show(int offset) => setState(() {
-    _forward = offset > _offset;
-    _offset = offset;
-  });
 
   /// The day as plain text, to send to someone.
   String _asText(PrayerDay day) {
@@ -57,51 +45,65 @@ class _DayScreenState extends ConsumerState<DayScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final date = ref.watch(todayProvider).addDays(_offset);
+    final today = ref.watch(todayProvider);
+    final own = ref.watch(positionProvider.select((p) => p?.next.day)) ?? today;
+    final date = _chosen ?? own;
     final day = ref.watch(scheduleProvider)?.day(date).valueOrNull;
-    return ScrollPage(
-      title: l10n.prayerTimes,
-      actions: [
-        if (day != null)
-          IconButton(
-            tooltip: l10n.share,
-            onPressed: () => unawaited(shareText(_asText(day))),
-            icon: const Icon(Icons.share_outlined),
-          ),
-        const SizedBox(width: 8),
-      ],
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _DayHeader(date: date, offset: _offset, onShow: _show),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: SlideSwitcher(
-                      forward: _forward,
-                      child: KeyedSubtree(
-                        key: ValueKey(date),
-                        child: day == null
-                            ? Padding(
-                                padding: const EdgeInsets.all(24),
-                                child: Text(l10n.timesUnavailable),
-                              )
-                            : _Times(day),
-                      ),
+    return Column(
+      children: [
+        _DayHeader(
+          date: date,
+          onShow: (chosen) => setState(() {
+            _forward = chosen.compareTo(date) > 0;
+            _chosen = chosen == own ? null : chosen;
+          }),
+          onReturn: _chosen == null
+              ? null
+              : () => setState(() {
+                  _forward = own.compareTo(date) > 0;
+                  _chosen = null;
+                }),
+        ),
+        SlideSwitcher(
+          forward: _forward,
+          child: Column(
+            key: ValueKey(date),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: day == null
+                      ? Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(l10n.timesUnavailable),
+                        )
+                      : _Times(day),
+                ),
+              ),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: () => unawaited(context.push('/month')),
+                      child: Text(l10n.monthTable),
                     ),
-                  ),
+                    if (day != null)
+                      TextButton.icon(
+                        onPressed: () => unawaited(shareText(_asText(day))),
+                        icon: const Icon(Icons.share_outlined),
+                        label: Text(l10n.share),
+                      ),
+                  ],
                 ),
+              ),
+              if (day != null && day.forbidden.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                TextButton(
-                  onPressed: () => unawaited(context.push('/month')),
-                  child: Text(l10n.monthTable),
-                ),
+                ForbiddenTimes(day),
               ],
-            ),
+            ],
           ),
         ),
       ],
@@ -111,17 +113,21 @@ class _DayScreenState extends ConsumerState<DayScreen> {
 
 /// The day on show, with a step to the one before and after.
 class _DayHeader extends ConsumerWidget {
-  const new({required this.date, required this.offset, required this.onShow});
+  const new({required this.date, required this.onShow, required this.onReturn});
 
   final CivilDate date;
-  final int offset;
-  final ValueChanged<int> onShow;
+  final ValueChanged<CivilDate> onShow;
+
+  /// Goes back to the day of the next prayer. Null while that is on show.
+  final VoidCallback? onReturn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final hijri = ref.watch(hijriOfDayProvider(date));
+    final daysAway = date.differenceInDays(ref.watch(todayProvider));
+    final isNear = daysAway == 0 || daysAway == 1;
     final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -129,28 +135,28 @@ class _DayHeader extends ConsumerWidget {
         children: [
           IconButton(
             tooltip: l10n.previousDay,
-            onPressed: () => onShow(offset - 1),
+            onPressed: () => onShow(date.addDays(-1)),
             icon: const Icon(Icons.chevron_left_outlined),
           ),
           Expanded(
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
-              onTap: offset == 0 ? null : () => onShow(0),
+              onTap: onReturn,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(
                   children: [
                     Text(
-                      offset == 0 ? l10n.today : format.fullDate(date),
+                      isNear ? l10n.inDays(daysAway) : format.fullDate(date),
                       style: text.titleMedium,
                       textAlign: TextAlign.center,
                     ),
                     Text(
-                      switch ((offset, hijri)) {
-                        (0, _) => format.fullDate(date),
-                        (_, final h?) => format.hijri(h),
-                        _ => '',
-                      },
+                      isNear
+                          ? format.fullDate(date)
+                          : hijri == null
+                          ? ''
+                          : format.hijri(hijri),
                       style: text.bodySmall,
                       textAlign: TextAlign.center,
                     ),
@@ -161,7 +167,7 @@ class _DayHeader extends ConsumerWidget {
           ),
           IconButton(
             tooltip: l10n.nextDay,
-            onPressed: () => onShow(offset + 1),
+            onPressed: () => onShow(date.addDays(1)),
             icon: const Icon(Icons.chevron_right_outlined),
           ),
         ],
@@ -282,6 +288,9 @@ class _TimeRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final time = ref
+        .formatter(context)
+        .time(at, ref.watch(scheduleProvider)!.place.zoneId);
     final hasPassed = !ref.watch(nowProvider.select((now) => now.isBefore(at)));
     final foreground = isNext
         ? colors.onPrimaryContainer
@@ -344,22 +353,27 @@ class _TimeRow extends ConsumerWidget {
             const SizedBox(width: 12),
             Expanded(
               child: _NameAndTime(
-                name: Text(name, style: style),
-                time: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      ref
-                          .formatter(context)
-                          .time(at, ref.watch(scheduleProvider)!.place.zoneId),
-                      style: style?.copyWith(fontFeatures: tabularFigures),
-                    ),
-                    if (note != null)
+                // One thing to a screen reader.
+                name: Text(
+                  name,
+                  semanticsLabel: [name, time, ?note].join(', '),
+                  style: style,
+                ),
+                time: ExcludeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
                       Text(
-                        note!,
-                        style: text.bodySmall?.copyWith(color: foreground),
+                        time,
+                        style: style?.copyWith(fontFeatures: tabularFigures),
                       ),
-                  ],
+                      if (note != null)
+                        Text(
+                          note!,
+                          style: text.bodySmall?.copyWith(color: foreground),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

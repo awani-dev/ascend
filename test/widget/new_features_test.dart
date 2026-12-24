@@ -126,10 +126,9 @@ void main() {
     await settle(tester);
     expect(shared.last, endsWith('(الإخلاص 1)'));
 
-    router.go('/day');
+    router.go('/');
     await settle(tester);
-    await tester.tap(find.byTooltip('Share'));
-    await settle(tester);
+    await tapOn(tester, find.text('Share'));
     expect(shared.last, startsWith('Prayer times · Algiers\n'));
     expect(shared.last, contains('Asr: 15:45'));
     await stop(tester);
@@ -209,7 +208,6 @@ void main() {
     for (final path in [
       ...[
         '/',
-        '/day',
         '/quran',
         '/athkar',
         '/alarms',
