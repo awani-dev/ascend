@@ -24,6 +24,7 @@ const _pages = [
     '/alarms',
     '/settings',
     '/calendar',
+    '/fasting',
     '/month',
   ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],

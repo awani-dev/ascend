@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:ascend/app.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -105,7 +106,14 @@ void main() {
     // A little larger, as some phone makers' fonts are wider than Roboto.
     tester.platformDispatcher.textScaleFactorTestValue = 1.08;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      settings: const AppSettings(
+        onboarded: true,
+        place: algiers,
+        fasting: FastingSettings(plan: FastingPlan(days: {})),
+      ),
+    );
     await tester.pumpWidget(app.wrap(const AscendApp()));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 120));

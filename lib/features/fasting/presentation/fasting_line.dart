@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter/services.dart';
@@ -47,6 +49,33 @@ final _todayTimesProvider = Provider.autoDispose<PrayerDay?>((ref) {
   return ref.watch(scheduleProvider)?.day(today).valueOrNull;
 });
 
+/// Whether the plan of the user has a fast on a day.
+final plannedFastProvider = Provider.autoDispose.family<bool, CivilDate>(
+  (ref, date) => ref
+      .watch(settingsProvider.select((s) => s.fasting.plan))
+      .includes(date, ref.watch(hijriOfDayProvider(date))),
+);
+
+/// The first fast of the plan from today on.
+final nextFastProvider = Provider.autoDispose<CivilDate?>(
+  (ref) => ref
+      .watch(settingsProvider.select((s) => s.fasting.plan))
+      .next(ref.watch(todayProvider), ref.watch(hijriLookupProvider)),
+);
+
+/// Finds the Hijri date of any day, for looking through many of them.
+final hijriLookupProvider =
+    Provider.autoDispose<HijriDate? Function(CivilDate)>((ref) {
+      final adjustment = ref
+          .watch(settingsProvider.select((s) => s.hijri))
+          .dayAdjustment;
+      final hijri = ref
+          .watch(servicesProvider)
+          .hijriFor(ref.read(settingsProvider));
+      return (date) =>
+          hijri.forDaytimeOf(date, adjustment: adjustment).valueOrNull;
+    });
+
 final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
   if (!ref.watch(settingsProvider.select((s) => s.fasting.askOnHome))) {
     return FastingStatus.hidden;
@@ -55,16 +84,19 @@ final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
   final answer = ref.watch(fastingProvider);
   // Nothing is shown until the stored answer is known, so it never flickers.
   if (day == null || answer.isLoading) return FastingStatus.hidden;
+  final today = ref.watch(todayProvider);
   return FastingStatus.resolve(
     answer: answer.value,
-    today: ref.watch(todayProvider),
+    isPlanned: ref.watch(plannedFastProvider(today)),
+    isForbidden: FastingPlan.isForbidden(ref.watch(hijriOfDayProvider(today))),
+    today: today,
     now: ref.watch(nowProvider),
     maghrib: day[Prayer.maghrib],
   );
 });
 
 /// Asks once a day, with both answers one tap away. Takes no room once it is
-/// answered.
+/// answered, or on a day of the plan, which needs no answer.
 class FastingQuestion extends ConsumerWidget {
   const new({super.key});
 
@@ -75,7 +107,9 @@ class FastingQuestion extends ConsumerWidget {
       FastingStatus.unanswered => true,
       FastingStatus.fasting ||
       FastingStatus.notFasting => ref.watch(_changingProvider),
-      FastingStatus.completed || FastingStatus.hidden => false,
+      FastingStatus.completed ||
+      FastingStatus.forbidden ||
+      FastingStatus.hidden => false,
     };
     return FadeSwitcher(
       child: isAsked
@@ -161,6 +195,14 @@ class FastingNote extends ConsumerWidget {
     switch (ref.watch(fastingStatusProvider)) {
       case FastingStatus.unanswered || FastingStatus.hidden:
         return const SizedBox.shrink();
+      case FastingStatus.forbidden:
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+          child: Text(
+            l10n.noFastingDay,
+            style: theme.textTheme.labelLarge?.copyWith(color: color),
+          ),
+        );
       case FastingStatus.notFasting:
         return button(l10n.notFasting, color: color);
       case FastingStatus.completed:

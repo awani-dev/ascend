@@ -1980,7 +1980,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastingRemindersHint.
   ///
   /// In en, this message translates to:
-  /// **'Iftar reminders come on days you answer yes. In Ramadan they also come when you have not answered. Quiet hours make these reminders silent too.'**
+  /// **'These reminders come on the days of your plan. The iftar ones also come on other days when you answer yes. Quiet hours make them silent too.'**
   String get fastingRemindersHint;
 
   /// No description provided for @suhoorReminder.
@@ -2004,13 +2004,13 @@ abstract class AppLocalizations {
   /// No description provided for @fastingDays.
   ///
   /// In en, this message translates to:
-  /// **'Days I usually fast'**
+  /// **'Fasting plan'**
   String get fastingDays;
 
   /// No description provided for @fastingDaysHint.
   ///
   /// In en, this message translates to:
-  /// **'The suhoor reminder comes on these days, but never on Eid or the days of Tashriq.'**
+  /// **'On these days Ascend counts you as fasting, until you say no on the home screen. Eid and the days of Tashriq are never included.'**
   String get fastingDaysHint;
 
   /// No description provided for @fastMondayThursday.
@@ -3608,6 +3608,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too close to the Kaaba to tell the direction from this.'**
   String get qiblaTooClose;
+
+  /// No description provided for @fastNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next fast: {date}'**
+  String fastNext(String date);
+
+  /// No description provided for @fastNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No days planned'**
+  String get fastNone;
+
+  /// No description provided for @repeatYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get repeatYearly;
+
+  /// No description provided for @fastDawud.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast of Dawud'**
+  String get fastDawud;
+
+  /// No description provided for @fastDawudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One day fasting, the next day not'**
+  String get fastDawudHint;
+
+  /// No description provided for @fastWhiteDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'13, 14 and 15 of the Hijri month'**
+  String get fastWhiteDaysHint;
+
+  /// No description provided for @fastShawwal.
+  ///
+  /// In en, this message translates to:
+  /// **'Six days of Shawwal'**
+  String get fastShawwal;
+
+  /// No description provided for @fastShawwalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned from the 2nd to the 7th. You can move them below.'**
+  String get fastShawwalHint;
+
+  /// No description provided for @fastAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura and the day before'**
+  String get fastAshura;
+
+  /// No description provided for @fastDayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day'**
+  String get fastDayByDay;
+
+  /// No description provided for @fastDayByDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is marked. Tap a day to add it or leave it out.'**
+  String get fastDayByDayHint;
+
+  /// No description provided for @fastUndoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo changes to single days'**
+  String get fastUndoDays;
+
+  /// No description provided for @fastFridayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A Friday is fasted with the day before or after it.'**
+  String get fastFridayHint;
+
+  /// No description provided for @noFastingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No fasting on this day'**
+  String get noFastingDay;
+
+  /// No description provided for @fastBeforeRamadanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day or two before Ramadan are not fasted, except by someone who usually fasts that day.'**
+  String get fastBeforeRamadanHint;
+
+  /// No description provided for @fastEveryDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting every day is discouraged. The best fast is every other day.'**
+  String get fastEveryDayHint;
+
+  /// No description provided for @fastArafahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For everyone who is not on Hajj'**
+  String get fastArafahHint;
 }
 
 class _AppLocalizationsDelegate

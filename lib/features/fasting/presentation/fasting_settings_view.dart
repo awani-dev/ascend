@@ -1,6 +1,7 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -47,6 +48,7 @@ class FastingSettingsView extends ConsumerWidget {
     const defaults = FastingSettings();
     return SettingsColumn(
       children: [
+        const FastingPlanTile(padding: EdgeInsets.zero),
         SettingSwitch(
           title: l10n.askOnHome,
           subtitle: l10n.askOnHomeHint,
@@ -81,33 +83,6 @@ class FastingSettingsView extends ConsumerWidget {
           onSound: (id) => set(fasting.copyWith(soundId: id)),
         ),
         Text(l10n.fastingRemindersHint),
-        SettingsHeading(l10n.fastingDays),
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final (day, label) in [
-                (FastDay.ramadan, l10n.hijriMonth9),
-                (FastDay.mondayThursday, l10n.fastMondayThursday),
-                (FastDay.whiteDays, l10n.fastWhiteDays),
-              ])
-                FilterChip(
-                  label: Text(label),
-                  selected: fasting.days.contains(day),
-                  onSelected: (on) => set(
-                    fasting.copyWith(
-                      days: on
-                          ? {...fasting.days, day}
-                          : fasting.days.difference({day}),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        Text(l10n.fastingDaysHint),
       ],
     );
   }

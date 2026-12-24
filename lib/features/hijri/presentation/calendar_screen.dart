@@ -5,7 +5,11 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/ui.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/hijri/presentation/month_grid.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -74,22 +78,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
-    final firstWeekday = ref.watch(
-      settingsProvider.select((s) => s.display.firstWeekday),
-    );
-    final first = CivilDate(today.year, today.month + _offset, 1);
-    final length = CivilDate(
-      first.year,
-      first.month + 1,
-      1,
-    ).differenceInDays(first);
-    final leading = (first.weekday - firstWeekday) % 7;
     final selected = _selected ?? today;
-    final theme = Theme.of(context);
-    final hijriStart = ref.watch(hijriOfDayProvider(first));
-    final hijriEnd = ref.watch(hijriOfDayProvider(first.addDays(length - 1)));
 
     return ScrollPage(
       controller: _scroll,
@@ -110,121 +100,21 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          tooltip: l10n.previousMonth,
-                          onPressed: () => _showMonth(_offset - 1),
-                          icon: const Icon(Icons.chevron_left_outlined),
-                        ),
-                        Expanded(
-                          child: FadeSwitcher(
-                            alignment: Alignment.topCenter,
-                            child: Column(
-                              key: ValueKey(first),
-                              children: [
-                                Text(
-                                  format.month(first),
-                                  style: theme.textTheme.titleLarge,
-                                ),
-                                if (hijriStart != null && hijriEnd != null)
-                                  Text(
-                                    _hijriRange(
-                                      format.hijriMonth,
-                                      hijriStart,
-                                      hijriEnd,
-                                    ),
-                                    style: theme.textTheme.bodyMedium,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: l10n.nextMonth,
-                          onPressed: () => _showMonth(_offset + 1),
-                          icon: const Icon(Icons.chevron_right_outlined),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        for (var i = 0; i < 7; i++)
-                          Expanded(
-                            child: Text(
-                              format.weekdayShort(
-                                (firstWeekday - 1 + i) % 7 + 1,
-                              ),
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              style: theme.textTheme.labelMedium,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onHorizontalDragEnd: (details) {
-                        final velocity = details.primaryVelocity ?? 0;
-                        if (velocity.abs() < 200) return;
-                        final rightToLeft =
-                            Directionality.of(context) == TextDirection.rtl;
-                        _showMonth(
-                          _offset + ((velocity < 0) == rightToLeft ? -1 : 1),
-                        );
-                      },
-                      child: EaseSize(
-                        alignment: Alignment.topCenter,
-                        child: SlideSwitcher(
-                          forward: _forward,
-                          child: Column(
-                            key: ValueKey(first),
-                            children: [
-                              for (
-                                var row = 0;
-                                row * 7 < leading + length;
-                                row++
-                              )
-                                Row(
-                                  children: [
-                                    for (var column = 0; column < 7; column++)
-                                      Expanded(
-                                        child: switch (row * 7 +
-                                            column -
-                                            leading) {
-                                          final index
-                                              when index >= 0 &&
-                                                  index < length =>
-                                            _DayCell(
-                                              date: first.addDays(index),
-                                              isToday:
-                                                  first.addDays(index) == today,
-                                              isSelected:
-                                                  first.addDays(index) ==
-                                                  selected,
-                                              onTap: () => setState(
-                                                () => _selected = first.addDays(
-                                                  index,
-                                                ),
-                                              ),
-                                            ),
-                                          _ => const SizedBox(height: 64),
-                                        },
-                                      ),
-                                  ],
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                child: MonthGrid(
+                  offset: _offset,
+                  forward: _forward,
+                  onShow: _showMonth,
+                  day: (date) => _DayCell(
+                    date: date,
+                    isToday: date == today,
+                    isSelected: date == selected,
+                    onTap: () => setState(() => _selected = date),
+                  ),
                 ),
               ),
             ),
+            const SizedBox(height: 16),
+            const _PlanTile(),
             const SizedBox(height: 16),
             _UpcomingEvents(onTap: (date) => _goTo(date, today)),
             const SizedBox(height: 16),
@@ -234,14 +124,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       ],
     );
   }
-
-  static String _hijriRange(
-    String Function(int) name,
-    HijriDate start,
-    HijriDate end,
-  ) => start.month == end.month
-      ? name(start.month)
-      : '${name(start.month)} – ${name(end.month)}';
 }
 
 /// The chosen day with its Hijri date and how the moon looks.
@@ -448,6 +330,10 @@ class _DayDetails extends ConsumerWidget {
             children: [
               Text(format.fullDate(date), style: theme.textTheme.titleMedium),
               if (hijri != null) Text(format.hijri(hijri)),
+              if (FastingPlan.isForbidden(hijri))
+                Text(context.l10n.noFastingDay)
+              else if (ref.watch(plannedFastProvider(date)))
+                Text(context.l10n.fasting),
               if (event != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
@@ -477,6 +363,15 @@ class _DayDetails extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The way to the fasting plan, with its next day.
+class _PlanTile extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) =>
+      const Card(clipBehavior: Clip.antiAlias, child: FastingPlanTile());
 }
 
 /// Cards for the coming holidays, soonest first. Tapping one shows its month.

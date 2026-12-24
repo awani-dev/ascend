@@ -1055,7 +1055,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'Pengingat buka puasa datang pada hari Anda menjawab ya. Di bulan Ramadan juga datang tanpa jawaban. Jam tenang membuatnya senyap juga.';
+      'Pengingat ini datang pada hari-hari dalam rencana Anda. Pengingat buka puasa juga datang pada hari lain saat Anda menjawab ya. Jam tenang membuatnya senyap juga.';
 
   @override
   String get suhoorReminder => 'Sebelum sahur berakhir';
@@ -1067,11 +1067,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get iftarNowReminder => 'Saat buka puasa';
 
   @override
-  String get fastingDays => 'Hari saya biasa berpuasa';
+  String get fastingDays => 'Rencana puasa';
 
   @override
   String get fastingDaysHint =>
-      'Pengingat sahur datang pada hari-hari ini, tetapi tidak pada hari raya atau hari Tasyrik.';
+      'Pada hari-hari ini Ascend menganggap Anda berpuasa, kecuali Anda menjawab tidak di beranda. Hari raya dan hari Tasyrik tidak pernah disertakan.';
 
   @override
   String get fastMondayThursday => 'Senin dan Kamis';
@@ -2000,4 +2000,62 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get qiblaTooClose =>
       'Terlalu dekat dengan Kakbah untuk menentukan arah dari ini.';
+
+  @override
+  String fastNext(String date) {
+    return 'Puasa berikutnya: $date';
+  }
+
+  @override
+  String get fastNone => 'Belum ada hari yang direncanakan';
+
+  @override
+  String get repeatYearly => 'Tahunan';
+
+  @override
+  String get fastDawud => 'Puasa Daud';
+
+  @override
+  String get fastDawudHint => 'Sehari puasa, sehari tidak';
+
+  @override
+  String get fastWhiteDaysHint => 'Tanggal 13, 14, dan 15 bulan Hijriah';
+
+  @override
+  String get fastShawwal => 'Enam hari Syawal';
+
+  @override
+  String get fastShawwalHint =>
+      'Direncanakan tanggal 2 sampai 7. Anda bisa mengubahnya di bawah.';
+
+  @override
+  String get fastAshura => 'Asyura dan sehari sebelumnya';
+
+  @override
+  String get fastDayByDay => 'Hari demi hari';
+
+  @override
+  String get fastDayByDayHint =>
+      'Rencana Anda ditandai. Ketuk hari untuk menambah atau melewatkannya.';
+
+  @override
+  String get fastUndoDays => 'Urungkan perubahan hari tertentu';
+
+  @override
+  String get fastFridayHint =>
+      'Hari Jumat dipuasai bersama hari sebelum atau sesudahnya.';
+
+  @override
+  String get noFastingDay => 'Tidak ada puasa pada hari ini';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'Satu atau dua hari sebelum Ramadan tidak dipuasai, kecuali oleh yang biasa berpuasa pada hari itu.';
+
+  @override
+  String get fastEveryDayHint =>
+      'Berpuasa setiap hari tidak dianjurkan. Puasa terbaik adalah selang sehari.';
+
+  @override
+  String get fastArafahHint => 'Bagi yang tidak sedang berhaji';
 }

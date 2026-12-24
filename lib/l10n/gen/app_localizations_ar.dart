@@ -1064,7 +1064,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'تصل تذكيرات الإفطار في الأيام التي تجيب فيها بنعم، وفي رمضان حتى إن لم تُجب. وتجعلها ساعات الهدوء صامتة أيضًا.';
+      'تصل هذه التذكيرات في أيام خطتك، وتصل تذكيرات الإفطار أيضًا في الأيام الأخرى التي تجيب فيها بنعم. وتجعلها ساعات الهدوء صامتة أيضًا.';
 
   @override
   String get suhoorReminder => 'قبل انتهاء السحور';
@@ -1076,11 +1076,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iftarNowReminder => 'عند الإفطار';
 
   @override
-  String get fastingDays => 'الأيام المعتادة للصيام';
+  String get fastingDays => 'خطة الصيام';
 
   @override
   String get fastingDaysHint =>
-      'يصل تذكير السحور في هذه الأيام، ولا يصل في العيدين وأيام التشريق.';
+      'في هذه الأيام يعدّك Ascend صائمًا حتى تجيب بلا في الشاشة الرئيسية. ولا يشمل ذلك العيدين وأيام التشريق أبدًا.';
 
   @override
   String get fastMondayThursday => 'الاثنين والخميس';
@@ -2029,4 +2029,60 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get qiblaTooClose =>
       'أنت قريب جدًا من الكعبة، فلا يكفي هذا لتحديد الاتجاه.';
+
+  @override
+  String fastNext(String date) {
+    return 'الصيام القادم: $date';
+  }
+
+  @override
+  String get fastNone => 'لا أيام مخططة';
+
+  @override
+  String get repeatYearly => 'سنويًا';
+
+  @override
+  String get fastDawud => 'صيام داود';
+
+  @override
+  String get fastDawudHint => 'صيام يوم وإفطار يوم';
+
+  @override
+  String get fastWhiteDaysHint => '13 و14 و15 من الشهر الهجري';
+
+  @override
+  String get fastShawwal => 'ست من شوال';
+
+  @override
+  String get fastShawwalHint => 'من 2 إلى 7. ويمكنك تغييرها في الأسفل.';
+
+  @override
+  String get fastAshura => 'عاشوراء ويوم قبله';
+
+  @override
+  String get fastDayByDay => 'يومًا بيوم';
+
+  @override
+  String get fastDayByDayHint =>
+      'أيام خطتك مميّزة. اضغط على يوم لإضافته أو استثنائه.';
+
+  @override
+  String get fastUndoDays => 'إلغاء تغييرات الأيام المفردة';
+
+  @override
+  String get fastFridayHint => 'يُصام يوم الجمعة مع يوم قبله أو بعده.';
+
+  @override
+  String get noFastingDay => 'لا يُصام هذا اليوم';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'لا يُتقدَّم رمضان بصوم يوم أو يومين، إلا لمن وافق ذلك صومًا اعتاده.';
+
+  @override
+  String get fastEveryDayHint =>
+      'يُنهى عن صيام الدهر، وأفضل الصيام صيام يوم وإفطار يوم.';
+
+  @override
+  String get fastArafahHint => 'لغير الحاج';
 }

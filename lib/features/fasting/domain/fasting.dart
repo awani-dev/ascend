@@ -20,6 +20,9 @@ enum FastingStatus {
   /// Fasted today, and Maghrib has passed.
   completed,
 
+  /// Eid or a day of Tashriq, when nobody fasts.
+  forbidden,
+
   /// Maghrib has passed on a day without fasting, so there is nothing to ask.
   hidden;
 
@@ -28,8 +31,14 @@ enum FastingStatus {
     required CivilDate today,
     required DateTime now,
     required DateTime maghrib,
+    bool isPlanned = false,
+    bool isForbidden = false,
   }) {
-    final fasting = answer?.day == today ? answer!.fasting : null;
+    if (isForbidden) return now.isBefore(maghrib) ? forbidden : hidden;
+    // A planned day needs no answer. A no still wins.
+    final fasting = answer?.day == today
+        ? answer!.fasting
+        : (isPlanned ? true : null);
     if (!now.isBefore(maghrib)) return fasting ?? false ? completed : hidden;
     return switch (fasting) {
       null => unanswered,
@@ -39,24 +48,196 @@ enum FastingStatus {
   }
 }
 
-/// Days people commonly fast.
+/// Fasts that follow the Hijri calendar. Each rests on a narration, which the
+/// page of the plan names.
 enum FastDay {
   ramadan,
-  mondayThursday,
-  whiteDays;
 
-  bool includes(CivilDate date, HijriDate? hijri) => switch (this) {
-    ramadan => hijri?.month == 9,
-    mondayThursday =>
-      date.weekday == DateTime.monday || date.weekday == DateTime.thursday,
-    whiteDays => hijri != null && hijri.day >= 13 && hijri.day <= 15,
+  /// The 13th, 14th and 15th of every month.
+  whiteDays,
+
+  /// Six days after Eid al-Fitr, planned from the 2nd to the 7th.
+  shawwal,
+  arafah,
+
+  /// With the day before it.
+  ashura;
+
+  bool includes(HijriDate date) => switch (this) {
+    ramadan => date.month == 9,
+    whiteDays => date.day >= 13 && date.day <= 15,
+    shawwal => date.month == 10 && date.day >= 2 && date.day <= 7,
+    arafah => date.month == 12 && date.day == 9,
+    ashura => date.month == 1 && (date.day == 9 || date.day == 10),
+  };
+}
+
+/// Days that are allowed, but not fasted for their own sake.
+enum FastCaution {
+  /// A Friday without the day before or after it (al-Bukhari 1985).
+  loneFriday,
+
+  /// The last day or two of Sha'ban (al-Bukhari 1914).
+  beforeRamadan,
+}
+
+/// The days the user means to fast: any mix of Hijri days, days of the week,
+/// every other day and single dates.
+final class FastingPlan {
+  const new({
+    this.days = const {FastDay.ramadan},
+    this.weekdays = const {},
+    this.everyOtherDay,
+    this.changes = const {},
+  });
+
+  factory fromJson(Map<String, Object?> json) {
+    final names = (json['days']! as List<Object?>).cast<String>();
+    return FastingPlan(
+      days: {
+        for (final name in names)
+          if (name != _oldMondayThursday) FastDay.values.byName(name),
+      },
+      // The rest is missing in settings saved by earlier versions.
+      weekdays: {
+        if (names.contains(_oldMondayThursday)) ...mondayThursday,
+        ...(json['weekdays'] as List<Object?>? ?? const []).cast<int>().where(
+          (day) => day >= DateTime.monday && day <= DateTime.sunday,
+        ),
+      },
+      everyOtherDay: switch (json['everyOtherDay']) {
+        final String date => CivilDate.parse(date),
+        _ => null,
+      },
+      changes: {
+        for (final MapEntry(:key, :value)
+            in (json['changes'] as Map<String, Object?>? ?? const {}).entries)
+          CivilDate.parse(key): value! as bool,
+      },
+    );
+  }
+
+  static const _oldMondayThursday = 'mondayThursday';
+  static const mondayThursday = {DateTime.monday, DateTime.thursday};
+
+  final Set<FastDay> days;
+
+  /// 1 = Monday … 7 = Sunday.
+  final Set<int> weekdays;
+
+  /// The fast of Dawud: this day, and every second day from it.
+  final CivilDate? everyOtherDay;
+
+  /// Single days that the user added, true, or left out, false.
+  final Map<CivilDate, bool> changes;
+
+  /// The two Eids and the days of Tashriq, when fasting is not allowed
+  /// (al-Bukhari 1990, Muslim 1141).
+  static bool isForbidden(HijriDate? hijri) =>
+      switch ((hijri?.month, hijri?.day)) {
+        (10, 1) || (12, 10 || 11 || 12 || 13) => true,
+        _ => false,
+      };
+
+  bool includes(CivilDate date, HijriDate? hijri) =>
+      !isForbidden(hijri) && (changes[date] ?? _follows(date, hijri));
+
+  bool _follows(CivilDate date, HijriDate? hijri) {
+    // Its days belong to its own fast, and to no other.
+    if (hijri?.month == 9) return days.contains(FastDay.ramadan);
+    return weekdays.contains(date.weekday) ||
+        (everyOtherDay != null &&
+            date.differenceInDays(everyOtherDay!).isEven) ||
+        (hijri != null && days.any((day) => day.includes(hijri)));
+  }
+
+  /// Fasting without end is discouraged (al-Bukhari 1977).
+  bool get isEveryDay => weekdays.length == 7;
+
+  /// Friday is not fasted by itself (al-Bukhari 1985).
+  bool get hasLoneFriday =>
+      weekdays.contains(DateTime.friday) &&
+      !weekdays.contains(DateTime.thursday) &&
+      !weekdays.contains(DateTime.saturday) &&
+      everyOtherDay == null;
+
+  /// What speaks against the single days that were added. A weekly habit is
+  /// the exception the narrations make, so its days are not among them. The
+  /// days stay possible: someone may be making up a missed fast.
+  Set<FastCaution> cautions(
+    CivilDate today,
+    HijriDate? Function(CivilDate date) hijriOf,
+  ) {
+    bool isFasted(CivilDate date) => includes(date, hijriOf(date));
+    return {
+      for (final MapEntry(key: date, value: isAdded) in changes.entries)
+        if (isAdded && date.compareTo(today) >= 0 && isFasted(date)) ...[
+          if (date.weekday == DateTime.friday &&
+              !isFasted(date.addDays(-1)) &&
+              !isFasted(date.addDays(1)))
+            FastCaution.loneFriday,
+          if (hijriOf(date)?.month == 8 && hijriOf(date.addDays(2))?.month == 9)
+            FastCaution.beforeRamadan,
+        ],
+    };
+  }
+
+  /// Adds the single day [date], or leaves it out. Changes of days before
+  /// [today] have no more use.
+  FastingPlan toggled(
+    CivilDate date,
+    HijriDate? hijri, {
+    required CivilDate today,
+  }) {
+    if (isForbidden(hijri)) return this;
+    final wanted = !includes(date, hijri);
+    return copyWith(
+      changes: {
+        for (final MapEntry(:key, :value) in changes.entries)
+          if (key != date && key.compareTo(today) >= 0) key: value,
+        if (wanted != _follows(date, hijri)) date: wanted,
+      },
+    );
+  }
+
+  /// The first day of the plan from [from] on, or null within a year.
+  CivilDate? next(CivilDate from, HijriDate? Function(CivilDate date) hijriOf) {
+    for (var i = 0; i <= 366; i++) {
+      final date = from.addDays(i);
+      if (includes(date, hijriOf(date))) return date;
+    }
+    return null;
+  }
+
+  FastingPlan copyWith({
+    Set<FastDay>? days,
+    Set<int>? weekdays,
+    CivilDate? Function()? everyOtherDay,
+    Map<CivilDate, bool>? changes,
+  }) => FastingPlan(
+    days: days ?? this.days,
+    weekdays: weekdays ?? this.weekdays,
+    everyOtherDay: everyOtherDay == null ? this.everyOtherDay : everyOtherDay(),
+    changes: changes ?? this.changes,
+  );
+
+  Map<String, Object?> toJson() => {
+    'days': [
+      for (final day in FastDay.values)
+        if (days.contains(day)) day.name,
+    ],
+    'weekdays': weekdays.toList()..sort(),
+    'everyOtherDay': everyOtherDay?.toString(),
+    'changes': {
+      for (final MapEntry(:key, :value) in changes.entries) '$key': value,
+    },
   };
 }
 
 final class FastingSettings {
   const new({
     this.askOnHome = true,
-    this.days = const {FastDay.ramadan},
+    this.plan = const FastingPlan(),
     this.suhoorReminder = const Minutes(45),
     this.iftarReminder = const Minutes(15),
     this.remindAtIftar = true,
@@ -72,10 +253,7 @@ final class FastingSettings {
     };
     return FastingSettings(
       askOnHome: json['askOnHome']! as bool,
-      days: {
-        for (final name in json['days']! as List<Object?>)
-          FastDay.values.byName(name! as String),
-      },
+      plan: FastingPlan.fromJson(json),
       suhoorReminder: minutes('suhoor'),
       iftarReminder: minutes('iftar'),
       remindAtIftar: json['atIftar']! as bool,
@@ -95,8 +273,8 @@ final class FastingSettings {
 
   final bool askOnHome;
 
-  /// Days the user usually fasts. They decide when suhoor reminders come.
-  final Set<FastDay> days;
+  /// On its days the user is taken to fast until they answer no.
+  final FastingPlan plan;
 
   /// Minutes before Fajr, or null when off.
   final Minutes? suhoorReminder;
@@ -110,7 +288,7 @@ final class FastingSettings {
 
   FastingSettings copyWith({
     bool? askOnHome,
-    Set<FastDay>? days,
+    FastingPlan? plan,
     Minutes? Function()? suhoorReminder,
     Minutes? Function()? iftarReminder,
     bool? remindAtIftar,
@@ -119,7 +297,7 @@ final class FastingSettings {
     String? soundId,
   }) => FastingSettings(
     askOnHome: askOnHome ?? this.askOnHome,
-    days: days ?? this.days,
+    plan: plan ?? this.plan,
     suhoorReminder: suhoorReminder == null
         ? this.suhoorReminder
         : suhoorReminder(),
@@ -132,10 +310,7 @@ final class FastingSettings {
 
   Map<String, Object?> toJson() => {
     'askOnHome': askOnHome,
-    'days': [
-      for (final day in FastDay.values)
-        if (days.contains(day)) day.name,
-    ],
+    ...plan.toJson(),
     'suhoor': suhoorReminder?.value,
     'iftar': iftarReminder?.value,
     'atIftar': remindAtIftar,
@@ -145,37 +320,22 @@ final class FastingSettings {
   };
 }
 
-/// Decides which days get fasting reminders. An answer always wins.
+/// Decides which days are fasted. An answer always wins over the plan.
 final class FastingDays {
   const new({
-    required this._days,
+    required this._plan,
     required this._hijriOf,
     required this._answer,
   });
 
-  final Set<FastDay> _days;
+  final FastingPlan _plan;
   final HijriDate? Function(CivilDate date) _hijriOf;
   final FastingAnswer? _answer;
 
-  bool? _answered(CivilDate date) =>
-      _answer?.day == date ? _answer!.fasting : null;
-
-  /// Eid and the days of Tashriq, when fasting is not allowed.
-  static bool _isForbidden(HijriDate? hijri) =>
-      switch ((hijri?.month, hijri?.day)) {
-        (10, 1) || (12, 10 || 11 || 12 || 13) => true,
-        _ => false,
-      };
-
-  /// Whether to wake the user for suhoor.
-  bool expects(CivilDate date) {
-    if (_answered(date) case final answer?) return answer;
+  bool isFasted(CivilDate date) {
     final hijri = _hijriOf(date);
-    return !_isForbidden(hijri) && _days.any((d) => d.includes(date, hijri));
+    return _answer?.day == date
+        ? _answer!.fasting && !FastingPlan.isForbidden(hijri)
+        : _plan.includes(date, hijri);
   }
-
-  /// Whether to announce iftar. Only Ramadan is assumed without an answer.
-  bool isFasted(CivilDate date) =>
-      _answered(date) ??
-      (_days.contains(FastDay.ramadan) && _hijriOf(date)?.month == 9);
 }

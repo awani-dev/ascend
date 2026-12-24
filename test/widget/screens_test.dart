@@ -10,6 +10,7 @@ import 'package:ascend/features/alarms/presentation/alarm_schedule_editor.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
@@ -78,7 +79,12 @@ void main() {
 
   // 10 March 2026 is a Tuesday; times are fixed (Asr 15:45, Maghrib 18:10).
   TestApp app({
-    AppSettings settings = const AppSettings(onboarded: true, place: algiers),
+    AppSettings settings = const AppSettings(
+      onboarded: true,
+      place: algiers,
+      // This day is in Ramadan, so a plan with it would not ask.
+      fasting: FastingSettings(plan: FastingPlan(days: {})),
+    ),
     int hour = 13,
     int minute = 0,
   }) =>
@@ -850,7 +856,14 @@ void main() {
       testWidgets(name, (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await tester.start(app(settings: settings), size: size);
+        await tester.start(
+          app(
+            settings: settings.copyWith(
+              fasting: const FastingSettings(plan: FastingPlan(days: {})),
+            ),
+          ),
+          size: size,
+        );
         final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
         for (var i = 0; i < bar.destinations.length; i++) {
           bar.onDestinationSelected!(i);
@@ -885,6 +898,7 @@ void main() {
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));
         for (final path in [
           '/day',
+          '/fasting',
           '/moon',
           '/month',
           '/qibla',

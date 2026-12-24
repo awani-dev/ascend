@@ -61,7 +61,7 @@ void main() {
           now: now,
           limits: PlatformPlanLimits.android,
           fastingDays: FastingDays(
-            days: const {},
+            plan: const FastingPlan(days: {}),
             hijriOf: (_) => null,
             answer: null,
           ),

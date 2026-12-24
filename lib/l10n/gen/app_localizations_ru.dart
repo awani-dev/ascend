@@ -1067,7 +1067,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'Напоминания об ифтаре приходят в дни, когда вы ответили «Да», а в Рамадан и без ответа. В тихие часы они тоже без звука.';
+      'Эти напоминания приходят в дни вашего плана. Об ифтаре — и в другие дни, когда вы ответили «Да». В тихие часы они тоже без звука.';
 
   @override
   String get suhoorReminder => 'До конца сухура';
@@ -1079,11 +1079,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get iftarNowReminder => 'Во время ифтара';
 
   @override
-  String get fastingDays => 'Дни, когда я обычно пощусь';
+  String get fastingDays => 'План поста';
 
   @override
   String get fastingDaysHint =>
-      'Напоминание о сухуре приходит в эти дни, но никогда в праздники и дни ташрика.';
+      'В эти дни Ascend считает, что вы поститесь, пока вы не ответите «Нет» на главном экране. Праздники и дни ташрика никогда не включаются.';
 
   @override
   String get fastMondayThursday => 'Понедельник и четверг';
@@ -2030,4 +2030,62 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get qiblaTooClose =>
       'Слишком близко к Каабе, чтобы определить направление.';
+
+  @override
+  String fastNext(String date) {
+    return 'Следующий пост: $date';
+  }
+
+  @override
+  String get fastNone => 'Дни не запланированы';
+
+  @override
+  String get repeatYearly => 'Ежегодно';
+
+  @override
+  String get fastDawud => 'Пост Давуда';
+
+  @override
+  String get fastDawudHint => 'День поста, день без поста';
+
+  @override
+  String get fastWhiteDaysHint => '13, 14 и 15 числа месяца хиджры';
+
+  @override
+  String get fastShawwal => 'Шесть дней Шавваля';
+
+  @override
+  String get fastShawwalHint =>
+      'Запланированы со 2 по 7 число. Их можно изменить ниже.';
+
+  @override
+  String get fastAshura => 'Ашура и день до неё';
+
+  @override
+  String get fastDayByDay => 'По дням';
+
+  @override
+  String get fastDayByDayHint =>
+      'Ваш план отмечен. Нажмите на день, чтобы добавить или убрать его.';
+
+  @override
+  String get fastUndoDays => 'Отменить изменения отдельных дней';
+
+  @override
+  String get fastFridayHint =>
+      'В пятницу постятся вместе с днём до или после неё.';
+
+  @override
+  String get noFastingDay => 'В этот день не постятся';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'За день или два до Рамадана не постятся, кроме тех, кто обычно постится в этот день.';
+
+  @override
+  String get fastEveryDayHint =>
+      'Поститься каждый день не рекомендуется. Лучший пост — через день.';
+
+  @override
+  String get fastArafahHint => 'Для тех, кто не совершает хадж';
 }

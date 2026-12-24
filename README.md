@@ -171,7 +171,8 @@ On both platforms:
 - [ ] Android: on a fasting day the countdown shows the time left until iftar, and stops at Maghrib.
 - [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
 - [ ] Android: turn off **Pop up on screen** and tap **Try a notification**. It arrives in the panel without appearing over the app.
-- [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a usual day, the suhoor reminder arrives before Fajr.
+- [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a day of the plan, the suhoor reminder arrives before Fajr.
+- [ ] Make a fasting plan of Mondays, Thursdays and one more day. On those days home counts down to iftar without asking, and the reminders arrive. Eid cannot be chosen.
 - [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
 - [ ] Settings, Alarms, Test alarm: start one, lock the phone, and check the sound, vibration and lock screen. Snooze it, then cancel it.

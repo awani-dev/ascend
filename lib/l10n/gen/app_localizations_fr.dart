@@ -1070,7 +1070,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'Les rappels de l’iftar arrivent les jours où vous répondez oui. Pendant le Ramadan, ils arrivent aussi sans réponse. Les heures calmes les rendent silencieux.';
+      'Ces rappels arrivent les jours de votre plan. Ceux de l’iftar arrivent aussi les autres jours où vous répondez oui. Les heures calmes les rendent silencieux.';
 
   @override
   String get suhoorReminder => 'Avant la fin du souhour';
@@ -1082,11 +1082,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get iftarNowReminder => 'À l’iftar';
 
   @override
-  String get fastingDays => 'Mes jours de jeûne habituels';
+  String get fastingDays => 'Plan de jeûne';
 
   @override
   String get fastingDaysHint =>
-      'Le rappel du souhour arrive ces jours-là, mais jamais pendant l’Aïd ni les jours de Tachriq.';
+      'Ces jours-là, Ascend considère que vous jeûnez, sauf si vous répondez non sur l’accueil. L’Aïd et les jours de Tachriq ne sont jamais inclus.';
 
   @override
   String get fastMondayThursday => 'Lundis et jeudis';
@@ -2023,4 +2023,62 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get qiblaTooClose =>
       'Trop près de la Kaaba pour en déduire la direction.';
+
+  @override
+  String fastNext(String date) {
+    return 'Prochain jeûne : $date';
+  }
+
+  @override
+  String get fastNone => 'Aucun jour prévu';
+
+  @override
+  String get repeatYearly => 'Chaque année';
+
+  @override
+  String get fastDawud => 'Jeûne de Dawoud';
+
+  @override
+  String get fastDawudHint => 'Un jour de jeûne, le lendemain sans jeûne';
+
+  @override
+  String get fastWhiteDaysHint => 'Les 13, 14 et 15 du mois hégirien';
+
+  @override
+  String get fastShawwal => 'Six jours de Chawwal';
+
+  @override
+  String get fastShawwalHint =>
+      'Prévus du 2 au 7. Vous pouvez les déplacer plus bas.';
+
+  @override
+  String get fastAshura => 'Achoura et la veille';
+
+  @override
+  String get fastDayByDay => 'Jour par jour';
+
+  @override
+  String get fastDayByDayHint =>
+      'Votre plan est marqué. Touchez un jour pour l’ajouter ou le retirer.';
+
+  @override
+  String get fastUndoDays => 'Annuler les changements de jours isolés';
+
+  @override
+  String get fastFridayHint =>
+      'Le vendredi se jeûne avec la veille ou le lendemain.';
+
+  @override
+  String get noFastingDay => 'Pas de jeûne ce jour-là';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'On ne jeûne pas le jour ou les deux jours avant Ramadan, sauf si l’on a l’habitude de jeûner ce jour-là.';
+
+  @override
+  String get fastEveryDayHint =>
+      'Jeûner tous les jours est déconseillé. Le meilleur jeûne est un jour sur deux.';
+
+  @override
+  String get fastArafahHint => 'Pour ceux qui ne sont pas au Hajj';
 }

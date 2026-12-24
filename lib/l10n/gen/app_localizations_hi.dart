@@ -1051,7 +1051,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'इफ़्तार के रिमाइंडर हाँ कहने वाले दिनों में आते हैं, रमज़ान में बिना जवाब के भी। शांत समय में ये भी मौन रहते हैं।';
+      'ये रिमाइंडर आपकी योजना के दिनों में आते हैं। इफ़्तार वाले उन दूसरे दिनों में भी आते हैं जब आप हाँ कहते हैं। शांत समय में ये भी मौन रहते हैं।';
 
   @override
   String get suhoorReminder => 'सहरी ख़त्म होने से पहले';
@@ -1063,11 +1063,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get iftarNowReminder => 'इफ़्तार के समय';
 
   @override
-  String get fastingDays => 'मेरे आम रोज़ों के दिन';
+  String get fastingDays => 'रोज़ों की योजना';
 
   @override
   String get fastingDaysHint =>
-      'सहरी का रिमाइंडर इन दिनों आता है, पर ईद और तशरीक़ के दिनों में कभी नहीं।';
+      'इन दिनों Ascend आपको रोज़े से मानता है, जब तक आप होम स्क्रीन पर नहीं न कहें। ईद और तशरीक़ के दिन कभी शामिल नहीं होते।';
 
   @override
   String get fastMondayThursday => 'सोमवार और गुरुवार';
@@ -1997,4 +1997,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get qiblaTooClose => 'काबा के बहुत पास: इससे दिशा तय नहीं हो सकती।';
+
+  @override
+  String fastNext(String date) {
+    return 'अगला रोज़ा: $date';
+  }
+
+  @override
+  String get fastNone => 'कोई दिन तय नहीं';
+
+  @override
+  String get repeatYearly => 'सालाना';
+
+  @override
+  String get fastDawud => 'दाऊद का रोज़ा';
+
+  @override
+  String get fastDawudHint => 'एक दिन रोज़ा, अगले दिन नहीं';
+
+  @override
+  String get fastWhiteDaysHint => 'हिजरी महीने की 13, 14 और 15';
+
+  @override
+  String get fastShawwal => 'शव्वाल के छह दिन';
+
+  @override
+  String get fastShawwalHint =>
+      '2 से 7 तारीख़ तक तय हैं। आप इन्हें नीचे बदल सकते हैं।';
+
+  @override
+  String get fastAshura => 'आशूरा और उससे एक दिन पहले';
+
+  @override
+  String get fastDayByDay => 'दिन-ब-दिन';
+
+  @override
+  String get fastDayByDayHint =>
+      'आपकी योजना के दिन चिह्नित हैं। जोड़ने या हटाने के लिए दिन पर टैप करें।';
+
+  @override
+  String get fastUndoDays => 'अलग-अलग दिनों के बदलाव हटाएँ';
+
+  @override
+  String get fastFridayHint =>
+      'शुक्रवार का रोज़ा उससे पहले या बाद के दिन के साथ रखा जाता है।';
+
+  @override
+  String get noFastingDay => 'इस दिन रोज़ा नहीं रखा जाता';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'रमज़ान से एक-दो दिन पहले रोज़ा नहीं रखा जाता, सिवाय उसके जो आम तौर पर उस दिन रोज़ा रखता हो।';
+
+  @override
+  String get fastEveryDayHint =>
+      'हर दिन रोज़ा रखना पसंद नहीं किया गया। सबसे अच्छा रोज़ा एक दिन छोड़कर एक दिन का है।';
+
+  @override
+  String get fastArafahHint => 'उनके लिए जो हज पर नहीं हैं';
 }

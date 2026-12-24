@@ -1020,7 +1020,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askOnHomeHint => '显示问题以及到昏礼的倒计时。';
 
   @override
-  String get fastingRemindersHint => '在您回答“是”的日子会有开斋提醒；斋月中未回答也会有。安静时段内同样静音。';
+  String get fastingRemindersHint =>
+      '这些提醒会在计划中的日子送达。其他日子回答“是”时，也会有开斋提醒。安静时段内同样静音。';
 
   @override
   String get suhoorReminder => '封斋饭结束前';
@@ -1032,10 +1033,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iftarNowReminder => '开斋时';
 
   @override
-  String get fastingDays => '我通常封斋的日子';
+  String get fastingDays => '封斋计划';
 
   @override
-  String get fastingDaysHint => '封斋饭提醒会在这些日子送达，但节日和晒肉日除外。';
+  String get fastingDaysHint =>
+      '在这些日子，Ascend 默认您封斋，除非您在主屏幕回答“否”。节日和晒肉日永远不包含在内。';
 
   @override
   String get fastMondayThursday => '周一和周四';
@@ -1930,4 +1932,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get qiblaTooClose => '离克尔白太近，无法据此确定方向。';
+
+  @override
+  String fastNext(String date) {
+    return '下次封斋：$date';
+  }
+
+  @override
+  String get fastNone => '没有计划的日子';
+
+  @override
+  String get repeatYearly => '每年';
+
+  @override
+  String get fastDawud => '达乌德斋';
+
+  @override
+  String get fastDawudHint => '封斋一天，停一天';
+
+  @override
+  String get fastWhiteDaysHint => '伊历每月 13、14、15 日';
+
+  @override
+  String get fastShawwal => '闪瓦鲁月六日斋';
+
+  @override
+  String get fastShawwalHint => '计划在 2 日至 7 日，可在下方调整。';
+
+  @override
+  String get fastAshura => '阿舒拉日及其前一天';
+
+  @override
+  String get fastDayByDay => '逐日选择';
+
+  @override
+  String get fastDayByDayHint => '计划中的日子已标出。点按某天即可添加或移除。';
+
+  @override
+  String get fastUndoDays => '撤销对单日的更改';
+
+  @override
+  String get fastFridayHint => '周五封斋时，连同前一天或后一天一起封。';
+
+  @override
+  String get noFastingDay => '这一天不封斋';
+
+  @override
+  String get fastBeforeRamadanHint => '斋月前一两天不封斋，平时习惯在那天封斋的人除外。';
+
+  @override
+  String get fastEveryDayHint => '不宜天天封斋。最好的斋戒是隔日封斋。';
+
+  @override
+  String get fastArafahHint => '适用于未在朝觐的人';
 }

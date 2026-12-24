@@ -215,6 +215,7 @@ void main() {
         '/alarms',
         '/settings',
         '/calendar',
+        '/fasting',
       ],
       ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
       ...['/read-athkar/morning', '/read/2/255', '/read'],

@@ -1055,7 +1055,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'İftar hatırlatmaları evet dediğiniz günlerde, Ramazan’da yanıt vermeseniz de gelir. Sessiz saatler bunları da sessizleştirir.';
+      'Bu hatırlatmalar planınızdaki günlerde gelir. İftar hatırlatmaları evet dediğiniz diğer günlerde de gelir. Sessiz saatler bunları da sessizleştirir.';
 
   @override
   String get suhoorReminder => 'Sahur bitmeden önce';
@@ -1067,11 +1067,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get iftarNowReminder => 'İftar vaktinde';
 
   @override
-  String get fastingDays => 'Genelde oruç tuttuğum günler';
+  String get fastingDays => 'Oruç planı';
 
   @override
   String get fastingDaysHint =>
-      'Sahur hatırlatması bu günlerde gelir, bayramda ve teşrik günlerinde asla gelmez.';
+      'Ascend bu günlerde, ana ekranda hayır demedikçe sizi oruçlu sayar. Bayram ve teşrik günleri hiçbir zaman dahil edilmez.';
 
   @override
   String get fastMondayThursday => 'Pazartesi ve perşembe';
@@ -2000,4 +2000,62 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaTooClose => 'Kâbe’ye çok yakın: yön bundan belirlenemez.';
+
+  @override
+  String fastNext(String date) {
+    return 'Sonraki oruç: $date';
+  }
+
+  @override
+  String get fastNone => 'Planlanmış gün yok';
+
+  @override
+  String get repeatYearly => 'Yıllık';
+
+  @override
+  String get fastDawud => 'Davud orucu';
+
+  @override
+  String get fastDawudHint => 'Bir gün oruç, ertesi gün değil';
+
+  @override
+  String get fastWhiteDaysHint => 'Hicri ayın 13, 14 ve 15’i';
+
+  @override
+  String get fastShawwal => 'Şevval’in altı günü';
+
+  @override
+  String get fastShawwalHint =>
+      'Ayın 2’sinden 7’sine kadar planlanır. Aşağıda değiştirebilirsiniz.';
+
+  @override
+  String get fastAshura => 'Aşure ve bir gün öncesi';
+
+  @override
+  String get fastDayByDay => 'Gün gün';
+
+  @override
+  String get fastDayByDayHint =>
+      'Planınız işaretli. Eklemek veya çıkarmak için bir güne dokunun.';
+
+  @override
+  String get fastUndoDays => 'Tek gün değişikliklerini geri al';
+
+  @override
+  String get fastFridayHint =>
+      'Cuma, bir önceki veya sonraki günle birlikte tutulur.';
+
+  @override
+  String get noFastingDay => 'Bu gün oruç tutulmaz';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'Ramazan’dan bir iki gün önce oruç tutulmaz; o gün oruç tutmayı alışkanlık edinen hariç.';
+
+  @override
+  String get fastEveryDayHint =>
+      'Her gün oruç tutmak hoş görülmez. En faziletli oruç gün aşırı tutulandır.';
+
+  @override
+  String get fastArafahHint => 'Hacda olmayanlar için';
 }

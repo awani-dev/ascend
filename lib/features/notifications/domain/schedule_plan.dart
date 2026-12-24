@@ -218,8 +218,7 @@ final class ReminderPlanner {
         day,
         settings,
         schedule.place.zoneId,
-        suhoor: fastingDays.expects(day.date),
-        iftar: fasted,
+        fasted: fasted,
         atIftar: fasted && !iftarAnnounced,
       ).forEach(add);
     }
@@ -297,20 +296,19 @@ final class ReminderPlanner {
     PrayerDay day,
     AppSettings settings,
     String zoneId, {
-    required bool suhoor,
-    required bool iftar,
+    required bool fasted,
     required bool atIftar,
   }) sync* {
     final fasting = settings.fasting;
     for (final (wanted, key, prayer, offset) in [
       (
-        suhoor && fasting.suhoorReminder != null,
+        fasted && fasting.suhoorReminder != null,
         'suhoor',
         Prayer.fajr,
         fasting.suhoorReminder,
       ),
       (
-        iftar && fasting.iftarReminder != null,
+        fasted && fasting.iftarReminder != null,
         'iftar',
         Prayer.maghrib,
         fasting.iftarReminder,
@@ -385,7 +383,7 @@ final class BuildSchedulePlan {
     final today = schedule.dateAt(now);
     final days = schedule.days(today.addDays(-1), limits.days + 2).toList();
     final fastingDays = FastingDays(
-      days: settings.fasting.days,
+      plan: settings.fasting.plan,
       hijriOf: hijriOf,
       answer: fastingAnswer,
     );

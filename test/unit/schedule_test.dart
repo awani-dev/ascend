@@ -233,7 +233,7 @@ void main() {
       now: now,
       limits: limits,
       fastingDays: FastingDays(
-        days: const {},
+        plan: const FastingPlan(days: {}),
         hijriOf: (_) => null,
         answer: null,
       ),
@@ -478,7 +478,9 @@ void main() {
     test('suhoor follows the chosen days', () async {
       final all = await plan(
         ordinary,
-        fasting: const FastingSettings(days: {FastDay.mondayThursday}),
+        fasting: const FastingSettings(
+          plan: FastingPlan(weekdays: FastingPlan.mondayThursday),
+        ),
       );
       expect(
         [
@@ -502,16 +504,19 @@ void main() {
 
     test('never expects a fast on Eid or the days of Tashriq', () {
       FastingDays days(int month, int day) => FastingDays(
-        days: FastDay.values.toSet(),
+        plan: FastingPlan(
+          days: FastDay.values.toSet(),
+          weekdays: const {1, 2, 3, 4, 5, 6, 7},
+        ),
         hijriOf: (_) => HijriDate(1447, month, day),
         answer: null,
       );
       final monday = CivilDate(2026, 4, 13);
       for (final (month, day) in [(10, 1), (12, 10), (12, 11), (12, 13)]) {
-        expect(days(month, day).expects(monday), isFalse);
+        expect(days(month, day).isFasted(monday), isFalse);
       }
-      expect(days(12, 14).expects(monday), isTrue);
-      expect(days(9, 5).expects(monday), isTrue);
+      expect(days(12, 14).isFasted(monday), isTrue);
+      expect(days(9, 5).isFasted(monday), isTrue);
     });
   });
 

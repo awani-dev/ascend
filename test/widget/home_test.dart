@@ -6,6 +6,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -62,6 +63,8 @@ void main() {
         place: hasPlace ? algiers : null,
         calculation: calculation,
         athkar: athkar,
+        // This day is in Ramadan, so a plan with it would not ask.
+        fasting: const FastingSettings(plan: FastingPlan(days: {})),
       ),
     );
     app.device.blocked = blocked;

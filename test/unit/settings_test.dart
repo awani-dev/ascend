@@ -26,24 +26,24 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/fakes.dart';
 
 /// Every field differs from its default, so a forgotten field shows up.
-const _custom = AppSettings(
+final _custom = AppSettings(
   onboarded: true,
   place: algiers,
   autoUpdateLocation: true,
-  alarmOrder: AlarmOrder(by: AlarmSort.name, descending: true),
-  calculation: CalculationSettings(
+  alarmOrder: const AlarmOrder(by: AlarmSort.name, descending: true),
+  calculation: const CalculationSettings(
     method: PrayerMethod.algerian,
     madhab: AsrMadhab.hanafi,
     highLatitude: HighLatitudeMode.twilightAngle,
     adjustments: {Prayer.fajr: -3, Prayer.isha: 4},
   ),
-  display: DisplaySettings(
+  display: const DisplaySettings(
     language: AppLanguage.arabic,
     use24Hour: false,
     arabicDigits: true,
     firstWeekday: DateTime.monday,
   ),
-  appearance: AppearanceSettings(
+  appearance: const AppearanceSettings(
     themeMode: AppThemeMode.dark,
     pureBlack: false,
     dynamicColor: false,
@@ -54,7 +54,7 @@ const _custom = AppSettings(
     animationSpeed: 150,
     progressThickness: 70,
   ),
-  notifications: NotificationSettings(
+  notifications: const NotificationSettings(
     enabled: false,
     persistent: PersistentSettings(
       enabled: false,
@@ -97,14 +97,14 @@ const _custom = AppSettings(
     ),
     adhanVolume: 45,
   ),
-  alarmDefaults: AlarmDefaults(
+  alarmDefaults: const AlarmDefaults(
     soundId: 'chime',
     snooze: Minutes(5),
     challenge: DismissChallenge.math,
     rampSeconds: 60,
     volume: 55,
   ),
-  athkar: AthkarSettings(
+  athkar: const AthkarSettings(
     morningEnd: MorningEnd.asr,
     eveningStart: EveningStart.maghrib,
     eveningEnd: EveningEnd.midnight,
@@ -118,7 +118,7 @@ const _custom = AppSettings(
     morningReminder: Minutes(20),
     eveningReminder: Minutes(25),
   ),
-  quran: QuranSettings(
+  quran: const QuranSettings(
     fontSize: 40,
     font: QuranFont.scheherazade,
     keepAwake: false,
@@ -127,18 +127,23 @@ const _custom = AppSettings(
     page: QuranPage.sepia,
     dailyGoal: 25,
   ),
-  hijri: HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
+  hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   fasting: FastingSettings(
     askOnHome: false,
-    days: {FastDay.mondayThursday, FastDay.whiteDays},
-    suhoorReminder: Minutes(60),
-    iftarReminder: Minutes(30),
+    plan: FastingPlan(
+      days: const {FastDay.whiteDays, FastDay.ashura},
+      weekdays: const {DateTime.monday, DateTime.saturday},
+      everyOtherDay: CivilDate(2026, 3, 11),
+      changes: {CivilDate(2026, 3, 12): true, CivilDate(2026, 3, 14): false},
+    ),
+    suhoorReminder: const Minutes(60),
+    iftarReminder: const Minutes(30),
     remindAtIftar: false,
     delivery: ReminderDelivery.vibrate,
     vibration: ReminderVibration.long,
     soundId: 'soft',
   ),
-  widget: WidgetSettings(
+  widget: const WidgetSettings(
     theme: WidgetTheme.accent,
     opacity: 40,
     textSize: 21,
@@ -147,7 +152,7 @@ const _custom = AppSettings(
     showPlace: false,
     showPrayers: true,
   ),
-  doNotDisturb: DoNotDisturbSettings(
+  doNotDisturb: const DoNotDisturbSettings(
     enabled: true,
     prayers: {Prayer.isha},
     startAfter: 5,

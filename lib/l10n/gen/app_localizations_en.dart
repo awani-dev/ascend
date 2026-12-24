@@ -1058,7 +1058,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'Iftar reminders come on days you answer yes. In Ramadan they also come when you have not answered. Quiet hours make these reminders silent too.';
+      'These reminders come on the days of your plan. The iftar ones also come on other days when you answer yes. Quiet hours make them silent too.';
 
   @override
   String get suhoorReminder => 'Before suhoor ends';
@@ -1070,11 +1070,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get iftarNowReminder => 'At iftar';
 
   @override
-  String get fastingDays => 'Days I usually fast';
+  String get fastingDays => 'Fasting plan';
 
   @override
   String get fastingDaysHint =>
-      'The suhoor reminder comes on these days, but never on Eid or the days of Tashriq.';
+      'On these days Ascend counts you as fasting, until you say no on the home screen. Eid and the days of Tashriq are never included.';
 
   @override
   String get fastMondayThursday => 'Mondays and Thursdays';
@@ -2007,4 +2007,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get qiblaTooClose =>
       'Too close to the Kaaba to tell the direction from this.';
+
+  @override
+  String fastNext(String date) {
+    return 'Next fast: $date';
+  }
+
+  @override
+  String get fastNone => 'No days planned';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String get fastDawud => 'Fast of Dawud';
+
+  @override
+  String get fastDawudHint => 'One day fasting, the next day not';
+
+  @override
+  String get fastWhiteDaysHint => '13, 14 and 15 of the Hijri month';
+
+  @override
+  String get fastShawwal => 'Six days of Shawwal';
+
+  @override
+  String get fastShawwalHint =>
+      'Planned from the 2nd to the 7th. You can move them below.';
+
+  @override
+  String get fastAshura => 'Ashura and the day before';
+
+  @override
+  String get fastDayByDay => 'Day by day';
+
+  @override
+  String get fastDayByDayHint =>
+      'Your plan is marked. Tap a day to add it or leave it out.';
+
+  @override
+  String get fastUndoDays => 'Undo changes to single days';
+
+  @override
+  String get fastFridayHint =>
+      'A Friday is fasted with the day before or after it.';
+
+  @override
+  String get noFastingDay => 'No fasting on this day';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'The last day or two before Ramadan are not fasted, except by someone who usually fasts that day.';
+
+  @override
+  String get fastEveryDayHint =>
+      'Fasting every day is discouraged. The best fast is every other day.';
+
+  @override
+  String get fastArafahHint => 'For everyone who is not on Hajj';
 }

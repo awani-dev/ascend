@@ -6,6 +6,7 @@ import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_screen.dart';
+import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
@@ -85,6 +86,7 @@ GoRouter createRouter({
         ],
       ),
       GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),
+      GoRoute(path: '/fasting', builder: (_, _) => const FastingPlanScreen()),
       GoRoute(path: '/moon', builder: (_, _) => const MoonScreen()),
       GoRoute(path: '/month', builder: (_, _) => const MonthScreen()),
       GoRoute(path: '/location', builder: (_, _) => const LocationScreen()),

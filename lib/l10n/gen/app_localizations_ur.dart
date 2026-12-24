@@ -1053,7 +1053,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fastingRemindersHint =>
-      'افطار کی یاد دہانیاں ہاں کہنے والے دنوں میں آتی ہیں، رمضان میں جواب کے بغیر بھی۔ خاموش اوقات میں یہ بھی خاموش رہتی ہیں۔';
+      'یہ یاد دہانیاں آپ کے منصوبے کے دنوں میں آتی ہیں۔ افطار کی یاد دہانیاں دوسرے دنوں میں بھی آتی ہیں جب آپ ہاں کہیں۔ خاموش اوقات میں یہ بھی خاموش رہتی ہیں۔';
 
   @override
   String get suhoorReminder => 'سحری ختم ہونے سے پہلے';
@@ -1065,11 +1065,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get iftarNowReminder => 'افطار کے وقت';
 
   @override
-  String get fastingDays => 'میرے معمول کے روزوں کے دن';
+  String get fastingDays => 'روزوں کا منصوبہ';
 
   @override
   String get fastingDaysHint =>
-      'سحری کی یاد دہانی ان دنوں آتی ہے، مگر عید اور ایامِ تشریق میں کبھی نہیں۔';
+      'ان دنوں Ascend آپ کو روزے سے سمجھتا ہے، جب تک آپ ہوم اسکرین پر نہیں نہ کہیں۔ عید اور ایامِ تشریق کبھی شامل نہیں ہوتے۔';
 
   @override
   String get fastMondayThursday => 'پیر اور جمعرات';
@@ -1998,4 +1998,62 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get qiblaTooClose => 'کعبہ کے بہت قریب: اس سے سمت معلوم نہیں ہو سکتی۔';
+
+  @override
+  String fastNext(String date) {
+    return 'اگلا روزہ: $date';
+  }
+
+  @override
+  String get fastNone => 'کوئی دن طے نہیں';
+
+  @override
+  String get repeatYearly => 'سالانہ';
+
+  @override
+  String get fastDawud => 'صومِ داؤد';
+
+  @override
+  String get fastDawudHint => 'ایک دن روزہ، اگلے دن نہیں';
+
+  @override
+  String get fastWhiteDaysHint => 'ہجری مہینے کی 13، 14 اور 15';
+
+  @override
+  String get fastShawwal => 'شوال کے چھ دن';
+
+  @override
+  String get fastShawwalHint =>
+      '2 سے 7 تاریخ تک طے ہیں۔ آپ انہیں نیچے بدل سکتے ہیں۔';
+
+  @override
+  String get fastAshura => 'عاشورہ اور اس سے ایک دن پہلے';
+
+  @override
+  String get fastDayByDay => 'دن بہ دن';
+
+  @override
+  String get fastDayByDayHint =>
+      'آپ کے منصوبے کے دن نشان زد ہیں۔ شامل کرنے یا نکالنے کے لیے دن پر ٹیپ کریں۔';
+
+  @override
+  String get fastUndoDays => 'الگ الگ دنوں کی تبدیلیاں واپس لیں';
+
+  @override
+  String get fastFridayHint =>
+      'جمعے کا روزہ اس سے پہلے یا بعد کے دن کے ساتھ رکھا جاتا ہے۔';
+
+  @override
+  String get noFastingDay => 'اس دن روزہ نہیں رکھا جاتا';
+
+  @override
+  String get fastBeforeRamadanHint =>
+      'رمضان سے ایک یا دو دن پہلے روزہ نہیں رکھا جاتا، سوائے اس کے جو عام طور پر اس دن روزہ رکھتا ہو۔';
+
+  @override
+  String get fastEveryDayHint =>
+      'ہر روز روزہ رکھنا ناپسندیدہ ہے۔ بہترین روزہ ایک دن چھوڑ کر ایک دن کا ہے۔';
+
+  @override
+  String get fastArafahHint => 'ان کے لیے جو حج پر نہیں ہیں';
 }
