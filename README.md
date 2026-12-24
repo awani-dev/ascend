@@ -195,7 +195,9 @@ On both platforms:
 - [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
 - [ ] Compare the moon page with the sky.
 - [ ] Turn slowly on the Qibla page. The dial follows without trailing, and the phone buzzes once when the Kaaba sits in the frame. The dial is there as the page opens, and the direction and accuracy fade in together.
-- [ ] On home, tap the five prayers. The page with every time and its bell opens, and after Isha it shows tomorrow.
+- [ ] On home, tap a prayer in the list. The page with every time and its bell opens, and after Isha it shows tomorrow.
+- [ ] On home, tap Morning athkar beside Fajr and Evening athkar beside Asr. Each opens its own set. Answer the question about the fast: the answer moves beside Maghrib.
+- [ ] At night, drag the sun along its path under the horizon. The names stay easy to read, and letting go returns to now.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.

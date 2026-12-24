@@ -4,7 +4,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -86,90 +85,37 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
   }
 }
 
-/// Morning or evening athkar while it is their time, beside the tasbeeh. Large
-/// text puts one above the other.
-class DhikrTiles extends ConsumerWidget {
+/// Opens the dhikr counter with the dhikr that was used last. An icon at the
+/// end of a line, or a [CounterTile] where there is no such line.
+class CounterButton extends ConsumerWidget {
   const new({super.key});
 
-  /// The narrowest pair that keeps its words whole.
-  static const _pairWidth = 312.0;
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final window = ref.watch(activeAthkarProvider);
-    // The counter opens with the dhikr that was used last.
-    final item = ref.watch(tasbeehProvider.select((t) => t.value?.current));
-    final tasbeeh = _Tile(
-      icon: const Icon(Icons.touch_app_outlined, size: 22),
-      label: l10n.tasbeeh,
-      onTap: () => unawaited(
-        context.push(item == null ? '/tasbeeh' : '/tasbeeh/${item.id}'),
-      ),
-    );
-    if (window == null) return tasbeeh;
-    final (moment, title) = switch (window.period) {
-      AthkarPeriod.morning => (SkyMoment.sunrise, l10n.morningAthkar),
-      AthkarPeriod.evening => (SkyMoment.maghrib, l10n.eveningAthkar),
-    };
-    final athkar = _Tile(
-      icon: SkyGlyph(moment, size: 32),
-      label: title,
-      onTap: () =>
-          unawaited(context.push('/read-athkar/${window.period.categoryId}')),
-    );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final needed = MediaQuery.textScalerOf(context).scale(_pairWidth);
-        if (constraints.maxWidth < needed) {
-          return Column(spacing: 12, children: [athkar, tasbeeh]);
-        }
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              Expanded(flex: 3, child: athkar),
-              Expanded(flex: 2, child: tasbeeh),
-            ],
-          ),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => IconButton(
+    tooltip: context.l10n.tasbeeh,
+    onPressed: _opener(context, ref),
+    icon: const Icon(Icons.touch_app_outlined),
+  );
 }
 
-class _Tile extends StatelessWidget {
-  const new({required this.icon, required this.label, required this.onTap});
-
-  final Widget icon;
-  final String label;
-  final VoidCallback onTap;
+class CounterTile extends ConsumerWidget {
+  const new({super.key});
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context, WidgetRef ref) => Card(
     clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 56),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Row(
-            spacing: 10,
-            children: [
-              icon,
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    child: ListTile(
+      leading: const Icon(Icons.touch_app_outlined),
+      title: Text(context.l10n.tasbeeh),
+      onTap: _opener(context, ref),
     ),
+  );
+}
+
+VoidCallback _opener(BuildContext context, WidgetRef ref) {
+  final item = ref.watch(tasbeehProvider.select((t) => t.value?.current));
+  return () => unawaited(
+    context.push(item == null ? '/tasbeeh' : '/tasbeeh/${item.id}'),
   );
 }
 

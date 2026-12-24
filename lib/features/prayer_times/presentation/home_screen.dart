@@ -4,11 +4,10 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/ui.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/day_list.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
-import 'package:ascend/features/prayer_times/presentation/prayer_strip.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
@@ -126,28 +125,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ReadableWidth(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       child: Column(
                         children: [
                           const BlockedWarning(),
-                          if (hasTimes)
-                            Entrance(
-                              order: 1,
-                              child: PrayerStrip(
-                                onTap: () => unawaited(context.push('/day')),
-                              ),
-                            ),
-                          if (schedule != null)
-                            const Entrance(order: 1, child: _DateLine()),
-                          const Entrance(order: 1, child: FastingQuestion()),
-                          const SizedBox(height: 8),
                           // The one main button, unless the sky has it.
                           Entrance(
-                            order: 2,
+                            order: 1,
                             child: ContinueReadingButton(isMain: hasTimes),
                           ),
-                          const SizedBox(height: 12),
-                          const Entrance(order: 2, child: DhikrTiles()),
+                          if (schedule != null)
+                            const Entrance(order: 1, child: _DateLine())
+                          else
+                            const Padding(
+                              padding: EdgeInsets.only(top: 12),
+                              child: Entrance(order: 1, child: CounterTile()),
+                            ),
+                          if (hasTimes)
+                            const Entrance(order: 2, child: DayList()),
                         ],
                       ),
                     ),
@@ -163,22 +158,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-/// The moon and the Hijri date, with the fast at the far end, or below them
-/// when large text leaves no room.
+/// The moon and the Hijri date, with the dhikr counter at the far end.
 class _DateLine extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.symmetric(vertical: 4),
-    child: SizedBox(
-      width: double.infinity,
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [MoonDate(), FastingNote()],
+  Widget build(BuildContext context) => const Row(
+    children: [
+      Expanded(
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: MoonDate(),
+        ),
       ),
-    ),
+      CounterButton(),
+    ],
   );
 }
 

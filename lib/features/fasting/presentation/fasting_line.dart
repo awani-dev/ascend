@@ -105,7 +105,7 @@ class _Question extends ConsumerWidget {
       child: Text(label),
     );
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 8, bottom: 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 4),
       child: OverflowBar(
         alignment: MainAxisAlignment.spaceBetween,
         overflowAlignment: OverflowBarAlignment.end,
@@ -130,16 +130,20 @@ class _Question extends ConsumerWidget {
   }
 }
 
-/// The fast in a few words, for the end of the line with the date: the time
-/// left until Maghrib, or that it is done. A tap changes the answer.
+/// The fast in a few words, for the row of Maghrib: the time left until then,
+/// or that it is done. A tap changes the answer.
 class FastingNote extends ConsumerWidget {
-  const new({super.key});
+  const new({required this.color, required this.activeColor, super.key});
+
+  final Color color;
+
+  /// While fasting, and when the fast is done.
+  final Color activeColor;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     if (ref.watch(_changingProvider)) return const SizedBox.shrink();
     Widget button(String text, {required Color color, String? spoken}) =>
         Semantics(
@@ -158,7 +162,7 @@ class FastingNote extends ConsumerWidget {
       case FastingStatus.unanswered || FastingStatus.hidden:
         return const SizedBox.shrink();
       case FastingStatus.notFasting:
-        return button(l10n.notFasting, color: colors.onSurfaceVariant);
+        return button(l10n.notFasting, color: color);
       case FastingStatus.completed:
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -166,15 +170,13 @@ class FastingNote extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 6,
             children: [
-              Icon(
-                Icons.check_circle_outlined,
-                size: 20,
-                color: colors.primary,
-              ),
+              Icon(Icons.check_circle_outlined, size: 20, color: activeColor),
               Flexible(
                 child: Text(
                   l10n.fastCompleted,
-                  style: theme.textTheme.labelLarge,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: activeColor,
+                  ),
                 ),
               ),
             ],
@@ -193,7 +195,7 @@ class FastingNote extends ConsumerWidget {
         );
         return button(
           l10n.iftarIn(format.shortDuration(minutes)),
-          color: colors.primary,
+          color: activeColor,
           spoken: l10n.iftarIn(format.timeLeft(minutes)),
         );
     }

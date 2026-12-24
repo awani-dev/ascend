@@ -244,7 +244,7 @@ void main() {
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.
     expect(ring, findsNothing);
-    final card = find.text('Dhikr counter');
+    final card = find.byTooltip('Dhikr counter');
     await tester.ensureVisible(card);
     await tester.settle();
     final router = GoRouter.of(tester.element(card));
