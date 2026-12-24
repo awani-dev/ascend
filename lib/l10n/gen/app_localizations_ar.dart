@@ -547,7 +547,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkMethod => 'لقد غيّرت البلد. راجع طريقة الحساب في الإعدادات.';
 
   @override
-  String get calculation => 'الحساب';
+  String get calculation => 'طريقة حساب المواقيت';
 
   @override
   String get method => 'الطريقة';
@@ -643,7 +643,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allowReminders => 'تذكيرات الصلاة';
 
   @override
-  String get persistentNotification => 'العدّ التنازلي الدائم';
+  String get persistentNotification => 'إشعار العدّ التنازلي';
 
   @override
   String get persistentAndroidHint =>
@@ -777,7 +777,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ummAlQura => 'أم القرى';
 
   @override
-  String get tabular => 'حسابي';
+  String get tabular => 'تقويم حسابي ثابت';
 
   @override
   String get dayAdjustment => 'تعديل الأيام';
@@ -786,7 +786,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dayAdjustmentHint => 'استعمله إذا بدأ الشهر في يوم مختلف في بلدك.';
 
   @override
-  String get reliability => 'الخلفية والموثوقية';
+  String get reliability => 'ضمان رنين المنبّهات';
 
   @override
   String get reliabilityAndroid =>
@@ -1334,7 +1334,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get monochrome => 'أحادي اللون';
 
   @override
-  String get tasbeeh => 'التسبيح';
+  String get tasbeeh => 'عدّاد الذكر';
 
   @override
   String get tasbeehHint => 'عدّاد الأذكار مع مصادرها';
@@ -1524,7 +1524,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vibrationPulsing => 'متقطع';
 
   @override
-  String get dnd => 'عدم الإزعاج وقت الصلاة';
+  String get dnd => 'الصمت وقت الصلاة';
 
   @override
   String get dndSwitch => 'إسكات الهاتف أثناء الصلاة';
@@ -1618,7 +1618,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get highLatitudeHint => 'قد يفيد إعداد آخر لخطوط العرض العالية.';
 
   @override
-  String get openCalculation => 'فتح إعدادات الحساب';
+  String get openCalculation => 'فتح طريقة حساب المواقيت';
 
   @override
   String hoursShort(int count) {

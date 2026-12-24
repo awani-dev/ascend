@@ -244,7 +244,7 @@ void main() {
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.
     expect(ring, findsNothing);
-    final card = find.text('Tasbeeh');
+    final card = find.text('Dhikr counter');
     await tester.ensureVisible(card);
     await tester.settle();
     final router = GoRouter.of(tester.element(card));
@@ -771,7 +771,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'pure black');
       await tester.settle();
       expect(find.text('Appearance'), findsOneWidget);
-      expect(find.text('Calculation'), findsNothing);
+      expect(find.text('Prayer time method'), findsNothing);
       await tester.stop();
     });
 
@@ -935,7 +935,7 @@ void main() {
   testWidgets('tasbeeh counts, moves on, and can be undone', (tester) async {
     await tester.start(app());
     await tester.openTab('Athkar');
-    await tester.tap(find.text('Tasbeeh'));
+    await tester.tap(find.text('Dhikr counter'));
     await tester.settle();
     await tester.tap(find.text('After prayer'));
     await tester.settle();

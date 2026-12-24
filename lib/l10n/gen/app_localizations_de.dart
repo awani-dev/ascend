@@ -534,7 +534,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Du bist in einem anderen Land. Prüfe die Berechnungsmethode in den Einstellungen.';
 
   @override
-  String get calculation => 'Berechnung';
+  String get calculation => 'Methode der Gebetszeiten';
 
   @override
   String get method => 'Methode';
@@ -631,7 +631,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get allowReminders => 'Gebetserinnerungen';
 
   @override
-  String get persistentNotification => 'Ständiger Countdown';
+  String get persistentNotification => 'Countdown-Mitteilung';
 
   @override
   String get persistentAndroidHint =>
@@ -766,7 +766,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ummAlQura => 'Umm al-Qura';
 
   @override
-  String get tabular => 'Tabellarisch (berechnet)';
+  String get tabular => 'Fester Kalender';
 
   @override
   String get dayAdjustment => 'Um Tage anpassen';
@@ -776,7 +776,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nutze dies, wenn der Monat bei dir an einem anderen Tag begann.';
 
   @override
-  String get reliability => 'Hintergrund und Zuverlässigkeit';
+  String get reliability => 'Wecker zuverlässig klingeln lassen';
 
   @override
   String get reliabilityAndroid =>
@@ -1323,7 +1323,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get monochrome => 'Monochrom';
 
   @override
-  String get tasbeeh => 'Tasbih';
+  String get tasbeeh => 'Dhikr-Zähler';
 
   @override
   String get tasbeehHint => 'Dhikr zählen, mit Quelle';
@@ -1410,7 +1410,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hapticStrength => 'Vibrationsstärke';
 
   @override
-  String get hapticMilestones => 'Nur Meilensteine';
+  String get hapticMilestones => 'Nur wenn eine Anzahl voll ist';
 
   @override
   String get hapticMilestonesHint =>
@@ -1512,7 +1512,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vibrationPulsing => 'Pulsierend';
 
   @override
-  String get dnd => 'Nicht stören beim Gebet';
+  String get dnd => 'Stille beim Gebet';
 
   @override
   String get dndSwitch => 'Handy während des Gebets stummschalten';
@@ -1607,7 +1607,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine andere Einstellung für hohe Breitengrade kann helfen.';
 
   @override
-  String get openCalculation => 'Berechnung öffnen';
+  String get openCalculation => 'Methode der Gebetszeiten öffnen';
 
   @override
   String hoursShort(int count) {

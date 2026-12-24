@@ -517,7 +517,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get checkMethod => '您已到另一个国家。请在设置中检查计算方法。';
 
   @override
-  String get calculation => '计算';
+  String get calculation => '礼拜时间算法';
 
   @override
   String get method => '方法';
@@ -613,7 +613,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get allowReminders => '礼拜提醒';
 
   @override
-  String get persistentNotification => '常驻倒计时';
+  String get persistentNotification => '倒计时通知';
 
   @override
   String get persistentAndroidHint => '一条安静的通知，始终显示下一次礼拜。此项开启时，划掉后会再次出现。';
@@ -742,7 +742,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ummAlQura => '乌姆古拉历';
 
   @override
-  String get tabular => '表格历（计算）';
+  String get tabular => '固定历法';
 
   @override
   String get dayAdjustment => '调整天数';
@@ -751,7 +751,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dayAdjustmentHint => '如果您所在地的月份从另一天开始，请使用此项。';
 
   @override
-  String get reliability => '后台与可靠性';
+  String get reliability => '确保闹钟响起';
 
   @override
   String get reliabilityAndroid =>
@@ -1270,7 +1270,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monochrome => '单色';
 
   @override
-  String get tasbeeh => '赞念';
+  String get tasbeeh => '记主词计数器';
 
   @override
   String get tasbeehHint => '计数记主词，并附出处';
@@ -1354,7 +1354,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hapticStrength => '振动强度';
 
   @override
-  String get hapticMilestones => '仅在完成时';
+  String get hapticMilestones => '仅在计数完成时';
 
   @override
   String get hapticMilestonesHint => '在一句或一轮结束时振动，而不是每次计数都振动。';
@@ -1451,7 +1451,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vibrationPulsing => '脉冲';
 
   @override
-  String get dnd => '礼拜时勿扰';
+  String get dnd => '礼拜时静音';
 
   @override
   String get dndSwitch => '礼拜时让手机静音';
@@ -1541,7 +1541,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get highLatitudeHint => '换一种高纬度设置也许可以解决。';
 
   @override
-  String get openCalculation => '打开计算设置';
+  String get openCalculation => '打开礼拜时间算法';
 
   @override
   String hoursShort(int count) {

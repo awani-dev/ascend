@@ -535,7 +535,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Você mudou de país. Confira o método de cálculo nos ajustes.';
 
   @override
-  String get calculation => 'Cálculo';
+  String get calculation => 'Método dos horários';
 
   @override
   String get method => 'Método';
@@ -632,7 +632,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get allowReminders => 'Lembretes de oração';
 
   @override
-  String get persistentNotification => 'Contagem sempre visível';
+  String get persistentNotification => 'Notificação da contagem';
 
   @override
   String get persistentAndroidHint =>
@@ -769,7 +769,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ummAlQura => 'Umm al-Qura';
 
   @override
-  String get tabular => 'Tabular (calculado)';
+  String get tabular => 'Calendário fixo';
 
   @override
   String get dayAdjustment => 'Ajustar em dias';
@@ -779,7 +779,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Use se o mês começou em outro dia onde você mora.';
 
   @override
-  String get reliability => 'Segundo plano e confiabilidade';
+  String get reliability => 'Garantir que os alarmes toquem';
 
   @override
   String get reliabilityAndroid =>
@@ -1324,7 +1324,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monochrome => 'Monocromático';
 
   @override
-  String get tasbeeh => 'Tasbih';
+  String get tasbeeh => 'Contador de dhikr';
 
   @override
   String get tasbeehHint => 'Conte o dhikr, com a fonte';
@@ -1411,7 +1411,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hapticStrength => 'Força da vibração';
 
   @override
-  String get hapticMilestones => 'Só nos marcos';
+  String get hapticMilestones => 'Só ao completar uma contagem';
 
   @override
   String get hapticMilestonesHint =>
@@ -1513,7 +1513,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get vibrationPulsing => 'Pulsante';
 
   @override
-  String get dnd => 'Não perturbe na oração';
+  String get dnd => 'Silêncio durante a oração';
 
   @override
   String get dndSwitch => 'Silenciar o celular durante a oração';
@@ -1608,7 +1608,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Outro ajuste para latitudes altas pode ajudar.';
 
   @override
-  String get openCalculation => 'Abrir os ajustes de cálculo';
+  String get openCalculation => 'Abrir o método dos horários';
 
   @override
   String hoursShort(int count) {

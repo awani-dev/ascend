@@ -531,7 +531,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'آپ دوسرے ملک میں ہیں۔ ترتیبات میں حساب کا طریقہ دیکھ لیں۔';
 
   @override
-  String get calculation => 'حساب';
+  String get calculation => 'نماز کے اوقات کا طریقہ';
 
   @override
   String get method => 'طریقہ';
@@ -628,7 +628,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get allowReminders => 'نماز کی یاد دہانیاں';
 
   @override
-  String get persistentNotification => 'مستقل الٹی گنتی';
+  String get persistentNotification => 'الٹی گنتی کی اطلاع';
 
   @override
   String get persistentAndroidHint =>
@@ -762,7 +762,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get ummAlQura => 'ام القریٰ';
 
   @override
-  String get tabular => 'جدولی (حسابی)';
+  String get tabular => 'مقررہ کیلنڈر';
 
   @override
   String get dayAdjustment => 'دنوں میں کمی بیشی';
@@ -772,7 +772,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'اگر آپ کے ہاں مہینہ کسی اور دن شروع ہوا ہو تو استعمال کریں۔';
 
   @override
-  String get reliability => 'پس منظر اور بھروسہ';
+  String get reliability => 'الارم کا بجنا یقینی بنائیں';
 
   @override
   String get reliabilityAndroid =>
@@ -1315,7 +1315,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get monochrome => 'یک رنگ';
 
   @override
-  String get tasbeeh => 'تسبیح';
+  String get tasbeeh => 'ذکر کاؤنٹر';
 
   @override
   String get tasbeehHint => 'ذکر گنیں، حوالے کے ساتھ';
@@ -1401,7 +1401,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get hapticStrength => 'تھرتھراہٹ کی طاقت';
 
   @override
-  String get hapticMilestones => 'صرف سنگِ میل';
+  String get hapticMilestones => 'صرف گنتی مکمل ہونے پر';
 
   @override
   String get hapticMilestonesHint =>
@@ -1503,7 +1503,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vibrationPulsing => 'وقفے وقفے سے';
 
   @override
-  String get dnd => 'نماز میں ڈسٹرب نہ کریں';
+  String get dnd => 'نماز کے دوران خاموشی';
 
   @override
   String get dndSwitch => 'نماز کے دوران فون خاموش رکھیں';
@@ -1598,7 +1598,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'بلند عرض البلد کی کوئی دوسری ترتیب مدد دے سکتی ہے۔';
 
   @override
-  String get openCalculation => 'حساب کی ترتیبات کھولیں';
+  String get openCalculation => 'نماز کے اوقات کا طریقہ کھولیں';
 
   @override
   String hoursShort(int count) {

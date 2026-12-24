@@ -530,7 +530,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ülke değiştirdiniz. Ayarlardan hesaplama yöntemini kontrol edin.';
 
   @override
-  String get calculation => 'Hesaplama';
+  String get calculation => 'Namaz vakti yöntemi';
 
   @override
   String get method => 'Yöntem';
@@ -626,7 +626,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get allowReminders => 'Namaz hatırlatmaları';
 
   @override
-  String get persistentNotification => 'Sürekli geri sayım';
+  String get persistentNotification => 'Geri sayım bildirimi';
 
   @override
   String get persistentAndroidHint =>
@@ -760,7 +760,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ummAlQura => 'Ümmü’l-Kura';
 
   @override
-  String get tabular => 'Tablosal (hesaplanmış)';
+  String get tabular => 'Sabit takvim';
 
   @override
   String get dayAdjustment => 'Gün ayarı';
@@ -770,7 +770,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yaşadığınız yerde ay farklı bir günde başladıysa kullanın.';
 
   @override
-  String get reliability => 'Arka plan ve güvenilirlik';
+  String get reliability => 'Alarmların çalmasını sağla';
 
   @override
   String get reliabilityAndroid =>
@@ -1315,7 +1315,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monochrome => 'Tek renk';
 
   @override
-  String get tasbeeh => 'Tesbih';
+  String get tasbeeh => 'Zikir sayacı';
 
   @override
   String get tasbeehHint => 'Zikri kaynağıyla sayın';
@@ -1401,7 +1401,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hapticStrength => 'Titreşim gücü';
 
   @override
-  String get hapticMilestones => 'Yalnızca dönüm noktaları';
+  String get hapticMilestones => 'Yalnızca sayı tamamlanınca';
 
   @override
   String get hapticMilestonesHint =>
@@ -1503,7 +1503,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get vibrationPulsing => 'Aralıklı';
 
   @override
-  String get dnd => 'Namazda Rahatsız Etme';
+  String get dnd => 'Namazda sessizlik';
 
   @override
   String get dndSwitch => 'Namaz sırasında telefonu sustur';
@@ -1598,7 +1598,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yüksek enlemler için başka bir ayar yardımcı olabilir.';
 
   @override
-  String get openCalculation => 'Hesaplama ayarlarını aç';
+  String get openCalculation => 'Namaz vakti yöntemini aç';
 
   @override
   String hoursShort(int count) {

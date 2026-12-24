@@ -530,10 +530,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkMethod =>
-      'You changed country. Check the calculation method in settings.';
+      'You changed country. Check the prayer time method in settings.';
 
   @override
-  String get calculation => 'Calculation';
+  String get calculation => 'Prayer time method';
 
   @override
   String get method => 'Method';
@@ -630,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allowReminders => 'Prayer reminders';
 
   @override
-  String get persistentNotification => 'Always-on countdown';
+  String get persistentNotification => 'Countdown notification';
 
   @override
   String get persistentAndroidHint =>
@@ -765,7 +765,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ummAlQura => 'Umm al-Qura';
 
   @override
-  String get tabular => 'Tabular (calculated)';
+  String get tabular => 'Fixed calendar';
 
   @override
   String get dayAdjustment => 'Adjust by days';
@@ -775,7 +775,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use this if the month began on a different day where you live.';
 
   @override
-  String get reliability => 'Background and reliability';
+  String get reliability => 'Make sure alarms ring';
 
   @override
   String get reliabilityAndroid =>
@@ -1319,7 +1319,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monochrome => 'Monochrome';
 
   @override
-  String get tasbeeh => 'Tasbeeh';
+  String get tasbeeh => 'Dhikr counter';
 
   @override
   String get tasbeehHint => 'Count dhikr, with its source';
@@ -1406,7 +1406,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hapticStrength => 'Vibration strength';
 
   @override
-  String get hapticMilestones => 'Milestones only';
+  String get hapticMilestones => 'Only at key counts';
 
   @override
   String get hapticMilestonesHint =>
@@ -1508,7 +1508,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vibrationPulsing => 'Pulsing';
 
   @override
-  String get dnd => 'Prayer Do Not Disturb';
+  String get dnd => 'Silence during prayer';
 
   @override
   String get dndSwitch => 'Silence the phone during prayer';
@@ -1601,7 +1601,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get highLatitudeHint => 'Another setting for high latitudes may help.';
 
   @override
-  String get openCalculation => 'Open calculation settings';
+  String get openCalculation => 'Open the prayer time method';
 
   @override
   String hoursShort(int count) {

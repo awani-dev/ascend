@@ -1008,13 +1008,13 @@ abstract class AppLocalizations {
   /// No description provided for @checkMethod.
   ///
   /// In en, this message translates to:
-  /// **'You changed country. Check the calculation method in settings.'**
+  /// **'You changed country. Check the prayer time method in settings.'**
   String get checkMethod;
 
   /// No description provided for @calculation.
   ///
   /// In en, this message translates to:
-  /// **'Calculation'**
+  /// **'Prayer time method'**
   String get calculation;
 
   /// No description provided for @method.
@@ -1206,7 +1206,7 @@ abstract class AppLocalizations {
   /// No description provided for @persistentNotification.
   ///
   /// In en, this message translates to:
-  /// **'Always-on countdown'**
+  /// **'Countdown notification'**
   String get persistentNotification;
 
   /// No description provided for @persistentAndroidHint.
@@ -1458,7 +1458,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabular.
   ///
   /// In en, this message translates to:
-  /// **'Tabular (calculated)'**
+  /// **'Fixed calendar'**
   String get tabular;
 
   /// No description provided for @dayAdjustment.
@@ -1476,7 +1476,7 @@ abstract class AppLocalizations {
   /// No description provided for @reliability.
   ///
   /// In en, this message translates to:
-  /// **'Background and reliability'**
+  /// **'Make sure alarms ring'**
   String get reliability;
 
   /// No description provided for @reliabilityAndroid.
@@ -2400,7 +2400,7 @@ abstract class AppLocalizations {
   /// No description provided for @tasbeeh.
   ///
   /// In en, this message translates to:
-  /// **'Tasbeeh'**
+  /// **'Dhikr counter'**
   String get tasbeeh;
 
   /// No description provided for @tasbeehHint.
@@ -2544,7 +2544,7 @@ abstract class AppLocalizations {
   /// No description provided for @hapticMilestones.
   ///
   /// In en, this message translates to:
-  /// **'Milestones only'**
+  /// **'Only at key counts'**
   String get hapticMilestones;
 
   /// No description provided for @hapticMilestonesHint.
@@ -2730,7 +2730,7 @@ abstract class AppLocalizations {
   /// No description provided for @dnd.
   ///
   /// In en, this message translates to:
-  /// **'Prayer Do Not Disturb'**
+  /// **'Silence during prayer'**
   String get dnd;
 
   /// No description provided for @dndSwitch.
@@ -2910,7 +2910,7 @@ abstract class AppLocalizations {
   /// No description provided for @openCalculation.
   ///
   /// In en, this message translates to:
-  /// **'Open calculation settings'**
+  /// **'Open the prayer time method'**
   String get openCalculation;
 
   /// No description provided for @hoursShort.

@@ -144,7 +144,7 @@ void main() {
   ) async {
     await start(tester, hour: 17);
     final athkar = tester.getRect(find.text('Evening athkar'));
-    final tasbeeh = tester.getRect(find.text('Tasbeeh'));
+    final tasbeeh = tester.getRect(find.text('Dhikr counter'));
     expect(athkar.center.dy, closeTo(tasbeeh.center.dy, 1));
     expect(athkar.right, lessThan(tasbeeh.left));
     await stop(tester);
@@ -156,7 +156,7 @@ void main() {
     await start(tester, hasPlace: false);
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
     expect(find.text('Start reading'), findsOneWidget);
-    expect(find.text('Tasbeeh'), findsOneWidget);
+    expect(find.text('Dhikr counter'), findsOneWidget);
     expect(find.byType(PrayerStrip), findsNothing);
     await stop(tester);
   });

@@ -529,7 +529,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Anda berpindah negara. Periksa metode perhitungan di setelan.';
 
   @override
-  String get calculation => 'Perhitungan';
+  String get calculation => 'Metode waktu salat';
 
   @override
   String get method => 'Metode';
@@ -626,7 +626,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get allowReminders => 'Pengingat salat';
 
   @override
-  String get persistentNotification => 'Hitung mundur tetap';
+  String get persistentNotification => 'Notifikasi hitung mundur';
 
   @override
   String get persistentAndroidHint =>
@@ -761,7 +761,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get ummAlQura => 'Umm al-Qura';
 
   @override
-  String get tabular => 'Tabular (dihitung)';
+  String get tabular => 'Kalender tetap';
 
   @override
   String get dayAdjustment => 'Sesuaikan hari';
@@ -771,7 +771,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Gunakan ini jika bulan dimulai pada hari lain di tempat Anda.';
 
   @override
-  String get reliability => 'Latar belakang dan keandalan';
+  String get reliability => 'Pastikan alarm berbunyi';
 
   @override
   String get reliabilityAndroid =>
@@ -1315,7 +1315,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get monochrome => 'Monokrom';
 
   @override
-  String get tasbeeh => 'Tasbih';
+  String get tasbeeh => 'Penghitung zikir';
 
   @override
   String get tasbeehHint => 'Hitung zikir beserta sumbernya';
@@ -1401,7 +1401,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get hapticStrength => 'Kekuatan getar';
 
   @override
-  String get hapticMilestones => 'Hanya capaian';
+  String get hapticMilestones => 'Hanya saat hitungan selesai';
 
   @override
   String get hapticMilestonesHint =>
@@ -1503,7 +1503,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get vibrationPulsing => 'Berdenyut';
 
   @override
-  String get dnd => 'Jangan Ganggu saat salat';
+  String get dnd => 'Senyap saat salat';
 
   @override
   String get dndSwitch => 'Senyapkan ponsel selama salat';
@@ -1598,7 +1598,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Setelan lain untuk lintang tinggi mungkin membantu.';
 
   @override
-  String get openCalculation => 'Buka setelan perhitungan';
+  String get openCalculation => 'Buka metode waktu salat';
 
   @override
   String hoursShort(int count) {

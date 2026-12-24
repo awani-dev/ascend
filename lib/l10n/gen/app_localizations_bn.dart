@@ -527,7 +527,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনি অন্য দেশে এসেছেন। সেটিংসে হিসাবের পদ্ধতি দেখে নিন।';
 
   @override
-  String get calculation => 'হিসাব';
+  String get calculation => 'নামাজের সময়ের পদ্ধতি';
 
   @override
   String get method => 'পদ্ধতি';
@@ -623,7 +623,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get allowReminders => 'নামাজের রিমাইন্ডার';
 
   @override
-  String get persistentNotification => 'স্থায়ী কাউন্টডাউন';
+  String get persistentNotification => 'কাউন্টডাউন বিজ্ঞপ্তি';
 
   @override
   String get persistentAndroidHint =>
@@ -756,7 +756,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get ummAlQura => 'উম্মুল কুরা';
 
   @override
-  String get tabular => 'সারণি (হিসাবকৃত)';
+  String get tabular => 'নির্দিষ্ট ক্যালেন্ডার';
 
   @override
   String get dayAdjustment => 'দিন সমন্বয়';
@@ -766,7 +766,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার এলাকায় মাস অন্য দিনে শুরু হলে এটি ব্যবহার করুন।';
 
   @override
-  String get reliability => 'ব্যাকগ্রাউন্ড ও নির্ভরযোগ্যতা';
+  String get reliability => 'অ্যালার্ম বাজা নিশ্চিত করুন';
 
   @override
   String get reliabilityAndroid =>
@@ -1306,7 +1306,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monochrome => 'একরঙা';
 
   @override
-  String get tasbeeh => 'তাসবিহ';
+  String get tasbeeh => 'জিকির কাউন্টার';
 
   @override
   String get tasbeehHint => 'সূত্রসহ জিকির গুনুন';
@@ -1392,7 +1392,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hapticStrength => 'কম্পনের শক্তি';
 
   @override
-  String get hapticMilestones => 'শুধু মাইলফলক';
+  String get hapticMilestones => 'শুধু গণনা পূর্ণ হলে';
 
   @override
   String get hapticMilestonesHint =>
@@ -1494,7 +1494,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get vibrationPulsing => 'থেমে থেমে';
 
   @override
-  String get dnd => 'নামাজে বিরক্ত করবেন না';
+  String get dnd => 'নামাজের সময় নীরবতা';
 
   @override
   String get dndSwitch => 'নামাজের সময় ফোন নীরব রাখুন';
@@ -1589,7 +1589,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'উচ্চ অক্ষাংশের জন্য অন্য কোনো সেটিং কাজে আসতে পারে।';
 
   @override
-  String get openCalculation => 'হিসাবের সেটিংস খুলুন';
+  String get openCalculation => 'নামাজের সময়ের পদ্ধতি খুলুন';
 
   @override
   String hoursShort(int count) {

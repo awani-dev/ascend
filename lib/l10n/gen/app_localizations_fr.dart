@@ -539,7 +539,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez changé de pays. Vérifiez la méthode de calcul dans les réglages.';
 
   @override
-  String get calculation => 'Calcul';
+  String get calculation => 'Méthode de calcul des prières';
 
   @override
   String get method => 'Méthode';
@@ -636,7 +636,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allowReminders => 'Rappels de prière';
 
   @override
-  String get persistentNotification => 'Compte à rebours permanent';
+  String get persistentNotification => 'Notification du compte à rebours';
 
   @override
   String get persistentAndroidHint =>
@@ -773,7 +773,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ummAlQura => 'Umm al-Qura';
 
   @override
-  String get tabular => 'Tabulaire (calculé)';
+  String get tabular => 'Calendrier fixe';
 
   @override
   String get dayAdjustment => 'Ajuster de quelques jours';
@@ -783,7 +783,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Utile si le mois a commencé un autre jour chez vous.';
 
   @override
-  String get reliability => 'Arrière-plan et fiabilité';
+  String get reliability => 'Garantir la sonnerie des alarmes';
 
   @override
   String get reliabilityAndroid =>
@@ -1331,7 +1331,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monochrome => 'Monochrome';
 
   @override
-  String get tasbeeh => 'Tasbih';
+  String get tasbeeh => 'Compteur de dhikr';
 
   @override
   String get tasbeehHint => 'Compter le dhikr, avec sa source';
@@ -1418,7 +1418,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hapticStrength => 'Force de la vibration';
 
   @override
-  String get hapticMilestones => 'Étapes seulement';
+  String get hapticMilestones => 'Seulement aux fins de série';
 
   @override
   String get hapticMilestonesHint =>
@@ -1520,7 +1520,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vibrationPulsing => 'Saccadée';
 
   @override
-  String get dnd => 'Ne pas déranger pendant la prière';
+  String get dnd => 'Silence pendant la prière';
 
   @override
   String get dndSwitch => 'Rendre le téléphone silencieux pendant la prière';
@@ -1615,7 +1615,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un autre réglage pour les hautes latitudes peut aider.';
 
   @override
-  String get openCalculation => 'Ouvrir les réglages de calcul';
+  String get openCalculation => 'Ouvrir la méthode de calcul';
 
   @override
   String hoursShort(int count) {

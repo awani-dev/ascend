@@ -542,7 +542,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вы в другой стране. Проверьте метод расчёта в настройках.';
 
   @override
-  String get calculation => 'Расчёт';
+  String get calculation => 'Метод расчёта намаза';
 
   @override
   String get method => 'Метод';
@@ -640,7 +640,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get allowReminders => 'Напоминания о намазе';
 
   @override
-  String get persistentNotification => 'Постоянный отсчёт';
+  String get persistentNotification => 'Уведомление с отсчётом';
 
   @override
   String get persistentAndroidHint =>
@@ -776,7 +776,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ummAlQura => 'Умм аль-Кура';
 
   @override
-  String get tabular => 'Табличный (расчётный)';
+  String get tabular => 'Фиксированный календарь';
 
   @override
   String get dayAdjustment => 'Поправка в днях';
@@ -785,7 +785,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dayAdjustmentHint => 'Если у вас месяц начался в другой день.';
 
   @override
-  String get reliability => 'Фоновая работа и надёжность';
+  String get reliability => 'Чтобы будильники звонили';
 
   @override
   String get reliabilityAndroid =>
@@ -1336,7 +1336,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monochrome => 'Монохромный';
 
   @override
-  String get tasbeeh => 'Тасбих';
+  String get tasbeeh => 'Счётчик зикра';
 
   @override
   String get tasbeehHint => 'Счёт зикра с источником';
@@ -1425,7 +1425,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hapticStrength => 'Сила вибрации';
 
   @override
-  String get hapticMilestones => 'Только важные моменты';
+  String get hapticMilestones => 'Только в конце счёта';
 
   @override
   String get hapticMilestonesHint =>
@@ -1527,7 +1527,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vibrationPulsing => 'Прерывистая';
 
   @override
-  String get dnd => 'Не беспокоить во время намаза';
+  String get dnd => 'Тишина во время намаза';
 
   @override
   String get dndSwitch => 'Отключать звук телефона на время намаза';
@@ -1622,7 +1622,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Может помочь другая настройка для высоких широт.';
 
   @override
-  String get openCalculation => 'Открыть настройки расчёта';
+  String get openCalculation => 'Открыть метод расчёта';
 
   @override
   String hoursShort(int count) {
