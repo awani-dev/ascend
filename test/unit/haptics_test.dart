@@ -1,6 +1,8 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

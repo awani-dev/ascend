@@ -7,7 +7,7 @@ import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/user_files.dart';

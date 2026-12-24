@@ -12,6 +12,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/hijri/presentation/month_grid.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';

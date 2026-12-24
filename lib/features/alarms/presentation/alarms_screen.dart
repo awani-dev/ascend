@@ -14,6 +14,7 @@ import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

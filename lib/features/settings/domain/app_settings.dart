@@ -7,7 +7,7 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
-import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/domain/quran.dart';

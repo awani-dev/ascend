@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter_test/flutter_test.dart';

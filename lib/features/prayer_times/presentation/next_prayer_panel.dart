@@ -5,7 +5,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

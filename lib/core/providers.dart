@@ -6,7 +6,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/notifications/domain/reschedule.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';

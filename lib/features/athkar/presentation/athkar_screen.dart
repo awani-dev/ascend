@@ -7,7 +7,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
-import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

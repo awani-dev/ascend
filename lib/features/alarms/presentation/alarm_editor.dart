@@ -4,10 +4,12 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
-import 'package:ascend/features/alarms/presentation/alarm_schedule_editor.dart';
+import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
+import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

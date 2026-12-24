@@ -4,6 +4,7 @@ import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

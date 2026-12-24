@@ -1,0 +1,75 @@
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/notifications/domain/reminder_planner.dart';
+import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+
+/// Combines reminders, alarms, the prayer timeline and Hijri day changes.
+final class BuildSchedulePlan {
+  const new({required this._reminders, required this._hijri});
+
+  final ReminderPlanner _reminders;
+  final EffectiveHijriDate _hijri;
+
+  SchedulePlan call({
+    required PrayerSchedule schedule,
+    required AppSettings settings,
+    required List<PrayerAlarm> alarms,
+    required DateTime now,
+    required PlanLimits limits,
+    FastingAnswer? fastingAnswer,
+  }) {
+    HijriDate? hijriOf(CivilDate date) => _hijri
+        .forDaytimeOf(date, adjustment: settings.hijri.dayAdjustment)
+        .valueOrNull;
+    final today = schedule.dateAt(now);
+    final days = schedule.days(today.addDays(-1), limits.days + 2).toList();
+    final fastingDays = FastingDays(
+      plan: settings.fasting.plan,
+      hijriOf: hijriOf,
+      answer: fastingAnswer,
+    );
+    return SchedulePlan(
+      reminders: _reminders(
+        schedule: schedule,
+        settings: settings,
+        now: now,
+        limits: limits,
+        fastingDays: fastingDays,
+      ),
+      alarms: [
+        for (final alarm in alarms)
+          if (alarm.enabled)
+            // Topped up on every re-plan.
+            for (final at in ComputeAlarmTrigger(
+              hijriOf,
+            ).upcoming(alarm: alarm, schedule: schedule, now: now))
+              (alarm: alarm, at: at),
+      ]..sort((a, b) => a.at.compareTo(b.at)),
+      timeline: [for (final day in days) ...day.instants]
+        ..sort((a, b) => a.at.compareTo(b.at)),
+      hijriChanges: [
+        for (final day in days)
+          if (hijriOf(day.date.addDays(1)) case final date?)
+            (from: day[Prayer.maghrib], date: date),
+      ],
+      fasts: [
+        for (final day in days)
+          if (fastingDays.isFasted(day.date))
+            (start: day[Prayer.fajr], end: day[Prayer.maghrib]),
+      ],
+      silences: [
+        for (final day in days)
+          for (final window in settings.doNotDisturb.windows(
+            day,
+            settings.notifications.iqamaOffsets,
+          ))
+            if (window.end.isAfter(now)) window,
+      ],
+    );
+  }
+}

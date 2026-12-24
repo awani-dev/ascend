@@ -5,6 +5,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';

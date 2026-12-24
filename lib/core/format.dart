@@ -123,6 +123,9 @@ final class Formatter {
   String hijri(HijriDate date) =>
       digits(l10n.hijriDate(date.day, hijriMonth(date.month), date.year));
 
+  String hijriMonthYear(HijriDate date) =>
+      digits('${hijriMonth(date.month)} ${date.year}');
+
   String hijriMonth(int month) => switch (month) {
     1 => l10n.hijriMonth1,
     2 => l10n.hijriMonth2,

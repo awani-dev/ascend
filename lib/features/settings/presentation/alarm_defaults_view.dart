@@ -4,9 +4,10 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_test.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/features/settings/presentation/slider_tile.dart';
+import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

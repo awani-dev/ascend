@@ -4,7 +4,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/notifications/domain/reschedule.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

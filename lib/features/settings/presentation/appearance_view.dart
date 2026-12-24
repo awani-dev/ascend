@@ -3,9 +3,11 @@ import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
-import 'package:ascend/features/settings/presentation/fine_controls.dart';
+import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
+import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
