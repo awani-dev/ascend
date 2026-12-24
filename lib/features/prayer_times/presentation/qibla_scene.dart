@@ -358,7 +358,7 @@ class _ScenePainter extends CustomPainter {
     Offset? Function(double, double, double) project,
   ) {
     const bendsFrom = 2.0;
-    const steps = 64;
+    const steps = 96;
     const halfWidth = 0.17;
     final goal = _rad(turn.clamp(-78, 78).toDouble());
     Offset at(double distance) {
@@ -370,7 +370,8 @@ class _ScenePainter extends CustomPainter {
     final left = <Offset>[];
     final right = <Offset>[];
     for (var i = 0; i <= steps; i++) {
-      final distance = _nearest + (_distance - _nearest) * i / steps;
+      // Shorter steps up close, where they are seen larger.
+      final distance = _nearest * pow(_distance / _nearest, i / steps);
       final here = at(distance);
       final way = at(distance + 0.02) - at(distance - 0.02);
       final side = Offset(-way.dy, way.dx) / way.distance * halfWidth;
