@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -6,6 +8,7 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the alarm is measured from, and by how much.
@@ -196,6 +199,60 @@ class AlarmRepeatEditor extends ConsumerWidget {
             },
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Limits the alarm to the user's days of fasting, or to Ramadan.
+class AlarmOccasionEditor extends ConsumerWidget {
+  const new({required this.alarm, required this.onChanged, super.key});
+
+  final PrayerAlarm alarm;
+  final ValueChanged<PrayerAlarm> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final theme = Theme.of(context);
+    Widget hint(String text) => Text(
+      text,
+      style: theme.textTheme.bodyMedium?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.occasion, style: theme.textTheme.labelLarge),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final option in AlarmOccasion.values)
+              ChoiceChip(
+                label: Text(format.occasion(option)),
+                selected: alarm.occasion == option,
+                onSelected: (_) => onChanged(alarm.copyWith(occasion: option)),
+              ),
+          ],
+        ),
+        if (alarm.occasion != AlarmOccasion.always) ...[
+          const SizedBox(height: 8),
+          if (alarm.occasion == AlarmOccasion.fasting) ...[
+            hint(l10n.occasionFastingHint),
+            const SizedBox(height: 4),
+          ],
+          hint(l10n.occasionNightHint),
+          if (alarm.occasion == AlarmOccasion.fasting)
+            TextButton.icon(
+              onPressed: () => unawaited(context.push('/fasting')),
+              icon: const Icon(Icons.edit_calendar_outlined),
+              label: Text(l10n.fastingDays),
+            ),
+        ],
       ],
     );
   }

@@ -2113,4 +2113,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get forbiddenTimesHint =>
       'Это касается добровольных молитв. По мнению большинства учёных, опоздавшую обязательную молитву совершают и тогда. О молитвах с причиной, например приветствии мечети, мнения расходятся. Минуты на восходе, в полдень и на закате приблизительны.';
+
+  @override
+  String get occasion => 'Особый случай';
+
+  @override
+  String get occasionAlways => 'Всегда';
+
+  @override
+  String get occasionFasting => 'Дни поста';
+
+  @override
+  String get occasionFastingHint =>
+      'Звонит в дни вашего плана поста и в день, когда вы ответили «да» на главном экране. Если ответили «нет», не звонит.';
+
+  @override
+  String get occasionNightHint =>
+      'Ночь относится к следующему дню, поэтому будильник для Иша или сухура звонит и в ночь перед первым днём.';
+
+  @override
+  String get waitsForFast => 'Ждёт вашего следующего дня поста';
 }

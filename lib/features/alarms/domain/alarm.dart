@@ -110,6 +110,10 @@ enum AlarmDirection {
 
 enum DismissChallenge { none, shake, math }
 
+/// When the alarm is wanted at all. Outside of it, the days of its repeat rule
+/// pass in silence.
+enum AlarmOccasion { always, fasting, ramadan }
+
 extension type const AlarmId(String value) {
   /// The alarm that is only a test. It is never saved.
   static const test = AlarmId('test');
@@ -123,6 +127,7 @@ final class PrayerAlarm {
     this.offset = const Minutes(30),
     this.repeat = const WeeklyRepeat(WeeklyRepeat.allDays),
     this.dayTimes = const {},
+    this.occasion = AlarmOccasion.always,
     this.label = '',
     this.enabled = true,
     this.soundId = 'dawn',
@@ -153,6 +158,10 @@ final class PrayerAlarm {
               .entries)
         int.parse(key): value! as int,
     },
+    // Missing in alarms saved by earlier versions.
+    occasion: AlarmOccasion.values.byName(
+      json['occasion'] as String? ?? 'always',
+    ),
     label: json['label']! as String,
     enabled: json['enabled']! as bool,
     soundId: json['sound']! as String,
@@ -177,6 +186,7 @@ final class PrayerAlarm {
 
   /// Weekdays with a time of their own, measured like [baseTime].
   final Map<int, int> dayTimes;
+  final AlarmOccasion occasion;
   final String label;
   final bool enabled;
   final String soundId;
@@ -205,6 +215,7 @@ final class PrayerAlarm {
     Minutes? offset,
     AlarmRepeat? repeat,
     Map<int, int>? dayTimes,
+    AlarmOccasion? occasion,
     String? label,
     bool? enabled,
     String? soundId,
@@ -220,6 +231,7 @@ final class PrayerAlarm {
     offset: offset ?? this.offset,
     repeat: repeat ?? this.repeat,
     dayTimes: dayTimes ?? this.dayTimes,
+    occasion: occasion ?? this.occasion,
     label: label ?? this.label,
     enabled: enabled ?? this.enabled,
     soundId: soundId ?? this.soundId,
@@ -239,6 +251,7 @@ final class PrayerAlarm {
     'dayTimes': {
       for (final MapEntry(:key, :value) in dayTimes.entries) '$key': value,
     },
+    'occasion': occasion.name,
     'label': label,
     'enabled': enabled,
     'sound': soundId,
@@ -263,9 +276,10 @@ abstract interface class AlarmRepository {
 /// instants, not wall-clock fields, so a DST change cannot produce a time that
 /// does not exist or that happens twice.
 final class ComputeAlarmTrigger {
-  const new(this._hijriOf);
+  const new(this._hijriOf, {required this._isFasted});
 
   final HijriLookup _hijriOf;
+  final bool Function(CivilDate date) _isFasted;
 
   /// How far to look for the next ring of a rare alarm.
   static const searchDays = 400;
@@ -287,7 +301,15 @@ final class ComputeAlarmTrigger {
       final date = today.addDays(i);
       if (triggers.isNotEmpty && i > horizonDays) break;
       if (!alarm.repeat.includes(date, _hijriOf)) continue;
-      final rings = _ringsOn(date, alarm, schedule).toSet().toList()..sort();
+      // Saves calculating the times of a whole year to find Ramadan.
+      if (!_suits(alarm.occasion, date) &&
+          !_suits(alarm.occasion, date.addDays(1))) {
+        continue;
+      }
+      final rings = {
+        for (final at in _ringsOn(date, alarm, schedule))
+          if (_suits(alarm.occasion, _dayOf(at, schedule))) at,
+      }.toList()..sort();
       for (final at in rings) {
         if (!at.isAfter(now)) continue;
         if (triggers.isNotEmpty && at.isAfter(horizon)) return triggers;
@@ -296,6 +318,25 @@ final class ComputeAlarmTrigger {
       }
     }
     return triggers;
+  }
+
+  bool _suits(AlarmOccasion occasion, CivilDate day) => switch (occasion) {
+    AlarmOccasion.always => true,
+    AlarmOccasion.fasting => _isFasted(day),
+    AlarmOccasion.ramadan => _hijriOf(day)?.month == 9,
+  };
+
+  /// The day an instant belongs to. The night goes with the day after it, so
+  /// that tarawih and suhoor come before the first fast and not after the last.
+  /// Iftar still belongs to the day that ends: the change is halfway between
+  /// Maghrib and Isha.
+  CivilDate _dayOf(DateTime at, PrayerSchedule schedule) {
+    final date = schedule.dateAt(at);
+    final day = schedule.day(date).valueOrNull;
+    if (day == null) return date;
+    final maghrib = day[Prayer.maghrib];
+    final night = maghrib.add(day[Prayer.isha].difference(maghrib) ~/ 2);
+    return at.isBefore(night) ? date : date.addDays(1);
   }
 
   Iterable<DateTime> _ringsOn(

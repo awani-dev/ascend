@@ -58,9 +58,12 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final schedule = ref.watch(scheduleProvider);
-    final next = ref.read(alarmsProvider.notifier).nextTrigger(_alarm);
+    ref.watch(alarmTriggerProvider);
+    final controller = ref.read(alarmsProvider.notifier);
+    final next = controller.nextTrigger(_alarm);
+    final waits = controller.waitsForFast(_alarm);
     // Without a place nothing can be calculated yet, but it can be saved.
-    final neverRings = schedule != null && next == null;
+    final neverRings = schedule != null && next == null && !waits;
     final isSaved =
         ref
             .watch(alarmsProvider)
@@ -97,6 +100,8 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                             child: Text(
                               neverRings
                                   ? l10n.noUpcoming
+                                  : waits
+                                  ? l10n.waitsForFast
                                   : next == null || schedule == null
                                   ? l10n.noNextRing
                                   : l10n.nextRings(
@@ -138,6 +143,8 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                   AlarmTimeEditor(alarm: _alarm, onChanged: _set),
                   const SizedBox(height: 16),
                   AlarmRepeatEditor(alarm: _alarm, onChanged: _set),
+                  const SizedBox(height: 16),
+                  AlarmOccasionEditor(alarm: _alarm, onChanged: _set),
                   const SizedBox(height: 16),
                   TextField(
                     controller: _label,

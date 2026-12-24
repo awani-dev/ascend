@@ -605,5 +605,11 @@
   "afterAsrPrayer": "Setelah salat Asar",
   "forbiddenTimes": "Waktu terlarang untuk salat",
   "noVoluntaryUntil": "Tidak ada salat sunah sampai {time}",
-  "forbiddenTimesHint": "Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid. Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan."
+  "forbiddenTimesHint": "Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid. Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan.",
+  "occasion": "Waktu khusus",
+  "occasionAlways": "Selalu",
+  "occasionFasting": "Hari puasa",
+  "occasionFastingHint": "Berbunyi pada hari dalam rencana puasa Anda, dan pada hari Anda menjawab ya di beranda. Tidak berbunyi jika Anda menjawab tidak.",
+  "occasionNightHint": "Malam termasuk hari sesudahnya, jadi alarm untuk Isya atau sahur juga berbunyi pada malam sebelum hari pertama.",
+  "waitsForFast": "Menunggu hari puasa Anda berikutnya"
 }

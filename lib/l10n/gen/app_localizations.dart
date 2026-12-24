@@ -3752,6 +3752,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.'**
   String get forbiddenTimesHint;
+
+  /// No description provided for @occasion.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion'**
+  String get occasion;
+
+  /// No description provided for @occasionAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get occasionAlways;
+
+  /// No description provided for @occasionFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting days'**
+  String get occasionFasting;
+
+  /// No description provided for @occasionFastingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings on the days of your fasting plan, and on a day when you answer yes on the home screen. Not when you answer no.'**
+  String get occasionFastingHint;
+
+  /// No description provided for @occasionNightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The night belongs to the day after it, so an alarm for Isha or suhoor also rings the evening or night before the first day.'**
+  String get occasionNightHint;
+
+  /// No description provided for @waitsForFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for your next day of fasting'**
+  String get waitsForFast;
 }
 
 class _AppLocalizationsDelegate

@@ -613,5 +613,11 @@
   "afterAsrPrayer": "Après la prière du Asr",
   "forbiddenTimes": "Moments où la prière est interdite",
   "noVoluntaryUntil": "Pas de prière surérogatoire jusqu’à {time}",
-  "forbiddenTimesHint": "Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations."
+  "forbiddenTimesHint": "Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations.",
+  "occasion": "Occasion",
+  "occasionAlways": "Toujours",
+  "occasionFasting": "Jours de jeûne",
+  "occasionFastingHint": "Sonne les jours de votre plan de jeûne, et un jour où vous répondez oui à l’accueil. Pas si vous répondez non.",
+  "occasionNightHint": "La nuit appartient au jour qui la suit : une alarme pour Isha ou le suhoor sonne donc aussi la veille au soir ou la nuit avant le premier jour.",
+  "waitsForFast": "Attend votre prochain jour de jeûne"
 }

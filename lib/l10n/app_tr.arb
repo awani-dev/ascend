@@ -605,5 +605,11 @@
   "afterAsrPrayer": "İkindi namazından sonra",
   "forbiddenTimes": "Kerahat vakitleri",
   "noVoluntaryUntil": "Saat {time} olana kadar nafile namaz kılınmaz",
-  "forbiddenTimesHint": "Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir."
+  "forbiddenTimesHint": "Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.",
+  "occasion": "Özel zaman",
+  "occasionAlways": "Her zaman",
+  "occasionFasting": "Oruç günleri",
+  "occasionFastingHint": "Oruç planınızdaki günlerde ve ana ekranda evet dediğiniz gün çalar. Hayır derseniz çalmaz.",
+  "occasionNightHint": "Gece, ardından gelen güne aittir. Yatsı veya sahur alarmı ilk günden önceki gece de çalar.",
+  "waitsForFast": "Bir sonraki oruç gününüzü bekliyor"
 }

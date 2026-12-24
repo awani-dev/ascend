@@ -2083,4 +2083,24 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get forbiddenTimesHint =>
       'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.';
+
+  @override
+  String get occasion => 'Özel zaman';
+
+  @override
+  String get occasionAlways => 'Her zaman';
+
+  @override
+  String get occasionFasting => 'Oruç günleri';
+
+  @override
+  String get occasionFastingHint =>
+      'Oruç planınızdaki günlerde ve ana ekranda evet dediğiniz gün çalar. Hayır derseniz çalmaz.';
+
+  @override
+  String get occasionNightHint =>
+      'Gece, ardından gelen güne aittir. Yatsı veya sahur alarmı ilk günden önceki gece de çalar.';
+
+  @override
+  String get waitsForFast => 'Bir sonraki oruç gününüzü bekliyor';
 }

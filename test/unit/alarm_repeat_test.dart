@@ -16,7 +16,7 @@ void main() {
   );
   HijriDate? hijriOf(CivilDate date) =>
       const TabularHijriCalendar().fromCivil(date).valueOrNull;
-  final compute = ComputeAlarmTrigger(hijriOf);
+  final compute = ComputeAlarmTrigger(hijriOf, isFasted: (_) => false);
   // A Tuesday.
   final today = CivilDate(2026, 3, 10);
   final noon = local(_zone, 2026, 3, 10, 12);

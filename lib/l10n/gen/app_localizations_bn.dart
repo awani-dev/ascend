@@ -2071,4 +2071,24 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get forbiddenTimesHint =>
       'এটি নফল নামাজের জন্য। অধিকাংশ আলেমের মতে দেরি হওয়া ফরজ নামাজ তখনও পড়া হয়। কারণযুক্ত নামাজ, যেমন তাহিয়্যাতুল মসজিদ, নিয়ে তাঁদের মতভেদ আছে। সূর্যোদয়, দুপুর ও সূর্যাস্তের মিনিটগুলো আনুমানিক।';
+
+  @override
+  String get occasion => 'উপলক্ষ';
+
+  @override
+  String get occasionAlways => 'সবসময়';
+
+  @override
+  String get occasionFasting => 'রোজার দিন';
+
+  @override
+  String get occasionFastingHint =>
+      'আপনার রোজার পরিকল্পনার দিনে, আর যেদিন হোম স্ক্রিনে হ্যাঁ বলেন সেদিন বাজে। না বললে বাজে না।';
+
+  @override
+  String get occasionNightHint =>
+      'রাত তার পরের দিনের অংশ, তাই ইশা বা সাহরির অ্যালার্ম প্রথম দিনের আগের রাতেও বাজে।';
+
+  @override
+  String get waitsForFast => 'আপনার পরের রোজার দিনের অপেক্ষায়';
 }

@@ -2094,4 +2094,24 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get forbiddenTimesHint =>
       'Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita. Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas.';
+
+  @override
+  String get occasion => 'Ocasião';
+
+  @override
+  String get occasionAlways => 'Sempre';
+
+  @override
+  String get occasionFasting => 'Dias de jejum';
+
+  @override
+  String get occasionFastingHint =>
+      'Toca nos dias do seu plano de jejum e no dia em que você responder sim no início. Não toca se responder não.';
+
+  @override
+  String get occasionNightHint =>
+      'A noite pertence ao dia seguinte: um alarme para o Isha ou o suhoor toca também na noite antes do primeiro dia.';
+
+  @override
+  String get waitsForFast => 'Aguarda seu próximo dia de jejum';
 }

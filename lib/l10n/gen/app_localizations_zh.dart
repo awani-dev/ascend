@@ -2009,4 +2009,22 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get forbiddenTimesHint =>
       '这是指副功拜。多数学者认为，延误的主命拜此时仍应礼。对于有缘由的礼拜（如庆贺清真寺拜），学者意见不一。日出、正午和日落的分钟数为估算值。';
+
+  @override
+  String get occasion => '适用时段';
+
+  @override
+  String get occasionAlways => '始终';
+
+  @override
+  String get occasionFasting => '封斋日';
+
+  @override
+  String get occasionFastingHint => '在封斋计划的日子，以及您在主页回答“是”的当天响铃。回答“否”则不响。';
+
+  @override
+  String get occasionNightHint => '夜晚属于其后的那一天，因此宵礼或封斋饭的闹钟在第一天的前一晚也会响。';
+
+  @override
+  String get waitsForFast => '等待您的下一个封斋日';
 }

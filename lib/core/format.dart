@@ -205,6 +205,20 @@ final class Formatter {
     };
   }
 
+  String occasion(AlarmOccasion occasion) => switch (occasion) {
+    AlarmOccasion.always => l10n.occasionAlways,
+    AlarmOccasion.fasting => l10n.occasionFasting,
+    AlarmOccasion.ramadan => hijriMonth(9),
+  };
+
+  /// `Ramadan`, or `Mon · Thu · Ramadan`. Every day needs no mention there.
+  String alarmDays(PrayerAlarm alarm) {
+    final days = repeat(alarm.repeat);
+    if (alarm.occasion == AlarmOccasion.always) return days;
+    final name = occasion(alarm.occasion);
+    return days == l10n.everyDay ? name : '$days · $name';
+  }
+
   /// Some scripts have a comma of their own.
   String get listSeparator => switch (display.language) {
     AppLanguage.arabic || AppLanguage.urdu => '، ',

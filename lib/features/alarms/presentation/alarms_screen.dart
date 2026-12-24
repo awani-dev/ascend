@@ -73,6 +73,7 @@ class AlarmsScreen extends ConsumerWidget {
     final alarms = ref.watch(alarmsProvider).value ?? const [];
     if (alarms.length < 2) return alarms;
     final order = ref.watch(settingsProvider.select((s) => s.alarmOrder));
+    ref.watch(alarmTriggerProvider);
     final schedule = ref.watch(scheduleProvider);
     // The next one to ring changes as time passes.
     ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
@@ -111,6 +112,11 @@ class _Suggestions extends ConsumerWidget {
         offset: const Minutes(60),
         repeat: const WeeklyRepeat({DateTime.friday}),
       ),
+      draft.copyWith(
+        offset: const Minutes(45),
+        repeat: daily,
+        occasion: AlarmOccasion.fasting,
+      ),
     ];
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -128,7 +134,7 @@ class _Suggestions extends ConsumerWidget {
             ListTile(
               leading: const IconBadge(Icons.alarm_add_outlined),
               title: Text(format.alarmRule(alarm)),
-              subtitle: Text(format.repeat(alarm.repeat)),
+              subtitle: Text(format.alarmDays(alarm)),
               trailing: const Icon(Icons.chevron_right_outlined),
               onTap: () => unawaited(showAlarmEditor(context, alarm)),
             ),
@@ -150,7 +156,9 @@ class _AlarmTile extends ConsumerWidget {
     final controller = ref.read(alarmsProvider.notifier);
     // Watched so the shown time follows settings and the date.
     final schedule = ref.watch(scheduleProvider);
-    ref.watch(todayProvider);
+    ref
+      ..watch(todayProvider)
+      ..watch(alarmTriggerProvider);
     final next = alarm.enabled ? controller.nextTrigger(alarm) : null;
     // An alarm wears the sky it will ring under.
     final sky = next == null || schedule == null
@@ -226,11 +234,20 @@ class _AlarmTile extends ConsumerWidget {
                                   style: TextStyle(color: color),
                                 ),
                               Text(
-                                format.repeat(alarm.repeat),
+                                format.alarmDays(alarm),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: color,
                                 ),
                               ),
+                              if (alarm.enabled &&
+                                  next == null &&
+                                  controller.waitsForFast(alarm))
+                                Text(
+                                  context.l10n.waitsForFast,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: color,
+                                  ),
+                                ),
                             ],
                           ),
                         ),
