@@ -150,7 +150,7 @@ class DataSettingsView extends ConsumerWidget {
     } on Exception catch (error, stack) {
       // Without a way back, nothing is replaced.
       ref.read(servicesProvider).log.add(error, stack);
-      if (context.mounted) _show(context, l10n.exportFailed);
+      if (context.mounted) _show(context, l10n.nothingReplaced);
       return;
     }
     if (!context.mounted) return;
@@ -163,13 +163,13 @@ class DataSettingsView extends ConsumerWidget {
 
   /// Takes back the last change. It works after this page has closed too.
   Future<void> Function() _undoer(BuildContext context, WidgetRef ref) {
-    final AppLocalizations(:undone, :importFailed) = context.l10n;
+    final AppLocalizations(:undone, :undoFailed) = context.l10n;
     final backup = ref.read(backupProvider);
     final messenger = ScaffoldMessenger.of(context);
     return () async {
       final succeeded = await backup.undo();
       messenger.showSnackBar(
-        SnackBar(content: Text(succeeded ? undone : importFailed)),
+        SnackBar(content: Text(succeeded ? undone : undoFailed)),
       );
     };
   }

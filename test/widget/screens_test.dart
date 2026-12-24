@@ -604,6 +604,7 @@ void main() {
     await tester.settle();
     expect(find.textContaining('Iftar · '), findsOneWidget);
     await tester.ensureVisible(find.text('Iftar countdown'));
+    await tester.settle();
     await tester.tap(find.text('Iftar countdown'));
     await tester.settle();
     expect(find.textContaining('Iftar · '), findsNothing);
@@ -790,7 +791,7 @@ void main() {
       await tester.settle();
       expect(find.byType(NotificationSettingsView), findsOneWidget);
       final before = a.scheduler.plans.length;
-      await tester.tap(find.text('Prayer reminders'));
+      await tester.tap(find.text('Reminders'));
       await tester.pump(const Duration(milliseconds: 500));
       expect(a.store.value.notifications.enabled, isFalse);
       expect(a.scheduler.plans.length, greaterThan(before));

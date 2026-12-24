@@ -9,6 +9,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -424,6 +425,15 @@ final class AppSettings {
 
   /// User-picked audio: sound id to display name.
   final Map<String, String> customSounds;
+
+  /// Whether the full adhan is offered: there is a recording of the user's
+  /// own, or it was chosen before one was needed.
+  bool get offersAdhan =>
+      customSounds.isNotEmpty ||
+      [
+        notifications.defaults,
+        ...notifications.overrides.values,
+      ].any((rule) => rule.delivery == ReminderDelivery.adhan);
 
   AppSettings copyWith({
     bool? onboarded,

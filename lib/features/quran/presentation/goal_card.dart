@@ -20,13 +20,13 @@ class DailyGoalTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final goal = ref.watch(settingsProvider.select((s) => s.quran.dailyGoal));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SliderTile(
           label: l10n.dailyGoal,
+          hint: l10n.dailyGoalHint,
           value: goal.toDouble(),
           format: (v) => v == 0
               ? l10n.noGoal
@@ -36,12 +36,6 @@ class DailyGoalTile extends ConsumerWidget {
           defaultValue: QuranSettings.defaultDailyGoal.toDouble(),
           onChanged: (v) => ref.change(
             (s) => s.copyWith(quran: s.quran.copyWith(dailyGoal: v.round())),
-          ),
-        ),
-        Text(
-          l10n.dailyGoalHint,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
       ],

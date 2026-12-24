@@ -86,7 +86,7 @@ void main() {
     final app = TestApp(now: now)..store.lost = {'appearance'};
     await tester.open(app);
     expect(find.text('Some settings were damaged'), findsOneWidget);
-    await tester.tap(find.text('OK'));
+    await tester.tap(find.text('Continue'));
     await tester.settle();
     expect(find.text('Some settings were damaged'), findsNothing);
     expect(app.store.lost, isEmpty);

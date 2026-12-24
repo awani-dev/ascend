@@ -64,7 +64,7 @@ class _HomeWidgetSettingsViewState
           icon: const Icon(Icons.add_to_home_screen_outlined),
           label: Text(l10n.addWidget),
         ),
-        SettingsHeading(l10n.appearance),
+        SettingsHeading(l10n.widgetLook),
         ChoiceTile<HomeWidgetTheme>(
           label: l10n.background,
           value: look.theme,
@@ -78,6 +78,7 @@ class _HomeWidgetSettingsViewState
         ),
         SliderTile(
           label: l10n.opacity,
+          hint: l10n.opacityHint(format.percent(0)),
           value: look.opacity.toDouble(),
           format: (v) => format.percent(v / 100),
           min: 0,

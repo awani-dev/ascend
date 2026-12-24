@@ -1,4 +1,5 @@
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -19,12 +20,16 @@ class DisplaySettingsView extends ConsumerWidget {
       children: [
         ChoiceTile<AppLanguage>(
           label: l10n.language,
+          hint: l10n.languageHint,
           value: display.language,
           options: {for (final l in AppLanguage.values) l: l.nativeName},
           onChanged: (v) => set(display.copyWith(language: v)),
         ),
         SettingSwitch(
           title: l10n.use24Hour,
+          subtitle: l10n.showsTime(
+            format.minuteOfDay(const MinuteOfDay(15 * 60 + 30)),
+          ),
           value: display.use24Hour,
           onChanged: (v) => set(display.copyWith(use24Hour: v)),
         ),
@@ -36,6 +41,7 @@ class DisplaySettingsView extends ConsumerWidget {
         ),
         ChoiceTile<int>(
           label: l10n.firstWeekday,
+          hint: l10n.firstWeekdayHint,
           value: display.firstWeekday,
           options: {for (var d = 1; d <= 7; d++) d: format.weekdayLong(d)},
           onChanged: (v) => set(display.copyWith(firstWeekday: v)),

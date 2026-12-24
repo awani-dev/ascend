@@ -56,6 +56,7 @@ class LocationScreen extends ConsumerWidget {
               ),
             SettingsColumn(
               children: [
+                Text(l10n.gpsHint),
                 LocationPicker(
                   onPicked: (place) async {
                     final entersNewCountry =
@@ -87,7 +88,11 @@ class LocationScreen extends ConsumerWidget {
               children: [
                 SettingSwitch(
                   title: l10n.autoUpdateLocation,
-                  subtitle: l10n.autoUpdateLocationHint,
+                  subtitle: place?.source != LocationSource.gps
+                      ? l10n.travelNeedsGps
+                      : settings.autoUpdateLocation
+                      ? l10n.travelOnHint
+                      : l10n.autoUpdateLocationHint,
                   value: settings.autoUpdateLocation,
                   onChanged: (v) =>
                       ref.change((s) => s.copyWith(autoUpdateLocation: v)),
@@ -204,9 +209,11 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
             ListTile(
               title: Text(city.nameFor(language)),
               subtitle: Text(
-                '${city.countryCode} · ${city.zoneId}',
-                textDirection: TextDirection.ltr,
-                textAlign: language == 'ar' ? TextAlign.right : null,
+                // Tells apart cities that share a name.
+                [
+                  ?city.countryCode,
+                  l10n.zoneOf(city.zoneId.split('/').last.replaceAll('_', ' ')),
+                ].join(' · '),
               ),
               onTap: () async {
                 FocusScope.of(context).unfocus();
@@ -225,6 +232,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
           tilePadding: EdgeInsets.zero,
           shape: const Border(),
           title: Text(l10n.enterCoordinates),
+          subtitle: HintText(l10n.coordinatesHint),
           children: [_ManualForm(onPicked: widget.onPicked)],
         ),
       ],

@@ -32,6 +32,9 @@ class NotificationSettingsView extends ConsumerWidget {
     final persistent = settings.persistent;
     void setPersistent(PersistentSettings value) =>
         set(settings.copyWith(persistent: value));
+    final (offersAdhan, custom) = ref.watch(
+      settingsProvider.select((s) => (s.offersAdhan, s.customSounds)),
+    );
     final look = settings.look;
     void setLook(ReminderLook value) => set(settings.copyWith(look: value));
 
@@ -39,6 +42,9 @@ class NotificationSettingsView extends ConsumerWidget {
       children: [
         SettingSwitch(
           title: l10n.allowReminders,
+          subtitle: settings.enabled
+              ? l10n.remindersOnHint
+              : l10n.remindersOffHint,
           value: settings.enabled,
           onChanged: (v) => set(settings.copyWith(enabled: v)),
         ),
@@ -57,6 +63,81 @@ class NotificationSettingsView extends ConsumerWidget {
               }
             },
           ),
+        SettingsHeading(l10n.dndPrayers),
+        _RuleTile(
+          title: l10n.defaultForAll,
+          rule: settings.defaults,
+          onChanged: (rule) => set(settings.copyWith(defaults: rule)),
+        ),
+        for (final prayer in Prayer.obligatory)
+          _RuleTile(
+            title: format.prayer(prayer),
+            rule: settings.ruleFor(prayer),
+            isOverride: settings.overrides.containsKey(prayer),
+            onChanged: (rule) => set(
+              settings.copyWith(
+                overrides: {...settings.overrides, prayer: rule},
+              ),
+            ),
+            onReset: () => set(
+              settings.copyWith(
+                overrides: {
+                  for (final e in settings.overrides.entries)
+                    if (e.key != prayer) e.key: e.value,
+                },
+              ),
+            ),
+          ),
+        SettingsHeading(l10n.otherTimes),
+        for (final time in ExtraTime.values)
+          _RuleTile(
+            title: format.extra(time),
+            atTime: l10n.atTimeOf(format.extra(time)),
+            rule: settings.extraRule(time),
+            hasAdhan: false,
+            onChanged: (rule) => set(
+              settings.copyWith(extras: {...settings.extras, time: rule}),
+            ),
+          ),
+        Text(l10n.duhaHint),
+        SettingsHeading(l10n.quietHours),
+        Text(l10n.quietHoursHint),
+        SettingSwitch(
+          title: l10n.quietHours,
+          value: settings.quietHours != null,
+          onChanged: (on) => set(
+            settings.copyWith(
+              quietHours: () => on
+                  ? (
+                      start: const MinuteOfDay(23 * 60),
+                      end: const MinuteOfDay(4 * 60),
+                    )
+                  : null,
+            ),
+          ),
+        ),
+        if (settings.quietHours case (:final start, :final end)) ...[
+          TimeTile(
+            label: l10n.from,
+            value: start,
+            onChanged: (v) =>
+                set(settings.copyWith(quietHours: () => (start: v, end: end))),
+          ),
+          TimeTile(
+            label: l10n.to,
+            value: end,
+            onChanged: (v) => set(
+              settings.copyWith(quietHours: () => (start: start, end: v)),
+            ),
+          ),
+        ],
+        if (offersAdhan)
+          SettingSwitch(
+            title: l10n.silenceAdhan,
+            subtitle: l10n.silenceAdhanHint,
+            value: settings.silenceAdhan,
+            onChanged: (v) => set(settings.copyWith(silenceAdhan: v)),
+          ),
         SettingsHeading(l10n.persistentNotification),
         Text(isAndroid ? l10n.persistentAndroidHint : l10n.persistentIosHint),
         SettingSwitch(
@@ -68,6 +149,7 @@ class NotificationSettingsView extends ConsumerWidget {
           const CountdownPreview(),
           SettingSwitch(
             title: l10n.showCountdown,
+            subtitle: l10n.timeLeftHint,
             value: persistent.showCountdown,
             onChanged: (v) =>
                 setPersistent(persistent.copyWith(showCountdown: v)),
@@ -97,6 +179,7 @@ class NotificationSettingsView extends ConsumerWidget {
           ),
           SettingSwitch(
             title: l10n.showAllPrayers,
+            subtitle: l10n.expandHint,
             value: persistent.expanded,
             onChanged: (v) => setPersistent(persistent.copyWith(expanded: v)),
           ),
@@ -147,6 +230,7 @@ class NotificationSettingsView extends ConsumerWidget {
           ),
           SliderTile(
             label: l10n.removeAfter,
+            hint: l10n.removeAfterHint,
             value: look.minutes.toDouble(),
             format: (v) =>
                 v == 0 ? l10n.keepUntilDismissed : format.minutes(v.round()),
@@ -188,89 +272,20 @@ class NotificationSettingsView extends ConsumerWidget {
               device.openSettings(SystemSettingsTarget.notifications),
             ),
           ),
-          SettingsHeading(l10n.sound),
-          VolumeTile(
-            label: l10n.adhanVolume,
-            value: settings.adhanVolume,
-            min: NotificationSettings.minAdhanVolume,
-            soundId: 'adhan',
-            onChanged: (v) => set(settings.copyWith(adhanVolume: v)),
-          ),
-          Text(l10n.volumeHint),
+          if (offersAdhan) ...[
+            SettingsHeading(l10n.sound),
+            VolumeTile(
+              label: l10n.adhanVolume,
+              hint: format.digits(l10n.ownSoundsHint),
+              value: settings.adhanVolume,
+              min: NotificationSettings.minAdhanVolume,
+              soundId: custom.containsKey(settings.defaults.soundId)
+                  ? settings.defaults.soundId
+                  : custom.keys.firstOrNull ?? 'adhan',
+              onChanged: (v) => set(settings.copyWith(adhanVolume: v)),
+            ),
+          ],
         ],
-        SettingsHeading(l10n.reminders),
-        _RuleTile(
-          title: l10n.defaultForAll,
-          rule: settings.defaults,
-          onChanged: (rule) => set(settings.copyWith(defaults: rule)),
-        ),
-        for (final prayer in Prayer.obligatory)
-          _RuleTile(
-            title: format.prayer(prayer),
-            rule: settings.ruleFor(prayer),
-            isOverride: settings.overrides.containsKey(prayer),
-            onChanged: (rule) => set(
-              settings.copyWith(
-                overrides: {...settings.overrides, prayer: rule},
-              ),
-            ),
-            onReset: () => set(
-              settings.copyWith(
-                overrides: {
-                  for (final e in settings.overrides.entries)
-                    if (e.key != prayer) e.key: e.value,
-                },
-              ),
-            ),
-          ),
-        SettingsHeading(l10n.otherTimes),
-        for (final time in ExtraTime.values)
-          _RuleTile(
-            title: format.extra(time),
-            rule: settings.extraRule(time),
-            hasAdhan: false,
-            onChanged: (rule) => set(
-              settings.copyWith(extras: {...settings.extras, time: rule}),
-            ),
-          ),
-        Text(l10n.duhaHint),
-        SettingsHeading(l10n.quietHours),
-        Text(l10n.quietHoursHint),
-        SettingSwitch(
-          title: l10n.quietHours,
-          value: settings.quietHours != null,
-          onChanged: (on) => set(
-            settings.copyWith(
-              quietHours: () => on
-                  ? (
-                      start: const MinuteOfDay(23 * 60),
-                      end: const MinuteOfDay(4 * 60),
-                    )
-                  : null,
-            ),
-          ),
-        ),
-        if (settings.quietHours case (:final start, :final end)) ...[
-          TimeTile(
-            label: l10n.from,
-            value: start,
-            onChanged: (v) =>
-                set(settings.copyWith(quietHours: () => (start: v, end: end))),
-          ),
-          TimeTile(
-            label: l10n.to,
-            value: end,
-            onChanged: (v) => set(
-              settings.copyWith(quietHours: () => (start: start, end: v)),
-            ),
-          ),
-        ],
-        SettingSwitch(
-          title: l10n.silenceAdhan,
-          subtitle: l10n.silenceAdhanHint,
-          value: settings.silenceAdhan,
-          onChanged: (v) => set(settings.copyWith(silenceAdhan: v)),
-        ),
       ],
     );
   }
@@ -327,10 +342,14 @@ class _RuleTile extends ConsumerWidget {
     required this.onChanged,
     this.isOverride = false,
     this.hasAdhan = true,
+    this.atTime,
     this.onReset,
   });
 
   final String title;
+
+  /// Names the moment itself, unless it is a prayer.
+  final String? atTime;
   final ReminderRule rule;
   final bool isOverride;
 
@@ -343,14 +362,17 @@ class _RuleTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
+    final atTime = this.atTime ?? l10n.atTime;
+    String minutes(int count) => format.digits(l10n.minutesShort(count));
     final summary = [
       if (!rule.enabled)
         l10n.off
       else ...[
         for (final m in rule.before.toList()..sort((a, b) => b - a))
-          format.digits('−$m'),
-        if (rule.atTime) l10n.atTime,
-        for (final m in rule.after.toList()..sort()) format.digits('+$m'),
+          l10n.offsetBefore(minutes(m)),
+        if (rule.atTime) atTime,
+        for (final m in rule.after.toList()..sort())
+          l10n.offsetAfter(minutes(m)),
       ],
     ].join(' · ');
     return ExpansionTile(
@@ -374,7 +396,7 @@ class _RuleTile extends ConsumerWidget {
             onChanged: (v) => onChanged(rule.copyWith(before: v)),
           ),
           SettingSwitch(
-            title: l10n.atTime,
+            title: atTime,
             value: rule.atTime,
             onChanged: (v) => onChanged(rule.copyWith(atTime: v)),
           ),

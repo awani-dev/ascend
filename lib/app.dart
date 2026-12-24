@@ -129,7 +129,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
         actions: [
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.l10n.ok),
+            child: Text(context.l10n.continueLabel),
           ),
         ],
       ),

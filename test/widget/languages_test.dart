@@ -27,6 +27,7 @@ const _pages = [
     '/month',
   ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
+  ...['/location', '/reliability'],
   ...['/read-athkar/morning', '/read/2/255', '/read'],
 ];
 
@@ -74,6 +75,8 @@ void main() {
           onboarded: true,
           place: algiers,
           display: DisplaySettings(language: language, use24Hour: false),
+          // Shows everything about the full adhan.
+          customSounds: const {'mine.mp3': 'Adhan'},
         ),
         quran: SqliteQuranRepository(assets, openInMemoryUserDatabase()),
         athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
@@ -112,6 +115,29 @@ void main() {
         await settle();
         check('$path, further down');
       }
+      // What only a tap brings up: a reminder's choices and a new alarm.
+      router.go('/section/notifications');
+      await settle();
+      final rule = find.byType(ExpansionTile).first;
+      await tester.ensureVisible(rule);
+      await settle();
+      await tester.tap(rule);
+      await settle();
+      check('the choices of a reminder');
+      router.go('/alarms');
+      await settle();
+      await tester.tap(find.byType(FloatingActionButton));
+      await settle();
+      check('a new alarm');
+      final prayer = find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(ChoiceChip),
+      );
+      await tester.ensureVisible(prayer.at(1));
+      await settle();
+      await tester.tap(prayer.at(1));
+      await settle();
+      check('an alarm around a prayer');
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 6));
       expect(problems, isEmpty);

@@ -100,7 +100,7 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: l10n.navSettings,
+            tooltip: l10n.counterSettings,
             onPressed: () => unawaited(_showSettings()),
             icon: const Icon(Icons.tune_outlined),
           ),

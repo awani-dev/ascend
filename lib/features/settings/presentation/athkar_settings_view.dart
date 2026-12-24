@@ -19,10 +19,17 @@ class AthkarSettingsView extends ConsumerWidget {
     final athkar = ref.watch(settingsProvider.select((s) => s.athkar));
     void set(AthkarSettings value) =>
         ref.change((s) => s.copyWith(athkar: value));
+    // On iPhone a tap opens the app where it was.
+    final opensAthkar = ref.watch(servicesProvider).device.isAndroid;
+    String arrivesAfter(String prayer) => [
+      l10n.arrivesAfter(prayer),
+      if (opensAthkar) l10n.tapOpensAthkar,
+    ].join(' ');
     return SettingsColumn(
       children: [
         ChoiceTile<MorningEnd>(
           label: l10n.morningEnds,
+          hint: l10n.morningEndsHint,
           value: athkar.morningEnd,
           options: {
             MorningEnd.sunrise: l10n.sunrise,
@@ -42,6 +49,7 @@ class AthkarSettingsView extends ConsumerWidget {
         ),
         ChoiceTile<EveningEnd>(
           label: l10n.eveningEnds,
+          hint: l10n.eveningHint,
           value: athkar.eveningEnd,
           options: {
             if (athkar.eveningStart == EveningStart.asr)
@@ -54,26 +62,31 @@ class AthkarSettingsView extends ConsumerWidget {
         SettingsHeading(l10n.reminders),
         const RemindersOffNotice(),
         TimedReminderTile(
-          title: l10n.reminderAfter(l10n.fajr),
+          title: l10n.morningAthkar,
+          hint: arrivesAfter(l10n.fajr),
           value: athkar.morningReminder,
           initial: const Minutes(20),
           max: const Minutes(180),
           onChanged: (v) => set(athkar.copyWith(morningReminder: () => v)),
         ),
         TimedReminderTile(
-          title: l10n.reminderAfter(l10n.asr),
+          title: l10n.eveningAthkar,
+          hint: arrivesAfter(l10n.asr),
           value: athkar.eveningReminder,
           initial: const Minutes(20),
           max: const Minutes(180),
           onChanged: (v) => set(athkar.copyWith(eveningReminder: () => v)),
         ),
+        Text(l10n.athkarSoundHint),
         SettingsHeading(l10n.textSize),
         const AthkarTextSettings(),
         SettingsHeading(l10n.counter),
         const HapticSettingsView(),
         SettingSwitch(
           title: l10n.dailyReset,
-          subtitle: l10n.dailyResetHint,
+          subtitle: athkar.dailyReset
+              ? l10n.dailyResetHint
+              : l10n.dailyResetOffHint,
           value: athkar.dailyReset,
           onChanged: (v) => set(athkar.copyWith(dailyReset: v)),
         ),

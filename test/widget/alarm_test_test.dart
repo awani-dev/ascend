@@ -87,7 +87,7 @@ void main() {
     ]) {
       final open = find.descendant(
         of: find.widgetWithText(ListTile, title),
-        matching: find.text('Open'),
+        matching: find.text('Open settings'),
       );
       await tester.ensureVisible(open);
       await settle(tester);

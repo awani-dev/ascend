@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,10 +19,14 @@ class StepperTile extends StatelessWidget {
     this.min = 0,
     this.step = 1,
     this.defaultValue,
+    this.hint,
     super.key,
   });
 
   final String label;
+
+  /// What it does, below the row.
+  final String? hint;
   final int value;
 
   /// Formatted [value].
@@ -47,43 +52,51 @@ class StepperTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
-    child: SizedBox(
-      width: double.infinity,
-      // The buttons move below the label when large text needs the room.
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(label, style: Theme.of(context).textTheme.bodyLarge),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                tooltip: context.l10n.decrease(label),
-                onPressed: value <= min ? null : () => _move(-1),
-                icon: const Icon(Icons.remove_outlined),
-              ),
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minWidth: 64),
-                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(text)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The buttons move below the label when large text needs the room.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            // Read as one: what it is and what it does.
+            Semantics(
+              label: hint == null ? null : '$label. $hint',
+              excludeSemantics: hint != null,
+              child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: context.l10n.decrease(label),
+                  onPressed: value <= min ? null : () => _move(-1),
+                  icon: const Icon(Icons.remove_outlined),
                 ),
-              ),
-              IconButton(
-                tooltip: context.l10n.increase(label),
-                onPressed: value >= max ? null : () => _move(1),
-                icon: const Icon(Icons.add_outlined),
-              ),
-              if (defaultValue case final normal?)
-                ResetButton(
-                  label: label,
-                  isDefault: value == normal,
-                  onReset: () => onChanged(normal),
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 64),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(text)),
+                  ),
                 ),
-            ],
-          ),
-        ],
-      ),
+                IconButton(
+                  tooltip: context.l10n.increase(label),
+                  onPressed: value >= max ? null : () => _move(1),
+                  icon: const Icon(Icons.add_outlined),
+                ),
+                if (defaultValue case final normal?)
+                  ResetButton(
+                    label: label,
+                    isDefault: value == normal,
+                    onReset: () => onChanged(normal),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        if (hint case final hint?) ExcludeSemantics(child: HintText(hint)),
+      ],
     ),
   );
 }
@@ -95,10 +108,14 @@ class ChoiceTile<T extends Object> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.hint,
     super.key,
   });
 
   final String label;
+
+  /// What it does, below the choice.
+  final String? hint;
   final T value;
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
@@ -107,7 +124,7 @@ class ChoiceTile<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
     title: Text(label),
-    subtitle: Text(options[value] ?? ''),
+    subtitle: ChoiceSubtitle(options[value] ?? '', hint: hint),
     onTap: () async {
       final picked = await showChoices(
         context,
@@ -118,6 +135,32 @@ class ChoiceTile<T extends Object> extends StatelessWidget {
       if (picked != null) onChanged(picked);
     },
   );
+}
+
+/// The choice made in a row, and what it does. The choice stands out only
+/// beside an explanation, where the two could be taken for one sentence.
+class ChoiceSubtitle extends StatelessWidget {
+  const new(this.choice, {this.hint, super.key});
+
+  final String choice;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final hint = this.hint;
+    if (hint == null) return Text(choice);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          choice,
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        ),
+        const SizedBox(height: 2),
+        Text(hint),
+      ],
+    );
+  }
 }
 
 /// A sheet with one choice per row. It opens at the current one, since some

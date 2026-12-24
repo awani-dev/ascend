@@ -277,6 +277,7 @@ class _Monthly extends ConsumerWidget {
       children: [
         SettingSwitch(
           title: l10n.hijriMonths,
+          subtitle: l10n.hijriMonthsHint,
           value: repeat.isHijri,
           onChanged: (on) => onChanged(
             MonthlyRepeat(
@@ -326,6 +327,7 @@ class _Yearly extends ConsumerWidget {
       children: [
         SettingSwitch(
           title: l10n.hijriMonths,
+          subtitle: l10n.hijriMonthsHint,
           value: isHijri,
           // The same numbers would be another day, so it begins anew.
           onChanged: (on) => onChanged(_yearlyFrom(ref, isHijri: on)),

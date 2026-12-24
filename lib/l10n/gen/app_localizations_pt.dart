@@ -231,7 +231,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get update => 'Atualizar';
+  String get update => 'Usar este lugar';
 
   @override
   String get qibla => 'Qibla';
@@ -283,7 +283,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noNextRing => 'Escolha sua localização para ver quando toca.';
 
   @override
-  String get anchor => 'Baseado em';
+  String get anchor => 'Quando';
 
   @override
   String get before => 'Antes';
@@ -319,7 +319,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get snoozeLimit => 'Sonecas permitidas';
 
   @override
-  String get challenge => 'Para dispensar';
+  String get challenge => 'Para parar o alarme';
 
   @override
   String get challengeNone => 'Tocar em um botão';
@@ -350,7 +350,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get choose => 'Escolher';
+  String get choose => 'Usar este som';
 
   @override
   String get sound => 'Som';
@@ -528,7 +528,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get autoUpdateLocationHint =>
-      'Se desligado, o Ascend pergunta antes de mudar sua localização.';
+      'Quando você abre o Ascend em outro lugar, ele pergunta antes.';
 
   @override
   String get checkMethod =>
@@ -550,22 +550,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get madhabHanafi => 'Hanafi (mais tarde)';
 
   @override
-  String get highLatitude => 'Latitudes altas';
+  String get highLatitude => 'Fajr e Isha em noites curtas';
 
   @override
-  String get automatic => 'Automático';
+  String get automatic => 'Automático (recomendado)';
 
   @override
-  String get middleOfNight => 'Metade da noite';
+  String get middleOfNight => 'Até a metade da noite';
 
   @override
-  String get seventhOfNight => 'Um sétimo da noite';
+  String get seventhOfNight => 'No primeiro e no último sétimo da noite';
 
   @override
-  String get twilightAngle => 'Ângulo do crepúsculo';
+  String get twilightAngle => 'Pelo ângulo do método';
 
   @override
-  String get useSuggested => 'Voltar ao sugerido para minha região';
+  String get useSuggested => 'Usar o método habitual do meu país';
 
   @override
   String get adjustments => 'Ajustar horários (minutos)';
@@ -575,7 +575,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get iqamaHint =>
-      'Mostra a hora da iqama na sua mesquita, contada a partir do adhan.';
+      'Mostra a iqama da sua mesquita abaixo de cada oração na tela inicial, contada a partir do adhan. Não envia lembrete.';
 
   @override
   String get off => 'Desligado';
@@ -611,16 +611,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeDark => 'Escuro';
 
   @override
-  String get pureBlack => 'Preto puro (OLED)';
+  String get pureBlack => 'Preto puro';
 
   @override
-  String get pureBlackHint => 'Desliga pixels no modo escuro.';
+  String get pureBlackHint =>
+      'Para o modo escuro. Pode economizar bateria em telas OLED.';
 
   @override
   String get dynamicColor => 'Cores do papel de parede';
 
   @override
-  String get dynamicColorHint => 'No Android 12 e posteriores.';
+  String get dynamicColorHint =>
+      'Usa as cores do seu papel de parede em vez da cor de destaque abaixo.';
 
   @override
   String get accentColor => 'Cor de destaque';
@@ -629,7 +631,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifications => 'Notificações';
 
   @override
-  String get allowReminders => 'Lembretes de oração';
+  String get allowReminders => 'Lembretes';
 
   @override
   String get persistentNotification => 'Notificação da contagem';
@@ -643,7 +645,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'O iPhone não permite notificação permanente. O Ascend usa uma Atividade ao Vivo. O iOS a encerra após cerca de 8 horas e ela volta ao abrir o Ascend. Os widgets estão sempre atualizados.';
 
   @override
-  String get showPersistent => 'Mostrar a contagem';
+  String get showPersistent => 'Mostrar a próxima oração';
 
   @override
   String get showLiveActivity => 'Mostrar uma Atividade ao Vivo';
@@ -658,13 +660,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reminders => 'Lembretes';
 
   @override
-  String get defaultForAll => 'Padrão para todas as orações';
+  String get defaultForAll => 'Todas as orações';
 
   @override
-  String get usesDefault => 'Igual ao padrão';
+  String get usesDefault => 'Igual a “Todas as orações”';
 
   @override
-  String get useDefault => 'Usar o padrão';
+  String get useDefault => 'Usar as configurações de “Todas as orações”';
 
   @override
   String get enabled => 'Lembrar-me';
@@ -673,7 +675,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get atTime => 'Na hora da oração';
 
   @override
-  String get delivery => 'Tipo de alerta';
+  String get delivery => 'Como avisa';
 
   @override
   String get deliverySilent => 'Silencioso';
@@ -686,14 +688,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adhanPlaceholderHint =>
-      'O Ascend não tem gravação do adhan e toca um som provisório. Adicione sua própria gravação em Som.';
+      'Escolha sua gravação em Som. Até lá, toca um som curto.';
 
   @override
   String get quietHours => 'Horas de silêncio';
 
   @override
   String get quietHoursHint =>
-      'Os lembretes chegam, mas sem som. Os alarmes sempre tocam.';
+      'Nestas horas os lembretes chegam sem som nem vibração, inclusive Fajr se cair nelas. Os alarmes continuam tocando.';
 
   @override
   String get from => 'De';
@@ -706,14 +708,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get silenceAdhanHint =>
-      'Os alertas de adhan completo chegam em silêncio.';
+      'Sua gravação não toca. O lembrete chega sem som.';
 
   @override
-  String get alarmDefaultsHint =>
-      'Usado para novos alarmes. O volume vale para todos os alarmes no Android.';
+  String get alarmDefaultsHint => 'Novos alarmes começam com estas opções.';
 
   @override
-  String get volumeRamp => 'Aumentar o volume em';
+  String get volumeRamp => 'Começar suave';
 
   @override
   String get morningEnds => 'A manhã termina em';
@@ -725,11 +726,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get eveningEnds => 'A tarde termina em';
 
   @override
-  String reminderAfter(String prayer) {
-    return 'Lembrar-me depois de $prayer';
-  }
-
-  @override
   String get counter => 'Contador';
 
   @override
@@ -739,8 +735,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dailyReset => 'Recomeçar a cada dia';
 
   @override
-  String get dailyResetHint =>
-      'As contagens da manhã e da tarde zeram em Fajr.';
+  String get dailyResetHint => 'As contagens de todos os adhkar zeram em Fajr.';
 
   @override
   String get font => 'Fonte';
@@ -749,11 +744,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get keepAwake => 'Manter a tela ligada durante a leitura';
 
   @override
-  String get resumeReading => 'Lembrar onde parei';
+  String get resumeReading => '“Continuar a leitura” na página do Alcorão';
 
   @override
   String get resumeReadingHint =>
-      'Mostra um botão que volta ao seu último versículo.';
+      'Seu lugar é guardado de qualquer forma. A tela inicial sempre tem o botão.';
 
   @override
   String get hijriCalendar => 'Calendário hijri';
@@ -766,24 +761,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get calendarSystem => 'Calendário';
 
   @override
-  String get ummAlQura => 'Umm al-Qura';
+  String get ummAlQura => 'Umm al-Qura (Arábia Saudita)';
 
   @override
-  String get tabular => 'Calendário fixo';
+  String get tabular => 'Padrão fixo';
 
   @override
   String get dayAdjustment => 'Ajustar em dias';
 
   @override
   String get dayAdjustmentHint =>
-      'Use se o mês começou em outro dia onde você mora.';
+      'Use se o mês começou em outro dia onde você mora. Ramadã, Dias Brancos e alarmes Hijri acompanham.';
 
   @override
   String get reliability => 'Garantir que os alarmes toquem';
 
   @override
   String get reliabilityAndroid =>
-      'Lembretes e alarmes usam os alarmes exatos do Android e são restaurados após reiniciar. Alguns celulares os interrompem se os itens abaixo não forem permitidos.';
+      'Alguns celulares seguram lembretes e alarmes para economizar energia. Permita tudo aqui para que cheguem na hora.';
 
   @override
   String get reliabilityIos =>
@@ -797,14 +792,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get permissionNotificationsWhy =>
-      'Necessário para os lembretes e a contagem.';
+      'Sem isto, nenhum lembrete, contagem ou tela de alarme pode aparecer.';
 
   @override
   String get permissionExact => 'Alarmes exatos';
 
   @override
   String get permissionExactWhy =>
-      'Permite que os lembretes cheguem no minuto certo.';
+      'Sem isto, lembretes e alarmes podem chegar atrasados.';
 
   @override
   String get permissionFullScreen => 'Alarmes em tela cheia';
@@ -853,19 +848,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get open => 'Abrir';
 
   @override
-  String get rescheduleNow => 'Reagendar tudo agora';
+  String get rescheduleNow => 'Definir tudo de novo';
 
   @override
   String rescheduled(int reminders, int alarms) {
-    return '$reminders lembretes e $alarms alarmes agendados';
+    return 'Lembretes definidos: $reminders, alarmes: $alarms';
   }
 
   @override
-  String get diagnostics => 'Próximos agendados';
+  String get diagnostics => 'A seguir';
 
   @override
   String scheduledCount(int count) {
-    return '$count registrados no sistema';
+    return '$count neste celular';
   }
 
   @override
@@ -995,10 +990,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get phoneNotificationSettingsHint =>
-      'Ligue ou desligue cada tipo de notificação.';
+      'Seu celular também pode silenciar ou ocultar cada tipo de notificação.';
 
   @override
-  String get shownDetails => 'Mostrar';
+  String get shownDetails => 'O que os widgets mostram';
 
   @override
   String get showHijriDate => 'Data hijri';
@@ -1010,7 +1005,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showSunrise => 'Incluir o nascer do sol na lista';
 
   @override
-  String get showCountdown => 'Contagem regressiva';
+  String get showCountdown => 'Tempo restante';
 
   @override
   String get showPrayerList => 'Todos os horários de oração';
@@ -1036,15 +1031,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get opacity => 'Opacidade do fundo';
 
   @override
-  String get askOnHome => 'Perguntar na tela inicial';
+  String get askOnHome => 'Perguntar se estou jejuando';
 
   @override
   String get askOnHomeHint =>
-      'Pergunta a cada dia fora do seu plano. Os dias do plano mostram a contagem até o Maghrib sem perguntar.';
+      'Nos dias fora do seu plano, a tela inicial pergunta. Depois de um sim, ela faz a contagem até o iftar.';
 
   @override
   String get fastingRemindersHint =>
-      'Estes lembretes chegam nos dias do seu plano. Os do iftar chegam também em outros dias quando você responde sim. As horas de silêncio também os silenciam.';
+      'Chegam nos dias do seu plano. Os do iftar chegam também quando você diz na tela inicial que está jejuando.';
 
   @override
   String get suhoorReminder => 'Antes do fim do suhur';
@@ -1089,7 +1084,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get remindersOff =>
-      'Os lembretes de oração estão desligados, então estes não chegarão.';
+      'Os lembretes estão desligados nas configurações de notificação, então estes não chegarão.';
 
   @override
   String get fastCompleted => 'Jejum concluído';
@@ -1117,7 +1112,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get countdownMoves => 'A contagem passa para a próxima oração';
 
   @override
-  String get nothingScheduled => 'Nada agendado.';
+  String get nothingScheduled => 'Nada definido.';
 
   @override
   String get data => 'Seus dados';
@@ -1139,14 +1134,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get imported => 'Backup restaurado';
 
   @override
-  String get importFailed => 'Esse arquivo não é um backup do Ascend.';
+  String get importFailed =>
+      'Este arquivo não pode ser restaurado. Escolha um feito com “Fazer backup”. Se veio de um Ascend mais novo, atualize primeiro.';
 
   @override
   String get resetSettings => 'Redefinir ajustes';
 
   @override
   String get resetHint =>
-      'Volta aos valores iniciais. Localização, idioma, alarmes e marcadores são mantidos.';
+      'Apaga seu plano de jejum, as correções de horário, os lembretes e todas as outras configurações. Localização, idioma, alarmes e marcadores ficam.';
 
   @override
   String get about => 'Sobre';
@@ -1195,7 +1191,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get start => 'Começar';
 
   @override
-  String get channelReminders => 'Lembretes de oração';
+  String get channelReminders => 'Lembretes';
 
   @override
   String get channelSilent => 'Lembretes silenciosos';
@@ -1425,11 +1421,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get alarmVolume => 'Volume do alarme';
 
   @override
-  String get adhanVolume => 'Volume do adhan';
+  String get adhanVolume => 'Volume dos seus próprios sons';
 
   @override
   String get volumeHint =>
-      'Uma parte do volume do seu celular, que continua valendo.';
+      '100% é tão alto quanto o volume de alarme do celular.';
 
   @override
   String get listen => 'Ouvir';
@@ -1558,7 +1554,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pageColor => 'Cor da página';
 
   @override
-  String get pageApp => 'App';
+  String get pageApp => 'Igual ao app';
 
   @override
   String get pageSepia => 'Sépia';
@@ -1585,8 +1581,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get continueReading => 'Continuar a leitura';
 
   @override
-  String get highLatitudeHint =>
-      'Outro ajuste para latitudes altas pode ajudar.';
+  String get highLatitudeHint => 'Outra opção para noites curtas pode ajudar.';
 
   @override
   String get openCalculation => 'Abrir o método dos horários';
@@ -1720,7 +1715,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Cada versículo conta uma vez por dia, depois de um momento nele. Só você vê isto.';
+      'Contam os versículos lidos com “Continuar a leitura”, cada um uma vez por dia. Só você vê isto.';
 
   @override
   String versesToday(String count, String goal) {
@@ -1795,7 +1790,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get prayerTimes => 'Horários de oração';
 
   @override
-  String get saveAthkar => 'Salvar';
+  String get saveAthkar => 'Salvar estes adhkar';
 
   @override
   String get saved => 'Salvos';
@@ -2093,9 +2088,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Anos em que este mês não tem esse dia são ignorados.';
 
   @override
-  String get ok => 'OK';
-
-  @override
   String get tryAgain => 'Tentar novamente';
 
   @override
@@ -2141,7 +2133,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportFailed => 'Não foi possível salvar o backup.';
 
   @override
-  String get soundFailed => 'Não foi possível adicionar este arquivo de áudio.';
+  String get soundFailed =>
+      'Não foi possível adicionar este arquivo. Tente outro arquivo de áudio.';
 
   @override
   String deleteSound(String name) {
@@ -2244,4 +2237,193 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsReset => 'Ajustes redefinidos';
+
+  @override
+  String get remindersOnHint =>
+      'Para as orações, os adhkar, o jejum e outros horários.';
+
+  @override
+  String get remindersOffHint =>
+      'Nenhum lembrete chega. Os alarmes continuam tocando e a contagem permanece.';
+
+  @override
+  String offsetBefore(String offset) {
+    return '$offset antes';
+  }
+
+  @override
+  String offsetAfter(String offset) {
+    return '$offset depois';
+  }
+
+  @override
+  String get silentHint => 'Chega sem som nem vibração.';
+
+  @override
+  String get soundHint =>
+      'Não toca enquanto o celular está no silencioso ou em Não perturbe.';
+
+  @override
+  String get adhanHint =>
+      'Toca sua gravação inteira na hora da oração. Você pode pará-la pela notificação.';
+
+  @override
+  String get addAdhanHint =>
+      'Para ouvir o adhan, adicione sua própria gravação em Som.';
+
+  @override
+  String get ownSoundsHint =>
+      'Para o adhan e outros sons que você adicionou. 100% é tão alto quanto o toque do celular.';
+
+  @override
+  String get timeLeftHint => 'Se desligado, só aparece a hora da oração.';
+
+  @override
+  String get expandHint => 'Deslize a notificação para baixo para vê-las.';
+
+  @override
+  String get removeAfterHint =>
+      'Os lembretes antecipados também somem quando chega a hora.';
+
+  @override
+  String changeTo(String mode) {
+    return 'Mudar para: $mode';
+  }
+
+  @override
+  String get methodHint =>
+      'Muda principalmente Fajr e Isha. Escolha o que sua mesquita usa.';
+
+  @override
+  String get madhabHint =>
+      'As escolas divergem sobre quando Asr começa. Na hanafi é mais tarde.';
+
+  @override
+  String get shortNightsHint =>
+      'Importa longe do equador, onde no verão pode não escurecer por completo.';
+
+  @override
+  String get adjustmentsHint =>
+      'Para uma mesquita que está sempre alguns minutos adiantada ou atrasada. Lembretes e alarmes acompanham.';
+
+  @override
+  String get gpsHint => 'Sua posição fica neste celular.';
+
+  @override
+  String get travelOnHint =>
+      'Quando você abre o Ascend em outro lugar, os horários se ajustam sozinhos.';
+
+  @override
+  String get travelNeedsGps =>
+      'Funciona depois que você toca em “Usar minha localização”.';
+
+  @override
+  String zoneOf(String city) {
+    return 'horário de $city';
+  }
+
+  @override
+  String get coordinatesHint =>
+      'Para lugares que não estão na lista. Sul e oeste são negativos.';
+
+  @override
+  String get alarmDefaultsShared =>
+      'O volume e o início suave valem para todos os alarmes.';
+
+  @override
+  String get volumeRampHint =>
+      'O alarme aumenta durante este tempo em vez de começar no volume máximo.';
+
+  @override
+  String get challengeHint =>
+      'Mais difícil de fazer meio dormindo. A soneca não exige isso.';
+
+  @override
+  String get anchorHint => 'Acompanha este horário de um dia para o outro.';
+
+  @override
+  String get labelHint => 'Aparece enquanto toca.';
+
+  @override
+  String get noSnoozeHint => 'O alarme não tem botão de soneca.';
+
+  @override
+  String get snoozeLimitHint =>
+      'Um alarme que ninguém para em 10 minutos entra em soneca sozinho, até estas acabarem.';
+
+  @override
+  String get hijriMonthsHint => 'Segue suas configurações do calendário Hijri.';
+
+  @override
+  String get widgetLook => 'Aparência dos dois widgets';
+
+  @override
+  String opacityHint(String percent) {
+    return 'Com $percent, seu papel de parede aparece por trás.';
+  }
+
+  @override
+  String get morningEndsHint =>
+      'A tela inicial oferece os adhkar da manhã de Fajr até então.';
+
+  @override
+  String get eveningHint =>
+      'A tela inicial oferece os adhkar da tarde entre estes horários.';
+
+  @override
+  String arrivesAfter(String prayer) {
+    return 'Chega depois de $prayer.';
+  }
+
+  @override
+  String get tapOpensAthkar => 'Toque nele para abrir os adhkar.';
+
+  @override
+  String get athkarSoundHint =>
+      'O som e a vibração são os de “Todas as orações” nas configurações de notificação.';
+
+  @override
+  String get dailyResetOffHint =>
+      'As contagens ficam até você escolher “Recomeçar”. O contador de dhikr ainda zera em Fajr.';
+
+  @override
+  String get counterSettings => 'Configurações do contador';
+
+  @override
+  String get keepAwakeHint => 'Gasta mais bateria.';
+
+  @override
+  String get goToPageOrJuz => 'Ir para uma página ou um juz';
+
+  @override
+  String get languageHint => 'Para o app, as notificações e os widgets.';
+
+  @override
+  String showsTime(String time) {
+    return 'Mostra $time.';
+  }
+
+  @override
+  String get firstWeekdayHint => 'Para calendários e listas de dias.';
+
+  @override
+  String get thicknessHint => 'Para as barras e anéis dos adhkar e do Alcorão.';
+
+  @override
+  String get animationSpeedHint =>
+      'Quanto maior, mais rápido. Não há animação enquanto o celular reduz os movimentos.';
+
+  @override
+  String get calendarSystemHint => 'Podem diferir em um ou dois dias.';
+
+  @override
+  String get rescheduleHint =>
+      'Tente isto se algo não chegou. Suas configurações ficam como estão.';
+
+  @override
+  String get nothingReplaced =>
+      'Nada foi alterado, porque não foi possível guardar o caminho de volta. Libere espaço e tente de novo.';
+
+  @override
+  String get undoFailed => 'Não foi possível desfazer.';
 }

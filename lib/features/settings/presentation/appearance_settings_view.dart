@@ -116,6 +116,7 @@ class AppearanceSettingsView extends ConsumerWidget {
         const _ProgressPreview(),
         SliderTile(
           label: l10n.progressThickness,
+          hint: l10n.thicknessHint,
           value: appearance.progressThickness.toDouble(),
           format: (v) => format.percent(v / 100),
           min: AppearanceSettings.minThickness.toDouble(),
@@ -127,6 +128,7 @@ class AppearanceSettingsView extends ConsumerWidget {
         ),
         SliderTile(
           label: l10n.animationSpeed,
+          hint: l10n.animationSpeedHint,
           value: appearance.animationSpeed.toDouble(),
           format: (v) => format.percent(v / 100),
           min: AppearanceSettings.minAnimationSpeed.toDouble(),

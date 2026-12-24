@@ -148,7 +148,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
               title: title,
               reason: reason,
               granted: false,
-              action: l10n.open,
+              action: l10n.openSettings,
               onFix: () => open(screen),
             ),
       ] else ...[
@@ -188,18 +188,18 @@ class _PermissionListState extends ConsumerState<PermissionList> {
         ...shown,
         // Whether the phone lets the app start by itself cannot be read.
         if (device.isAndroid && _restrictiveMakers.contains(maker))
-          ListTile(
-            contentPadding: EdgeInsets.zero,
+          _FixTile(
             leading: const Icon(Icons.phone_android_outlined),
-            title: Text(
-              l10n.makerSettings(maker[0].toUpperCase() + maker.substring(1)),
+            title: l10n.makerSettings(
+              maker[0].toUpperCase() + maker.substring(1),
             ),
-            subtitle: Text(l10n.makerSettingsWhy),
-            trailing: TextButton(
+            reason: l10n.makerSettingsWhy,
+            fix: TextButton(
               onPressed: () =>
                   unawaited(open(SystemSettingsTarget.manufacturer)),
-              child: Text(l10n.open),
+              child: Text(l10n.openSettings),
             ),
+            isWide: true,
           ),
       ],
     );
@@ -226,28 +226,57 @@ class _PermissionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    // Beside large text, a button leaves too little room for the words.
-    final isLarge = MediaQuery.textScalerOf(context).scale(10) > 13;
-    final fix = granted
-        ? Text(context.l10n.allowed)
-        : FilledButton.tonal(
-            onPressed: () => unawaited(onFix()),
-            child: Text(action ?? context.l10n.allow),
-          );
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
+    return _FixTile(
       leading: Icon(
         granted ? Icons.check_circle_outlined : Icons.error_outline_outlined,
         color: granted ? colors.primary : colors.error,
       ),
+      title: title,
+      reason: reason,
+      fix: granted
+          ? Text(context.l10n.allowed)
+          : FilledButton.tonal(
+              onPressed: () => unawaited(onFix()),
+              child: Text(action ?? context.l10n.allow),
+            ),
+      isWide: action != null,
+    );
+  }
+}
+
+/// A problem, why it matters, and what fixes it.
+class _FixTile extends StatelessWidget {
+  const new({
+    required this.leading,
+    required this.title,
+    required this.reason,
+    required this.fix,
+    required this.isWide,
+  });
+
+  final Widget leading;
+  final String title;
+  final String reason;
+  final Widget fix;
+
+  /// Whether [fix] says more than one word.
+  final bool isWide;
+
+  @override
+  Widget build(BuildContext context) {
+    // Beside a long button or large text, the words have too little room.
+    final isBelow = isWide || MediaQuery.textScalerOf(context).scale(10) > 13;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: leading,
       title: Text(title),
-      subtitle: isLarge
+      subtitle: isBelow
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [Text(reason), const SizedBox(height: 8), fix],
             )
           : Text(reason),
-      trailing: isLarge ? null : fix,
+      trailing: isBelow ? null : fix,
     );
   }
 }

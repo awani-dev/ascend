@@ -128,7 +128,7 @@ final class Alarm {
     this.soundId = 'dawn',
     this.vibrate = true,
     this.snooze = const Minutes(9),
-    this.maxSnoozes = 3,
+    this.maxSnoozes = defaultSnoozes,
     this.challenge = DismissChallenge.none,
     this.armedFor,
   });
@@ -186,6 +186,8 @@ final class Alarm {
   final bool vibrate;
   final Minutes snooze;
   final int maxSnoozes;
+
+  static const defaultSnoozes = 3;
   final DismissChallenge challenge;
 
   /// For a one-time alarm, the instant it was set to ring.

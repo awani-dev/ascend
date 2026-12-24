@@ -40,6 +40,9 @@ class SettingsColumn extends StatelessWidget {
           ?heading,
           if (items.isNotEmpty)
             Card(
+              // Each control and text is a stop of its own for screen readers,
+              // instead of one long text for the whole card.
+              semanticContainer: false,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -71,6 +74,19 @@ class SettingsHeading extends StatelessWidget {
         fontWeight: FontWeight.w600,
       ),
     ),
+  );
+}
+
+/// What a control does, in the quieter colour of a subtitle.
+class HintText extends StatelessWidget {
+  const new(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
   );
 }
 

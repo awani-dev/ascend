@@ -75,6 +75,7 @@ class ReliabilityScreen extends ConsumerWidget {
                   icon: const Icon(Icons.refresh_outlined),
                   label: Text(l10n.rescheduleNow),
                 ),
+                Text(l10n.rescheduleHint),
                 SettingsHeading(l10n.diagnostics),
                 if (!loaded.hasValue)
                   Unread.row(

@@ -91,7 +91,7 @@ void main() {
     expect(find.text('For travel'), findsNothing);
     await tapOn(tester, find.text('Travel'));
     await tapOn(tester, find.text('For travel'));
-    await tester.tap(find.byTooltip('Save'));
+    await tester.tap(find.byTooltip('Save these athkar'));
     await settle(tester);
     expect(await app.services.athkar.savedCategories(), ['ch97']);
     expect(find.byTooltip('Remove from saved'), findsOneWidget);

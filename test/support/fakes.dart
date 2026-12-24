@@ -398,7 +398,9 @@ final class TestApp {
     AthkarRepository? athkar,
     QuranRepository? quran,
     CityRepository? cities,
+    bool isAndroid = true,
   }) : clock = FixedClock(now),
+       device = FakeDevice(isAndroid: isAndroid),
        store = MemorySettings(settings),
        initial = settings {
     SkyAirRenderer.detail = 0.15;
@@ -432,7 +434,7 @@ final class TestApp {
   final FixedClock clock;
   final MemorySettings store;
   final AppSettings initial;
-  final FakeDevice device = FakeDevice();
+  final FakeDevice device;
   final RecordingScheduler scheduler = RecordingScheduler();
   final FakeLocator locator = FakeLocator(const Err(LocationUnavailable()));
   late final AppServices services;

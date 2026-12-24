@@ -128,16 +128,13 @@ class _BellButton extends ConsumerWidget {
       BellMode.silent,
     ];
     final next = modes[(modes.indexOf(mode) + 1) % modes.length];
-    String describe(BellMode mode) => [
-      name,
-      switch (mode) {
-        BellMode.sound => l10n.deliveryStandard,
-        BellMode.vibrate => l10n.deliveryVibrate,
-        BellMode.silent => silentName,
-      },
-      when,
-    ].join(' · ');
-    return IconButton(
+    String nameOf(BellMode mode) => switch (mode) {
+      BellMode.sound => l10n.deliveryStandard,
+      BellMode.vibrate => l10n.deliveryVibrate,
+      BellMode.silent => silentName,
+    };
+    String describe(BellMode mode) => [name, nameOf(mode), when].join(' · ');
+    final button = IconButton(
       tooltip: describe(mode),
       onPressed: () {
         final settings = ref.read(settingsProvider).notifications;
@@ -170,6 +167,9 @@ class _BellButton extends ConsumerWidget {
         );
       },
       icon: _BellIcon(mode: mode, color: color),
+    );
+    return MergeSemantics(
+      child: Semantics(hint: l10n.changeTo(nameOf(next)), child: button),
     );
   }
 

@@ -474,7 +474,7 @@ abstract class AppLocalizations {
   /// No description provided for @update.
   ///
   /// In en, this message translates to:
-  /// **'Update'**
+  /// **'Use this place'**
   String get update;
 
   /// No description provided for @qibla.
@@ -564,7 +564,7 @@ abstract class AppLocalizations {
   /// No description provided for @anchor.
   ///
   /// In en, this message translates to:
-  /// **'Based on'**
+  /// **'When'**
   String get anchor;
 
   /// No description provided for @before.
@@ -594,7 +594,7 @@ abstract class AppLocalizations {
   /// No description provided for @label.
   ///
   /// In en, this message translates to:
-  /// **'Label'**
+  /// **'Name'**
   String get label;
 
   /// No description provided for @vibrate.
@@ -636,7 +636,7 @@ abstract class AppLocalizations {
   /// No description provided for @challenge.
   ///
   /// In en, this message translates to:
-  /// **'To dismiss'**
+  /// **'To stop the alarm'**
   String get challenge;
 
   /// No description provided for @challengeNone.
@@ -696,7 +696,7 @@ abstract class AppLocalizations {
   /// No description provided for @choose.
   ///
   /// In en, this message translates to:
-  /// **'Choose'**
+  /// **'Use this sound'**
   String get choose;
 
   /// No description provided for @sound.
@@ -1002,7 +1002,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoUpdateLocationHint.
   ///
   /// In en, this message translates to:
-  /// **'When off, Ascend asks before changing your location.'**
+  /// **'When you open Ascend in another place, it asks first.'**
   String get autoUpdateLocationHint;
 
   /// No description provided for @checkMethod.
@@ -1044,37 +1044,37 @@ abstract class AppLocalizations {
   /// No description provided for @highLatitude.
   ///
   /// In en, this message translates to:
-  /// **'High latitudes'**
+  /// **'Fajr and Isha on short nights'**
   String get highLatitude;
 
   /// No description provided for @automatic.
   ///
   /// In en, this message translates to:
-  /// **'Automatic'**
+  /// **'Automatic (recommended)'**
   String get automatic;
 
   /// No description provided for @middleOfNight.
   ///
   /// In en, this message translates to:
-  /// **'Middle of the night'**
+  /// **'Up to the middle of the night'**
   String get middleOfNight;
 
   /// No description provided for @seventhOfNight.
   ///
   /// In en, this message translates to:
-  /// **'One seventh of the night'**
+  /// **'Within the first and last seventh of the night'**
   String get seventhOfNight;
 
   /// No description provided for @twilightAngle.
   ///
   /// In en, this message translates to:
-  /// **'Twilight angle'**
+  /// **'By the angle of the method'**
   String get twilightAngle;
 
   /// No description provided for @useSuggested.
   ///
   /// In en, this message translates to:
-  /// **'Reset to suggested for my region'**
+  /// **'Use the usual method for my country'**
   String get useSuggested;
 
   /// No description provided for @adjustments.
@@ -1092,7 +1092,7 @@ abstract class AppLocalizations {
   /// No description provided for @iqamaHint.
   ///
   /// In en, this message translates to:
-  /// **'Shows the iqama time at your mosque, counted from the adhan.'**
+  /// **'Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you.'**
   String get iqamaHint;
 
   /// No description provided for @off.
@@ -1164,13 +1164,13 @@ abstract class AppLocalizations {
   /// No description provided for @pureBlack.
   ///
   /// In en, this message translates to:
-  /// **'Pure black (OLED)'**
+  /// **'Pure black'**
   String get pureBlack;
 
   /// No description provided for @pureBlackHint.
   ///
   /// In en, this message translates to:
-  /// **'Turns pixels off in dark mode.'**
+  /// **'For dark mode. Can save battery on OLED screens.'**
   String get pureBlackHint;
 
   /// No description provided for @dynamicColor.
@@ -1182,7 +1182,7 @@ abstract class AppLocalizations {
   /// No description provided for @dynamicColorHint.
   ///
   /// In en, this message translates to:
-  /// **'On Android 12 and later.'**
+  /// **'Takes the colors of your wallpaper instead of the accent color below.'**
   String get dynamicColorHint;
 
   /// No description provided for @accentColor.
@@ -1200,7 +1200,7 @@ abstract class AppLocalizations {
   /// No description provided for @allowReminders.
   ///
   /// In en, this message translates to:
-  /// **'Prayer reminders'**
+  /// **'Reminders'**
   String get allowReminders;
 
   /// No description provided for @persistentNotification.
@@ -1224,7 +1224,7 @@ abstract class AppLocalizations {
   /// No description provided for @showPersistent.
   ///
   /// In en, this message translates to:
-  /// **'Show the countdown'**
+  /// **'Show the next prayer'**
   String get showPersistent;
 
   /// No description provided for @showLiveActivity.
@@ -1254,19 +1254,19 @@ abstract class AppLocalizations {
   /// No description provided for @defaultForAll.
   ///
   /// In en, this message translates to:
-  /// **'Default for all prayers'**
+  /// **'All prayers'**
   String get defaultForAll;
 
   /// No description provided for @usesDefault.
   ///
   /// In en, this message translates to:
-  /// **'Same as default'**
+  /// **'Same as “All prayers”'**
   String get usesDefault;
 
   /// No description provided for @useDefault.
   ///
   /// In en, this message translates to:
-  /// **'Use the default'**
+  /// **'Use the settings of “All prayers”'**
   String get useDefault;
 
   /// No description provided for @enabled.
@@ -1284,7 +1284,7 @@ abstract class AppLocalizations {
   /// No description provided for @delivery.
   ///
   /// In en, this message translates to:
-  /// **'Alert type'**
+  /// **'How it alerts'**
   String get delivery;
 
   /// No description provided for @deliverySilent.
@@ -1308,7 +1308,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhanPlaceholderHint.
   ///
   /// In en, this message translates to:
-  /// **'Ascend has no adhan recording and plays a placeholder tone. Add your own recording under Sound.'**
+  /// **'Choose your recording under Sound. Until then a short tone plays.'**
   String get adhanPlaceholderHint;
 
   /// No description provided for @quietHours.
@@ -1320,7 +1320,7 @@ abstract class AppLocalizations {
   /// No description provided for @quietHoursHint.
   ///
   /// In en, this message translates to:
-  /// **'Reminders still arrive but make no sound. Alarms always ring.'**
+  /// **'Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring.'**
   String get quietHoursHint;
 
   /// No description provided for @from.
@@ -1344,19 +1344,19 @@ abstract class AppLocalizations {
   /// No description provided for @silenceAdhanHint.
   ///
   /// In en, this message translates to:
-  /// **'Full adhan alerts arrive silently.'**
+  /// **'Your recording does not play. The reminder arrives without a sound.'**
   String get silenceAdhanHint;
 
   /// No description provided for @alarmDefaultsHint.
   ///
   /// In en, this message translates to:
-  /// **'Used for new alarms. The volume setting applies to all alarms on Android.'**
+  /// **'New alarms start with these.'**
   String get alarmDefaultsHint;
 
   /// No description provided for @volumeRamp.
   ///
   /// In en, this message translates to:
-  /// **'Raise volume over'**
+  /// **'Start quietly'**
   String get volumeRamp;
 
   /// No description provided for @morningEnds.
@@ -1376,12 +1376,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evening ends at'**
   String get eveningEnds;
-
-  /// No description provided for @reminderAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me after {prayer}'**
-  String reminderAfter(String prayer);
 
   /// No description provided for @counter.
   ///
@@ -1404,7 +1398,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyResetHint.
   ///
   /// In en, this message translates to:
-  /// **'Morning and evening counts clear at Fajr.'**
+  /// **'The counts of all athkar clear at Fajr.'**
   String get dailyResetHint;
 
   /// No description provided for @font.
@@ -1422,13 +1416,13 @@ abstract class AppLocalizations {
   /// No description provided for @resumeReading.
   ///
   /// In en, this message translates to:
-  /// **'Remember where I stopped'**
+  /// **'Continue reading on the Quran page'**
   String get resumeReading;
 
   /// No description provided for @resumeReadingHint.
   ///
   /// In en, this message translates to:
-  /// **'Shows a button that returns to your last verse.'**
+  /// **'Your place is kept either way. Home always has the button.'**
   String get resumeReadingHint;
 
   /// No description provided for @hijriCalendar.
@@ -1452,13 +1446,13 @@ abstract class AppLocalizations {
   /// No description provided for @ummAlQura.
   ///
   /// In en, this message translates to:
-  /// **'Umm al-Qura'**
+  /// **'Umm al-Qura (Saudi Arabia)'**
   String get ummAlQura;
 
   /// No description provided for @tabular.
   ///
   /// In en, this message translates to:
-  /// **'Fixed calendar'**
+  /// **'Fixed pattern'**
   String get tabular;
 
   /// No description provided for @dayAdjustment.
@@ -1470,7 +1464,7 @@ abstract class AppLocalizations {
   /// No description provided for @dayAdjustmentHint.
   ///
   /// In en, this message translates to:
-  /// **'Use this if the month began on a different day where you live.'**
+  /// **'Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too.'**
   String get dayAdjustmentHint;
 
   /// No description provided for @reliability.
@@ -1482,7 +1476,7 @@ abstract class AppLocalizations {
   /// No description provided for @reliabilityAndroid.
   ///
   /// In en, this message translates to:
-  /// **'Reminders and alarms use Android\'s exact alarms and are restored after a restart. Some phones stop them unless the items below are allowed.'**
+  /// **'Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time.'**
   String get reliabilityAndroid;
 
   /// No description provided for @reliabilityIos.
@@ -1506,7 +1500,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionNotificationsWhy.
   ///
   /// In en, this message translates to:
-  /// **'Needed for reminders and the countdown.'**
+  /// **'Without this, no reminder, countdown or alarm screen can appear.'**
   String get permissionNotificationsWhy;
 
   /// No description provided for @permissionExact.
@@ -1518,7 +1512,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionExactWhy.
   ///
   /// In en, this message translates to:
-  /// **'Lets reminders arrive at the exact minute.'**
+  /// **'Without this, reminders and alarms can come late.'**
   String get permissionExactWhy;
 
   /// No description provided for @permissionFullScreen.
@@ -1602,25 +1596,25 @@ abstract class AppLocalizations {
   /// No description provided for @rescheduleNow.
   ///
   /// In en, this message translates to:
-  /// **'Reschedule everything now'**
+  /// **'Set everything again'**
   String get rescheduleNow;
 
   /// No description provided for @rescheduled.
   ///
   /// In en, this message translates to:
-  /// **'{reminders} reminders and {alarms} alarms scheduled'**
+  /// **'{reminders} reminders and {alarms} alarms are set'**
   String rescheduled(int reminders, int alarms);
 
   /// No description provided for @diagnostics.
   ///
   /// In en, this message translates to:
-  /// **'Scheduled next'**
+  /// **'Coming up'**
   String get diagnostics;
 
   /// No description provided for @scheduledCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} registered with the system'**
+  /// **'{count} set on this phone'**
   String scheduledCount(int count);
 
   /// No description provided for @fastingToday.
@@ -1866,13 +1860,13 @@ abstract class AppLocalizations {
   /// No description provided for @phoneNotificationSettingsHint.
   ///
   /// In en, this message translates to:
-  /// **'Turn single types of notification on or off.'**
+  /// **'Your phone can also silence or hide each kind of notification.'**
   String get phoneNotificationSettingsHint;
 
   /// No description provided for @shownDetails.
   ///
   /// In en, this message translates to:
-  /// **'Show'**
+  /// **'What the widgets show'**
   String get shownDetails;
 
   /// No description provided for @showHijriDate.
@@ -1896,7 +1890,7 @@ abstract class AppLocalizations {
   /// No description provided for @showCountdown.
   ///
   /// In en, this message translates to:
-  /// **'Countdown'**
+  /// **'Time left'**
   String get showCountdown;
 
   /// No description provided for @showPrayerList.
@@ -1944,19 +1938,19 @@ abstract class AppLocalizations {
   /// No description provided for @askOnHome.
   ///
   /// In en, this message translates to:
-  /// **'Ask on the home screen'**
+  /// **'Ask if I am fasting'**
   String get askOnHome;
 
   /// No description provided for @askOnHomeHint.
   ///
   /// In en, this message translates to:
-  /// **'Asks each day outside your plan. Days of the plan count down to Maghrib without it.'**
+  /// **'On days outside your plan, home asks you. After a yes it counts down to iftar.'**
   String get askOnHomeHint;
 
   /// No description provided for @fastingRemindersHint.
   ///
   /// In en, this message translates to:
-  /// **'These reminders come on the days of your plan. The iftar ones also come on other days when you answer yes. Quiet hours make them silent too.'**
+  /// **'They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting.'**
   String get fastingRemindersHint;
 
   /// No description provided for @suhoorReminder.
@@ -2034,7 +2028,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersOff.
   ///
   /// In en, this message translates to:
-  /// **'Prayer reminders are off in the notification settings, so these reminders will not arrive.'**
+  /// **'Reminders are off in the notification settings, so these will not arrive.'**
   String get remindersOff;
 
   /// No description provided for @fastCompleted.
@@ -2070,7 +2064,7 @@ abstract class AppLocalizations {
   /// No description provided for @nothingScheduled.
   ///
   /// In en, this message translates to:
-  /// **'Nothing is scheduled.'**
+  /// **'Nothing is set.'**
   String get nothingScheduled;
 
   /// No description provided for @data.
@@ -2112,7 +2106,7 @@ abstract class AppLocalizations {
   /// No description provided for @importFailed.
   ///
   /// In en, this message translates to:
-  /// **'That file is not an Ascend backup.'**
+  /// **'This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first.'**
   String get importFailed;
 
   /// No description provided for @resetSettings.
@@ -2124,7 +2118,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetHint.
   ///
   /// In en, this message translates to:
-  /// **'Restores the defaults. Your location, language, alarms and bookmarks are kept.'**
+  /// **'Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.'**
   String get resetHint;
 
   /// No description provided for @about.
@@ -2214,7 +2208,7 @@ abstract class AppLocalizations {
   /// No description provided for @channelReminders.
   ///
   /// In en, this message translates to:
-  /// **'Prayer reminders'**
+  /// **'Reminders'**
   String get channelReminders;
 
   /// No description provided for @channelSilent.
@@ -2580,13 +2574,13 @@ abstract class AppLocalizations {
   /// No description provided for @adhanVolume.
   ///
   /// In en, this message translates to:
-  /// **'Adhan volume'**
+  /// **'Volume of your own sounds'**
   String get adhanVolume;
 
   /// No description provided for @volumeHint.
   ///
   /// In en, this message translates to:
-  /// **'A share of your phone’s own volume, which still applies.'**
+  /// **'100% is as loud as the alarm volume of your phone.'**
   String get volumeHint;
 
   /// No description provided for @listen.
@@ -2826,7 +2820,7 @@ abstract class AppLocalizations {
   /// No description provided for @pageApp.
   ///
   /// In en, this message translates to:
-  /// **'App'**
+  /// **'Same as the app'**
   String get pageApp;
 
   /// No description provided for @pageSepia.
@@ -2880,7 +2874,7 @@ abstract class AppLocalizations {
   /// No description provided for @highLatitudeHint.
   ///
   /// In en, this message translates to:
-  /// **'Another setting for high latitudes may help.'**
+  /// **'Another choice for short nights may help.'**
   String get highLatitudeHint;
 
   /// No description provided for @openCalculation.
@@ -3096,7 +3090,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyGoalHint.
   ///
   /// In en, this message translates to:
-  /// **'Each verse counts once a day, after you stay on it for a moment. Only you see this.'**
+  /// **'Verses you read with Continue reading count, each once a day. Only you see this.'**
   String get dailyGoalHint;
 
   /// No description provided for @versesToday.
@@ -3216,7 +3210,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveAthkar.
   ///
   /// In en, this message translates to:
-  /// **'Save'**
+  /// **'Save these athkar'**
   String get saveAthkar;
 
   /// No description provided for @saved.
@@ -3753,12 +3747,6 @@ abstract class AppLocalizations {
   /// **'Years when this month has no such day are skipped.'**
   String get yearDayHint;
 
-  /// No description provided for @ok.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
-
   /// No description provided for @tryAgain.
   ///
   /// In en, this message translates to:
@@ -3840,7 +3828,7 @@ abstract class AppLocalizations {
   /// No description provided for @soundFailed.
   ///
   /// In en, this message translates to:
-  /// **'This audio file could not be added.'**
+  /// **'This file could not be added. Try another audio file.'**
   String get soundFailed;
 
   /// No description provided for @deleteSound.
@@ -4022,6 +4010,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings are back to their defaults'**
   String get settingsReset;
+
+  /// No description provided for @remindersOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For prayers, athkar, fasting and other times.'**
+  String get remindersOnHint;
+
+  /// No description provided for @remindersOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder arrives. Alarms still ring, and the countdown stays.'**
+  String get remindersOffHint;
+
+  /// No description provided for @offsetBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{offset} before'**
+  String offsetBefore(String offset);
+
+  /// No description provided for @offsetAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{offset} after'**
+  String offsetAfter(String offset);
+
+  /// No description provided for @silentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives without sound or vibration.'**
+  String get silentHint;
+
+  /// No description provided for @soundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays quiet while your phone is on silent or Do Not Disturb.'**
+  String get soundHint;
+
+  /// No description provided for @adhanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays your whole recording at prayer time. You can stop it from the notification.'**
+  String get adhanHint;
+
+  /// No description provided for @addAdhanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To hear the adhan, add your own recording under Sound.'**
+  String get addAdhanHint;
+
+  /// No description provided for @ownSoundsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone.'**
+  String get ownSoundsHint;
+
+  /// No description provided for @timeLeftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, only the time of the prayer shows.'**
+  String get timeLeftHint;
+
+  /// No description provided for @expandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe down on the notification to see them.'**
+  String get expandHint;
+
+  /// No description provided for @removeAfterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders in advance also disappear when their time comes.'**
+  String get removeAfterHint;
+
+  /// No description provided for @changeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to {mode}'**
+  String changeTo(String mode);
+
+  /// No description provided for @methodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly changes Fajr and Isha. Choose the one your mosque uses.'**
+  String get methodHint;
+
+  /// No description provided for @madhabHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The schools differ on when Asr begins. With Hanafi it is later.'**
+  String get madhabHint;
+
+  /// No description provided for @shortNightsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Matters far from the equator, where it may not get fully dark in summer.'**
+  String get shortNightsHint;
+
+  /// No description provided for @adjustmentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a mosque that is always a few minutes earlier or later. Reminders and alarms move too.'**
+  String get adjustmentsHint;
+
+  /// No description provided for @gpsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position stays on this phone.'**
+  String get gpsHint;
+
+  /// No description provided for @travelOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you open Ascend in another place, the times follow by themselves.'**
+  String get travelOnHint;
+
+  /// No description provided for @travelNeedsGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Works after you tap Use my location.'**
+  String get travelNeedsGps;
+
+  /// No description provided for @zoneOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} time'**
+  String zoneOf(String city);
+
+  /// No description provided for @coordinatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For places that are not in the list. South and west are negative.'**
+  String get coordinatesHint;
+
+  /// No description provided for @alarmDefaultsShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume and quiet start apply to all alarms.'**
+  String get alarmDefaultsShared;
+
+  /// No description provided for @volumeRampHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The alarm gets louder over this time instead of starting at full volume.'**
+  String get volumeRampHint;
+
+  /// No description provided for @challengeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Harder to do half asleep. Snoozing needs neither.'**
+  String get challengeHint;
+
+  /// No description provided for @anchorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves with this time from day to day.'**
+  String get anchorHint;
+
+  /// No description provided for @labelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown while it rings.'**
+  String get labelHint;
+
+  /// No description provided for @noSnoozeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The alarm has no snooze button.'**
+  String get noSnoozeHint;
+
+  /// No description provided for @snoozeLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up.'**
+  String get snoozeLimitHint;
+
+  /// No description provided for @hijriMonthsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your Hijri calendar settings.'**
+  String get hijriMonthsHint;
+
+  /// No description provided for @widgetLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance of both widgets'**
+  String get widgetLook;
+
+  /// No description provided for @opacityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At {percent} your wallpaper shows through.'**
+  String opacityHint(String percent);
+
+  /// No description provided for @morningEndsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home offers the morning athkar from Fajr until then.'**
+  String get morningEndsHint;
+
+  /// No description provided for @eveningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home offers the evening athkar between these times.'**
+  String get eveningHint;
+
+  /// No description provided for @arrivesAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives after {prayer}.'**
+  String arrivesAfter(String prayer);
+
+  /// No description provided for @tapOpensAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'A tap opens the athkar.'**
+  String get tapOpensAthkar;
+
+  /// No description provided for @athkarSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and vibration are those of “All prayers” in the notification settings.'**
+  String get athkarSoundHint;
+
+  /// No description provided for @dailyResetOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts stay until you choose Start again. The dhikr counter still clears at Fajr.'**
+  String get dailyResetOffHint;
+
+  /// No description provided for @counterSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter settings'**
+  String get counterSettings;
+
+  /// No description provided for @keepAwakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses more battery.'**
+  String get keepAwakeHint;
+
+  /// No description provided for @goToPageOrJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a page or juz'**
+  String get goToPageOrJuz;
+
+  /// No description provided for @languageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For the app, notifications and widgets.'**
+  String get languageHint;
+
+  /// No description provided for @showsTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows {time}.'**
+  String showsTime(String time);
+
+  /// No description provided for @firstWeekdayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For calendars and lists of days.'**
+  String get firstWeekdayHint;
+
+  /// No description provided for @thicknessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For the bars and rings of the athkar and the Quran.'**
+  String get thicknessHint;
+
+  /// No description provided for @animationSpeedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher is faster. There is no animation while your phone reduces motion.'**
+  String get animationSpeedHint;
+
+  /// No description provided for @calendarSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They can differ by a day or two.'**
+  String get calendarSystemHint;
+
+  /// No description provided for @rescheduleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this if something did not arrive. Your settings stay as they are.'**
+  String get rescheduleHint;
+
+  /// No description provided for @nothingReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed, because the way back could not be saved. Free some storage and try again.'**
+  String get nothingReplaced;
+
+  /// No description provided for @undoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be undone.'**
+  String get undoFailed;
 }
 
 class _AppLocalizationsDelegate

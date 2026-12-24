@@ -138,7 +138,7 @@ class _ReaderBar extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            tooltip: l10n.goTo,
+            tooltip: l10n.goToPageOrJuz,
             onPressed: onGoTo,
             icon: const Icon(Icons.find_in_page_outlined),
           ),

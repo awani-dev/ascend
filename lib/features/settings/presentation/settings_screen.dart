@@ -23,7 +23,11 @@ typedef _Entry = ({
   String path,
 });
 
-List<_Entry> _entries(AppLocalizations l, {required bool isAndroid}) => [
+List<_Entry> _entries(
+  AppLocalizations l, {
+  required bool isAndroid,
+  required bool offersAdhan,
+}) => [
   (
     group: 0,
     icon: const Icon(Icons.place_outlined),
@@ -67,14 +71,18 @@ List<_Entry> _entries(AppLocalizations l, {required bool isAndroid}) => [
     icon: const Icon(Icons.notifications_outlined),
     title: l.notifications,
     contents: [
+      l.reminders,
+      l.quietHours,
+      if (offersAdhan) l.silenceAdhan,
       l.persistentNotification,
       l.reminderLook,
-      if (isAndroid) ...[l.notificationIcon, l.adhanVolume],
-      l.reminders,
       l.sound,
-      if (isAndroid) ...[l.deliveryVibrate, l.vibration],
-      l.quietHours,
-      l.silenceAdhan,
+      if (isAndroid) ...[
+        l.deliveryVibrate,
+        l.vibration,
+        l.notificationIcon,
+        if (offersAdhan) l.adhanVolume,
+      ],
     ],
     path: '/section/${SettingsSection.notifications.name}',
   ),
@@ -86,8 +94,7 @@ List<_Entry> _entries(AppLocalizations l, {required bool isAndroid}) => [
       l.sound,
       l.snoozeLength,
       l.challenge,
-      l.alarmVolume,
-      l.volumeRamp,
+      if (isAndroid) ...[l.alarmVolume, l.volumeRamp],
       l.testAlarm,
     ],
     path: '/section/${SettingsSection.alarms.name}',
@@ -195,6 +202,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       for (final entry in _entries(
         l10n,
         isAndroid: ref.watch(servicesProvider).device.isAndroid,
+        offersAdhan: ref.watch(settingsProvider.select((s) => s.offersAdhan)),
       ))
         if (query.isEmpty ||
             [

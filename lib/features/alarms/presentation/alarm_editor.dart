@@ -9,8 +9,10 @@ import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
+import 'package:ascend/features/alarms/presentation/challenge_tile.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -200,7 +202,11 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                   TextField(
                     controller: _label,
                     maxLength: 60,
-                    decoration: InputDecoration(labelText: l10n.label),
+                    decoration: InputDecoration(
+                      labelText: l10n.label,
+                      helperText: l10n.labelHint,
+                      helperMaxLines: 3,
+                    ),
                     onChanged: (text) => _set(_alarm.copyWith(label: text)),
                   ),
                   SoundTile(
@@ -222,28 +228,34 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                     onChanged: (value) =>
                         _set(_alarm.copyWith(snooze: Minutes(value))),
                   ),
-                  StepperTile(
-                    label: l10n.snoozeLimit,
-                    value: _alarm.maxSnoozes,
-                    text: format.digits(_alarm.maxSnoozes),
-                    max: 20,
-                    onChanged: (value) =>
-                        _set(_alarm.copyWith(maxSnoozes: value)),
-                  ),
-                  ChoiceTile<DismissChallenge>(
-                    label: l10n.challenge,
+                  if (ref.watch(servicesProvider).device.isAndroid)
+                    StepperTile(
+                      label: l10n.snoozeLimit,
+                      hint: _alarm.maxSnoozes == 0
+                          ? l10n.noSnoozeHint
+                          : format.digits(l10n.snoozeLimitHint),
+                      value: _alarm.maxSnoozes,
+                      text: format.digits(_alarm.maxSnoozes),
+                      max: 20,
+                      onChanged: (value) =>
+                          _set(_alarm.copyWith(maxSnoozes: value)),
+                    )
+                  else
+                    // iOS does not count them.
+                    SettingSwitch(
+                      title: l10n.snooze,
+                      value: _alarm.maxSnoozes > 0,
+                      onChanged: (on) => _set(
+                        _alarm.copyWith(
+                          maxSnoozes: on ? Alarm.defaultSnoozes : 0,
+                        ),
+                      ),
+                    ),
+                  ChallengeTile(
                     value: _alarm.challenge,
-                    options: {
-                      DismissChallenge.none: l10n.challengeNone,
-                      DismissChallenge.shake: l10n.challengeShake,
-                      DismissChallenge.math: l10n.challengeMath,
-                    },
                     onChanged: (value) =>
                         _set(_alarm.copyWith(challenge: value)),
                   ),
-                  if (_alarm.challenge != DismissChallenge.none &&
-                      !ref.watch(servicesProvider).device.isAndroid)
-                    Text(l10n.challengeAndroidOnly),
                 ],
               ),
             ),

@@ -2,6 +2,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,6 +55,10 @@ class AlarmTimeEditor extends ConsumerWidget {
               ),
           ],
         ),
+        if (anchor is! ClockAnchor) ...[
+          const SizedBox(height: 4),
+          HintText(l10n.anchorHint),
+        ],
         const SizedBox(height: 16),
         if (anchor is ClockAnchor)
           TimeTile(

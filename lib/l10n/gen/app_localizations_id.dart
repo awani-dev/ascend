@@ -227,7 +227,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get update => 'Perbarui';
+  String get update => 'Gunakan tempat ini';
 
   @override
   String get qibla => 'Kiblat';
@@ -279,7 +279,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get noNextRing => 'Pilih lokasi untuk melihat kapan alarm berbunyi.';
 
   @override
-  String get anchor => 'Berdasarkan';
+  String get anchor => 'Kapan';
 
   @override
   String get before => 'Sebelum';
@@ -294,7 +294,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get repeat => 'Ulangi';
 
   @override
-  String get label => 'Label';
+  String get label => 'Nama';
 
   @override
   String get vibrate => 'Getar';
@@ -315,7 +315,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get snoozeLimit => 'Batas tunda';
 
   @override
-  String get challenge => 'Cara mematikan';
+  String get challenge => 'Untuk menghentikan alarm';
 
   @override
   String get challengeNone => 'Ketuk tombol';
@@ -346,7 +346,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
-  String get choose => 'Pilih';
+  String get choose => 'Gunakan suara ini';
 
   @override
   String get sound => 'Suara';
@@ -522,7 +522,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get autoUpdateLocationHint =>
-      'Jika nonaktif, Ascend bertanya sebelum mengubah lokasi Anda.';
+      'Saat Anda membuka Ascend di tempat lain, aplikasi bertanya dulu.';
 
   @override
   String get checkMethod =>
@@ -544,22 +544,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get madhabHanafi => 'Hanafi (lebih lambat)';
 
   @override
-  String get highLatitude => 'Lintang tinggi';
+  String get highLatitude => 'Subuh dan Isya pada malam yang pendek';
 
   @override
-  String get automatic => 'Otomatis';
+  String get automatic => 'Otomatis (disarankan)';
 
   @override
-  String get middleOfNight => 'Pertengahan malam';
+  String get middleOfNight => 'Sampai pertengahan malam';
 
   @override
-  String get seventhOfNight => 'Sepertujuh malam';
+  String get seventhOfNight => 'Dalam sepertujuh pertama dan terakhir malam';
 
   @override
-  String get twilightAngle => 'Sudut senja';
+  String get twilightAngle => 'Menurut sudut metode';
 
   @override
-  String get useSuggested => 'Kembalikan ke saran untuk wilayah saya';
+  String get useSuggested => 'Gunakan metode yang lazim di negara saya';
 
   @override
   String get adjustments => 'Sesuaikan waktu (menit)';
@@ -569,7 +569,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get iqamaHint =>
-      'Menampilkan waktu ikamah di masjid Anda, dihitung dari azan.';
+      'Menampilkan ikamah masjid Anda di bawah tiap salat di beranda, dihitung dari azan. Tanpa pengingat.';
 
   @override
   String get off => 'Nonaktif';
@@ -605,16 +605,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get themeDark => 'Gelap';
 
   @override
-  String get pureBlack => 'Hitam pekat (OLED)';
+  String get pureBlack => 'Hitam pekat';
 
   @override
-  String get pureBlackHint => 'Mematikan piksel dalam mode gelap.';
+  String get pureBlackHint =>
+      'Untuk mode gelap. Dapat menghemat baterai pada layar OLED.';
 
   @override
   String get dynamicColor => 'Warna wallpaper';
 
   @override
-  String get dynamicColorHint => 'Di Android 12 dan lebih baru.';
+  String get dynamicColorHint =>
+      'Memakai warna wallpaper Anda, bukan warna aksen di bawah.';
 
   @override
   String get accentColor => 'Warna aksen';
@@ -623,7 +625,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifications => 'Notifikasi';
 
   @override
-  String get allowReminders => 'Pengingat salat';
+  String get allowReminders => 'Pengingat';
 
   @override
   String get persistentNotification => 'Notifikasi hitung mundur';
@@ -637,7 +639,7 @@ class AppLocalizationsId extends AppLocalizations {
       'iPhone tidak mengizinkan notifikasi permanen. Ascend memakai Aktivitas Langsung. iOS mengakhirinya setelah sekitar 8 jam, dan ia kembali saat Ascend dibuka. Widget selalu terkini.';
 
   @override
-  String get showPersistent => 'Tampilkan hitung mundur';
+  String get showPersistent => 'Tampilkan salat berikutnya';
 
   @override
   String get showLiveActivity => 'Tampilkan Aktivitas Langsung';
@@ -652,13 +654,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get reminders => 'Pengingat';
 
   @override
-  String get defaultForAll => 'Bawaan untuk semua salat';
+  String get defaultForAll => 'Semua salat';
 
   @override
-  String get usesDefault => 'Sama dengan bawaan';
+  String get usesDefault => 'Sama dengan “Semua salat”';
 
   @override
-  String get useDefault => 'Gunakan bawaan';
+  String get useDefault => 'Gunakan setelan “Semua salat”';
 
   @override
   String get enabled => 'Ingatkan saya';
@@ -667,7 +669,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get atTime => 'Pada waktu salat';
 
   @override
-  String get delivery => 'Jenis pemberitahuan';
+  String get delivery => 'Cara memberi tahu';
 
   @override
   String get deliverySilent => 'Senyap';
@@ -680,14 +682,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get adhanPlaceholderHint =>
-      'Ascend tidak memiliki rekaman azan dan memutar nada pengganti. Tambahkan rekaman Anda sendiri di Suara.';
+      'Pilih rekaman Anda di Suara. Sampai saat itu, nada pendek yang diputar.';
 
   @override
   String get quietHours => 'Jam tenang';
 
   @override
   String get quietHoursHint =>
-      'Pengingat tetap datang tanpa suara. Alarm selalu berbunyi.';
+      'Pada jam-jam ini pengingat datang tanpa suara atau getaran, termasuk Subuh jika jatuh di dalamnya. Alarm tetap berbunyi.';
 
   @override
   String get from => 'Dari';
@@ -699,14 +701,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get silenceAdhan => 'Senyapkan azan';
 
   @override
-  String get silenceAdhanHint => 'Azan penuh datang tanpa suara.';
+  String get silenceAdhanHint =>
+      'Rekaman Anda tidak diputar. Pengingat datang tanpa suara.';
 
   @override
-  String get alarmDefaultsHint =>
-      'Dipakai untuk alarm baru. Volume berlaku untuk semua alarm di Android.';
+  String get alarmDefaultsHint => 'Alarm baru dimulai dengan setelan ini.';
 
   @override
-  String get volumeRamp => 'Naikkan volume selama';
+  String get volumeRamp => 'Mulai pelan';
 
   @override
   String get morningEnds => 'Pagi berakhir saat';
@@ -718,11 +720,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get eveningEnds => 'Petang berakhir saat';
 
   @override
-  String reminderAfter(String prayer) {
-    return 'Ingatkan saya setelah $prayer';
-  }
-
-  @override
   String get counter => 'Penghitung';
 
   @override
@@ -732,7 +729,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dailyReset => 'Mulai lagi setiap hari';
 
   @override
-  String get dailyResetHint => 'Hitungan pagi dan petang dihapus saat Subuh.';
+  String get dailyResetHint => 'Hitungan semua zikir dihapus saat Subuh.';
 
   @override
   String get font => 'Font';
@@ -741,11 +738,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get keepAwake => 'Layar tetap menyala saat membaca';
 
   @override
-  String get resumeReading => 'Ingat tempat terakhir saya';
+  String get resumeReading => '“Lanjut membaca” di halaman Al-Qur’an';
 
   @override
   String get resumeReadingHint =>
-      'Menampilkan tombol untuk kembali ke ayat terakhir Anda.';
+      'Tempat Anda tetap disimpan. Tombolnya selalu ada di beranda.';
 
   @override
   String get hijriCalendar => 'Kalender Hijriah';
@@ -758,24 +755,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get calendarSystem => 'Kalender';
 
   @override
-  String get ummAlQura => 'Umm al-Qura';
+  String get ummAlQura => 'Umm al-Qura (Arab Saudi)';
 
   @override
-  String get tabular => 'Kalender tetap';
+  String get tabular => 'Pola tetap';
 
   @override
   String get dayAdjustment => 'Sesuaikan hari';
 
   @override
   String get dayAdjustmentHint =>
-      'Gunakan ini jika bulan dimulai pada hari lain di tempat Anda.';
+      'Gunakan ini jika bulan dimulai pada hari lain di tempat Anda. Ramadan, Ayyamul Bidh, dan alarm Hijriah ikut bergeser.';
 
   @override
   String get reliability => 'Pastikan alarm berbunyi';
 
   @override
   String get reliabilityAndroid =>
-      'Pengingat dan alarm memakai alarm tepat Android dan dipulihkan setelah ponsel dimulai ulang. Beberapa ponsel menghentikannya jika hal di bawah tidak diizinkan.';
+      'Beberapa ponsel menahan pengingat dan alarm untuk menghemat daya. Izinkan semuanya di sini agar datang tepat waktu.';
 
   @override
   String get reliabilityIos =>
@@ -789,13 +786,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get permissionNotificationsWhy =>
-      'Diperlukan untuk pengingat dan hitung mundur.';
+      'Tanpa ini, pengingat, hitung mundur, dan layar alarm tidak dapat muncul.';
 
   @override
   String get permissionExact => 'Alarm tepat';
 
   @override
-  String get permissionExactWhy => 'Agar pengingat datang tepat pada menitnya.';
+  String get permissionExactWhy =>
+      'Tanpa ini, pengingat dan alarm bisa terlambat.';
 
   @override
   String get permissionFullScreen => 'Alarm layar penuh';
@@ -844,19 +842,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get open => 'Buka';
 
   @override
-  String get rescheduleNow => 'Jadwalkan ulang semuanya sekarang';
+  String get rescheduleNow => 'Atur semuanya lagi';
 
   @override
   String rescheduled(int reminders, int alarms) {
-    return '$reminders pengingat dan $alarms alarm dijadwalkan';
+    return '$reminders pengingat dan $alarms alarm telah diatur';
   }
 
   @override
-  String get diagnostics => 'Terjadwal berikutnya';
+  String get diagnostics => 'Berikutnya';
 
   @override
   String scheduledCount(int count) {
-    return '$count terdaftar di sistem';
+    return '$count diatur di ponsel ini';
   }
 
   @override
@@ -987,10 +985,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get phoneNotificationSettingsHint =>
-      'Aktifkan atau nonaktifkan tiap jenis notifikasi.';
+      'Ponsel Anda juga dapat membisukan atau menyembunyikan tiap jenis notifikasi.';
 
   @override
-  String get shownDetails => 'Tampilkan';
+  String get shownDetails => 'Yang ditampilkan widget';
 
   @override
   String get showHijriDate => 'Tanggal Hijriah';
@@ -1002,7 +1000,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get showSunrise => 'Sertakan waktu terbit dalam daftar';
 
   @override
-  String get showCountdown => 'Hitung mundur';
+  String get showCountdown => 'Sisa waktu';
 
   @override
   String get showPrayerList => 'Semua waktu salat';
@@ -1027,15 +1025,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get opacity => 'Opasitas latar';
 
   @override
-  String get askOnHome => 'Tanyakan di beranda';
+  String get askOnHome => 'Tanyakan apakah saya berpuasa';
 
   @override
   String get askOnHomeHint =>
-      'Bertanya setiap hari di luar rencana Anda. Hari dalam rencana langsung menampilkan hitung mundur ke Magrib.';
+      'Pada hari di luar rencana Anda, beranda bertanya. Setelah menjawab ya, beranda menghitung mundur ke buka puasa.';
 
   @override
   String get fastingRemindersHint =>
-      'Pengingat ini datang pada hari-hari dalam rencana Anda. Pengingat buka puasa juga datang pada hari lain saat Anda menjawab ya. Jam tenang membuatnya senyap juga.';
+      'Pengingat ini datang pada hari-hari rencana Anda. Pengingat buka puasa juga datang saat Anda menyatakan di beranda bahwa Anda berpuasa.';
 
   @override
   String get suhoorReminder => 'Sebelum sahur berakhir';
@@ -1080,7 +1078,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get remindersOff =>
-      'Pengingat salat nonaktif, jadi pengingat ini tidak akan datang.';
+      'Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang.';
 
   @override
   String get fastCompleted => 'Puasa selesai';
@@ -1108,7 +1106,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get countdownMoves => 'Hitung mundur berpindah ke salat berikutnya';
 
   @override
-  String get nothingScheduled => 'Tidak ada yang dijadwalkan.';
+  String get nothingScheduled => 'Tidak ada yang diatur.';
 
   @override
   String get data => 'Data Anda';
@@ -1130,14 +1128,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get imported => 'Cadangan dipulihkan';
 
   @override
-  String get importFailed => 'Berkas itu bukan cadangan Ascend.';
+  String get importFailed =>
+      'Berkas ini tidak dapat dipulihkan. Pilih berkas yang dibuat dengan “Cadangkan”. Jika berasal dari Ascend yang lebih baru, perbarui dulu.';
 
   @override
   String get resetSettings => 'Atur ulang setelan';
 
   @override
   String get resetHint =>
-      'Kembali ke bawaan. Lokasi, bahasa, alarm, dan penanda tetap ada.';
+      'Menghapus rencana puasa, koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, alarm, dan penanda tetap ada.';
 
   @override
   String get about => 'Tentang';
@@ -1186,7 +1185,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get start => 'Mulai';
 
   @override
-  String get channelReminders => 'Pengingat salat';
+  String get channelReminders => 'Pengingat';
 
   @override
   String get channelSilent => 'Pengingat senyap';
@@ -1414,11 +1413,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get alarmVolume => 'Volume alarm';
 
   @override
-  String get adhanVolume => 'Volume azan';
+  String get adhanVolume => 'Volume suara Anda sendiri';
 
   @override
-  String get volumeHint =>
-      'Bagian dari volume ponsel Anda, yang tetap berlaku.';
+  String get volumeHint => '100% sekeras volume alarm ponsel Anda.';
 
   @override
   String get listen => 'Dengarkan';
@@ -1547,7 +1545,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get pageColor => 'Warna halaman';
 
   @override
-  String get pageApp => 'Aplikasi';
+  String get pageApp => 'Sama dengan aplikasi';
 
   @override
   String get pageSepia => 'Sepia';
@@ -1575,7 +1573,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get highLatitudeHint =>
-      'Setelan lain untuk lintang tinggi mungkin membantu.';
+      'Pilihan lain untuk malam yang pendek mungkin membantu.';
 
   @override
   String get openCalculation => 'Buka metode waktu salat';
@@ -1708,7 +1706,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Setiap ayat dihitung sekali sehari, setelah Anda berhenti sejenak padanya. Hanya Anda yang melihatnya.';
+      'Ayat yang Anda baca dengan “Lanjut membaca” dihitung, masing-masing sekali sehari. Hanya Anda yang melihatnya.';
 
   @override
   String versesToday(String count, String goal) {
@@ -1783,7 +1781,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerTimes => 'Waktu salat';
 
   @override
-  String get saveAthkar => 'Simpan';
+  String get saveAthkar => 'Simpan zikir ini';
 
   @override
   String get saved => 'Tersimpan';
@@ -2081,9 +2079,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Tahun ketika bulan ini tidak memiliki tanggal itu dilewati.';
 
   @override
-  String get ok => 'OK';
-
-  @override
   String get tryAgain => 'Coba lagi';
 
   @override
@@ -2129,7 +2124,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get exportFailed => 'Cadangan tidak dapat disimpan.';
 
   @override
-  String get soundFailed => 'Berkas audio ini tidak dapat ditambahkan.';
+  String get soundFailed =>
+      'Berkas ini tidak dapat ditambahkan. Coba berkas audio lain.';
 
   @override
   String deleteSound(String name) {
@@ -2233,4 +2229,193 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsReset => 'Setelan kembali ke bawaan';
+
+  @override
+  String get remindersOnHint => 'Untuk salat, zikir, puasa, dan waktu lainnya.';
+
+  @override
+  String get remindersOffHint =>
+      'Tidak ada pengingat yang datang. Alarm tetap berbunyi dan hitung mundur tetap ada.';
+
+  @override
+  String offsetBefore(String offset) {
+    return '$offset sebelumnya';
+  }
+
+  @override
+  String offsetAfter(String offset) {
+    return '$offset sesudahnya';
+  }
+
+  @override
+  String get silentHint => 'Datang tanpa suara atau getaran.';
+
+  @override
+  String get soundHint =>
+      'Tidak berbunyi saat ponsel Anda dalam mode senyap atau Jangan Ganggu.';
+
+  @override
+  String get adhanHint =>
+      'Memutar seluruh rekaman Anda pada waktu salat. Anda dapat menghentikannya dari notifikasi.';
+
+  @override
+  String get addAdhanHint =>
+      'Untuk mendengar azan, tambahkan rekaman Anda sendiri di Suara.';
+
+  @override
+  String get ownSoundsHint =>
+      'Untuk azan dan suara lain yang Anda tambahkan. 100% sekeras nada dering ponsel Anda.';
+
+  @override
+  String get timeLeftHint =>
+      'Jika nonaktif, hanya waktu salat yang ditampilkan.';
+
+  @override
+  String get expandHint => 'Geser notifikasi ke bawah untuk melihatnya.';
+
+  @override
+  String get removeAfterHint =>
+      'Pengingat yang datang lebih awal juga hilang saat waktunya tiba.';
+
+  @override
+  String changeTo(String mode) {
+    return 'Ubah ke: $mode';
+  }
+
+  @override
+  String get methodHint =>
+      'Terutama mengubah Subuh dan Isya. Pilih yang dipakai masjid Anda.';
+
+  @override
+  String get madhabHint =>
+      'Mazhab berbeda tentang awal Asar. Menurut Hanafi lebih lambat.';
+
+  @override
+  String get shortNightsHint =>
+      'Penting di tempat jauh dari khatulistiwa, yang mungkin tidak benar-benar gelap di musim panas.';
+
+  @override
+  String get adjustmentsHint =>
+      'Untuk masjid yang selalu beberapa menit lebih awal atau lambat. Pengingat dan alarm ikut bergeser.';
+
+  @override
+  String get gpsHint => 'Posisi Anda tetap berada di ponsel ini.';
+
+  @override
+  String get travelOnHint =>
+      'Saat Anda membuka Ascend di tempat lain, waktunya menyesuaikan sendiri.';
+
+  @override
+  String get travelNeedsGps =>
+      'Berfungsi setelah Anda mengetuk “Gunakan lokasi saya”.';
+
+  @override
+  String zoneOf(String city) {
+    return 'waktu $city';
+  }
+
+  @override
+  String get coordinatesHint =>
+      'Untuk tempat yang tidak ada di daftar. Selatan dan barat bernilai negatif.';
+
+  @override
+  String get alarmDefaultsShared =>
+      'Volume dan mulai pelan berlaku untuk semua alarm.';
+
+  @override
+  String get volumeRampHint =>
+      'Alarm makin keras selama waktu ini, tidak langsung dengan volume penuh.';
+
+  @override
+  String get challengeHint =>
+      'Lebih sulit dilakukan saat setengah tidur. Untuk menunda tidak diperlukan.';
+
+  @override
+  String get anchorHint => 'Ikut bergeser bersama waktu ini dari hari ke hari.';
+
+  @override
+  String get labelHint => 'Ditampilkan saat alarm berbunyi.';
+
+  @override
+  String get noSnoozeHint => 'Alarm tidak memiliki tombol tunda.';
+
+  @override
+  String get snoozeLimitHint =>
+      'Alarm yang tidak dihentikan selama 10 menit akan menunda sendiri sampai jatah ini habis.';
+
+  @override
+  String get hijriMonthsHint => 'Mengikuti setelan kalender Hijriah Anda.';
+
+  @override
+  String get widgetLook => 'Tampilan kedua widget';
+
+  @override
+  String opacityHint(String percent) {
+    return 'Pada $percent, wallpaper Anda terlihat di baliknya.';
+  }
+
+  @override
+  String get morningEndsHint =>
+      'Beranda menawarkan zikir pagi dari Subuh sampai saat itu.';
+
+  @override
+  String get eveningHint =>
+      'Beranda menawarkan zikir petang di antara waktu ini.';
+
+  @override
+  String arrivesAfter(String prayer) {
+    return 'Datang setelah $prayer.';
+  }
+
+  @override
+  String get tapOpensAthkar => 'Ketuk untuk membuka zikirnya.';
+
+  @override
+  String get athkarSoundHint =>
+      'Suara dan getarannya sama dengan “Semua salat” di setelan notifikasi.';
+
+  @override
+  String get dailyResetOffHint =>
+      'Hitungan tetap ada sampai Anda memilih “Mulai lagi”. Penghitung zikir tetap dihapus saat Subuh.';
+
+  @override
+  String get counterSettings => 'Setelan penghitung';
+
+  @override
+  String get keepAwakeHint => 'Memakai lebih banyak baterai.';
+
+  @override
+  String get goToPageOrJuz => 'Buka halaman atau juz';
+
+  @override
+  String get languageHint => 'Untuk aplikasi, notifikasi, dan widget.';
+
+  @override
+  String showsTime(String time) {
+    return 'Menampilkan $time.';
+  }
+
+  @override
+  String get firstWeekdayHint => 'Untuk kalender dan daftar hari.';
+
+  @override
+  String get thicknessHint => 'Untuk bilah dan lingkaran zikir dan Al-Qur’an.';
+
+  @override
+  String get animationSpeedHint =>
+      'Makin tinggi makin cepat. Tidak ada animasi saat ponsel Anda mengurangi gerakan.';
+
+  @override
+  String get calendarSystemHint => 'Keduanya bisa berbeda satu atau dua hari.';
+
+  @override
+  String get rescheduleHint =>
+      'Coba ini jika ada yang tidak datang. Setelan Anda tetap seperti semula.';
+
+  @override
+  String get nothingReplaced =>
+      'Tidak ada yang diubah, karena cara untuk kembali tidak dapat disimpan. Kosongkan penyimpanan lalu coba lagi.';
+
+  @override
+  String get undoFailed => 'Ini tidak dapat diurungkan.';
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,10 +59,14 @@ class SliderTile extends StatelessWidget {
     required this.defaultValue,
     required this.onChanged,
     this.step = 1,
+    this.hint,
     super.key,
   });
 
   final String label;
+
+  /// What it does, between the label and the slider.
+  final String? hint;
   final double value;
   final String Function(double value) format;
   final double min;
@@ -110,6 +115,8 @@ class SliderTile extends StatelessWidget {
               ),
             ],
           ),
+          // The slider reads it out.
+          if (hint case final hint?) ExcludeSemantics(child: HintText(hint)),
           Row(
             children: [
               IconButton(
@@ -118,19 +125,23 @@ class SliderTile extends StatelessWidget {
                 icon: const Icon(Icons.remove_outlined),
               ),
               Expanded(
-                child: Semantics(
-                  label: label,
-                  child: SliderTheme(
-                    data: SliderTheme.of(
-                      context,
-                    ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
-                    child: Slider(
-                      min: min,
-                      max: max,
-                      divisions: ((max - min) / step).round(),
-                      value: value.clamp(min, max),
-                      semanticFormatterCallback: format,
-                      onChanged: onChanged,
+                // One stop for screen readers: name, value and explanation.
+                child: MergeSemantics(
+                  child: Semantics(
+                    label: label,
+                    hint: hint,
+                    child: SliderTheme(
+                      data: SliderTheme.of(
+                        context,
+                      ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
+                      child: Slider(
+                        min: min,
+                        max: max,
+                        divisions: ((max - min) / step).round(),
+                        value: value.clamp(min, max),
+                        semanticFormatterCallback: format,
+                        onChanged: onChanged,
+                      ),
                     ),
                   ),
                 ),
@@ -156,10 +167,12 @@ class VolumeTile extends ConsumerStatefulWidget {
     required this.min,
     required this.soundId,
     required this.onChanged,
+    required this.hint,
     super.key,
   });
 
   final String label;
+  final String hint;
   final int value;
   final int min;
   final String soundId;
@@ -207,6 +220,7 @@ class _VolumeTileState extends ConsumerState<VolumeTile> {
       children: [
         SliderTile(
           label: widget.label,
+          hint: widget.hint,
           value: widget.value.toDouble(),
           format: (v) => format.percent(v / 100),
           min: widget.min.toDouble(),

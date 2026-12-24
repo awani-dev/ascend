@@ -228,7 +228,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get update => 'Güncelle';
+  String get update => 'Bu yeri kullan';
 
   @override
   String get qibla => 'Kıble';
@@ -280,7 +280,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noNextRing => 'Ne zaman çalacağını görmek için konumunuzu seçin.';
 
   @override
-  String get anchor => 'Neye göre';
+  String get anchor => 'Ne zaman';
 
   @override
   String get before => 'Önce';
@@ -295,7 +295,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get repeat => 'Tekrar';
 
   @override
-  String get label => 'Etiket';
+  String get label => 'Ad';
 
   @override
   String get vibrate => 'Titreşim';
@@ -316,7 +316,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get snoozeLimit => 'Erteleme hakkı';
 
   @override
-  String get challenge => 'Kapatmak için';
+  String get challenge => 'Alarmı durdurmak için';
 
   @override
   String get challengeNone => 'Düğmeye dokun';
@@ -347,7 +347,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancel => 'İptal';
 
   @override
-  String get choose => 'Seç';
+  String get choose => 'Bu sesi kullan';
 
   @override
   String get sound => 'Ses';
@@ -523,7 +523,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get autoUpdateLocationHint =>
-      'Kapalıyken Ascend konumunuzu değiştirmeden önce sorar.';
+      'Ascend’i başka bir yerde açtığınızda önce sorar.';
 
   @override
   String get checkMethod =>
@@ -545,22 +545,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get madhabHanafi => 'Hanefi (daha geç)';
 
   @override
-  String get highLatitude => 'Yüksek enlemler';
+  String get highLatitude => 'Kısa gecelerde imsak ve yatsı';
 
   @override
-  String get automatic => 'Otomatik';
+  String get automatic => 'Otomatik (önerilen)';
 
   @override
-  String get middleOfNight => 'Gecenin ortası';
+  String get middleOfNight => 'Gecenin ortasına kadar';
 
   @override
-  String get seventhOfNight => 'Gecenin yedide biri';
+  String get seventhOfNight => 'Gecenin ilk ve son yedide biri içinde';
 
   @override
-  String get twilightAngle => 'Alacakaranlık açısı';
+  String get twilightAngle => 'Yöntemin açısına göre';
 
   @override
-  String get useSuggested => 'Bölgem için önerilene dön';
+  String get useSuggested => 'Ülkemde yaygın olan yöntemi kullan';
 
   @override
   String get adjustments => 'Vakitleri ayarla (dakika)';
@@ -569,7 +569,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get iqama => 'Kamet';
 
   @override
-  String get iqamaHint => 'Camideki kamet saatini ezandan itibaren gösterir.';
+  String get iqamaHint =>
+      'Caminizin kametini ana sayfada her namazın altında, ezandan itibaren gösterir. Hatırlatma yapmaz.';
 
   @override
   String get off => 'Kapalı';
@@ -605,16 +606,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeDark => 'Koyu';
 
   @override
-  String get pureBlack => 'Tam siyah (OLED)';
+  String get pureBlack => 'Tam siyah';
 
   @override
-  String get pureBlackHint => 'Koyu modda pikselleri kapatır.';
+  String get pureBlackHint =>
+      'Koyu mod için. OLED ekranlarda pil tasarrufu sağlayabilir.';
 
   @override
   String get dynamicColor => 'Duvar kâğıdı renkleri';
 
   @override
-  String get dynamicColorHint => 'Android 12 ve sonrasında.';
+  String get dynamicColorHint =>
+      'Aşağıdaki vurgu rengi yerine duvar kâğıdınızın renklerini alır.';
 
   @override
   String get accentColor => 'Vurgu rengi';
@@ -623,7 +626,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifications => 'Bildirimler';
 
   @override
-  String get allowReminders => 'Namaz hatırlatmaları';
+  String get allowReminders => 'Hatırlatmalar';
 
   @override
   String get persistentNotification => 'Geri sayım bildirimi';
@@ -637,7 +640,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'iPhone kalıcı bildirime izin vermez. Ascend bunun yerine Canlı Etkinlik kullanır. iOS yaklaşık 8 saat sonra bitirir, Ascend açılınca geri gelir. Araç takımları hep günceldir.';
 
   @override
-  String get showPersistent => 'Geri sayımı göster';
+  String get showPersistent => 'Sonraki namazı göster';
 
   @override
   String get showLiveActivity => 'Canlı Etkinlik göster';
@@ -652,13 +655,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reminders => 'Hatırlatmalar';
 
   @override
-  String get defaultForAll => 'Tüm namazlar için varsayılan';
+  String get defaultForAll => 'Tüm namazlar';
 
   @override
-  String get usesDefault => 'Varsayılanla aynı';
+  String get usesDefault => '“Tüm namazlar” ile aynı';
 
   @override
-  String get useDefault => 'Varsayılanı kullan';
+  String get useDefault => '“Tüm namazlar” ayarlarını kullan';
 
   @override
   String get enabled => 'Hatırlat';
@@ -667,7 +670,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get atTime => 'Namaz vaktinde';
 
   @override
-  String get delivery => 'Uyarı türü';
+  String get delivery => 'Uyarma şekli';
 
   @override
   String get deliverySilent => 'Sessiz';
@@ -680,14 +683,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get adhanPlaceholderHint =>
-      'Ascend’de ezan kaydı yoktur, geçici bir ses çalar. Ses bölümünden kendi kaydınızı ekleyin.';
+      'Ses bölümünden kaydınızı seçin. O zamana kadar kısa bir ses çalar.';
 
   @override
   String get quietHours => 'Sessiz saatler';
 
   @override
   String get quietHoursHint =>
-      'Hatırlatmalar gelir ama ses çıkarmaz. Alarmlar her zaman çalar.';
+      'Bu saatlerde hatırlatmalar ses ve titreşim olmadan gelir; bu saatlere denk gelirse imsak da. Alarmlar yine çalar.';
 
   @override
   String get from => 'Başlangıç';
@@ -699,14 +702,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get silenceAdhan => 'Ezanı sessize al';
 
   @override
-  String get silenceAdhanHint => 'Tam ezan uyarıları sessiz gelir.';
+  String get silenceAdhanHint => 'Kaydınız çalmaz. Hatırlatma sessizce gelir.';
 
   @override
-  String get alarmDefaultsHint =>
-      'Yeni alarmlar için kullanılır. Ses düzeyi Android’de tüm alarmlara uygulanır.';
+  String get alarmDefaultsHint => 'Yeni alarmlar bunlarla başlar.';
 
   @override
-  String get volumeRamp => 'Sesi yükseltme süresi';
+  String get volumeRamp => 'Hafif başla';
 
   @override
   String get morningEnds => 'Sabahın bitişi';
@@ -718,11 +720,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get eveningEnds => 'Akşamın bitişi';
 
   @override
-  String reminderAfter(String prayer) {
-    return '$prayer sonrası hatırlat';
-  }
-
-  @override
   String get counter => 'Sayaç';
 
   @override
@@ -732,7 +729,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dailyReset => 'Her gün baştan başla';
 
   @override
-  String get dailyResetHint => 'Sabah ve akşam sayıları imsakta sıfırlanır.';
+  String get dailyResetHint => 'Tüm zikirlerin sayıları imsakta sıfırlanır.';
 
   @override
   String get font => 'Yazı tipi';
@@ -741,10 +738,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get keepAwake => 'Okurken ekranı açık tut';
 
   @override
-  String get resumeReading => 'Kaldığım yeri hatırla';
+  String get resumeReading => 'Kur’an sayfasında “Okumaya devam et”';
 
   @override
-  String get resumeReadingHint => 'Son ayetinize dönen bir düğme gösterir.';
+  String get resumeReadingHint =>
+      'Kaldığınız yer her durumda saklanır. Düğme ana sayfada her zaman vardır.';
 
   @override
   String get hijriCalendar => 'Hicri takvim';
@@ -757,24 +755,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get calendarSystem => 'Takvim';
 
   @override
-  String get ummAlQura => 'Ümmü’l-Kura';
+  String get ummAlQura => 'Ümmü’l-Kura (Suudi Arabistan)';
 
   @override
-  String get tabular => 'Sabit takvim';
+  String get tabular => 'Sabit düzen';
 
   @override
   String get dayAdjustment => 'Gün ayarı';
 
   @override
   String get dayAdjustmentHint =>
-      'Yaşadığınız yerde ay farklı bir günde başladıysa kullanın.';
+      'Yaşadığınız yerde ay başka bir günde başladıysa kullanın. Ramazan, eyyâm-ı bîd ve hicri alarmlar da kayar.';
 
   @override
   String get reliability => 'Alarmların çalmasını sağla';
 
   @override
   String get reliabilityAndroid =>
-      'Hatırlatma ve alarmlar Android’in kesin alarmlarını kullanır ve yeniden başlatınca geri yüklenir. Bazı telefonlar aşağıdakilere izin verilmezse onları durdurur.';
+      'Bazı telefonlar güç tasarrufu için hatırlatma ve alarmları geciktirir. Vaktinde gelmeleri için buradaki her şeye izin verin.';
 
   @override
   String get reliabilityIos =>
@@ -788,14 +786,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get permissionNotificationsWhy =>
-      'Hatırlatmalar ve geri sayım için gerekli.';
+      'Bu olmadan hatırlatma, geri sayım veya alarm ekranı görünemez.';
 
   @override
   String get permissionExact => 'Kesin alarmlar';
 
   @override
   String get permissionExactWhy =>
-      'Hatırlatmaların tam dakikasında gelmesini sağlar.';
+      'Bu olmadan hatırlatmalar ve alarmlar gecikebilir.';
 
   @override
   String get permissionFullScreen => 'Tam ekran alarmlar';
@@ -844,19 +842,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get open => 'Aç';
 
   @override
-  String get rescheduleNow => 'Her şeyi şimdi yeniden planla';
+  String get rescheduleNow => 'Her şeyi yeniden kur';
 
   @override
   String rescheduled(int reminders, int alarms) {
-    return '$reminders hatırlatma ve $alarms alarm planlandı';
+    return '$reminders hatırlatma ve $alarms alarm kuruldu';
   }
 
   @override
-  String get diagnostics => 'Sırada planlananlar';
+  String get diagnostics => 'Sırada';
 
   @override
   String scheduledCount(int count) {
-    return 'Sistemde $count kayıt';
+    return 'Bu telefonda $count kayıt kurulu';
   }
 
   @override
@@ -987,10 +985,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get phoneNotificationSettingsHint =>
-      'Bildirim türlerini tek tek açın veya kapatın.';
+      'Telefonunuz da her bildirim türünü sessize alabilir veya gizleyebilir.';
 
   @override
-  String get shownDetails => 'Göster';
+  String get shownDetails => 'Araç takımlarının gösterdikleri';
 
   @override
   String get showHijriDate => 'Hicri tarih';
@@ -1002,7 +1000,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get showSunrise => 'Listeye güneşi ekle';
 
   @override
-  String get showCountdown => 'Geri sayım';
+  String get showCountdown => 'Kalan süre';
 
   @override
   String get showPrayerList => 'Tüm namaz vakitleri';
@@ -1028,15 +1026,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get opacity => 'Arka plan opaklığı';
 
   @override
-  String get askOnHome => 'Ana sayfada sor';
+  String get askOnHome => 'Oruçlu olup olmadığımı sor';
 
   @override
   String get askOnHomeHint =>
-      'Planınız dışındaki her gün sorar. Plandaki günlerde akşama geri sayım sorulmadan görünür.';
+      'Planınız dışındaki günlerde ana sayfa sorar. Evet derseniz iftara geri sayar.';
 
   @override
   String get fastingRemindersHint =>
-      'Bu hatırlatmalar planınızdaki günlerde gelir. İftar hatırlatmaları evet dediğiniz diğer günlerde de gelir. Sessiz saatler bunları da sessizleştirir.';
+      'Planınızdaki günlerde gelirler. İftar hatırlatmaları, ana sayfada oruçlu olduğunuzu söylediğinizde de gelir.';
 
   @override
   String get suhoorReminder => 'Sahur bitmeden önce';
@@ -1081,7 +1079,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get remindersOff =>
-      'Namaz hatırlatmaları kapalı olduğundan bunlar da gelmez.';
+      'Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez.';
 
   @override
   String get fastCompleted => 'Oruç tamamlandı';
@@ -1109,7 +1107,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get countdownMoves => 'Geri sayım sıradaki namaza geçer';
 
   @override
-  String get nothingScheduled => 'Planlanan bir şey yok.';
+  String get nothingScheduled => 'Kurulu bir şey yok.';
 
   @override
   String get data => 'Verileriniz';
@@ -1131,14 +1129,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get imported => 'Yedek geri yüklendi';
 
   @override
-  String get importFailed => 'Bu dosya bir Ascend yedeği değil.';
+  String get importFailed =>
+      'Bu dosya geri yüklenemez. “Yedekle” ile oluşturulmuş birini seçin. Daha yeni bir Ascend’den geliyorsa önce güncelleyin.';
 
   @override
   String get resetSettings => 'Ayarları sıfırla';
 
   @override
   String get resetHint =>
-      'Varsayılanlara döner. Konum, dil, alarm ve yer imleri korunur.';
+      'Oruç planınızı, vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil, alarmlar ve yer imleri kalır.';
 
   @override
   String get about => 'Hakkında';
@@ -1187,7 +1186,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get start => 'Başla';
 
   @override
-  String get channelReminders => 'Namaz hatırlatmaları';
+  String get channelReminders => 'Hatırlatmalar';
 
   @override
   String get channelSilent => 'Sessiz hatırlatmalar';
@@ -1415,11 +1414,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get alarmVolume => 'Alarm sesi';
 
   @override
-  String get adhanVolume => 'Ezan sesi';
+  String get adhanVolume => 'Kendi seslerinizin düzeyi';
 
   @override
-  String get volumeHint =>
-      'Telefonunuzun ses düzeyinin bir oranı; telefonun düzeyi yine geçerlidir.';
+  String get volumeHint => '%100, telefonunuzun alarm sesi kadar yüksektir.';
 
   @override
   String get listen => 'Dinle';
@@ -1548,7 +1546,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pageColor => 'Sayfa rengi';
 
   @override
-  String get pageApp => 'Uygulama';
+  String get pageApp => 'Uygulamayla aynı';
 
   @override
   String get pageSepia => 'Sepya';
@@ -1576,7 +1574,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get highLatitudeHint =>
-      'Yüksek enlemler için başka bir ayar yardımcı olabilir.';
+      'Kısa geceler için başka bir seçim yardımcı olabilir.';
 
   @override
   String get openCalculation => 'Namaz vakti yöntemini aç';
@@ -1709,7 +1707,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Her ayet, üzerinde biraz durunca günde bir kez sayılır. Bunu yalnızca siz görürsünüz.';
+      '“Okumaya devam et” ile okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz.';
 
   @override
   String versesToday(String count, String goal) {
@@ -1784,7 +1782,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerTimes => 'Namaz vakitleri';
 
   @override
-  String get saveAthkar => 'Kaydet';
+  String get saveAthkar => 'Bu zikirleri kaydet';
 
   @override
   String get saved => 'Kaydedilenler';
@@ -2081,9 +2079,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yearDayHint => 'Bu ayda o günün olmadığı yıllar atlanır.';
 
   @override
-  String get ok => 'Tamam';
-
-  @override
   String get tryAgain => 'Tekrar dene';
 
   @override
@@ -2129,7 +2124,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exportFailed => 'Yedek kaydedilemedi.';
 
   @override
-  String get soundFailed => 'Bu ses dosyası eklenemedi.';
+  String get soundFailed =>
+      'Bu dosya eklenemedi. Başka bir ses dosyası deneyin.';
 
   @override
   String deleteSound(String name) {
@@ -2233,4 +2229,193 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsReset => 'Ayarlar varsayılana döndü';
+
+  @override
+  String get remindersOnHint =>
+      'Namazlar, zikirler, oruç ve diğer vakitler için.';
+
+  @override
+  String get remindersOffHint =>
+      'Hiçbir hatırlatma gelmez. Alarmlar yine çalar, geri sayım da kalır.';
+
+  @override
+  String offsetBefore(String offset) {
+    return '$offset önce';
+  }
+
+  @override
+  String offsetAfter(String offset) {
+    return '$offset sonra';
+  }
+
+  @override
+  String get silentHint => 'Ses ve titreşim olmadan gelir.';
+
+  @override
+  String get soundHint =>
+      'Telefonunuz sessizdeyken veya Rahatsız Etmeyin açıkken ses çıkarmaz.';
+
+  @override
+  String get adhanHint =>
+      'Namaz vaktinde kaydınızın tamamını çalar. Bildirimden durdurabilirsiniz.';
+
+  @override
+  String get addAdhanHint =>
+      'Ezanı duymak için Ses bölümünden kendi kaydınızı ekleyin.';
+
+  @override
+  String get ownSoundsHint =>
+      'Ezan ve eklediğiniz diğer sesler için. %100, telefonunuzun zil sesi kadar yüksektir.';
+
+  @override
+  String get timeLeftHint => 'Kapalıyken yalnızca namaz vakti görünür.';
+
+  @override
+  String get expandHint => 'Görmek için bildirimi aşağı kaydırın.';
+
+  @override
+  String get removeAfterHint =>
+      'Önceden gelen hatırlatmalar vakit girince de kaybolur.';
+
+  @override
+  String changeTo(String mode) {
+    return 'Şuna değiştir: $mode';
+  }
+
+  @override
+  String get methodHint =>
+      'En çok imsak ve yatsıyı değiştirir. Caminizin kullandığını seçin.';
+
+  @override
+  String get madhabHint =>
+      'Mezhepler ikindinin başlangıcında farklıdır. Hanefî’de daha geçtir.';
+
+  @override
+  String get shortNightsHint =>
+      'Ekvatordan uzak yerlerde önemlidir; yazın hava tam kararmayabilir.';
+
+  @override
+  String get adjustmentsHint =>
+      'Her zaman birkaç dakika erken veya geç olan bir cami için. Hatırlatmalar ve alarmlar da kayar.';
+
+  @override
+  String get gpsHint => 'Konumunuz bu telefonda kalır.';
+
+  @override
+  String get travelOnHint =>
+      'Ascend’i başka bir yerde açtığınızda vakitler kendiliğinden değişir.';
+
+  @override
+  String get travelNeedsGps => '“Konumumu kullan”a dokunduktan sonra çalışır.';
+
+  @override
+  String zoneOf(String city) {
+    return '$city saati';
+  }
+
+  @override
+  String get coordinatesHint =>
+      'Listede olmayan yerler için. Güney ve batı eksi değerdir.';
+
+  @override
+  String get alarmDefaultsShared =>
+      'Ses düzeyi ve hafif başlangıç tüm alarmlar için geçerlidir.';
+
+  @override
+  String get volumeRampHint =>
+      'Alarm tam sesle başlamak yerine bu süre içinde yükselir.';
+
+  @override
+  String get challengeHint =>
+      'Yarı uykuluyken daha zordur. Ertelemek için gerekmez.';
+
+  @override
+  String get anchorHint => 'Günden güne bu vakitle birlikte değişir.';
+
+  @override
+  String get labelHint => 'Alarm çalarken gösterilir.';
+
+  @override
+  String get noSnoozeHint => 'Alarmda erteleme düğmesi olmaz.';
+
+  @override
+  String get snoozeLimitHint =>
+      '10 dakika boyunca kimsenin durdurmadığı alarm, bu hak bitene kadar kendini erteler.';
+
+  @override
+  String get hijriMonthsHint => 'Hicri takvim ayarlarınıza uyar.';
+
+  @override
+  String get widgetLook => 'Her iki araç takımının görünümü';
+
+  @override
+  String opacityHint(String percent) {
+    return '$percent iken duvar kâğıdınız arkadan görünür.';
+  }
+
+  @override
+  String get morningEndsHint =>
+      'Ana sayfa sabah zikirlerini imsaktan o vakte kadar sunar.';
+
+  @override
+  String get eveningHint =>
+      'Ana sayfa akşam zikirlerini bu vakitler arasında sunar.';
+
+  @override
+  String arrivesAfter(String prayer) {
+    return '$prayer sonrasında gelir.';
+  }
+
+  @override
+  String get tapOpensAthkar => 'Dokununca zikirler açılır.';
+
+  @override
+  String get athkarSoundHint =>
+      'Ses ve titreşim, bildirim ayarlarındaki “Tüm namazlar” ile aynıdır.';
+
+  @override
+  String get dailyResetOffHint =>
+      'Sayılar siz “Baştan başla”yı seçene kadar kalır. Zikir sayacı yine imsakta sıfırlanır.';
+
+  @override
+  String get counterSettings => 'Sayaç ayarları';
+
+  @override
+  String get keepAwakeHint => 'Daha çok pil harcar.';
+
+  @override
+  String get goToPageOrJuz => 'Bir sayfaya veya cüze git';
+
+  @override
+  String get languageHint => 'Uygulama, bildirimler ve araç takımları için.';
+
+  @override
+  String showsTime(String time) {
+    return '$time olarak gösterir.';
+  }
+
+  @override
+  String get firstWeekdayHint => 'Takvimler ve gün listeleri için.';
+
+  @override
+  String get thicknessHint =>
+      'Zikirlerin ve Kur’an’ın çubukları ve halkaları için.';
+
+  @override
+  String get animationSpeedHint =>
+      'Yüksek değer daha hızlıdır. Telefonunuz hareketi azaltıyorsa animasyon olmaz.';
+
+  @override
+  String get calendarSystemHint => 'Aralarında bir iki gün fark olabilir.';
+
+  @override
+  String get rescheduleHint =>
+      'Bir şey gelmediyse bunu deneyin. Ayarlarınız olduğu gibi kalır.';
+
+  @override
+  String get nothingReplaced =>
+      'Geri dönüş kaydedilemediği için hiçbir şey değiştirilmedi. Biraz yer açıp yeniden deneyin.';
+
+  @override
+  String get undoFailed => 'Bu geri alınamadı.';
 }

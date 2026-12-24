@@ -227,7 +227,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get update => 'আপডেট করুন';
+  String get update => 'এই জায়গা ব্যবহার করুন';
 
   @override
   String get qibla => 'কিবলা';
@@ -277,7 +277,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noNextRing => 'কখন বাজবে দেখতে আপনার অবস্থান বেছে নিন।';
 
   @override
-  String get anchor => 'যার ভিত্তিতে';
+  String get anchor => 'কখন';
 
   @override
   String get before => 'আগে';
@@ -313,7 +313,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get snoozeLimit => 'কতবার স্নুজ';
 
   @override
-  String get challenge => 'বন্ধ করতে';
+  String get challenge => 'অ্যালার্ম বন্ধ করতে';
 
   @override
   String get challengeNone => 'বোতামে চাপুন';
@@ -344,7 +344,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cancel => 'বাতিল';
 
   @override
-  String get choose => 'বেছে নিন';
+  String get choose => 'এই শব্দ ব্যবহার করুন';
 
   @override
   String get sound => 'শব্দ';
@@ -520,7 +520,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get autoUpdateLocationHint =>
-      'বন্ধ থাকলে অবস্থান বদলানোর আগে Ascend জিজ্ঞেস করে।';
+      'অন্য জায়গায় Ascend খুললে আগে জিজ্ঞেস করে।';
 
   @override
   String get checkMethod =>
@@ -542,22 +542,22 @@ class AppLocalizationsBn extends AppLocalizations {
   String get madhabHanafi => 'হানাফি (পরে)';
 
   @override
-  String get highLatitude => 'উচ্চ অক্ষাংশ';
+  String get highLatitude => 'ছোট রাতে ফজর ও এশা';
 
   @override
-  String get automatic => 'স্বয়ংক্রিয়';
+  String get automatic => 'স্বয়ংক্রিয় (প্রস্তাবিত)';
 
   @override
-  String get middleOfNight => 'রাতের মধ্যভাগ';
+  String get middleOfNight => 'রাতের মধ্যভাগ পর্যন্ত';
 
   @override
-  String get seventhOfNight => 'রাতের এক-সপ্তমাংশ';
+  String get seventhOfNight => 'রাতের প্রথম ও শেষ এক-সপ্তমাংশের মধ্যে';
 
   @override
-  String get twilightAngle => 'গোধূলির কোণ';
+  String get twilightAngle => 'পদ্ধতির কোণ অনুযায়ী';
 
   @override
-  String get useSuggested => 'আমার অঞ্চলের পরামর্শে ফিরুন';
+  String get useSuggested => 'আমার দেশের প্রচলিত পদ্ধতি ব্যবহার করুন';
 
   @override
   String get adjustments => 'সময় সমন্বয় (মিনিট)';
@@ -566,7 +566,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get iqama => 'ইকামত';
 
   @override
-  String get iqamaHint => 'আপনার মসজিদের ইকামতের সময় দেখায়, আজান থেকে গুনে।';
+  String get iqamaHint =>
+      'হোম পেজে প্রতিটি নামাজের নিচে আপনার মসজিদের ইকামত দেখায়, আজান থেকে গুনে। এটি মনে করিয়ে দেয় না।';
 
   @override
   String get off => 'বন্ধ';
@@ -602,16 +603,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get themeDark => 'গাঢ়';
 
   @override
-  String get pureBlack => 'পুরো কালো (OLED)';
+  String get pureBlack => 'পুরো কালো';
 
   @override
-  String get pureBlackHint => 'গাঢ় থিমে পিক্সেল বন্ধ রাখে।';
+  String get pureBlackHint =>
+      'গাঢ় থিমের জন্য। OLED পর্দায় ব্যাটারি বাঁচাতে পারে।';
 
   @override
   String get dynamicColor => 'ওয়ালপেপারের রং';
 
   @override
-  String get dynamicColorHint => 'Android 12 ও পরের সংস্করণে।';
+  String get dynamicColorHint =>
+      'নিচের মূল রঙের বদলে আপনার ওয়ালপেপারের রং নেয়।';
 
   @override
   String get accentColor => 'মূল রং';
@@ -620,7 +623,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get notifications => 'বিজ্ঞপ্তি';
 
   @override
-  String get allowReminders => 'নামাজের রিমাইন্ডার';
+  String get allowReminders => 'রিমাইন্ডার';
 
   @override
   String get persistentNotification => 'কাউন্টডাউন বিজ্ঞপ্তি';
@@ -634,7 +637,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'iPhone স্থায়ী বিজ্ঞপ্তি দেয় না। Ascend এর বদলে লাইভ অ্যাক্টিভিটি ব্যবহার করে। iOS প্রায় 8 ঘণ্টা পর তা শেষ করে, Ascend খুললে ফিরে আসে। উইজেট সব সময় হালনাগাদ থাকে।';
 
   @override
-  String get showPersistent => 'কাউন্টডাউন দেখান';
+  String get showPersistent => 'পরের নামাজ দেখান';
 
   @override
   String get showLiveActivity => 'লাইভ অ্যাক্টিভিটি দেখান';
@@ -649,13 +652,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reminders => 'রিমাইন্ডার';
 
   @override
-  String get defaultForAll => 'সব নামাজের ডিফল্ট';
+  String get defaultForAll => 'সব নামাজ';
 
   @override
-  String get usesDefault => 'ডিফল্টের মতো';
+  String get usesDefault => '“সব নামাজ”-এর মতো';
 
   @override
-  String get useDefault => 'ডিফল্ট ব্যবহার করুন';
+  String get useDefault => '“সব নামাজ”-এর সেটিংস ব্যবহার করুন';
 
   @override
   String get enabled => 'মনে করিয়ে দিন';
@@ -664,7 +667,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get atTime => 'নামাজের সময়ে';
 
   @override
-  String get delivery => 'সতর্কতার ধরন';
+  String get delivery => 'যেভাবে জানায়';
 
   @override
   String get deliverySilent => 'নীরব';
@@ -677,14 +680,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adhanPlaceholderHint =>
-      'Ascend-এ আজানের রেকর্ডিং নেই, একটি অস্থায়ী সুর বাজে। শব্দ অংশে নিজের রেকর্ডিং যোগ করুন।';
+      'শব্দ অংশে আপনার রেকর্ডিং বেছে নিন। ততক্ষণ একটি ছোট সুর বাজে।';
 
   @override
   String get quietHours => 'নীরব সময়';
 
   @override
   String get quietHoursHint =>
-      'রিমাইন্ডার শব্দ ছাড়া আসে। অ্যালার্ম সব সময় বাজে।';
+      'এই সময়ে রিমাইন্ডার শব্দ ও কম্পন ছাড়া আসে, ফজর এর মধ্যে পড়লে সেটিও। অ্যালার্ম তবু বাজে।';
 
   @override
   String get from => 'শুরু';
@@ -696,14 +699,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get silenceAdhan => 'আজান নীরব রাখুন';
 
   @override
-  String get silenceAdhanHint => 'পূর্ণ আজানের সতর্কতা শব্দ ছাড়া আসে।';
+  String get silenceAdhanHint =>
+      'আপনার রেকর্ডিং বাজে না। রিমাইন্ডার শব্দ ছাড়া আসে।';
 
   @override
-  String get alarmDefaultsHint =>
-      'নতুন অ্যালার্মের জন্য। Android-এ ভলিউম সব অ্যালার্মে প্রযোজ্য।';
+  String get alarmDefaultsHint => 'নতুন অ্যালার্ম এগুলো দিয়ে শুরু হয়।';
 
   @override
-  String get volumeRamp => 'শব্দ বাড়ার সময়';
+  String get volumeRamp => 'ধীরে শুরু';
 
   @override
   String get morningEnds => 'সকাল শেষ হয়';
@@ -715,11 +718,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get eveningEnds => 'সন্ধ্যা শেষ হয়';
 
   @override
-  String reminderAfter(String prayer) {
-    return '$prayer-এর পরে মনে করিয়ে দিন';
-  }
-
-  @override
   String get counter => 'কাউন্টার';
 
   @override
@@ -729,7 +727,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dailyReset => 'প্রতিদিন নতুন করে শুরু';
 
   @override
-  String get dailyResetHint => 'সকাল ও সন্ধ্যার গণনা ফজরে মুছে যায়।';
+  String get dailyResetHint => 'সব জিকিরের গণনা ফজরে মুছে যায়।';
 
   @override
   String get font => 'ফন্ট';
@@ -738,10 +736,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get keepAwake => 'পড়ার সময় স্ক্রিন চালু রাখুন';
 
   @override
-  String get resumeReading => 'কোথায় থেমেছি মনে রাখুন';
+  String get resumeReading => 'কুরআন পেজে “পড়া চালিয়ে যান”';
 
   @override
-  String get resumeReadingHint => 'আপনার শেষ আয়াতে ফেরার বোতাম দেখায়।';
+  String get resumeReadingHint =>
+      'আপনার জায়গা দুই ক্ষেত্রেই মনে রাখা হয়। হোম পেজে বোতামটি সব সময় থাকে।';
 
   @override
   String get hijriCalendar => 'হিজরি ক্যালেন্ডার';
@@ -753,24 +752,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get calendarSystem => 'ক্যালেন্ডার';
 
   @override
-  String get ummAlQura => 'উম্মুল কুরা';
+  String get ummAlQura => 'উম্মুল কুরা (সৌদি আরব)';
 
   @override
-  String get tabular => 'নির্দিষ্ট ক্যালেন্ডার';
+  String get tabular => 'নির্দিষ্ট ধারা';
 
   @override
   String get dayAdjustment => 'দিন সমন্বয়';
 
   @override
   String get dayAdjustmentHint =>
-      'আপনার এলাকায় মাস অন্য দিনে শুরু হলে এটি ব্যবহার করুন।';
+      'আপনার এলাকায় মাস অন্য দিনে শুরু হলে এটি ব্যবহার করুন। রমজান, আইয়ামে বীজ ও হিজরি অ্যালার্মও সরে যায়।';
 
   @override
   String get reliability => 'অ্যালার্ম বাজা নিশ্চিত করুন';
 
   @override
   String get reliabilityAndroid =>
-      'রিমাইন্ডার ও অ্যালার্ম Android-এর নির্ভুল অ্যালার্ম ব্যবহার করে এবং রিস্টার্টের পর ফিরে আসে। নিচের অনুমতি না দিলে কিছু ফোন এগুলো থামিয়ে দেয়।';
+      'কিছু ফোন চার্জ বাঁচাতে রিমাইন্ডার ও অ্যালার্ম আটকে রাখে। এগুলো সময়মতো আসতে এখানে সবকিছুর অনুমতি দিন।';
 
   @override
   String get reliabilityIos =>
@@ -784,13 +783,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get permissionNotificationsWhy =>
-      'রিমাইন্ডার ও কাউন্টডাউনের জন্য দরকার।';
+      'এটি ছাড়া রিমাইন্ডার, কাউন্টডাউন বা অ্যালার্মের পর্দা দেখা যাবে না।';
 
   @override
   String get permissionExact => 'নির্ভুল অ্যালার্ম';
 
   @override
-  String get permissionExactWhy => 'যাতে রিমাইন্ডার ঠিক মিনিটে আসে।';
+  String get permissionExactWhy =>
+      'এটি ছাড়া রিমাইন্ডার ও অ্যালার্ম দেরিতে আসতে পারে।';
 
   @override
   String get permissionFullScreen => 'পুরো স্ক্রিনের অ্যালার্ম';
@@ -838,19 +838,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get open => 'খুলুন';
 
   @override
-  String get rescheduleNow => 'সব এখনই নতুন করে সাজান';
+  String get rescheduleNow => 'সব আবার সেট করুন';
 
   @override
   String rescheduled(int reminders, int alarms) {
-    return '$remindersটি রিমাইন্ডার ও $alarmsটি অ্যালার্ম নির্ধারিত';
+    return '$remindersটি রিমাইন্ডার ও $alarmsটি অ্যালার্ম সেট আছে';
   }
 
   @override
-  String get diagnostics => 'এরপর যা নির্ধারিত';
+  String get diagnostics => 'এরপর';
 
   @override
   String scheduledCount(int count) {
-    return 'সিস্টেমে $countটি নিবন্ধিত';
+    return 'এই ফোনে $countটি সেট আছে';
   }
 
   @override
@@ -980,10 +980,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get phoneNotificationSettingsHint =>
-      'প্রতিটি ধরনের বিজ্ঞপ্তি আলাদাভাবে চালু বা বন্ধ করুন।';
+      'আপনার ফোনও প্রতিটি ধরনের নোটিফিকেশন নীরব বা আড়াল করতে পারে।';
 
   @override
-  String get shownDetails => 'দেখান';
+  String get shownDetails => 'উইজেটে যা দেখা যায়';
 
   @override
   String get showHijriDate => 'হিজরি তারিখ';
@@ -995,7 +995,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get showSunrise => 'তালিকায় সূর্যোদয় রাখুন';
 
   @override
-  String get showCountdown => 'কাউন্টডাউন';
+  String get showCountdown => 'বাকি সময়';
 
   @override
   String get showPrayerList => 'সব নামাজের সময়';
@@ -1020,15 +1020,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get opacity => 'পটভূমির অস্বচ্ছতা';
 
   @override
-  String get askOnHome => 'হোম পেজে জিজ্ঞেস করুন';
+  String get askOnHome => 'রোজা রেখেছি কি না জিজ্ঞেস করুন';
 
   @override
   String get askOnHomeHint =>
-      'পরিকল্পনার বাইরের প্রতিদিন জিজ্ঞেস করে। পরিকল্পনার দিনে মাগরিব পর্যন্ত কাউন্টডাউন না জিজ্ঞেস করেই দেখায়।';
+      'পরিকল্পনার বাইরের দিনে হোম পেজ জিজ্ঞেস করে। হ্যাঁ বললে ইফতার পর্যন্ত কাউন্টডাউন চলে।';
 
   @override
   String get fastingRemindersHint =>
-      'এই রিমাইন্ডারগুলো আপনার পরিকল্পনার দিনে আসে। অন্য দিনে হ্যাঁ বললে ইফতারের রিমাইন্ডারও আসে। নীরব সময়ে এগুলোও নীরব থাকে।';
+      'এগুলো আপনার পরিকল্পনার দিনে আসে। হোম পেজে রোজা রেখেছেন জানালে ইফতারের রিমাইন্ডারও আসে।';
 
   @override
   String get suhoorReminder => 'সাহরি শেষের আগে';
@@ -1072,7 +1072,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get breakFast => 'ইফতারের সময় হয়েছে';
 
   @override
-  String get remindersOff => 'নামাজের রিমাইন্ডার বন্ধ, তাই এগুলোও আসবে না।';
+  String get remindersOff =>
+      'নোটিফিকেশন সেটিংসে রিমাইন্ডার বন্ধ, তাই এগুলো আসবে না।';
 
   @override
   String get fastCompleted => 'রোজা সম্পূর্ণ';
@@ -1100,7 +1101,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get countdownMoves => 'কাউন্টডাউন পরের নামাজে যায়';
 
   @override
-  String get nothingScheduled => 'কিছুই নির্ধারিত নেই।';
+  String get nothingScheduled => 'কিছুই সেট নেই।';
 
   @override
   String get data => 'আপনার তথ্য';
@@ -1122,14 +1123,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get imported => 'ব্যাকআপ ফিরিয়ে আনা হয়েছে';
 
   @override
-  String get importFailed => 'ফাইলটি Ascend-এর ব্যাকআপ নয়।';
+  String get importFailed =>
+      'এই ফাইল ফিরিয়ে আনা যাবে না। “ব্যাকআপ নিন” দিয়ে তৈরি একটি ফাইল বেছে নিন। এটি নতুন Ascend-এর হলে আগে অ্যাপ আপডেট করুন।';
 
   @override
   String get resetSettings => 'সেটিংস রিসেট করুন';
 
   @override
   String get resetHint =>
-      'ডিফল্টে ফিরে যায়। অবস্থান, ভাষা, অ্যালার্ম ও বুকমার্ক থেকে যায়।';
+      'আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা, অ্যালার্ম ও বুকমার্ক থাকে।';
 
   @override
   String get about => 'পরিচিতি';
@@ -1178,7 +1180,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get start => 'শুরু করুন';
 
   @override
-  String get channelReminders => 'নামাজের রিমাইন্ডার';
+  String get channelReminders => 'রিমাইন্ডার';
 
   @override
   String get channelSilent => 'নীরব রিমাইন্ডার';
@@ -1406,11 +1408,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get alarmVolume => 'অ্যালার্মের ভলিউম';
 
   @override
-  String get adhanVolume => 'আজানের ভলিউম';
+  String get adhanVolume => 'আপনার নিজের শব্দের ভলিউম';
 
   @override
-  String get volumeHint =>
-      'আপনার ফোনের ভলিউমের একটি অংশ, ফোনের ভলিউমও কার্যকর থাকে।';
+  String get volumeHint => '100% মানে ফোনের অ্যালার্ম ভলিউমের সমান জোরে।';
 
   @override
   String get listen => 'শুনুন';
@@ -1539,7 +1540,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pageColor => 'পৃষ্ঠার রং';
 
   @override
-  String get pageApp => 'অ্যাপ';
+  String get pageApp => 'অ্যাপের মতো';
 
   @override
   String get pageSepia => 'সেপিয়া';
@@ -1567,7 +1568,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get highLatitudeHint =>
-      'উচ্চ অক্ষাংশের জন্য অন্য কোনো সেটিং কাজে আসতে পারে।';
+      'ছোট রাতের জন্য অন্য কোনো বিকল্প সাহায্য করতে পারে।';
 
   @override
   String get openCalculation => 'নামাজের সময়ের পদ্ধতি খুলুন';
@@ -1700,7 +1701,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'একটু থেমে পড়লে প্রতিটি আয়াত দিনে একবার গোনা হয়। এটি শুধু আপনি দেখেন।';
+      '“পড়া চালিয়ে যান” দিয়ে পড়া আয়াত গোনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনি দেখেন।';
 
   @override
   String versesToday(String count, String goal) {
@@ -1774,7 +1775,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get prayerTimes => 'নামাজের সময়';
 
   @override
-  String get saveAthkar => 'সেভ করুন';
+  String get saveAthkar => 'এই জিকিরগুলো সংরক্ষণ করুন';
 
   @override
   String get saved => 'সেভ করা';
@@ -2069,9 +2070,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get yearDayHint => 'যে বছর এই মাসে সেই দিন নেই, তা বাদ যায়।';
 
   @override
-  String get ok => 'ঠিক আছে';
-
-  @override
   String get tryAgain => 'আবার চেষ্টা করুন';
 
   @override
@@ -2117,7 +2115,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get exportFailed => 'ব্যাকআপ সংরক্ষণ করা যায়নি।';
 
   @override
-  String get soundFailed => 'এই অডিও ফাইলটি যোগ করা যায়নি।';
+  String get soundFailed =>
+      'এই ফাইলটি যোগ করা যায়নি। অন্য একটি অডিও ফাইল চেষ্টা করুন।';
 
   @override
   String deleteSound(String name) {
@@ -2221,4 +2220,189 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsReset => 'সেটিংস শুরুর অবস্থায় ফিরেছে';
+
+  @override
+  String get remindersOnHint => 'নামাজ, জিকির, রোজা ও অন্যান্য সময়ের জন্য।';
+
+  @override
+  String get remindersOffHint =>
+      'কোনো রিমাইন্ডার আসে না। অ্যালার্ম তবু বাজে, কাউন্টডাউনও থাকে।';
+
+  @override
+  String offsetBefore(String offset) {
+    return '$offset আগে';
+  }
+
+  @override
+  String offsetAfter(String offset) {
+    return '$offset পরে';
+  }
+
+  @override
+  String get silentHint => 'শব্দ ও কম্পন ছাড়া আসে।';
+
+  @override
+  String get soundHint =>
+      'ফোন সাইলেন্ট বা বিরক্ত করবেন না মোডে থাকলে শব্দ হয় না।';
+
+  @override
+  String get adhanHint =>
+      'নামাজের সময়ে আপনার পুরো রেকর্ডিং বাজে। নোটিফিকেশন থেকে থামানো যায়।';
+
+  @override
+  String get addAdhanHint => 'আজান শুনতে শব্দ অংশে নিজের রেকর্ডিং যোগ করুন।';
+
+  @override
+  String get ownSoundsHint =>
+      'আজান ও আপনার যোগ করা অন্য শব্দের জন্য। 100% মানে ফোনের রিংটোনের সমান জোরে।';
+
+  @override
+  String get timeLeftHint => 'বন্ধ থাকলে শুধু নামাজের সময় দেখা যায়।';
+
+  @override
+  String get expandHint => 'দেখতে নোটিফিকেশনের ওপর নিচের দিকে সোয়াইপ করুন।';
+
+  @override
+  String get removeAfterHint => 'আগে আসা রিমাইন্ডার সময় হলেও মিলিয়ে যায়।';
+
+  @override
+  String changeTo(String mode) {
+    return 'বদলে করুন: $mode';
+  }
+
+  @override
+  String get methodHint =>
+      'এতে মূলত ফজর ও এশা বদলায়। আপনার মসজিদ যেটি ব্যবহার করে সেটি বেছে নিন।';
+
+  @override
+  String get madhabHint =>
+      'আসর কখন শুরু হয় তা নিয়ে মাযহাবে মতভেদ আছে। হানাফি মতে দেরিতে।';
+
+  @override
+  String get shortNightsHint =>
+      'বিষুবরেখা থেকে দূরে জরুরি, যেখানে গ্রীষ্মে পুরো অন্ধকার না-ও হতে পারে।';
+
+  @override
+  String get adjustmentsHint =>
+      'যে মসজিদে সব সময় কয়েক মিনিট আগে বা পরে হয় তার জন্য। রিমাইন্ডার ও অ্যালার্মও সরে যায়।';
+
+  @override
+  String get gpsHint => 'আপনার অবস্থান এই ফোনেই থাকে।';
+
+  @override
+  String get travelOnHint =>
+      'অন্য জায়গায় Ascend খুললে সময় নিজে থেকেই বদলে যায়।';
+
+  @override
+  String get travelNeedsGps =>
+      '“আমার অবস্থান ব্যবহার করুন”-এ ট্যাপ করার পর কাজ করে।';
+
+  @override
+  String zoneOf(String city) {
+    return '$city-এর সময়';
+  }
+
+  @override
+  String get coordinatesHint =>
+      'তালিকায় নেই এমন জায়গার জন্য। দক্ষিণ ও পশ্চিম ঋণাত্মক।';
+
+  @override
+  String get alarmDefaultsShared => 'ভলিউম ও ধীরে শুরু সব অ্যালার্মে প্রযোজ্য।';
+
+  @override
+  String get volumeRampHint =>
+      'অ্যালার্ম পুরো শব্দে শুরু না হয়ে এই সময়ের মধ্যে জোরালো হয়।';
+
+  @override
+  String get challengeHint => 'আধোঘুমে এটি করা কঠিন। স্নুজের জন্য এটি লাগে না।';
+
+  @override
+  String get anchorHint => 'প্রতিদিন এই সময়ের সঙ্গে বদলায়।';
+
+  @override
+  String get labelHint => 'বাজার সময় দেখা যায়।';
+
+  @override
+  String get noSnoozeHint => 'অ্যালার্মে স্নুজ বোতাম থাকে না।';
+
+  @override
+  String get snoozeLimitHint =>
+      '10 মিনিট ধরে কেউ অ্যালার্ম বন্ধ না করলে সেটি নিজেই স্নুজ হয়, যতক্ষণ না এই সংখ্যা শেষ হয়।';
+
+  @override
+  String get hijriMonthsHint =>
+      'আপনার হিজরি ক্যালেন্ডারের সেটিংস অনুযায়ী চলে।';
+
+  @override
+  String get widgetLook => 'দুই উইজেটের চেহারা';
+
+  @override
+  String opacityHint(String percent) {
+    return '$percent-এ আপনার ওয়ালপেপার দেখা যায়।';
+  }
+
+  @override
+  String get morningEndsHint =>
+      'হোম পেজ ফজর থেকে তখন পর্যন্ত সকালের জিকির দেখায়।';
+
+  @override
+  String get eveningHint =>
+      'হোম পেজ এই দুই সময়ের মধ্যে সন্ধ্যার জিকির দেখায়।';
+
+  @override
+  String arrivesAfter(String prayer) {
+    return '$prayer-এর পরে আসে।';
+  }
+
+  @override
+  String get tapOpensAthkar => 'ট্যাপ করলে জিকির খোলে।';
+
+  @override
+  String get athkarSoundHint =>
+      'শব্দ ও কম্পন নোটিফিকেশন সেটিংসের “সব নামাজ”-এর মতো।';
+
+  @override
+  String get dailyResetOffHint =>
+      '“আবার শুরু করুন” বেছে না নেওয়া পর্যন্ত গণনা থাকে। জিকির কাউন্টার তবু ফজরে মুছে যায়।';
+
+  @override
+  String get counterSettings => 'কাউন্টারের সেটিংস';
+
+  @override
+  String get keepAwakeHint => 'বেশি ব্যাটারি খরচ হয়।';
+
+  @override
+  String get goToPageOrJuz => 'কোনো পৃষ্ঠা বা পারায় যান';
+
+  @override
+  String get languageHint => 'অ্যাপ, নোটিফিকেশন ও উইজেটের জন্য।';
+
+  @override
+  String showsTime(String time) {
+    return '$time দেখায়।';
+  }
+
+  @override
+  String get firstWeekdayHint => 'ক্যালেন্ডার ও দিনের তালিকার জন্য।';
+
+  @override
+  String get thicknessHint => 'জিকির ও কুরআনের বার ও বৃত্তের জন্য।';
+
+  @override
+  String get animationSpeedHint =>
+      'বেশি মানে দ্রুত। ফোনে গতি কমানো থাকলে অ্যানিমেশন হয় না।';
+
+  @override
+  String get calendarSystemHint => 'এদের মধ্যে এক-দুই দিনের পার্থক্য হতে পারে।';
+
+  @override
+  String get rescheduleHint =>
+      'কিছু না এলে এটি চেষ্টা করুন। আপনার সেটিংস যেমন আছে তেমনই থাকে।';
+
+  @override
+  String get nothingReplaced =>
+      'কিছুই বদলানো হয়নি, কারণ ফিরে যাওয়ার কপি রাখা যায়নি। কিছু জায়গা খালি করে আবার চেষ্টা করুন।';
+
+  @override
+  String get undoFailed => 'এটি ফেরানো যায়নি।';
 }

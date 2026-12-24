@@ -143,7 +143,10 @@ void main() {
     app.files.file = 'x';
     final before = app.store.value;
     await tester.tapOnData(app, 'Restore a backup');
-    expect(find.text('That file is not an Ascend backup.'), findsOneWidget);
+    expect(
+      find.textContaining('This file cannot be restored.'),
+      findsOneWidget,
+    );
     expect(app.store.value, same(before));
     await tester.stop();
   });

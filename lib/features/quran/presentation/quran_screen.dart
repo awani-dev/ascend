@@ -45,7 +45,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                     child: SearchField(
                       hint: l10n.searchQuran,
                       action: IconButton(
-                        tooltip: l10n.goTo,
+                        tooltip: l10n.goToPageOrJuz,
                         icon: const Icon(Icons.find_in_page_outlined),
                         onPressed: () async {
                           final to = await showGoToSheet(

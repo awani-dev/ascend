@@ -323,7 +323,7 @@ void main() {
     );
     await tester.tap(find.text('Open the prayer time method'));
     await settle(tester);
-    expect(find.text('High latitudes'), findsOneWidget);
+    expect(find.text('Fajr and Isha on short nights'), findsOneWidget);
     await stop(tester);
   });
 }

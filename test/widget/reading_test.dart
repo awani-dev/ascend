@@ -379,7 +379,7 @@ void main() {
       expect((await current()).last, (surah: 1, ayah: 2));
 
       // Neither does a jump, and one tap returns.
-      await tester.tap(find.byTooltip('Go to'));
+      await tester.tap(find.byTooltip('Go to a page or juz'));
       await settle(tester);
       await tester.tap(find.text('30'));
       await stay(tester);
@@ -426,7 +426,7 @@ void main() {
       await settle(tester);
       // That page is done, so the next one opens.
       expect(find.text('Al-Baqara'), findsWidgets);
-      await tester.tap(find.byTooltip('Go to'));
+      await tester.tap(find.byTooltip('Go to a page or juz'));
       await settle(tester);
       await tester.tap(find.text('30'));
       await settle(tester);

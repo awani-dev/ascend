@@ -236,7 +236,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get update => 'Обновить';
+  String get update => 'Использовать это место';
 
   @override
   String get qibla => 'Кибла';
@@ -288,7 +288,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noNextRing => 'Выберите место, чтобы увидеть, когда он прозвонит.';
 
   @override
-  String get anchor => 'Относительно';
+  String get anchor => 'Когда';
 
   @override
   String get before => 'До';
@@ -324,7 +324,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get snoozeLimit => 'Сколько раз отложить';
 
   @override
-  String get challenge => 'Чтобы выключить';
+  String get challenge => 'Чтобы выключить будильник';
 
   @override
   String get challengeNone => 'Нажать кнопку';
@@ -355,7 +355,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancel => 'Отмена';
 
   @override
-  String get choose => 'Выбрать';
+  String get choose => 'Использовать этот звук';
 
   @override
   String get sound => 'Звук';
@@ -535,7 +535,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get autoUpdateLocationHint =>
-      'Если выключено, Ascend спросит, прежде чем менять место.';
+      'Когда вы открываете Ascend в другом месте, он сначала спрашивает.';
 
   @override
   String get checkMethod =>
@@ -558,22 +558,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get madhabHanafi => 'Ханафитское (позже)';
 
   @override
-  String get highLatitude => 'Высокие широты';
+  String get highLatitude => 'Фаджр и иша в короткие ночи';
 
   @override
-  String get automatic => 'Автоматически';
+  String get automatic => 'Автоматически (рекомендуется)';
 
   @override
-  String get middleOfNight => 'Середина ночи';
+  String get middleOfNight => 'До середины ночи';
 
   @override
-  String get seventhOfNight => 'Седьмая часть ночи';
+  String get seventhOfNight => 'В первой и последней седьмой части ночи';
 
   @override
-  String get twilightAngle => 'Угол сумерек';
+  String get twilightAngle => 'По углу метода';
 
   @override
-  String get useSuggested => 'Вернуть рекомендуемое для моего региона';
+  String get useSuggested => 'Использовать обычный метод моей страны';
 
   @override
   String get adjustments => 'Поправка времени (минуты)';
@@ -583,7 +583,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get iqamaHint =>
-      'Показывает время икамата в вашей мечети, считая от азана.';
+      'Показывает икамат вашей мечети под каждым намазом на главной, считая от азана. Не напоминает.';
 
   @override
   String get off => 'Выкл.';
@@ -619,16 +619,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeDark => 'Тёмная';
 
   @override
-  String get pureBlack => 'Чистый чёрный (OLED)';
+  String get pureBlack => 'Чистый чёрный';
 
   @override
-  String get pureBlackHint => 'Отключает пиксели в тёмной теме.';
+  String get pureBlackHint =>
+      'Для тёмной темы. Может экономить заряд на экранах OLED.';
 
   @override
   String get dynamicColor => 'Цвета обоев';
 
   @override
-  String get dynamicColorHint => 'На Android 12 и новее.';
+  String get dynamicColorHint =>
+      'Берёт цвета ваших обоев вместо акцентного цвета ниже.';
 
   @override
   String get accentColor => 'Акцентный цвет';
@@ -637,7 +639,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifications => 'Уведомления';
 
   @override
-  String get allowReminders => 'Напоминания о намазе';
+  String get allowReminders => 'Напоминания';
 
   @override
   String get persistentNotification => 'Уведомление с отсчётом';
@@ -651,7 +653,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'iPhone не допускает постоянных уведомлений. Ascend использует «Эфир активности». iOS завершает его примерно через 8 часов, он вернётся при открытии Ascend. Виджеты всегда актуальны.';
 
   @override
-  String get showPersistent => 'Показывать отсчёт';
+  String get showPersistent => 'Показывать следующий намаз';
 
   @override
   String get showLiveActivity => 'Показывать «Эфир активности»';
@@ -666,13 +668,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reminders => 'Напоминания';
 
   @override
-  String get defaultForAll => 'По умолчанию для всех намазов';
+  String get defaultForAll => 'Все намазы';
 
   @override
-  String get usesDefault => 'Как по умолчанию';
+  String get usesDefault => 'Как «Все намазы»';
 
   @override
-  String get useDefault => 'Использовать по умолчанию';
+  String get useDefault => 'Использовать настройки «Все намазы»';
 
   @override
   String get enabled => 'Напоминать';
@@ -681,7 +683,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get atTime => 'Во время намаза';
 
   @override
-  String get delivery => 'Вид оповещения';
+  String get delivery => 'Как оповещает';
 
   @override
   String get deliverySilent => 'Без звука';
@@ -694,14 +696,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get adhanPlaceholderHint =>
-      'В Ascend нет записи азана, звучит временный сигнал. Добавьте свою запись в разделе «Звук».';
+      'Выберите свою запись в разделе «Звук». До этого звучит короткий сигнал.';
 
   @override
   String get quietHours => 'Тихие часы';
 
   @override
   String get quietHoursHint =>
-      'Напоминания приходят без звука. Будильники звонят всегда.';
+      'В эти часы напоминания приходят без звука и вибрации, в том числе о фаджре, если он попадает в них. Будильники звонят.';
 
   @override
   String get from => 'С';
@@ -713,14 +715,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get silenceAdhan => 'Без звука азана';
 
   @override
-  String get silenceAdhanHint => 'Полный азан приходит без звука.';
+  String get silenceAdhanHint =>
+      'Ваша запись не звучит. Напоминание приходит без звука.';
 
   @override
-  String get alarmDefaultsHint =>
-      'Для новых будильников. Громкость на Android действует для всех будильников.';
+  String get alarmDefaultsHint => 'Новые будильники начинают с этих настроек.';
 
   @override
-  String get volumeRamp => 'Нарастание громкости';
+  String get volumeRamp => 'Начинать тихо';
 
   @override
   String get morningEnds => 'Утро заканчивается';
@@ -732,11 +734,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get eveningEnds => 'Вечер заканчивается';
 
   @override
-  String reminderAfter(String prayer) {
-    return 'Напоминать после: $prayer';
-  }
-
-  @override
   String get counter => 'Счётчик';
 
   @override
@@ -746,8 +743,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dailyReset => 'Каждый день заново';
 
   @override
-  String get dailyResetHint =>
-      'Утренний и вечерний счёт сбрасывается на фаджр.';
+  String get dailyResetHint => 'Счёт всех азкаров сбрасывается на фаджр.';
 
   @override
   String get font => 'Шрифт';
@@ -756,11 +752,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get keepAwake => 'Не гасить экран при чтении';
 
   @override
-  String get resumeReading => 'Помнить место чтения';
+  String get resumeReading => '«Продолжить чтение» на странице Корана';
 
   @override
   String get resumeReadingHint =>
-      'Показывает кнопку, которая вернёт к последнему аяту.';
+      'Ваше место сохраняется в любом случае. На главной кнопка есть всегда.';
 
   @override
   String get hijriCalendar => 'Календарь хиджры';
@@ -773,23 +769,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calendarSystem => 'Календарь';
 
   @override
-  String get ummAlQura => 'Умм аль-Кура';
+  String get ummAlQura => 'Умм аль-Кура (Саудовская Аравия)';
 
   @override
-  String get tabular => 'Фиксированный календарь';
+  String get tabular => 'Постоянная схема';
 
   @override
   String get dayAdjustment => 'Поправка в днях';
 
   @override
-  String get dayAdjustmentHint => 'Если у вас месяц начался в другой день.';
+  String get dayAdjustmentHint =>
+      'Если у вас месяц начался в другой день. Рамадан, Белые дни и будильники по хиджре тоже сдвигаются.';
 
   @override
   String get reliability => 'Чтобы будильники звонили';
 
   @override
   String get reliabilityAndroid =>
-      'Напоминания и будильники используют точные сигналы Android и восстанавливаются после перезагрузки. Некоторые телефоны останавливают их, если не разрешить указанное ниже.';
+      'Некоторые телефоны задерживают напоминания и будильники ради экономии заряда. Разрешите здесь всё, чтобы они приходили вовремя.';
 
   @override
   String get reliabilityIos =>
@@ -802,14 +799,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get permissionNotifications => 'Уведомления';
 
   @override
-  String get permissionNotificationsWhy => 'Нужны для напоминаний и отсчёта.';
+  String get permissionNotificationsWhy =>
+      'Без этого не появятся ни напоминания, ни отсчёт, ни экран будильника.';
 
   @override
   String get permissionExact => 'Точные будильники';
 
   @override
   String get permissionExactWhy =>
-      'Чтобы напоминания приходили минута в минуту.';
+      'Без этого напоминания и будильники могут опаздывать.';
 
   @override
   String get permissionFullScreen => 'Будильники на весь экран';
@@ -858,19 +856,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get open => 'Открыть';
 
   @override
-  String get rescheduleNow => 'Запланировать всё заново';
+  String get rescheduleNow => 'Поставить всё заново';
 
   @override
   String rescheduled(int reminders, int alarms) {
-    return 'Запланировано: напоминаний $reminders, будильников $alarms';
+    return 'Поставлено напоминаний: $reminders, будильников: $alarms';
   }
 
   @override
-  String get diagnostics => 'Ближайшие по плану';
+  String get diagnostics => 'Ближайшие';
 
   @override
   String scheduledCount(int count) {
-    return 'Зарегистрировано в системе: $count';
+    return 'Поставлено на этом телефоне: $count';
   }
 
   @override
@@ -1000,10 +998,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneNotificationSettingsHint =>
-      'Включайте и выключайте отдельные виды уведомлений.';
+      'Телефон тоже может отключить звук или скрыть отдельные виды уведомлений.';
 
   @override
-  String get shownDetails => 'Показывать';
+  String get shownDetails => 'Что показывают виджеты';
 
   @override
   String get showHijriDate => 'Дата по хиджре';
@@ -1015,7 +1013,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showSunrise => 'Восход в списке';
 
   @override
-  String get showCountdown => 'Отсчёт';
+  String get showCountdown => 'Оставшееся время';
 
   @override
   String get showPrayerList => 'Время всех намазов';
@@ -1040,15 +1038,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get opacity => 'Непрозрачность фона';
 
   @override
-  String get askOnHome => 'Спрашивать на главной';
+  String get askOnHome => 'Спрашивать, держу ли я пост';
 
   @override
   String get askOnHomeHint =>
-      'Спрашивает каждый день вне вашего плана. В дни плана отсчёт до Магриба идёт без вопроса.';
+      'В дни вне вашего плана главная страница спрашивает. После «Да» идёт отсчёт до ифтара.';
 
   @override
   String get fastingRemindersHint =>
-      'Эти напоминания приходят в дни вашего плана. Об ифтаре — и в другие дни, когда вы ответили «Да». В тихие часы они тоже без звука.';
+      'Они приходят в дни вашего плана. Об ифтаре — и тогда, когда вы отметили на главной, что держите пост.';
 
   @override
   String get suhoorReminder => 'До конца сухура';
@@ -1093,7 +1091,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get remindersOff =>
-      'Напоминания о намазе выключены, поэтому эти тоже не придут.';
+      'Напоминания выключены в настройках уведомлений, поэтому эти не придут.';
 
   @override
   String get fastCompleted => 'Пост завершён';
@@ -1123,7 +1121,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get countdownMoves => 'Отсчёт переходит к следующему намазу';
 
   @override
-  String get nothingScheduled => 'Ничего не запланировано.';
+  String get nothingScheduled => 'Ничего не поставлено.';
 
   @override
   String get data => 'Ваши данные';
@@ -1145,14 +1143,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imported => 'Данные восстановлены';
 
   @override
-  String get importFailed => 'Этот файл не является копией Ascend.';
+  String get importFailed =>
+      'Этот файл нельзя восстановить. Выберите файл, созданный через «Создать копию». Если он из более новой версии Ascend, сначала обновите приложение.';
 
   @override
   String get resetSettings => 'Сбросить настройки';
 
   @override
   String get resetHint =>
-      'Возвращает исходные значения. Место, язык, будильники и закладки сохраняются.';
+      'Стирает план поста, поправки времени, напоминания и все остальные настройки. Место, язык, будильники и закладки остаются.';
 
   @override
   String get about => 'О приложении';
@@ -1201,7 +1200,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get start => 'Начать';
 
   @override
-  String get channelReminders => 'Напоминания о намазе';
+  String get channelReminders => 'Напоминания';
 
   @override
   String get channelSilent => 'Напоминания без звука';
@@ -1439,11 +1438,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alarmVolume => 'Громкость будильника';
 
   @override
-  String get adhanVolume => 'Громкость азана';
+  String get adhanVolume => 'Громкость ваших звуков';
 
   @override
-  String get volumeHint =>
-      'Доля от громкости телефона, которая тоже действует.';
+  String get volumeHint => '100 % — громкость будильника в телефоне.';
 
   @override
   String get listen => 'Прослушать';
@@ -1600,7 +1598,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get highLatitudeHint =>
-      'Может помочь другая настройка для высоких широт.';
+      'Может помочь другой вариант для коротких ночей.';
 
   @override
   String get openCalculation => 'Открыть метод расчёта';
@@ -1736,7 +1734,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Каждый аят засчитывается раз в день, если немного задержаться на нём. Это видите только вы.';
+      'Засчитываются аяты, прочитанные через «Продолжить чтение», каждый раз в день. Это видите только вы.';
 
   @override
   String versesToday(String count, String goal) {
@@ -1813,7 +1811,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get prayerTimes => 'Время намаза';
 
   @override
-  String get saveAthkar => 'Сохранить';
+  String get saveAthkar => 'Сохранить эти азкары';
 
   @override
   String get saved => 'Сохранённые';
@@ -2112,9 +2110,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Годы, когда в этом месяце нет такого дня, пропускаются.';
 
   @override
-  String get ok => 'ОК';
-
-  @override
   String get tryAgain => 'Повторить';
 
   @override
@@ -2160,7 +2155,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportFailed => 'Не удалось сохранить резервную копию.';
 
   @override
-  String get soundFailed => 'Не удалось добавить этот аудиофайл.';
+  String get soundFailed =>
+      'Не удалось добавить этот файл. Попробуйте другой аудиофайл.';
 
   @override
   String deleteSound(String name) {
@@ -2264,4 +2260,192 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsReset => 'Настройки сброшены';
+
+  @override
+  String get remindersOnHint => 'Для намазов, азкаров, поста и других времён.';
+
+  @override
+  String get remindersOffHint =>
+      'Напоминания не приходят. Будильники звонят, и отсчёт остаётся.';
+
+  @override
+  String offsetBefore(String offset) {
+    return 'за $offset';
+  }
+
+  @override
+  String offsetAfter(String offset) {
+    return 'спустя $offset';
+  }
+
+  @override
+  String get silentHint => 'Приходит без звука и вибрации.';
+
+  @override
+  String get soundHint =>
+      'Не звучит, пока телефон в беззвучном режиме или в режиме «Не беспокоить».';
+
+  @override
+  String get adhanHint =>
+      'Во время намаза звучит вся ваша запись. Остановить её можно в уведомлении.';
+
+  @override
+  String get addAdhanHint =>
+      'Чтобы слышать азан, добавьте свою запись в разделе «Звук».';
+
+  @override
+  String get ownSoundsHint =>
+      'Для азана и других добавленных вами звуков. 100 % — громкость звонка телефона.';
+
+  @override
+  String get timeLeftHint => 'Если выключено, видно только время намаза.';
+
+  @override
+  String get expandHint => 'Чтобы увидеть их, проведите по уведомлению вниз.';
+
+  @override
+  String get removeAfterHint =>
+      'Заблаговременные напоминания исчезают и тогда, когда наступает время.';
+
+  @override
+  String changeTo(String mode) {
+    return 'Сменить на: $mode';
+  }
+
+  @override
+  String get methodHint =>
+      'Больше всего влияет на фаджр и иша. Выберите тот, что принят в вашей мечети.';
+
+  @override
+  String get madhabHint =>
+      'Школы расходятся в том, когда начинается аср. По ханафитской — позже.';
+
+  @override
+  String get shortNightsHint =>
+      'Важно вдали от экватора, где летом может не темнеть полностью.';
+
+  @override
+  String get adjustmentsHint =>
+      'Для мечети, где время всегда на несколько минут раньше или позже. Напоминания и будильники тоже сдвигаются.';
+
+  @override
+  String get gpsHint => 'Ваше местоположение остаётся на этом телефоне.';
+
+  @override
+  String get travelOnHint =>
+      'Когда вы открываете Ascend в другом месте, времена меняются сами.';
+
+  @override
+  String get travelNeedsGps =>
+      'Работает после нажатия «Использовать моё местоположение».';
+
+  @override
+  String zoneOf(String city) {
+    return 'время: $city';
+  }
+
+  @override
+  String get coordinatesHint =>
+      'Для мест, которых нет в списке. Юг и запад — со знаком минус.';
+
+  @override
+  String get alarmDefaultsShared =>
+      'Громкость и тихое начало действуют для всех будильников.';
+
+  @override
+  String get volumeRampHint =>
+      'Будильник становится громче за это время, а не звучит сразу на полной громкости.';
+
+  @override
+  String get challengeHint =>
+      'В полусне это сделать труднее. Чтобы отложить, это не нужно.';
+
+  @override
+  String get anchorHint => 'Сдвигается вместе с этим временем изо дня в день.';
+
+  @override
+  String get labelHint => 'Показывается во время звонка.';
+
+  @override
+  String get noSnoozeHint => 'У будильника нет кнопки «Отложить».';
+
+  @override
+  String get snoozeLimitHint =>
+      'Если будильник 10 минут никто не выключает, он откладывается сам, пока не исчерпает это число.';
+
+  @override
+  String get hijriMonthsHint => 'Следует вашим настройкам календаря хиджры.';
+
+  @override
+  String get widgetLook => 'Оформление обоих виджетов';
+
+  @override
+  String opacityHint(String percent) {
+    return 'При $percent сквозь виджет видны обои.';
+  }
+
+  @override
+  String get morningEndsHint =>
+      'Главная страница предлагает утренние азкары с фаджра до этого времени.';
+
+  @override
+  String get eveningHint =>
+      'Главная страница предлагает вечерние азкары между этими временами.';
+
+  @override
+  String arrivesAfter(String prayer) {
+    return 'Приходит после: $prayer.';
+  }
+
+  @override
+  String get tapOpensAthkar => 'Нажатие открывает азкары.';
+
+  @override
+  String get athkarSoundHint =>
+      'Звук и вибрация — как у «Все намазы» в настройках уведомлений.';
+
+  @override
+  String get dailyResetOffHint =>
+      'Счёт сохраняется, пока вы не выберете «Начать заново». Счётчик зикра всё равно сбрасывается на фаджр.';
+
+  @override
+  String get counterSettings => 'Настройки счётчика';
+
+  @override
+  String get keepAwakeHint => 'Расходует больше заряда.';
+
+  @override
+  String get goToPageOrJuz => 'Перейти к странице или джузу';
+
+  @override
+  String get languageHint => 'Для приложения, уведомлений и виджетов.';
+
+  @override
+  String showsTime(String time) {
+    return 'Показывает $time.';
+  }
+
+  @override
+  String get firstWeekdayHint => 'Для календарей и списков дней.';
+
+  @override
+  String get thicknessHint => 'Для полос и колец в азкарах и Коране.';
+
+  @override
+  String get animationSpeedHint =>
+      'Чем больше, тем быстрее. Анимации нет, если на телефоне уменьшено движение.';
+
+  @override
+  String get calendarSystemHint => 'Они могут расходиться на день-два.';
+
+  @override
+  String get rescheduleHint =>
+      'Попробуйте, если что-то не пришло. Ваши настройки не изменятся.';
+
+  @override
+  String get nothingReplaced =>
+      'Ничего не изменено: не удалось сохранить возможность вернуть всё назад. Освободите место и попробуйте снова.';
+
+  @override
+  String get undoFailed => 'Не удалось отменить.';
 }

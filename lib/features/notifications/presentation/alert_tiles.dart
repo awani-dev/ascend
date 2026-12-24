@@ -42,6 +42,11 @@ class AlertTiles extends ConsumerWidget {
         delivery != ReminderDelivery.silent &&
         ref.watch(settingsProvider.select((s) => s.notifications.vibrateOnly));
     final onlyVibrates = overruled || delivery == ReminderDelivery.vibrate;
+    final custom = ref.watch(settingsProvider.select((s) => s.customSounds));
+    // The app has no recording of the adhan. Whoever chose it before this was
+    // asked for keeps it.
+    final offersAdhan =
+        hasAdhan && (custom.isNotEmpty || delivery == ReminderDelivery.adhan);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -54,20 +59,27 @@ class AlertTiles extends ConsumerWidget {
         else
           ChoiceTile<ReminderDelivery>(
             label: l10n.delivery,
+            hint: switch (delivery) {
+              ReminderDelivery.silent => l10n.silentHint,
+              ReminderDelivery.vibrate => null,
+              ReminderDelivery.standard => [
+                l10n.soundHint,
+                if (hasAdhan && !offersAdhan) l10n.addAdhanHint,
+              ].join(' '),
+              ReminderDelivery.adhan =>
+                custom.containsKey(soundId)
+                    ? l10n.adhanHint
+                    : l10n.adhanPlaceholderHint,
+            },
             value: delivery,
             options: {
               ReminderDelivery.silent: l10n.deliverySilent,
               if (canChoose || onlyVibrates)
                 ReminderDelivery.vibrate: l10n.deliveryVibrate,
               ReminderDelivery.standard: l10n.deliveryStandard,
-              if (hasAdhan) ReminderDelivery.adhan: l10n.deliveryAdhan,
+              if (offersAdhan) ReminderDelivery.adhan: l10n.deliveryAdhan,
             },
             onChanged: onDelivery,
-          ),
-        if (!overruled && delivery == ReminderDelivery.adhan)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(l10n.adhanPlaceholderHint),
           ),
         if (canChoose && delivery != ReminderDelivery.silent)
           ChoiceTile<ReminderVibration>(

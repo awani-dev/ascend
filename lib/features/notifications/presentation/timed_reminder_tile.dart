@@ -15,10 +15,12 @@ class TimedReminderTile extends ConsumerWidget {
     required this.max,
     required this.onChanged,
     this.min = const Minutes(0),
+    this.hint,
     super.key,
   });
 
   final String title;
+  final String? hint;
 
   /// Null while the reminder is off.
   final Minutes? value;
@@ -36,6 +38,7 @@ class TimedReminderTile extends ConsumerWidget {
       children: [
         SettingSwitch(
           title: title,
+          subtitle: hint,
           value: value != null,
           onChanged: (on) => onChanged(on ? initial : null),
         ),

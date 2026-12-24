@@ -27,6 +27,7 @@ class HijriSettingsView extends ConsumerWidget {
         Text(l10n.maghribRule),
         ChoiceTile<HijriSystem>(
           label: l10n.calendarSystem,
+          hint: l10n.calendarSystemHint,
           value: hijri.system,
           options: {
             HijriSystem.ummAlQura: l10n.ummAlQura,
@@ -36,6 +37,7 @@ class HijriSettingsView extends ConsumerWidget {
         ),
         StepperTile(
           label: l10n.dayAdjustment,
+          hint: l10n.dayAdjustmentHint,
           value: hijri.dayAdjustment,
           text: format.digits(
             '${hijri.dayAdjustment > 0 ? '+' : ''}${hijri.dayAdjustment}',
@@ -45,7 +47,6 @@ class HijriSettingsView extends ConsumerWidget {
           defaultValue: 0,
           onChanged: (v) => set(hijri.copyWith(dayAdjustment: v)),
         ),
-        Text(l10n.dayAdjustmentHint),
       ],
     );
   }

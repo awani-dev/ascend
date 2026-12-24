@@ -24,6 +24,7 @@ class QuranSettingsView extends ConsumerWidget {
         SettingsHeading(l10n.navQuran),
         SettingSwitch(
           title: l10n.keepAwake,
+          subtitle: l10n.keepAwakeHint,
           value: quran.keepAwake,
           onChanged: (v) => set(quran.copyWith(keepAwake: v)),
         ),
