@@ -5,7 +5,6 @@ library;
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/time.dart';
@@ -29,9 +28,14 @@ const _algiers = Place(
   source: LocationSource.city,
 );
 
+/// Shared with the script, which reads the results here. Some phones hide the
+/// messages of apps.
+const _folder = '/sdcard/Android/data/app.ascend.measure/files';
+
 Future<void> main() async {
   final sinceMain = Stopwatch()..start();
-  switch (PlatformDispatcher.instance.defaultRouteName) {
+  final mode = File('$_folder/mode.txt');
+  switch (mode.existsSync() ? mode.readAsStringSync().trim() : null) {
     case 'seed':
       WidgetsFlutterBinding.ensureInitialized();
       final services = await AppServices.create(await openErrorLog());
@@ -45,7 +49,8 @@ Future<void> main() async {
     case 'work':
       await _work();
       _done();
-    case '/?pages': // The app itself sees only the start page.
+    case 'pages':
+      WidgetsFlutterBinding.ensureInitialized();
       await app.main();
       await _pages();
       _done();
@@ -53,17 +58,27 @@ Future<void> main() async {
       WidgetsFlutterBinding.ensureInitialized();
       unawaited(
         WidgetsBinding.instance.waitUntilFirstFrameRasterized.then((_) {
-          _say('start', 'main to first frame ${_ms(sinceMain)} ms');
+          _say('main to first frame ${_ms(sinceMain)} ms');
           _done();
         }),
       );
       await app.main();
-      _say('start', 'main to runApp ${_ms(sinceMain)} ms');
+      _say('main to runApp ${_ms(sinceMain)} ms');
   }
 }
 
-void _say(String mode, String text) => debugPrint('MEASURE|$mode|$text');
-void _done() => debugPrint('MEASURE|done');
+final List<String> _lines = [];
+void _say(String text) => _lines.add(text);
+
+void _done() => unawaited(_write());
+
+Future<void> _write() async {
+  // Creates it too.
+  await getExternalStorageDirectory();
+  final partial = File('$_folder/partial.txt');
+  await partial.writeAsString(_lines.join('\n'), flush: true);
+  await partial.rename('$_folder/result.txt');
+}
 
 String _ms(Stopwatch watch) =>
     (watch.elapsedMicroseconds / 1000).toStringAsFixed(1);
@@ -73,7 +88,7 @@ Future<void> _steps() async {
   Future<void> step(String name, FutureOr<void> Function() run) async {
     final watch = Stopwatch()..start();
     await run();
-    _say('steps', '$name ${_ms(watch)} ms');
+    _say('$name ${_ms(watch)} ms');
   }
 
   await step('binding', WidgetsFlutterBinding.ensureInitialized);
@@ -133,9 +148,8 @@ Future<void> _work() async {
       held.add(math.max(longest, sinceTurn.elapsedMicroseconds) / 1000);
     }
     _say(
-      'work',
       '$name: takes ${_share(total, 0.5)} ms, '
-          'holds up drawing ${_share(held, 0.5)} ms',
+      'holds up drawing ${_share(held, 0.5)} ms',
     );
   }
 }
@@ -152,7 +166,7 @@ Future<void> _pages() async {
   Future<void> wait(int ms) => Future.delayed(Duration(milliseconds: ms));
 
   void report(String name) {
-    if (frames.isEmpty) return _say('pages', '$name: no frames');
+    if (frames.isEmpty) return _say('$name: no frames');
     double ms(Duration duration) => duration.inMicroseconds / 1000;
     final build = [for (final f in frames) ms(f.buildDuration)];
     final raster = [for (final f in frames) ms(f.rasterDuration)];
@@ -161,13 +175,12 @@ Future<void> _pages() async {
         if (ms(f.buildDuration) > limit || ms(f.rasterDuration) > limit) f,
     ].length;
     _say(
-      'pages',
       '$name: ${frames.length} frames, '
-          'build ${_share(build, 0.5)}/${_share(build, 0.9)}/'
-          '${_share(build, 1)}, '
-          'raster ${_share(raster, 0.5)}/${_share(raster, 0.9)}/'
-          '${_share(raster, 1)}, '
-          'over 8.3 ms ${over(8.3)}, over 16.7 ms ${over(16.7)}',
+      'build ${_share(build, 0.5)}/${_share(build, 0.9)}/'
+      '${_share(build, 1)}, '
+      'raster ${_share(raster, 0.5)}/${_share(raster, 0.9)}/'
+      '${_share(raster, 1)}, '
+      'over 8.3 ms ${over(8.3)}, over 16.7 ms ${over(16.7)}',
     );
     frames.clear();
   }
@@ -201,7 +214,7 @@ Future<void> _pages() async {
     await measure('$name, scrolling', _scroll);
   }
   final memory = ProcessInfo.currentRss / 1024 / 1024;
-  _say('pages', 'memory in use ${memory.toStringAsFixed(0)} MB');
+  _say('memory in use ${memory.toStringAsFixed(0)} MB');
 }
 
 List<Element> _elementsOf<T extends Widget>() {

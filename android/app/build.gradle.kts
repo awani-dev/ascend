@@ -33,10 +33,8 @@ android {
             // Debug keys, so `flutter run --release` works. The README explains how
             // to add a release key before publishing.
             signingConfig = signingConfigs.getByName("debug")
-        }
-        // Sits beside the real app, with data of its own. See tool/measure.
-        getByName("profile") {
-            applicationIdSuffix = ".measure"
+            // The copy that tool/measure installs beside the real app.
+            if (project.hasProperty("measure")) applicationIdSuffix = ".measure"
         }
     }
 }
