@@ -649,5 +649,6 @@
   "colorOlive": "橄榄色",
   "colorGray": "灰色",
   "searchLimited": "仅显示前 {count} 节经文。再加一个词可缩小范围。",
-  "fastDaysUndone": "单日更改已移除"
+  "fastDaysUndone": "单日更改已移除",
+  "settingsReset": "设置已恢复默认"
 }

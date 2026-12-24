@@ -657,5 +657,6 @@
   "colorOlive": "Olive",
   "colorGray": "Gris",
   "searchLimited": "Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser.",
-  "fastDaysUndone": "Les changements de jours isolés ont été retirés"
+  "fastDaysUndone": "Les changements de jours isolés ont été retirés",
+  "settingsReset": "Réglages réinitialisés"
 }

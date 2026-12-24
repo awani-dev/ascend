@@ -2255,4 +2255,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'أُزيلت تغييرات الأيام المفردة';
+
+  @override
+  String get settingsReset => 'عادت الإعدادات إلى الأصل';
 }

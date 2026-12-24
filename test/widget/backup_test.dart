@@ -28,7 +28,7 @@ extension on WidgetTester {
     }
   }
 
-  Future<void> tapOnData(TestApp app, String label) async {
+  Future<void> openData(TestApp app) async {
     view
       ..physicalSize = const Size(412, 915)
       ..devicePixelRatio = 1;
@@ -37,12 +37,23 @@ extension on WidgetTester {
     await settle();
     GoRouter.of(element(find.byType(NavigationBar))).go('/section/data');
     await settle();
-    await tap(find.text(label));
-    // Every action here ends with a message. A busy computer takes longer.
+  }
+
+  /// Taps something that ends with a message. A busy computer takes longer.
+  Future<void> tapAndWait(Finder target) async {
+    await tap(target);
     for (var i = 0; i < 20 && !any(find.byType(SnackBar)); i++) {
       await settle();
     }
     await settle();
+  }
+
+  Future<void> tapOnData(TestApp app, String label, {String? confirm}) async {
+    await openData(app);
+    if (confirm == null) return await tapAndWait(find.text(label));
+    await tap(find.text(label));
+    await settle();
+    await tapAndWait(find.widgetWithText(FilledButton, confirm));
   }
 
   Future<void> stop() async {
@@ -103,7 +114,7 @@ void main() {
       ),
     );
     other.files.file = old.files.file;
-    await tester.tapOnData(other, 'Restore a backup');
+    await tester.tapOnData(other, 'Restore a backup', confirm: 'Restore');
     expect(find.text('Backup restored'), findsOneWidget);
     final alarm = (await other.services.alarms.all()).single;
     expect((alarm.repeat as YearlyRepeat).days, {9, 10});
@@ -134,6 +145,88 @@ void main() {
     await tester.tapOnData(app, 'Restore a backup');
     expect(find.text('That file is not an Ascend backup.'), findsOneWidget);
     expect(app.store.value, same(before));
+    await tester.stop();
+  });
+
+  testWidgets('a restore says what the file holds, and can be undone', (
+    tester,
+  ) async {
+    final old = TestApp(now: now);
+    await tester.runAsync(
+      () => old.services.alarms.save(const Alarm(id: AlarmId('old'))),
+    );
+    await tester.tapOnData(old, 'Back up');
+    await tester.stop();
+
+    final app = TestApp(
+      now: now.add(const Duration(days: 30)),
+      settings: const AppSettings(onboarded: true, place: newYork),
+    );
+    app.files.file = old.files.file;
+    await tester.runAsync(
+      () => app.services.alarms.save(const Alarm(id: AlarmId('new'))),
+    );
+    final before = app.store.value.toJson();
+    Future<String> alarm() async =>
+        (await app.services.alarms.all()).single.id.value;
+
+    await tester.openData(app);
+    await tester.tap(find.text('Restore a backup'));
+    await tester.settle();
+    expect(find.textContaining('from Thursday, May 7, 2026'), findsOneWidget);
+    expect(find.textContaining('Alarms: 1 · Bookmarks: 0'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.settle();
+    expect(await alarm(), 'new');
+    expect(app.store.value.toJson(), before);
+
+    await tester.tap(find.text('Restore a backup'));
+    await tester.settle();
+    await tester.tapAndWait(find.text('Restore'));
+    expect(await alarm(), 'old');
+    expect(app.store.value.place, algiers);
+    await tester.tap(find.text('Undo'));
+    await tester.settle();
+    await tester.settle();
+    expect(await alarm(), 'new');
+    expect(app.store.value.toJson(), before);
+    expect(find.text('Undo restore or reset'), findsNothing);
+    await tester.stop();
+  });
+
+  testWidgets('a reset can be undone for a week', (tester) async {
+    const settings = AppSettings(
+      onboarded: true,
+      place: algiers,
+      fasting: FastingSettings(plan: FastingPlan(weekdays: {DateTime.monday})),
+      notifications: NotificationSettings(vibrateOnly: true),
+    );
+    final app = TestApp(now: now, settings: settings);
+    Future<void> reset() async {
+      await tester.tap(find.text('Reset settings'));
+      await tester.settle();
+      expect(find.textContaining('Your fasting plan'), findsOneWidget);
+      await tester.tapAndWait(
+        find.widgetWithText(FilledButton, 'Reset settings'),
+      );
+      expect(app.store.value.fasting.plan.weekdays, isEmpty);
+      expect(app.store.value.notifications.vibrateOnly, isFalse);
+      expect(app.store.value.place, algiers);
+    }
+
+    await tester.openData(app);
+    await reset();
+    await tester.tap(find.text('Undo restore or reset'));
+    await tester.settle();
+    await tester.tapAndWait(find.widgetWithText(FilledButton, 'Undo'));
+    expect(app.store.value.toJson(), settings.toJson());
+
+    await reset();
+    await tester.stop();
+    app.clock.now = now.add(const Duration(days: 8));
+    await tester.openData(app);
+    expect(find.text('Undo restore or reset'), findsNothing);
+    expect(await tester.runAsync(app.files.readBefore), isNull);
     await tester.stop();
   });
 }

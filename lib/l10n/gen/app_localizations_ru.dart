@@ -2261,4 +2261,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'Изменения отдельных дней удалены';
+
+  @override
+  String get settingsReset => 'Настройки сброшены';
 }

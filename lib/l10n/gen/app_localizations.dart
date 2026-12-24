@@ -4016,6 +4016,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changes to single days were removed'**
   String get fastDaysUndone;
+
+  /// No description provided for @settingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings are back to their defaults'**
+  String get settingsReset;
 }
 
 class _AppLocalizationsDelegate

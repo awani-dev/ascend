@@ -82,6 +82,33 @@ class UserFiles {
     return saved;
   }
 
+  File get _beforeReplacing =>
+      File(p.join(_directory.path, 'before-replacing.json'));
+
+  /// Keeps [json], a backup of what is about to be replaced. It stays in the
+  /// app's own storage.
+  Future<void> keepBefore(String json) =>
+      _beforeReplacing.writeAsString(json, flush: true);
+
+  /// What [keepBefore] kept, if it is still there.
+  Future<String?> readBefore() async {
+    try {
+      return _beforeReplacing.existsSync()
+          ? await _beforeReplacing.readAsString()
+          : null;
+    } on FileSystemException {
+      return null;
+    }
+  }
+
+  Future<void> forgetBefore() async {
+    try {
+      if (_beforeReplacing.existsSync()) await _beforeReplacing.delete();
+    } on FileSystemException {
+      // The next one takes its place.
+    }
+  }
+
   Future<bool> export(String json) async {
     final path = await FilePicker.saveFile(
       fileName: 'ascend-backup.json',

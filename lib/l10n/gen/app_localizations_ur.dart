@@ -2229,4 +2229,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'الگ دنوں کی تبدیلیاں ہٹا دی گئیں';
+
+  @override
+  String get settingsReset => 'ترتیبات ابتدائی حالت پر آ گئیں';
 }

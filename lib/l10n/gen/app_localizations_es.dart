@@ -2244,4 +2244,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'Se quitaron los cambios de días sueltos';
+
+  @override
+  String get settingsReset => 'Ajustes restablecidos';
 }

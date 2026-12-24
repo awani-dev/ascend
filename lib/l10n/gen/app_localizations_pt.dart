@@ -2241,4 +2241,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'As mudanças de dias avulsos foram removidas';
+
+  @override
+  String get settingsReset => 'Ajustes redefinidos';
 }

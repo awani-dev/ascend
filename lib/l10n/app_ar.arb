@@ -657,5 +657,6 @@
   "colorOlive": "زيتوني",
   "colorGray": "رمادي",
   "searchLimited": "تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث.",
-  "fastDaysUndone": "أُزيلت تغييرات الأيام المفردة"
+  "fastDaysUndone": "أُزيلت تغييرات الأيام المفردة",
+  "settingsReset": "عادت الإعدادات إلى الأصل"
 }

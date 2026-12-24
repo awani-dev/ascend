@@ -649,5 +649,6 @@
   "colorOlive": "Zeytin yeşili",
   "colorGray": "Gri",
   "searchLimited": "Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle.",
-  "fastDaysUndone": "Tek günlük değişiklikler kaldırıldı"
+  "fastDaysUndone": "Tek günlük değişiklikler kaldırıldı",
+  "settingsReset": "Ayarlar varsayılana döndü"
 }

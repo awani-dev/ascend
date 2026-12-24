@@ -649,5 +649,6 @@
   "colorOlive": "Oliva",
   "colorGray": "Cinza",
   "searchLimited": "Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar.",
-  "fastDaysUndone": "As mudanças de dias avulsos foram removidas"
+  "fastDaysUndone": "As mudanças de dias avulsos foram removidas",
+  "settingsReset": "Ajustes redefinidos"
 }

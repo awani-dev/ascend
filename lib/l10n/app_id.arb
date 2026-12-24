@@ -649,5 +649,6 @@
   "colorOlive": "Zaitun",
   "colorGray": "Abu-abu",
   "searchLimited": "Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.",
-  "fastDaysUndone": "Perubahan hari tertentu dihapus"
+  "fastDaysUndone": "Perubahan hari tertentu dihapus",
+  "settingsReset": "Setelan kembali ke bawaan"
 }

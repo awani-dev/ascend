@@ -2230,4 +2230,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'Tek günlük değişiklikler kaldırıldı';
+
+  @override
+  String get settingsReset => 'Ayarlar varsayılana döndü';
 }

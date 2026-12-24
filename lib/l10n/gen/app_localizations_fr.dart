@@ -2256,4 +2256,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get fastDaysUndone =>
       'Les changements de jours isolés ont été retirés';
+
+  @override
+  String get settingsReset => 'Réglages réinitialisés';
 }

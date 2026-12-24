@@ -710,5 +710,6 @@
   "colorGray": "Gray",
   "searchLimited": "Only the first {count} verses are shown. Add a word to find fewer.",
   "@searchLimited": {"placeholders": {"count": {"type": "String"}}},
-  "fastDaysUndone": "Changes to single days were removed"
+  "fastDaysUndone": "Changes to single days were removed",
+  "settingsReset": "Settings are back to their defaults"
 }

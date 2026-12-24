@@ -1,23 +1,45 @@
+import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 final backupProvider = Provider<BackupController>(BackupController.new);
 
+/// When the user last restored a backup or reset the settings, while that can
+/// still be undone.
+final replacedAtProvider = FutureProvider.autoDispose<DateTime?>((ref) async {
+  final services = ref.watch(servicesProvider);
+  final before = await services.files.readBefore();
+  if (before == null) return null;
+  final at = UserBackup.summaryOf(before)?.savedAt;
+  final isRecent =
+      at != null &&
+      services.clock.nowUtc().difference(at) < BackupController.undoTime;
+  if (isRecent) return at;
+  // It holds the user's place, so it does not stay longer than it is of use.
+  await services.files.forgetBefore();
+  return null;
+});
+
 /// Writes everything the user made into a file, and brings it back.
 class BackupController {
   const new(this._ref);
 
   final Ref _ref;
+
+  /// How long a restore or a reset can be undone.
+  static const undoTime = Duration(days: 7);
 
   /// Saves a backup where the user wants it. Returns the names of the sounds
   /// that were too large for it, or null if the user chose no place.
@@ -27,16 +49,68 @@ class BackupController {
     final read = await services.files.readSounds(settings.customSounds.keys);
     final icon = await services.device.appIcon();
     final saved = await services.files.export(
-      services.backup.write(settings, sounds: read.sounds, appIcon: icon?.name),
+      services.backup.write(
+        settings,
+        sounds: read.sounds,
+        appIcon: icon?.name,
+        savedAt: services.clock.nowUtc(),
+      ),
     );
     return saved
         ? [for (final id in read.tooLarge) settings.customSounds[id]]
         : null;
   }
 
-  /// Brings back the backup in [text]. Returns false, with nothing changed, if
-  /// it is not one.
+  /// Brings back the backup in [text] and keeps what it replaces for [undo].
+  /// Returns false, with nothing changed, if it is not a backup.
   Future<bool> restore(String text) async {
+    if (UserBackup.summaryOf(text) == null) return false;
+    await _keepBefore();
+    return await _apply(text);
+  }
+
+  /// Puts the settings back to their defaults, apart from the place, the
+  /// language and the sounds, and keeps the old ones for [undo].
+  Future<void> reset() async {
+    await _keepBefore();
+    await _ref
+        .read(settingsProvider.notifier)
+        .change(
+          (s) => AppSettings(
+            onboarded: true,
+            place: s.place,
+            display: DisplaySettings(language: s.display.language),
+            calculation: CalculationSettings.suggestedFor(s.place?.countryCode),
+            customSounds: s.customSounds,
+          ),
+        );
+  }
+
+  /// Takes back the last [restore] or [reset].
+  Future<bool> undo() async {
+    final files = _ref.read(servicesProvider).files;
+    final before = await files.readBefore();
+    if (before == null || !await _apply(before)) return false;
+    await files.forgetBefore();
+    _ref.invalidate(replacedAtProvider);
+    return true;
+  }
+
+  /// Without the sounds, because no sound is ever deleted by a restore.
+  Future<void> _keepBefore() async {
+    final services = _ref.read(servicesProvider);
+    final icon = await services.device.appIcon();
+    await services.files.keepBefore(
+      services.backup.write(
+        _ref.read(settingsProvider),
+        appIcon: icon?.name,
+        savedAt: services.clock.nowUtc(),
+      ),
+    );
+    _ref.invalidate(replacedAtProvider);
+  }
+
+  Future<bool> _apply(String text) async {
     final services = _ref.read(servicesProvider);
     final restored = services.backup.restore(text);
     if (restored == null) return false;

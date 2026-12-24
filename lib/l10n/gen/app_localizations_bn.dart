@@ -2218,4 +2218,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে';
+
+  @override
+  String get settingsReset => 'সেটিংস শুরুর অবস্থায় ফিরেছে';
 }

@@ -18,6 +18,23 @@ typedef RestoredBackup = ({
   String? appIcon,
 });
 
+/// What a backup holds, to tell the user before it replaces anything.
+typedef BackupSummary = ({
+  /// Null in files that do not know it.
+  DateTime? savedAt,
+
+  /// How many there are, or null in files from before backups had them.
+  ({int alarms, int bookmarks, int readings})? counts,
+});
+
+typedef _BackupFile = ({
+  RestoredBackup rest,
+
+  /// Rows by table, or null when the file has settings only.
+  Map<String, Object?>? data,
+  DateTime? savedAt,
+});
+
 /// Everything the user set or entered, as one readable file.
 final class UserBackup {
   const new(this._db);
@@ -41,9 +58,11 @@ final class UserBackup {
     AppSettings settings, {
     Map<String, Uint8List> sounds = const {},
     String? appIcon,
+    DateTime? savedAt,
   }) => const JsonEncoder.withIndent(' ').convert({
     'app': 'ascend',
     'version': _version,
+    'saved': savedAt?.toUtc().toIso8601String(),
     'settings': settings.toJson(),
     'appIcon': appIcon,
     'data': {
@@ -66,6 +85,31 @@ final class UserBackup {
   /// not a backup, and then nothing has changed. Files from before backups
   /// had settings only, and they leave the rest alone.
   RestoredBackup? restore(String text) {
+    final file = _read(text);
+    if (file == null) return null;
+    if (file.data case final data? when !_replace(data)) return null;
+    return file.rest;
+  }
+
+  /// What [text] holds, or null when [restore] would not take it.
+  static BackupSummary? summaryOf(String text) {
+    final file = _read(text);
+    if (file == null) return null;
+    int rows(Object? table) => (table! as List<Object?>).length;
+    return (
+      savedAt: file.savedAt,
+      counts: switch (file.data) {
+        final data? => (
+          alarms: rows(data['alarm']),
+          bookmarks: rows(data['bookmark']),
+          readings: rows(data['quran_reading']),
+        ),
+        null => null,
+      },
+    );
+  }
+
+  static _BackupFile? _read(String text) {
     final Object? file;
     try {
       file = jsonDecode(text);
@@ -81,21 +125,33 @@ final class UserBackup {
       final parsed = AppSettings.tryParse(settings).valueOrNull;
       final rows = version == 1 ? _withReadings(data) : data;
       final sounds = _sounds(file['sounds']);
-      return parsed != null && rows != null && sounds != null && _replace(rows)
-          ? (
-              settings: parsed,
-              sounds: sounds,
-              appIcon: switch (file['appIcon']) {
-                final String name => name,
-                _ => null,
-              },
-            )
-          : null;
+      if (parsed == null || rows == null || sounds == null || !_isValid(rows)) {
+        return null;
+      }
+      return (
+        rest: (
+          settings: parsed,
+          sounds: sounds,
+          appIcon: switch (file['appIcon']) {
+            final String name => name,
+            _ => null,
+          },
+        ),
+        data: rows,
+        savedAt: switch (file['saved']) {
+          final String date => DateTime.tryParse(date),
+          _ => null,
+        },
+      );
     }
     final settings = AppSettings.tryParse(file).valueOrNull;
     return settings == null
         ? null
-        : (settings: settings, sounds: const {}, appIcon: null);
+        : (
+            rest: (settings: settings, sounds: const {}, appIcon: null),
+            data: null,
+            savedAt: null,
+          );
   }
 
   /// Null when they are damaged. Files of earlier versions have none.
@@ -158,7 +214,6 @@ final class UserBackup {
   }
 
   bool _replace(Map<String, Object?> data) {
-    if (!_isValid(data)) return false;
     _db.execute('BEGIN IMMEDIATE');
     try {
       for (final MapEntry(key: table, value: columns) in _tables.entries) {

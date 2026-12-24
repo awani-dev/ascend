@@ -2249,4 +2249,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'Änderungen einzelner Tage wurden entfernt';
+
+  @override
+  String get settingsReset => 'Einstellungen sind wieder auf Standard';
 }

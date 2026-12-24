@@ -649,5 +649,6 @@
   "colorOlive": "Oliv",
   "colorGray": "Grau",
   "searchLimited": "Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer.",
-  "fastDaysUndone": "Änderungen einzelner Tage wurden entfernt"
+  "fastDaysUndone": "Änderungen einzelner Tage wurden entfernt",
+  "settingsReset": "Einstellungen sind wieder auf Standard"
 }

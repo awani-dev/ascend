@@ -2150,4 +2150,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fastDaysUndone => '单日更改已移除';
+
+  @override
+  String get settingsReset => '设置已恢复默认';
 }

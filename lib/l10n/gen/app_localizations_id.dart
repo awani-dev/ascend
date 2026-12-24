@@ -2230,4 +2230,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fastDaysUndone => 'Perubahan hari tertentu dihapus';
+
+  @override
+  String get settingsReset => 'Setelan kembali ke bawaan';
 }
