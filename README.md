@@ -200,7 +200,7 @@ On both platforms:
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
 - [ ] On home, scroll to the times. Each has its bell, the arrows show other days, and after Isha it shows tomorrow.
 - [ ] On home, tap Dhikr counter, and the athkar beside it. The athkar appear and leave at the times chosen in their settings.
-- [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. On the arc, a red ring surrounds the sun meanwhile.
+- [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. The sun glows red meanwhile.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] At night, drag the sun along its path under the horizon. The names stay easy to read, and letting go returns to now.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.

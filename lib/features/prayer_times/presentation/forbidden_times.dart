@@ -2,7 +2,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,12 +73,7 @@ class ForbiddenTimes extends ConsumerWidget {
     String time(DateTime at) => format.time(at, zone);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    Widget row(
-      String name,
-      String time, {
-      bool isNow = false,
-      bool isOnArc = false,
-    }) {
+    Widget row(String name, String time, {bool isNow = false}) {
       final style = theme.textTheme.bodyLarge?.copyWith(
         color: isNow ? theme.colorScheme.primary : null,
         fontWeight: isNow ? FontWeight.w600 : null,
@@ -91,14 +85,7 @@ class ForbiddenTimes extends ConsumerWidget {
             alignment: WrapAlignment.spaceBetween,
             spacing: 12,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 10,
-                children: [
-                  if (isOnArc) const _Band(),
-                  Flexible(child: Text(name, style: style)),
-                ],
-              ),
+              Text(name, style: style),
               Text(time, style: style?.copyWith(fontFeatures: tabularFigures)),
             ],
           ),
@@ -139,7 +126,6 @@ class ForbiddenTimes extends ConsumerWidget {
                 },
                 '${time(window.start)} – ${time(window.end)}',
                 isNow: window == now,
-                isOnArc: true,
               ),
             ],
             Text(
@@ -158,25 +144,4 @@ class ForbiddenTimes extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// The band that marks a forbidden time on the way of the sun.
-class _Band extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 22,
-    height: 10,
-    decoration: BoxDecoration(
-      color: SkyPainter.forbiddenBand,
-      border: Border.all(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? Colors.white
-            : Theme.of(context).colorScheme.outline,
-        width: 1.5,
-      ),
-      borderRadius: BorderRadius.circular(5),
-    ),
-  );
 }

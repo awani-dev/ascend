@@ -42,7 +42,7 @@ class NextPrayerPanel extends ConsumerWidget {
     final shown = preview == null
         ? next
         : const GetNextPrayer()(schedule, preview).valueOrNull?.current ?? next;
-    // Says what a band on the way of the sun means, while the sun is on it.
+    // Says why the sun is red when it is dragged to a forbidden time.
     final forbidden = preview == null
         ? null
         : schedule

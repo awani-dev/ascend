@@ -231,7 +231,16 @@ class SkyPainter extends CustomPainter {
       _drawWay(canvas, path, now, [
         for (final mark in span.marks) fraction(mark.at),
       ], isDay ? light : nightSun);
-      _drawSun(canvas, body, light, warmth, seconds, isNight: isNight);
+      _drawSun(
+        canvas,
+        size,
+        body,
+        light,
+        warmth,
+        seconds,
+        red: _redness(span, at),
+        isNight: isNight,
+      );
     }
 
     if (isDay) drawWay();
@@ -244,19 +253,6 @@ class SkyPainter extends CustomPainter {
       scrolled,
     );
     if (isNight) drawWay();
-    if (span != null) {
-      _drawForbidden(
-        canvas,
-        path,
-        body,
-        now,
-        [for (final mark in span.marks) fraction(mark.at)],
-        [
-          for (final time in span.forbidden)
-            (from: fraction(time.start), to: fraction(time.end)),
-        ],
-      );
-    }
     canvas.restore();
   }
 
@@ -266,8 +262,8 @@ class SkyPainter extends CustomPainter {
   /// The land where it is cut open.
   static const _ground = Color(0xFF0B0F1F);
 
-  /// The times when prayer is forbidden, here and in their list.
-  static const forbiddenBand = Color(0xFFD32F2F);
+  /// The sun while prayer is forbidden.
+  static const forbiddenSun = Color(0xFFFF0A0A);
 
   static const _gapRadius = 26.0;
 
@@ -330,72 +326,30 @@ class SkyPainter extends CustomPainter {
     }
   }
 
-  /// Bands where prayer is forbidden, in front of the land that hides the ends
-  /// of the way. While the sun covers one, a ring around the sun stands for it.
-  void _drawForbidden(
-    Canvas canvas,
-    SkyPath path,
-    Offset body,
-    double now,
-    List<double> marks,
-    List<({double from, double to})> times,
-  ) {
-    if (times.isEmpty) return;
-    // The outline keeps it clear on every sky, in any colour vision.
-    void draw(Path line, {double scale = 1}) {
-      for (final (color, width) in [
-        (Colors.white, 9.0),
-        (forbiddenBand, 5.5),
-      ]) {
-        canvas.drawPath(
-          line,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeCap = StrokeCap.round
-            ..strokeWidth = width * scale
-            ..color = color,
-        );
-      }
-    }
-
-    if (times.any((time) => time.from <= now && now < time.to)) {
-      draw(
-        Path()..addOval(Rect.fromCircle(center: body, radius: 24)),
-        scale: 0.7,
+  /// Grows from 0 to 1 in the first minute of a forbidden time, and falls back
+  /// in the last one.
+  static double _redness(SkySpan span, DateTime at) {
+    for (final (:start, :end) in span.forbidden) {
+      final inside = math.min(
+        at.difference(start).inMilliseconds,
+        end.difference(at).inMilliseconds,
       );
+      if (inside > 0) return _smooth(0, 60000, inside.toDouble());
     }
-    final length = math.pi * (path.radiusX + path.radiusY) / 2;
-    // The shortest band that is still easy to see, about twenty minutes, and
-    // the room of a prayer's dot.
-    final shortest = 14 / length;
-    final dot = 11 / length;
-    canvas
-      ..save()
-      ..clipPath(
-        Path()
-          ..fillType = PathFillType.evenOdd
-          ..addRect(Offset.zero & path.size)
-          ..addOval(Rect.fromCircle(center: body, radius: 21)),
-      );
-    for (var (:from, :to) in times) {
-      if (from <= now && now < to) continue;
-      if (marks.any((mark) => (mark - to).abs() < dot)) to -= dot;
-      if (to - from < shortest) {
-        from == 0 ? to = shortest : from = to - shortest;
-      }
-      draw(path.between(from, to));
-    }
-    canvas.restore();
+    return 0;
   }
 
   /// White-hot in the middle. Near the horizon it grows, reddens and flattens,
-  /// as the thick air there does to it.
+  /// as the thick air there does to it. It glows [red] while prayer is
+  /// forbidden.
   void _drawSun(
     Canvas canvas,
+    Size size,
     Offset center,
     Color light,
     double warmth,
     double seconds, {
+    required double red,
     required bool isNight,
   }) {
     if (isNight) {
@@ -411,8 +365,12 @@ class SkyPainter extends CustomPainter {
     final breath =
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
     final radius = 13 + 6 * warmth;
-    final bloom = radius * (3.1 + 0.22 * breath);
+    final bloom = radius * (3.1 + 0.22 * breath) + 13 * red;
+    final glow = Color.lerp(light, forbiddenSun, red)!;
     canvas
+      ..save()
+      // The land covers no more than this.
+      ..clipRect(Rect.fromLTRB(0, 0, size.width, size.height - 1))
       ..drawCircle(
         center,
         bloom,
@@ -421,13 +379,14 @@ class SkyPainter extends CustomPainter {
             center,
             bloom,
             [
-              light.withValues(alpha: 0.85),
-              light.withValues(alpha: 0.3),
-              light.withValues(alpha: 0),
+              glow.withValues(alpha: 0.85 + 0.15 * red),
+              glow.withValues(alpha: 0.3 + 0.35 * red),
+              glow.withValues(alpha: 0),
             ],
             const [0.25, 0.48, 1],
           ),
       )
+      ..restore()
       ..save()
       ..translate(center.dx, center.dy)
       ..scale(1, 1 - 0.09 * warmth)
@@ -439,9 +398,21 @@ class SkyPainter extends CustomPainter {
             Offset.zero,
             radius,
             [
-              Color.lerp(Colors.white, const Color(0xFFFFF1D6), warmth)!,
-              Color.lerp(Colors.white, light, 0.35 + 0.3 * warmth)!,
-              Color.lerp(light, Colors.white, 0.12)!,
+              for (final (color, inRed) in [
+                (
+                  Color.lerp(Colors.white, const Color(0xFFFFF1D6), warmth),
+                  const Color(0xFFFFF0EA),
+                ),
+                (
+                  Color.lerp(Colors.white, light, 0.35 + 0.3 * warmth),
+                  const Color(0xFFFF6A58),
+                ),
+                (
+                  Color.lerp(light, Colors.white, 0.12),
+                  const Color(0xFFFF5344),
+                ),
+              ])
+                Color.lerp(color, inRed, red)!,
             ],
             const [0, 0.6, 1],
           ),
