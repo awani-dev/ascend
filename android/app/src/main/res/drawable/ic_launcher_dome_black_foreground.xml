@@ -11,12 +11,10 @@
         <path
             android:fillColor="#FFFFFF"
             android:fillType="evenOdd"
-            android:pathData="M 376 668 C 262 612 232 500 322 416 C 394 350 486 316 512 208 C 538 316 630 350 702 416 C 792 500 762 612 648 668 Z" />
+            android:pathData="M 284 646 C 260.2 646 242 622.2 242 560 C 242 430 336 320 512 250 C 688 320 782 430 782 560 C 782 622.2 763.8 646 740 646 Z" />
         <path
-            android:pathData="M 372 768 L 652 768"
-            android:strokeColor="#FFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="84" />
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M 264 692 L 760 692 C 772.2 692 782 701.8 782 714 L 782 744 C 782 756.2 772.2 766 760 766 L 264 766 C 251.8 766 242 756.2 242 744 L 242 714 C 242 701.8 251.8 692 264 692 Z" />
     </group>
 </vector>
