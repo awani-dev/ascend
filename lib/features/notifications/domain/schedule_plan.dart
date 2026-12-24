@@ -407,7 +407,6 @@ final class BuildSchedulePlan {
             // Topped up on every re-plan.
             for (final at in ComputeAlarmTrigger(
               hijriOf,
-              isFasted: fastingDays.isFasted,
             ).upcoming(alarm: alarm, schedule: schedule, now: now))
               (alarm: alarm, at: at),
       ]..sort((a, b) => a.at.compareTo(b.at)),

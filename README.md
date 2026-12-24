@@ -208,7 +208,7 @@ On both platforms:
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
-- [ ] Make an alarm for fasting days and one for Ramadan. Each says when it rings next, and the first follows the fasting plan.
+- [ ] Make a yearly alarm for a Hijri date. It says when it rings next, and the date matches the calendar page.
 - [ ] Back up with a sound of your own and another app icon, install Ascend on a second phone and restore. The sound plays, the icon changes once the app is out of sight, and the alarms are registered.
 - [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
 - [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.

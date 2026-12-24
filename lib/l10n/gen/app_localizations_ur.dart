@@ -2063,27 +2063,19 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ نفل نمازوں کے بارے میں ہے۔ اکثر علماء کے نزدیک رہ جانے والی فرض نماز تب بھی پڑھی جاتی ہے۔ سبب والی نمازوں میں، جیسے تحیۃ المسجد، ان کا اختلاف ہے۔ طلوع، زوال اور غروب کے منٹ اندازاً ہیں۔';
 
   @override
-  String get occasion => 'موقع';
-
-  @override
-  String get occasionAlways => 'ہمیشہ';
-
-  @override
-  String get occasionFasting => 'روزے کے دن';
-
-  @override
-  String get occasionFastingHint =>
-      'آپ کے روزوں کے منصوبے کے دنوں میں، اور جس دن آپ ہوم اسکرین پر ہاں کہیں، بجتا ہے۔ نہیں کہنے پر نہیں بجتا۔';
-
-  @override
-  String get occasionNightHint =>
-      'رات اپنے بعد والے دن کی ہوتی ہے، اس لیے عشاء یا سحری کا الارم پہلے دن سے پہلے کی رات بھی بجتا ہے۔';
-
-  @override
-  String get waitsForFast => 'آپ کے اگلے روزے کا انتظار';
-
-  @override
   String exportedWithout(String names) {
     return 'بیک اپ محفوظ ہو گیا۔ بہت بڑی ہونے کی وجہ سے شامل نہیں: $names';
   }
+
+  @override
+  String get month => 'مہینہ';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'جن سالوں میں اس مہینے میں یہ دن نہ ہو وہ چھوڑ دیے جاتے ہیں۔';
 }

@@ -108,6 +108,10 @@ final class Formatter {
   String month(CivilDate date) =>
       digits(DateFormat.yMMMM(_locale).format(date.asUtcMidnight));
 
+  /// The name of a Gregorian month by itself.
+  String monthName(int month) =>
+      DateFormat.LLLL(_locale).format(CivilDate(2024, month, 1).asUtcMidnight);
+
   /// Two or three letter weekday name. 1 = Monday.
   String weekdayShort(int weekday) =>
       DateFormat.E(_locale).format(CivilDate(2024, 1, weekday).asUtcMidnight);
@@ -198,25 +202,25 @@ final class Formatter {
         numbers(days),
       ),
       MonthlyRepeat(:final days) => l10n.hijriMonthlyOn(numbers(days)),
+      YearlyRepeat(:final month, :final days, :final isHijri) => [
+        l10n.repeatYearly,
+        if (isHijri)
+          l10n.hijriDays(numbers(days), hijriMonth(month))
+        else
+          digits(
+            [
+              for (final day in days.toList()..sort())
+                // A leap year has every day.
+                DateFormat.MMMd(_locale)
+                    .format(CivilDate(2024, month, day).asUtcMidnight),
+            ].join(listSeparator),
+          ),
+      ].join(' · '),
       DatesRepeat(:final dates) =>
         dates.length <= 2
             ? (dates.toList()..sort()).map(shortDate).join(' · ')
             : digits(l10n.datesChosen(dates.length)),
     };
-  }
-
-  String occasion(AlarmOccasion occasion) => switch (occasion) {
-    AlarmOccasion.always => l10n.occasionAlways,
-    AlarmOccasion.fasting => l10n.occasionFasting,
-    AlarmOccasion.ramadan => hijriMonth(9),
-  };
-
-  /// `Ramadan`, or `Mon · Thu · Ramadan`. Every day needs no mention there.
-  String alarmDays(PrayerAlarm alarm) {
-    final days = repeat(alarm.repeat);
-    if (alarm.occasion == AlarmOccasion.always) return days;
-    final name = occasion(alarm.occasion);
-    return days == l10n.everyDay ? name : '$days · $name';
   }
 
   /// Some scripts have a comma of their own.

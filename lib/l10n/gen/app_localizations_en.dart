@@ -2071,27 +2071,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.';
 
   @override
-  String get occasion => 'Occasion';
-
-  @override
-  String get occasionAlways => 'Always';
-
-  @override
-  String get occasionFasting => 'Fasting days';
-
-  @override
-  String get occasionFastingHint =>
-      'Rings on the days of your fasting plan, and on a day when you answer yes on the home screen. Not when you answer no.';
-
-  @override
-  String get occasionNightHint =>
-      'The night belongs to the day after it, so an alarm for Isha or suhoor also rings the evening or night before the first day.';
-
-  @override
-  String get waitsForFast => 'Waits for your next day of fasting';
-
-  @override
   String exportedWithout(String names) {
     return 'Backup saved. Too large to include: $names';
   }
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'Years when this month has no such day are skipped.';
 }

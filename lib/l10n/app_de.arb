@@ -602,11 +602,8 @@
   "forbiddenTimes": "Verbotene Gebetszeiten",
   "noVoluntaryUntil": "Keine freiwilligen Gebete bis {time}",
   "forbiddenTimesHint": "Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig. Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen.",
-  "occasion": "Anlass",
-  "occasionAlways": "Immer",
-  "occasionFasting": "Fastentage",
-  "occasionFastingHint": "Klingelt an den Tagen deines Fastenplans und an Tagen, an denen du auf der Startseite Ja antwortest. Nicht bei Nein.",
-  "occasionNightHint": "Die Nacht gehört zum Tag danach. Ein Wecker für Ischa oder Suhur klingelt also auch am Abend oder in der Nacht vor dem ersten Tag.",
-  "waitsForFast": "Wartet auf deinen nächsten Fastentag",
-  "exportedWithout": "Sicherung gespeichert. Zu groß und nicht dabei: {names}"
+  "exportedWithout": "Sicherung gespeichert. Zu groß und nicht dabei: {names}",
+  "month": "Monat",
+  "hijriDays": "{days} {month}",
+  "yearDayHint": "Jahre, in denen dieser Monat den Tag nicht hat, werden übersprungen."
 }

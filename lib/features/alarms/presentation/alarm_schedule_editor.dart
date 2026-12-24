@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -8,7 +6,6 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/settings/presentation/setting_widgets.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the alarm is measured from, and by how much.
@@ -101,7 +98,7 @@ class AlarmTimeEditor extends ConsumerWidget {
   }
 }
 
-enum _Kind { once, weekly, interval, monthly, dates }
+enum _Kind { once, weekly, interval, monthly, yearly, dates }
 
 /// The days on which the alarm rings.
 class AlarmRepeatEditor extends ConsumerWidget {
@@ -134,6 +131,7 @@ class AlarmRepeatEditor extends ConsumerWidget {
       WeeklyRepeat() => _Kind.weekly,
       IntervalRepeat() => _Kind.interval,
       MonthlyRepeat() => _Kind.monthly,
+      YearlyRepeat() => _Kind.yearly,
       DatesRepeat() => _Kind.dates,
     };
     return Column(
@@ -150,6 +148,7 @@ class AlarmRepeatEditor extends ConsumerWidget {
               (_Kind.weekly, l10n.repeatWeekly),
               (_Kind.interval, l10n.repeatInterval),
               (_Kind.monthly, l10n.repeatMonthly),
+              (_Kind.yearly, l10n.repeatYearly),
               (_Kind.dates, l10n.repeatDates),
             ])
               ChoiceChip(
@@ -162,6 +161,7 @@ class AlarmRepeatEditor extends ConsumerWidget {
                     _Kind.weekly => const WeeklyRepeat(WeeklyRepeat.allDays),
                     _Kind.interval => IntervalRepeat(2, today),
                     _Kind.monthly => MonthlyRepeat({today.day}, isHijri: false),
+                    _Kind.yearly => _yearlyFrom(ref, isHijri: true),
                     _Kind.dates => DatesRepeat({today.addDays(1)}),
                   });
                 },
@@ -191,6 +191,10 @@ class AlarmRepeatEditor extends ConsumerWidget {
                 repeat: monthly,
                 onChanged: _set,
               ),
+              final YearlyRepeat yearly => _Yearly(
+                repeat: yearly,
+                onChanged: _set,
+              ),
               final DatesRepeat dates => _Dates(
                 repeat: dates,
                 today: today,
@@ -199,60 +203,6 @@ class AlarmRepeatEditor extends ConsumerWidget {
             },
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// Limits the alarm to the user's days of fasting, or to Ramadan.
-class AlarmOccasionEditor extends ConsumerWidget {
-  const new({required this.alarm, required this.onChanged, super.key});
-
-  final PrayerAlarm alarm;
-  final ValueChanged<PrayerAlarm> onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final format = ref.formatter(context);
-    final theme = Theme.of(context);
-    Widget hint(String text) => Text(
-      text,
-      style: theme.textTheme.bodyMedium?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l10n.occasion, style: theme.textTheme.labelLarge),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final option in AlarmOccasion.values)
-              ChoiceChip(
-                label: Text(format.occasion(option)),
-                selected: alarm.occasion == option,
-                onSelected: (_) => onChanged(alarm.copyWith(occasion: option)),
-              ),
-          ],
-        ),
-        if (alarm.occasion != AlarmOccasion.always) ...[
-          const SizedBox(height: 8),
-          if (alarm.occasion == AlarmOccasion.fasting) ...[
-            hint(l10n.occasionFastingHint),
-            const SizedBox(height: 4),
-          ],
-          hint(l10n.occasionNightHint),
-          if (alarm.occasion == AlarmOccasion.fasting)
-            TextButton.icon(
-              onPressed: () => unawaited(context.push('/fasting')),
-              icon: const Icon(Icons.edit_calendar_outlined),
-              label: Text(l10n.fastingDays),
-            ),
-        ],
       ],
     );
   }
@@ -406,7 +356,6 @@ class _Monthly extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = ref.formatter(context);
     // Hijri months have at most 30 days.
     final length = repeat.isHijri ? 30 : 31;
     return Column(
@@ -423,28 +372,110 @@ class _Monthly extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          children: [
-            for (var day = 1; day <= length; day++)
-              FilterChip(
-                label: Text(format.digits(day)),
-                showCheckmark: false,
-                selected: repeat.days.contains(day),
-                onSelected: (on) => onChanged(
-                  MonthlyRepeat(
-                    on ? {...repeat.days, day} : repeat.days.difference({day}),
-                    isHijri: repeat.isHijri,
-                  ),
-                ),
-              ),
-          ],
+        _DayChips(
+          days: repeat.days,
+          length: length,
+          onChanged: (days) =>
+              onChanged(MonthlyRepeat(days, isHijri: repeat.isHijri)),
         ),
         if (repeat.days.any((day) => day > 28)) ...[
           const SizedBox(height: 8),
           Text(l10n.monthDayHint),
         ],
+      ],
+    );
+  }
+}
+
+/// Today, every year.
+YearlyRepeat _yearlyFrom(WidgetRef ref, {required bool isHijri}) {
+  final today = ref.read(todayProvider);
+  final hijri = isHijri ? ref.read(hijriOfDayProvider(today)) : null;
+  return hijri == null
+      ? YearlyRepeat(today.month, {today.day}, isHijri: false)
+      : YearlyRepeat(hijri.month, {hijri.day}, isHijri: true);
+}
+
+class _Yearly extends ConsumerWidget {
+  const new({required this.repeat, required this.onChanged});
+
+  final YearlyRepeat repeat;
+  final ValueChanged<AlarmRepeat> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final YearlyRepeat(:month, :days, :isHijri) = repeat;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SettingSwitch(
+          title: l10n.hijriMonths,
+          value: isHijri,
+          // The same numbers would be another day, so it begins anew.
+          onChanged: (on) => onChanged(_yearlyFrom(ref, isHijri: on)),
+        ),
+        ChoiceTile<int>(
+          label: l10n.month,
+          value: month,
+          options: {
+            for (var m = 1; m <= 12; m++)
+              m: isHijri ? format.hijriMonth(m) : format.monthName(m),
+          },
+          onChanged: (month) {
+            final length = YearlyRepeat.longest(month, isHijri: isHijri);
+            onChanged(
+              YearlyRepeat(month, {
+                for (final day in days)
+                  if (day <= length) day,
+              }, isHijri: isHijri),
+            );
+          },
+        ),
+        const SizedBox(height: 4),
+        _DayChips(
+          days: days,
+          length: YearlyRepeat.longest(month, isHijri: isHijri),
+          onChanged: (days) =>
+              onChanged(YearlyRepeat(month, days, isHijri: isHijri)),
+        ),
+        if (repeat.canSkip) ...[
+          const SizedBox(height: 8),
+          Text(l10n.yearDayHint),
+        ],
+      ],
+    );
+  }
+}
+
+/// The days of a month, any number of which can be chosen.
+class _DayChips extends ConsumerWidget {
+  const new({
+    required this.days,
+    required this.length,
+    required this.onChanged,
+  });
+
+  final Set<int> days;
+  final int length;
+  final ValueChanged<Set<int>> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    return Wrap(
+      spacing: 6,
+      runSpacing: 4,
+      children: [
+        for (var day = 1; day <= length; day++)
+          FilterChip(
+            label: Text(format.digits(day)),
+            showCheckmark: false,
+            selected: days.contains(day),
+            onSelected: (on) =>
+                onChanged(on ? {...days, day} : days.difference({day})),
+          ),
       ],
     );
   }

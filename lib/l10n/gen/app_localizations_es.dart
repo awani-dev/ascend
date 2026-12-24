@@ -2077,27 +2077,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se refiere a las oraciones voluntarias. Para la mayoría de los sabios, una oración obligatoria atrasada se reza igualmente. Difieren sobre las oraciones con un motivo, como el saludo a la mezquita. Los minutos de la salida del sol, el mediodía y la puesta son estimaciones.';
 
   @override
-  String get occasion => 'Ocasión';
-
-  @override
-  String get occasionAlways => 'Siempre';
-
-  @override
-  String get occasionFasting => 'Días de ayuno';
-
-  @override
-  String get occasionFastingHint =>
-      'Suena los días de tu plan de ayuno y el día en que respondas que sí en el inicio. No suena si respondes que no.';
-
-  @override
-  String get occasionNightHint =>
-      'La noche pertenece al día siguiente: una alarma para Isha o el suhur suena también la noche anterior al primer día.';
-
-  @override
-  String get waitsForFast => 'Espera a tu próximo día de ayuno';
-
-  @override
   String exportedWithout(String names) {
     return 'Copia guardada. Demasiado grandes para incluirse: $names';
   }
+
+  @override
+  String get month => 'Mes';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days de $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'Se omiten los años en que este mes no tiene ese día.';
 }

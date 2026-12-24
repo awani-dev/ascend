@@ -54,7 +54,7 @@ void main() {
   });
 
   group('alarm trigger', () {
-    final compute = ComputeAlarmTrigger((_) => null, isFasted: (_) => false);
+    final compute = ComputeAlarmTrigger((_) => null);
     PrayerAlarm alarm({
       AlarmAnchor anchor = const PrayerAnchor(Prayer.fajr),
       AlarmDirection direction = AlarmDirection.before,

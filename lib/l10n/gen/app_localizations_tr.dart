@@ -2065,27 +2065,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.';
 
   @override
-  String get occasion => 'Özel zaman';
-
-  @override
-  String get occasionAlways => 'Her zaman';
-
-  @override
-  String get occasionFasting => 'Oruç günleri';
-
-  @override
-  String get occasionFastingHint =>
-      'Oruç planınızdaki günlerde ve ana ekranda evet dediğiniz gün çalar. Hayır derseniz çalmaz.';
-
-  @override
-  String get occasionNightHint =>
-      'Gece, ardından gelen güne aittir. Yatsı veya sahur alarmı ilk günden önceki gece de çalar.';
-
-  @override
-  String get waitsForFast => 'Bir sonraki oruç gününüzü bekliyor';
-
-  @override
   String exportedWithout(String names) {
     return 'Yedek kaydedildi. Eklenemeyecek kadar büyük: $names';
   }
+
+  @override
+  String get month => 'Ay';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint => 'Bu ayda o günün olmadığı yıllar atlanır.';
 }

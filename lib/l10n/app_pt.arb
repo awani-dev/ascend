@@ -602,11 +602,8 @@
   "forbiddenTimes": "Horários em que não se ora",
   "noVoluntaryUntil": "Sem orações voluntárias até {time}",
   "forbiddenTimesHint": "Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita. Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas.",
-  "occasion": "Ocasião",
-  "occasionAlways": "Sempre",
-  "occasionFasting": "Dias de jejum",
-  "occasionFastingHint": "Toca nos dias do seu plano de jejum e no dia em que você responder sim no início. Não toca se responder não.",
-  "occasionNightHint": "A noite pertence ao dia seguinte: um alarme para o Isha ou o suhoor toca também na noite antes do primeiro dia.",
-  "waitsForFast": "Aguarda seu próximo dia de jejum",
-  "exportedWithout": "Backup salvo. Grandes demais para incluir: {names}"
+  "exportedWithout": "Backup salvo. Grandes demais para incluir: {names}",
+  "month": "Mês",
+  "hijriDays": "{days} de {month}",
+  "yearDayHint": "Anos em que este mês não tem esse dia são ignorados."
 }

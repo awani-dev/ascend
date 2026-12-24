@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:ascend/app.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -79,7 +80,7 @@ void main() {
         const PrayerAlarm(
           id: AlarmId('a'),
           soundId: 'custom_1.mp3',
-          occasion: AlarmOccasion.fasting,
+          repeat: YearlyRepeat(1, {9, 10}, isHijri: true),
         ),
       );
       await old.services.fasting.save((day: day, fasting: true));
@@ -100,7 +101,7 @@ void main() {
     await tester.tapOnData(other, 'Restore a backup');
     expect(find.text('Backup restored'), findsOneWidget);
     final alarm = (await other.services.alarms.all()).single;
-    expect(alarm.occasion, AlarmOccasion.fasting);
+    expect((alarm.repeat as YearlyRepeat).days, {9, 10});
     expect(File(other.files.soundPath(alarm.soundId)).readAsBytesSync(), [
       ...[1, 2, 3],
     ]);

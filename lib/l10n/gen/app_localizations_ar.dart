@@ -2092,27 +2092,19 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا في صلاة النافلة. وأكثر العلماء على أن الفريضة الفائتة تُصلّى في هذه الأوقات. واختلفوا في ذوات الأسباب كتحية المسجد. ودقائق الشروق والزوال والغروب تقديرية.';
 
   @override
-  String get occasion => 'المناسبة';
-
-  @override
-  String get occasionAlways => 'دائمًا';
-
-  @override
-  String get occasionFasting => 'أيام الصيام';
-
-  @override
-  String get occasionFastingHint =>
-      'يرنّ في أيام خطة صيامك، وفي اليوم الذي تجيب فيه بنعم على الشاشة الرئيسية، ولا يرنّ إذا أجبت بلا.';
-
-  @override
-  String get occasionNightHint =>
-      'الليلة تتبع اليوم الذي بعدها، فمنبّه العشاء أو السحور يرنّ أيضًا في الليلة التي تسبق أول يوم.';
-
-  @override
-  String get waitsForFast => 'ينتظر يوم صيامك القادم';
-
-  @override
   String exportedWithout(String names) {
     return 'حُفظت النسخة. أصوات أكبر من أن تُضمَّن: $names';
   }
+
+  @override
+  String get month => 'الشهر';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'تُتجاوز السنوات التي لا يوجد فيها هذا اليوم في الشهر.';
 }

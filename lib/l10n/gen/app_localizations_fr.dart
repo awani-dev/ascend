@@ -2087,27 +2087,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations.';
 
   @override
-  String get occasion => 'Occasion';
-
-  @override
-  String get occasionAlways => 'Toujours';
-
-  @override
-  String get occasionFasting => 'Jours de jeûne';
-
-  @override
-  String get occasionFastingHint =>
-      'Sonne les jours de votre plan de jeûne, et un jour où vous répondez oui à l’accueil. Pas si vous répondez non.';
-
-  @override
-  String get occasionNightHint =>
-      'La nuit appartient au jour qui la suit : une alarme pour Isha ou le suhoor sonne donc aussi la veille au soir ou la nuit avant le premier jour.';
-
-  @override
-  String get waitsForFast => 'Attend votre prochain jour de jeûne';
-
-  @override
   String exportedWithout(String names) {
     return 'Sauvegarde enregistrée. Trop volumineux pour être inclus : $names';
   }
+
+  @override
+  String get month => 'Mois';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'Les années où ce mois n’a pas ce jour sont ignorées.';
 }

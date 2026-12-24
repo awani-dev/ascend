@@ -26,6 +26,11 @@ sealed class AlarmRepeat {
         numbers('days'),
         isHijri: json['hijri']! as bool,
       ),
+      'yearly' => YearlyRepeat(
+        (json['month']! as int).clamp(1, 12),
+        numbers('days'),
+        isHijri: json['hijri']! as bool,
+      ),
       'dates' => DatesRepeat({
         for (final date in json['dates']! as List<Object?>)
           CivilDate.parse(date! as String),
@@ -33,6 +38,9 @@ sealed class AlarmRepeat {
       _ => const OnceRepeat(),
     };
   }
+
+  /// How far ahead to look for a day, at most.
+  int get searchDays => 400;
 
   bool includes(CivilDate date, HijriLookup hijriOf);
 
@@ -119,6 +127,47 @@ final class MonthlyRepeat extends AlarmRepeat {
   @override
   Map<String, Object?> toJson() => {
     'type': 'monthly',
+    'days': days.toList()..sort(),
+    'hijri': isHijri,
+  };
+}
+
+/// Chosen days of one month every year, Gregorian or Hijri.
+final class YearlyRepeat extends AlarmRepeat {
+  const new(this.month, this.days, {required this.isHijri});
+
+  final int month;
+  final Set<int> days;
+  final bool isHijri;
+
+  /// The most days [month] can have. Not every year has the last one.
+  static int longest(int month, {required bool isHijri}) => isHijri
+      ? 30
+      : switch (month) {
+          2 => 29,
+          4 || 6 || 9 || 11 => 30,
+          _ => 31,
+        };
+
+  /// Days that some years do not have.
+  bool get canSkip =>
+      isHijri ? days.contains(30) : month == 2 && days.contains(29);
+
+  /// 29 February can be eight years away.
+  @override
+  int get searchDays => canSkip ? 8 * 366 : super.searchDays;
+
+  @override
+  bool includes(CivilDate date, HijriLookup hijriOf) {
+    if (!isHijri) return date.month == month && days.contains(date.day);
+    final hijri = hijriOf(date);
+    return hijri?.month == month && days.contains(hijri?.day);
+  }
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'yearly',
+    'month': month,
     'days': days.toList()..sort(),
     'hijri': isHijri,
   };

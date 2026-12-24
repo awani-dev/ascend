@@ -2062,27 +2062,19 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह नफ़्ल नमाज़ों के बारे में है। ज़्यादातर उलमा के अनुसार छूटी हुई फ़र्ज़ नमाज़ तब भी पढ़ी जाती है। किसी वजह वाली नमाज़ों पर, जैसे तहिय्यतुल मस्जिद, उनकी राय अलग है। सूर्योदय, दोपहर और सूर्यास्त के मिनट अनुमानित हैं।';
 
   @override
-  String get occasion => 'अवसर';
-
-  @override
-  String get occasionAlways => 'हमेशा';
-
-  @override
-  String get occasionFasting => 'रोज़े के दिन';
-
-  @override
-  String get occasionFastingHint =>
-      'आपकी रोज़ों की योजना के दिनों में, और जिस दिन आप होम स्क्रीन पर हाँ कहें, बजता है। नहीं कहने पर नहीं बजता।';
-
-  @override
-  String get occasionNightHint =>
-      'रात अपने बाद वाले दिन की होती है, इसलिए इशा या सहरी का अलार्म पहले दिन से पहले की रात भी बजता है।';
-
-  @override
-  String get waitsForFast => 'आपके अगले रोज़े का इंतज़ार';
-
-  @override
   String exportedWithout(String names) {
     return 'बैकअप सेव हुआ। बहुत बड़ी होने से शामिल नहीं: $names';
   }
+
+  @override
+  String get month => 'महीना';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'जिन वर्षों में इस महीने में यह दिन नहीं होता, वे छोड़ दिए जाते हैं।';
 }

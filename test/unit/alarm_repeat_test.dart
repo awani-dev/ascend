@@ -16,7 +16,7 @@ void main() {
   );
   HijriDate? hijriOf(CivilDate date) =>
       const TabularHijriCalendar().fromCivil(date).valueOrNull;
-  final compute = ComputeAlarmTrigger(hijriOf, isFasted: (_) => false);
+  final compute = ComputeAlarmTrigger(hijriOf);
   // A Tuesday.
   final today = CivilDate(2026, 3, 10);
   final noon = local(_zone, 2026, 3, 10, 12);
@@ -90,6 +90,56 @@ void main() {
       14,
       15,
     ]);
+  });
+
+  test('days of a month every year, Hijri or not', () {
+    final hijri = rings(
+      alarm(const YearlyRepeat(1, {9, 10}, isHijri: true)),
+      days: 390,
+    );
+    expect(hijri.map((at) => hijriOf(fixed.dateAt(at))!.day), [9, 10]);
+    expect(hijri.map((at) => hijriOf(fixed.dateAt(at))!.month), [1, 1]);
+    expect(
+      dates(const YearlyRepeat(3, {9, 10, 12}, isHijri: false), days: 370),
+      ['2026-03-12', '2027-03-09', '2027-03-10', '2027-03-12'],
+    );
+    expect(dates(const YearlyRepeat(3, {}, isHijri: false)), isEmpty);
+  });
+
+  test('a day that some years do not have waits for one that does', () {
+    const leap = YearlyRepeat(2, {29}, isHijri: false);
+    expect(leap.canSkip, isTrue);
+    expect(dates(leap), ['2028-02-29']);
+    expect(const YearlyRepeat(2, {28}, isHijri: false).canSkip, isFalse);
+    // In this calendar the twelfth month has 30 days in leap years only.
+    for (final month in [1, 3, 12]) {
+      final last = rings(alarm(YearlyRepeat(month, const {30}, isHijri: true)));
+      final date = hijriOf(fixed.dateAt(last.single));
+      expect((date!.month, date.day), (month, 30));
+    }
+  });
+
+  test('a yearly alarm is saved', () {
+    final saved = AlarmRepeat.fromJson(
+      const YearlyRepeat(9, {27, 1}, isHijri: true).toJson(),
+    );
+    expect(saved, isA<YearlyRepeat>());
+    expect((saved as YearlyRepeat).month, 9);
+    expect(saved.days, {1, 27});
+    expect(saved.isHijri, isTrue);
+  });
+
+  test('an alarm that was limited to an occasion does not ring daily', () {
+    final json = alarm(const WeeklyRepeat(WeeklyRepeat.allDays)).toJson();
+    expect(PrayerAlarm.fromJson(json).enabled, isTrue);
+    expect(
+      PrayerAlarm.fromJson({...json, 'occasion': 'always'}).enabled,
+      isTrue,
+    );
+    expect(
+      PrayerAlarm.fromJson({...json, 'occasion': 'fasting'}).enabled,
+      isFalse,
+    );
   });
 
   test('only the chosen dates, ignoring those that passed', () {

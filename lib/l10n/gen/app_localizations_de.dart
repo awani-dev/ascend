@@ -2081,27 +2081,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig. Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen.';
 
   @override
-  String get occasion => 'Anlass';
-
-  @override
-  String get occasionAlways => 'Immer';
-
-  @override
-  String get occasionFasting => 'Fastentage';
-
-  @override
-  String get occasionFastingHint =>
-      'Klingelt an den Tagen deines Fastenplans und an Tagen, an denen du auf der Startseite Ja antwortest. Nicht bei Nein.';
-
-  @override
-  String get occasionNightHint =>
-      'Die Nacht gehört zum Tag danach. Ein Wecker für Ischa oder Suhur klingelt also auch am Abend oder in der Nacht vor dem ersten Tag.';
-
-  @override
-  String get waitsForFast => 'Wartet auf deinen nächsten Fastentag';
-
-  @override
   String exportedWithout(String names) {
     return 'Sicherung gespeichert. Zu groß und nicht dabei: $names';
   }
+
+  @override
+  String get month => 'Monat';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'Jahre, in denen dieser Monat den Tag nicht hat, werden übersprungen.';
 }

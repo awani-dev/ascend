@@ -2064,27 +2064,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid. Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan.';
 
   @override
-  String get occasion => 'Waktu khusus';
-
-  @override
-  String get occasionAlways => 'Selalu';
-
-  @override
-  String get occasionFasting => 'Hari puasa';
-
-  @override
-  String get occasionFastingHint =>
-      'Berbunyi pada hari dalam rencana puasa Anda, dan pada hari Anda menjawab ya di beranda. Tidak berbunyi jika Anda menjawab tidak.';
-
-  @override
-  String get occasionNightHint =>
-      'Malam termasuk hari sesudahnya, jadi alarm untuk Isya atau sahur juga berbunyi pada malam sebelum hari pertama.';
-
-  @override
-  String get waitsForFast => 'Menunggu hari puasa Anda berikutnya';
-
-  @override
   String exportedWithout(String names) {
     return 'Cadangan tersimpan. Terlalu besar untuk disertakan: $names';
   }
+
+  @override
+  String get month => 'Bulan';
+
+  @override
+  String hijriDays(String days, String month) {
+    return '$days $month';
+  }
+
+  @override
+  String get yearDayHint =>
+      'Tahun ketika bulan ini tidak memiliki tanggal itu dilewati.';
 }
