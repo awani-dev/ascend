@@ -545,5 +545,17 @@
   "timesNeedUpdate": "Zeiten müssen aktualisiert werden",
   "tapToOpen": "Tippen, um Ascend zu öffnen",
   "chooseCity": "Wähle deine Stadt",
-  "deleteAlarm": "Wecker löschen"
+  "deleteAlarm": "Wecker löschen",
+  "sortAlarms": "Wecker sortieren",
+  "sortNextRing": "Klingelt als Nächstes",
+  "sortTimeOfDay": "Uhrzeit",
+  "sortName": "Name",
+  "sortAdded": "Hinzugefügt am",
+  "soonestFirst": "Nächster zuerst",
+  "latestFirst": "Spätester zuerst",
+  "earliestFirst": "Frühester zuerst",
+  "nameUp": "A bis Z",
+  "nameDown": "Z bis A",
+  "oldestFirst": "Ältester zuerst",
+  "newestFirst": "Neuester zuerst"
 }

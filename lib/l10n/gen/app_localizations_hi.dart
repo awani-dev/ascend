@@ -1878,4 +1878,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'अलार्म हटाएँ';
+
+  @override
+  String get sortAlarms => 'अलार्म क्रम में लगाएँ';
+
+  @override
+  String get sortNextRing => 'अगला बजने वाला';
+
+  @override
+  String get sortTimeOfDay => 'दिन का समय';
+
+  @override
+  String get sortName => 'नाम';
+
+  @override
+  String get sortAdded => 'जोड़ने की तारीख';
+
+  @override
+  String get soonestFirst => 'सबसे नज़दीकी पहले';
+
+  @override
+  String get latestFirst => 'सबसे देर वाला पहले';
+
+  @override
+  String get earliestFirst => 'सबसे जल्दी वाला पहले';
+
+  @override
+  String get nameUp => 'A से Z';
+
+  @override
+  String get nameDown => 'Z से A';
+
+  @override
+  String get oldestFirst => 'सबसे पुराना पहले';
+
+  @override
+  String get newestFirst => 'सबसे नया पहले';
 }

@@ -545,5 +545,17 @@
   "timesNeedUpdate": "Hay que actualizar los horarios",
   "tapToOpen": "Toca para abrir Ascend",
   "chooseCity": "Elige tu ciudad",
-  "deleteAlarm": "Eliminar alarma"
+  "deleteAlarm": "Eliminar alarma",
+  "sortAlarms": "Ordenar alarmas",
+  "sortNextRing": "Próxima en sonar",
+  "sortTimeOfDay": "Hora del día",
+  "sortName": "Nombre",
+  "sortAdded": "Fecha de creación",
+  "soonestFirst": "La más próxima primero",
+  "latestFirst": "La más tardía primero",
+  "earliestFirst": "La más temprana primero",
+  "nameUp": "De la A a la Z",
+  "nameDown": "De la Z a la A",
+  "oldestFirst": "La más antigua primero",
+  "newestFirst": "La más nueva primero"
 }

@@ -1,6 +1,7 @@
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
@@ -249,6 +250,7 @@ final class AppSettings {
     this.appearance = const AppearanceSettings(),
     this.notifications = const NotificationSettings(),
     this.alarmDefaults = const AlarmDefaults(),
+    this.alarmOrder = const AlarmOrder(),
     this.athkar = const AthkarSettings(),
     this.quran = const QuranSettings(),
     this.hijri = const HijriSettings(),
@@ -278,6 +280,9 @@ final class AppSettings {
       quran: QuranSettings.fromJson(section('quran')),
       hijri: HijriSettings.fromJson(section('hijri')),
       // Missing in settings saved by earlier versions.
+      alarmOrder: json.containsKey('alarmOrder')
+          ? AlarmOrder.fromJson(section('alarmOrder'))
+          : const AlarmOrder(),
       fasting: json.containsKey('fasting')
           ? FastingSettings.fromJson(section('fasting'))
           : const FastingSettings(),
@@ -317,6 +322,7 @@ final class AppSettings {
   final AppearanceSettings appearance;
   final NotificationSettings notifications;
   final AlarmDefaults alarmDefaults;
+  final AlarmOrder alarmOrder;
   final AthkarSettings athkar;
   final QuranSettings quran;
   final HijriSettings hijri;
@@ -336,6 +342,7 @@ final class AppSettings {
     AppearanceSettings? appearance,
     NotificationSettings? notifications,
     AlarmDefaults? alarmDefaults,
+    AlarmOrder? alarmOrder,
     AthkarSettings? athkar,
     QuranSettings? quran,
     HijriSettings? hijri,
@@ -352,6 +359,7 @@ final class AppSettings {
     appearance: appearance ?? this.appearance,
     notifications: notifications ?? this.notifications,
     alarmDefaults: alarmDefaults ?? this.alarmDefaults,
+    alarmOrder: alarmOrder ?? this.alarmOrder,
     athkar: athkar ?? this.athkar,
     quran: quran ?? this.quran,
     hijri: hijri ?? this.hijri,
@@ -371,6 +379,7 @@ final class AppSettings {
     'appearance': appearance.toJson(),
     'notifications': notifications.toJson(),
     'alarmDefaults': alarmDefaults.toJson(),
+    'alarmOrder': alarmOrder.toJson(),
     'athkar': athkar.toJson(),
     'quran': quran.toJson(),
     'hijri': hijri.toJson(),

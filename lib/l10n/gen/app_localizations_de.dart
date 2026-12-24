@@ -1892,4 +1892,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'Wecker löschen';
+
+  @override
+  String get sortAlarms => 'Wecker sortieren';
+
+  @override
+  String get sortNextRing => 'Klingelt als Nächstes';
+
+  @override
+  String get sortTimeOfDay => 'Uhrzeit';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortAdded => 'Hinzugefügt am';
+
+  @override
+  String get soonestFirst => 'Nächster zuerst';
+
+  @override
+  String get latestFirst => 'Spätester zuerst';
+
+  @override
+  String get earliestFirst => 'Frühester zuerst';
+
+  @override
+  String get nameUp => 'A bis Z';
+
+  @override
+  String get nameDown => 'Z bis A';
+
+  @override
+  String get oldestFirst => 'Ältester zuerst';
+
+  @override
+  String get newestFirst => 'Neuester zuerst';
 }

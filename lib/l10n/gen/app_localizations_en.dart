@@ -1885,4 +1885,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'Delete alarm';
+
+  @override
+  String get sortAlarms => 'Sort alarms';
+
+  @override
+  String get sortNextRing => 'Next to ring';
+
+  @override
+  String get sortTimeOfDay => 'Time of day';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortAdded => 'Date added';
+
+  @override
+  String get soonestFirst => 'Soonest first';
+
+  @override
+  String get latestFirst => 'Latest first';
+
+  @override
+  String get earliestFirst => 'Earliest first';
+
+  @override
+  String get nameUp => 'A to Z';
+
+  @override
+  String get nameDown => 'Z to A';
+
+  @override
+  String get oldestFirst => 'Oldest first';
+
+  @override
+  String get newestFirst => 'Newest first';
 }

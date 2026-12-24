@@ -545,5 +545,17 @@
   "timesNeedUpdate": "Время нужно обновить",
   "tapToOpen": "Нажмите, чтобы открыть Ascend",
   "chooseCity": "Выберите свой город",
-  "deleteAlarm": "Удалить будильник"
+  "deleteAlarm": "Удалить будильник",
+  "sortAlarms": "Сортировка будильников",
+  "sortNextRing": "Ближайший звонок",
+  "sortTimeOfDay": "Время суток",
+  "sortName": "Название",
+  "sortAdded": "Дата добавления",
+  "soonestFirst": "Сначала ближайшие",
+  "latestFirst": "Сначала поздние",
+  "earliestFirst": "Сначала ранние",
+  "nameUp": "От А до Я",
+  "nameDown": "От Я до А",
+  "oldestFirst": "Сначала старые",
+  "newestFirst": "Сначала новые"
 }

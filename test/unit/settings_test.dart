@@ -5,6 +5,7 @@ import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
@@ -28,6 +29,7 @@ const _custom = AppSettings(
   onboarded: true,
   place: algiers,
   autoUpdateLocation: true,
+  alarmOrder: AlarmOrder(by: AlarmSort.name, descending: true),
   calculation: CalculationSettings(
     method: PrayerMethod.algerian,
     madhab: AsrMadhab.hanafi,

@@ -545,5 +545,17 @@
   "timesNeedUpdate": "اوقات کو اپ ڈیٹ کرنا ہے",
   "tapToOpen": "Ascend کھولنے کے لیے تھپتھپائیں",
   "chooseCity": "اپنا شہر منتخب کریں",
-  "deleteAlarm": "الارم حذف کریں"
+  "deleteAlarm": "الارم حذف کریں",
+  "sortAlarms": "الارم ترتیب دیں",
+  "sortNextRing": "اگلا بجنے والا",
+  "sortTimeOfDay": "دن کا وقت",
+  "sortName": "نام",
+  "sortAdded": "شامل کرنے کی تاریخ",
+  "soonestFirst": "قریب ترین پہلے",
+  "latestFirst": "سب سے دیر والا پہلے",
+  "earliestFirst": "سب سے جلدی والا پہلے",
+  "nameUp": "ا سے ے",
+  "nameDown": "ے سے ا",
+  "oldestFirst": "پرانا پہلے",
+  "newestFirst": "نیا پہلے"
 }

@@ -4,6 +4,7 @@ import 'package:ascend/app.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_schedule_editor.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
@@ -712,6 +713,53 @@ void main() {
       await tester.tap(find.text('Undo'));
       await tester.settle();
       expect(await a.services.alarms.all(), hasLength(1));
+      await tester.stop();
+    });
+
+    testWidgets('the editor deletes too, and undo keeps the place', (
+      tester,
+    ) async {
+      final a = app();
+      for (final id in ['1', '2']) {
+        await a.services.alarms.save(
+          PrayerAlarm(id: AlarmId(id), label: 'Alarm $id'),
+        );
+      }
+      await tester.start(a);
+      await tester.openTab('Alarms');
+      double top(String label) => tester.getTopLeft(find.text(label)).dy;
+      await tester.tap(find.text('Alarm 1'));
+      await tester.settle();
+      await tester.tap(find.byTooltip('Delete alarm'));
+      await tester.settle();
+      expect(find.text('Alarm 1'), findsNothing);
+      await tester.tap(find.text('Undo'));
+      await tester.settle();
+      expect(top('Alarm 1'), lessThan(top('Alarm 2')));
+      await tester.stop();
+    });
+
+    testWidgets('the list is sorted, and the choice is saved', (tester) async {
+      final a = app();
+      for (final (id, label) in [('1', 'Zohr'), ('2', 'Asr')]) {
+        await a.services.alarms.save(
+          PrayerAlarm(id: AlarmId(id), label: label),
+        );
+      }
+      await tester.start(a);
+      await tester.openTab('Alarms');
+      double top(String label) => tester.getTopLeft(find.text(label)).dy;
+      expect(top('Zohr'), lessThan(top('Asr')));
+      await tester.tap(find.byTooltip('Sort alarms'));
+      await tester.settle();
+      await tester.tap(find.text('Name'));
+      await tester.settle();
+      expect(top('Asr'), lessThan(top('Zohr')));
+      await tester.tap(find.text('Z to A'));
+      await tester.settle();
+      expect(top('Zohr'), lessThan(top('Asr')));
+      expect(a.store.value.alarmOrder.by, AlarmSort.name);
+      expect(a.store.value.alarmOrder.descending, isTrue);
       await tester.stop();
     });
   });

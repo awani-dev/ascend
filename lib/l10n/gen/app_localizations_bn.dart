@@ -1869,4 +1869,40 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'অ্যালার্ম মুছুন';
+
+  @override
+  String get sortAlarms => 'অ্যালার্ম সাজান';
+
+  @override
+  String get sortNextRing => 'পরবর্তী বাজবে';
+
+  @override
+  String get sortTimeOfDay => 'দিনের সময়';
+
+  @override
+  String get sortName => 'নাম';
+
+  @override
+  String get sortAdded => 'যোগ করার তারিখ';
+
+  @override
+  String get soonestFirst => 'নিকটতম আগে';
+
+  @override
+  String get latestFirst => 'সবচেয়ে দেরিরটি আগে';
+
+  @override
+  String get earliestFirst => 'সবচেয়ে আগেরটি প্রথমে';
+
+  @override
+  String get nameUp => 'A থেকে Z';
+
+  @override
+  String get nameDown => 'Z থেকে A';
+
+  @override
+  String get oldestFirst => 'পুরোনোটি আগে';
+
+  @override
+  String get newestFirst => 'নতুনটি আগে';
 }

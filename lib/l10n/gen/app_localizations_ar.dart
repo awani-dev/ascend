@@ -1908,4 +1908,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'حذف المنبّه';
+
+  @override
+  String get sortAlarms => 'ترتيب المنبّهات';
+
+  @override
+  String get sortNextRing => 'الأقرب رنينًا';
+
+  @override
+  String get sortTimeOfDay => 'وقت اليوم';
+
+  @override
+  String get sortName => 'الاسم';
+
+  @override
+  String get sortAdded => 'تاريخ الإضافة';
+
+  @override
+  String get soonestFirst => 'الأقرب أولًا';
+
+  @override
+  String get latestFirst => 'الأبعد أولًا';
+
+  @override
+  String get earliestFirst => 'الأبكر أولًا';
+
+  @override
+  String get nameUp => 'من أ إلى ي';
+
+  @override
+  String get nameDown => 'من ي إلى أ';
+
+  @override
+  String get oldestFirst => 'الأقدم أولًا';
+
+  @override
+  String get newestFirst => 'الأحدث أولًا';
 }

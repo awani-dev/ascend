@@ -1879,4 +1879,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'Alarmı sil';
+
+  @override
+  String get sortAlarms => 'Alarmları sırala';
+
+  @override
+  String get sortNextRing => 'İlk çalacak';
+
+  @override
+  String get sortTimeOfDay => 'Günün saati';
+
+  @override
+  String get sortName => 'Ad';
+
+  @override
+  String get sortAdded => 'Eklenme tarihi';
+
+  @override
+  String get soonestFirst => 'Önce en yakın';
+
+  @override
+  String get latestFirst => 'Önce en geç';
+
+  @override
+  String get earliestFirst => 'Önce en erken';
+
+  @override
+  String get nameUp => 'A’dan Z’ye';
+
+  @override
+  String get nameDown => 'Z’den A’ya';
+
+  @override
+  String get oldestFirst => 'Önce en eski';
+
+  @override
+  String get newestFirst => 'Önce en yeni';
 }

@@ -545,5 +545,17 @@
   "timesNeedUpdate": "समय अपडेट करना होगा",
   "tapToOpen": "Ascend खोलने के लिए टैप करें",
   "chooseCity": "अपना शहर चुनें",
-  "deleteAlarm": "अलार्म हटाएँ"
+  "deleteAlarm": "अलार्म हटाएँ",
+  "sortAlarms": "अलार्म क्रम में लगाएँ",
+  "sortNextRing": "अगला बजने वाला",
+  "sortTimeOfDay": "दिन का समय",
+  "sortName": "नाम",
+  "sortAdded": "जोड़ने की तारीख",
+  "soonestFirst": "सबसे नज़दीकी पहले",
+  "latestFirst": "सबसे देर वाला पहले",
+  "earliestFirst": "सबसे जल्दी वाला पहले",
+  "nameUp": "A से Z",
+  "nameDown": "Z से A",
+  "oldestFirst": "सबसे पुराना पहले",
+  "newestFirst": "सबसे नया पहले"
 }

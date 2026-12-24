@@ -3392,6 +3392,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete alarm'**
   String get deleteAlarm;
+
+  /// No description provided for @sortAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort alarms'**
+  String get sortAlarms;
+
+  /// No description provided for @sortNextRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to ring'**
+  String get sortNextRing;
+
+  /// No description provided for @sortTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get sortTimeOfDay;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortName;
+
+  /// No description provided for @sortAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Date added'**
+  String get sortAdded;
+
+  /// No description provided for @soonestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Soonest first'**
+  String get soonestFirst;
+
+  /// No description provided for @latestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest first'**
+  String get latestFirst;
+
+  /// No description provided for @earliestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest first'**
+  String get earliestFirst;
+
+  /// No description provided for @nameUp.
+  ///
+  /// In en, this message translates to:
+  /// **'A to Z'**
+  String get nameUp;
+
+  /// No description provided for @nameDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Z to A'**
+  String get nameDown;
+
+  /// No description provided for @oldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get oldestFirst;
+
+  /// No description provided for @newestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get newestFirst;
 }
 
 class _AppLocalizationsDelegate

@@ -545,5 +545,17 @@
   "timesNeedUpdate": "É preciso atualizar os horários",
   "tapToOpen": "Toque para abrir o Ascend",
   "chooseCity": "Escolha sua cidade",
-  "deleteAlarm": "Excluir alarme"
+  "deleteAlarm": "Excluir alarme",
+  "sortAlarms": "Ordenar alarmes",
+  "sortNextRing": "Próximo a tocar",
+  "sortTimeOfDay": "Hora do dia",
+  "sortName": "Nome",
+  "sortAdded": "Data de criação",
+  "soonestFirst": "O mais próximo primeiro",
+  "latestFirst": "O mais tarde primeiro",
+  "earliestFirst": "O mais cedo primeiro",
+  "nameUp": "De A a Z",
+  "nameDown": "De Z a A",
+  "oldestFirst": "O mais antigo primeiro",
+  "newestFirst": "O mais novo primeiro"
 }

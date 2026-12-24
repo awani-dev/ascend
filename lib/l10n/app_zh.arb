@@ -545,5 +545,17 @@
   "timesNeedUpdate": "时间需要更新",
   "tapToOpen": "点按以打开 Ascend",
   "chooseCity": "选择您的城市",
-  "deleteAlarm": "删除闹钟"
+  "deleteAlarm": "删除闹钟",
+  "sortAlarms": "闹钟排序",
+  "sortNextRing": "下一个响铃",
+  "sortTimeOfDay": "一天中的时间",
+  "sortName": "名称",
+  "sortAdded": "添加日期",
+  "soonestFirst": "最近的在前",
+  "latestFirst": "最晚的在前",
+  "earliestFirst": "最早的在前",
+  "nameUp": "A 到 Z",
+  "nameDown": "Z 到 A",
+  "oldestFirst": "最旧的在前",
+  "newestFirst": "最新的在前"
 }

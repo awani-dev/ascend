@@ -545,5 +545,17 @@
   "timesNeedUpdate": "Vakitler güncellenmeli",
   "tapToOpen": "Ascend’i açmak için dokunun",
   "chooseCity": "Şehrinizi seçin",
-  "deleteAlarm": "Alarmı sil"
+  "deleteAlarm": "Alarmı sil",
+  "sortAlarms": "Alarmları sırala",
+  "sortNextRing": "İlk çalacak",
+  "sortTimeOfDay": "Günün saati",
+  "sortName": "Ad",
+  "sortAdded": "Eklenme tarihi",
+  "soonestFirst": "Önce en yakın",
+  "latestFirst": "Önce en geç",
+  "earliestFirst": "Önce en erken",
+  "nameUp": "A’dan Z’ye",
+  "nameDown": "Z’den A’ya",
+  "oldestFirst": "Önce en eski",
+  "newestFirst": "Önce en yeni"
 }

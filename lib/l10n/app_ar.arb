@@ -553,5 +553,17 @@
   "timesNeedUpdate": "الأوقات بحاجة إلى تحديث",
   "tapToOpen": "اضغط لفتح Ascend",
   "chooseCity": "اختر مدينتك",
-  "deleteAlarm": "حذف المنبّه"
+  "deleteAlarm": "حذف المنبّه",
+  "sortAlarms": "ترتيب المنبّهات",
+  "sortNextRing": "الأقرب رنينًا",
+  "sortTimeOfDay": "وقت اليوم",
+  "sortName": "الاسم",
+  "sortAdded": "تاريخ الإضافة",
+  "soonestFirst": "الأقرب أولًا",
+  "latestFirst": "الأبعد أولًا",
+  "earliestFirst": "الأبكر أولًا",
+  "nameUp": "من أ إلى ي",
+  "nameDown": "من ي إلى أ",
+  "oldestFirst": "الأقدم أولًا",
+  "newestFirst": "الأحدث أولًا"
 }

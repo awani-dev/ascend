@@ -597,5 +597,17 @@
   "timesNeedUpdate": "Times need an update",
   "tapToOpen": "Tap to open Ascend",
   "chooseCity": "Choose your city",
-  "deleteAlarm": "Delete alarm"
+  "deleteAlarm": "Delete alarm",
+  "sortAlarms": "Sort alarms",
+  "sortNextRing": "Next to ring",
+  "sortTimeOfDay": "Time of day",
+  "sortName": "Name",
+  "sortAdded": "Date added",
+  "soonestFirst": "Soonest first",
+  "latestFirst": "Latest first",
+  "earliestFirst": "Earliest first",
+  "nameUp": "A to Z",
+  "nameDown": "Z to A",
+  "oldestFirst": "Oldest first",
+  "newestFirst": "Newest first"
 }

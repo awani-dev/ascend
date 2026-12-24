@@ -9,6 +9,7 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
+import 'package:ascend/features/alarms/presentation/alarm_order_sheet.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -22,9 +23,17 @@ class AlarmsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final alarms = ref.watch(alarmsProvider).value ?? const [];
+    final alarms = _sorted(context, ref);
     return ScrollPage(
       title: l10n.navAlarms,
+      actions: [
+        if (alarms.length > 1)
+          IconButton(
+            tooltip: l10n.sortAlarms,
+            onPressed: () => unawaited(showAlarmOrder(context)),
+            icon: const Icon(Icons.sort_outlined),
+          ),
+      ],
       floatingActionButton: FloatingActionButton.large(
         tooltip: l10n.newAlarm,
         onPressed: () => unawaited(
@@ -57,6 +66,24 @@ class AlarmsScreen extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+
+  List<PrayerAlarm> _sorted(BuildContext context, WidgetRef ref) {
+    final alarms = ref.watch(alarmsProvider).value ?? const [];
+    if (alarms.length < 2) return alarms;
+    final order = ref.watch(settingsProvider.select((s) => s.alarmOrder));
+    final schedule = ref.watch(scheduleProvider);
+    // The next one to ring changes as time passes.
+    ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
+    final zones = ref.watch(servicesProvider).zones;
+    final format = ref.formatter(context);
+    return order.sort(
+      alarms,
+      nextRing: ref.read(alarmsProvider.notifier).nextTrigger,
+      wallClock: (at) => zones.wallClock(at, schedule?.place.zoneId ?? 'UTC'),
+      name: (alarm) =>
+          alarm.label.isEmpty ? format.alarmRule(alarm) : alarm.label,
     );
   }
 }

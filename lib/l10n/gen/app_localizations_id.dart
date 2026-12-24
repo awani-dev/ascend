@@ -1879,4 +1879,40 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'Hapus alarm';
+
+  @override
+  String get sortAlarms => 'Urutkan alarm';
+
+  @override
+  String get sortNextRing => 'Berbunyi berikutnya';
+
+  @override
+  String get sortTimeOfDay => 'Jam dalam sehari';
+
+  @override
+  String get sortName => 'Nama';
+
+  @override
+  String get sortAdded => 'Tanggal ditambahkan';
+
+  @override
+  String get soonestFirst => 'Terdekat dulu';
+
+  @override
+  String get latestFirst => 'Paling akhir dulu';
+
+  @override
+  String get earliestFirst => 'Paling awal dulu';
+
+  @override
+  String get nameUp => 'A ke Z';
+
+  @override
+  String get nameDown => 'Z ke A';
+
+  @override
+  String get oldestFirst => 'Terlama dulu';
+
+  @override
+  String get newestFirst => 'Terbaru dulu';
 }

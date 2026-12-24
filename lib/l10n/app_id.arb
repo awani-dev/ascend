@@ -545,5 +545,17 @@
   "timesNeedUpdate": "Waktu perlu diperbarui",
   "tapToOpen": "Ketuk untuk membuka Ascend",
   "chooseCity": "Pilih kota Anda",
-  "deleteAlarm": "Hapus alarm"
+  "deleteAlarm": "Hapus alarm",
+  "sortAlarms": "Urutkan alarm",
+  "sortNextRing": "Berbunyi berikutnya",
+  "sortTimeOfDay": "Jam dalam sehari",
+  "sortName": "Nama",
+  "sortAdded": "Tanggal ditambahkan",
+  "soonestFirst": "Terdekat dulu",
+  "latestFirst": "Paling akhir dulu",
+  "earliestFirst": "Paling awal dulu",
+  "nameUp": "A ke Z",
+  "nameDown": "Z ke A",
+  "oldestFirst": "Terlama dulu",
+  "newestFirst": "Terbaru dulu"
 }

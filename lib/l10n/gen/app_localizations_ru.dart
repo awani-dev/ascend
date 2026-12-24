@@ -1908,4 +1908,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'Удалить будильник';
+
+  @override
+  String get sortAlarms => 'Сортировка будильников';
+
+  @override
+  String get sortNextRing => 'Ближайший звонок';
+
+  @override
+  String get sortTimeOfDay => 'Время суток';
+
+  @override
+  String get sortName => 'Название';
+
+  @override
+  String get sortAdded => 'Дата добавления';
+
+  @override
+  String get soonestFirst => 'Сначала ближайшие';
+
+  @override
+  String get latestFirst => 'Сначала поздние';
+
+  @override
+  String get earliestFirst => 'Сначала ранние';
+
+  @override
+  String get nameUp => 'От А до Я';
+
+  @override
+  String get nameDown => 'От Я до А';
+
+  @override
+  String get oldestFirst => 'Сначала старые';
+
+  @override
+  String get newestFirst => 'Сначала новые';
 }

@@ -545,5 +545,17 @@
   "timesNeedUpdate": "সময় আপডেট করা দরকার",
   "tapToOpen": "Ascend খুলতে ট্যাপ করুন",
   "chooseCity": "আপনার শহর বেছে নিন",
-  "deleteAlarm": "অ্যালার্ম মুছুন"
+  "deleteAlarm": "অ্যালার্ম মুছুন",
+  "sortAlarms": "অ্যালার্ম সাজান",
+  "sortNextRing": "পরবর্তী বাজবে",
+  "sortTimeOfDay": "দিনের সময়",
+  "sortName": "নাম",
+  "sortAdded": "যোগ করার তারিখ",
+  "soonestFirst": "নিকটতম আগে",
+  "latestFirst": "সবচেয়ে দেরিরটি আগে",
+  "earliestFirst": "সবচেয়ে আগেরটি প্রথমে",
+  "nameUp": "A থেকে Z",
+  "nameDown": "Z থেকে A",
+  "oldestFirst": "পুরোনোটি আগে",
+  "newestFirst": "নতুনটি আগে"
 }

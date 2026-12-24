@@ -1878,4 +1878,40 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deleteAlarm => 'الارم حذف کریں';
+
+  @override
+  String get sortAlarms => 'الارم ترتیب دیں';
+
+  @override
+  String get sortNextRing => 'اگلا بجنے والا';
+
+  @override
+  String get sortTimeOfDay => 'دن کا وقت';
+
+  @override
+  String get sortName => 'نام';
+
+  @override
+  String get sortAdded => 'شامل کرنے کی تاریخ';
+
+  @override
+  String get soonestFirst => 'قریب ترین پہلے';
+
+  @override
+  String get latestFirst => 'سب سے دیر والا پہلے';
+
+  @override
+  String get earliestFirst => 'سب سے جلدی والا پہلے';
+
+  @override
+  String get nameUp => 'ا سے ے';
+
+  @override
+  String get nameDown => 'ے سے ا';
+
+  @override
+  String get oldestFirst => 'پرانا پہلے';
+
+  @override
+  String get newestFirst => 'نیا پہلے';
 }

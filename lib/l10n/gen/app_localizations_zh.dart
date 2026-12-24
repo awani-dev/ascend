@@ -1814,4 +1814,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAlarm => '删除闹钟';
+
+  @override
+  String get sortAlarms => '闹钟排序';
+
+  @override
+  String get sortNextRing => '下一个响铃';
+
+  @override
+  String get sortTimeOfDay => '一天中的时间';
+
+  @override
+  String get sortName => '名称';
+
+  @override
+  String get sortAdded => '添加日期';
+
+  @override
+  String get soonestFirst => '最近的在前';
+
+  @override
+  String get latestFirst => '最晚的在前';
+
+  @override
+  String get earliestFirst => '最早的在前';
+
+  @override
+  String get nameUp => 'A 到 Z';
+
+  @override
+  String get nameDown => 'Z 到 A';
+
+  @override
+  String get oldestFirst => '最旧的在前';
+
+  @override
+  String get newestFirst => '最新的在前';
 }

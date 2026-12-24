@@ -553,5 +553,17 @@
   "timesNeedUpdate": "Heures à actualiser",
   "tapToOpen": "Touchez pour ouvrir Ascend",
   "chooseCity": "Choisissez votre ville",
-  "deleteAlarm": "Supprimer l’alarme"
+  "deleteAlarm": "Supprimer l’alarme",
+  "sortAlarms": "Trier les alarmes",
+  "sortNextRing": "Prochaine sonnerie",
+  "sortTimeOfDay": "Heure de la journée",
+  "sortName": "Nom",
+  "sortAdded": "Date d’ajout",
+  "soonestFirst": "La plus proche d’abord",
+  "latestFirst": "La plus tardive d’abord",
+  "earliestFirst": "La plus tôt d’abord",
+  "nameUp": "De A à Z",
+  "nameDown": "De Z à A",
+  "oldestFirst": "La plus ancienne d’abord",
+  "newestFirst": "La plus récente d’abord"
 }
