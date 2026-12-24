@@ -185,8 +185,7 @@ class RingService : Service() {
         step.run()
     }
 
-    @Suppress("DEPRECATION")
-    private fun vibrator() = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+    private fun vibrator() = getSystemService(Vibrator::class.java)
 
     @Suppress("DEPRECATION")
     private fun vibrate() {

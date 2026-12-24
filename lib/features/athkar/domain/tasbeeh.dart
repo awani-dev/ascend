@@ -1,7 +1,6 @@
 /// Counting adhkar. Every text here is reported in Sahih al-Bukhari or Sahih
 /// Muslim. A number is given only where a narration states one.
 // Arabic marks make some lines longer than they look.
-// ignore_for_file: lines_longer_than_80_chars
 library;
 
 import 'package:ascend/core/time.dart';
@@ -476,8 +475,8 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
   ),
 ]);
 
-/// The counts of one day, which begins at Fajr as for the athkar, and the user's
-/// own goals for texts without a narrated number.
+/// The counts of one day, which begins at Fajr as for the athkar, and the
+/// user's own goals for texts without a narrated number.
 final class TasbeehCounts {
   const new({
     required this.day,

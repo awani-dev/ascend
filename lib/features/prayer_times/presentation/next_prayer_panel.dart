@@ -88,7 +88,7 @@ class NextPrayerPanel extends ConsumerWidget {
       span: _span(schedule, ref.watch(todayProvider), now, format.prayer),
       now: now,
       preview: preview,
-      onPreview: ref.read(skyPreviewProvider.notifier).show,
+      onPreview: (at) => ref.read(skyPreviewProvider.notifier).moment = at,
       skyAt: (at) => Sky.at(schedule, at),
       spoken: format.digits(
         l10n.nextPrayerSpoken(

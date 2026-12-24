@@ -17,3 +17,11 @@ linter:
     avoid_equals_and_hash_code_on_mutable_classes: false
     # Provider types are clear from their initializers.
     specify_nonobvious_property_types: false
+
+    # Stricter than the shared rules.
+    annotate_redeclares: true
+    avoid_futureor_void: true
+    avoid_implementing_value_types: true
+    do_not_use_environment: true
+    unnecessary_async: true
+    use_decorated_box: true

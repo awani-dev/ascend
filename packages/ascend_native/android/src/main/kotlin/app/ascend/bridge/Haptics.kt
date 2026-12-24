@@ -20,8 +20,7 @@ import androidx.annotation.RequiresApi
  * are marked as media unless the user wants them to follow the system.
  */
 internal class Haptics(private val context: Context) {
-    @Suppress("DEPRECATION")
-    private val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+    private val vibrator = context.getSystemService(Vibrator::class.java)
 
     val supported: Boolean get() = vibrator?.hasVibrator() == true
 

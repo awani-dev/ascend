@@ -12,6 +12,53 @@ import 'package:material_ui/material_ui.dart';
 class Sky {
   const new(this.top, this.middle, this.horizon);
 
+  /// The sky over [schedule]'s place at [now], between the nearest moments.
+  factory at(PrayerSchedule schedule, DateTime now) {
+    final date = schedule.dateAt(now);
+    final frames = <(DateTime, Sky)>[];
+    for (final offset in const [-1, 0, 1]) {
+      final day = schedule.day(date.addDays(offset)).valueOrNull;
+      if (day == null) continue;
+      DateTime at(Prayer prayer, [int minutes = 0]) =>
+          day[prayer].add(Duration(minutes: minutes));
+      frames.addAll([
+        (at(Prayer.fajr, -40), night),
+        (at(Prayer.fajr), fajr),
+        (at(Prayer.sunrise, -25), dawn),
+        (at(Prayer.sunrise), sunrise),
+        (at(Prayer.sunrise, 60), morning),
+        (at(Prayer.dhuhr), noon),
+        (at(Prayer.asr), afternoon),
+        (at(Prayer.maghrib, -40), golden),
+        (at(Prayer.maghrib), sunset),
+        (at(Prayer.maghrib, 25), dusk),
+        (at(Prayer.isha), night),
+      ]);
+    }
+    frames.sort((a, b) => a.$1.compareTo(b.$1));
+    (DateTime, Sky)? before;
+    for (final after in frames) {
+      if (after.$1.isAfter(now)) {
+        if (before == null) return after.$2;
+        return Sky.lerp(
+          before.$2,
+          after.$2,
+          now.difference(before.$1).inSeconds /
+              after.$1.difference(before.$1).inSeconds,
+        );
+      }
+      before = after;
+    }
+    return before?.$2 ?? night;
+  }
+
+  /// The sky [t] of the way from [a] to [b].
+  factory lerp(Sky a, Sky b, double t) => Sky(
+    Color.lerp(a.top, b.top, t)!,
+    Color.lerp(a.middle, b.middle, t)!,
+    Color.lerp(a.horizon, b.horizon, t)!,
+  );
+
   final Color top;
   final Color middle;
   final Color horizon;
@@ -70,54 +117,6 @@ class Sky {
     Color(0xFF783A50),
   );
 
-  /// The sky over [schedule]'s place at [now], between the nearest moments.
-  static Sky at(PrayerSchedule schedule, DateTime now) {
-    final date = schedule.dateAt(now);
-    final frames = <(DateTime, Sky)>[];
-    for (final offset in const [-1, 0, 1]) {
-      final day = schedule.day(date.addDays(offset)).valueOrNull;
-      if (day == null) continue;
-      DateTime at(Prayer prayer, [int minutes = 0]) =>
-          day[prayer].add(Duration(minutes: minutes));
-      frames.addAll([
-        (at(Prayer.fajr, -40), night),
-        (at(Prayer.fajr), fajr),
-        (at(Prayer.sunrise, -25), dawn),
-        (at(Prayer.sunrise), sunrise),
-        (at(Prayer.sunrise, 60), morning),
-        (at(Prayer.dhuhr), noon),
-        (at(Prayer.asr), afternoon),
-        (at(Prayer.maghrib, -40), golden),
-        (at(Prayer.maghrib), sunset),
-        (at(Prayer.maghrib, 25), dusk),
-        (at(Prayer.isha), night),
-      ]);
-    }
-    frames.sort((a, b) => a.$1.compareTo(b.$1));
-    (DateTime, Sky)? before;
-    for (final after in frames) {
-      if (after.$1.isAfter(now)) {
-        if (before == null) return after.$2;
-        return lerp(
-          before.$2,
-          after.$2,
-          now.difference(before.$1).inSeconds /
-              after.$1.difference(before.$1).inSeconds,
-        );
-      }
-      before = after;
-    }
-    return before?.$2 ?? night;
-  }
-
-  // Named and shaped like Flutter's own lerp functions.
-  // ignore: prefer_constructors_over_static_methods
-  static Sky lerp(Sky a, Sky b, double t) => Sky(
-    Color.lerp(a.top, b.top, t)!,
-    Color.lerp(a.middle, b.middle, t)!,
-    Color.lerp(a.horizon, b.horizon, t)!,
-  );
-
   /// 1 in the deep of night, 0 by day. Stars follow it.
   double get darkness => (1 - top.computeLuminance() / 0.02).clamp(0.0, 1.0);
 
@@ -161,9 +160,8 @@ final class SkyPreview extends Notifier<DateTime?> {
   @override
   DateTime? build() => null;
 
-  // A method reads better than a setter from the gesture callback.
-  // ignore: use_setters_to_change_properties
-  void show(DateTime? at) => state = at;
+  DateTime? get moment => state;
+  set moment(DateTime? at) => state = at;
 }
 
 /// The sky as it is now, refreshed each minute.

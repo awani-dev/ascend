@@ -20,7 +20,7 @@ internal object Vibrations {
     @Suppress("DEPRECATION")
     fun play(context: Context, vibration: NativeVibration) {
         val pattern = pattern(vibration) ?: return
-        val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
+        val vibrator = context.getSystemService(Vibrator::class.java) ?: return
         val attributes = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
             .build()
