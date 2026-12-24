@@ -2142,4 +2142,91 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deleteLabel => 'حذف کریں';
+
+  @override
+  String get remindersAreOff => 'یاد دہانیاں بند ہیں';
+
+  @override
+  String get turnOn => 'چالو کریں';
+
+  @override
+  String get bellOneDay =>
+      'صرف اس دن کے لیے۔ اس کے بعد پھر آپ کی ترتیبات چلیں گی۔';
+
+  @override
+  String get restore => 'بحال کریں';
+
+  @override
+  String backupFrom(String date) {
+    return 'یہ بیک اپ $date کا ہے۔';
+  }
+
+  @override
+  String get undoForDays => 'آپ 7 دن تک یہیں سے اسے واپس لا سکتے ہیں۔';
+
+  @override
+  String get resetConfirm =>
+      'آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی باقی رہیں گے۔';
+
+  @override
+  String get undoReplace => 'بحالی یا ری سیٹ واپس لیں';
+
+  @override
+  String backFrom(String date) {
+    return 'سب کچھ ویسا ہو جائے گا جیسا $date کو تھا۔';
+  }
+
+  @override
+  String get undone => 'سب کچھ پہلے جیسا ہو گیا';
+
+  @override
+  String get backupPrivate =>
+      'جس کے پاس یہ فائل ہو وہ اسے پڑھ سکتا ہے، آپ کا مقام بھی۔';
+
+  @override
+  String get notSaved => 'آپ کی تبدیلیاں محفوظ نہیں ہوئیں';
+
+  @override
+  String get keepEditing => 'ترمیم جاری رکھیں';
+
+  @override
+  String get notLoaded => 'یہ لوڈ نہیں ہو سکا۔';
+
+  @override
+  String get timeZoneUnknown => 'فہرست میں سے ٹائم زون چنیں۔';
+
+  @override
+  String get startAgainHint => 'ان اذکار کی تمام گنتی صاف ہو جائے گی۔';
+
+  @override
+  String get wrongAnswer => 'درست نہیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get colorGreen => 'سبز';
+
+  @override
+  String get colorBlue => 'نیلا';
+
+  @override
+  String get colorPurple => 'جامنی';
+
+  @override
+  String get colorRed => 'سرخ';
+
+  @override
+  String get colorOrange => 'نارنجی';
+
+  @override
+  String get colorOlive => 'زیتونی';
+
+  @override
+  String get colorGray => 'سرمئی';
+
+  @override
+  String searchLimited(String count) {
+    return 'صرف پہلی $count آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔';
+  }
+
+  @override
+  String get fastDaysUndone => 'الگ دنوں کی تبدیلیاں ہٹا دی گئیں';
 }

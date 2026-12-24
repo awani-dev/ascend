@@ -3,6 +3,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
+import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,9 +16,6 @@ class FastingSettingsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final fasting = ref.watch(settingsProvider.select((s) => s.fasting));
-    final remindersOn = ref.watch(
-      settingsProvider.select((s) => s.notifications.enabled),
-    );
     void set(FastingSettings value) =>
         ref.change((s) => s.copyWith(fasting: value));
     const defaults = FastingSettings();
@@ -31,7 +29,7 @@ class FastingSettingsView extends ConsumerWidget {
           onChanged: (v) => set(fasting.copyWith(askOnHome: v)),
         ),
         SettingsHeading(l10n.reminders),
-        if (!remindersOn) Text(l10n.remindersOff),
+        const RemindersOffNotice(),
         TimedReminderTile(
           title: l10n.suhoorReminder,
           value: fasting.suhoorReminder,

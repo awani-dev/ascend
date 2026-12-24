@@ -2131,4 +2131,91 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteLabel => 'মুছুন';
+
+  @override
+  String get remindersAreOff => 'রিমাইন্ডার বন্ধ আছে';
+
+  @override
+  String get turnOn => 'চালু করুন';
+
+  @override
+  String get bellOneDay =>
+      'শুধু এই দিনের জন্য। এরপর আবার আপনার সেটিংস কার্যকর হবে।';
+
+  @override
+  String get restore => 'ফিরিয়ে আনুন';
+
+  @override
+  String backupFrom(String date) {
+    return 'এই ব্যাকআপটি $date তারিখের।';
+  }
+
+  @override
+  String get undoForDays => '৭ দিন পর্যন্ত এখান থেকে এটি বাতিল করা যাবে।';
+
+  @override
+  String get resetConfirm =>
+      'আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি ও গণনা থাকবে।';
+
+  @override
+  String get undoReplace => 'ফিরিয়ে আনা বা রিসেট বাতিল করুন';
+
+  @override
+  String backFrom(String date) {
+    return 'সবকিছু $date তারিখের অবস্থায় ফিরে যাবে।';
+  }
+
+  @override
+  String get undone => 'সবকিছু আগের মতো হয়েছে';
+
+  @override
+  String get backupPrivate =>
+      'যার কাছে ফাইলটি আছে সে এটি পড়তে পারে, আপনার অবস্থানও।';
+
+  @override
+  String get notSaved => 'আপনার পরিবর্তন সংরক্ষণ করা হয়নি';
+
+  @override
+  String get keepEditing => 'সম্পাদনা চালিয়ে যান';
+
+  @override
+  String get notLoaded => 'এটি লোড করা যায়নি।';
+
+  @override
+  String get timeZoneUnknown => 'তালিকা থেকে একটি টাইম জোন বেছে নিন।';
+
+  @override
+  String get startAgainHint => 'এই আজকারের সব গণনা মুছে যাবে।';
+
+  @override
+  String get wrongAnswer => 'সঠিক হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get colorGreen => 'সবুজ';
+
+  @override
+  String get colorBlue => 'নীল';
+
+  @override
+  String get colorPurple => 'বেগুনি';
+
+  @override
+  String get colorRed => 'লাল';
+
+  @override
+  String get colorOrange => 'কমলা';
+
+  @override
+  String get colorOlive => 'জলপাই';
+
+  @override
+  String get colorGray => 'ধূসর';
+
+  @override
+  String searchLimited(String count) {
+    return 'শুধু প্রথম $countটি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন।';
+  }
+
+  @override
+  String get fastDaysUndone => 'আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে';
 }

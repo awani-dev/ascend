@@ -2170,4 +2170,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteLabel => 'حذف';
+
+  @override
+  String get remindersAreOff => 'التذكيرات متوقفة';
+
+  @override
+  String get turnOn => 'تشغيل';
+
+  @override
+  String get bellOneDay => 'لهذا اليوم فقط، ثم تعود إعداداتك.';
+
+  @override
+  String get restore => 'استعادة';
+
+  @override
+  String backupFrom(String date) {
+    return 'هذه النسخة من $date.';
+  }
+
+  @override
+  String get undoForDays => 'يمكنك التراجع من هنا خلال 7 أيام.';
+
+  @override
+  String get resetConfirm =>
+      'تعود خطة الصيام وتعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك وعلاماتك وتقدّمك في القراءة وعدّاداتك.';
+
+  @override
+  String get undoReplace => 'التراجع عن الاستعادة أو إعادة الضبط';
+
+  @override
+  String backFrom(String date) {
+    return 'يعود كل شيء كما كان في $date.';
+  }
+
+  @override
+  String get undone => 'عاد كل شيء كما كان';
+
+  @override
+  String get backupPrivate => 'كل من لديه الملف يستطيع قراءته، بما فيه موقعك.';
+
+  @override
+  String get notSaved => 'لم تُحفظ تغييراتك';
+
+  @override
+  String get keepEditing => 'متابعة التعديل';
+
+  @override
+  String get notLoaded => 'تعذّر تحميل هذا.';
+
+  @override
+  String get timeZoneUnknown => 'اختر منطقة زمنية من القائمة.';
+
+  @override
+  String get startAgainHint => 'تُصفَّر كل عدّادات هذه الأذكار.';
+
+  @override
+  String get wrongAnswer => 'غير صحيح. حاول مرة أخرى.';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorPurple => 'بنفسجي';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorOlive => 'زيتوني';
+
+  @override
+  String get colorGray => 'رمادي';
+
+  @override
+  String searchLimited(String count) {
+    return 'تظهر أول $count آية فقط. أضف كلمة لتضييق البحث.';
+  }
+
+  @override
+  String get fastDaysUndone => 'أُزيلت تغييرات الأيام المفردة';
 }

@@ -1,6 +1,7 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/haptic_settings_view.dart';
@@ -51,6 +52,7 @@ class AthkarSettingsView extends ConsumerWidget {
           onChanged: (v) => set(athkar.copyWith(eveningEnd: v)),
         ),
         SettingsHeading(l10n.reminders),
+        const RemindersOffNotice(),
         TimedReminderTile(
           title: l10n.reminderAfter(l10n.fajr),
           value: athkar.morningReminder,

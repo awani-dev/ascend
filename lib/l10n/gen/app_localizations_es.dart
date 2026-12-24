@@ -2157,4 +2157,91 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Eliminar';
+
+  @override
+  String get remindersAreOff => 'Los recordatorios están desactivados';
+
+  @override
+  String get turnOn => 'Activar';
+
+  @override
+  String get bellOneDay =>
+      'Solo para este día. Después vuelven a valer tus ajustes.';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String backupFrom(String date) {
+    return 'Esta copia es del $date.';
+  }
+
+  @override
+  String get undoForDays => 'Puedes deshacerlo aquí durante 7 días.';
+
+  @override
+  String get resetConfirm =>
+      'Tu plan de ayuno, las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma, alarmas, marcadores, progreso de lectura y cuentas.';
+
+  @override
+  String get undoReplace => 'Deshacer la restauración o el restablecimiento';
+
+  @override
+  String backFrom(String date) {
+    return 'Todo vuelve a como estaba el $date.';
+  }
+
+  @override
+  String get undone => 'Todo está como antes';
+
+  @override
+  String get backupPrivate =>
+      'Cualquiera que tenga el archivo puede leerlo, incluida tu ubicación.';
+
+  @override
+  String get notSaved => 'No se guardaron tus cambios';
+
+  @override
+  String get keepEditing => 'Seguir editando';
+
+  @override
+  String get notLoaded => 'No se pudo cargar.';
+
+  @override
+  String get timeZoneUnknown => 'Elige una zona horaria de la lista.';
+
+  @override
+  String get startAgainHint => 'Se borran todas las cuentas de estos adhkar.';
+
+  @override
+  String get wrongAnswer => 'No es correcto. Inténtalo de nuevo.';
+
+  @override
+  String get colorGreen => 'Verde';
+
+  @override
+  String get colorBlue => 'Azul';
+
+  @override
+  String get colorPurple => 'Morado';
+
+  @override
+  String get colorRed => 'Rojo';
+
+  @override
+  String get colorOrange => 'Naranja';
+
+  @override
+  String get colorOlive => 'Oliva';
+
+  @override
+  String get colorGray => 'Gris';
+
+  @override
+  String searchLimited(String count) {
+    return 'Solo se muestran los primeros $count versículos. Añade una palabra para afinar.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Se quitaron los cambios de días sueltos';
 }

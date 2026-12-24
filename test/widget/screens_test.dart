@@ -314,7 +314,10 @@ void main() {
     await tester.settle();
     await tester.tap(find.byTooltip('Fajr · Sound · Tomorrow'));
     await tester.settle();
-    expect(find.text('Fajr · Vibrate only · Tomorrow'), findsOneWidget);
+    expect(
+      find.textContaining('Fajr · Vibrate only · Tomorrow\nFor this day only'),
+      findsOneWidget,
+    );
     expect(a.store.value.notifications.bells, {
       '2026-03-11|fajr': BellMode.vibrate,
     });

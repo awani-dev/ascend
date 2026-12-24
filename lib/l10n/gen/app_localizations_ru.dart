@@ -2174,4 +2174,91 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Удалить';
+
+  @override
+  String get remindersAreOff => 'Напоминания выключены';
+
+  @override
+  String get turnOn => 'Включить';
+
+  @override
+  String get bellOneDay =>
+      'Только на этот день. Потом снова действуют ваши настройки.';
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String backupFrom(String date) {
+    return 'Дата этой копии: $date.';
+  }
+
+  @override
+  String get undoForDays => 'Это можно отменить здесь в течение 7 дней.';
+
+  @override
+  String get resetConfirm =>
+      'План поста, поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык, будильники, закладки, прогресс чтения и счёт останутся.';
+
+  @override
+  String get undoReplace => 'Отменить восстановление или сброс';
+
+  @override
+  String backFrom(String date) {
+    return 'Всё станет таким, каким было на дату: $date.';
+  }
+
+  @override
+  String get undone => 'Всё снова как было';
+
+  @override
+  String get backupPrivate =>
+      'Любой, у кого есть файл, может его прочитать, включая ваше место.';
+
+  @override
+  String get notSaved => 'Изменения не сохранены';
+
+  @override
+  String get keepEditing => 'Продолжить';
+
+  @override
+  String get notLoaded => 'Не удалось загрузить.';
+
+  @override
+  String get timeZoneUnknown => 'Выберите часовой пояс из списка.';
+
+  @override
+  String get startAgainHint => 'Весь счёт этих азкаров будет сброшен.';
+
+  @override
+  String get wrongAnswer => 'Неверно. Попробуйте ещё раз.';
+
+  @override
+  String get colorGreen => 'Зелёный';
+
+  @override
+  String get colorBlue => 'Синий';
+
+  @override
+  String get colorPurple => 'Фиолетовый';
+
+  @override
+  String get colorRed => 'Красный';
+
+  @override
+  String get colorOrange => 'Оранжевый';
+
+  @override
+  String get colorOlive => 'Оливковый';
+
+  @override
+  String get colorGray => 'Серый';
+
+  @override
+  String searchLimited(String count) {
+    return 'Показаны только первые аяты ($count). Добавьте слово, чтобы уточнить поиск.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Изменения отдельных дней удалены';
 }

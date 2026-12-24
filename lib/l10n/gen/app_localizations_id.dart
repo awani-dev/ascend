@@ -2143,4 +2143,91 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Hapus';
+
+  @override
+  String get remindersAreOff => 'Pengingat nonaktif';
+
+  @override
+  String get turnOn => 'Aktifkan';
+
+  @override
+  String get bellOneDay =>
+      'Hanya untuk hari ini. Setelah itu setelan Anda berlaku lagi.';
+
+  @override
+  String get restore => 'Pulihkan';
+
+  @override
+  String backupFrom(String date) {
+    return 'Cadangan ini dari $date.';
+  }
+
+  @override
+  String get undoForDays => 'Anda dapat mengurungkannya di sini selama 7 hari.';
+
+  @override
+  String get resetConfirm =>
+      'Rencana puasa, koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, alarm, penanda, kemajuan bacaan, dan hitungan Anda tetap ada.';
+
+  @override
+  String get undoReplace => 'Urungkan pemulihan atau reset';
+
+  @override
+  String backFrom(String date) {
+    return 'Semuanya kembali seperti pada $date.';
+  }
+
+  @override
+  String get undone => 'Semuanya kembali seperti semula';
+
+  @override
+  String get backupPrivate =>
+      'Siapa pun yang memiliki berkas ini dapat membacanya, termasuk lokasi Anda.';
+
+  @override
+  String get notSaved => 'Perubahan Anda tidak disimpan';
+
+  @override
+  String get keepEditing => 'Lanjutkan mengedit';
+
+  @override
+  String get notLoaded => 'Ini tidak dapat dimuat.';
+
+  @override
+  String get timeZoneUnknown => 'Pilih zona waktu dari daftar.';
+
+  @override
+  String get startAgainHint => 'Semua hitungan zikir ini dihapus.';
+
+  @override
+  String get wrongAnswer => 'Belum benar. Coba lagi.';
+
+  @override
+  String get colorGreen => 'Hijau';
+
+  @override
+  String get colorBlue => 'Biru';
+
+  @override
+  String get colorPurple => 'Ungu';
+
+  @override
+  String get colorRed => 'Merah';
+
+  @override
+  String get colorOrange => 'Oranye';
+
+  @override
+  String get colorOlive => 'Zaitun';
+
+  @override
+  String get colorGray => 'Abu-abu';
+
+  @override
+  String searchLimited(String count) {
+    return 'Hanya $count ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Perubahan hari tertentu dihapus';
 }

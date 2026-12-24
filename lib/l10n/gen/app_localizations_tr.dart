@@ -2143,4 +2143,91 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Sil';
+
+  @override
+  String get remindersAreOff => 'Hatırlatmalar kapalı';
+
+  @override
+  String get turnOn => 'Aç';
+
+  @override
+  String get bellOneDay =>
+      'Yalnızca bu gün için. Sonra ayarların yeniden geçerli olur.';
+
+  @override
+  String get restore => 'Geri yükle';
+
+  @override
+  String backupFrom(String date) {
+    return 'Bu yedeğin tarihi: $date.';
+  }
+
+  @override
+  String get undoForDays => 'Bunu 7 gün boyunca buradan geri alabilirsin.';
+
+  @override
+  String get resetConfirm =>
+      'Oruç planın, vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin, alarmların, yer imlerin, okuma ilerlemen ve sayıların kalır.';
+
+  @override
+  String get undoReplace => 'Geri yüklemeyi veya sıfırlamayı geri al';
+
+  @override
+  String backFrom(String date) {
+    return 'Her şey $date tarihindeki hâline döner.';
+  }
+
+  @override
+  String get undone => 'Her şey eski hâline döndü';
+
+  @override
+  String get backupPrivate =>
+      'Dosyaya sahip olan herkes onu okuyabilir, konumun da dahil.';
+
+  @override
+  String get notSaved => 'Değişikliklerin kaydedilmedi';
+
+  @override
+  String get keepEditing => 'Düzenlemeye devam et';
+
+  @override
+  String get notLoaded => 'Bu yüklenemedi.';
+
+  @override
+  String get timeZoneUnknown => 'Listeden bir saat dilimi seç.';
+
+  @override
+  String get startAgainHint => 'Bu zikirlerin tüm sayıları sıfırlanır.';
+
+  @override
+  String get wrongAnswer => 'Doğru değil. Tekrar dene.';
+
+  @override
+  String get colorGreen => 'Yeşil';
+
+  @override
+  String get colorBlue => 'Mavi';
+
+  @override
+  String get colorPurple => 'Mor';
+
+  @override
+  String get colorRed => 'Kırmızı';
+
+  @override
+  String get colorOrange => 'Turuncu';
+
+  @override
+  String get colorOlive => 'Zeytin yeşili';
+
+  @override
+  String get colorGray => 'Gri';
+
+  @override
+  String searchLimited(String count) {
+    return 'Yalnızca ilk $count ayet gösteriliyor. Daraltmak için bir kelime ekle.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Tek günlük değişiklikler kaldırıldı';
 }

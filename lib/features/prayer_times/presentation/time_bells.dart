@@ -8,6 +8,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +44,9 @@ class PrayerBell extends ConsumerWidget {
       vibration: (settings) => settings.ruleFor(prayer).vibration,
       change: (settings, mode) =>
           settings.withBell(date, prayer, mode, today: today),
+      note: (settings) => settings.changedBell(date, prayer) == null
+          ? null
+          : context.l10n.bellOneDay,
       color: color,
     );
   }
@@ -83,6 +87,7 @@ class _BellButton extends ConsumerWidget {
     required this.vibration,
     required this.change,
     required this.color,
+    this.note,
     this.hasSound = true,
   });
 
@@ -93,11 +98,26 @@ class _BellButton extends ConsumerWidget {
   final bool hasSound;
   final ReminderVibration Function(NotificationSettings) vibration;
   final NotificationSettings Function(NotificationSettings, BellMode) change;
+
+  /// What to add when the bell has been changed.
+  final String? Function(NotificationSettings changed)? note;
   final Color color;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    if (!ref.watch(settingsProvider.select((s) => s.notifications.enabled))) {
+      return IconButton(
+        tooltip: '$name · ${l10n.remindersAreOff}',
+        onPressed: () => _show(
+          context,
+          l10n.remindersAreOff,
+          action: l10n.turnOn,
+          onAction: ref.turnOnReminders,
+        ),
+        icon: _BellIcon(mode: BellMode.silent, color: color),
+      );
+    }
     final device = ref.watch(servicesProvider).device;
     // On iPhone the system alone decides about vibration.
     final canVibrate =
@@ -121,29 +141,52 @@ class _BellButton extends ConsumerWidget {
       tooltip: describe(mode),
       onPressed: () {
         final settings = ref.read(settingsProvider).notifications;
+        // Another day or page may have taken the place of this button by the
+        // time of the undo.
+        final notifier = ref.read(settingsProvider.notifier);
         unawaited(
-          ref
-              .read(settingsProvider.notifier)
-              .change(
-                (s) => s.copyWith(notifications: change(s.notifications, next)),
-              ),
+          notifier.change(
+            (s) => s.copyWith(notifications: change(s.notifications, next)),
+          ),
         );
         // Lets the user feel what will come.
         if (next == BellMode.vibrate) {
           unawaited(device.previewVibration(vibration(settings).orNormal));
         }
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              duration: const Duration(seconds: 2),
-              content: Text(describe(next)),
+        _show(
+          context,
+          [describe(next), ?note?.call(change(settings, next))].join('\n'),
+          action: l10n.undo,
+          onAction: () => unawaited(
+            notifier.change(
+              (s) => s.copyWith(
+                notifications: s.notifications.copyWith(
+                  bells: settings.bells,
+                  extras: settings.extras,
+                ),
+              ),
             ),
-          );
+          ),
+        );
       },
       icon: _BellIcon(mode: mode, color: color),
     );
   }
+
+  static void _show(
+    BuildContext context,
+    String text, {
+    required String action,
+    required VoidCallback onAction,
+  }) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        persist: false,
+        action: SnackBarAction(label: action, onPressed: onAction),
+      ),
+    );
 }
 
 class _BellIcon extends StatelessWidget {

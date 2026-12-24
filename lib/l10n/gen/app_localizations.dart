@@ -3860,6 +3860,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteLabel;
+
+  /// No description provided for @remindersAreOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off'**
+  String get remindersAreOff;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
+
+  /// No description provided for @bellOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'For this day only. After it, your settings apply again.'**
+  String get bellOneDay;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @backupFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from {date}.'**
+  String backupFrom(String date);
+
+  /// No description provided for @undoForDays.
+  ///
+  /// In en, this message translates to:
+  /// **'You can undo this here for 7 days.'**
+  String get undoForDays;
+
+  /// No description provided for @resetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.'**
+  String get resetConfirm;
+
+  /// No description provided for @undoReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo restore or reset'**
+  String get undoReplace;
+
+  /// No description provided for @backFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything goes back to how it was on {date}.'**
+  String backFrom(String date);
+
+  /// No description provided for @undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is back as it was'**
+  String get undone;
+
+  /// No description provided for @backupPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who has the file can read it, including your location.'**
+  String get backupPrivate;
+
+  /// No description provided for @notSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes were not saved'**
+  String get notSaved;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @notLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be loaded.'**
+  String get notLoaded;
+
+  /// No description provided for @timeZoneUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time zone from the list.'**
+  String get timeZoneUnknown;
+
+  /// No description provided for @startAgainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All counts of these athkar are cleared.'**
+  String get startAgainHint;
+
+  /// No description provided for @wrongAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not right. Try again.'**
+  String get wrongAnswer;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get colorPurple;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorOlive.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get colorOlive;
+
+  /// No description provided for @colorGray.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get colorGray;
+
+  /// No description provided for @searchLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {count} verses are shown. Add a word to find fewer.'**
+  String searchLimited(String count);
+
+  /// No description provided for @fastDaysUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to single days were removed'**
+  String get fastDaysUndone;
 }
 
 class _AppLocalizationsDelegate

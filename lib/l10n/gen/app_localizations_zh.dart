@@ -2065,4 +2065,89 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteLabel => '删除';
+
+  @override
+  String get remindersAreOff => '提醒已关闭';
+
+  @override
+  String get turnOn => '打开';
+
+  @override
+  String get bellOneDay => '仅限这一天。之后恢复您的设置。';
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String backupFrom(String date) {
+    return '此备份的日期是$date。';
+  }
+
+  @override
+  String get undoForDays => '7 天内可以在这里撤销。';
+
+  @override
+  String get resetConfirm =>
+      '斋戒计划、时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。';
+
+  @override
+  String get undoReplace => '撤销恢复或重置';
+
+  @override
+  String backFrom(String date) {
+    return '一切会回到$date时的状态。';
+  }
+
+  @override
+  String get undone => '一切已恢复原样';
+
+  @override
+  String get backupPrivate => '任何拿到此文件的人都能读取其中内容，包括您的位置。';
+
+  @override
+  String get notSaved => '您的更改未保存';
+
+  @override
+  String get keepEditing => '继续编辑';
+
+  @override
+  String get notLoaded => '无法加载此内容。';
+
+  @override
+  String get timeZoneUnknown => '请从列表中选择时区。';
+
+  @override
+  String get startAgainHint => '这组记主词的所有计数都会清零。';
+
+  @override
+  String get wrongAnswer => '不正确，请再试一次。';
+
+  @override
+  String get colorGreen => '绿色';
+
+  @override
+  String get colorBlue => '蓝色';
+
+  @override
+  String get colorPurple => '紫色';
+
+  @override
+  String get colorRed => '红色';
+
+  @override
+  String get colorOrange => '橙色';
+
+  @override
+  String get colorOlive => '橄榄色';
+
+  @override
+  String get colorGray => '灰色';
+
+  @override
+  String searchLimited(String count) {
+    return '仅显示前 $count 节经文。再加一个词可缩小范围。';
+  }
+
+  @override
+  String get fastDaysUndone => '单日更改已移除';
 }

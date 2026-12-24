@@ -2141,4 +2141,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteLabel => 'हटाएँ';
+
+  @override
+  String get remindersAreOff => 'रिमाइंडर बंद हैं';
+
+  @override
+  String get turnOn => 'चालू करें';
+
+  @override
+  String get bellOneDay =>
+      'सिर्फ़ इस दिन के लिए। इसके बाद फिर आपकी सेटिंग लागू होगी।';
+
+  @override
+  String get restore => 'बहाल करें';
+
+  @override
+  String backupFrom(String date) {
+    return 'यह बैकअप $date का है।';
+  }
+
+  @override
+  String get undoForDays => 'आप इसे 7 दिन तक यहाँ से वापस ला सकते हैं।';
+
+  @override
+  String get resetConfirm =>
+      'आपकी रोज़े की योजना, समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती बनी रहेंगी।';
+
+  @override
+  String get undoReplace => 'बहाली या रीसेट वापस लें';
+
+  @override
+  String backFrom(String date) {
+    return 'सब कुछ वैसा हो जाएगा जैसा $date को था।';
+  }
+
+  @override
+  String get undone => 'सब कुछ पहले जैसा हो गया';
+
+  @override
+  String get backupPrivate =>
+      'जिसके पास यह फ़ाइल है, वह इसे पढ़ सकता है, आपकी जगह भी।';
+
+  @override
+  String get notSaved => 'आपके बदलाव सहेजे नहीं गए';
+
+  @override
+  String get keepEditing => 'बदलना जारी रखें';
+
+  @override
+  String get notLoaded => 'यह लोड नहीं हो सका।';
+
+  @override
+  String get timeZoneUnknown => 'सूची में से समय क्षेत्र चुनें।';
+
+  @override
+  String get startAgainHint => 'इन अज़कार की सारी गिनती मिट जाएगी।';
+
+  @override
+  String get wrongAnswer => 'सही नहीं है। फिर कोशिश करें।';
+
+  @override
+  String get colorGreen => 'हरा';
+
+  @override
+  String get colorBlue => 'नीला';
+
+  @override
+  String get colorPurple => 'बैंगनी';
+
+  @override
+  String get colorRed => 'लाल';
+
+  @override
+  String get colorOrange => 'नारंगी';
+
+  @override
+  String get colorOlive => 'ज़ैतूनी';
+
+  @override
+  String get colorGray => 'स्लेटी';
+
+  @override
+  String searchLimited(String count) {
+    return 'सिर्फ़ पहली $count आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें।';
+  }
+
+  @override
+  String get fastDaysUndone => 'अलग-अलग दिनों के बदलाव हटा दिए गए';
 }

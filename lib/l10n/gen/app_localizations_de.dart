@@ -2161,4 +2161,92 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Löschen';
+
+  @override
+  String get remindersAreOff => 'Erinnerungen sind aus';
+
+  @override
+  String get turnOn => 'Einschalten';
+
+  @override
+  String get bellOneDay =>
+      'Nur für diesen Tag. Danach gelten wieder deine Einstellungen.';
+
+  @override
+  String get restore => 'Wiederherstellen';
+
+  @override
+  String backupFrom(String date) {
+    return 'Diese Sicherung ist vom $date.';
+  }
+
+  @override
+  String get undoForDays => 'Du kannst das hier 7 Tage lang rückgängig machen.';
+
+  @override
+  String get resetConfirm =>
+      'Dein Fastenplan, Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache, Wecker, Lesezeichen, Lesefortschritt und Zählstände bleiben.';
+
+  @override
+  String get undoReplace =>
+      'Wiederherstellen oder Zurücksetzen rückgängig machen';
+
+  @override
+  String backFrom(String date) {
+    return 'Alles wird wieder so, wie es am $date war.';
+  }
+
+  @override
+  String get undone => 'Alles ist wieder wie vorher';
+
+  @override
+  String get backupPrivate =>
+      'Wer die Datei hat, kann sie lesen, auch deinen Ort.';
+
+  @override
+  String get notSaved => 'Deine Änderungen wurden nicht gespeichert';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get notLoaded => 'Das konnte nicht geladen werden.';
+
+  @override
+  String get timeZoneUnknown => 'Wähle eine Zeitzone aus der Liste.';
+
+  @override
+  String get startAgainHint => 'Alle Zählstände dieser Adhkar werden gelöscht.';
+
+  @override
+  String get wrongAnswer => 'Das stimmt nicht. Versuch es noch einmal.';
+
+  @override
+  String get colorGreen => 'Grün';
+
+  @override
+  String get colorBlue => 'Blau';
+
+  @override
+  String get colorPurple => 'Lila';
+
+  @override
+  String get colorRed => 'Rot';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorOlive => 'Oliv';
+
+  @override
+  String get colorGray => 'Grau';
+
+  @override
+  String searchLimited(String count) {
+    return 'Nur die ersten $count Verse werden gezeigt. Mit einem weiteren Wort findest du genauer.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Änderungen einzelner Tage wurden entfernt';
 }

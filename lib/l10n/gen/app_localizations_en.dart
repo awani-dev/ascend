@@ -2150,4 +2150,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteLabel => 'Delete';
+
+  @override
+  String get remindersAreOff => 'Reminders are off';
+
+  @override
+  String get turnOn => 'Turn on';
+
+  @override
+  String get bellOneDay =>
+      'For this day only. After it, your settings apply again.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String backupFrom(String date) {
+    return 'This backup is from $date.';
+  }
+
+  @override
+  String get undoForDays => 'You can undo this here for 7 days.';
+
+  @override
+  String get resetConfirm =>
+      'Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.';
+
+  @override
+  String get undoReplace => 'Undo restore or reset';
+
+  @override
+  String backFrom(String date) {
+    return 'Everything goes back to how it was on $date.';
+  }
+
+  @override
+  String get undone => 'Everything is back as it was';
+
+  @override
+  String get backupPrivate =>
+      'Anyone who has the file can read it, including your location.';
+
+  @override
+  String get notSaved => 'Your changes were not saved';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get notLoaded => 'This could not be loaded.';
+
+  @override
+  String get timeZoneUnknown => 'Choose a time zone from the list.';
+
+  @override
+  String get startAgainHint => 'All counts of these athkar are cleared.';
+
+  @override
+  String get wrongAnswer => 'Not right. Try again.';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorOlive => 'Olive';
+
+  @override
+  String get colorGray => 'Gray';
+
+  @override
+  String searchLimited(String count) {
+    return 'Only the first $count verses are shown. Add a word to find fewer.';
+  }
+
+  @override
+  String get fastDaysUndone => 'Changes to single days were removed';
 }
