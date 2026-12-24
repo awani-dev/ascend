@@ -129,7 +129,11 @@ typedef LocationFix = ({GeoPoint point, double? accuracyMeters});
 /// Device positioning. Needs no network.
 abstract interface class DeviceLocator {
   /// An [exact] fix takes longer and uses more battery than a rough one.
-  Future<Result<LocationFix>> locate({required bool exact});
+  /// Only with [mayAsk] does it ask for a permission that is missing.
+  Future<Result<LocationFix>> locate({
+    required bool exact,
+    required bool mayAsk,
+  });
   Future<String> deviceZoneId();
 }
 
@@ -140,8 +144,8 @@ final class DetectPlace {
   final DeviceLocator _locator;
   final CityRepository _cities;
 
-  Future<Result<Place>> call({bool exact = true}) async {
-    final located = await _locator.locate(exact: exact);
+  Future<Result<Place>> call({bool exact = true, bool mayAsk = true}) async {
+    final located = await _locator.locate(exact: exact, mayAsk: mayAsk);
     switch (located) {
       case Err(:final failure):
         return Err(failure);

@@ -176,7 +176,16 @@ final class FakeLocator implements DeviceLocator {
   Result<LocationFix> result;
 
   @override
-  Future<Result<LocationFix>> locate({required bool exact}) async => result;
+  Future<Result<LocationFix>> locate({
+    required bool exact,
+    required bool mayAsk,
+  }) async {
+    asked.add(mayAsk);
+    return result;
+  }
+
+  /// Whether each call was allowed to ask for the permission.
+  final List<bool> asked = [];
 
   @override
   Future<String> deviceZoneId() async => 'Africa/Algiers';
@@ -385,7 +394,7 @@ final class TestApp {
       quran: quran ?? EmptyQuran(),
       fasting: SqliteFastingRepository(db),
       cities: cities ?? FakeCities(),
-      locator: FakeLocator(const Err(LocationUnavailable())),
+      locator: locator,
       device: device,
       files: files,
       backup: UserBackup(db),
@@ -394,6 +403,7 @@ final class TestApp {
   }
 
   final files = FakeFiles();
+  final database = openInMemoryUserDatabase();
   final FixedClock clock;
   final MemorySettings store;
   final AppSettings initial;

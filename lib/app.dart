@@ -53,24 +53,51 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     unawaited(_checkTravel());
   }
 
+  bool _isLocating = false;
+
   Future<void> _checkTravel() async {
     final settings = ref.read(settingsProvider);
     final old = settings.place;
-    if (!settings.onboarded || old?.source != LocationSource.gps) return;
-    final services = ref.read(servicesProvider);
-    final detect = DetectPlace(services.locator, services.cities);
-    final found = await detect(exact: false);
-    final place = found.valueOrNull;
-    if (!mounted || place == null || !_hasMoved(old!, place)) return;
-    final controller = ref.read(settingsProvider.notifier);
-    if (settings.autoUpdateLocation) {
-      await controller.setPlace(place);
+    if (_isLocating ||
+        !settings.onboarded ||
+        old?.source != LocationSource.gps) {
       return;
     }
+    final services = ref.read(servicesProvider);
+    final detect = DetectPlace(services.locator, services.cities);
+    _isLocating = true;
+    // A question would come back at every opening, and closing it is one too.
+    final found = await detect(
+      exact: false,
+      mayAsk: false,
+    ).whenComplete(() => _isLocating = false);
+    final place = found.valueOrNull;
+    if (!mounted || place == null || !_hasMoved(old!, place)) return;
+    // The user may have chosen another place meanwhile.
+    if (ref.read(settingsProvider).place != old) return;
+    final controller = ref.read(settingsProvider.notifier);
     final l10n = lookupAppLocalizations(Locale(settings.display.language.code));
+    if (settings.autoUpdateLocation) {
+      await controller.setPlace(place);
+      if (place.countryCode != old.countryCode) {
+        _messenger.currentState?.showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 10),
+            persist: false,
+            content: Text(l10n.checkMethod),
+            action: SnackBarAction(
+              label: l10n.open,
+              onPressed: () => unawaited(_router.push('/section/calculation')),
+            ),
+          ),
+        );
+      }
+      return;
+    }
     _messenger.currentState?.showSnackBar(
       SnackBar(
         duration: const Duration(seconds: 10),
+        persist: false,
         content: Text(
           l10n.movedTo(place.nameFor(settings.display.language.code)),
         ),

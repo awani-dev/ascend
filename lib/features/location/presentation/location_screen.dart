@@ -7,6 +7,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final citySearchProvider = FutureProvider.autoDispose
@@ -61,9 +62,17 @@ class LocationScreen extends ConsumerWidget {
                     if (entersNewCountry &&
                         settings.place != null &&
                         context.mounted) {
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l10n.checkMethod)));
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.checkMethod),
+                          persist: false,
+                          action: SnackBarAction(
+                            label: l10n.open,
+                            onPressed: () =>
+                                unawaited(context.push('/section/calculation')),
+                          ),
+                        ),
+                      );
                     }
                   },
                 ),

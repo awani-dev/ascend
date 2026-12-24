@@ -89,12 +89,15 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
   }
 
   @override
-  Future<Result<LocationFix>> locate({required bool exact}) async {
+  Future<Result<LocationFix>> locate({
+    required bool exact,
+    required bool mayAsk,
+  }) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return const Err(LocationServiceDisabled());
     }
     var permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
+    if (permission == LocationPermission.denied && mayAsk) {
       permission = await Geolocator.requestPermission();
     }
     if (permission == LocationPermission.denied ||
