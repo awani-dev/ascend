@@ -65,7 +65,10 @@ void main() {
         calculation: calculation,
         athkar: athkar,
         // This day is in Ramadan, so a plan with it would not ask.
-        fasting: const FastingSettings(plan: FastingPlan(days: {})),
+        fasting: const FastingSettings(
+          askOnHome: true,
+          plan: FastingPlan(days: {}),
+        ),
       ),
     );
     app.device.blocked = blocked;
@@ -123,21 +126,31 @@ void main() {
     await stop(tester);
   });
 
-  testWidgets('athkar and the counter are buttons outside the times', (
+  testWidgets('athkar stand beside the counter only while their time lasts', (
     tester,
   ) async {
+    const labels = {8: 'Morning athkar', 13: null, 17: 'Evening athkar'};
     for (final scale in [1.0, 2.0]) {
-      await start(tester, hour: 17, scale: scale);
-      for (final label in ['Morning athkar', 'Evening athkar']) {
-        expect(inTimes(label), findsNothing);
-        await tapOn(tester, find.text(label));
-        expect(find.byType(AthkarReaderScreen), findsOneWidget);
-        await tester.tap(find.byType(BackButton));
-        await settle(tester);
+      for (final MapEntry(key: hour, value: due) in labels.entries) {
+        await start(tester, hour: hour, scale: scale);
+        for (final label in ['Morning athkar', 'Evening athkar']) {
+          expect(
+            find.text(label),
+            label == due ? findsOneWidget : findsNothing,
+            reason: '$label at $hour',
+          );
+        }
+        if (due != null) {
+          expect(inTimes(due), findsNothing);
+          await tapOn(tester, find.text(due));
+          expect(find.byType(AthkarReaderScreen), findsOneWidget);
+          await tester.tap(find.byType(BackButton));
+          await settle(tester);
+        }
+        await tapOn(tester, find.text('Dhikr counter'));
+        expect(find.byType(TasbeehCounterScreen), findsOneWidget);
+        await stop(tester);
       }
-      await tapOn(tester, find.text('Dhikr counter'));
-      expect(find.byType(TasbeehCounterScreen), findsOneWidget);
-      await stop(tester);
     }
   });
 

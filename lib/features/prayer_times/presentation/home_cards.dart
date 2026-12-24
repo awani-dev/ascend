@@ -88,8 +88,8 @@ class _BlockedWarningState extends ConsumerState<BlockedWarning> {
   }
 }
 
-/// The morning and evening athkar and the dhikr counter, side by side. The
-/// athkar that are due now stand out.
+/// The dhikr counter, and beside it the athkar of the morning or the evening
+/// while their time lasts.
 class DhikrButtons extends ConsumerWidget {
   const new({super.key});
 
@@ -100,7 +100,7 @@ class DhikrButtons extends ConsumerWidget {
     // The counter opens with the dhikr that was used last.
     final last = ref.watch(tasbeehProvider.select((t) => t.value?.current));
     final buttons = [
-      for (final period in AthkarPeriod.values)
+      if (due case final period?)
         (
           icon: DayMoment.ofPrayer(switch (period) {
             AthkarPeriod.morning => Prayer.sunrise,
@@ -110,7 +110,7 @@ class DhikrButtons extends ConsumerWidget {
             AthkarPeriod.morning => l10n.morningAthkar,
             AthkarPeriod.evening => l10n.eveningAthkar,
           },
-          isDue: period == due,
+          isDue: true,
           route: '/read-athkar/${period.categoryId}',
         ),
       (
@@ -120,8 +120,10 @@ class DhikrButtons extends ConsumerWidget {
         route: last == null ? '/tasbeeh' : '/tasbeeh/${last.id}',
       ),
     ];
-    // Large words need the whole width.
-    final isWide = MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.3;
+    // One button is a line of its own, and large words need the whole width.
+    final isWide =
+        buttons.length > 1 &&
+        MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.3;
     final children = [
       for (final button in buttons)
         _DhikrButton(
