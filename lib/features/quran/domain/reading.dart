@@ -84,7 +84,7 @@ final class Readings {
 }
 
 /// The verses of the whole Quran in their order, counted from 0.
-final class VerseOrder {
+final class AyahOrder {
   new(this.surahs) {
     var sum = 0;
     for (final surah in surahs) {

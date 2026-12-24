@@ -1,7 +1,7 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,8 +9,8 @@ import 'package:material_ui/material_ui.dart';
 class AlarmTimeEditor extends ConsumerWidget {
   const new({required this.alarm, required this.onChanged, super.key});
 
-  final PrayerAlarm alarm;
-  final ValueChanged<PrayerAlarm> onChanged;
+  final Alarm alarm;
+  final ValueChanged<Alarm> onChanged;
 
   void _setAnchor(AlarmAnchor anchor) {
     // Times per day are minutes from the anchor, or times on the clock. One
@@ -84,7 +84,7 @@ class AlarmTimeEditor extends ConsumerWidget {
             label: l10n.offset,
             value: alarm.offset.value,
             text: format.minutes(alarm.offset.value),
-            max: PrayerAlarm.maxOffset,
+            max: Alarm.maxOffset,
             step: 5,
             onChanged: (value) =>
                 onChanged(alarm.copyWith(offset: Minutes(value))),

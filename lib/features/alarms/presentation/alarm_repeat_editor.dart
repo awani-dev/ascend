@@ -3,19 +3,19 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Kind { once, weekly, interval, monthly, yearly, dates }
+enum _RepeatKind { once, weekly, interval, monthly, yearly, dates }
 
 /// The days on which the alarm rings.
 class AlarmRepeatEditor extends ConsumerWidget {
   const new({required this.alarm, required this.onChanged, super.key});
 
-  final PrayerAlarm alarm;
-  final ValueChanged<PrayerAlarm> onChanged;
+  final Alarm alarm;
+  final ValueChanged<Alarm> onChanged;
 
   void _set(AlarmRepeat repeat) {
     // Only chosen weekdays can have a time of their own.
@@ -37,12 +37,12 @@ class AlarmRepeatEditor extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final repeat = alarm.repeat;
     final kind = switch (repeat) {
-      OnceRepeat() => _Kind.once,
-      WeeklyRepeat() => _Kind.weekly,
-      IntervalRepeat() => _Kind.interval,
-      MonthlyRepeat() => _Kind.monthly,
-      YearlyRepeat() => _Kind.yearly,
-      DatesRepeat() => _Kind.dates,
+      OnceRepeat() => _RepeatKind.once,
+      WeeklyRepeat() => _RepeatKind.weekly,
+      IntervalRepeat() => _RepeatKind.interval,
+      MonthlyRepeat() => _RepeatKind.monthly,
+      YearlyRepeat() => _RepeatKind.yearly,
+      DatesRepeat() => _RepeatKind.dates,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,12 +54,12 @@ class AlarmRepeatEditor extends ConsumerWidget {
           runSpacing: 4,
           children: [
             for (final (option, label) in [
-              (_Kind.once, l10n.once),
-              (_Kind.weekly, l10n.repeatWeekly),
-              (_Kind.interval, l10n.repeatInterval),
-              (_Kind.monthly, l10n.repeatMonthly),
-              (_Kind.yearly, l10n.repeatYearly),
-              (_Kind.dates, l10n.repeatDates),
+              (_RepeatKind.once, l10n.once),
+              (_RepeatKind.weekly, l10n.repeatWeekly),
+              (_RepeatKind.interval, l10n.repeatInterval),
+              (_RepeatKind.monthly, l10n.repeatMonthly),
+              (_RepeatKind.yearly, l10n.repeatYearly),
+              (_RepeatKind.dates, l10n.repeatDates),
             ])
               ChoiceChip(
                 label: Text(label),
@@ -67,12 +67,16 @@ class AlarmRepeatEditor extends ConsumerWidget {
                 onSelected: (_) {
                   if (kind == option) return;
                   _set(switch (option) {
-                    _Kind.once => const OnceRepeat(),
-                    _Kind.weekly => const WeeklyRepeat(WeeklyRepeat.allDays),
-                    _Kind.interval => IntervalRepeat(2, today),
-                    _Kind.monthly => MonthlyRepeat({today.day}, isHijri: false),
-                    _Kind.yearly => _yearlyFrom(ref, isHijri: true),
-                    _Kind.dates => DatesRepeat({today.addDays(1)}),
+                    _RepeatKind.once => const OnceRepeat(),
+                    _RepeatKind.weekly => const WeeklyRepeat(
+                      WeeklyRepeat.allDays,
+                    ),
+                    _RepeatKind.interval => IntervalRepeat(2, today),
+                    _RepeatKind.monthly => MonthlyRepeat({
+                      today.day,
+                    }, isHijri: false),
+                    _RepeatKind.yearly => _yearlyFrom(ref, isHijri: true),
+                    _RepeatKind.dates => DatesRepeat({today.addDays(1)}),
                   });
                 },
               ),
@@ -127,11 +131,11 @@ class _Weekly extends ConsumerWidget {
     required this.onChanged,
   });
 
-  final PrayerAlarm alarm;
+  final Alarm alarm;
   final WeeklyRepeat repeat;
   final CivilDate today;
   final ValueChanged<AlarmRepeat> onRepeat;
-  final ValueChanged<PrayerAlarm> onChanged;
+  final ValueChanged<Alarm> onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -214,8 +218,8 @@ class _Weekly extends ConsumerWidget {
                 label: format.weekdayLong(day),
                 value: alarm.timeOn(day),
                 text: format.alarmRuleOn(alarm, day),
-                min: -PrayerAlarm.maxOffset,
-                max: PrayerAlarm.maxOffset,
+                min: -Alarm.maxOffset,
+                max: Alarm.maxOffset,
                 step: 5,
                 onChanged: (time) => setDayTime(day, time),
               ),

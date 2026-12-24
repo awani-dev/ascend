@@ -69,7 +69,7 @@ class GoalCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goal = ref.watch(settingsProvider.select((s) => s.quran.dailyGoal));
-    final progress = ref.watch(readingProvider).value;
+    final progress = ref.watch(readingProgressProvider).value;
     if (goal == 0 || progress == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
@@ -156,7 +156,7 @@ class _ReadingSheet extends ConsumerWidget {
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
-    final progress = ref.watch(readingProvider).value;
+    final progress = ref.watch(readingProgressProvider).value;
     final total = surahs.fold(0, (sum, surah) => sum + surah.ayahCount);
     final weekday = DateFormat.E(context.languageCode);
     return Column(

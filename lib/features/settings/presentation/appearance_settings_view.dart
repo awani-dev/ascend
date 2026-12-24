@@ -5,7 +5,7 @@ import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -176,7 +176,7 @@ void main() {
     expect(s.notifications.persistent.showFasting, isTrue);
     expect(s.notifications.look.toJson(), const ReminderLook().toJson());
     expect(s.notifications.persistent.showCountdown, isTrue);
-    expect(s.widget.toJson(), const WidgetSettings().toJson());
+    expect(s.widget.toJson(), const HomeWidgetSettings().toJson());
     expect(s.athkar.haptics.enabled, isTrue);
   });
 

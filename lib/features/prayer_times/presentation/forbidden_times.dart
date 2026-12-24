@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The forbidden time that is passing now, if any.
-final forbiddenNowProvider = Provider.autoDispose<ForbiddenWindow?>((ref) {
+final currentForbiddenTimeProvider = Provider.autoDispose<ForbiddenWindow?>((
+  ref,
+) {
   final day = ref
-      .watch(scheduleProvider)
+      .watch(prayerScheduleProvider)
       ?.day(ref.watch(todayProvider))
       .valueOrNull;
   if (day == null) return null;
@@ -17,13 +19,13 @@ final forbiddenNowProvider = Provider.autoDispose<ForbiddenWindow?>((ref) {
 });
 
 /// Says so while a forbidden time lasts, and when it ends.
-class ForbiddenNow extends ConsumerWidget {
+class ForbiddenTimeNotice extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final time = ref.watch(forbiddenNowProvider);
-    final schedule = ref.watch(scheduleProvider);
+    final time = ref.watch(currentForbiddenTimeProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     if (time == null || schedule == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -59,7 +61,7 @@ class ForbiddenNow extends ConsumerWidget {
 
 /// The times of [day] without voluntary prayers: the three of Muslim 831, and
 /// the two that begin once Fajr and Asr are prayed.
-class ForbiddenTimes extends ConsumerWidget {
+class ForbiddenTimesCard extends ConsumerWidget {
   const new(this.day, {super.key});
   final PrayerDay day;
 
@@ -68,8 +70,8 @@ class ForbiddenTimes extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
-    final now = ref.watch(forbiddenNowProvider);
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
+    final now = ref.watch(currentForbiddenTimeProvider);
+    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     String time(DateTime at) => format.time(at, zone);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 

@@ -12,7 +12,7 @@ import 'package:ascend/platform/device_platform.dart';
 String triggerLabel(
   PendingTrigger trigger,
   Formatter format,
-  List<PrayerAlarm> alarms,
+  List<Alarm> alarms,
 ) {
   final l10n = format.l10n;
   if (trigger.kind == PendingKind.refresh) return l10n.countdownMoves;

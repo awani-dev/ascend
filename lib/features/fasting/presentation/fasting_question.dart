@@ -2,99 +2,24 @@ import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-final fastingProvider =
-    AsyncNotifierProvider<FastingController, FastingAnswer?>(
-      FastingController.new,
-    );
-
-final class FastingController extends AsyncNotifier<FastingAnswer?> {
-  @override
-  Future<FastingAnswer?> build() =>
-      ref.watch(servicesProvider).fasting.latest();
-
-  Future<void> answer({required bool fasting}) async {
-    final answer = (day: ref.read(todayProvider), fasting: fasting);
-    state = AsyncData(answer);
-    await ref.read(servicesProvider).fasting.save(answer);
-    // Iftar reminders depend on the answer.
-    ref.read(replanProvider.notifier).request();
-  }
-}
-
 /// Whether the user is changing an answer they already gave.
-final _changingProvider = NotifierProvider.autoDispose<_Changing, bool>(
-  _Changing.new,
-);
+final _changingAnswerProvider =
+    NotifierProvider.autoDispose<_ChangingAnswer, bool>(_ChangingAnswer.new);
 
-final class _Changing extends Notifier<bool> {
+final class _ChangingAnswer extends Notifier<bool> {
   @override
   bool build() => false;
 
   void start() => state = true;
   void stop() => state = false;
 }
-
-/// Today's times, or null where they cannot be calculated.
-final _todayTimesProvider = Provider.autoDispose<PrayerDay?>((ref) {
-  final today = ref.watch(todayProvider);
-  return ref.watch(scheduleProvider)?.day(today).valueOrNull;
-});
-
-/// Whether the plan of the user has a fast on a day.
-final plannedFastProvider = Provider.autoDispose.family<bool, CivilDate>(
-  (ref, date) => ref
-      .watch(settingsProvider.select((s) => s.fasting.plan))
-      .includes(date, ref.watch(hijriOfDayProvider(date))),
-);
-
-/// The first fast of the plan from today on.
-final nextFastProvider = Provider.autoDispose<CivilDate?>(
-  (ref) => ref
-      .watch(settingsProvider.select((s) => s.fasting.plan))
-      .next(ref.watch(todayProvider), ref.watch(hijriLookupProvider)),
-);
-
-/// Finds the Hijri date of any day, for looking through many of them.
-final hijriLookupProvider =
-    Provider.autoDispose<HijriDate? Function(CivilDate)>((ref) {
-      final adjustment = ref
-          .watch(settingsProvider.select((s) => s.hijri))
-          .dayAdjustment;
-      final hijri = ref
-          .watch(servicesProvider)
-          .hijriFor(ref.read(settingsProvider));
-      return (date) =>
-          hijri.forDaytimeOf(date, adjustment: adjustment).valueOrNull;
-    });
-
-final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
-  final day = ref.watch(_todayTimesProvider);
-  final answer = ref.watch(fastingProvider);
-  // Nothing is shown until the stored answer is known, so it never flickers.
-  if (day == null || answer.isLoading) return FastingStatus.hidden;
-  final today = ref.watch(todayProvider);
-  final status = FastingStatus.resolve(
-    answer: answer.value,
-    isPlanned: ref.watch(plannedFastProvider(today)),
-    isForbidden: FastingPlan.isForbidden(ref.watch(hijriOfDayProvider(today))),
-    today: today,
-    now: ref.watch(nowProvider),
-    maghrib: day[Prayer.maghrib],
-  );
-  final asks = ref.watch(settingsProvider.select((s) => s.fasting.askOnHome));
-  return status == FastingStatus.unanswered && !asks
-      ? FastingStatus.hidden
-      : status;
-});
 
 /// Asks once a day if the user wants that, with both answers one tap away. A
 /// day of the plan needs no answer, but it can be changed here.
@@ -107,7 +32,7 @@ class FastingQuestion extends ConsumerWidget {
     final isAsked = switch (status) {
       FastingStatus.unanswered => true,
       FastingStatus.fasting ||
-      FastingStatus.notFasting => ref.watch(_changingProvider),
+      FastingStatus.notFasting => ref.watch(_changingAnswerProvider),
       FastingStatus.completed ||
       FastingStatus.forbidden ||
       FastingStatus.hidden => false,
@@ -167,7 +92,7 @@ class _Answer extends ConsumerWidget {
     ),
     onPressed: () {
       unawaited(HapticFeedback.selectionClick());
-      ref.read(_changingProvider.notifier).stop();
+      ref.read(_changingAnswerProvider.notifier).stop();
       unawaited(ref.read(fastingProvider.notifier).answer(fasting: fasting));
     },
     child: Text(label),
@@ -188,7 +113,7 @@ class FastingNote extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    if (ref.watch(_changingProvider)) return const SizedBox.shrink();
+    if (ref.watch(_changingAnswerProvider)) return const SizedBox.shrink();
     switch (ref.watch(fastingStatusProvider)) {
       case FastingStatus.unanswered || FastingStatus.hidden:
         return const SizedBox.shrink();
@@ -222,7 +147,7 @@ class FastingNote extends ConsumerWidget {
           ),
         );
       case FastingStatus.fasting:
-        final maghrib = ref.watch(_todayTimesProvider)?[Prayer.maghrib];
+        final maghrib = ref.watch(todayTimesProvider)?[Prayer.maghrib];
         if (maghrib == null) return const SizedBox.shrink();
         final format = ref.formatter(context);
         // Started minutes count, so it never says 0 before Maghrib. Only the
@@ -259,7 +184,7 @@ class _ChangeButton extends ConsumerWidget {
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
-      onPressed: ref.read(_changingProvider.notifier).start,
+      onPressed: ref.read(_changingAnswerProvider.notifier).start,
       child: Text(text, semanticsLabel: spoken),
     ),
   );

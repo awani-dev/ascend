@@ -52,7 +52,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   /// Clouds need no more than this, and the battery lasts longer.
   static const _framesPerSecond = 30;
 
-  final _air = SkyAir();
+  final _air = SkyAirRenderer();
   final _seconds = ValueNotifier<double>(0);
   Timer? _wind;
   late final AppLifecycleListener _lifecycle;

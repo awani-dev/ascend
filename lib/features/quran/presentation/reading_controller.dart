@@ -6,8 +6,8 @@ import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final verseOrderProvider = FutureProvider<VerseOrder>(
-  (ref) async => VerseOrder(await ref.watch(surahsProvider.future)),
+final ayahOrderProvider = FutureProvider<AyahOrder>(
+  (ref) async => AyahOrder(await ref.watch(surahsProvider.future)),
 );
 
 final readingsProvider = AsyncNotifierProvider<ReadingsController, Readings>(
@@ -64,14 +64,14 @@ final readCountsProvider = FutureProvider.autoDispose<Map<int, int>>((ref) {
   return ref.watch(servicesProvider).quran.readCounts();
 });
 
-final readingProvider =
-    AsyncNotifierProvider<ReadingController, ReadingProgress>(
-      ReadingController.new,
+final readingProgressProvider =
+    AsyncNotifierProvider<ReadingProgressController, ReadingProgress>(
+      ReadingProgressController.new,
     );
 
 /// Keeps the place in the current reading, the verses already read in it, the
 /// daily goal and the streak.
-class ReadingController extends AsyncNotifier<ReadingProgress> {
+class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
   @override
   Future<ReadingProgress> build() async {
     final day = ref.watch(todayProvider);
@@ -88,7 +88,7 @@ class ReadingController extends AsyncNotifier<ReadingProgress> {
   /// because then nothing counts.
   Future<List<ReadingEvent>?> readOn(AyahRef first, AyahRef last) async {
     final quran = ref.read(servicesProvider).quran;
-    final order = await ref.read(verseOrderProvider.future);
+    final order = await ref.read(ayahOrderProvider.future);
     await ref.read(readingsProvider.future);
     await future;
     // From here on nothing can come between reading and writing the state.

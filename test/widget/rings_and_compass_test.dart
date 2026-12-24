@@ -24,7 +24,7 @@ void main() {
     WidgetTester tester,
     String path, {
     CompassSample? compass,
-    List<PrayerAlarm> alarms = const [],
+    List<Alarm> alarms = const [],
     double scale = 1,
     Place place = algiers,
   }) async {
@@ -251,7 +251,7 @@ void main() {
   });
 
   testWidgets('each alarm says how long until it rings', (tester) async {
-    PrayerAlarm at(String id, int minute, AlarmRepeat repeat) => PrayerAlarm(
+    Alarm at(String id, int minute, AlarmRepeat repeat) => Alarm(
       id: AlarmId(id),
       anchor: ClockAnchor(MinuteOfDay(minute)),
       repeat: repeat,

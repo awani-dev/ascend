@@ -79,10 +79,7 @@ void main() {
         athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
       );
       await app.services.alarms.save(
-        const PrayerAlarm(
-          id: AlarmId('a'),
-          repeat: WeeklyRepeat({1, 4}, every: 2),
-        ),
+        const Alarm(id: AlarmId('a'), repeat: WeeklyRepeat({1, 4}, every: 2)),
       );
       await tester.pumpWidget(app.wrap(const AscendApp()));
       await settle();

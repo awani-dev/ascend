@@ -6,12 +6,12 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/reschedule.dart';
+import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
@@ -21,7 +21,7 @@ import 'package:ascend_native/ascend_native.dart';
 import 'package:flutter/widgets.dart' show Brightness, Locale;
 
 /// Translates a domain plan into localized native messages.
-final class NativeReminderScheduler implements ReminderScheduler {
+final class NativePlanScheduler implements PlanScheduler {
   const new({
     required this._host,
     required this._zones,
@@ -63,7 +63,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
   NativeAlarm testAlarm(DateTime at, AppSettings settings) {
     final defaults = settings.alarmDefaults;
     final clock = _zones.wallClock(at, settings.place?.zoneId ?? 'UTC');
-    final alarm = PrayerAlarm(
+    final alarm = Alarm(
       id: AlarmId.test,
       anchor: ClockAnchor(MinuteOfDay(clock.hour * 60 + clock.minute)),
       label: lookupAppLocalizations(Locale(settings.display.language.code))
@@ -93,7 +93,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
     String? customPath(String id) =>
         settings.customSounds.containsKey(id) ? _customSoundPath(id) : null;
 
-    String rule(PrayerAlarm alarm, DateTime at) =>
+    String rule(Alarm alarm, DateTime at) =>
         format.alarmRuleOn(alarm, _zones.dateAt(at, zone).weekday);
 
     return NativePlan(
@@ -163,7 +163,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
           ),
       ],
       silenceAlarmsOnly:
-          settings.doNotDisturb.exceptions == DndExceptions.alarmsOnly,
+          settings.doNotDisturb.exceptions == DoNotDisturbExceptions.alarmsOnly,
       hijri: [
         for (final change in plan.hijriChanges)
           NativeHijriLabel(
@@ -244,10 +244,10 @@ final class NativeReminderScheduler implements ReminderScheduler {
       showPlace: notifications.persistent.showPlace,
       showSunrise: notifications.persistent.showSunrise,
       widgetTheme: switch (widget.theme) {
-        WidgetTheme.system => NativeWidgetTheme.system,
-        WidgetTheme.dark => NativeWidgetTheme.dark,
-        WidgetTheme.light => NativeWidgetTheme.light,
-        WidgetTheme.accent => NativeWidgetTheme.accent,
+        HomeWidgetTheme.system => NativeWidgetTheme.system,
+        HomeWidgetTheme.dark => NativeWidgetTheme.dark,
+        HomeWidgetTheme.light => NativeWidgetTheme.light,
+        HomeWidgetTheme.accent => NativeWidgetTheme.accent,
       },
       widgetInLight: palette(Brightness.light),
       widgetInDark: palette(Brightness.dark),
@@ -315,7 +315,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
           l10n.afterTime(format.timeLeft(offset.value), format.prayer(prayer)),
           format.time(prayerAt, zone),
         ),
-      ExtraSubject(:final time, :final trigger, :final timeAt) => (
+      ExtraTimeSubject(:final time, :final trigger, :final timeAt) => (
         switch (trigger) {
           BeforePrayer(:final offset) => l10n.beforeTime(
             format.timeLeft(offset.value),
@@ -359,7 +359,7 @@ final class NativeReminderScheduler implements ReminderScheduler {
       targetMs: switch (reminder.subject) {
         PrayerSubject(trigger: BeforePrayer(), prayerAt: final at) ||
         FastingSubject(offset: Minutes(), prayerAt: final at) ||
-        ExtraSubject(
+        ExtraTimeSubject(
           trigger: BeforePrayer(),
           timeAt: final at,
         ) => at.millisecondsSinceEpoch,

@@ -2,12 +2,12 @@
 enum HomeWidget { next, day }
 
 /// [system] follows the light or dark mode and the colours of the phone.
-enum WidgetTheme { system, dark, light, accent }
+enum HomeWidgetTheme { system, dark, light, accent }
 
 /// How the home screen widgets look and what they show.
-final class WidgetSettings {
+final class HomeWidgetSettings {
   const new({
-    this.theme = WidgetTheme.system,
+    this.theme = HomeWidgetTheme.system,
     this.opacity = defaultOpacity,
     this.textSize = defaultTextSize,
     this.showCountdown = true,
@@ -16,8 +16,8 @@ final class WidgetSettings {
     this.showPrayers = false,
   });
 
-  factory fromJson(Map<String, Object?> json) => WidgetSettings(
-    theme: WidgetTheme.values.byName(json['theme']! as String),
+  factory fromJson(Map<String, Object?> json) => HomeWidgetSettings(
+    theme: HomeWidgetTheme.values.byName(json['theme']! as String),
     opacity: (json['opacity']! as int).clamp(0, 100),
     textSize: (json['textSize']! as int).clamp(minTextSize, maxTextSize),
     showCountdown: json['countdown']! as bool,
@@ -31,7 +31,7 @@ final class WidgetSettings {
   static const defaultTextSize = 16;
   static const defaultOpacity = 95;
 
-  final WidgetTheme theme;
+  final HomeWidgetTheme theme;
 
   /// Background opacity in percent.
   final int opacity;
@@ -41,15 +41,15 @@ final class WidgetSettings {
   final bool showPlace;
   final bool showPrayers;
 
-  WidgetSettings copyWith({
-    WidgetTheme? theme,
+  HomeWidgetSettings copyWith({
+    HomeWidgetTheme? theme,
     int? opacity,
     int? textSize,
     bool? showCountdown,
     bool? showHijri,
     bool? showPlace,
     bool? showPrayers,
-  }) => WidgetSettings(
+  }) => HomeWidgetSettings(
     theme: theme ?? this.theme,
     opacity: opacity ?? this.opacity,
     textSize: textSize ?? this.textSize,

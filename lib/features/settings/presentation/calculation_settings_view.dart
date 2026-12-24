@@ -1,7 +1,7 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

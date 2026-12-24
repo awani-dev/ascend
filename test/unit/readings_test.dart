@@ -19,7 +19,7 @@ Surah _surah(int number, int ayahs) => Surah(
 );
 
 void main() {
-  final order = VerseOrder([_surah(1, 7), _surah(2, 20), _surah(3, 5)]);
+  final order = AyahOrder([_surah(1, 7), _surah(2, 20), _surah(3, 5)]);
 
   test('verses keep their order across surahs', () {
     expect(order.total, 32);

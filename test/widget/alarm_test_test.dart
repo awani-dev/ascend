@@ -29,7 +29,7 @@ void main() {
     addTearDown(tester.view.reset);
     final app = TestApp(now: now);
     phone?.call(app.device);
-    await app.services.alarms.save(const PrayerAlarm(id: AlarmId('mine')));
+    await app.services.alarms.save(const Alarm(id: AlarmId('mine')));
     await tester.pumpWidget(app.wrap(const AscendApp()));
     await settle(tester);
     GoRouter.of(tester.element(find.byType(NavigationBar)))
@@ -82,8 +82,8 @@ void main() {
     expect(find.text('Full-screen alarms'), findsOneWidget);
     expect(find.text('Notifications'), findsNothing);
     for (final (title, screen) in [
-      ('Alarm volume is at its lowest', SettingsScreen.alarmVolume),
-      ('Do Not Disturb holds alarms back', SettingsScreen.alarmSilence),
+      ('Alarm volume is at its lowest', SystemSettingsTarget.alarmVolume),
+      ('Do Not Disturb holds alarms back', SystemSettingsTarget.alarmSilence),
     ]) {
       final open = find.descendant(
         of: find.widgetWithText(ListTile, title),

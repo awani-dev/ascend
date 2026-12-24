@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
-import 'package:ascend/core/ui.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
@@ -59,7 +59,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     final place = ref.watch(settingsProvider.select((s) => s.place));
     final language = context.languageCode;
     final top = MediaQuery.paddingOf(context).top;
@@ -105,7 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       ),
     );
-    final hasTimes = ref.watch(positionProvider.select((p) => p != null));
+    final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     return Scaffold(
       body: Stack(
         children: [
@@ -122,16 +122,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     KeyedSubtree(
                       key: _skyKey,
                       child: schedule == null
-                          ? NoLocation(bar: bar)
-                          : NoTimes(bar: bar),
+                          ? NoLocationMessage(bar: bar)
+                          : NoTimesMessage(bar: bar),
                     ),
                   ReadableWidth(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       child: Column(
                         children: [
-                          const BlockedWarning(),
-                          const ForbiddenNow(),
+                          const DeliveryWarning(),
+                          const ForbiddenTimeNotice(),
                           if (hasTimes) ...[
                             const Entrance(order: 1, child: _DateLine()),
                             const SizedBox(height: 8),

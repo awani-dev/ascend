@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Changes how the alarms are sorted. The list behind it follows at once.
-Future<void> showAlarmOrder(BuildContext context) => showModalBottomSheet(
+Future<void> showAlarmOrderSheet(BuildContext context) => showModalBottomSheet(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,

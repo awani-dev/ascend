@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -12,9 +12,9 @@ import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/away_bar.dart';
 import 'package:ascend/features/quran/presentation/ayah_reader.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/quran/presentation/quran_segment_view.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
-import 'package:ascend/features/quran/presentation/verse_segment.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,7 +53,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
   /// and the end of the Quran to its beginning.
   static AyahRef _resume(
     Reading reading,
-    VerseOrder order,
+    AyahOrder order,
     List<QuranSegment> segments,
     QuranLayout layout,
   ) {
@@ -68,7 +68,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final segments = ref.watch(segmentsProvider).value;
-    final order = ref.watch(verseOrderProvider).value;
+    final order = ref.watch(ayahOrderProvider).value;
     ref.watch(readingsProvider.select((r) => r.hasValue));
     final reading = ref.read(readingsProvider).value?.current;
     final quarters = ref.watch(quartersProvider).value ?? const [];
@@ -115,7 +115,7 @@ class _PageReader extends ConsumerStatefulWidget {
   });
 
   final AyahRef start;
-  final VerseOrder order;
+  final AyahOrder order;
   final List<QuranSegment> segments;
   final List<QuranDivision> quarters;
 
@@ -188,7 +188,7 @@ class _PageReaderState extends ConsumerState<_PageReader> {
 
   Future<void> _count(QuranSegment first, QuranSegment last) async {
     final events = await ref
-        .read(readingProvider.notifier)
+        .read(readingProgressProvider.notifier)
         .readOn(
           (surah: first.surah, ayah: first.firstAyah),
           (surah: last.surah, ayah: last.lastAyah),
@@ -272,7 +272,7 @@ class _PageReaderState extends ConsumerState<_PageReader> {
     final format = ref.formatter(context);
     // A screen reader needs the bar to stay.
     final showsBar = _showsBar || MediaQuery.accessibleNavigationOf(context);
-    Widget segment(int index) => VerseSegment(
+    Widget segment(int index) => QuranSegmentView(
       key: ValueKey(index),
       segment: segments[index],
       surah: surahs[segments[index].surah - 1],

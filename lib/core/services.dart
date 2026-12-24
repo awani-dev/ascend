@@ -16,17 +16,17 @@ import 'package:ascend/features/hijri/data/umm_al_qura_calendar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/data/location_data.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/notifications/domain/build_schedule_plan.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
-import 'package:ascend/features/notifications/domain/reschedule.dart';
+import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/notifications/domain/schedule_plan_builder.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/device_platform.dart';
-import 'package:ascend/platform/native_scheduler.dart';
+import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend/platform/user_files.dart';
 import 'package:ascend_native/ascend_native.dart' show AscendHostApi;
 import 'package:flutter/widgets.dart';
@@ -56,12 +56,12 @@ final class AppServices {
     required this.backup,
     required this.scheduler,
   }) {
-    reschedule = RescheduleEverything(
+    replanner = Replanner(
       settings: settings,
       alarms: alarms,
       fasting: fasting,
       scheduleFor: scheduleFor,
-      planner: plannerFor,
+      builderFor: planBuilderFor,
       scheduler: scheduler,
       clock: clock,
       limits: device.isAndroid
@@ -94,7 +94,7 @@ final class AppServices {
       device: NativeDevicePlatform(host),
       files: files,
       backup: UserBackup(user),
-      scheduler: NativeReminderScheduler(
+      scheduler: NativePlanScheduler(
         host: host,
         zones: zones,
         customSoundPath: files.soundPath,
@@ -117,8 +117,8 @@ final class AppServices {
   final DevicePlatform device;
   final UserFiles files;
   final UserBackup backup;
-  final ReminderScheduler scheduler;
-  late final RescheduleEverything reschedule;
+  final PlanScheduler scheduler;
+  late final Replanner replanner;
 
   PrayerSchedule scheduleFor(Place place, AppSettings settings) =>
       PrayerSchedule(
@@ -128,13 +128,14 @@ final class AppServices {
         zones: zones,
       );
 
-  EffectiveHijriDate hijriFor(AppSettings settings) =>
-      EffectiveHijriDate(hijriCalendarFor(settings.hijri.system));
+  HijriDateResolver hijriFor(AppSettings settings) =>
+      HijriDateResolver(hijriCalendarFor(settings.hijri.system));
 
-  BuildSchedulePlan plannerFor(AppSettings settings) => BuildSchedulePlan(
-    reminders: ReminderPlanner(zones),
-    hijri: hijriFor(settings),
-  );
+  SchedulePlanBuilder planBuilderFor(AppSettings settings) =>
+      SchedulePlanBuilder(
+        reminders: ReminderPlanner(zones),
+        hijri: hijriFor(settings),
+      );
 }
 
 /// Written by the app and by the background isolate.
@@ -154,7 +155,7 @@ Future<void> backgroundReplan() async {
   var success = false;
   try {
     final services = await AppServices.create(log);
-    await services.reschedule();
+    await services.replanner.run();
     success = true;
   } on Object catch (error, stack) {
     // The plan that is in place stays, and the system tries again later.

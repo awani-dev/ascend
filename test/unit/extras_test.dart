@@ -104,17 +104,20 @@ void main() {
     final schedule = scheduleIn(algiers);
     final now = local('Africa/Algiers', 2026, 3, 10, 1);
     List<PlannedReminder> plan(NotificationSettings notifications) =>
-        ReminderPlanner(zones)(
-          schedule: schedule,
-          settings: AppSettings(notifications: notifications),
-          now: now,
-          limits: PlatformPlanLimits.android,
-          fastingDays: FastingDays(
-            plan: const FastingPlan(days: {}),
-            hijriOf: (_) => null,
-            answer: null,
-          ),
-        ).where((r) => r.subject is ExtraSubject).toList();
+        ReminderPlanner(zones)
+            .plan(
+              schedule: schedule,
+              settings: AppSettings(notifications: notifications),
+              now: now,
+              limits: PlatformPlanLimits.android,
+              fastingDays: FastingDays(
+                plan: const FastingPlan(days: {}),
+                hijriOf: (_) => null,
+                answer: null,
+              ),
+            )
+            .where((r) => r.subject is ExtraTimeSubject)
+            .toList();
 
     test('are off until turned on', () {
       expect(plan(const NotificationSettings()), isEmpty);

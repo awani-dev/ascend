@@ -10,7 +10,7 @@ import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
 import 'package:ascend/features/notifications/presentation/notification_previews.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/presentation/number_dialog.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:ascend/platform/device_platform.dart';
@@ -184,8 +184,9 @@ class NotificationSettingsView extends ConsumerWidget {
             title: Text(l10n.phoneNotificationSettings),
             subtitle: Text(l10n.phoneNotificationSettingsHint),
             trailing: const Icon(Icons.open_in_new_outlined),
-            onTap: () =>
-                unawaited(device.openSettings(SettingsScreen.notifications)),
+            onTap: () => unawaited(
+              device.openSettings(SystemSettingsTarget.notifications),
+            ),
           ),
           SettingsHeading(l10n.sound),
           VolumeTile(
@@ -281,7 +282,7 @@ class _TryButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final next = ref.watch(positionProvider)?.next;
+    final next = ref.watch(prayerPositionProvider)?.next;
     if (next == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     return Padding(

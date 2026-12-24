@@ -138,13 +138,13 @@ abstract interface class DeviceLocator {
 }
 
 /// Reads the GPS position and labels it with the nearest known city.
-final class DetectPlace {
+final class PlaceDetector {
   const new(this._locator, this._cities);
 
   final DeviceLocator _locator;
   final CityRepository _cities;
 
-  Future<Result<Place>> call({bool exact = true, bool mayAsk = true}) async {
+  Future<Result<Place>> detect({bool exact = true, bool mayAsk = true}) async {
     final located = await _locator.locate(exact: exact, mayAsk: mayAsk);
     switch (located) {
       case Err(:final failure):

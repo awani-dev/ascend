@@ -3,7 +3,7 @@ import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
@@ -67,7 +67,7 @@ class BackupController {
     alarmsProvider,
     bookmarksProvider,
     readingsProvider,
-    readingProvider,
+    readingProgressProvider,
     tasbeehProvider,
     fastingProvider,
     savedAthkarProvider,

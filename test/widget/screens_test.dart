@@ -12,7 +12,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -705,7 +705,7 @@ void main() {
       tester,
     ) async {
       final a = app();
-      await a.services.alarms.save(const PrayerAlarm(id: AlarmId('one')));
+      await a.services.alarms.save(const Alarm(id: AlarmId('one')));
       await tester.start(a);
       await tester.openTab('Alarms');
       await tester.tap(find.byType(Switch).first);
@@ -727,7 +727,7 @@ void main() {
       final a = app();
       for (final id in ['1', '2']) {
         await a.services.alarms.save(
-          PrayerAlarm(id: AlarmId(id), label: 'Alarm $id'),
+          Alarm(id: AlarmId(id), label: 'Alarm $id'),
         );
       }
       await tester.start(a);
@@ -747,9 +747,7 @@ void main() {
     testWidgets('the list is sorted, and the choice is saved', (tester) async {
       final a = app();
       for (final (id, label) in [('1', 'Zohr'), ('2', 'Asr')]) {
-        await a.services.alarms.save(
-          PrayerAlarm(id: AlarmId(id), label: label),
-        );
+        await a.services.alarms.save(Alarm(id: AlarmId(id), label: label));
       }
       await tester.start(a);
       await tester.openTab('Alarms');

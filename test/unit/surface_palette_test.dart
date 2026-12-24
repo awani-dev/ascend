@@ -1,4 +1,4 @@
-import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/surface_palette.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,25 +11,25 @@ double _contrast(Color a, Color b) {
 
 void main() {
   SurfacePalette palette(
-    WidgetTheme theme,
+    HomeWidgetTheme theme,
     Brightness phone, [
     AppearanceSettings appearance = const AppearanceSettings(),
   ]) => SurfacePalette.of(theme, appearance, phone: phone);
 
   test('only the theme "same as phone" follows light and dark mode', () {
-    for (final theme in WidgetTheme.values) {
+    for (final theme in HomeWidgetTheme.values) {
       final light = palette(theme, Brightness.light).background;
       final dark = palette(theme, Brightness.dark).background;
       expect(
         light == dark,
-        theme != WidgetTheme.system,
+        theme != HomeWidgetTheme.system,
         reason: '${theme.name}: $light and $dark',
       );
     }
   });
 
   test('every colour of a widget is easy to read on its background', () {
-    for (final theme in WidgetTheme.values) {
+    for (final theme in HomeWidgetTheme.values) {
       for (final phone in Brightness.values) {
         for (final seed in const [
           AppearanceSettings.defaultSeed,

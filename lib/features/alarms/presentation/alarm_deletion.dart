@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 void deleteAlarm(
   BuildContext context,
   AlarmsController controller,
-  PrayerAlarm alarm,
+  Alarm alarm,
 ) {
   final l10n = context.l10n;
   unawaited(controller.delete(alarm.id));

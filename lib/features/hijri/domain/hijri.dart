@@ -105,7 +105,7 @@ final class FallbackHijriCalendar implements HijriCalendarService {
 }
 
 /// The Hijri date in effect at an instant. The Hijri day begins at Maghrib.
-final class EffectiveHijriDate {
+final class HijriDateResolver {
   const new(this._calendar);
 
   final HijriCalendarService _calendar;
@@ -114,7 +114,7 @@ final class EffectiveHijriDate {
   Result<HijriDate> forDaytimeOf(CivilDate date, {int adjustment = 0}) =>
       _calendar.fromCivil(date.addDays(adjustment));
 
-  Result<HijriDate> call({
+  Result<HijriDate> dateAt({
     required PrayerSchedule schedule,
     required DateTime now,
     int adjustment = 0,

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Everything that decides how the air looks at one instant. Two equal ones
 /// look the same.
-typedef Air = ({
+typedef SkyAirState = ({
   Size size,
   double horizon,
   Sky sky,
@@ -25,7 +25,7 @@ typedef Air = ({
 
 /// Paints the air with a shader: clouds, light and haze. The picture is small
 /// and kept until something changes, so scrolling past it costs nothing.
-class SkyAir {
+class SkyAirRenderer {
   static const _asset = 'shaders/sky.frag';
 
   /// Painted pixels for each logical one. Nothing in the air is sharp.
@@ -34,7 +34,7 @@ class SkyAir {
 
   ui.FragmentShader? _shader;
   ui.Image? _picture;
-  Air? _painted;
+  SkyAirState? _painted;
 
   /// Null-safe before this is done: [paint] then draws the plain colours.
   Future<void> load() async {
@@ -50,7 +50,7 @@ class SkyAir {
     _shader?.dispose();
   }
 
-  void paint(Canvas canvas, Air air) {
+  void paint(Canvas canvas, SkyAirState air) {
     final all = Offset.zero & air.size;
     final shader = _shader;
     if (shader == null) {
@@ -74,7 +74,7 @@ class SkyAir {
     );
   }
 
-  static ui.Image render(ui.FragmentShader shader, Air air) {
+  static ui.Image render(ui.FragmentShader shader, SkyAirState air) {
     final width = math.max(1, (air.size.width * detail).round());
     final height = math.max(1, (air.size.height * detail).round());
     _set(shader, air);
@@ -93,7 +93,7 @@ class SkyAir {
   static Color light(double warmth) =>
       Color.lerp(const Color(0xFFFFEFC9), const Color(0xFFFF9A52), warmth)!;
 
-  static void _set(ui.FragmentShader shader, Air air) {
+  static void _set(ui.FragmentShader shader, SkyAirState air) {
     var slot = 0;
     void number(double value) => shader.setFloat(slot++, value);
     void point(Offset value) {

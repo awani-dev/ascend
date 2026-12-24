@@ -14,7 +14,7 @@ class AyahReaderFooter extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goal = ref.watch(settingsProvider.select((s) => s.quran.dailyGoal));
-    final progress = ref.watch(readingProvider).value;
+    final progress = ref.watch(readingProgressProvider).value;
     if (goal == 0 || progress == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);

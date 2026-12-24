@@ -8,12 +8,12 @@ import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> showAlarmEditor(BuildContext context, PrayerAlarm alarm) =>
+Future<void> showAlarmEditor(BuildContext context, Alarm alarm) =>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -23,14 +23,14 @@ Future<void> showAlarmEditor(BuildContext context, PrayerAlarm alarm) =>
 
 class _AlarmEditor extends ConsumerStatefulWidget {
   const new(this.initial);
-  final PrayerAlarm initial;
+  final Alarm initial;
 
   @override
   ConsumerState<_AlarmEditor> createState() => _AlarmEditorState();
 }
 
 class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
-  late PrayerAlarm _alarm = widget.initial;
+  late Alarm _alarm = widget.initial;
   late final _label = TextEditingController(text: widget.initial.label);
 
   @override
@@ -39,7 +39,7 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     super.dispose();
   }
 
-  void _set(PrayerAlarm alarm) => setState(() => _alarm = alarm);
+  void _set(Alarm alarm) => setState(() => _alarm = alarm);
 
   Future<void> _save() async {
     final controller = ref.read(alarmsProvider.notifier);
@@ -59,7 +59,7 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     final next = ref.read(alarmsProvider.notifier).nextTrigger(_alarm);
     // Without a place nothing can be calculated yet, but it can be saved.
     final neverRings = schedule != null && next == null;

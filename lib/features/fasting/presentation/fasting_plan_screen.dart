@@ -1,10 +1,10 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_day_by_day.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

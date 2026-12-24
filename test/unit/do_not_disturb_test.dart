@@ -74,7 +74,7 @@ void main() {
         startAfter: 3,
         length: 35,
         fridayLength: 70,
-        exceptions: DndExceptions.alarmsOnly,
+        exceptions: DoNotDisturbExceptions.alarmsOnly,
       );
       expect(
         DoNotDisturbSettings.fromJson(settings.toJson()).toJson(),

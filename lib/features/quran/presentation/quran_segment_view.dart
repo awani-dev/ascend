@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -11,7 +11,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-class VerseSegment extends ConsumerStatefulWidget {
+class QuranSegmentView extends ConsumerStatefulWidget {
   const new({
     required this.segment,
     required this.surah,
@@ -30,10 +30,10 @@ class VerseSegment extends ConsumerStatefulWidget {
   final ValueChanged<BuildContext> onGone;
 
   @override
-  ConsumerState<VerseSegment> createState() => _VerseSegmentState();
+  ConsumerState<QuranSegmentView> createState() => _QuranSegmentViewState();
 }
 
-class _VerseSegmentState extends ConsumerState<VerseSegment> {
+class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
   final Map<int, TapGestureRecognizer> _taps = {};
 
   /// The verse whose actions are open.

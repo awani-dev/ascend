@@ -1,9 +1,9 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -28,7 +28,7 @@ class ContinueCard extends ConsumerWidget {
     final format = ref.formatter(context);
     final at = reading.place;
     final isNew = reading.last == null;
-    final progress = ref.watch(readingProvider).value;
+    final progress = ref.watch(readingProgressProvider).value;
     final total = surahs.fold(0, (sum, surah) => sum + surah.ayahCount);
     final part = (progress?.read.length ?? 0) / total;
     final surah = surahs[at.surah - 1];
@@ -62,7 +62,7 @@ class ContinueCard extends ConsumerWidget {
                         minimumSize: const Size(48, 48),
                         padding: EdgeInsets.zero,
                       ),
-                      onPressed: () => unawaited(showReadings(context)),
+                      onPressed: () => unawaited(showReadingsSheet(context)),
                       iconAlignment: IconAlignment.end,
                       icon: const Icon(Icons.unfold_more_outlined),
                       label: Text(

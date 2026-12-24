@@ -10,8 +10,8 @@ import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
-import 'package:ascend/features/notifications/presentation/widget_settings_view.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
+import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
@@ -64,7 +64,7 @@ GoRouter createRouter({
               parentNavigatorKey: root,
               builder: (_, state) => SettingsSectionScreen(
                 section: SettingsSection.widget,
-                view: WidgetSettingsView(
+                view: HomeWidgetSettingsView(
                   // Another widget begins anew.
                   key: ValueKey(state.pathParameters['kind']),
                   kind:

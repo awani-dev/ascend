@@ -1,10 +1,10 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/trigger_label.dart';
@@ -13,11 +13,12 @@ import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-final pendingProvider = FutureProvider.autoDispose<List<PendingTrigger>>((ref) {
-  // A finished re-plan changes what is scheduled.
-  ref.watch(replanProvider);
-  return ref.watch(servicesProvider).device.pending();
-});
+final pendingTriggersProvider =
+    FutureProvider.autoDispose<List<PendingTrigger>>((ref) {
+      // A finished re-plan changes what is scheduled.
+      ref.watch(replanProvider);
+      return ref.watch(servicesProvider).device.pending();
+    });
 
 /// Permission status, a manual re-plan, and what the system has scheduled.
 class ReliabilityScreen extends ConsumerWidget {
@@ -29,7 +30,7 @@ class ReliabilityScreen extends ConsumerWidget {
     final format = ref.formatter(context);
     final zone = ref.watch(settingsProvider.select((s) => s.place?.zoneId));
     final zones = ref.watch(servicesProvider).zones;
-    final pending = ref.watch(pendingProvider).value ?? const [];
+    final pending = ref.watch(pendingTriggersProvider).value ?? const [];
     final alarms = ref.watch(alarmsProvider).value ?? const [];
     final AppServices(:device, :log) = ref.watch(servicesProvider);
     return ScrollPage(

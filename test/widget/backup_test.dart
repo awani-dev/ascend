@@ -78,7 +78,7 @@ void main() {
         'custom_1.mp3': Uint8List.fromList([1, 2, 3]),
       });
       await old.services.alarms.save(
-        const PrayerAlarm(
+        const Alarm(
           id: AlarmId('a'),
           soundId: 'custom_1.mp3',
           repeat: YearlyRepeat(1, {9, 10}, isHijri: true),

@@ -69,7 +69,8 @@ class _PermissionListState extends ConsumerState<PermissionList> {
     final device = ref.watch(servicesProvider).device;
     final status = ref.watch(deviceStatusProvider).value;
     if (status == null) return const SizedBox.shrink();
-    Future<void> open(SettingsScreen screen) => device.openSettings(screen);
+    Future<void> open(SystemSettingsTarget target) =>
+        device.openSettings(target);
     final maker = status.manufacturer;
     final usesDnd = ref.watch(
       settingsProvider.select((s) => s.doNotDisturb.enabled),
@@ -78,7 +79,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
       title: l10n.permissionDnd,
       reason: l10n.permissionDndWhy,
       granted: status.doNotDisturb,
-      onFix: () => open(SettingsScreen.doNotDisturb),
+      onFix: () => open(SystemSettingsTarget.doNotDisturb),
     );
     if (widget.onlyDoNotDisturb) return doNotDisturb;
     final tiles = [
@@ -88,7 +89,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
         granted: status.notifications,
         onFix: () async {
           if (!await device.requestNotifications()) {
-            await open(SettingsScreen.notifications);
+            await open(SystemSettingsTarget.notifications);
           }
           _refresh();
         },
@@ -98,19 +99,19 @@ class _PermissionListState extends ConsumerState<PermissionList> {
           title: l10n.permissionExact,
           reason: l10n.permissionExactWhy,
           granted: status.exactAlarms,
-          onFix: () => open(SettingsScreen.exactAlarms),
+          onFix: () => open(SystemSettingsTarget.exactAlarms),
         ),
         _PermissionTile(
           title: l10n.permissionFullScreen,
           reason: l10n.permissionFullScreenWhy,
           granted: status.fullScreen,
-          onFix: () => open(SettingsScreen.fullScreen),
+          onFix: () => open(SystemSettingsTarget.fullScreen),
         ),
         _PermissionTile(
           title: l10n.battery,
           reason: l10n.batteryWhy,
           granted: status.background,
-          onFix: () => open(SettingsScreen.battery),
+          onFix: () => open(SystemSettingsTarget.battery),
         ),
         // Only asked for once it is needed.
         if (usesDnd && !widget.onlyProblems) doNotDisturb,
@@ -120,19 +121,19 @@ class _PermissionListState extends ConsumerState<PermissionList> {
             status.alarmVolumeLow,
             l10n.alarmVolumeLow,
             l10n.alarmVolumeLowWhy,
-            SettingsScreen.alarmVolume,
+            SystemSettingsTarget.alarmVolume,
           ),
           (
             status.alarmsSilenced,
             l10n.alarmsSilenced,
             l10n.alarmsSilencedWhy,
-            SettingsScreen.alarmSilence,
+            SystemSettingsTarget.alarmSilence,
           ),
           (
             status.alarmScreenBlocked,
             l10n.alarmScreenBlocked,
             l10n.alarmScreenBlockedWhy,
-            SettingsScreen.alarmChannel,
+            SystemSettingsTarget.alarmChannel,
           ),
         ])
           if (isWrong)
@@ -149,7 +150,9 @@ class _PermissionListState extends ConsumerState<PermissionList> {
           reason: l10n.permissionSystemAlarmsWhy,
           granted: status.systemAlarms,
           onFix: () async {
-            if (!await device.requestAlarms()) await open(SettingsScreen.app);
+            if (!await device.requestAlarms()) {
+              await open(SystemSettingsTarget.app);
+            }
             _refresh();
           },
         ),
@@ -157,7 +160,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
           title: l10n.backgroundRefresh,
           reason: l10n.backgroundRefreshWhy,
           granted: status.background,
-          onFix: () => open(SettingsScreen.app),
+          onFix: () => open(SystemSettingsTarget.app),
         ),
       ],
     ];
@@ -186,7 +189,8 @@ class _PermissionListState extends ConsumerState<PermissionList> {
             ),
             subtitle: Text(l10n.makerSettingsWhy),
             trailing: TextButton(
-              onPressed: () => unawaited(open(SettingsScreen.manufacturer)),
+              onPressed: () =>
+                  unawaited(open(SystemSettingsTarget.manufacturer)),
               child: Text(l10n.open),
             ),
           ),

@@ -164,7 +164,7 @@ final class SkyPreview extends Notifier<DateTime?> {
 
 /// The sky as it is now, refreshed each minute.
 final skyProvider = Provider.autoDispose<Sky>((ref) {
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   final preview = ref.watch(skyPreviewProvider);
   ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
   return schedule == null

@@ -4,7 +4,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/hijri/presentation/month_grid.dart';
 import 'package:flutter/services.dart';

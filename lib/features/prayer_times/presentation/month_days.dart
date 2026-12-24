@@ -6,7 +6,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

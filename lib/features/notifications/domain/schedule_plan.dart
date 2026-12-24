@@ -4,11 +4,11 @@ import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 
-typedef PlannedAlarm = ({PrayerAlarm alarm, DateTime at});
+typedef PlannedAlarm = ({Alarm alarm, DateTime at});
 typedef HijriChange = ({DateTime from, HijriDate date});
 
 /// A day of fasting, from Fajr to Maghrib.
-typedef Fast = ({DateTime start, DateTime end});
+typedef FastWindow = ({DateTime start, DateTime end});
 
 /// Everything the native side needs for the coming days.
 final class SchedulePlan {
@@ -33,8 +33,8 @@ final class SchedulePlan {
   final List<PlannedAlarm> alarms;
   final List<PrayerInstant> timeline;
   final List<HijriChange> hijriChanges;
-  final List<SilentWindow> silences;
-  final List<Fast> fasts;
+  final List<DoNotDisturbWindow> silences;
+  final List<FastWindow> fasts;
 }
 
 /// How far ahead to plan, and how many notifications the OS will hold.

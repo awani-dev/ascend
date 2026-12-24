@@ -1,6 +1,6 @@
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +14,7 @@ final class SurfacePalette {
   });
 
   factory of(
-    WidgetTheme theme,
+    HomeWidgetTheme theme,
     AppearanceSettings appearance, {
     required Brightness phone,
     Color? wallpaper,
@@ -23,10 +23,12 @@ final class SurfacePalette {
         ? AscendTheme.accent(appearance.seedColor, brightness)
         : ColorScheme.fromSeed(seedColor: wallpaper, brightness: brightness);
     switch (theme) {
-      case WidgetTheme.system:
+      case HomeWidgetTheme.system:
         if (wallpaper == null) {
           return SurfacePalette.of(
-            phone == Brightness.dark ? WidgetTheme.dark : WidgetTheme.light,
+            phone == Brightness.dark
+                ? HomeWidgetTheme.dark
+                : HomeWidgetTheme.light,
             appearance,
             phone: phone,
           );
@@ -38,21 +40,21 @@ final class SurfacePalette {
           accent: colors.primary,
           muted: colors.onSurfaceVariant,
         );
-      case WidgetTheme.dark:
+      case HomeWidgetTheme.dark:
         return SurfacePalette(
           background: const Color(0xFF0B0F0E),
           text: Colors.white,
           accent: scheme(Brightness.dark).primary,
           muted: const Color(0xFFB8C4BF),
         );
-      case WidgetTheme.light:
+      case HomeWidgetTheme.light:
         return SurfacePalette(
           background: const Color(0xFFF8FAF9),
           text: const Color(0xFF141816),
           accent: scheme(Brightness.light).primary,
           muted: const Color(0xFF4A5551),
         );
-      case WidgetTheme.accent:
+      case HomeWidgetTheme.accent:
         final dark = scheme(Brightness.dark);
         return SurfacePalette(
           background: dark.primaryContainer,

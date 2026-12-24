@@ -26,7 +26,7 @@ void main() {
 
   group('next prayer', () {
     PrayerPosition at(DateTime now) =>
-        const GetNextPrayer()(fixed, now).valueOrNull!;
+        const PrayerPositionFinder().find(fixed, now).valueOrNull!;
 
     test('during the day', () {
       final position = at(local(_zone, 2026, 3, 10, 13));
@@ -57,14 +57,14 @@ void main() {
   });
 
   group('alarm trigger', () {
-    final compute = ComputeAlarmTrigger((_) => null);
-    PrayerAlarm alarm({
+    final compute = AlarmTriggerCalculator((_) => null);
+    Alarm alarm({
       AlarmAnchor anchor = const PrayerAnchor(Prayer.fajr),
       AlarmDirection direction = AlarmDirection.before,
       int offset = 30,
       AlarmRepeat repeat = const WeeklyRepeat(WeeklyRepeat.allDays),
       Map<int, int> dayTimes = const {},
-    }) => PrayerAlarm(
+    }) => Alarm(
       id: const AlarmId('a'),
       anchor: anchor,
       direction: direction,
@@ -230,7 +230,7 @@ void main() {
       NotificationSettings notifications, {
       PlanLimits limits = PlatformPlanLimits.ios,
       AthkarSettings athkar = const AthkarSettings(),
-    }) => planner(
+    }) => planner.plan(
       schedule: fixed,
       settings: AppSettings(notifications: notifications, athkar: athkar),
       now: now,
@@ -467,7 +467,7 @@ void main() {
         now: local(_zone, 2026, 3, 10, 12),
         settings: const AppSettings(),
       );
-      await app.services.reschedule();
+      await app.services.replanner.run();
       expect(app.scheduler.plans.single.reminders, isEmpty);
       expect(app.scheduler.plans.single.timeline, isEmpty);
     });
@@ -475,23 +475,21 @@ void main() {
     test('switches a one-time alarm off after it has rung', () async {
       final app = TestApp(now: local(_zone, 2026, 3, 10, 12));
       final alarms = app.services.alarms;
-      await alarms.save(
-        const PrayerAlarm(id: AlarmId('once'), repeat: OnceRepeat()),
-      );
-      await app.services.reschedule();
+      await alarms.save(const Alarm(id: AlarmId('once'), repeat: OnceRepeat()));
+      await app.services.replanner.run();
       final ring = local(_zone, 2026, 3, 11, 4, 30);
       expect((await alarms.all()).single.armedFor, ring);
       expect(app.scheduler.plans.last.alarms.single.at, ring);
 
       app.clock.now = ring.add(const Duration(minutes: 1));
-      await app.services.reschedule();
+      await app.services.replanner.run();
       expect((await alarms.all()).single.enabled, isFalse);
       expect(app.scheduler.plans.last.alarms, isEmpty);
     });
 
     test('plans the Hijri change at each Maghrib', () async {
       final app = TestApp(now: local(_zone, 2026, 2, 17, 12));
-      await app.services.reschedule();
+      await app.services.replanner.run();
       final change = app.scheduler.plans.single.hijriChanges.firstWhere(
         (c) => c.from == local(_zone, 2026, 2, 17, 18, 10),
       );
@@ -521,7 +519,7 @@ void main() {
         final day = scheduleIn(algiers).dateAt(now);
         await app.services.fasting.save((day: day, fasting: answer));
       }
-      await app.services.reschedule();
+      await app.services.replanner.run();
       return app.scheduler.plans.single.reminders;
     }
 

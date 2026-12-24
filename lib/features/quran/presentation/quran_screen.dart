@@ -1,11 +1,11 @@
 import 'package:ascend/core/back_to_top.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
+import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/goal_card.dart';
 import 'package:ascend/features/quran/presentation/quran_lists.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/quran/presentation/quran_sheets.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,7 +48,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                           tooltip: l10n.goTo,
                           icon: const Icon(Icons.find_in_page_outlined),
                           onPressed: () async {
-                            final to = await showGoTo(
+                            final to = await showGoToSheet(
                               context,
                               at: reading?.place,
                             );

@@ -31,7 +31,7 @@ void main() {
           appearance: AppearanceSettings(themeMode: theme),
         ),
       );
-      await app.services.alarms.save(const PrayerAlarm(id: AlarmId('one')));
+      await app.services.alarms.save(const Alarm(id: AlarmId('one')));
       Future<void> settle() async {
         for (var i = 0; i < 8; i++) {
           await tester.pump(const Duration(milliseconds: 200));

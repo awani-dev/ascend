@@ -1,8 +1,8 @@
 import 'dart:math';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -120,7 +120,9 @@ class _AyahPageState extends ConsumerState<AyahPage> {
       });
     }
     final isRead = ref.watch(
-      readingProvider.select((p) => p.value?.read.contains(widget.at) ?? false),
+      readingProgressProvider.select(
+        (p) => p.value?.read.contains(widget.at) ?? false,
+      ),
     );
     final style = ref.quranStyle(size, height: 2.1, color: colors.onSurface);
     final (:basmala, :body) = ayah.layoutParts;

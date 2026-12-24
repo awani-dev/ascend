@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -34,7 +35,7 @@ class AyahReader extends ConsumerStatefulWidget {
   });
 
   final AyahRef start;
-  final VerseOrder order;
+  final AyahOrder order;
   final List<QuranSegment> segments;
   final List<QuranDivision> quarters;
 
@@ -47,7 +48,7 @@ class AyahReader extends ConsumerStatefulWidget {
 }
 
 class _AyahReaderState extends ConsumerState<AyahReader> {
-  late final VerseOrder _order = widget.order;
+  late final AyahOrder _order = widget.order;
   late int _index = _order.indexOf(widget.start);
   late final _pages = PageController(initialPage: _index);
   bool _showsBar = true;
@@ -94,7 +95,9 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
   }
 
   Future<void> _count(AyahRef at) async {
-    final events = await ref.read(readingProvider.notifier).readOn(at, at);
+    final events = await ref
+        .read(readingProgressProvider.notifier)
+        .readOn(at, at);
     if (!mounted || events == null) return;
     ref
         .read(hapticsProvider)

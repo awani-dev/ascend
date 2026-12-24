@@ -231,11 +231,11 @@ void main() {
     expect(find.text(warning), findsOneWidget);
     await tester.tap(find.text(warning));
     await settle(tester);
-    expect(find.byType(BlockedWarning), findsNothing);
+    expect(find.byType(DeliveryWarning), findsNothing);
     app.device.blocked = false;
     await tester.tap(find.byType(BackButton));
     await settle(tester);
-    expect(find.byType(BlockedWarning), findsOneWidget);
+    expect(find.byType(DeliveryWarning), findsOneWidget);
     expect(find.text(warning), findsNothing);
     await stop(tester);
   });

@@ -1,10 +1,11 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
@@ -32,7 +33,7 @@ class AlarmsScreen extends ConsumerWidget {
         if (alarms.length > 1)
           IconButton(
             tooltip: l10n.sortAlarms,
-            onPressed: () => unawaited(showAlarmOrder(context)),
+            onPressed: () => unawaited(showAlarmOrderSheet(context)),
             icon: const Icon(Icons.sort_outlined),
           ),
       ],
@@ -81,11 +82,11 @@ class AlarmsScreen extends ConsumerWidget {
     );
   }
 
-  List<PrayerAlarm> _sorted(BuildContext context, WidgetRef ref) {
+  List<Alarm> _sorted(BuildContext context, WidgetRef ref) {
     final alarms = ref.watch(alarmsProvider).value ?? const [];
     if (alarms.length < 2) return alarms;
     final order = ref.watch(settingsProvider.select((s) => s.alarmOrder));
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     // The next one to ring changes as time passes.
     ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
     final zones = ref.watch(servicesProvider).zones;
@@ -198,7 +199,7 @@ class _Suggestions extends ConsumerWidget {
 
 class _AlarmTile extends ConsumerWidget {
   const new({required this.alarm, super.key});
-  final PrayerAlarm alarm;
+  final Alarm alarm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -206,7 +207,7 @@ class _AlarmTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final controller = ref.read(alarmsProvider.notifier);
     // Watched so the shown time follows settings and the date.
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     ref.watch(todayProvider);
     final next = alarm.enabled ? controller.nextTrigger(alarm) : null;
     // An alarm wears the sky it will ring under.

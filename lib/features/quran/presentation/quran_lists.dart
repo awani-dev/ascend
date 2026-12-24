@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -82,7 +83,7 @@ class SurahList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final isArabic = context.readsArabic;
-    final progress = ref.watch(readingProvider).value;
+    final progress = ref.watch(readingProgressProvider).value;
     final current = ref.watch(
       readingsProvider.select((r) => r.value?.current.place.surah),
     );

@@ -9,11 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 /// Null when [json] is not an alarm.
-PrayerAlarm? tryReadAlarm(Object? json) {
+Alarm? tryReadAlarm(Object? json) {
   try {
-    return PrayerAlarm.fromJson(
-      jsonDecode(json! as String) as Map<String, Object?>,
-    );
+    return Alarm.fromJson(jsonDecode(json! as String) as Map<String, Object?>);
   } on Object {
     return null;
   }
@@ -24,7 +22,7 @@ final class SqliteAlarmRepository implements AlarmRepository {
   final Database _db;
 
   @override
-  Future<List<PrayerAlarm>> all() async => [
+  Future<List<Alarm>> all() async => [
     for (final row in _db.select('SELECT json FROM alarm ORDER BY rowid'))
       ?tryReadAlarm(row['json']),
   ];
@@ -36,7 +34,7 @@ final class SqliteAlarmRepository implements AlarmRepository {
   ];
 
   @override
-  Future<void> save(PrayerAlarm alarm) async => _db.execute(
+  Future<void> save(Alarm alarm) async => _db.execute(
     'INSERT INTO alarm(id, json) VALUES (?1, ?2) '
     'ON CONFLICT(id) DO UPDATE SET json = ?2',
     [alarm.id.value, jsonEncode(alarm.toJson())],

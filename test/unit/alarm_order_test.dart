@@ -2,12 +2,8 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-PrayerAlarm _alarm(int added, String label, {bool enabled = true}) =>
-    PrayerAlarm(
-      id: AlarmId(added.toRadixString(36)),
-      label: label,
-      enabled: enabled,
-    );
+Alarm _alarm(int added, String label, {bool enabled = true}) =>
+    Alarm(id: AlarmId(added.toRadixString(36)), label: label, enabled: enabled);
 
 void main() {
   // Added in this order. The names say when each rings.
@@ -20,7 +16,7 @@ void main() {
     noon: DateTime.utc(2026, 3, 10, 12),
     off: DateTime.utc(2026, 3, 11, 6),
   };
-  List<PrayerAlarm> sort(AlarmSort by, {bool descending = false}) =>
+  List<Alarm> sort(AlarmSort by, {bool descending = false}) =>
       AlarmOrder(by: by, descending: descending).sort(
         // As the table gives them after a deletion was undone.
         [noon, never, off, night],

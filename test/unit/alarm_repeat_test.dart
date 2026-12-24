@@ -16,22 +16,22 @@ void main() {
   );
   HijriDate? hijriOf(CivilDate date) =>
       const TabularHijriCalendar().fromCivil(date).valueOrNull;
-  final compute = ComputeAlarmTrigger(hijriOf);
+  final compute = AlarmTriggerCalculator(hijriOf);
   // A Tuesday.
   final today = CivilDate(2026, 3, 10);
   final noon = local(_zone, 2026, 3, 10, 12);
 
-  PrayerAlarm alarm(
+  Alarm alarm(
     AlarmRepeat repeat, {
     AlarmAnchor anchor = const PrayerAnchor(Prayer.fajr),
     Map<int, int> dayTimes = const {},
-  }) => PrayerAlarm(
+  }) => Alarm(
     id: const AlarmId('a'),
     anchor: anchor,
     repeat: repeat,
     dayTimes: dayTimes,
   );
-  List<DateTime> rings(PrayerAlarm alarm, {int days = 60}) => compute.upcoming(
+  List<DateTime> rings(Alarm alarm, {int days = 60}) => compute.upcoming(
     alarm: alarm,
     schedule: fixed,
     now: noon,
@@ -131,15 +131,9 @@ void main() {
 
   test('an alarm that was limited to an occasion does not ring daily', () {
     final json = alarm(const WeeklyRepeat(WeeklyRepeat.allDays)).toJson();
-    expect(PrayerAlarm.fromJson(json).enabled, isTrue);
-    expect(
-      PrayerAlarm.fromJson({...json, 'occasion': 'always'}).enabled,
-      isTrue,
-    );
-    expect(
-      PrayerAlarm.fromJson({...json, 'occasion': 'fasting'}).enabled,
-      isFalse,
-    );
+    expect(Alarm.fromJson(json).enabled, isTrue);
+    expect(Alarm.fromJson({...json, 'occasion': 'always'}).enabled, isTrue);
+    expect(Alarm.fromJson({...json, 'occasion': 'fasting'}).enabled, isFalse);
   });
 
   test('only the chosen dates, ignoring those that passed', () {
@@ -207,7 +201,7 @@ void main() {
         anchor: const ClockAnchor(MinuteOfDay(1)),
         dayTimes: const {2: 90},
       ).toJson();
-      final loaded = PrayerAlarm.fromJson(saved);
+      final loaded = Alarm.fromJson(saved);
       expect(loaded.repeat.runtimeType, repeat.runtimeType);
       expect(loaded.toJson(), saved);
     }
@@ -219,9 +213,9 @@ void main() {
           ..remove('repeat')
           ..remove('dayTimes')
           ..['weekdays'] = weekdays;
-    final weekly = PrayerAlarm.fromJson(old([1, 4])).repeat as WeeklyRepeat;
+    final weekly = Alarm.fromJson(old([1, 4])).repeat as WeeklyRepeat;
     expect(weekly.weekdays, {1, 4});
     expect(weekly.every, 1);
-    expect(PrayerAlarm.fromJson(old([])).isOneTime, isTrue);
+    expect(Alarm.fromJson(old([])).isOneTime, isTrue);
   });
 }

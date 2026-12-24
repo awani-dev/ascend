@@ -1,7 +1,7 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/goal_card.dart';
-import 'package:ascend/features/quran/presentation/quran_sheets.dart';
+import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

@@ -45,12 +45,12 @@ final class AthkarCategory {
   final int count;
 }
 
-typedef DhikrHit = ({AthkarCategory category, Dhikr dhikr});
+typedef DhikrSearchResult = ({AthkarCategory category, Dhikr dhikr});
 
 abstract interface class AthkarRepository {
   Future<List<AthkarCategory>> categories();
   Future<List<Dhikr>> items(String categoryId);
-  Future<List<DhikrHit>> search(String query);
+  Future<List<DhikrSearchResult>> search(String query);
 
   /// Categories the user saved, in the order they were saved.
   Future<List<String>> savedCategories();

@@ -4,7 +4,8 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/quran_sheets.dart';
+import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
+import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _height = 64.0;
@@ -38,7 +39,7 @@ class SlidingReaderBar extends StatelessWidget {
   final ValueChanged<AyahRef> onGoTo;
 
   Future<void> _goTo(BuildContext context) async {
-    final to = await showGoTo(context, at: at());
+    final to = await showGoToSheet(context, at: at());
     if (to != null && context.mounted) onGoTo(to);
   }
 

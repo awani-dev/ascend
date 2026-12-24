@@ -35,7 +35,7 @@ final class SqliteAthkarRepository implements AthkarRepository {
   ];
 
   @override
-  Future<List<DhikrHit>> search(String query) async {
+  Future<List<DhikrSearchResult>> search(String query) async {
     final folded = foldArabic(query);
     if (folded.length < 2) return const [];
     final pattern = likePattern(folded);

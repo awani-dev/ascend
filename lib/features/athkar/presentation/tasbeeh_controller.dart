@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// The day whose athkar are said now. It begins at Fajr.
 final athkarDayProvider = Provider.autoDispose<CivilDate>((ref) {
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   if (schedule == null) return ref.watch(todayProvider);
   return const AthkarWindows().dayAt(schedule, ref.watch(nowProvider));
 });

@@ -16,7 +16,7 @@ final class ReminderPlanner {
   final ZoneService _zones;
   static const _windows = AthkarWindows();
 
-  List<PlannedReminder> call({
+  List<PlannedReminder> plan({
     required PrayerSchedule schedule,
     required AppSettings settings,
     required DateTime now,
@@ -111,7 +111,7 @@ final class ReminderPlanner {
         yield PlannedReminder(
           id: '${day.date}|${time.name}|${trigger.key}',
           at: at,
-          subject: ExtraSubject(time, trigger, timeAt),
+          subject: ExtraTimeSubject(time, trigger, timeAt),
           // There is no adhan for these.
           delivery: _delivery(
             _withoutAdhan(rule.delivery),

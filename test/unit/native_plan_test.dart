@@ -8,7 +8,7 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/platform/native_scheduler.dart';
+import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend_native/ascend_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -19,7 +19,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(initializeDateFormatting);
 
-  final scheduler = NativeReminderScheduler(
+  final scheduler = NativePlanScheduler(
     host: AscendHostApi(),
     zones: zones,
     customSoundPath: (id) => id,

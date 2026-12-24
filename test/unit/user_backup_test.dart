@@ -28,7 +28,7 @@ void main() {
   setUp(() async {
     old = openInMemoryUserDatabase();
     await SqliteAlarmRepository(old)
-        .save(const PrayerAlarm(id: AlarmId('a'), label: 'Fajr'));
+        .save(const Alarm(id: AlarmId('a'), label: 'Fajr'));
     await SqliteTasbeehRepository(old).save(
       TasbeehCounts(day: CivilDate(2026, 12, 23), counts: const {'x': 33}),
     );

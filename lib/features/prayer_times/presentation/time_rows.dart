@@ -4,7 +4,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/time_bells.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,10 +19,10 @@ class PrayerRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
-    final current = ref.watch(positionProvider.select((p) => p?.current));
+    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
+    final current = ref.watch(prayerPositionProvider.select((p) => p?.current));
     final isCurrent = current?.prayer == prayer && current?.day == day.date;
-    final next = ref.watch(positionProvider.select((p) => p?.next));
+    final next = ref.watch(prayerPositionProvider.select((p) => p?.next));
     final isNext = next?.prayer == prayer && next?.day == day.date;
     final notifications = ref.watch(
       settingsProvider.select((s) => s.notifications),
@@ -103,7 +103,7 @@ class _TimeRow extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final time = ref
         .formatter(context)
-        .time(at, ref.watch(scheduleProvider)!.place.zoneId);
+        .time(at, ref.watch(prayerScheduleProvider)!.place.zoneId);
     final hasPassed = !ref.watch(nowProvider.select((now) => now.isBefore(at)));
     final foreground = isNext
         ? colors.onPrimaryContainer
@@ -250,7 +250,7 @@ class ExtraTimeRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
+    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     return _TimeRow(
       moment: DayMoment.ofExtra(time),
       name: format.extra(time),

@@ -13,11 +13,11 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/reschedule.dart';
+import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
@@ -134,7 +134,7 @@ final class MemorySettings implements SettingsRepository {
   Future<void> save(AppSettings settings) async => value = settings;
 }
 
-final class RecordingScheduler implements ReminderScheduler {
+final class RecordingScheduler implements PlanScheduler {
   final List<SchedulePlan> plans = [];
 
   @override
@@ -217,7 +217,7 @@ final class FakeDevice implements DevicePlatform {
 
   /// What the phone has scheduled.
   List<PendingTrigger> Function() scheduled = () => const [];
-  final List<SettingsScreen> opened = [];
+  final List<SystemSettingsTarget> opened = [];
 
   /// Vibrations asked for, in order.
   final List<(HapticCue, int)> pulses = [];
@@ -243,7 +243,8 @@ final class FakeDevice implements DevicePlatform {
   @override
   Future<bool> requestAlarms() async => true;
   @override
-  Future<void> openSettings(SettingsScreen screen) async => opened.add(screen);
+  Future<void> openSettings(SystemSettingsTarget target) async =>
+      opened.add(target);
   @override
   Future<void> previewSound(
     String soundId, {
@@ -310,7 +311,7 @@ final class EmptyAthkar implements AthkarRepository {
   @override
   Future<List<Dhikr>> items(String categoryId) async => const [];
   @override
-  Future<List<DhikrHit>> search(String query) async => const [];
+  Future<List<DhikrSearchResult>> search(String query) async => const [];
   @override
   Future<Map<int, int>> progress(String sessionKey) async => const {};
   @override
@@ -400,7 +401,7 @@ final class TestApp {
   }) : clock = FixedClock(now),
        store = MemorySettings(settings),
        initial = settings {
-    SkyAir.detail = 0.15;
+    SkyAirRenderer.detail = 0.15;
     device.scheduled = () => [
       if (scheduler.testAt case final at?)
         (id: 'test|1', at: at, kind: PendingKind.alarm),

@@ -115,7 +115,7 @@ extension type const AlarmId(String value) {
   static const test = AlarmId('test');
 }
 
-final class PrayerAlarm {
+final class Alarm {
   const new({
     required this.id,
     this.anchor = const PrayerAnchor(Prayer.fajr),
@@ -133,7 +133,7 @@ final class PrayerAlarm {
     this.armedFor,
   });
 
-  factory fromJson(Map<String, Object?> json) => PrayerAlarm(
+  factory fromJson(Map<String, Object?> json) => Alarm(
     id: AlarmId(json['id']! as String),
     anchor: AlarmAnchor.parse(json['anchor']! as String),
     direction: AlarmDirection.values.byName(json['direction']! as String),
@@ -202,7 +202,7 @@ final class PrayerAlarm {
 
   int timeOn(int weekday) => dayTimes[weekday] ?? baseTime;
 
-  PrayerAlarm copyWith({
+  Alarm copyWith({
     AlarmAnchor? anchor,
     AlarmDirection? direction,
     Minutes? offset,
@@ -216,7 +216,7 @@ final class PrayerAlarm {
     int? maxSnoozes,
     DismissChallenge? challenge,
     DateTime? Function()? armedFor,
-  }) => PrayerAlarm(
+  }) => Alarm(
     id: id,
     anchor: anchor ?? this.anchor,
     direction: direction ?? this.direction,
@@ -255,11 +255,11 @@ final class PrayerAlarm {
 
 abstract interface class AlarmRepository {
   /// Every alarm that can be read. The others are kept, see [damaged].
-  Future<List<PrayerAlarm>> all();
+  Future<List<Alarm>> all();
 
   /// Saved alarms that cannot be read, and so do not ring.
   Future<List<AlarmId>> damaged();
-  Future<void> save(PrayerAlarm alarm);
+  Future<void> save(Alarm alarm);
   Future<void> delete(AlarmId id);
 }
 
@@ -269,7 +269,7 @@ abstract interface class AlarmRepository {
 /// time comes from the prayer times around it. Offsets are applied to
 /// instants, not wall-clock fields, so a DST change cannot produce a time that
 /// does not exist or that happens twice.
-final class ComputeAlarmTrigger {
+final class AlarmTriggerCalculator {
   const new(this._hijriOf);
 
   final HijriLookup _hijriOf;
@@ -277,7 +277,7 @@ final class ComputeAlarmTrigger {
   /// Upcoming trigger instants (UTC), soonest first: at most [limit], within
   /// [horizonDays], but always the next one however far away it is.
   List<DateTime> upcoming({
-    required PrayerAlarm alarm,
+    required Alarm alarm,
     required PrayerSchedule schedule,
     required DateTime now,
     int horizonDays = 14,
@@ -304,7 +304,7 @@ final class ComputeAlarmTrigger {
 
   Iterable<DateTime> _ringsOn(
     CivilDate date,
-    PrayerAlarm alarm,
+    Alarm alarm,
     PrayerSchedule schedule,
   ) sync* {
     final time = alarm.timeOn(date.weekday);
@@ -320,7 +320,7 @@ final class ComputeAlarmTrigger {
   }
 
   DateTime? next({
-    required PrayerAlarm alarm,
+    required Alarm alarm,
     required PrayerSchedule schedule,
     required DateTime now,
   }) => upcoming(

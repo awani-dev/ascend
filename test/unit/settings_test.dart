@@ -13,9 +13,9 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
@@ -144,8 +144,8 @@ final _custom = AppSettings(
     vibration: ReminderVibration.long,
     soundId: 'soft',
   ),
-  widget: const WidgetSettings(
-    theme: WidgetTheme.accent,
+  widget: const HomeWidgetSettings(
+    theme: HomeWidgetTheme.accent,
     opacity: 40,
     textSize: 21,
     showCountdown: false,
@@ -159,7 +159,7 @@ final _custom = AppSettings(
     startAfter: 5,
     length: 30,
     fridayLength: 45,
-    exceptions: DndExceptions.alarmsOnly,
+    exceptions: DoNotDisturbExceptions.alarmsOnly,
   ),
   customSounds: {'custom_1.mp3': 'My adhan'},
 );
@@ -239,7 +239,7 @@ void main() {
   group('local storage', () {
     test('alarms survive a round trip', () async {
       final repository = SqliteAlarmRepository(openInMemoryUserDatabase());
-      final alarm = PrayerAlarm(
+      final alarm = Alarm(
         id: const AlarmId('x'),
         anchor: const LastThirdAnchor(),
         direction: AlarmDirection.after,

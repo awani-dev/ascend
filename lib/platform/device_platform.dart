@@ -1,7 +1,7 @@
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/platform/native_vibration.dart';
@@ -22,7 +22,7 @@ typedef DeviceStatus = ({
   String manufacturer,
 });
 
-enum SettingsScreen {
+enum SystemSettingsTarget {
   app,
   notifications,
   exactAlarms,
@@ -45,7 +45,7 @@ abstract interface class DevicePlatform {
   Future<DeviceStatus> status();
   Future<bool> requestNotifications();
   Future<bool> requestAlarms();
-  Future<void> openSettings(SettingsScreen screen);
+  Future<void> openSettings(SystemSettingsTarget target);
   Future<List<PendingTrigger>> pending();
 
   /// [volume] is a percentage of the phone's media volume.
@@ -115,20 +115,26 @@ final class NativeDevicePlatform implements DevicePlatform {
   Future<bool> requestAlarms() => _host.requestAlarmPermission();
 
   @override
-  Future<void> openSettings(SettingsScreen screen) => _host.openSettings(
-    switch (screen) {
-      SettingsScreen.app => native.NativeSettingsTarget.app,
-      SettingsScreen.notifications => native.NativeSettingsTarget.notifications,
-      SettingsScreen.exactAlarms => native.NativeSettingsTarget.exactAlarms,
-      SettingsScreen.fullScreen => native.NativeSettingsTarget.fullScreenIntent,
-      SettingsScreen.battery => native.NativeSettingsTarget.battery,
-      SettingsScreen.manufacturer => native.NativeSettingsTarget.manufacturer,
-      SettingsScreen.doNotDisturb => native.NativeSettingsTarget.doNotDisturb,
-      SettingsScreen.alarmVolume => native.NativeSettingsTarget.alarmVolume,
-      SettingsScreen.alarmSilence => native.NativeSettingsTarget.alarmSilence,
-      SettingsScreen.alarmChannel => native.NativeSettingsTarget.alarmChannel,
-    },
-  );
+  Future<void> openSettings(
+    SystemSettingsTarget target,
+  ) => _host.openSettings(switch (target) {
+    SystemSettingsTarget.app => native.NativeSettingsTarget.app,
+    SystemSettingsTarget.notifications =>
+      native.NativeSettingsTarget.notifications,
+    SystemSettingsTarget.exactAlarms => native.NativeSettingsTarget.exactAlarms,
+    SystemSettingsTarget.fullScreen =>
+      native.NativeSettingsTarget.fullScreenIntent,
+    SystemSettingsTarget.battery => native.NativeSettingsTarget.battery,
+    SystemSettingsTarget.manufacturer =>
+      native.NativeSettingsTarget.manufacturer,
+    SystemSettingsTarget.doNotDisturb =>
+      native.NativeSettingsTarget.doNotDisturb,
+    SystemSettingsTarget.alarmVolume => native.NativeSettingsTarget.alarmVolume,
+    SystemSettingsTarget.alarmSilence =>
+      native.NativeSettingsTarget.alarmSilence,
+    SystemSettingsTarget.alarmChannel =>
+      native.NativeSettingsTarget.alarmChannel,
+  });
 
   @override
   Future<List<PendingTrigger>> pending() async => [

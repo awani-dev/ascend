@@ -20,7 +20,7 @@ class AwayBar extends ConsumerWidget {
     super.key,
   });
 
-  final VerseOrder order;
+  final AyahOrder order;
   final AyahRef first;
   final AyahRef last;
   final ValueChanged<AyahRef> onReturn;
@@ -41,7 +41,7 @@ class AwayBar extends ConsumerWidget {
 class _ReturnBar extends ConsumerWidget {
   const new({required this.order, required this.place, required this.onReturn});
 
-  final VerseOrder order;
+  final AyahOrder order;
   final AyahRef place;
   final ValueChanged<AyahRef> onReturn;
 

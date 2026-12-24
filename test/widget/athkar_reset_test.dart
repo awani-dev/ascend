@@ -1,5 +1,5 @@
 import 'package:ascend/app.dart';
-import 'package:ascend/core/ui.dart';
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +29,7 @@ final class _TwoAthkar implements AthkarRepository {
   ];
 
   @override
-  Future<List<DhikrHit>> search(String query) async => const [];
+  Future<List<DhikrSearchResult>> search(String query) async => const [];
 
   @override
   Future<Map<int, int>> progress(String sessionKey) async => {

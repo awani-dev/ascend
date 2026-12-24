@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/hijri/presentation/month_grid.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
@@ -319,7 +319,7 @@ class _DayDetails extends ConsumerWidget {
     final format = ref.formatter(context);
     final hijri = ref.watch(hijriOfDayProvider(date));
     final event = hijri == null ? null : IslamicEvent.on(hijri);
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     final day = schedule?.day(date).valueOrNull;
     return Card(
       child: Padding(

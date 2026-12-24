@@ -24,8 +24,8 @@ class NextPrayerPanel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final position = ref.watch(positionProvider);
-    final schedule = ref.watch(scheduleProvider);
+    final position = ref.watch(prayerPositionProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     if (position == null || schedule == null) {
       return ColoredBox(key: skyKey, color: Sky.night.top, child: bar);
     }
@@ -41,7 +41,11 @@ class NextPrayerPanel extends ConsumerWidget {
     final preview = ref.watch(skyPreviewProvider);
     final shown = preview == null
         ? next
-        : const GetNextPrayer()(schedule, preview).valueOrNull?.current ?? next;
+        : const PrayerPositionFinder()
+                  .find(schedule, preview)
+                  .valueOrNull
+                  ?.current ??
+              next;
     // Says why the sun is red when it is dragged to a forbidden time.
     final forbidden = preview == null
         ? null

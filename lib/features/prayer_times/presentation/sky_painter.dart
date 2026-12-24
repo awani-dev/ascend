@@ -25,7 +25,7 @@ class SkyPainter extends CustomPainter {
   });
 
   final SkyFrame Function() frame;
-  final SkyAir air;
+  final SkyAirRenderer air;
   final double arcHeight;
   final bool rightToLeft;
 
@@ -75,7 +75,7 @@ class SkyPainter extends CustomPainter {
       sunPower = 0.8 * math.exp(-below / 24);
       warmth = 1;
     }
-    final light = SkyAir.light(warmth);
+    final light = SkyAirRenderer.light(warmth);
     final insets = SkyPath.figureInsets(
       size.width,
       arcHeight,

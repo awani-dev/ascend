@@ -2,12 +2,12 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
@@ -23,13 +23,13 @@ class CountdownPreview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    final position = ref.watch(positionProvider);
+    final position = ref.watch(prayerPositionProvider);
     final next = watchUpcoming(ref, format);
     if (next == null || position == null) return const SizedBox.shrink();
     final shown = ref.watch(
       settingsProvider.select((s) => s.notifications.persistent),
     );
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     final day = schedule?.day(position.next.day).valueOrNull;
     final prayer = position.next.prayer;
     final fasts =
@@ -70,7 +70,7 @@ class ReminderPreview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    final position = ref.watch(positionProvider);
+    final position = ref.watch(prayerPositionProvider);
     final next = watchUpcoming(ref, format);
     if (next == null || position == null) return const SizedBox.shrink();
     final notifications = ref.watch(
@@ -215,7 +215,7 @@ class _SmallIcon extends ConsumerWidget {
       NotificationColor.accent => (colors.primary, colors.onPrimary),
       NotificationColor.neutral => (colors.onSurfaceVariant, colors.surface),
     };
-    final next = ref.watch(positionProvider)?.next.prayer;
+    final next = ref.watch(prayerPositionProvider)?.next.prayer;
     return CircleAvatar(
       radius: 16,
       backgroundColor: background,
@@ -312,8 +312,8 @@ class _Day extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    final next = ref.watch(positionProvider)?.next;
-    final schedule = ref.watch(scheduleProvider);
+    final next = ref.watch(prayerPositionProvider)?.next;
+    final schedule = ref.watch(prayerScheduleProvider);
     final day = next == null ? null : schedule?.day(next.day).valueOrNull;
     if (next == null || day == null) return const SizedBox.shrink();
     final accent = _accent(context, ref);

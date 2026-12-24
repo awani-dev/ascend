@@ -2,14 +2,14 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 
 /// What the phone still lets through while it is silenced.
-enum DndExceptions {
+enum DoNotDisturbExceptions {
   /// The people, apps and alarms chosen in the phone's own settings.
   phone,
   alarmsOnly,
 }
 
 /// A stretch of time in which the phone does not disturb.
-typedef SilentWindow = ({DateTime start, DateTime end});
+typedef DoNotDisturbWindow = ({DateTime start, DateTime end});
 
 /// Silences the phone during prayer. Android only: iOS lets no app do this.
 final class DoNotDisturbSettings {
@@ -25,7 +25,7 @@ final class DoNotDisturbSettings {
     this.startAfter = defaultStart,
     this.length = defaultLength,
     this.fridayLength = defaultFridayLength,
-    this.exceptions = DndExceptions.phone,
+    this.exceptions = DoNotDisturbExceptions.phone,
   });
 
   factory fromJson(Map<String, Object?> json) => DoNotDisturbSettings(
@@ -37,7 +37,9 @@ final class DoNotDisturbSettings {
     startAfter: (json['start']! as int).clamp(0, maxStart),
     length: (json['length']! as int).clamp(minLength, maxLength),
     fridayLength: (json['friday']! as int).clamp(minLength, maxLength),
-    exceptions: DndExceptions.values.byName(json['exceptions']! as String),
+    exceptions: DoNotDisturbExceptions.values.byName(
+      json['exceptions']! as String,
+    ),
   );
 
   static const defaultStart = 10;
@@ -56,10 +58,13 @@ final class DoNotDisturbSettings {
 
   /// For Dhuhr on Friday, which includes the sermon.
   final int fridayLength;
-  final DndExceptions exceptions;
+  final DoNotDisturbExceptions exceptions;
 
   /// The windows of one day. [iqama] holds minutes after the adhan.
-  Iterable<SilentWindow> windows(PrayerDay day, Map<Prayer, int> iqama) sync* {
+  Iterable<DoNotDisturbWindow> windows(
+    PrayerDay day,
+    Map<Prayer, int> iqama,
+  ) sync* {
     if (!enabled) return;
     for (final prayer in Prayer.obligatory) {
       if (!prayers.contains(prayer)) continue;
@@ -82,7 +87,7 @@ final class DoNotDisturbSettings {
     int? startAfter,
     int? length,
     int? fridayLength,
-    DndExceptions? exceptions,
+    DoNotDisturbExceptions? exceptions,
   }) => DoNotDisturbSettings(
     enabled: enabled ?? this.enabled,
     prayers: prayers ?? this.prayers,

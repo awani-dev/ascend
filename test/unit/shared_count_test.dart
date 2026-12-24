@@ -48,7 +48,7 @@ void main() {
     container.listen(tasbeehProvider, (_, _) {});
   }
 
-  String session(String set) => container.read(athkarSessionProvider(set));
+  String session(String set) => container.read(athkarSessionKeyProvider(set));
 
   Future<Map<int, int>> progress(String set) {
     final provider = athkarProgressProvider(session(set));

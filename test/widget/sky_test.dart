@@ -60,11 +60,11 @@ Future<({double lit, bool right})> _moon(
 }
 
 /// Keeps what would have been painted.
-class _Recorder extends SkyAir {
-  late Air last;
+class _Recorder extends SkyAirRenderer {
+  late SkyAirState last;
 
   @override
-  void paint(Canvas canvas, Air air) => last = air;
+  void paint(Canvas canvas, SkyAirState air) => last = air;
 }
 
 /// The brightest spot in [area] of a painted picture.
@@ -117,7 +117,7 @@ void main() {
     const size = Size(376, 330);
     const arcHeight = 200.0;
     const detail = 0.4;
-    SkyAir.detail = detail;
+    SkyAirRenderer.detail = detail;
     final schedule = scheduleIn(algiers);
     final recorder = _Recorder();
     double contrast(double luminance) => 1.05 / (luminance + 0.05);
@@ -163,7 +163,7 @@ void main() {
           repaint: null,
         ).paint(Canvas(ui.PictureRecorder()), size);
         final air = recorder.last;
-        final image = SkyAir.render(shader, air);
+        final image = SkyAirRenderer.render(shader, air);
         final pixels = (await image.toByteData())!;
         double worst(Rect area) =>
             contrast(_brightest(pixels, image.width, detail, area));
@@ -229,9 +229,9 @@ void main() {
     final date = CivilDate(2026, 3, 10);
     final start = schedule.day(date).valueOrNull![Prayer.maghrib];
     final end = schedule.day(date.addDays(1)).valueOrNull![Prayer.sunrise];
-    SkyAir.detail = 0.4;
+    SkyAirRenderer.detail = 0.4;
     await tester.runAsync(() async {
-      final air = SkyAir();
+      final air = SkyAirRenderer();
       await air.load();
       for (final minute in [0, 5, 15, 30, 60, 300, 640, 700]) {
         final at = start.add(Duration(minutes: minute));

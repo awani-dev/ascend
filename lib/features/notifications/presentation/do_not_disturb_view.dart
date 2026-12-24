@@ -2,7 +2,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,12 +94,12 @@ class DoNotDisturbView extends ConsumerWidget {
           ),
           Text(l10n.dndTimesHint),
           SettingsHeading(l10n.dndAllows),
-          ChoiceTile<DndExceptions>(
+          ChoiceTile<DoNotDisturbExceptions>(
             label: l10n.dndAllows,
             value: dnd.exceptions,
             options: {
-              DndExceptions.phone: l10n.dndPriority,
-              DndExceptions.alarmsOnly: l10n.dndAlarmsOnly,
+              DoNotDisturbExceptions.phone: l10n.dndPriority,
+              DoNotDisturbExceptions.alarmsOnly: l10n.dndAlarmsOnly,
             },
             onChanged: (v) => set(dnd.copyWith(exceptions: v)),
           ),

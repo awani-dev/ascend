@@ -7,8 +7,8 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -255,7 +255,7 @@ final class AppSettings {
     this.quran = const QuranSettings(),
     this.hijri = const HijriSettings(),
     this.fasting = const FastingSettings(),
-    this.widget = const WidgetSettings(),
+    this.widget = const HomeWidgetSettings(),
     this.doNotDisturb = const DoNotDisturbSettings(),
     this.customSounds = const {},
   });
@@ -342,8 +342,8 @@ final class AppSettings {
       ),
       widget: section(
         'widget',
-        WidgetSettings.fromJson,
-        const WidgetSettings(),
+        HomeWidgetSettings.fromJson,
+        const HomeWidgetSettings(),
         isNew: true,
       ),
       doNotDisturb: section(
@@ -419,7 +419,7 @@ final class AppSettings {
   final QuranSettings quran;
   final HijriSettings hijri;
   final FastingSettings fasting;
-  final WidgetSettings widget;
+  final HomeWidgetSettings widget;
   final DoNotDisturbSettings doNotDisturb;
 
   /// User-picked audio: sound id to display name.
@@ -439,7 +439,7 @@ final class AppSettings {
     QuranSettings? quran,
     HijriSettings? hijri,
     FastingSettings? fasting,
-    WidgetSettings? widget,
+    HomeWidgetSettings? widget,
     DoNotDisturbSettings? doNotDisturb,
     Map<String, String>? customSounds,
   }) => AppSettings(

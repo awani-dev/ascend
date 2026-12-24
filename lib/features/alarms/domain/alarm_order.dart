@@ -24,13 +24,13 @@ final class AlarmOrder {
   ///
   /// [nextRing] answers for alarms that are off too, since they keep their
   /// place in the day. [wallClock] is what clocks show at that instant.
-  List<PrayerAlarm> sort(
-    List<PrayerAlarm> alarms, {
-    required DateTime? Function(PrayerAlarm) nextRing,
+  List<Alarm> sort(
+    List<Alarm> alarms, {
+    required DateTime? Function(Alarm) nextRing,
     required DateTime Function(DateTime) wallClock,
-    required String Function(PrayerAlarm) name,
+    required String Function(Alarm) name,
   }) {
-    Comparable<Object>? keyOf(PrayerAlarm alarm) => switch (by) {
+    Comparable<Object>? keyOf(Alarm alarm) => switch (by) {
       AlarmSort.nextRing => alarm.enabled ? nextRing(alarm) : null,
       AlarmSort.timeOfDay => switch (nextRing(alarm)) {
         final at? => _minuteOf(wallClock(at)),
@@ -59,6 +59,6 @@ final class AlarmOrder {
 
   /// An alarm's id is the moment it was made, so that undoing a deletion also
   /// restores its place.
-  static num addedAt(PrayerAlarm alarm) =>
+  static num addedAt(Alarm alarm) =>
       int.tryParse(alarm.id.value, radix: 36) ?? 0;
 }

@@ -6,7 +6,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/notifications/domain/reschedule.dart';
+import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -56,9 +56,11 @@ final replanProvider = NotifierProvider<ReplanController, ReplanReport?>(
 
 /// Whether the last attempt to plan reminders and alarms failed. What was
 /// planned before that still arrives.
-final planFailedProvider = NotifierProvider<PlanFailed, bool>(PlanFailed.new);
+final planFailedProvider = NotifierProvider<PlanFailedNotifier, bool>(
+  PlanFailedNotifier.new,
+);
 
-final class PlanFailed extends Notifier<bool> {
+final class PlanFailedNotifier extends Notifier<bool> {
   @override
   bool build() => false;
 
@@ -66,7 +68,7 @@ final class PlanFailed extends Notifier<bool> {
   void worked() => state = false;
 }
 
-/// Runs [RescheduleEverything], merging bursts of requests into one.
+/// Runs [Replanner], merging bursts of requests into one.
 final class ReplanController extends Notifier<ReplanReport?> {
   static const _debounce = Duration(milliseconds: 400);
 
@@ -91,7 +93,7 @@ final class ReplanController extends Notifier<ReplanReport?> {
     final services = ref.read(servicesProvider);
     for (final isLast in [false, true]) {
       try {
-        final report = await services.reschedule();
+        final report = await services.replanner.run();
         if (ref.mounted) {
           state = report;
           ref.read(planFailedProvider.notifier).worked();
@@ -136,7 +138,7 @@ final class NowTicker extends Notifier<DateTime> {
   }
 }
 
-final scheduleProvider = Provider<PrayerSchedule?>((ref) {
+final prayerScheduleProvider = Provider<PrayerSchedule?>((ref) {
   final place = ref.watch(settingsProvider.select((s) => s.place));
   ref.watch(settingsProvider.select((s) => s.calculation));
   if (place == null) return null;
@@ -146,29 +148,30 @@ final scheduleProvider = Provider<PrayerSchedule?>((ref) {
 });
 
 /// The current and next prayer. Changes only when a prayer time passes.
-final positionProvider = Provider.autoDispose<PrayerPosition?>((ref) {
-  final schedule = ref.watch(scheduleProvider);
+final prayerPositionProvider = Provider.autoDispose<PrayerPosition?>((ref) {
+  final schedule = ref.watch(prayerScheduleProvider);
   if (schedule == null) return null;
   final now = ref.watch(nowProvider);
-  return const GetNextPrayer()(schedule, now).valueOrNull;
+  return const PrayerPositionFinder().find(schedule, now).valueOrNull;
 });
 
 /// Local date at the chosen place.
 final todayProvider = Provider.autoDispose<CivilDate>((ref) {
   final now = ref.watch(nowProvider);
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   return schedule?.dateAt(now) ??
       ref.watch(servicesProvider).zones.dateAt(now, 'UTC');
 });
 
 /// The Hijri date in effect, which flips at Maghrib.
 final hijriTodayProvider = Provider.autoDispose<HijriDate?>((ref) {
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   if (schedule == null) return null;
   final settings = ref.watch(settingsProvider);
   return ref
       .watch(servicesProvider)
-      .hijriFor(settings)(
+      .hijriFor(settings)
+      .dateAt(
         schedule: schedule,
         now: ref.watch(nowProvider),
         adjustment: settings.hijri.dayAdjustment,
@@ -191,7 +194,7 @@ final hijriOfDayProvider = Provider.autoDispose.family<HijriDate?, CivilDate>((
 });
 
 final activeAthkarProvider = Provider.autoDispose<AthkarWindow?>((ref) {
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   if (schedule == null) return null;
   return const AthkarWindows().active(
     schedule,

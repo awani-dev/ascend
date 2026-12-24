@@ -3,14 +3,14 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/notifications/domain/build_schedule_plan.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/notifications/domain/schedule_plan_builder.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 
 /// Delivers plans to the operating system. Implemented over the native bridge.
-abstract interface class ReminderScheduler {
+abstract interface class PlanScheduler {
   Future<void> apply(SchedulePlan plan, AppSettings settings);
 
   /// Shows [reminder] at once, so the user can see their choices. [today]
@@ -31,21 +31,21 @@ abstract interface class ReminderScheduler {
 /// Outcome of a re-plan, kept for the diagnostics screen.
 typedef ReplanReport = ({DateTime at, int reminders, int alarms});
 
-/// Re-plans everything. Every trigger path ends here: app open, settings or
-/// location change, boot, clock change and the periodic background task.
 /// The saved place could not be read, so nothing new can be planned. What the
 /// phone has scheduled stays as it is until the user chooses a place.
 final class PlaceLost implements Exception {
   const new();
 }
 
-final class RescheduleEverything {
+/// Re-plans everything. Every trigger path ends here: app open, settings or
+/// location change, boot, clock change and the periodic background task.
+final class Replanner {
   const new({
     required this._settings,
     required this._alarms,
     required this._fasting,
     required this._scheduleFor,
-    required this._planner,
+    required this._builderFor,
     required this._scheduler,
     required this._clock,
     required this._limits,
@@ -55,12 +55,12 @@ final class RescheduleEverything {
   final AlarmRepository _alarms;
   final FastingRepository _fasting;
   final PrayerSchedule Function(Place, AppSettings) _scheduleFor;
-  final BuildSchedulePlan Function(AppSettings) _planner;
-  final ReminderScheduler _scheduler;
+  final SchedulePlanBuilder Function(AppSettings) _builderFor;
+  final PlanScheduler _scheduler;
   final Clock _clock;
   final PlanLimits _limits;
 
-  Future<ReplanReport> call() async {
+  Future<ReplanReport> run() async {
     final now = _clock.nowUtc();
     final settings = await _settings.load();
     final place = settings.place;
@@ -72,7 +72,7 @@ final class RescheduleEverything {
       await _scheduler.apply(SchedulePlan.empty, settings);
       return (at: now, reminders: 0, alarms: 0);
     }
-    final plan = _planner(settings)(
+    final plan = _builderFor(settings).build(
       schedule: _scheduleFor(place, settings),
       settings: settings,
       alarms: await _refreshOneTime(await _alarms.all(), now),
@@ -100,11 +100,8 @@ final class RescheduleEverything {
   }
 
   /// Switches off one-time alarms whose moment has passed.
-  Future<List<PrayerAlarm>> _refreshOneTime(
-    List<PrayerAlarm> alarms,
-    DateTime now,
-  ) async {
-    final result = <PrayerAlarm>[];
+  Future<List<Alarm>> _refreshOneTime(List<Alarm> alarms, DateTime now) async {
+    final result = <Alarm>[];
     for (final alarm in alarms) {
       final armed = alarm.armedFor;
       final spent =

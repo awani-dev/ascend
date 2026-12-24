@@ -165,12 +165,12 @@ final class Formatter {
     ExtraTime.lastThird => l10n.lastThird,
   };
 
-  String alarmRule(PrayerAlarm alarm) => alarm.dayTimes.isEmpty
+  String alarmRule(Alarm alarm) => alarm.dayTimes.isEmpty
       ? _rule(alarm.anchor, alarm.baseTime)
       : '${anchor(alarm.anchor)} · ${l10n.differentTimes}';
 
   /// The rule in effect on one [weekday].
-  String alarmRuleOn(PrayerAlarm alarm, int weekday) =>
+  String alarmRuleOn(Alarm alarm, int weekday) =>
       _rule(alarm.anchor, alarm.timeOn(weekday));
 
   String _rule(AlarmAnchor from, int time) {

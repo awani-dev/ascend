@@ -1,15 +1,17 @@
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/fasting/presentation/fasting_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/do_not_disturb_view.dart';
+import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
-import 'package:ascend/features/notifications/presentation/widget_settings_view.dart';
+import 'package:ascend/features/settings/presentation/about_settings_view.dart';
 import 'package:ascend/features/settings/presentation/alarm_defaults_view.dart';
-import 'package:ascend/features/settings/presentation/appearance_view.dart';
+import 'package:ascend/features/settings/presentation/appearance_settings_view.dart';
 import 'package:ascend/features/settings/presentation/athkar_settings_view.dart';
-import 'package:ascend/features/settings/presentation/calculation_view.dart';
-import 'package:ascend/features/settings/presentation/data_view.dart';
-import 'package:ascend/features/settings/presentation/display_view.dart';
+import 'package:ascend/features/settings/presentation/calculation_settings_view.dart';
+import 'package:ascend/features/settings/presentation/data_settings_view.dart';
+import 'package:ascend/features/settings/presentation/display_settings_view.dart';
+import 'package:ascend/features/settings/presentation/hijri_settings_view.dart';
 import 'package:ascend/features/settings/presentation/quran_settings_view.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +53,7 @@ enum SettingsSection {
     appearance => const AppearanceSettingsView(),
     notifications => const NotificationSettingsView(),
     doNotDisturb => const DoNotDisturbView(),
-    widget => const WidgetSettingsView(),
+    widget => const HomeWidgetSettingsView(),
     fasting => const FastingSettingsView(),
     alarms => const AlarmDefaultsView(),
     athkar => const AthkarSettingsView(),

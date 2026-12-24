@@ -1,24 +1,26 @@
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
-import 'package:ascend/features/notifications/presentation/widget_preview.dart';
-import 'package:ascend/features/settings/presentation/setting_widgets.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
+import 'package:ascend/features/notifications/presentation/home_widget_preview.dart';
+import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings of the Android home screen widgets.
-class WidgetSettingsView extends ConsumerStatefulWidget {
+class HomeWidgetSettingsView extends ConsumerStatefulWidget {
   const new({this.kind = HomeWidget.next, super.key});
 
   /// The widget to begin with.
   final HomeWidget kind;
 
   @override
-  ConsumerState<WidgetSettingsView> createState() => _WidgetSettingsViewState();
+  ConsumerState<HomeWidgetSettingsView> createState() =>
+      _HomeWidgetSettingsViewState();
 }
 
-class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
+class _HomeWidgetSettingsViewState
+    extends ConsumerState<HomeWidgetSettingsView> {
   late var _kind = widget.kind;
 
   Future<void> _add() async {
@@ -33,7 +35,7 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final look = ref.watch(settingsProvider.select((s) => s.widget));
-    void set(WidgetSettings value) =>
+    void set(HomeWidgetSettings value) =>
         ref.change((s) => s.copyWith(widget: value));
     return SettingsColumn(
       children: [
@@ -52,7 +54,7 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
           selected: {_kind},
           onSelectionChanged: (picked) => setState(() => _kind = picked.first),
         ),
-        WidgetPreview(kind: _kind),
+        HomeWidgetPreview(kind: _kind),
         Text(switch (_kind) {
           HomeWidget.next => l10n.widgetNextHint,
           HomeWidget.day => l10n.widgetDayHint,
@@ -63,14 +65,14 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
           label: Text(l10n.addWidget),
         ),
         SettingsHeading(l10n.appearance),
-        ChoiceTile<WidgetTheme>(
+        ChoiceTile<HomeWidgetTheme>(
           label: l10n.background,
           value: look.theme,
           options: {
-            WidgetTheme.system: l10n.themeSystem,
-            WidgetTheme.dark: l10n.themeDark,
-            WidgetTheme.light: l10n.themeLight,
-            WidgetTheme.accent: l10n.accentColor,
+            HomeWidgetTheme.system: l10n.themeSystem,
+            HomeWidgetTheme.dark: l10n.themeDark,
+            HomeWidgetTheme.light: l10n.themeLight,
+            HomeWidgetTheme.accent: l10n.accentColor,
           },
           onChanged: (v) => set(look.copyWith(theme: v)),
         ),
@@ -80,16 +82,16 @@ class _WidgetSettingsViewState extends ConsumerState<WidgetSettingsView> {
           format: (v) => format.percent(v / 100),
           min: 0,
           max: 100,
-          defaultValue: WidgetSettings.defaultOpacity.toDouble(),
+          defaultValue: HomeWidgetSettings.defaultOpacity.toDouble(),
           onChanged: (v) => set(look.copyWith(opacity: v.round())),
         ),
         SliderTile(
           label: l10n.textSize,
           value: look.textSize.toDouble(),
           format: (v) => format.digits(v.round()),
-          min: WidgetSettings.minTextSize.toDouble(),
-          max: WidgetSettings.maxTextSize.toDouble(),
-          defaultValue: WidgetSettings.defaultTextSize.toDouble(),
+          min: HomeWidgetSettings.minTextSize.toDouble(),
+          max: HomeWidgetSettings.maxTextSize.toDouble(),
+          defaultValue: HomeWidgetSettings.defaultTextSize.toDouble(),
           onChanged: (v) => set(look.copyWith(textSize: v.round())),
         ),
         SettingsHeading(l10n.shownDetails),

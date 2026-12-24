@@ -68,13 +68,12 @@ class _AscendAppState extends ConsumerState<AscendApp> {
       return;
     }
     final services = ref.read(servicesProvider);
-    final detect = DetectPlace(services.locator, services.cities);
+    final detector = PlaceDetector(services.locator, services.cities);
     _isLocating = true;
     // A question would come back at every opening, and closing it is one too.
-    final found = await detect(
-      exact: false,
-      mayAsk: false,
-    ).whenComplete(() => _isLocating = false);
+    final found = await detector
+        .detect(exact: false, mayAsk: false)
+        .whenComplete(() => _isLocating = false);
     final place = found.valueOrNull;
     if (!mounted || place == null || !_hasMoved(old!, place)) return;
     // The user may have chosen another place meanwhile.

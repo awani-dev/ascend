@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
@@ -11,7 +11,7 @@ import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,14 +19,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Shown only while something keeps reminders or alarms from arriving, with
 /// the way to fix it.
-class BlockedWarning extends ConsumerStatefulWidget {
+class DeliveryWarning extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  ConsumerState<BlockedWarning> createState() => _BlockedWarningState();
+  ConsumerState<DeliveryWarning> createState() => _DeliveryWarningState();
 }
 
-class _BlockedWarningState extends ConsumerState<BlockedWarning> {
+class _DeliveryWarningState extends ConsumerState<DeliveryWarning> {
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -108,7 +108,7 @@ class DhikrButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final due = ref.watch(activeAthkarProvider);
-    final zone = ref.watch(scheduleProvider)?.place.zoneId;
+    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
     // The counter opens with the dhikr that was used last.
     final counts = ref.watch(tasbeehProvider).value;
     final last = counts?.current;
@@ -365,7 +365,7 @@ class SkyMessage extends StatelessWidget {
 }
 
 /// Before there is a city: why it is needed and how to choose it.
-class NoLocation extends StatelessWidget {
+class NoLocationMessage extends StatelessWidget {
   const new({required this.bar, super.key});
   final Widget bar;
 
@@ -383,7 +383,7 @@ class NoLocation extends StatelessWidget {
 /// On polar days without a sunrise or sunset. Another rule for high latitudes
 /// is offered only where it could help: the automatic one already finds the
 /// most days.
-class NoTimes extends ConsumerWidget {
+class NoTimesMessage extends ConsumerWidget {
   const new({required this.bar, super.key});
   final Widget bar;
 

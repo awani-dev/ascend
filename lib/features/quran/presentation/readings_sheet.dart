@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Every reading with its place. A tap goes on in it.
-Future<void> showReadings(BuildContext context) async {
+Future<void> showReadingsSheet(BuildContext context) async {
   final goesOn = await _show<bool>(context, const _ReadingList());
   if ((goesOn ?? false) && context.mounted) continueReading(context);
 }
@@ -46,7 +46,7 @@ class _ReadingList extends ConsumerWidget {
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final readings = ref.watch(readingsProvider).value;
-    final order = ref.watch(verseOrderProvider).value;
+    final order = ref.watch(ayahOrderProvider).value;
     final counts = ref.watch(readCountsProvider).value ?? const {};
     if (readings == null || order == null) return const SizedBox(height: 200);
     return Column(
@@ -126,7 +126,7 @@ class _ReadingList extends ConsumerWidget {
 class _ReadingForm extends ConsumerStatefulWidget {
   const new({required this.order, this.edits});
 
-  final VerseOrder order;
+  final AyahOrder order;
   final Reading? edits;
 
   @override

@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/back_to_top.dart';
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
@@ -24,11 +25,11 @@ final athkarItemsProvider = FutureProvider.autoDispose
     );
 
 /// Key of the running session. It changes when the daily reset is due.
-final athkarSessionProvider = Provider.autoDispose.family<String, String>((
+final athkarSessionKeyProvider = Provider.autoDispose.family<String, String>((
   ref,
   categoryId,
 ) {
-  final schedule = ref.watch(scheduleProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
   if (schedule == null) return '$categoryId|${ref.watch(todayProvider)}';
   return const AthkarWindows().sessionKey(
     categoryId,
@@ -39,9 +40,11 @@ final athkarSessionProvider = Provider.autoDispose.family<String, String>((
 });
 
 final athkarProgressProvider = AsyncNotifierProvider.autoDispose
-    .family<AthkarProgress, Map<int, int>, String>(AthkarProgress.new);
+    .family<AthkarProgressController, Map<int, int>, String>(
+      AthkarProgressController.new,
+    );
 
-final class AthkarProgress extends AsyncNotifier<Map<int, int>> {
+final class AthkarProgressController extends AsyncNotifier<Map<int, int>> {
   new(this.sessionKey);
   final String sessionKey;
 
@@ -143,9 +146,9 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final session = ref.watch(athkarSessionProvider(widget.categoryId));
+    final session = ref.watch(athkarSessionKeyProvider(widget.categoryId));
     // A list left open overnight goes back to its beginning with its counts.
-    ref.listen(athkarSessionProvider(widget.categoryId), (_, _) {
+    ref.listen(athkarSessionKeyProvider(widget.categoryId), (_, _) {
       if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
     });
     final items =

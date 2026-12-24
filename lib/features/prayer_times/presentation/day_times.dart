@@ -29,7 +29,7 @@ class _DayTimesState extends ConsumerState<DayTimes> {
   /// The day as plain text, to send to someone.
   String _asText(PrayerDay day) {
     final format = ref.formatter(context);
-    final place = ref.read(scheduleProvider)!.place;
+    final place = ref.read(prayerScheduleProvider)!.place;
     final hijri = ref.read(hijriOfDayProvider(day.date));
     return [
       '${context.l10n.prayerTimes} · ${place.nameFor(context.languageCode)}',
@@ -45,9 +45,10 @@ class _DayTimesState extends ConsumerState<DayTimes> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final today = ref.watch(todayProvider);
-    final own = ref.watch(positionProvider.select((p) => p?.next.day)) ?? today;
+    final own =
+        ref.watch(prayerPositionProvider.select((p) => p?.next.day)) ?? today;
     final date = _chosen ?? own;
-    final day = ref.watch(scheduleProvider)?.day(date).valueOrNull;
+    final day = ref.watch(prayerScheduleProvider)?.day(date).valueOrNull;
     return Column(
       children: [
         _DayHeader(
@@ -100,7 +101,7 @@ class _DayTimesState extends ConsumerState<DayTimes> {
               ),
               if (day != null && day.forbidden.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                ForbiddenTimes(day),
+                ForbiddenTimesCard(day),
               ],
             ],
           ),

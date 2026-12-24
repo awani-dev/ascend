@@ -1,7 +1,7 @@
 /// The same words in the app's three languages.
-typedef Words = ({String ar, String en, String fr});
+typedef LocalizedWords = ({String ar, String en, String fr});
 
-extension WordsIn on Words {
+extension LocalizedWordsOf on LocalizedWords {
   String of(String language) => switch (language) {
     'ar' => ar,
     'fr' => fr,
@@ -13,7 +13,7 @@ extension WordsIn on Words {
 typedef TasbeehStep = ({
   String arabic,
   String latin,
-  Words meaning,
+  LocalizedWords meaning,
   int? times,
 });
 
@@ -35,12 +35,12 @@ final class Tasbeeh {
   final TasbeehKind kind;
 
   /// A short name for lists, or null when [kind] says it.
-  final Words? name;
+  final LocalizedWords? name;
   final List<TasbeehStep> steps;
 
   /// What the narration says, in short.
-  final Words virtue;
-  final Words source;
+  final LocalizedWords virtue;
+  final LocalizedWords source;
 
   /// The morning athkar have the same words, number and narration, so both
   /// places share one count. Where only the words are the same, and another

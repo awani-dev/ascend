@@ -85,7 +85,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 120));
       }
       // The sky as sharp as on a phone.
-      SkyAir.detail = 1.5;
+      SkyAirRenderer.detail = 1.5;
       await tester.pump(const Duration(milliseconds: 40));
       await expectLater(
         find.byType(AscendApp),

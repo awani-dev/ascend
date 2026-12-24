@@ -114,10 +114,10 @@ final class PrayerSchedule {
 typedef PrayerPosition = ({PrayerInstant? current, PrayerInstant next});
 
 /// Finds the current and next prayer, including across midnight.
-final class GetNextPrayer {
+final class PrayerPositionFinder {
   const new();
 
-  Result<PrayerPosition> call(PrayerSchedule schedule, DateTime now) {
+  Result<PrayerPosition> find(PrayerSchedule schedule, DateTime now) {
     final today = schedule.dateAt(now);
     final timeline =
         schedule

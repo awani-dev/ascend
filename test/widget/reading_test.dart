@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:ascend/app.dart';
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/data/databases.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';

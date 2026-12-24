@@ -12,12 +12,10 @@ void main() {
     algiers,
     calculator: const FixedTimesCalculator(zone),
   );
-  final effective = EffectiveHijriDate(hijriCalendarFor(HijriSystem.ummAlQura));
-  HijriDate? at(DateTime now, {int adjustment = 0}) => effective(
-    schedule: schedule,
-    now: now,
-    adjustment: adjustment,
-  ).valueOrNull;
+  final effective = HijriDateResolver(hijriCalendarFor(HijriSystem.ummAlQura));
+  HijriDate? at(DateTime now, {int adjustment = 0}) => effective
+      .dateAt(schedule: schedule, now: now, adjustment: adjustment)
+      .valueOrNull;
 
   // Maghrib is 18:10 every day here. 1 Ramadan 1447 is 18 February 2026.
   group('the date changes at Maghrib', () {

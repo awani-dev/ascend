@@ -9,16 +9,16 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 
 /// Combines reminders, alarms, the prayer timeline and Hijri day changes.
-final class BuildSchedulePlan {
+final class SchedulePlanBuilder {
   const new({required this._reminders, required this._hijri});
 
   final ReminderPlanner _reminders;
-  final EffectiveHijriDate _hijri;
+  final HijriDateResolver _hijri;
 
-  SchedulePlan call({
+  SchedulePlan build({
     required PrayerSchedule schedule,
     required AppSettings settings,
-    required List<PrayerAlarm> alarms,
+    required List<Alarm> alarms,
     required DateTime now,
     required PlanLimits limits,
     FastingAnswer? fastingAnswer,
@@ -34,7 +34,7 @@ final class BuildSchedulePlan {
       answer: fastingAnswer,
     );
     return SchedulePlan(
-      reminders: _reminders(
+      reminders: _reminders.plan(
         schedule: schedule,
         settings: settings,
         now: now,
@@ -45,7 +45,7 @@ final class BuildSchedulePlan {
         for (final alarm in alarms)
           if (alarm.enabled)
             // Topped up on every re-plan.
-            for (final at in ComputeAlarmTrigger(
+            for (final at in AlarmTriggerCalculator(
               hijriOf,
             ).upcoming(alarm: alarm, schedule: schedule, now: now))
               (alarm: alarm, at: at),

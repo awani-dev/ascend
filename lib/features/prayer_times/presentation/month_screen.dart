@@ -1,8 +1,8 @@
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/presentation/month_days.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +36,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final schedule = ref.watch(scheduleProvider);
+    final schedule = ref.watch(prayerScheduleProvider);
     final today = ref.watch(todayProvider);
     // The correction moves the Hijri months.
     ref.watch(settingsProvider.select((s) => s.hijri));

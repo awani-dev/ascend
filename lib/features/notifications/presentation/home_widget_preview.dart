@@ -3,18 +3,18 @@ import 'dart:math' as math;
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_line.dart';
-import 'package:ascend/features/notifications/domain/surfaces.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/moment_icon.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/platform/surface_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a home screen widget looks like with the current settings, at the size
 /// it first has. `WidgetViews.kt` draws the real ones.
-class WidgetPreview extends ConsumerWidget {
+class HomeWidgetPreview extends ConsumerWidget {
   const new({required this.kind, super.key});
   final HomeWidget kind;
 
@@ -83,14 +83,14 @@ TextStyle _style(double size, Color color, {bool isBold = false}) => TextStyle(
   BuildContext context,
 ) {
   final format = ref.formatter(context);
-  final next = ref.watch(positionProvider)!.next;
+  final next = ref.watch(prayerPositionProvider)!.next;
   final fasts = ref.watch(fastingStatusProvider) == FastingStatus.fasting;
   final name = format.prayer(next.prayer);
   if (!fasts) return (title: name, iftarAt: null);
   if (next.prayer == Prayer.maghrib) {
     return (title: '${format.l10n.iftar} · $name', iftarAt: null);
   }
-  final day = ref.watch(scheduleProvider)?.day(next.day).valueOrNull;
+  final day = ref.watch(prayerScheduleProvider)?.day(next.day).valueOrNull;
   return (title: name, iftarAt: day?[Prayer.maghrib]);
 }
 
@@ -102,7 +102,7 @@ class _Next extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final next = watchUpcoming(ref, format);
-    final position = ref.watch(positionProvider);
+    final position = ref.watch(prayerPositionProvider);
     if (next == null || position == null) return _Empty(palette);
     final widget = ref.watch(settingsProvider.select((s) => s.widget));
     final size = widget.textSize.toDouble();
@@ -153,7 +153,7 @@ class _Day extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final next = watchUpcoming(ref, format);
-    final position = ref.watch(positionProvider);
+    final position = ref.watch(prayerPositionProvider);
     if (next == null || position == null) return _Empty(palette);
     final widget = ref.watch(settingsProvider.select((s) => s.widget));
     final size = widget.textSize.toDouble();
@@ -164,7 +164,7 @@ class _Day extends ConsumerWidget {
       hijri: widget.showHijri,
       place: widget.showPlace,
     ).join(' · ');
-    final zone = ref.watch(scheduleProvider)!.place.zoneId;
+    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,8 +226,8 @@ class _Prayers extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    final next = ref.watch(positionProvider)!.next;
-    final schedule = ref.watch(scheduleProvider)!;
+    final next = ref.watch(prayerPositionProvider)!.next;
+    final schedule = ref.watch(prayerScheduleProvider)!;
     final day = schedule.day(next.day).valueOrNull;
     if (day == null) return const SizedBox.shrink();
     final prayers = [

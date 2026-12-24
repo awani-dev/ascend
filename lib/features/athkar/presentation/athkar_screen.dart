@@ -1,10 +1,11 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
@@ -17,7 +18,7 @@ final athkarCategoriesProvider = FutureProvider<List<AthkarCategory>>(
 );
 
 final athkarSearchProvider = FutureProvider.autoDispose
-    .family<List<DhikrHit>, String>(
+    .family<List<DhikrSearchResult>, String>(
       (ref, query) => ref.watch(servicesProvider).athkar.search(query),
     );
 

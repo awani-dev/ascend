@@ -4,7 +4,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/notifications/domain/reschedule.dart';
+import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -102,13 +102,19 @@ void main() {
         settings: const AppSettings(onboarded: true),
       );
       app.store.lost = {AppSettings.placePart};
-      await expectLater(app.services.reschedule(), throwsA(isA<PlaceLost>()));
+      await expectLater(
+        app.services.replanner.run(),
+        throwsA(isA<PlaceLost>()),
+      );
       // Also after the user has read the message.
       await app.store.acknowledgeLoss();
-      await expectLater(app.services.reschedule(), throwsA(isA<PlaceLost>()));
+      await expectLater(
+        app.services.replanner.run(),
+        throwsA(isA<PlaceLost>()),
+      );
       expect(app.scheduler.plans, isEmpty);
       app.store.value = _settings;
-      await app.services.reschedule();
+      await app.services.replanner.run();
       expect(app.scheduler.plans.single.reminders, isNotEmpty);
     });
 
@@ -117,7 +123,7 @@ void main() {
         now: DateTime.utc(2026, 12, 24, 12),
         settings: const AppSettings(),
       );
-      await app.services.reschedule();
+      await app.services.replanner.run();
       expect(app.scheduler.plans.single.alarms, isEmpty);
     });
   });
@@ -129,7 +135,7 @@ void main() {
     setUp(() async {
       db = openInMemoryUserDatabase();
       alarms = SqliteAlarmRepository(db);
-      await alarms.save(const PrayerAlarm(id: AlarmId('good')));
+      await alarms.save(const Alarm(id: AlarmId('good')));
       db
         ..execute("INSERT INTO alarm VALUES ('bad', '{}')")
         ..execute("INSERT INTO alarm VALUES ('cut', '{\"id')");

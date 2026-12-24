@@ -25,7 +25,7 @@ final class PrayerSubject extends ReminderSubject {
 }
 
 /// Sunrise, Duha, midnight or the last third of the night.
-final class ExtraSubject extends ReminderSubject {
+final class ExtraTimeSubject extends ReminderSubject {
   const new(this.time, this.trigger, this.timeAt);
   final ExtraTime time;
   final ReminderTrigger trigger;
