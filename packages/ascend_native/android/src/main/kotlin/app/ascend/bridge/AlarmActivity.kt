@@ -14,6 +14,7 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -21,6 +22,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.ScrollView
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -62,6 +64,7 @@ class AlarmActivity : Activity(), SensorEventListener {
         val item = intent.getStringExtra(RingService.EXTRA_ITEM) ?: return finish()
         alarm = PlanStore.decodeAlarm(JSONObject(item))
         snoozeCount = intent.getIntExtra(RingService.EXTRA_COUNT, 0)
+        shakeBar = null
         setContentView(buildContent())
     }
 
@@ -83,13 +86,13 @@ class AlarmActivity : Activity(), SensorEventListener {
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.BLACK)
             setPadding(dp(32), dp(48), dp(32), dp(48))
-            fitsSystemWindows = true
         }
         column.addView(
             TextClock(this).apply {
-                textSize = 72f
+                // It is large already. With large text it would break into two lines.
+                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 72 * fontScale.coerceAtMost(1f))
+                maxLines = 1
                 setTextColor(Color.WHITE)
                 gravity = Gravity.CENTER
             },
@@ -110,7 +113,14 @@ class AlarmActivity : Activity(), SensorEventListener {
             NativeChallenge.SHAKE -> addShake(column)
             NativeChallenge.MATH -> addMath(column)
         }
-        return column
+        // Large text, a small screen or the keyboard may leave too little room,
+        // and the buttons must stay within reach.
+        return ScrollView(this).apply {
+            isFillViewport = true
+            fitsSystemWindows = true
+            setBackgroundColor(Color.BLACK)
+            addView(column)
+        }
     }
 
     private fun addShake(column: LinearLayout) {
@@ -120,11 +130,25 @@ class AlarmActivity : Activity(), SensorEventListener {
             column.addView(dismissButton { dismiss() }, buttonParams())
             return
         }
-        column.addView(label(strings?.shake ?: "Shake to dismiss", 18f, Color.WHITE))
+        val shaking = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+        }
+        shaking.addView(label(strings?.shake ?: "Shake to dismiss", 18f, Color.WHITE))
         shakeBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = SHAKES_NEEDED
         }
-        column.addView(shakeBar, buttonParams())
+        shaking.addView(shakeBar, buttonParams())
+        // Not everyone can shake a phone, or has it in the hand.
+        shaking.addView(
+            button(strings?.solve ?: "Solve to dismiss", SURFACE, Color.WHITE) {
+                shakeBar = null
+                column.removeView(shaking)
+                addMath(column)
+            },
+            buttonParams(),
+        )
+        column.addView(shaking, fullWidth())
     }
 
     private fun addMath(column: LinearLayout) {
@@ -143,13 +167,23 @@ class AlarmActivity : Activity(), SensorEventListener {
             setTextColor(Color.WHITE)
             contentDescription = "$a + $b"
         }
+        val wrong = label("", 18f, ACCENT).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            visibility = View.GONE
+        }
+        fun check() {
+            if (answer.text.toString().toIntOrNull() == a + b) return dismiss()
+            answer.text.clear()
+            wrong.visibility = View.VISIBLE
+            wrong.text = strings?.wrongAnswer ?: "Not right. Try again."
+        }
+        answer.setOnEditorActionListener { _, _, _ ->
+            check()
+            true
+        }
         column.addView(answer, buttonParams())
-        column.addView(
-            dismissButton {
-                if (answer.text.toString().toIntOrNull() == a + b) dismiss() else answer.text.clear()
-            },
-            buttonParams(),
-        )
+        column.addView(wrong)
+        column.addView(dismissButton(::check), buttonParams())
     }
 
     private fun dismiss() {
@@ -214,6 +248,7 @@ class AlarmActivity : Activity(), SensorEventListener {
         Button(this).apply {
             text = value
             textSize = 20f
+            minHeight = dp(64)
             isAllCaps = false
             setTextColor(textColor)
             background = android.graphics.drawable.GradientDrawable().apply {
@@ -223,10 +258,14 @@ class AlarmActivity : Activity(), SensorEventListener {
             setOnClickListener { onClick() }
         }
 
-    private fun buttonParams() = LinearLayout.LayoutParams(
+    private fun fullWidth() = LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.MATCH_PARENT,
-        dp(64),
-    ).apply { topMargin = dp(16) }
+        LinearLayout.LayoutParams.WRAP_CONTENT,
+    )
+
+    private fun buttonParams() = fullWidth().apply { topMargin = dp(16) }
+
+    private val fontScale get() = resources.configuration.fontScale
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 

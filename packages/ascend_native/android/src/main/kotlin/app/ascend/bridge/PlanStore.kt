@@ -114,6 +114,7 @@ class PlanStore(context: Context) {
             .put("volume", r.volume)
             .putOpt("path", r.customSoundPath)
             .putOpt("target", r.targetMs)
+            .putOpt("page", r.page)
 
         fun decodeReminder(o: JSONObject) = NativeReminder(
             id = o.getString("id"),
@@ -128,6 +129,7 @@ class PlanStore(context: Context) {
             volume = o.optLong("volume", 100),
             customSoundPath = o.stringOrNull("path"),
             targetMs = if (o.has("target")) o.getLong("target") else null,
+            page = o.stringOrNull("page"),
         )
 
         private fun encode(p: NativePlan): JSONObject = JSONObject()
@@ -253,6 +255,7 @@ class PlanStore(context: Context) {
         private fun encodeStrings(s: NativeStrings) = JSONObject()
             .put("next", s.next).put("snooze", s.snooze).put("dismiss", s.dismiss)
             .put("stop", s.stop).put("shake", s.shake).put("solve", s.solve)
+            .put("wrong", s.wrongAnswer)
             .put("missed", s.missedAlarm).put("city", s.chooseCity)
             .put("update", s.needsUpdate).put("tap", s.tapToOpen)
             .put("chReminders", s.channelReminders).put("chSilent", s.channelSilent)
@@ -268,6 +271,7 @@ class PlanStore(context: Context) {
             solve = o.getString("solve"),
             missedAlarm = o.getString("missed"),
             // Missing in plans stored before an update.
+            wrongAnswer = o.optString("wrong", "Not right. Try again."),
             chooseCity = o.optString("city", "Choose your city"),
             needsUpdate = o.optString("update", "Times need an update"),
             tapToOpen = o.optString("tap", "Tap to open Ascend"),

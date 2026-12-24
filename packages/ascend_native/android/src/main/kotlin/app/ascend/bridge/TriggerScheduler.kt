@@ -137,11 +137,13 @@ class TriggerScheduler(private val context: Context) {
         fun uriFor(kind: NativeTriggerKind, id: String): String =
             Uri.Builder().scheme("ascend").authority(kind.name.lowercase()).appendPath(id).build().toString()
 
-        fun openAppIntent(context: Context): PendingIntent {
+        /** Opens [page], or the app as its icon does. The manifest declares every page. */
+        fun openAppIntent(context: Context, page: String? = null): PendingIntent {
+            val icon = AppIcons(context).launchIntent()
             return PendingIntent.getActivity(
                 context,
                 1,
-                AppIcons(context).launchIntent(),
+                page?.let { Widgets.open(context, Uri.parse("ascend://open$it")) } ?: icon,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }

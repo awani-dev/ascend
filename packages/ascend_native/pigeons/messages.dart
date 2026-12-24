@@ -46,12 +46,17 @@ class NativeReminder {
     required this.volume,
     this.customSoundPath,
     this.targetMs,
+    this.page,
   });
   String id;
   int atMs;
   String title;
   String body;
   NativeDelivery delivery;
+
+  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
+  /// its icon does. Android only.
+  String? page;
 
   /// The time a reminder in advance is about. Android counts down to it.
   int? targetMs;
@@ -130,6 +135,7 @@ class NativeStrings {
     required this.stop,
     required this.shake,
     required this.solve,
+    required this.wrongAnswer,
     required this.missedAlarm,
     required this.chooseCity,
     required this.needsUpdate,
@@ -147,6 +153,7 @@ class NativeStrings {
   String stop;
   String shake;
   String solve;
+  String wrongAnswer;
   String missedAlarm;
   String chooseCity;
   String needsUpdate;
@@ -374,10 +381,7 @@ class NativeHeading {
 }
 
 class NativeMagneticField {
-  new({
-    required this.declination,
-    required this.strengthMicrotesla,
-  });
+  new({required this.declination, required this.strengthMicrotesla});
 
   /// Degrees from true north to magnetic north, positive to the east.
   double declination;

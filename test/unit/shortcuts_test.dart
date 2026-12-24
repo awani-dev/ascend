@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -23,10 +24,16 @@ void main() {
       'packages/ascend_native/android/src/main/kotlin/app/ascend/bridge/'
       'Widgets.kt',
     ).readAsStringSync();
-    links.addAll([
-      for (final m in RegExp(r'Uri\.parse\("([^"]+)"').allMatches(widgets))
-        Uri.parse(m[1]!),
-    ]);
+    links
+      ..addAll([
+        for (final m in RegExp(r'Uri\.parse\("([^"]+)"').allMatches(widgets))
+          Uri.parse(m[1]!),
+      ])
+      // What a tap on a reminder opens.
+      ..addAll([
+        for (final period in AthkarPeriod.values)
+          Uri.parse('ascend://open/athkar/${period.categoryId}'),
+      ]);
 
     expect(links, hasLength(greaterThan(4)));
     expect({for (final link in links) link.path}, declared);

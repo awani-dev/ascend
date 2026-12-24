@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -34,7 +34,6 @@ Object? _extractReplyValueOrThrow(
   return replyList.firstOrNull;
 }
 
-
 class _PigeonStreamSubscriptionHandler {
   _PigeonStreamSubscriptionHandler({
     required this.onData,
@@ -55,8 +54,8 @@ class _PigeonChannelStreamRouter {
   static const int _doneFrameKind = 2;
 
   static int _nextSubscriptionId = 0;
-  static final Map<(BinaryMessenger, String), _PigeonChannelStreamRouter> _routers =
-      <(BinaryMessenger, String), _PigeonChannelStreamRouter>{};
+  static final Map<(BinaryMessenger, String), _PigeonChannelStreamRouter>
+  _routers = <(BinaryMessenger, String), _PigeonChannelStreamRouter>{};
 
   final BasicMessageChannel<Object?> channel;
   final Map<int, _PigeonStreamSubscriptionHandler> _subscriptions =
@@ -99,7 +98,9 @@ class _PigeonChannelStreamRouter {
     (BinaryMessenger, String) key,
     int subscriptionId,
   ) {
-    final _PigeonStreamSubscriptionHandler? handler = _subscriptions.remove(subscriptionId);
+    final _PigeonStreamSubscriptionHandler? handler = _subscriptions.remove(
+      subscriptionId,
+    );
     if (_subscriptions.isEmpty) {
       _routers.remove(key);
       channel.setMessageHandler(null);
@@ -114,18 +115,15 @@ class _PigeonChannelStreamRouter {
       final int kind = frame[1]! as int;
       switch (kind) {
         case _dataFrameKind:
-          final _PigeonStreamSubscriptionHandler? handler = _subscriptions[subscriptionId];
+          final _PigeonStreamSubscriptionHandler? handler =
+              _subscriptions[subscriptionId];
           handler?.onData(frame[2]);
         case _errorFrameKind:
           final _PigeonStreamSubscriptionHandler? handler = _removeSubscription(
             key,
             subscriptionId,
           );
-          handler?.onError(
-            frame[2]! as String,
-            frame[3] as String?,
-            frame[4],
-          );
+          handler?.onError(frame[2]! as String, frame[3] as String?, frame[4]);
         case _doneFrameKind:
           final _PigeonStreamSubscriptionHandler? handler = _removeSubscription(
             key,
@@ -146,11 +144,12 @@ Stream<T> _pigeonChannelStream<T>({
   required T Function(Object? event) decodeEvent,
 }) {
   final String eventsChannelName = '$controlChannelName.events';
-  final BasicMessageChannel<Object?> controlChannel = BasicMessageChannel<Object?>(
-    controlChannelName,
-    codec,
-    binaryMessenger: binaryMessenger,
-  );
+  final BasicMessageChannel<Object?> controlChannel =
+      BasicMessageChannel<Object?>(
+        controlChannelName,
+        codec,
+        binaryMessenger: binaryMessenger,
+      );
   late final StreamController<T> controller;
   int? subscriptionId;
   bool terminatedFromHost = false;
@@ -177,7 +176,11 @@ Stream<T> _pigeonChannelStream<T>({
               terminatedFromHost = true;
               if (!controller.isClosed) {
                 controller.addError(
-                  PlatformException(code: code, message: message, details: details),
+                  PlatformException(
+                    code: code,
+                    message: message,
+                    details: details,
+                  ),
                 );
                 unawaited(controller.close());
               }
@@ -192,16 +195,19 @@ Stream<T> _pigeonChannelStream<T>({
         );
         id = registeredId;
         subscriptionId = registeredId;
-        final List<Object?>? replyList =
-            await controlChannel.send(<Object?>['listen', registeredId, ...arguments])
-                as List<Object?>?;
+        final List<Object?>? replyList = await controlChannel.send(<Object?>[
+          'listen',
+          registeredId,
+          ...arguments,
+        ]) as List<Object?>?;
         _extractReplyValueOrThrow(
           replyList,
           controlChannelName,
           isNullValid: true,
         );
       } catch (e, st) {
-        final bool wasActive = id == null ||
+        final bool wasActive =
+            id == null ||
             _PigeonChannelStreamRouter.unregister(
               eventsChannelName: eventsChannelName,
               binaryMessenger: controlChannel.binaryMessenger,
@@ -251,8 +257,9 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -301,27 +308,11 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
+enum NativeDelivery { silent, standard, adhan, vibrate }
 
-enum NativeDelivery {
-  silent,
-  standard,
-  adhan,
-  vibrate;
-}
+enum NativeVibration { off, brief, normal, long, pulsing }
 
-enum NativeVibration {
-  off,
-  brief,
-  normal,
-  long,
-  pulsing;
-}
-
-enum NativeChallenge {
-  none,
-  shake,
-  math;
-}
+enum NativeChallenge { none, shake, math }
 
 enum NativeSettingsTarget {
   app,
@@ -333,49 +324,21 @@ enum NativeSettingsTarget {
   doNotDisturb,
   alarmVolume,
   alarmSilence,
-  alarmChannel;
+  alarmChannel,
 }
 
 /// What a short vibration while counting stands for.
-enum NativePulse {
-  count,
-  change,
-  milestone,
-  complete;
-}
+enum NativePulse { count, change, milestone, complete }
 
-enum NativeTriggerKind {
-  reminder,
-  alarm,
-  snooze,
-  refresh,
-  silence;
-}
+enum NativeTriggerKind { reminder, alarm, snooze, refresh, silence }
 
-enum NativeNotificationIcon {
-  moon,
-  prayer,
-  app;
-}
+enum NativeNotificationIcon { moon, prayer, app }
 
-enum NativeWidgetKind {
-  next,
-  day;
-}
+enum NativeWidgetKind { next, day }
 
-enum NativeWidgetTheme {
-  system,
-  dark,
-  light,
-  accent;
-}
+enum NativeWidgetTheme { system, dark, light, accent }
 
-enum NativeCalibration {
-  unknown,
-  poor,
-  fair,
-  good;
-}
+enum NativeCalibration { unknown, poor, fair, good }
 
 class NativeReminder {
   NativeReminder({
@@ -384,6 +347,7 @@ class NativeReminder {
     required this.title,
     required this.body,
     required this.delivery,
+    this.page,
     this.targetMs,
     required this.vibration,
     required this.soundId,
@@ -400,6 +364,10 @@ class NativeReminder {
   String body;
 
   NativeDelivery delivery;
+
+  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
+  /// its icon does. Android only.
+  String? page;
 
   /// The time a reminder in advance is about. Android counts down to it.
   int? targetMs;
@@ -421,6 +389,7 @@ class NativeReminder {
       title,
       body,
       delivery,
+      page,
       targetMs,
       vibration,
       soundId,
@@ -430,7 +399,8 @@ class NativeReminder {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeReminder decode(Object result) {
     result as List<Object?>;
@@ -440,11 +410,12 @@ class NativeReminder {
       title: result[2]! as String,
       body: result[3]! as String,
       delivery: result[4]! as NativeDelivery,
-      targetMs: result[5] as int?,
-      vibration: result[6]! as NativeVibration,
-      soundId: result[7]! as String,
-      volume: result[8]! as int,
-      customSoundPath: result[9] as String?,
+      page: result[5] as String?,
+      targetMs: result[6] as int?,
+      vibration: result[7]! as NativeVibration,
+      soundId: result[8]! as String,
+      volume: result[9]! as int,
+      customSoundPath: result[10] as String?,
     );
   }
 
@@ -457,7 +428,17 @@ class NativeReminder {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(atMs, other.atMs) && _deepEquals(title, other.title) && _deepEquals(body, other.body) && _deepEquals(delivery, other.delivery) && _deepEquals(targetMs, other.targetMs) && _deepEquals(vibration, other.vibration) && _deepEquals(soundId, other.soundId) && _deepEquals(volume, other.volume) && _deepEquals(customSoundPath, other.customSoundPath);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(atMs, other.atMs) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(body, other.body) &&
+        _deepEquals(delivery, other.delivery) &&
+        _deepEquals(page, other.page) &&
+        _deepEquals(targetMs, other.targetMs) &&
+        _deepEquals(vibration, other.vibration) &&
+        _deepEquals(soundId, other.soundId) &&
+        _deepEquals(volume, other.volume) &&
+        _deepEquals(customSoundPath, other.customSoundPath);
   }
 
   @override
@@ -466,7 +447,7 @@ class NativeReminder {
 
   @override
   String toString() {
-    return 'NativeReminder(id: $id, atMs: $atMs, title: $title, body: $body, delivery: $delivery, targetMs: $targetMs, vibration: $vibration, soundId: $soundId, volume: $volume, customSoundPath: $customSoundPath)';
+    return 'NativeReminder(id: $id, atMs: $atMs, title: $title, body: $body, delivery: $delivery, page: $page, targetMs: $targetMs, vibration: $vibration, soundId: $soundId, volume: $volume, customSoundPath: $customSoundPath)';
   }
 }
 
@@ -529,7 +510,8 @@ class NativeAlarm {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeAlarm decode(Object result) {
     result as List<Object?>;
@@ -558,7 +540,18 @@ class NativeAlarm {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(atMs, other.atMs) && _deepEquals(title, other.title) && _deepEquals(body, other.body) && _deepEquals(soundId, other.soundId) && _deepEquals(customSoundPath, other.customSoundPath) && _deepEquals(vibrate, other.vibrate) && _deepEquals(rampSeconds, other.rampSeconds) && _deepEquals(volume, other.volume) && _deepEquals(snoozeMinutes, other.snoozeMinutes) && _deepEquals(maxSnoozes, other.maxSnoozes) && _deepEquals(challenge, other.challenge);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(atMs, other.atMs) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(body, other.body) &&
+        _deepEquals(soundId, other.soundId) &&
+        _deepEquals(customSoundPath, other.customSoundPath) &&
+        _deepEquals(vibrate, other.vibrate) &&
+        _deepEquals(rampSeconds, other.rampSeconds) &&
+        _deepEquals(volume, other.volume) &&
+        _deepEquals(snoozeMinutes, other.snoozeMinutes) &&
+        _deepEquals(maxSnoozes, other.maxSnoozes) &&
+        _deepEquals(challenge, other.challenge);
   }
 
   @override
@@ -595,18 +588,12 @@ class NativeTimelineEntry {
   double moonCycle;
 
   List<Object?> _toList() {
-    return <Object?>[
-      prayerId,
-      name,
-      timeText,
-      atMs,
-      day,
-      moonCycle,
-    ];
+    return <Object?>[prayerId, name, timeText, atMs, day, moonCycle];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeTimelineEntry decode(Object result) {
     result as List<Object?>;
@@ -629,7 +616,12 @@ class NativeTimelineEntry {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(prayerId, other.prayerId) && _deepEquals(name, other.name) && _deepEquals(timeText, other.timeText) && _deepEquals(atMs, other.atMs) && _deepEquals(day, other.day) && _deepEquals(moonCycle, other.moonCycle);
+    return _deepEquals(prayerId, other.prayerId) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(timeText, other.timeText) &&
+        _deepEquals(atMs, other.atMs) &&
+        _deepEquals(day, other.day) &&
+        _deepEquals(moonCycle, other.moonCycle);
   }
 
   @override
@@ -643,24 +635,19 @@ class NativeTimelineEntry {
 }
 
 class NativeHijriLabel {
-  NativeHijriLabel({
-    required this.fromMs,
-    required this.text,
-  });
+  NativeHijriLabel({required this.fromMs, required this.text});
 
   int fromMs;
 
   String text;
 
   List<Object?> _toList() {
-    return <Object?>[
-      fromMs,
-      text,
-    ];
+    return <Object?>[fromMs, text];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeHijriLabel decode(Object result) {
     result as List<Object?>;
@@ -701,6 +688,7 @@ class NativeStrings {
     required this.stop,
     required this.shake,
     required this.solve,
+    required this.wrongAnswer,
     required this.missedAlarm,
     required this.chooseCity,
     required this.needsUpdate,
@@ -724,6 +712,8 @@ class NativeStrings {
   String shake;
 
   String solve;
+
+  String wrongAnswer;
 
   String missedAlarm;
 
@@ -753,6 +743,7 @@ class NativeStrings {
       stop,
       shake,
       solve,
+      wrongAnswer,
       missedAlarm,
       chooseCity,
       needsUpdate,
@@ -767,7 +758,8 @@ class NativeStrings {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeStrings decode(Object result) {
     result as List<Object?>;
@@ -778,16 +770,17 @@ class NativeStrings {
       stop: result[3]! as String,
       shake: result[4]! as String,
       solve: result[5]! as String,
-      missedAlarm: result[6]! as String,
-      chooseCity: result[7]! as String,
-      needsUpdate: result[8]! as String,
-      tapToOpen: result[9]! as String,
-      iftar: result[10]! as String,
-      channelReminders: result[11]! as String,
-      channelSilent: result[12]! as String,
-      channelAdhan: result[13]! as String,
-      channelAlarms: result[14]! as String,
-      channelPersistent: result[15]! as String,
+      wrongAnswer: result[6]! as String,
+      missedAlarm: result[7]! as String,
+      chooseCity: result[8]! as String,
+      needsUpdate: result[9]! as String,
+      tapToOpen: result[10]! as String,
+      iftar: result[11]! as String,
+      channelReminders: result[12]! as String,
+      channelSilent: result[13]! as String,
+      channelAdhan: result[14]! as String,
+      channelAlarms: result[15]! as String,
+      channelPersistent: result[16]! as String,
     );
   }
 
@@ -800,7 +793,23 @@ class NativeStrings {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(next, other.next) && _deepEquals(snooze, other.snooze) && _deepEquals(dismiss, other.dismiss) && _deepEquals(stop, other.stop) && _deepEquals(shake, other.shake) && _deepEquals(solve, other.solve) && _deepEquals(missedAlarm, other.missedAlarm) && _deepEquals(chooseCity, other.chooseCity) && _deepEquals(needsUpdate, other.needsUpdate) && _deepEquals(tapToOpen, other.tapToOpen) && _deepEquals(iftar, other.iftar) && _deepEquals(channelReminders, other.channelReminders) && _deepEquals(channelSilent, other.channelSilent) && _deepEquals(channelAdhan, other.channelAdhan) && _deepEquals(channelAlarms, other.channelAlarms) && _deepEquals(channelPersistent, other.channelPersistent);
+    return _deepEquals(next, other.next) &&
+        _deepEquals(snooze, other.snooze) &&
+        _deepEquals(dismiss, other.dismiss) &&
+        _deepEquals(stop, other.stop) &&
+        _deepEquals(shake, other.shake) &&
+        _deepEquals(solve, other.solve) &&
+        _deepEquals(wrongAnswer, other.wrongAnswer) &&
+        _deepEquals(missedAlarm, other.missedAlarm) &&
+        _deepEquals(chooseCity, other.chooseCity) &&
+        _deepEquals(needsUpdate, other.needsUpdate) &&
+        _deepEquals(tapToOpen, other.tapToOpen) &&
+        _deepEquals(iftar, other.iftar) &&
+        _deepEquals(channelReminders, other.channelReminders) &&
+        _deepEquals(channelSilent, other.channelSilent) &&
+        _deepEquals(channelAdhan, other.channelAdhan) &&
+        _deepEquals(channelAlarms, other.channelAlarms) &&
+        _deepEquals(channelPersistent, other.channelPersistent);
   }
 
   @override
@@ -809,7 +818,7 @@ class NativeStrings {
 
   @override
   String toString() {
-    return 'NativeStrings(next: $next, snooze: $snooze, dismiss: $dismiss, stop: $stop, shake: $shake, solve: $solve, missedAlarm: $missedAlarm, chooseCity: $chooseCity, needsUpdate: $needsUpdate, tapToOpen: $tapToOpen, iftar: $iftar, channelReminders: $channelReminders, channelSilent: $channelSilent, channelAdhan: $channelAdhan, channelAlarms: $channelAlarms, channelPersistent: $channelPersistent)';
+    return 'NativeStrings(next: $next, snooze: $snooze, dismiss: $dismiss, stop: $stop, shake: $shake, solve: $solve, wrongAnswer: $wrongAnswer, missedAlarm: $missedAlarm, chooseCity: $chooseCity, needsUpdate: $needsUpdate, tapToOpen: $tapToOpen, iftar: $iftar, channelReminders: $channelReminders, channelSilent: $channelSilent, channelAdhan: $channelAdhan, channelAlarms: $channelAlarms, channelPersistent: $channelPersistent)';
   }
 }
 
@@ -831,16 +840,12 @@ class NativePalette {
   int muted;
 
   List<Object?> _toList() {
-    return <Object?>[
-      background,
-      text,
-      accent,
-      muted,
-    ];
+    return <Object?>[background, text, accent, muted];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativePalette decode(Object result) {
     result as List<Object?>;
@@ -861,7 +866,10 @@ class NativePalette {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(background, other.background) && _deepEquals(text, other.text) && _deepEquals(accent, other.accent) && _deepEquals(muted, other.muted);
+    return _deepEquals(background, other.background) &&
+        _deepEquals(text, other.text) &&
+        _deepEquals(accent, other.accent) &&
+        _deepEquals(muted, other.muted);
   }
 
   @override
@@ -1001,7 +1009,8 @@ class NativeStyle {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeStyle decode(Object result) {
     result as List<Object?>;
@@ -1044,7 +1053,32 @@ class NativeStyle {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(color, other.color) && _deepEquals(colorFromWallpaper, other.colorFromWallpaper) && _deepEquals(accentLight, other.accentLight) && _deepEquals(accentDark, other.accentDark) && _deepEquals(icon, other.icon) && _deepEquals(isSouthern, other.isSouthern) && _deepEquals(usesWallpaper, other.usesWallpaper) && _deepEquals(showCountdown, other.showCountdown) && _deepEquals(showFasting, other.showFasting) && _deepEquals(showMoon, other.showMoon) && _deepEquals(showHijri, other.showHijri) && _deepEquals(showPlace, other.showPlace) && _deepEquals(showSunrise, other.showSunrise) && _deepEquals(widgetTheme, other.widgetTheme) && _deepEquals(widgetInLight, other.widgetInLight) && _deepEquals(widgetInDark, other.widgetInDark) && _deepEquals(widgetOpacity, other.widgetOpacity) && _deepEquals(widgetTextSize, other.widgetTextSize) && _deepEquals(widgetShowCountdown, other.widgetShowCountdown) && _deepEquals(widgetShowHijri, other.widgetShowHijri) && _deepEquals(widgetShowPlace, other.widgetShowPlace) && _deepEquals(widgetShowPrayers, other.widgetShowPrayers) && _deepEquals(reminderCountdown, other.reminderCountdown) && _deepEquals(reminderPopUp, other.reminderPopUp) && _deepEquals(reminderOnLockScreen, other.reminderOnLockScreen) && _deepEquals(reminderMinutes, other.reminderMinutes);
+    return _deepEquals(color, other.color) &&
+        _deepEquals(colorFromWallpaper, other.colorFromWallpaper) &&
+        _deepEquals(accentLight, other.accentLight) &&
+        _deepEquals(accentDark, other.accentDark) &&
+        _deepEquals(icon, other.icon) &&
+        _deepEquals(isSouthern, other.isSouthern) &&
+        _deepEquals(usesWallpaper, other.usesWallpaper) &&
+        _deepEquals(showCountdown, other.showCountdown) &&
+        _deepEquals(showFasting, other.showFasting) &&
+        _deepEquals(showMoon, other.showMoon) &&
+        _deepEquals(showHijri, other.showHijri) &&
+        _deepEquals(showPlace, other.showPlace) &&
+        _deepEquals(showSunrise, other.showSunrise) &&
+        _deepEquals(widgetTheme, other.widgetTheme) &&
+        _deepEquals(widgetInLight, other.widgetInLight) &&
+        _deepEquals(widgetInDark, other.widgetInDark) &&
+        _deepEquals(widgetOpacity, other.widgetOpacity) &&
+        _deepEquals(widgetTextSize, other.widgetTextSize) &&
+        _deepEquals(widgetShowCountdown, other.widgetShowCountdown) &&
+        _deepEquals(widgetShowHijri, other.widgetShowHijri) &&
+        _deepEquals(widgetShowPlace, other.widgetShowPlace) &&
+        _deepEquals(widgetShowPrayers, other.widgetShowPrayers) &&
+        _deepEquals(reminderCountdown, other.reminderCountdown) &&
+        _deepEquals(reminderPopUp, other.reminderPopUp) &&
+        _deepEquals(reminderOnLockScreen, other.reminderOnLockScreen) &&
+        _deepEquals(reminderMinutes, other.reminderMinutes);
   }
 
   @override
@@ -1059,31 +1093,23 @@ class NativeStyle {
 
 /// A day of fasting, from Fajr to Maghrib.
 class NativeFast {
-  NativeFast({
-    required this.startMs,
-    required this.endMs,
-  });
+  NativeFast({required this.startMs, required this.endMs});
 
   int startMs;
 
   int endMs;
 
   List<Object?> _toList() {
-    return <Object?>[
-      startMs,
-      endMs,
-    ];
+    return <Object?>[startMs, endMs];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeFast decode(Object result) {
     result as List<Object?>;
-    return NativeFast(
-      startMs: result[0]! as int,
-      endMs: result[1]! as int,
-    );
+    return NativeFast(startMs: result[0]! as int, endMs: result[1]! as int);
   }
 
   @override
@@ -1095,7 +1121,8 @@ class NativeFast {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(startMs, other.startMs) && _deepEquals(endMs, other.endMs);
+    return _deepEquals(startMs, other.startMs) &&
+        _deepEquals(endMs, other.endMs);
   }
 
   @override
@@ -1110,31 +1137,23 @@ class NativeFast {
 
 /// A stretch of time in which the phone does not disturb. Android only.
 class NativeSilence {
-  NativeSilence({
-    required this.startMs,
-    required this.endMs,
-  });
+  NativeSilence({required this.startMs, required this.endMs});
 
   int startMs;
 
   int endMs;
 
   List<Object?> _toList() {
-    return <Object?>[
-      startMs,
-      endMs,
-    ];
+    return <Object?>[startMs, endMs];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeSilence decode(Object result) {
     result as List<Object?>;
-    return NativeSilence(
-      startMs: result[0]! as int,
-      endMs: result[1]! as int,
-    );
+    return NativeSilence(startMs: result[0]! as int, endMs: result[1]! as int);
   }
 
   @override
@@ -1146,7 +1165,8 @@ class NativeSilence {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(startMs, other.startMs) && _deepEquals(endMs, other.endMs);
+    return _deepEquals(startMs, other.startMs) &&
+        _deepEquals(endMs, other.endMs);
   }
 
   @override
@@ -1226,7 +1246,8 @@ class NativePlan {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativePlan decode(Object result) {
     result as List<Object?>;
@@ -1257,7 +1278,20 @@ class NativePlan {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(reminders, other.reminders) && _deepEquals(alarms, other.alarms) && _deepEquals(timeline, other.timeline) && _deepEquals(fasts, other.fasts) && _deepEquals(silences, other.silences) && _deepEquals(silenceAlarmsOnly, other.silenceAlarmsOnly) && _deepEquals(hijri, other.hijri) && _deepEquals(strings, other.strings) && _deepEquals(placeName, other.placeName) && _deepEquals(persistentEnabled, other.persistentEnabled) && _deepEquals(persistentExpanded, other.persistentExpanded) && _deepEquals(persistentOnLockScreen, other.persistentOnLockScreen) && _deepEquals(rightToLeft, other.rightToLeft) && _deepEquals(style, other.style);
+    return _deepEquals(reminders, other.reminders) &&
+        _deepEquals(alarms, other.alarms) &&
+        _deepEquals(timeline, other.timeline) &&
+        _deepEquals(fasts, other.fasts) &&
+        _deepEquals(silences, other.silences) &&
+        _deepEquals(silenceAlarmsOnly, other.silenceAlarmsOnly) &&
+        _deepEquals(hijri, other.hijri) &&
+        _deepEquals(strings, other.strings) &&
+        _deepEquals(placeName, other.placeName) &&
+        _deepEquals(persistentEnabled, other.persistentEnabled) &&
+        _deepEquals(persistentExpanded, other.persistentExpanded) &&
+        _deepEquals(persistentOnLockScreen, other.persistentOnLockScreen) &&
+        _deepEquals(rightToLeft, other.rightToLeft) &&
+        _deepEquals(style, other.style);
   }
 
   @override
@@ -1326,7 +1360,8 @@ class NativeStatus {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeStatus decode(Object result) {
     result as List<Object?>;
@@ -1353,7 +1388,16 @@ class NativeStatus {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(notificationsAllowed, other.notificationsAllowed) && _deepEquals(exactAlarmsAllowed, other.exactAlarmsAllowed) && _deepEquals(fullScreenAllowed, other.fullScreenAllowed) && _deepEquals(batteryUnrestricted, other.batteryUnrestricted) && _deepEquals(systemAlarmsSupported, other.systemAlarmsSupported) && _deepEquals(doNotDisturbAllowed, other.doNotDisturbAllowed) && _deepEquals(alarmVolumeLow, other.alarmVolumeLow) && _deepEquals(alarmsSilenced, other.alarmsSilenced) && _deepEquals(alarmScreenBlocked, other.alarmScreenBlocked) && _deepEquals(manufacturer, other.manufacturer);
+    return _deepEquals(notificationsAllowed, other.notificationsAllowed) &&
+        _deepEquals(exactAlarmsAllowed, other.exactAlarmsAllowed) &&
+        _deepEquals(fullScreenAllowed, other.fullScreenAllowed) &&
+        _deepEquals(batteryUnrestricted, other.batteryUnrestricted) &&
+        _deepEquals(systemAlarmsSupported, other.systemAlarmsSupported) &&
+        _deepEquals(doNotDisturbAllowed, other.doNotDisturbAllowed) &&
+        _deepEquals(alarmVolumeLow, other.alarmVolumeLow) &&
+        _deepEquals(alarmsSilenced, other.alarmsSilenced) &&
+        _deepEquals(alarmScreenBlocked, other.alarmScreenBlocked) &&
+        _deepEquals(manufacturer, other.manufacturer);
   }
 
   @override
@@ -1367,11 +1411,7 @@ class NativeStatus {
 }
 
 class NativePending {
-  NativePending({
-    required this.id,
-    required this.atMs,
-    required this.kind,
-  });
+  NativePending({required this.id, required this.atMs, required this.kind});
 
   String id;
 
@@ -1380,15 +1420,12 @@ class NativePending {
   NativeTriggerKind kind;
 
   List<Object?> _toList() {
-    return <Object?>[
-      id,
-      atMs,
-      kind,
-    ];
+    return <Object?>[id, atMs, kind];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativePending decode(Object result) {
     result as List<Object?>;
@@ -1408,7 +1445,9 @@ class NativePending {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(atMs, other.atMs) && _deepEquals(kind, other.kind);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(atMs, other.atMs) &&
+        _deepEquals(kind, other.kind);
   }
 
   @override
@@ -1453,7 +1492,8 @@ class NativeHeading {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeHeading decode(Object result) {
     result as List<Object?>;
@@ -1475,7 +1515,11 @@ class NativeHeading {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(degrees, other.degrees) && _deepEquals(isTrueNorth, other.isTrueNorth) && _deepEquals(calibration, other.calibration) && _deepEquals(errorDegrees, other.errorDegrees) && _deepEquals(fieldMicrotesla, other.fieldMicrotesla);
+    return _deepEquals(degrees, other.degrees) &&
+        _deepEquals(isTrueNorth, other.isTrueNorth) &&
+        _deepEquals(calibration, other.calibration) &&
+        _deepEquals(errorDegrees, other.errorDegrees) &&
+        _deepEquals(fieldMicrotesla, other.fieldMicrotesla);
   }
 
   @override
@@ -1500,14 +1544,12 @@ class NativeMagneticField {
   double strengthMicrotesla;
 
   List<Object?> _toList() {
-    return <Object?>[
-      declination,
-      strengthMicrotesla,
-    ];
+    return <Object?>[declination, strengthMicrotesla];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeMagneticField decode(Object result) {
     result as List<Object?>;
@@ -1526,7 +1568,8 @@ class NativeMagneticField {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(declination, other.declination) && _deepEquals(strengthMicrotesla, other.strengthMicrotesla);
+    return _deepEquals(declination, other.declination) &&
+        _deepEquals(strengthMicrotesla, other.strengthMicrotesla);
   }
 
   @override
@@ -1539,7 +1582,6 @@ class NativeMagneticField {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -1547,76 +1589,76 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is NativeDelivery) {
+    } else if (value is NativeDelivery) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is NativeVibration) {
+    } else if (value is NativeVibration) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    }    else if (value is NativeChallenge) {
+    } else if (value is NativeChallenge) {
       buffer.putUint8(131);
       writeValue(buffer, value.index);
-    }    else if (value is NativeSettingsTarget) {
+    } else if (value is NativeSettingsTarget) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is NativePulse) {
+    } else if (value is NativePulse) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    }    else if (value is NativeTriggerKind) {
+    } else if (value is NativeTriggerKind) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    }    else if (value is NativeNotificationIcon) {
+    } else if (value is NativeNotificationIcon) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    }    else if (value is NativeWidgetKind) {
+    } else if (value is NativeWidgetKind) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    }    else if (value is NativeWidgetTheme) {
+    } else if (value is NativeWidgetTheme) {
       buffer.putUint8(137);
       writeValue(buffer, value.index);
-    }    else if (value is NativeCalibration) {
+    } else if (value is NativeCalibration) {
       buffer.putUint8(138);
       writeValue(buffer, value.index);
-    }    else if (value is NativeReminder) {
+    } else if (value is NativeReminder) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeAlarm) {
+    } else if (value is NativeAlarm) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeTimelineEntry) {
+    } else if (value is NativeTimelineEntry) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeHijriLabel) {
+    } else if (value is NativeHijriLabel) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeStrings) {
+    } else if (value is NativeStrings) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    }    else if (value is NativePalette) {
+    } else if (value is NativePalette) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeStyle) {
+    } else if (value is NativeStyle) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeFast) {
+    } else if (value is NativeFast) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeSilence) {
+    } else if (value is NativeSilence) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    }    else if (value is NativePlan) {
+    } else if (value is NativePlan) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeStatus) {
+    } else if (value is NativeStatus) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    }    else if (value is NativePending) {
+    } else if (value is NativePending) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeHeading) {
+    } else if (value is NativeHeading) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeMagneticField) {
+    } else if (value is NativeMagneticField) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
     } else {
@@ -1696,74 +1738,81 @@ class AscendHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   AscendHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   /// Stores the Dart entry point used by background re-planning.
   Future<void> registerBackgroundCallback(int callbackHandle) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.registerBackgroundCallback$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.registerBackgroundCallback$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[callbackHandle]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[callbackHandle],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Called by the background isolate when its re-plan has finished.
   Future<void> backgroundWorkFinished(bool success) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.backgroundWorkFinished$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.backgroundWorkFinished$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[success]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[success],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Off the thread that draws, because setting every alarm takes a while.
   Future<void> applyPlan(NativePlan plan) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.applyPlan$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.applyPlan$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[plan]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[plan],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<List<NativePending>> pendingTriggers() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.pendingTriggers$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.pendingTriggers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1772,35 +1821,37 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<NativePending>();
   }
 
   /// Rings [alarm] at its time, beside the plan and in the same way. There is
   /// one test at a time, and a new plan leaves it alone.
   Future<void> startAlarmTest(NativeAlarm alarm) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.startAlarmTest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.startAlarmTest$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[alarm]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[alarm],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<void> cancelAlarmTest() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1809,15 +1860,15 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<NativeStatus> status() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.status$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.status$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1826,16 +1877,16 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as NativeStatus;
   }
 
   Future<bool> requestNotificationPermission() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.requestNotificationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.requestNotificationPermission$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1844,17 +1895,17 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// iOS 26+: asks for AlarmKit access. Android: always true.
   Future<bool> requestAlarmPermission() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.requestAlarmPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.requestAlarmPermission$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1863,50 +1914,58 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   Future<void> openSettings(NativeSettingsTarget target) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.openSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.openSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[target]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[target],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
-  Future<void> previewSound(String soundId, String? customSoundPath, int volume) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.previewSound$pigeonVar_messageChannelSuffix';
+  Future<void> previewSound(
+    String soundId,
+    String? customSoundPath,
+    int volume,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.previewSound$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[soundId, customSoundPath, volume]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[soundId, customSoundPath, volume],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<void> stopPreview() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.stopPreview$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.stopPreview$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1915,52 +1974,60 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
   /// only while touch vibration is on in the system settings.
-  Future<void> vibrate(NativePulse pulse, int strength, bool followSystem) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.vibrate$pigeonVar_messageChannelSuffix';
+  Future<void> vibrate(
+    NativePulse pulse,
+    int strength,
+    bool followSystem,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.vibrate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pulse, strength, followSystem]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pulse, strength, followSystem],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Lets the user feel a reminder vibration. Android only.
   Future<void> previewVibration(NativeVibration vibration) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.previewVibration$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.previewVibration$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[vibration]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[vibration],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<bool> canVibrate() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.canVibrate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.canVibrate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1969,36 +2036,38 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// Shows [reminder] now, as the stored plan would. Android only.
   Future<void> showReminder(NativeReminder reminder) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.showReminder$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.showReminder$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[reminder]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[reminder],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// The app icon the user chose. Null where there is no choice. Android
   /// changes it once the app is out of sight.
   Future<String?> appIcon() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.appIcon$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2007,113 +2076,127 @@ class AscendHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as String?;
   }
 
   Future<void> setAppIcon(String name) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.setAppIcon$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.setAppIcon$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[name]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[name],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   Future<void> setKeepScreenOn(bool enabled) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[enabled],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Android only: Flutter's own calls are ignored since Android 16.
   Future<void> showStatusBar(bool visible) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.showStatusBar$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.showStatusBar$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[visible]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[visible],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Android: asks the launcher to add the widget. False when it cannot.
   Future<bool> requestPinWidget(NativeWidgetKind kind) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.requestPinWidget$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.requestPinWidget$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[kind]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[kind],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// Compass headings while something listens.
   Stream<NativeHeading> headings() {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.headings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.headings$pigeonVar_messageChannelSuffix';
     return _pigeonChannelStream<NativeHeading>(
       controlChannelName: pigeonVar_channelName,
       codec: pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
       arguments: const <Object?>[],
-      decodeEvent: (Object? pigeonVar_event) => pigeonVar_event! as NativeHeading,
+      decodeEvent: (Object? pigeonVar_event) =>
+          pigeonVar_event! as NativeHeading,
     );
   }
 
   /// The Earth's magnetic field now. Null where the system has no model of it.
-  Future<NativeMagneticField?> magneticField(double latitude, double longitude) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.magneticField$pigeonVar_messageChannelSuffix';
+  Future<NativeMagneticField?> magneticField(
+    double latitude,
+    double longitude,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.magneticField$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[latitude, longitude]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[latitude, longitude],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as NativeMagneticField?;
   }
 }

@@ -686,6 +686,11 @@ data class NativeReminder (
   val title: String,
   val body: String,
   val delivery: NativeDelivery,
+  /**
+   * The page a tap opens, such as "/athkar/morning". Null opens the app as
+   * its icon does. Android only.
+   */
+  val page: String? = null,
   /** The time a reminder in advance is about. Android counts down to it. */
   val targetMs: Long? = null,
   /** Android only. */
@@ -703,12 +708,13 @@ data class NativeReminder (
       val title = pigeonVar_list[2] as String
       val body = pigeonVar_list[3] as String
       val delivery = pigeonVar_list[4] as NativeDelivery
-      val targetMs = pigeonVar_list[5] as Long?
-      val vibration = pigeonVar_list[6] as NativeVibration
-      val soundId = pigeonVar_list[7] as String
-      val volume = pigeonVar_list[8] as Long
-      val customSoundPath = pigeonVar_list[9] as String?
-      return NativeReminder(id, atMs, title, body, delivery, targetMs, vibration, soundId, volume, customSoundPath)
+      val page = pigeonVar_list[5] as String?
+      val targetMs = pigeonVar_list[6] as Long?
+      val vibration = pigeonVar_list[7] as NativeVibration
+      val soundId = pigeonVar_list[8] as String
+      val volume = pigeonVar_list[9] as Long
+      val customSoundPath = pigeonVar_list[10] as String?
+      return NativeReminder(id, atMs, title, body, delivery, page, targetMs, vibration, soundId, volume, customSoundPath)
     }
   }
   fun toList(): List<Any?> {
@@ -718,6 +724,7 @@ data class NativeReminder (
       title,
       body,
       delivery,
+      page,
       targetMs,
       vibration,
       soundId,
@@ -733,7 +740,7 @@ data class NativeReminder (
       return true
     }
     val other = other as NativeReminder
-    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.delivery, other.delivery) && MessagesPigeonUtils.deepEquals(this.targetMs, other.targetMs) && MessagesPigeonUtils.deepEquals(this.vibration, other.vibration) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath)
+    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.delivery, other.delivery) && MessagesPigeonUtils.deepEquals(this.page, other.page) && MessagesPigeonUtils.deepEquals(this.targetMs, other.targetMs) && MessagesPigeonUtils.deepEquals(this.vibration, other.vibration) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath)
   }
 
   override fun hashCode(): Int {
@@ -743,6 +750,7 @@ data class NativeReminder (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.title)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.body)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.delivery)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.page)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.targetMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.vibration)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.soundId)
@@ -751,7 +759,7 @@ data class NativeReminder (
     return result
   }
   override fun toString(): String {
-    return "NativeReminder(id=$id, atMs=$atMs, title=$title, body=$body, delivery=$delivery, targetMs=$targetMs, vibration=$vibration, soundId=$soundId, volume=$volume, customSoundPath=$customSoundPath)"
+    return "NativeReminder(id=$id, atMs=$atMs, title=$title, body=$body, delivery=$delivery, page=$page, targetMs=$targetMs, vibration=$vibration, soundId=$soundId, volume=$volume, customSoundPath=$customSoundPath)"
   }
 }
 
@@ -948,6 +956,7 @@ data class NativeStrings (
   val stop: String,
   val shake: String,
   val solve: String,
+  val wrongAnswer: String,
   val missedAlarm: String,
   val chooseCity: String,
   val needsUpdate: String,
@@ -968,17 +977,18 @@ data class NativeStrings (
       val stop = pigeonVar_list[3] as String
       val shake = pigeonVar_list[4] as String
       val solve = pigeonVar_list[5] as String
-      val missedAlarm = pigeonVar_list[6] as String
-      val chooseCity = pigeonVar_list[7] as String
-      val needsUpdate = pigeonVar_list[8] as String
-      val tapToOpen = pigeonVar_list[9] as String
-      val iftar = pigeonVar_list[10] as String
-      val channelReminders = pigeonVar_list[11] as String
-      val channelSilent = pigeonVar_list[12] as String
-      val channelAdhan = pigeonVar_list[13] as String
-      val channelAlarms = pigeonVar_list[14] as String
-      val channelPersistent = pigeonVar_list[15] as String
-      return NativeStrings(next, snooze, dismiss, stop, shake, solve, missedAlarm, chooseCity, needsUpdate, tapToOpen, iftar, channelReminders, channelSilent, channelAdhan, channelAlarms, channelPersistent)
+      val wrongAnswer = pigeonVar_list[6] as String
+      val missedAlarm = pigeonVar_list[7] as String
+      val chooseCity = pigeonVar_list[8] as String
+      val needsUpdate = pigeonVar_list[9] as String
+      val tapToOpen = pigeonVar_list[10] as String
+      val iftar = pigeonVar_list[11] as String
+      val channelReminders = pigeonVar_list[12] as String
+      val channelSilent = pigeonVar_list[13] as String
+      val channelAdhan = pigeonVar_list[14] as String
+      val channelAlarms = pigeonVar_list[15] as String
+      val channelPersistent = pigeonVar_list[16] as String
+      return NativeStrings(next, snooze, dismiss, stop, shake, solve, wrongAnswer, missedAlarm, chooseCity, needsUpdate, tapToOpen, iftar, channelReminders, channelSilent, channelAdhan, channelAlarms, channelPersistent)
     }
   }
   fun toList(): List<Any?> {
@@ -989,6 +999,7 @@ data class NativeStrings (
       stop,
       shake,
       solve,
+      wrongAnswer,
       missedAlarm,
       chooseCity,
       needsUpdate,
@@ -1009,7 +1020,7 @@ data class NativeStrings (
       return true
     }
     val other = other as NativeStrings
-    return MessagesPigeonUtils.deepEquals(this.next, other.next) && MessagesPigeonUtils.deepEquals(this.snooze, other.snooze) && MessagesPigeonUtils.deepEquals(this.dismiss, other.dismiss) && MessagesPigeonUtils.deepEquals(this.stop, other.stop) && MessagesPigeonUtils.deepEquals(this.shake, other.shake) && MessagesPigeonUtils.deepEquals(this.solve, other.solve) && MessagesPigeonUtils.deepEquals(this.missedAlarm, other.missedAlarm) && MessagesPigeonUtils.deepEquals(this.chooseCity, other.chooseCity) && MessagesPigeonUtils.deepEquals(this.needsUpdate, other.needsUpdate) && MessagesPigeonUtils.deepEquals(this.tapToOpen, other.tapToOpen) && MessagesPigeonUtils.deepEquals(this.iftar, other.iftar) && MessagesPigeonUtils.deepEquals(this.channelReminders, other.channelReminders) && MessagesPigeonUtils.deepEquals(this.channelSilent, other.channelSilent) && MessagesPigeonUtils.deepEquals(this.channelAdhan, other.channelAdhan) && MessagesPigeonUtils.deepEquals(this.channelAlarms, other.channelAlarms) && MessagesPigeonUtils.deepEquals(this.channelPersistent, other.channelPersistent)
+    return MessagesPigeonUtils.deepEquals(this.next, other.next) && MessagesPigeonUtils.deepEquals(this.snooze, other.snooze) && MessagesPigeonUtils.deepEquals(this.dismiss, other.dismiss) && MessagesPigeonUtils.deepEquals(this.stop, other.stop) && MessagesPigeonUtils.deepEquals(this.shake, other.shake) && MessagesPigeonUtils.deepEquals(this.solve, other.solve) && MessagesPigeonUtils.deepEquals(this.wrongAnswer, other.wrongAnswer) && MessagesPigeonUtils.deepEquals(this.missedAlarm, other.missedAlarm) && MessagesPigeonUtils.deepEquals(this.chooseCity, other.chooseCity) && MessagesPigeonUtils.deepEquals(this.needsUpdate, other.needsUpdate) && MessagesPigeonUtils.deepEquals(this.tapToOpen, other.tapToOpen) && MessagesPigeonUtils.deepEquals(this.iftar, other.iftar) && MessagesPigeonUtils.deepEquals(this.channelReminders, other.channelReminders) && MessagesPigeonUtils.deepEquals(this.channelSilent, other.channelSilent) && MessagesPigeonUtils.deepEquals(this.channelAdhan, other.channelAdhan) && MessagesPigeonUtils.deepEquals(this.channelAlarms, other.channelAlarms) && MessagesPigeonUtils.deepEquals(this.channelPersistent, other.channelPersistent)
   }
 
   override fun hashCode(): Int {
@@ -1020,6 +1031,7 @@ data class NativeStrings (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.stop)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.shake)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.solve)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.wrongAnswer)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.missedAlarm)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.chooseCity)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.needsUpdate)
@@ -1033,7 +1045,7 @@ data class NativeStrings (
     return result
   }
   override fun toString(): String {
-    return "NativeStrings(next=$next, snooze=$snooze, dismiss=$dismiss, stop=$stop, shake=$shake, solve=$solve, missedAlarm=$missedAlarm, chooseCity=$chooseCity, needsUpdate=$needsUpdate, tapToOpen=$tapToOpen, iftar=$iftar, channelReminders=$channelReminders, channelSilent=$channelSilent, channelAdhan=$channelAdhan, channelAlarms=$channelAlarms, channelPersistent=$channelPersistent)"
+    return "NativeStrings(next=$next, snooze=$snooze, dismiss=$dismiss, stop=$stop, shake=$shake, solve=$solve, wrongAnswer=$wrongAnswer, missedAlarm=$missedAlarm, chooseCity=$chooseCity, needsUpdate=$needsUpdate, tapToOpen=$tapToOpen, iftar=$iftar, channelReminders=$channelReminders, channelSilent=$channelSilent, channelAdhan=$channelAdhan, channelAlarms=$channelAlarms, channelPersistent=$channelPersistent)"
   }
 }
 

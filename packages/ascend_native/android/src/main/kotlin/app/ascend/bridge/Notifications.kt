@@ -89,22 +89,11 @@ class Notifications(private val context: Context) {
             left,
             style?.reminderMinutes?.takeIf { it > 0 }?.times(60_000),
         ).minOrNull()
-        val hasSound = reminder.delivery == NativeDelivery.STANDARD ||
-            reminder.delivery == NativeDelivery.ADHAN
-        val vibration = when {
-            reminder.delivery == NativeDelivery.SILENT -> NativeVibration.OFF
-            reminder.delivery == NativeDelivery.VIBRATE &&
-                reminder.vibration == NativeVibration.OFF -> NativeVibration.NORMAL
-            else -> reminder.vibration
-        }
+        val signal = Signal(reminder, style)
         val channel = if (reminder.delivery == NativeDelivery.SILENT) {
             silentChannel()
         } else {
-            reminderChannel(
-                reminder.soundId.takeIf { hasSound },
-                vibration,
-                popsUp = style?.reminderPopUp != false,
-            )
+            reminderChannel(signal)
         }
         val notification = builder(channel)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -116,7 +105,7 @@ class Notifications(private val context: Context) {
                 },
             )
             .setVisibility(reminderVisibility())
-            .setContentIntent(TriggerScheduler.openAppIntent(context))
+            .setContentIntent(TriggerScheduler.openAppIntent(context, reminder.page))
             .setAutoCancel(true)
             .setShowWhen(true)
             .setWhen(reminder.atMs)
@@ -126,8 +115,8 @@ class Notifications(private val context: Context) {
                 reminder.targetMs.takeIf { left != null && style?.reminderCountdown != false },
             )
             // Android 8 and later take both from the channel instead.
-            .setSound(if (hasSound) Sounds.bundledUri(context, reminder.soundId) else null)
-            .setVibrate(Vibrations.pattern(vibration))
+            .setSound(signal.soundId?.let { Sounds.bundledUri(context, it) })
+            .setVibrate(Vibrations.pattern(signal.vibration))
             // 0 means never.
             .setTimeoutAfter(timeout ?: 0)
             .build()
@@ -155,7 +144,7 @@ class Notifications(private val context: Context) {
             .setMessage(reminder.title, reminder.body)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(reminderVisibility())
-            .setContentIntent(TriggerScheduler.openAppIntent(context))
+            .setContentIntent(TriggerScheduler.openAppIntent(context, reminder.page))
             .setDeleteIntent(stop)
             .addAction(0, strings?.stop ?: "Stop", stop)
             .build()
@@ -207,7 +196,7 @@ class Notifications(private val context: Context) {
             MISSED_ID,
             builder(silentChannel())
                 .setMessage(strings?.missedAlarm ?: "Missed alarm", names)
-                .setContentIntent(TriggerScheduler.openAppIntent(context))
+                .setContentIntent(TriggerScheduler.openAppIntent(context, "/alarms"))
                 .setAutoCancel(true)
                 .build(),
         )
@@ -269,41 +258,56 @@ class Notifications(private val context: Context) {
         NotificationManager.IMPORTANCE_LOW,
     )
 
-    /**
-     * A channel cannot change its sound, its vibration or whether it pops up,
-     * so each combination has its own.
-     */
-    private fun reminderChannel(
-        soundId: String?,
-        vibration: NativeVibration,
-        popsUp: Boolean,
-    ): String {
-        removeOldChannels()
-        return channel(
-            listOfNotNull(
-                "reminder",
-                soundId ?: "none",
-                vibration.name.lowercase(),
-                "quiet".takeUnless { popsUp },
-                "v$REMINDER_VERSION",
-            ).joinToString("_"),
-            strings?.channelReminders ?: "Prayer reminders",
-            if (popsUp) {
-                NotificationManager.IMPORTANCE_HIGH
-            } else {
-                NotificationManager.IMPORTANCE_DEFAULT
-            },
-            soundId?.let { Sounds.bundledUri(context, it) },
-            Vibrations.pattern(vibration),
-        )
+    /** How a reminder makes itself noticed. */
+    private class Signal(reminder: NativeReminder, style: NativeStyle?) {
+        val soundId = reminder.soundId.takeIf {
+            reminder.delivery == NativeDelivery.STANDARD || reminder.delivery == NativeDelivery.ADHAN
+        }
+        val vibration = when {
+            reminder.delivery == NativeDelivery.SILENT -> NativeVibration.OFF
+            reminder.delivery == NativeDelivery.VIBRATE &&
+                reminder.vibration == NativeVibration.OFF -> NativeVibration.NORMAL
+            else -> reminder.vibration
+        }
+        val popsUp = style?.reminderPopUp != false
+
+        /**
+         * A channel cannot change its sound, its vibration or whether it pops
+         * up, so each combination has its own.
+         */
+        val channelId = listOfNotNull(
+            REMINDER_CHANNEL + (soundId ?: "none"),
+            vibration.name.lowercase(),
+            "quiet".takeUnless { popsUp },
+            "v$REMINDER_VERSION",
+        ).joinToString("_")
     }
 
-    /** Channels from before reminders had a vibration of their own. */
-    private fun removeOldChannels() {
+    private fun reminderChannel(signal: Signal) = channel(
+        signal.channelId,
+        strings?.channelReminders ?: "Prayer reminders",
+        if (signal.popsUp) {
+            NotificationManager.IMPORTANCE_HIGH
+        } else {
+            NotificationManager.IMPORTANCE_DEFAULT
+        },
+        signal.soundId?.let { Sounds.bundledUri(context, it) },
+        Vibrations.pattern(signal.vibration),
+    )
+
+    /**
+     * Removes the channels of reminders that no reminder of [plan] uses. They
+     * all have the same name in the phone's settings. Android remembers what
+     * the user changed about one, should it be needed again.
+     */
+    fun removeUnusedChannels(plan: NativePlan) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val system = context.getSystemService(NotificationManager::class.java)
+        // Removing a channel would take its notifications away as well.
+        val shown = system.activeNotifications.map { it.notification.channelId }
+        val used = plan.reminders.map { Signal(it, plan.style).channelId } + shown
         system.notificationChannels.map { it.id }
-            .filter { it.startsWith("reminder_") && it.endsWith("_v1") }
+            .filter { it.startsWith(REMINDER_CHANNEL) && it !in used }
             .forEach(system::deleteNotificationChannel)
     }
 
@@ -332,6 +336,7 @@ class Notifications(private val context: Context) {
         /** Raise when a channel's fixed properties change. */
         private const val VERSION = 1
         private const val REMINDER_VERSION = 2
+        private const val REMINDER_CHANNEL = "reminder_"
         const val ALARM_CHANNEL = "alarms_v$VERSION"
         const val PERSISTENT_ID = 1001
         const val RING_ID = 1002

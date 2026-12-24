@@ -625,6 +625,9 @@ struct NativeReminder: Hashable, CustomStringConvertible {
   var title: String
   var body: String
   var delivery: NativeDelivery
+  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
+  /// its icon does. Android only.
+  var page: String? = nil
   /// The time a reminder in advance is about. Android counts down to it.
   var targetMs: Int64? = nil
   /// Android only.
@@ -642,11 +645,12 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     let title = pigeonVar_list[2] as! String
     let body = pigeonVar_list[3] as! String
     let delivery = pigeonVar_list[4] as! NativeDelivery
-    let targetMs: Int64? = nilOrValue(pigeonVar_list[5])
-    let vibration = pigeonVar_list[6] as! NativeVibration
-    let soundId = pigeonVar_list[7] as! String
-    let volume = pigeonVar_list[8] as! Int64
-    let customSoundPath: String? = nilOrValue(pigeonVar_list[9])
+    let page: String? = nilOrValue(pigeonVar_list[5])
+    let targetMs: Int64? = nilOrValue(pigeonVar_list[6])
+    let vibration = pigeonVar_list[7] as! NativeVibration
+    let soundId = pigeonVar_list[8] as! String
+    let volume = pigeonVar_list[9] as! Int64
+    let customSoundPath: String? = nilOrValue(pigeonVar_list[10])
 
     return NativeReminder(
       id: id,
@@ -654,6 +658,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
       title: title,
       body: body,
       delivery: delivery,
+      page: page,
       targetMs: targetMs,
       vibration: vibration,
       soundId: soundId,
@@ -668,6 +673,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
       title,
       body,
       delivery,
+      page,
       targetMs,
       vibration,
       soundId,
@@ -679,7 +685,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.delivery, rhs.delivery) && MessagesPigeonInternal.deepEquals(lhs.targetMs, rhs.targetMs) && MessagesPigeonInternal.deepEquals(lhs.vibration, rhs.vibration) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath)
+    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.delivery, rhs.delivery) && MessagesPigeonInternal.deepEquals(lhs.page, rhs.page) && MessagesPigeonInternal.deepEquals(lhs.targetMs, rhs.targetMs) && MessagesPigeonInternal.deepEquals(lhs.vibration, rhs.vibration) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -689,6 +695,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: title, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: body, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: delivery, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: page, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: targetMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: vibration, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: soundId, hasher: &hasher)
@@ -697,7 +704,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeReminder(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), delivery: \(String(describing: delivery)), targetMs: \(String(describing: targetMs)), vibration: \(String(describing: vibration)), soundId: \(String(describing: soundId)), volume: \(String(describing: volume)), customSoundPath: \(String(describing: customSoundPath)))"
+    return "NativeReminder(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), delivery: \(String(describing: delivery)), page: \(String(describing: page)), targetMs: \(String(describing: targetMs)), vibration: \(String(describing: vibration)), soundId: \(String(describing: soundId)), volume: \(String(describing: volume)), customSoundPath: \(String(describing: customSoundPath)))"
   }
 }
 
@@ -903,6 +910,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
   var stop: String
   var shake: String
   var solve: String
+  var wrongAnswer: String
   var missedAlarm: String
   var chooseCity: String
   var needsUpdate: String
@@ -923,16 +931,17 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     let stop = pigeonVar_list[3] as! String
     let shake = pigeonVar_list[4] as! String
     let solve = pigeonVar_list[5] as! String
-    let missedAlarm = pigeonVar_list[6] as! String
-    let chooseCity = pigeonVar_list[7] as! String
-    let needsUpdate = pigeonVar_list[8] as! String
-    let tapToOpen = pigeonVar_list[9] as! String
-    let iftar = pigeonVar_list[10] as! String
-    let channelReminders = pigeonVar_list[11] as! String
-    let channelSilent = pigeonVar_list[12] as! String
-    let channelAdhan = pigeonVar_list[13] as! String
-    let channelAlarms = pigeonVar_list[14] as! String
-    let channelPersistent = pigeonVar_list[15] as! String
+    let wrongAnswer = pigeonVar_list[6] as! String
+    let missedAlarm = pigeonVar_list[7] as! String
+    let chooseCity = pigeonVar_list[8] as! String
+    let needsUpdate = pigeonVar_list[9] as! String
+    let tapToOpen = pigeonVar_list[10] as! String
+    let iftar = pigeonVar_list[11] as! String
+    let channelReminders = pigeonVar_list[12] as! String
+    let channelSilent = pigeonVar_list[13] as! String
+    let channelAdhan = pigeonVar_list[14] as! String
+    let channelAlarms = pigeonVar_list[15] as! String
+    let channelPersistent = pigeonVar_list[16] as! String
 
     return NativeStrings(
       next: next,
@@ -941,6 +950,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
       stop: stop,
       shake: shake,
       solve: solve,
+      wrongAnswer: wrongAnswer,
       missedAlarm: missedAlarm,
       chooseCity: chooseCity,
       needsUpdate: needsUpdate,
@@ -961,6 +971,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
       stop,
       shake,
       solve,
+      wrongAnswer,
       missedAlarm,
       chooseCity,
       needsUpdate,
@@ -977,7 +988,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.next, rhs.next) && MessagesPigeonInternal.deepEquals(lhs.snooze, rhs.snooze) && MessagesPigeonInternal.deepEquals(lhs.dismiss, rhs.dismiss) && MessagesPigeonInternal.deepEquals(lhs.stop, rhs.stop) && MessagesPigeonInternal.deepEquals(lhs.shake, rhs.shake) && MessagesPigeonInternal.deepEquals(lhs.solve, rhs.solve) && MessagesPigeonInternal.deepEquals(lhs.missedAlarm, rhs.missedAlarm) && MessagesPigeonInternal.deepEquals(lhs.chooseCity, rhs.chooseCity) && MessagesPigeonInternal.deepEquals(lhs.needsUpdate, rhs.needsUpdate) && MessagesPigeonInternal.deepEquals(lhs.tapToOpen, rhs.tapToOpen) && MessagesPigeonInternal.deepEquals(lhs.iftar, rhs.iftar) && MessagesPigeonInternal.deepEquals(lhs.channelReminders, rhs.channelReminders) && MessagesPigeonInternal.deepEquals(lhs.channelSilent, rhs.channelSilent) && MessagesPigeonInternal.deepEquals(lhs.channelAdhan, rhs.channelAdhan) && MessagesPigeonInternal.deepEquals(lhs.channelAlarms, rhs.channelAlarms) && MessagesPigeonInternal.deepEquals(lhs.channelPersistent, rhs.channelPersistent)
+    return MessagesPigeonInternal.deepEquals(lhs.next, rhs.next) && MessagesPigeonInternal.deepEquals(lhs.snooze, rhs.snooze) && MessagesPigeonInternal.deepEquals(lhs.dismiss, rhs.dismiss) && MessagesPigeonInternal.deepEquals(lhs.stop, rhs.stop) && MessagesPigeonInternal.deepEquals(lhs.shake, rhs.shake) && MessagesPigeonInternal.deepEquals(lhs.solve, rhs.solve) && MessagesPigeonInternal.deepEquals(lhs.wrongAnswer, rhs.wrongAnswer) && MessagesPigeonInternal.deepEquals(lhs.missedAlarm, rhs.missedAlarm) && MessagesPigeonInternal.deepEquals(lhs.chooseCity, rhs.chooseCity) && MessagesPigeonInternal.deepEquals(lhs.needsUpdate, rhs.needsUpdate) && MessagesPigeonInternal.deepEquals(lhs.tapToOpen, rhs.tapToOpen) && MessagesPigeonInternal.deepEquals(lhs.iftar, rhs.iftar) && MessagesPigeonInternal.deepEquals(lhs.channelReminders, rhs.channelReminders) && MessagesPigeonInternal.deepEquals(lhs.channelSilent, rhs.channelSilent) && MessagesPigeonInternal.deepEquals(lhs.channelAdhan, rhs.channelAdhan) && MessagesPigeonInternal.deepEquals(lhs.channelAlarms, rhs.channelAlarms) && MessagesPigeonInternal.deepEquals(lhs.channelPersistent, rhs.channelPersistent)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -988,6 +999,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: stop, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: shake, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: solve, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: wrongAnswer, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: missedAlarm, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: chooseCity, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: needsUpdate, hasher: &hasher)
@@ -1001,7 +1013,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeStrings(next: \(String(describing: next)), snooze: \(String(describing: snooze)), dismiss: \(String(describing: dismiss)), stop: \(String(describing: stop)), shake: \(String(describing: shake)), solve: \(String(describing: solve)), missedAlarm: \(String(describing: missedAlarm)), chooseCity: \(String(describing: chooseCity)), needsUpdate: \(String(describing: needsUpdate)), tapToOpen: \(String(describing: tapToOpen)), iftar: \(String(describing: iftar)), channelReminders: \(String(describing: channelReminders)), channelSilent: \(String(describing: channelSilent)), channelAdhan: \(String(describing: channelAdhan)), channelAlarms: \(String(describing: channelAlarms)), channelPersistent: \(String(describing: channelPersistent)))"
+    return "NativeStrings(next: \(String(describing: next)), snooze: \(String(describing: snooze)), dismiss: \(String(describing: dismiss)), stop: \(String(describing: stop)), shake: \(String(describing: shake)), solve: \(String(describing: solve)), wrongAnswer: \(String(describing: wrongAnswer)), missedAlarm: \(String(describing: missedAlarm)), chooseCity: \(String(describing: chooseCity)), needsUpdate: \(String(describing: needsUpdate)), tapToOpen: \(String(describing: tapToOpen)), iftar: \(String(describing: iftar)), channelReminders: \(String(describing: channelReminders)), channelSilent: \(String(describing: channelSilent)), channelAdhan: \(String(describing: channelAdhan)), channelAlarms: \(String(describing: channelAlarms)), channelPersistent: \(String(describing: channelPersistent)))"
   }
 }
 

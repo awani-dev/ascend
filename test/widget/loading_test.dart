@@ -188,6 +188,34 @@ void main() {
     await tester.stop();
   });
 
+  testWidgets('a reminder opens its athkar, with the others below', (
+    tester,
+  ) async {
+    final athkar = _FailingAthkar()..isBroken = false;
+    await tester.open(TestApp(now: now, athkar: athkar), '/athkar/morning');
+    expect(find.text('text'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.settle();
+    expect(find.text('Dhikr counter'), findsOneWidget);
+    await tester.stop();
+  });
+
+  testWidgets('an address that leads nowhere opens the page above it', (
+    tester,
+  ) async {
+    for (final (address, shown) in [
+      ('/section/nothing', 'Location'),
+      ('/tasbeeh/nothing', 'Dhikr counter'),
+      ('/read/115/1', 'Quran'),
+      ('/read/x/y', 'Quran'),
+    ]) {
+      await tester.open(TestApp(now: now), address);
+      expect(find.text(shown), findsWidgets, reason: address);
+      expect(tester.takeException(), isNull, reason: address);
+      await tester.stop();
+    }
+  });
+
   group('content databases', () {
     late Directory directory;
     setUp(() {

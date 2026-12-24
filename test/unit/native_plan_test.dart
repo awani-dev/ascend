@@ -86,6 +86,14 @@ void main() {
     expect(target(const AthkarSubject(AthkarPeriod.morning)), isNull);
   });
 
+  test('a tap on an athkar reminder opens them, others open the app', () {
+    String? page(ReminderSubject subject) =>
+        native(subject).reminders.single.page;
+    expect(page(const AthkarSubject(AthkarPeriod.morning)), '/athkar/morning');
+    expect(page(const AthkarSubject(AthkarPeriod.evening)), '/athkar/evening');
+    expect(page(PrayerSubject(Prayer.asr, const AtPrayer(), prayerAt)), isNull);
+  });
+
   test('reminders carry the chosen details and look', () {
     NativePlan plan(NotificationSettings notifications) => scheduler.toNative(
       SchedulePlan(

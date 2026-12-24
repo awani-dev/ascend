@@ -178,6 +178,7 @@ final class NativePlanScheduler implements PlanScheduler {
         stop: l10n.stop,
         shake: l10n.shakeToDismiss,
         solve: l10n.solveToDismiss,
+        wrongAnswer: l10n.wrongAnswer,
         missedAlarm: l10n.missedAlarm,
         chooseCity: l10n.chooseCity,
         needsUpdate: l10n.timesNeedUpdate,
@@ -356,6 +357,10 @@ final class NativePlanScheduler implements PlanScheduler {
       soundId: reminder.soundId,
       volume: volume,
       customSoundPath: customPath(reminder.soundId),
+      page: switch (reminder.subject) {
+        AthkarSubject(:final period) => '/athkar/${period.categoryId}',
+        _ => null,
+      },
       targetMs: switch (reminder.subject) {
         PrayerSubject(trigger: BeforePrayer(), prayerAt: final at) ||
         FastingSubject(offset: Minutes(), prayerAt: final at) ||

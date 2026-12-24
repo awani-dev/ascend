@@ -2,6 +2,7 @@ import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
@@ -44,7 +45,15 @@ GoRouter createRouter({
         builder: (_, _, shell) => _Shell(shell: shell),
         branches: [
           _branch('/quran', const QuranScreen()),
-          _branch('/athkar', const AthkarScreen()),
+          _branch('/athkar', const AthkarScreen(), [
+            // Reminders open these, and Back then finds the others below.
+            GoRoute(
+              path: ':id',
+              parentNavigatorKey: root,
+              builder: (_, state) =>
+                  AthkarReaderScreen(categoryId: state.pathParameters['id']!),
+            ),
+          ]),
           _branch('/', const HomeScreen(), [
             // Launcher shortcuts open these, and Back then finds the prayers
             // below them.
@@ -90,12 +99,15 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: '/section/:name',
-        builder: (_, state) => SettingsSectionScreen(
-          section: SettingsSection.values.byName(state.pathParameters['name']!),
-        ),
+        redirect: (_, state) => _section(state) == null ? '/settings' : null,
+        builder: (_, state) => SettingsSectionScreen(section: _section(state)!),
       ),
       GoRoute(
         path: '/tasbeeh/:id',
+        redirect: (_, state) =>
+            tasbeehList.any((t) => t.id == state.pathParameters['id'])
+            ? null
+            : '/tasbeeh',
         builder: (_, state) =>
             TasbeehCounterScreen(id: state.pathParameters['id']!),
       ),
@@ -107,6 +119,8 @@ GoRouter createRouter({
       GoRoute(path: '/read', builder: (_, _) => const QuranReaderScreen()),
       GoRoute(
         path: '/read/:surah/:ayah',
+        redirect: (_, state) =>
+            parseAyahRef(state.pathParameters) == null ? '/quran' : null,
         builder: (_, state) =>
             QuranReaderScreen(lookUp: parseAyahRef(state.pathParameters)),
       ),
@@ -114,10 +128,17 @@ GoRouter createRouter({
   );
 }
 
-AyahRef parseAyahRef(Map<String, String> parameters) => (
-  surah: int.parse(parameters['surah']!),
-  ayah: int.parse(parameters['ayah']!),
-);
+SettingsSection? _section(GoRouterState state) =>
+    SettingsSection.values.asNameMap()[state.pathParameters['name']];
+
+/// Null when there is no such verse. No surah is longer than the second.
+AyahRef? parseAyahRef(Map<String, String> parameters) {
+  final surah = int.tryParse(parameters['surah'] ?? '') ?? 0;
+  final ayah = int.tryParse(parameters['ayah'] ?? '') ?? 0;
+  return surah < 1 || surah > 114 || ayah < 1 || ayah > 286
+      ? null
+      : (surah: surah, ayah: ayah);
+}
 
 StatefulShellBranch _branch(
   String path,
