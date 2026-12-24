@@ -114,6 +114,9 @@ typedef SkyFrame = ({
   SkySpan? span,
   DateTime at,
 
+  /// How red the sun is, from 0 to 1.
+  double red,
+
   /// How far the page has scrolled.
   double scrolled,
 });
@@ -147,7 +150,7 @@ class SkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final (:sky, :seconds, :span, :at, :scrolled) = frame();
+    final (:sky, :seconds, :span, :at, :red, :scrolled) = frame();
     final isDay = span?.isDay ?? false;
     final isNight = span != null && !isDay;
     final path = SkyPath(
@@ -238,7 +241,7 @@ class SkyPainter extends CustomPainter {
         light,
         warmth,
         seconds,
-        red: _redness(span, at),
+        red: red,
         isNight: isNight,
       );
     }
@@ -264,6 +267,7 @@ class SkyPainter extends CustomPainter {
 
   /// The sun while prayer is forbidden.
   static const forbiddenSun = Color(0xFFFF0A0A);
+  static const _orange = Color(0xFFFF8A2B);
 
   static const _gapRadius = 26.0;
 
@@ -326,17 +330,24 @@ class SkyPainter extends CustomPainter {
     }
   }
 
-  /// Grows from 0 to 1 in the first minute of a forbidden time, and falls back
-  /// in the last one.
-  static double _redness(SkySpan span, DateTime at) {
+  /// How red the sun should be at [at]. It turns slowly before a forbidden time
+  /// and is red from its first minute to its last. At sunrise and sunset, where
+  /// the day begins and ends, it turns within that time.
+  static double redness(SkySpan? span, DateTime at) {
+    if (span == null) return 0;
+    var red = 0.0;
     for (final (:start, :end) in span.forbidden) {
-      final inside = math.min(
-        at.difference(start).inMilliseconds,
-        end.difference(at).inMilliseconds,
-      );
-      if (inside > 0) return _smooth(0, 60000, inside.toDouble());
+      final since = at.difference(start).inMilliseconds / 60000;
+      final until = end.difference(at).inMilliseconds / 60000;
+      final rise = start.isAfter(span.start)
+          ? _smooth(-12, 0, since)
+          : _smooth(0, 4, since);
+      final fall = end.isBefore(span.end)
+          ? _smooth(-6, 0, until)
+          : _smooth(0, 2, until);
+      red = math.max(red, math.min(rise, fall));
     }
-    return 0;
+    return red;
   }
 
   /// White-hot in the middle. Near the horizon it grows, reddens and flattens,
@@ -366,7 +377,10 @@ class SkyPainter extends CustomPainter {
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
     final radius = 13 + 6 * warmth;
     final bloom = radius * (3.1 + 0.22 * breath) + 13 * red;
-    final glow = Color.lerp(light, forbiddenSun, red)!;
+    // By way of orange, as the sun itself does; straight on it would be pink.
+    final glow = red < 0.5
+        ? Color.lerp(light, _orange, red * 2)!
+        : Color.lerp(_orange, forbiddenSun, red * 2 - 1)!;
     canvas
       ..save()
       // The land covers no more than this.
@@ -401,15 +415,15 @@ class SkyPainter extends CustomPainter {
               for (final (color, inRed) in [
                 (
                   Color.lerp(Colors.white, const Color(0xFFFFF1D6), warmth),
-                  const Color(0xFFFFF0EA),
+                  Color.lerp(glow, Colors.white, 0.93),
                 ),
                 (
                   Color.lerp(Colors.white, light, 0.35 + 0.3 * warmth),
-                  const Color(0xFFFF6A58),
+                  Color.lerp(glow, Colors.white, 0.4),
                 ),
                 (
                   Color.lerp(light, Colors.white, 0.12),
-                  const Color(0xFFFF5344),
+                  Color.lerp(glow, Colors.white, 0.27),
                 ),
               ])
                 Color.lerp(color, inRed, red)!,

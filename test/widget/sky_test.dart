@@ -151,6 +151,7 @@ void main() {
               forbidden: const [],
             ),
             at: at,
+            red: 0,
             scrolled: 0,
           ),
           air: recorder,
@@ -245,6 +246,7 @@ void main() {
               forbidden: const [],
             ),
             at: at,
+            red: 0,
             scrolled: 0,
           ),
           air: air,
@@ -387,6 +389,37 @@ void main() {
       expect((await _moon(0.1, isSouthern: true)).right, isFalse);
       expect((await _moon(0.99)).lit, lessThan(0.05));
     });
+  });
+
+  test('the sun turns red step by step, and only around forbidden times', () {
+    final start = DateTime.utc(2026, 3, 10, 6);
+    DateTime at(num minute) =>
+        start.add(Duration(seconds: (minute * 60).round()));
+    final span = (
+      start: start,
+      end: at(700),
+      isDay: true,
+      marks: const <({DateTime at, String name})>[],
+      forbidden: [
+        (start: at(0), end: at(15)),
+        (start: at(340), end: at(350)),
+        (start: at(685), end: at(700)),
+      ],
+    );
+    double red(num minute) => SkyPainter.redness(span, at(minute));
+    for (final minute in [5, 10, 340, 345, 350, 685, 695]) {
+      expect(red(minute), closeTo(1, 0.01), reason: 'minute $minute');
+    }
+    for (final minute in [0, 30, 200, 327, 357, 500, 672]) {
+      expect(red(minute), 0, reason: 'minute $minute');
+    }
+    for (var minute = 0.0; minute < 700; minute += 0.25) {
+      expect(
+        (red(minute + 0.25) - red(minute)).abs(),
+        lessThan(0.2),
+        reason: 'minute $minute',
+      );
+    }
   });
 
   testWidgets('the sun on a forbidden time says until when', (tester) async {

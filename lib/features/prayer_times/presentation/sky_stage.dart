@@ -74,6 +74,10 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   ValueListenable<TickerModeData>? _tickerMode;
   (DateTime, Sky)? _lastSky;
 
+  /// How red the sun is now, and when it was that in [_seconds].
+  double? _red;
+  double _redAt = 0;
+
   @override
   void initState() {
     super.initState();
@@ -189,8 +193,20 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       seconds: _seconds.value,
       span: widget.span,
       at: at,
+      red: _redden(SkyPainter.redness(widget.span, at)),
       scrolled: _scrolled,
     );
+  }
+
+  /// Follows [target] in about a second, so that the colour never jumps, not
+  /// even under a quick finger.
+  double _redden(double target) {
+    final passed = _seconds.value - _redAt;
+    _redAt = _seconds.value;
+    final before = _red;
+    return _red = before == null || _wind == null
+        ? target
+        : before + (target - before) * (1 - math.exp(-3.5 * passed / _speed));
   }
 
   void _drag(double x, SkyPath path, SkySpan span) {
