@@ -20,7 +20,6 @@ class SkyStage extends StatefulWidget {
     required this.preview,
     required this.onPreview,
     required this.skyAt,
-    required this.moon,
     required this.spoken,
     required this.bar,
     required this.title,
@@ -33,7 +32,6 @@ class SkyStage extends StatefulWidget {
   final DateTime? preview;
   final ValueChanged<DateTime?> onPreview;
   final Sky Function(DateTime at) skyAt;
-  final MoonLook moon;
 
   /// What a screen reader says in place of [title] and [figure].
   final String spoken;
@@ -202,7 +200,9 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
     );
     // A tick under the finger each time the sun passes a prayer.
     final before = widget.preview ?? widget.now;
-    if (span.marks.any((mark) => mark.isAfter(before) != mark.isAfter(at))) {
+    if (span.marks.any(
+      (mark) => mark.at.isAfter(before) != mark.at.isAfter(at),
+    )) {
       unawaited(HapticFeedback.selectionClick());
     }
     widget.onPreview(at);
@@ -236,6 +236,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
         final path = SkyPath(
           size: Size(width, arcHeight),
           arcHeight: arcHeight,
+          isNight: span != null && !span.isDay,
           rightToLeft: rightToLeft,
         );
         return Stack(
@@ -247,7 +248,6 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                     frame: _frame,
                     air: _air,
                     arcHeight: arcHeight,
-                    moon: widget.moon,
                     rightToLeft: rightToLeft,
                     land: Theme.of(context).colorScheme.surface,
                     repaint: Listenable.merge([_seconds, _travel, _scroll]),
@@ -276,9 +276,22 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                         child: SizedBox(
                           width: width,
                           height: arcHeight,
-                          child: Padding(
-                            padding: SkyPath.figureInsets(width, arcHeight),
-                            child: widget.figure,
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: Padding(
+                                  padding: SkyPath.figureInsets(
+                                    width,
+                                    arcHeight,
+                                    isNight: path.isNight,
+                                  ),
+                                  child: widget.figure,
+                                ),
+                              ),
+                              if (path.isNight)
+                                for (final mark in span!.marks)
+                                  _MarkName(mark: mark, span: span, path: path),
+                            ],
                           ),
                         ),
                       ),
@@ -290,6 +303,44 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
           ],
         );
       },
+    );
+  }
+}
+
+/// The name of a prayer on the way of the sun by night. At the ends it stands
+/// over the horizon. Between them it stands under its dot, on the outer side,
+/// where two names can never meet.
+class _MarkName extends StatelessWidget {
+  const new({required this.mark, required this.span, required this.path});
+
+  final ({DateTime at, String name}) mark;
+  final SkySpan span;
+  final SkyPath path;
+
+  @override
+  Widget build(BuildContext context) {
+    final t =
+        mark.at.difference(span.start).inSeconds /
+        span.end.difference(span.start).inSeconds;
+    final at = path.at(t);
+    final isOnHorizon = t <= 0 || t >= 1;
+    // Names on the horizon run inwards, and the others outwards.
+    final startsAtDot = (t < 0.5) == isOnHorizon;
+    final isLeft = startsAtDot != path.rightToLeft;
+    final text = Text(
+      mark.name,
+      maxLines: 1,
+      // The same names stand in the list below, in the size the user picked.
+      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
+      style: Theme.of(context).textTheme.labelMedium
+          ?.copyWith(color: Sky.foreground),
+    );
+    return Positioned(
+      left: isLeft ? at.dx - (isOnHorizon ? 4 : 0) : null,
+      right: isLeft ? null : path.size.width - at.dx - (isOnHorizon ? 4 : 0),
+      top: isOnHorizon ? null : at.dy + 8,
+      bottom: isOnHorizon ? path.size.height - at.dy + 8 : null,
+      child: text,
     );
   }
 }

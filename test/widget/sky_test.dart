@@ -154,7 +154,6 @@ void main() {
           ),
           air: recorder,
           arcHeight: arcHeight,
-          moon: (phase: 0.5, isSouthern: false),
           rightToLeft: false,
           land: Colors.black,
           repaint: null,
@@ -194,6 +193,113 @@ void main() {
       }
       shader.dispose();
     });
+  });
+
+  test('the way follows the sun: over the land by day, under it by night', () {
+    for (final rightToLeft in [false, true]) {
+      SkyPath path({required bool isNight}) => SkyPath(
+        size: const Size(400, 340),
+        arcHeight: 210,
+        isNight: isNight,
+        rightToLeft: rightToLeft,
+      );
+      for (final isNight in [false, true]) {
+        final way = path(isNight: isNight);
+        // On the horizon at both ends.
+        expect(way.at(0).dy, closeTo(way.horizon, 0.01));
+        expect(way.at(1).dy, closeTo(way.horizon, 0.01));
+        expect(way.at(0).dx, rightToLeft ? 360 : 40);
+        for (var t = 0.05; t < 1; t += 0.05) {
+          expect(way.at(t).dy > way.horizon, isNight);
+          expect(way.at(t).dy, lessThan(way.size.height - 20));
+          // The finger finds the moment it touches.
+          expect(way.fractionAt(way.at(t).dx), closeTo(t, 0.001));
+        }
+      }
+    }
+  });
+
+  testWidgets('the names on the horizon stand out all night', (tester) async {
+    const size = Size(376, 330);
+    final schedule = scheduleIn(algiers);
+    final date = CivilDate(2026, 3, 10);
+    final start = schedule.day(date).valueOrNull![Prayer.maghrib];
+    final end = schedule.day(date.addDays(1)).valueOrNull![Prayer.sunrise];
+    SkyAir.detail = 0.4;
+    await tester.runAsync(() async {
+      final air = SkyAir();
+      await air.load();
+      for (final minute in [0, 5, 15, 30, 60, 300, 640, 700]) {
+        final at = start.add(Duration(minutes: minute));
+        final recorder = ui.PictureRecorder();
+        SkyPainter(
+          frame: () => (
+            sky: Sky.at(schedule, at),
+            seconds: 0,
+            span: (start: start, end: end, isDay: false, marks: const []),
+            at: at,
+            scrolled: 0,
+          ),
+          air: air,
+          arcHeight: 200,
+          rightToLeft: false,
+          land: Colors.white,
+          repaint: null,
+        ).paint(Canvas(recorder), size);
+        final image = await recorder.endRecording().toImage(376, 330);
+        final pixels = (await image.toByteData())!;
+        final horizon = 330 - SkyPath.landHeight(200, isNight: true).round();
+        for (final left in [38, 280]) {
+          var sum = 0.0;
+          for (var y = horizon - 24; y < horizon - 10; y++) {
+            for (var x = left; x < left + 58; x++) {
+              final i = (y * 376 + x) * 4;
+              sum += Color.fromARGB(
+                255,
+                pixels.getUint8(i),
+                pixels.getUint8(i + 1),
+                pixels.getUint8(i + 2),
+              ).computeLuminance();
+            }
+          }
+          expect(
+            1.05 / (sum / (14 * 58) + 0.05),
+            greaterThanOrEqualTo(4.5),
+            reason: 'minute $minute, from $left',
+          );
+        }
+        image.dispose();
+      }
+      air.dispose();
+    });
+  });
+
+  testWidgets('at night home names the way of the sun, without a moon', (
+    tester,
+  ) async {
+    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 23));
+    await tester.pumpWidget(app.wrap(const AscendApp()));
+    await tester.pump(const Duration(seconds: 3));
+    Finder name(String text) =>
+        find.descendant(of: find.byType(SkyStage), matching: find.text(text));
+    final [maghrib, isha, fajr, sunrise] = [
+      for (final text in ['Maghrib', 'Isha', 'Fajr', 'Sunrise'])
+        tester.getCenter(name(text).last),
+    ];
+    expect(maghrib.dx, lessThan(isha.dx));
+    expect(isha.dx, lessThan(fajr.dx));
+    expect(fajr.dx, lessThan(sunrise.dx));
+    expect(maghrib.dy, sunrise.dy);
+    expect(isha.dy, greaterThan(maghrib.dy));
+    expect(
+      find.descendant(
+        of: find.byType(SkyStage),
+        matching: find.byType(MoonDisc),
+      ),
+      findsNothing,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('the wind rests when the sky is out of sight', (tester) async {

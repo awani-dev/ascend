@@ -2,7 +2,6 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -75,18 +74,11 @@ class NextPrayerPanel extends ConsumerWidget {
 
     return SkyStage(
       key: skyKey,
-      span: _span(schedule, ref.watch(todayProvider), now),
+      span: _span(schedule, ref.watch(todayProvider), now, format.prayer),
       now: now,
       preview: preview,
       onPreview: ref.read(skyPreviewProvider.notifier).show,
       skyAt: (at) => Sky.at(schedule, at),
-      moon: (
-        phase: ref
-            .watch(moonOfDayProvider(ref.watch(todayProvider)))
-            .light
-            .cycle,
-        isSouthern: ref.watch(isSouthernProvider),
-      ),
       spoken: format.digits(
         l10n.nextPrayerSpoken(
           format.prayer(next.prayer),
@@ -180,7 +172,14 @@ class _Title extends StatelessWidget {
 }
 
 /// The day or night around [now], or null where it cannot be calculated.
-SkySpan? _span(PrayerSchedule schedule, CivilDate today, DateTime now) {
+SkySpan? _span(
+  PrayerSchedule schedule,
+  CivilDate today,
+  DateTime now,
+  String Function(Prayer) name,
+) {
+  ({DateTime at, String name}) mark(PrayerDay day, Prayer prayer) =>
+      (at: day[prayer], name: name(prayer));
   final day = schedule.day(today).valueOrNull;
   if (day == null) return null;
   final sunrise = day[Prayer.sunrise];
@@ -190,7 +189,7 @@ SkySpan? _span(PrayerSchedule schedule, CivilDate today, DateTime now) {
       start: sunrise,
       end: sunset,
       isDay: true,
-      marks: [day[Prayer.dhuhr], day[Prayer.asr]],
+      marks: [mark(day, Prayer.dhuhr), mark(day, Prayer.asr)],
     );
   }
   final beforeDawn = now.isBefore(sunrise);
@@ -203,6 +202,11 @@ SkySpan? _span(PrayerSchedule schedule, CivilDate today, DateTime now) {
     start: evening[Prayer.maghrib],
     end: morning[Prayer.sunrise],
     isDay: false,
-    marks: [evening[Prayer.isha], morning[Prayer.fajr]],
+    marks: [
+      mark(evening, Prayer.maghrib),
+      mark(evening, Prayer.isha),
+      mark(morning, Prayer.fajr),
+      mark(morning, Prayer.sunrise),
+    ],
   );
 }

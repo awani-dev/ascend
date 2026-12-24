@@ -1,9 +1,9 @@
 #version 460 core
 
-// The air of the home sky: its colours, clouds lit by the sun or the moon,
-// shafts of light, haze over the land and the Milky Way. It is painted small
-// and stretched, as nothing in it has a sharp edge. The sun, the moon, the
-// stars and the land are drawn over it.
+// The air of the home sky: its colours, clouds lit by the sun, shafts of
+// light, haze over the land and the Milky Way. It is painted small and
+// stretched, as nothing in it has a sharp edge. The sun, the stars and the land
+// are drawn over it.
 
 #include <flutter/runtime_effect.glsl>
 
@@ -18,8 +18,6 @@ uniform vec2 uSeed;     // each day has its own clouds
 uniform float uCover;   // from few clouds, 0, to many, 1
 uniform vec2 uSun;
 uniform float uSunPower;
-uniform vec2 uMoon;
-uniform float uMoonPower;
 uniform float uWarm;    // 1 with the sun on the horizon
 uniform float uDark;    // 1 in the deep of night
 uniform vec2 uPole;     // what the stars turn around
@@ -123,7 +121,7 @@ void main() {
     float grain = pow(noise(q * 1.1), 9.0) * band;
     color += (vec3(0.30, 0.34, 0.62) * shine * 0.34 +
               vec3(0.85, 0.85, 1.0) * grain * 0.5) *
-             uDark * smoothstep(0.02, 0.4, up) * (1.0 - 0.55 * uMoonPower);
+             uDark * smoothstep(0.02, 0.4, up);
   }
 
   // Light around the sun and, on the horizon, along the land.
@@ -144,11 +142,8 @@ void main() {
   float body = layers5(puff);
   float edge = mix(0.64, 0.43, uCover) + 0.05 * uDark;
   float cloud = smoothstep(edge, edge + 0.26, body) * smoothstep(0.0, 0.16, up);
-  bool isSunny = uSunPower > uMoonPower * 0.35;
-  vec2 toLight = isSunny ? toSun : uMoon - p;
-  float lightFar = length(toLight);
   // Thinner towards the light means that side is lit.
-  float beyond = layers5(puff + normalize(toLight + 0.001) * 0.2);
+  float beyond = layers5(puff + normalize(toSun + 0.001) * 0.2);
   float lit = clamp((body - beyond) * 3.2 + 0.5, 0.0, 1.0);
   vec3 cloudColor = mix(uCloudShade, uCloudLit, lit);
 
@@ -168,17 +163,8 @@ void main() {
   }
   color = mix(color, cloudColor, cloud * mix(0.82, 0.46, uDark));
   // The bright rim of a cloud in front of the light.
-  float rim = cloud * (1.0 - cloud) * 4.0 * exp(-lightFar / (uSize.x * 0.2));
-  color = addLight(color, isSunny ? uLight : vec3(0.86, 0.9, 1.0),
-                   rim * 0.55 * (isSunny ? uSunPower : uMoonPower * 0.7));
-
-  // Moonlight, with the faint ring that ice crystals make.
-  if (uMoonPower > 0.01) {
-    float d = length(uMoon - p);
-    float halo = exp(-d / 15.0) * 0.45 + exp(-d / 62.0) * 0.26;
-    float ring = exp(-pow((d - 62.0) / 5.0, 2.0)) * 0.07;
-    color = addLight(color, vec3(0.80, 0.86, 1.0), (halo + ring) * uMoonPower);
-  }
+  float rim = cloud * (1.0 - cloud) * 4.0 * exp(-far / (uSize.x * 0.2));
+  color = addLight(color, uLight, rim * 0.55 * uSunPower);
 
   // Haze over the land.
   float haze = smoothstep(0.2, 0.0, up) * (0.45 + 0.55 * layers3(vec2(p.x * 0.012 + uTime * 0.03, p.y * 0.05)));

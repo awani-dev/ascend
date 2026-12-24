@@ -16,8 +16,6 @@ typedef Air = ({
   int seed,
   Offset sun,
   double sunPower,
-  Offset moon,
-  double moonPower,
   double warmth,
   Offset pole,
   double turn,
@@ -126,8 +124,6 @@ class SkyAir {
     number(0.25 + 0.6 * random.nextDouble());
     point(air.sun);
     number(air.sunPower);
-    point(air.moon);
-    number(air.moonPower);
     number(air.warmth);
     number(dark);
     point(air.pole);
@@ -138,16 +134,16 @@ class SkyAir {
     color(air.sky.middle);
     color(air.sky.horizon);
     color(light(air.warmth));
-    color(cloud(air.sky, air.warmth, air.moonPower));
+    color(cloud(air.sky, air.warmth));
     color(
       Color.lerp(air.sky.middle, const Color(0xFF7F97B4), 0.32 * (1 - dark))!,
     );
   }
 
   /// The side of a cloud that faces the light.
-  static Color cloud(Sky sky, double warmth, double moonPower) => Color.lerp(
+  static Color cloud(Sky sky, double warmth) => Color.lerp(
     Color.lerp(const Color(0xFFE3EDF7), const Color(0xFFFFB083), warmth),
-    Color.lerp(sky.middle, const Color(0xFF8F9CC8), 0.2 + 0.5 * moonPower),
+    Color.lerp(sky.middle, const Color(0xFF8F9CC8), 0.35),
     sky.darkness,
   )!;
 }
