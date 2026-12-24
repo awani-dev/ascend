@@ -24,8 +24,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
+import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.PluginRegistry
-import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -36,6 +36,7 @@ class AscendNativePlugin :
     AscendHostApi,
     PluginRegistry.RequestPermissionsResultListener {
     private lateinit var context: Context
+    private lateinit var messenger: BinaryMessenger
     private val haptics by lazy { Haptics(context) }
     private var binding: ActivityPluginBinding? = null
     private var permissionCallback: ((Result<Boolean>) -> Unit)? = null
@@ -45,6 +46,7 @@ class AscendNativePlugin :
 
     override fun onAttachedToEngine(flutter: FlutterPlugin.FlutterPluginBinding) {
         context = flutter.applicationContext
+        messenger = flutter.binaryMessenger
         AscendHostApi.setUp(flutter.binaryMessenger, this)
     }
 
@@ -58,7 +60,8 @@ class AscendNativePlugin :
         ReplanWorker.schedulePeriodic(context)
     }
 
-    override fun backgroundWorkFinished(success: Boolean) = ReplanWorker.finished(success)
+    override fun backgroundWorkFinished(success: Boolean) = 
+        ReplanWorker.finished(messenger, success)
 
     override fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit) = worker.execute {
         val result = runCatching {
@@ -183,7 +186,10 @@ class AscendNativePlugin :
             // The list screen needs no policy-restricted permission.
             NativeSettingsTarget.BATTERY ->
                 Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-            NativeSettingsTarget.MANUFACTURER -> manufacturerIntent() ?: details
+            NativeSettingsTarget.MANUFACTURER -> {
+                (manufacturerScreens() + details).firstOrNull(::launch)
+                return
+            }
             NativeSettingsTarget.DO_NOT_DISTURB ->
                 Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
             NativeSettingsTarget.ALARM_VOLUME -> Intent(Settings.ACTION_SOUND_SETTINGS)
@@ -215,48 +221,57 @@ class AscendNativePlugin :
     }
 
     /** Known auto-start and battery screens, as catalogued by dontkillmyapp.com. */
-    private fun manufacturerIntent(): Intent? {
-        val component = when (Build.MANUFACTURER.lowercase()) {
-            "xiaomi", "redmi", "poco" -> ComponentName(
-                "com.miui.securitycenter",
-                "com.miui.permcenter.autostart.AutoStartManagementActivity",
+    private fun manufacturerScreens(): List<Intent> {
+        val huawei = ComponentName(
+            "com.huawei.systemmanager",
+            "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+        )
+        val components = when (Build.MANUFACTURER.lowercase()) {
+            "xiaomi", "redmi", "poco" -> listOf(
+                ComponentName(
+                    "com.miui.securitycenter",
+                    "com.miui.permcenter.autostart.AutoStartManagementActivity",
+                ),
             )
-            "huawei", "honor" -> ComponentName(
-                "com.huawei.systemmanager",
-                "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            "huawei" -> listOf(huawei)
+            // Phones from before Honor left Huawei still have the old one.
+            "honor" -> listOf(
+                ComponentName(
+                    "com.hihonor.systemmanager",
+                    "com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+                ),
+                huawei,
             )
-            "oppo", "realme" -> ComponentName(
-                "com.coloros.safecenter",
-                "com.coloros.safecenter.startupapp.StartupAppListActivity",
+            "oppo", "realme" -> listOf(
+                ComponentName(
+                    "com.coloros.safecenter",
+                    "com.coloros.safecenter.startupapp.StartupAppListActivity",
+                ),
             )
-            "vivo" -> ComponentName(
-                "com.vivo.permissionmanager",
-                "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",
+            "vivo" -> listOf(
+                ComponentName(
+                    "com.vivo.permissionmanager",
+                    "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",
+                ),
             )
-            "samsung" -> ComponentName(
-                "com.samsung.android.lool",
-                "com.samsung.android.sm.battery.ui.BatteryActivity",
+            "samsung" -> listOf(
+                ComponentName(
+                    "com.samsung.android.lool",
+                    "com.samsung.android.sm.battery.ui.BatteryActivity",
+                ),
             )
-            else -> return null
+            else -> emptyList()
         }
-        return Intent().setComponent(component)
+        return components.map { Intent().setComponent(it) }
     }
 
     override fun previewSound(soundId: String, customSoundPath: String?, volume: Long) {
         stopPreview()
-        val player = MediaPlayer()
-        try {
-            player.setAudioAttributes(
-                AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build(),
-            )
-            player.setDataSource(context, Sounds.uri(context, soundId, customSoundPath))
-            player.setOnCompletionListener { stopPreview() }
-            player.prepare()
-            player.setVolume(volume / 100f, volume / 100f)
-            player.start()
-            preview = player
-        } catch (_: IOException) {
-            player.release()
+        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+        preview = Sounds.player(context, soundId, customSoundPath, attributes)?.apply {
+            setOnCompletionListener { stopPreview() }
+            setVolume(volume / 100f, volume / 100f)
+            start()
         }
     }
 

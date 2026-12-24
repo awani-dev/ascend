@@ -16,6 +16,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import io.flutter.FlutterInjector
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.view.FlutterCallbackInformation
 import java.util.concurrent.TimeUnit
 
@@ -46,7 +47,7 @@ class ReplanWorker(context: Context, parameters: WorkerParameters) :
                 }
                 FlutterCallbackInformation.lookupCallbackInformation(handle)
             } ?: return complete(Result.success()) // The app has never been opened.
-        active = this
+        running += this
         main.postDelayed({ complete(Result.retry()) }, TIMEOUT_MS)
         engine = FlutterEngine(applicationContext).also {
             it.dartExecutor.executeDartCallback(
@@ -61,7 +62,7 @@ class ReplanWorker(context: Context, parameters: WorkerParameters) :
 
     private fun complete(result: Result) {
         main.removeCallbacksAndMessages(null)
-        if (active === this) active = null
+        running -= this
         completer?.set(result)
         completer = null
         // Let the reply to Dart go out before the engine is destroyed.
@@ -75,10 +76,13 @@ class ReplanWorker(context: Context, parameters: WorkerParameters) :
 
     companion object {
         private const val TIMEOUT_MS = 60_000L
-        private var active: ReplanWorker? = null
+        /** The periodic one and the one after a restart may overlap. */
+        private val running = mutableSetOf<ReplanWorker>()
 
-        fun finished(success: Boolean) {
-            active?.complete(if (success) Result.success() else Result.retry())
+        /** Ends the worker whose engine talks through [messenger]. */
+        fun finished(messenger: BinaryMessenger, success: Boolean) {
+            running.firstOrNull { it.engine?.dartExecutor === messenger }
+                ?.complete(if (success) Result.success() else Result.retry())
         }
 
         fun schedulePeriodic(context: Context) {

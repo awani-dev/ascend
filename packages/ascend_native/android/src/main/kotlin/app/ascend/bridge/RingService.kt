@@ -39,6 +39,32 @@ object Sounds {
     /** The user's own file when it still exists, otherwise a bundled tone. */
     fun uri(context: Context, soundId: String, path: String?): Uri =
         path?.let(::File)?.takeIf(File::exists)?.let(Uri::fromFile) ?: bundledUri(context, soundId)
+
+    /**
+     * Ready to start, with the bundled tone when the user's own file cannot be
+     * played. Null when neither can.
+     */
+    fun player(
+        context: Context,
+        soundId: String,
+        path: String?,
+        attributes: AudioAttributes,
+    ): MediaPlayer? =
+        listOf(uri(context, soundId, path), bundledUri(context, soundId)).distinct()
+            .firstNotNullOfOrNull { candidate ->
+                val player = MediaPlayer()
+                try {
+                    player.setAudioAttributes(attributes)
+                    player.setDataSource(context, candidate)
+                    player.prepare()
+                    player
+                } catch (_: IOException) {
+                    player.also(MediaPlayer::release).let { null }
+                } catch (_: RuntimeException) {
+                    // Damaged files end in several of these.
+                    player.also(MediaPlayer::release).let { null }
+                }
+            }
 }
 
 /**
@@ -77,8 +103,8 @@ class RingService : Service() {
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ascend:ring")
             .apply { acquire(RING_LIMIT_MS + 5_000) }
         play(
-            Sounds.uri(this, alarm.soundId, alarm.customSoundPath),
-            Sounds.bundledUri(this, alarm.soundId),
+            alarm.soundId,
+            alarm.customSoundPath,
             AudioAttributes.USAGE_ALARM,
             loop = true,
         )
@@ -97,8 +123,8 @@ class RingService : Service() {
         foreground(Notifications(this).adhan(reminder))
         val soundId = if (reminder.delivery == NativeDelivery.ADHAN) "adhan" else reminder.soundId
         play(
-            Sounds.uri(this, soundId, reminder.customSoundPath),
-            Sounds.bundledUri(this, soundId),
+            soundId,
+            reminder.customSoundPath,
             AudioAttributes.USAGE_NOTIFICATION_RINGTONE,
             loop = false,
         )
@@ -119,29 +145,16 @@ class RingService : Service() {
         }
     }
 
-    private fun play(uri: Uri, fallback: Uri, usage: Int, loop: Boolean) {
+    private fun play(soundId: String, path: String?, usage: Int, loop: Boolean) {
         val attributes = AudioAttributes.Builder()
             .setUsage(usage)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
         requestFocus(attributes)
-        player = listOf(uri, fallback).firstNotNullOfOrNull { candidate ->
-            val attempt = MediaPlayer()
-            try {
-                attempt.setAudioAttributes(attributes)
-                attempt.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
-                attempt.setDataSource(this, candidate)
-                attempt.isLooping = loop
-                attempt.prepare()
-                attempt.start()
-                attempt
-            } catch (_: IOException) {
-                attempt.release()
-                null
-            } catch (_: IllegalStateException) {
-                attempt.release()
-                null
-            }
+        player = Sounds.player(this, soundId, path, attributes)?.apply {
+            setWakeMode(this@RingService, PowerManager.PARTIAL_WAKE_LOCK)
+            isLooping = loop
+            start()
         }
     }
 
