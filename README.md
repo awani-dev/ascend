@@ -162,6 +162,9 @@ On both platforms:
 - [ ] Turn on airplane mode before the first launch. Everything works, using a city from the list.
 - [ ] Set an alarm for a few minutes ahead and lock the phone. It rings and shows its screen.
 - [ ] Close the app from recents and restart the phone. Without opening the app, reminders and alarms still arrive on time.
+- [ ] Android: set an alarm for a few minutes ahead, restart the phone and do not unlock it. The alarm rings and can be stopped.
+- [ ] Android: set one alarm, switch the phone off before it and on again more than ten minutes after it. A notification names the missed alarm. Within ten minutes it rings instead.
+- [ ] Refuse the location permission and open the app a few times. It does not ask again.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
 - [ ] Turn on **Ask on the home screen** in the fasting settings and answer yes on home. It counts down to Maghrib, then shows the fast as completed. It asks again the next day.
