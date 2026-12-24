@@ -279,14 +279,34 @@ class _CounterPage extends ConsumerWidget {
 
 /// The number between undo and start again, over a line for the round and the
 /// day's total.
-class _Dock extends ConsumerWidget {
+class _Dock extends ConsumerStatefulWidget {
   const new({required this.item, required this.counts});
 
   final Tasbeeh item;
   final TasbeehCounts counts;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Dock> createState() => _DockState();
+}
+
+class _DockState extends ConsumerState<_Dock> {
+  /// The count before starting again. Undo brings it back until something new
+  /// is counted. A message would cover the button to count with.
+  int? _cleared;
+
+  @override
+  void didUpdateWidget(_Dock old) {
+    super.didUpdateWidget(old);
+    if (widget.item != old.item ||
+        widget.counts.day != old.counts.day ||
+        widget.counts.of(widget.item) > 0) {
+      _cleared = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final _Dock(:item, :counts) = widget;
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
@@ -304,8 +324,12 @@ class _Dock extends ConsumerWidget {
             Row(
               children: [
                 IconButton(
-                  tooltip: l10n.undoCount,
-                  onPressed: count == 0 ? null : () => controller.undo(item),
+                  tooltip: _cleared == null ? l10n.undoCount : l10n.undo,
+                  onPressed: switch (_cleared) {
+                    final cleared? => () => controller.restore(item, cleared),
+                    null when count == 0 => null,
+                    null => () => controller.undo(item),
+                  },
                   icon: const Icon(Icons.undo_outlined),
                 ),
                 Expanded(
@@ -321,7 +345,12 @@ class _Dock extends ConsumerWidget {
                 ),
                 IconButton(
                   tooltip: l10n.startAgain,
-                  onPressed: count == 0 ? null : () => controller.reset(item),
+                  onPressed: count == 0
+                      ? null
+                      : () {
+                          setState(() => _cleared = count);
+                          controller.reset(item);
+                        },
                   icon: const Icon(Icons.restart_alt_outlined),
                 ),
               ],

@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -267,6 +268,15 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   }
 
   Future<void> _startAgain(String session) async {
+    final counts = ref.read(athkarProgressProvider(session)).value ?? const {};
+    if (counts.values.any((count) => count > 0)) {
+      final confirmed = await confirm(
+        context,
+        action: context.l10n.startAgain,
+        text: context.l10n.startAgainHint,
+      );
+      if (!confirmed || !mounted) return;
+    }
     ref.read(hapticsProvider).play(HapticCue.change);
     await ref.read(athkarProgressProvider(session).notifier).reset();
     if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);

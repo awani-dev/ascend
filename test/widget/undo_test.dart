@@ -1,6 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:ascend/app.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -137,5 +143,107 @@ void main() {
     // In the message, and on the page as long as it lasts.
     expect(find.textContaining('Notifications are off'), findsNWidgets(2));
     await tester.stop();
+  });
+
+  testWidgets('a cleared count comes back until counting goes on', (
+    tester,
+  ) async {
+    await tester.open(TestApp(now: now), '/tasbeeh/subhanAllah');
+    final count = find.byKey(const ValueKey('tasbeeh-tap'));
+    // Scrolling to a button would turn the page.
+    Future<void> press(Finder target) async {
+      await tester.tap(target);
+      await tester.settle();
+    }
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(count);
+      await tester.settle(1);
+    }
+    expect(find.text('Today: 3'), findsOneWidget);
+    await press(find.byTooltip('Start again').hitTestable());
+    expect(find.text('Today: 0'), findsOneWidget);
+    await press(find.byTooltip('Undo').hitTestable());
+    expect(find.text('Today: 3'), findsOneWidget);
+
+    await press(find.byTooltip('Start again').hitTestable());
+    await press(count);
+    expect(find.byTooltip('Undo').hitTestable(), findsNothing);
+    await press(find.byTooltip('Undo one').hitTestable());
+    expect(find.text('Today: 0'), findsOneWidget);
+    expect(find.byTooltip('Undo').hitTestable(), findsNothing);
+    await tester.stop();
+  });
+
+  testWidgets('single fasting days cleared at once come back', (tester) async {
+    final days = {
+      for (final day in [20, 21]) CivilDate(2026, 5, day): true,
+    };
+    final app = TestApp(
+      now: now,
+      settings: AppSettings(
+        onboarded: true,
+        place: algiers,
+        fasting: FastingSettings(plan: FastingPlan(changes: days)),
+      ),
+    );
+    Map<CivilDate, bool> changes() => app.store.value.fasting.plan.changes;
+    await tester.open(app, '/fasting');
+    final page = find.byType(Scrollable).hitTestable().first;
+    final clear = find.text('Undo changes to single days');
+    for (var i = 0; i < 20 && !tester.any(clear); i++) {
+      await tester.drag(page, const Offset(0, -400));
+      await tester.settle(2);
+    }
+    await tester.tapOn(clear);
+    expect(changes(), isEmpty);
+    await tester.tapOn(find.text('Undo'));
+    expect(changes(), days);
+    await tester.stop();
+  });
+
+  testWidgets('another day on home shows the way back', (tester) async {
+    await tester.open(TestApp(now: now));
+    final back = find.byIcon(Icons.today_outlined);
+    expect(back, findsNothing);
+    await tester.tapOn(find.byTooltip('Next day'));
+    await tester.tapOn(find.byTooltip('Next day'));
+    expect(back, findsOneWidget);
+    await tester.tapOn(back);
+    expect(back, findsNothing);
+    expect(find.byTooltip('Asr · Sound · Today'), findsOneWidget);
+    await tester.stop();
+  });
+
+  testWidgets('accents are read out by name', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await tester.open(TestApp(now: now), '/section/appearance');
+    for (final name in ['Green', 'Blue', 'Olive', 'Monochrome']) {
+      expect(find.bySemanticsLabel(name), findsOneWidget);
+    }
+    semantics.dispose();
+    await tester.stop();
+  });
+
+  testWidgets('wallpaper colours are offered only where there are any', (
+    tester,
+  ) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    addTearDown(
+      () =>
+          messenger.setMockMethodCallHandler(DynamicColorPlugin.channel, null),
+    );
+    for (final palette in [null, Int32List(65)]) {
+      messenger.setMockMethodCallHandler(
+        DynamicColorPlugin.channel,
+        (_) async => palette,
+      );
+      await tester.open(TestApp(now: now), '/section/appearance');
+      expect(
+        find.text('Wallpaper colors'),
+        palette == null ? findsNothing : findsOneWidget,
+      );
+      await tester.stop();
+    }
   });
 }

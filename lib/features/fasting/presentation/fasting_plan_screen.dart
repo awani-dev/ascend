@@ -240,8 +240,7 @@ class FastingPlanScreen extends ConsumerWidget {
                           : Align(
                               alignment: AlignmentDirectional.centerStart,
                               child: TextButton.icon(
-                                onPressed: () =>
-                                    edit((plan) => plan.copyWith(changes: {})),
+                                onPressed: () => _clearDays(context, ref),
                                 icon: const Icon(Icons.undo_outlined),
                                 label: Text(l10n.fastUndoDays),
                               ),
@@ -257,6 +256,35 @@ class FastingPlanScreen extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Clears all single days at once, which can be a year of them.
+void _clearDays(BuildContext context, WidgetRef ref) {
+  final l10n = context.l10n;
+  final notifier = ref.read(settingsProvider.notifier);
+  final days = ref.read(settingsProvider).fasting.plan.changes;
+  void change(FastingPlan Function(FastingPlan plan) edit) => unawaited(
+    notifier.change(
+      (s) =>
+          s.copyWith(fasting: s.fasting.copyWith(plan: edit(s.fasting.plan))),
+    ),
+  );
+  change((plan) => plan.copyWith(changes: {}));
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(l10n.fastDaysUndone),
+        persist: false,
+        action: SnackBarAction(
+          label: l10n.undo,
+          onPressed: () => change(
+            // Days chosen since then stay.
+            (plan) => plan.copyWith(changes: {...days, ...plan.changes}),
+          ),
+        ),
+      ),
+    );
 }
 
 /// Rebuilds with one piece of the plan, and leaves the rest of the page alone.

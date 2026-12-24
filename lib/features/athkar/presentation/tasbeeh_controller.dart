@@ -61,9 +61,12 @@ final class TasbeehController extends AsyncNotifier<TasbeehCounts> {
     _change((counts) => counts.withCount(item, counts.of(item) - 1));
   }
 
-  void reset(Tasbeeh item) {
+  void reset(Tasbeeh item) => restore(item, 0);
+
+  /// Puts back a count that was cleared.
+  void restore(Tasbeeh item, int count) {
     _haptics.play(HapticCue.change);
-    _change((counts) => counts.withCount(item, 0));
+    _change((counts) => counts.withCount(item, count));
   }
 
   /// Switches to [item], which is then the one to go on with.

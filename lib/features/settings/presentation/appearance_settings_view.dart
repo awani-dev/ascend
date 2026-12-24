@@ -8,22 +8,34 @@ import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Whether the phone offers the colours of its wallpaper.
+final _hasWallpaperColorsProvider = FutureProvider<bool>((ref) async {
+  try {
+    return await DynamicColorPlugin.getCorePalette() != null;
+  } on Exception {
+    return false;
+  }
+});
 
 class AppearanceSettingsView extends ConsumerWidget {
   const new({super.key});
 
-  static const List<int> _seeds = [
-    AppearanceSettings.defaultSeed,
-    0xFF1F5FA8,
-    0xFF7A4B9E,
-    0xFFA63D57,
-    0xFFB3681E,
-    0xFF5B6B2F,
-    0xFF5C6470,
-    AppearanceSettings.monochromeSeed,
-  ];
+  /// The accents, with the name that a screen reader says.
+  static Map<int, String> _seeds(AppLocalizations l10n) => {
+    AppearanceSettings.defaultSeed: l10n.colorGreen,
+    0xFF1F5FA8: l10n.colorBlue,
+    0xFF7A4B9E: l10n.colorPurple,
+    0xFFA63D57: l10n.colorRed,
+    0xFFB3681E: l10n.colorOrange,
+    0xFF5B6B2F: l10n.colorOlive,
+    0xFF5C6470: l10n.colorGray,
+    AppearanceSettings.monochromeSeed: l10n.monochrome,
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,6 +44,10 @@ class AppearanceSettingsView extends ConsumerWidget {
     final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
     void set(AppearanceSettings value) =>
         ref.change((s) => s.copyWith(appearance: value));
+    final hasWallpaperColors =
+        ref.watch(_hasWallpaperColorsProvider).value ?? false;
+    // Without those colours, the accent shows even while they are on.
+    final showsAccent = !(appearance.dynamicColor && hasWallpaperColors);
     return SettingsColumn(
       children: [
         ChoiceTile<AppThemeMode>(
@@ -50,35 +66,31 @@ class AppearanceSettingsView extends ConsumerWidget {
           value: appearance.pureBlack,
           onChanged: (v) => set(appearance.copyWith(pureBlack: v)),
         ),
-        SettingSwitch(
-          title: l10n.dynamicColor,
-          subtitle: l10n.dynamicColorHint,
-          value: appearance.dynamicColor,
-          onChanged: (v) => set(appearance.copyWith(dynamicColor: v)),
-        ),
+        if (hasWallpaperColors)
+          SettingSwitch(
+            title: l10n.dynamicColor,
+            subtitle: l10n.dynamicColorHint,
+            value: appearance.dynamicColor,
+            onChanged: (v) => set(appearance.copyWith(dynamicColor: v)),
+          ),
         SettingsHeading(l10n.accentColor),
         const SizedBox(height: 8),
         Wrap(
           spacing: 12,
           runSpacing: 12,
           children: [
-            for (final (index, seed) in _seeds.indexed)
+            for (final MapEntry(key: seed, value: name) in _seeds(l10n).entries)
               Semantics(
                 button: true,
-                selected:
-                    !appearance.dynamicColor && appearance.seedColor == seed,
-                label: seed == AppearanceSettings.monochromeSeed
-                    ? l10n.monochrome
-                    : '${l10n.accentColor} ${index + 1}',
+                selected: showsAccent && appearance.seedColor == seed,
+                label: name,
                 child: InkResponse(
                   onTap: () => set(
                     appearance.copyWith(seedColor: seed, dynamicColor: false),
                   ),
                   child: _AccentDot(
                     seed: seed,
-                    isChosen:
-                        !appearance.dynamicColor &&
-                        appearance.seedColor == seed,
+                    isChosen: showsAccent && appearance.seedColor == seed,
                   ),
                 ),
               ),

@@ -521,6 +521,10 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('Start again'));
       await settle(tester);
+      // Counted ones are asked about first.
+      expect(shown(), startsWith('2 / '));
+      await tester.tap(find.widgetWithText(FilledButton, 'Start again'));
+      await settle(tester);
       expect(shown(), startsWith('1 / '));
       await stop(tester);
     });

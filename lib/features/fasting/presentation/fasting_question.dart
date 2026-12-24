@@ -178,14 +178,18 @@ class _ChangeButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
     hint: context.l10n.changeAnswer,
-    child: TextButton(
+    child: TextButton.icon(
+      // Without a sign, it looks like the plain words beside other times.
+      icon: const Icon(Icons.edit_outlined, size: 16),
+      iconAlignment: IconAlignment.end,
       style: TextButton.styleFrom(
         foregroundColor: color,
+        iconColor: color,
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
       onPressed: ref.read(_changingAnswerProvider.notifier).start,
-      child: Text(text, semanticsLabel: spoken),
+      label: Text(text, semanticsLabel: spoken),
     ),
   );
 }

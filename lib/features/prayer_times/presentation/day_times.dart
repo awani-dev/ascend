@@ -53,6 +53,7 @@ class _DayTimesState extends ConsumerState<DayTimes> {
       children: [
         _DayHeader(
           date: date,
+          own: own,
           onShow: (chosen) => setState(() {
             _forward = chosen.compareTo(date) > 0;
             _chosen = chosen == own ? null : chosen;
@@ -113,12 +114,20 @@ class _DayTimesState extends ConsumerState<DayTimes> {
 
 /// The day on show, with a step to the one before and after.
 class _DayHeader extends ConsumerWidget {
-  const new({required this.date, required this.onShow, required this.onReturn});
+  const new({
+    required this.date,
+    required this.own,
+    required this.onShow,
+    required this.onReturn,
+  });
 
   final CivilDate date;
+
+  /// The day of the next prayer, which is today or tomorrow.
+  final CivilDate own;
   final ValueChanged<CivilDate> onShow;
 
-  /// Goes back to the day of the next prayer. Null while that is on show.
+  /// Goes back to [own]. Null while that is on show.
   final VoidCallback? onReturn;
 
   @override
@@ -126,9 +135,11 @@ class _DayHeader extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final hijri = ref.watch(hijriOfDayProvider(date));
-    final daysAway = date.differenceInDays(ref.watch(todayProvider));
+    final today = ref.watch(todayProvider);
+    final daysAway = date.differenceInDays(today);
     final isNear = daysAway == 0 || daysAway == 1;
     final text = Theme.of(context).textTheme;
+    final accent = Theme.of(context).colorScheme.primary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
@@ -160,6 +171,23 @@ class _DayHeader extends ConsumerWidget {
                       style: text.bodySmall,
                       textAlign: TextAlign.center,
                     ),
+                    if (onReturn != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 6,
+                          children: [
+                            Icon(Icons.today_outlined, size: 18, color: accent),
+                            Flexible(
+                              child: Text(
+                                l10n.inDays(own.differenceInDays(today)),
+                                style: text.labelLarge?.copyWith(color: accent),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),
