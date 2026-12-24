@@ -1,7 +1,8 @@
-# Ascend: proposed wording
+# Ascend: wording
 
-Phase 6 of the production-quality work, for your approval. **No text in the app
-has been changed yet.** Every control was checked against the code that it runs.
+Phase 6 of the production-quality work. **Approved and built on 24 December
+2026,** with changes A to F of section 15. "Now" is the text from before. Every
+control was checked against the code that it runs.
 
 How to read the tables:
 
@@ -197,9 +198,10 @@ change what the app does, so each needs your yes.
 ## 16. Translations
 
 The approved texts go into all 13 languages. I write the translations, so the 12
-besides English **need a check by native speakers**. I will list
+besides English **need a check by native speakers**. `TRANSLATIONS.md` lists
 the changed texts per language for them.
 
-After that I check in each language that nothing is cut off with large text, that
-screen readers read each line with its control, and that Arabic and Urdu run from
-right to left.
+A test opens every page in each language with larger text and fails if anything
+is cut off. That screen readers get a line together with its control is tested in
+English, on one control of each kind. TalkBack and VoiceOver themselves have not
+been tried.

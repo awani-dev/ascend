@@ -382,6 +382,8 @@ check. Commits stay small and nothing is merged without your word.
 6. **Explanations and wording.** H5, M12, M16–M18. You get the table of current
    and proposed texts before anything is edited. New translations are marked for
    review by native speakers.
+   *Done on 24 December 2026, see `WORDING.md`, item 117 in `PLAN.md` and
+   `TRANSLATIONS.md`.*
 7. **Suggestions.** `SUGGESTIONS.md` with ideas only.
 
 ## 7. Decisions I need from you

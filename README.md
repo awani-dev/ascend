@@ -242,6 +242,9 @@ On both platforms:
 - [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.
 - [ ] Turn the phone on its side, and try a tablet. The navigation moves to the side and nothing is cut off.
 - [ ] Switch to each language you know. Reminders, the countdown and the widget follow.
+- [ ] Read the texts under the settings in your language. None is cut off, and each says what really happens. The list is in [TRANSLATIONS.md](TRANSLATIONS.md).
+- [ ] Add a recording of the adhan and choose Full adhan. It plays at prayer time, and the reminder before it has the chime.
+- [ ] iPhone: the alarm editor has a Snooze switch, and there is no quiet start.
 - [ ] Use TalkBack and VoiceOver on home, alarms and settings.
 - [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
 
@@ -252,7 +255,7 @@ On both platforms:
 - Hijri dates follow the Umm al-Qura calendar. Local moon sighting can differ by a day or two, so there is a manual offset. Dates outside 1318–1500 AH are not shown.
 - The Quran has no translation, and there is no page-by-page Mushaf view. No source was found that was both clearly licensed and accurate enough.
 - Athkar have an English translation only. In the other languages they show in Arabic and English, with the names of most chapters in English.
-- The ten languages added last were not reviewed by native speakers. See item 71 in [PLAN.md](PLAN.md).
+- The ten languages added last were not reviewed by native speakers. See item 71 in [PLAN.md](PLAN.md). Texts that are new since then need a review in all twelve translations. See [TRANSLATIONS.md](TRANSLATIONS.md).
 - The athkar were checked for authenticity, but not by a scholar. See item 32 in [PLAN.md](PLAN.md).
 - Some library athkar state how often to repeat them only in their text. Their counter is set to one.
 
@@ -260,4 +263,4 @@ On both platforms:
 
 The release APK for current phones (arm64) is about 31 MB, and 29 to 32 MB for the other processor types. About 6 MB of that is the Quran, city and athkar data before compression. A debug APK is much larger, about 190 MB.
 
-The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The Quran, cities and athkar are read from SQLite as needed, not loaded at startup. No profiling on a device has been done.
+The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The Quran, cities and athkar are read from SQLite as needed, not loaded at startup. What was measured on a phone is in item 115 in [PLAN.md](PLAN.md).

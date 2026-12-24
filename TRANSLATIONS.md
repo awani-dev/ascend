@@ -1,0 +1,1872 @@
+# Translations to review
+
+Every text that is new or changed since version `4caff13`,
+beside its English original. They were written without a native speaker, so each
+list **needs a check by someone who grew up with the language**.
+
+What to look for: does it sound natural, is it short enough, is the religious
+term the one that Muslims use in this language, and does a quoted name match the
+button it means? Words in {braces} are filled in by the app and must stay.
+
+To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
+run `flutter gen-l10n`.
+
+## Arabic (`ar`): 150 texts
+
+| Key | English | Arabic |
+|---|---|---|
+| update | Use this place | استخدام هذا المكان |
+| anchor | When | متى |
+| challenge | To stop the alarm | لإيقاف المنبّه |
+| choose | Use this sound | استخدام هذا الصوت |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | عندما تفتح Ascend في مكان آخر، يسألك أولًا. |
+| highLatitude | Fajr and Isha on short nights | الفجر والعشاء في الليالي القصيرة |
+| automatic | Automatic (recommended) | تلقائي (موصى به) |
+| middleOfNight | Up to the middle of the night | حتى منتصف الليل |
+| seventhOfNight | Within the first and last seventh of the night | ضمن السُّبع الأول والأخير من الليل |
+| twilightAngle | By the angle of the method | حسب زاوية الطريقة |
+| useSuggested | Use the usual method for my country | استخدام الطريقة المعتادة في بلدي |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | يعرض إقامة مسجدك تحت كل صلاة في الشاشة الرئيسية، محسوبةً من الأذان، من دون تذكير. |
+| pureBlack | Pure black | أسود خالص |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | للوضع الداكن. قد يوفّر البطارية على شاشات OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | يأخذ ألوان خلفية هاتفك بدل اللون الأساسي أدناه. |
+| allowReminders | Reminders | التذكيرات |
+| showPersistent | Show the next prayer | إظهار الصلاة التالية |
+| defaultForAll | All prayers | كل الصلوات |
+| usesDefault | Same as “All prayers” | مثل «كل الصلوات» |
+| useDefault | Use the settings of “All prayers” | استخدام إعدادات «كل الصلوات» |
+| delivery | How it alerts | طريقة التنبيه |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | اختر تسجيلك من خيار الصوت. وحتى ذلك الحين تُشغَّل نغمة قصيرة. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | تصل التذكيرات في هذه الساعات بلا صوت ولا اهتزاز، حتى الفجر إن وقع فيها. أما المنبّهات فترنّ. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | لا يُشغَّل تسجيلك، ويصل التذكير بلا صوت. |
+| alarmDefaultsHint | New alarms start with these. | تبدأ المنبّهات الجديدة بهذه الخيارات. |
+| volumeRamp | Start quietly | البدء بهدوء |
+| dailyResetHint | The counts of all athkar clear at Fajr. | يُصفَّر عدّ كل الأذكار عند الفجر. |
+| resumeReading | Continue reading on the Quran page | «تابع القراءة» في صفحة القرآن |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | يُحفظ موضعك في الحالتين، والزر موجود دائمًا في الشاشة الرئيسية. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | أم القرى (السعودية) |
+| tabular | Fixed pattern | نمط حسابي ثابت |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | استعمله إذا بدأ الشهر في يوم آخر في بلدك. ويتغيّر معه رمضان والأيام البيض والمنبّهات الهجرية. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | تؤخّر بعض الهواتف التذكيرات والمنبّهات لتوفير الطاقة. اسمح بكل ما يلي لتصل في وقتها. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | من دونها لا يمكن أن يظهر أي تذكير أو عدّ تنازلي أو شاشة منبّه. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | من دونها قد تتأخّر التذكيرات والمنبّهات. |
+| rescheduleNow | Set everything again | إعادة ضبط كل شيء |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | التذكيرات المضبوطة: {reminders}، والمنبّهات: {alarms} |
+| diagnostics | Coming up | القادم |
+| scheduledCount | {count} set on this phone | المضبوط على هذا الهاتف: {count} |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | يستطيع هاتفك أيضًا كتم كل نوع من الإشعارات أو إخفاءه. |
+| shownDetails | What the widgets show | ما تعرضه الأداتان |
+| showCountdown | Time left | الوقت المتبقي |
+| askOnHome | Ask if I am fasting | السؤال هل أنا صائم |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | في الأيام خارج خطتك تسألك الشاشة الرئيسية، وبعد الإجابة بنعم يبدأ العدّ إلى الإفطار. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | تصل في أيام خطتك، وتصل تذكيرات الإفطار أيضًا عندما تذكر في الشاشة الرئيسية أنك صائم. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | التذكيرات متوقفة في إعدادات الإشعارات، لذلك لن تصل هذه. |
+| nothingScheduled | Nothing is set. | لا يوجد شيء مضبوط. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | لا يمكن استعادة هذا الملف. اختر ملفًا أنشأته بخيار «نسخة احتياطية». وإن كان من إصدار أحدث من Ascend فحدّث التطبيق أولًا. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | يمسح خطة الصيام وتصحيحات الأوقات والتذكيرات وكل الإعدادات الأخرى. ويبقى الموقع واللغة والمنبّهات والعلامات. |
+| channelReminders | Reminders | التذكيرات |
+| adhanVolume | Volume of your own sounds | مستوى أصواتك الخاصة |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% تساوي مستوى صوت المنبّه في هاتفك. |
+| pageApp | Same as the app | مثل التطبيق |
+| highLatitudeHint | Another choice for short nights may help. | قد يفيد اختيار آخر لليالي القصيرة. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | تُحسب الآيات التي تقرؤها عبر «تابع القراءة»، كل آية مرة في اليوم. لا يرى هذا أحد غيرك. |
+| saveAthkar | Save these athkar | حفظ هذه الأذكار |
+| tryAgain | Try again | حاول مرة أخرى |
+| settingsLostTitle | Some settings were damaged | بعض الإعدادات تالفة |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | تعذرت قراءتها فعادت إلى قيمها الافتراضية. لم تتأثر المنبّهات والعلامات وتقدم القراءة. يرجى مراجعة مدينتك وتذكيراتك. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | بعض المنبّهات المحفوظة تالفة ولن ترن. احذفها واضبطها من جديد. |
+| deleteDamagedAlarms | Delete damaged alarms | حذف المنبّهات التالفة |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | تعذر تحميل المنبّهات. أغلق Ascend ثم افتحه من جديد. |
+| planFailed | Reminders and alarms could not be updated | تعذر تحديث التذكيرات والمنبّهات |
+| planFailedHint | Those already set still ring. Tap to try again. | ما ضُبط من قبل سيرن. اضغط للمحاولة مرة أخرى. |
+| errorLog | Share error log | مشاركة سجل الأخطاء |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | يساعد في معرفة سبب المشكلة. يبقى على هذا الهاتف حتى تشاركه. |
+| startFailed | Ascend could not start | تعذر تشغيل Ascend |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | لم يُحذف شيء. حاول مرة أخرى أو أعد تشغيل هاتفك. |
+| exportFailed | The backup could not be saved. | تعذر حفظ النسخة الاحتياطية. |
+| soundFailed | This file could not be added. Try another audio file. | تعذّرت إضافة هذا الملف. جرّب ملفًا صوتيًا آخر. |
+| deleteSound | Delete {name}? | حذف {name}؟ |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | التذكيرات والمنبّهات التي تستخدمه ستشغّل «{sound}» بدلًا منه. |
+| deleteLabel | Delete | حذف |
+| remindersAreOff | Reminders are off | التذكيرات متوقفة |
+| turnOn | Turn on | تشغيل |
+| bellOneDay | For this day only. After it, your settings apply again. | لهذا اليوم فقط، ثم تعود إعداداتك. |
+| restore | Restore | استعادة |
+| backupFrom | This backup is from {date}. | هذه النسخة من {date}. |
+| undoForDays | You can undo this here for 7 days. | يمكنك التراجع من هنا خلال 7 أيام. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | تعود خطة الصيام وتعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك وعلاماتك وتقدّمك في القراءة وعدّاداتك. |
+| undoReplace | Undo restore or reset | التراجع عن الاستعادة أو إعادة الضبط |
+| backFrom | Everything goes back to how it was on {date}. | يعود كل شيء كما كان في {date}. |
+| undone | Everything is back as it was | عاد كل شيء كما كان |
+| backupPrivate | Anyone who has the file can read it, including your location. | كل من لديه الملف يستطيع قراءته، بما فيه موقعك. |
+| notSaved | Your changes were not saved | لم تُحفظ تغييراتك |
+| keepEditing | Keep editing | متابعة التعديل |
+| notLoaded | This could not be loaded. | تعذّر تحميل هذا. |
+| timeZoneUnknown | Choose a time zone from the list. | اختر منطقة زمنية من القائمة. |
+| startAgainHint | All counts of these athkar are cleared. | تُصفَّر كل عدّادات هذه الأذكار. |
+| wrongAnswer | Not right. Try again. | غير صحيح. حاول مرة أخرى. |
+| colorGreen | Green | أخضر |
+| colorBlue | Blue | أزرق |
+| colorPurple | Purple | بنفسجي |
+| colorRed | Red | أحمر |
+| colorOrange | Orange | برتقالي |
+| colorOlive | Olive | زيتوني |
+| colorGray | Gray | رمادي |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث. |
+| fastDaysUndone | Changes to single days were removed | أُزيلت تغييرات الأيام المفردة |
+| settingsReset | Settings are back to their defaults | عادت الإعدادات إلى الأصل |
+| remindersOnHint | For prayers, athkar, fasting and other times. | للصلوات والأذكار والصيام والأوقات الأخرى. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | لا يصل أي تذكير. أما المنبّهات فترنّ، ويبقى العدّ التنازلي. |
+| offsetBefore | {offset} before | قبلها بـ {offset} |
+| offsetAfter | {offset} after | بعدها بـ {offset} |
+| silentHint | Arrives without sound or vibration. | يصل بلا صوت ولا اهتزاز. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | يبقى بلا صوت عندما يكون هاتفك في الوضع الصامت أو وضع عدم الإزعاج. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | يشغّل تسجيلك كاملًا عند وقت الصلاة، ويمكنك إيقافه من الإشعار. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | لسماع الأذان، أضف تسجيلك من خيار الصوت. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | للأذان والأصوات الأخرى التي أضفتها. و100% تساوي مستوى رنين هاتفك. |
+| timeLeftHint | When off, only the time of the prayer shows. | عند الإيقاف، يظهر وقت الصلاة فقط. |
+| expandHint | Swipe down on the notification to see them. | اسحب الإشعار إلى الأسفل لرؤيتها. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | التذكيرات المسبقة تختفي أيضًا عندما يحين وقتها. |
+| changeTo | Change to {mode} | التغيير إلى: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | تؤثر غالبًا في الفجر والعشاء. اختر ما يعتمده مسجدك. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | تختلف المذاهب في بداية وقت العصر، وهو عند الحنفية متأخر. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | يهمّ البلدان البعيدة عن خط الاستواء، حيث قد لا يحلّ الظلام التام صيفًا. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | لمسجد يتقدّم أو يتأخّر دائمًا بضع دقائق. وتتغيّر معها التذكيرات والمنبّهات. |
+| gpsHint | Your position stays on this phone. | يبقى موقعك على هذا الهاتف. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | عندما تفتح Ascend في مكان آخر، تتغيّر المواقيت تلقائيًا. |
+| travelNeedsGps | Works after you tap Use my location. | يعمل بعد أن تضغط «استخدام موقعي». |
+| zoneOf | {city} time | توقيت {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | للأماكن غير الموجودة في القائمة. الجنوب والغرب بالسالب. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | أما مستوى الصوت والبداية الهادئة فينطبقان على كل المنبّهات. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | يعلو صوت المنبّه خلال هذه المدة بدل أن يبدأ بأعلى مستوى. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | أصعب وأنت نصف نائم. أما الغفوة فلا تتطلب ذلك. |
+| anchorHint | Moves with this time from day to day. | يتغيّر مع هذا الوقت من يوم إلى آخر. |
+| labelHint | Shown while it rings. | يظهر أثناء الرنين. |
+| noSnoozeHint | The alarm has no snooze button. | لا يحتوي المنبّه على زر غفوة. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | المنبّه الذي لا يوقفه أحد خلال 10 دقائق يدخل في الغفوة تلقائيًا إلى أن تنفد هذه المرات. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | يتبع إعدادات التقويم الهجري لديك. |
+| widgetLook | Appearance of both widgets | مظهر الأداتين |
+| opacityHint | At {percent} your wallpaper shows through. | عند {percent} تظهر خلفية هاتفك من ورائها. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | تعرض الشاشة الرئيسية أذكار الصباح من الفجر حتى ذلك الوقت. |
+| eveningHint | Home offers the evening athkar between these times. | تعرض الشاشة الرئيسية أذكار المساء بين هذين الوقتين. |
+| arrivesAfter | Arrives after {prayer}. | يصل بعد {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | والضغط عليه يفتح الأذكار. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | الصوت والاهتزاز هما المختاران في «كل الصلوات» ضمن إعدادات الإشعارات. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | يبقى العدّ حتى تختار «البدء من جديد». أما عدّاد الذكر فيُصفَّر عند الفجر. |
+| counterSettings | Counter settings | إعدادات العدّاد |
+| keepAwakeHint | Uses more battery. | يستهلك مزيدًا من البطارية. |
+| goToPageOrJuz | Go to a page or juz | الانتقال إلى صفحة أو جزء |
+| languageHint | For the app, notifications and widgets. | للتطبيق والإشعارات والأدوات. |
+| showsTime | Shows {time}. | يعرض {time}. |
+| firstWeekdayHint | For calendars and lists of days. | للتقويمات وقوائم الأيام. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | لأشرطة التقدّم وحلقاته في الأذكار والقرآن. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | كلما زادت النسبة زادت السرعة. لا تظهر الحركة إذا كان هاتفك يقلّل الحركة. |
+| calendarSystemHint | They can differ by a day or two. | قد يختلفان بيوم أو يومين. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | جرّب هذا إذا لم يصل شيء ما. تبقى إعداداتك كما هي. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | لم يتغيّر شيء لتعذّر حفظ نسخة للرجوع. أفرغ بعض مساحة التخزين وحاول مجددًا. |
+| undoFailed | This could not be undone. | تعذّر التراجع عن هذا. |
+
+## French (`fr`): 150 texts
+
+| Key | English | French |
+|---|---|---|
+| update | Use this place | Utiliser ce lieu |
+| anchor | When | Quand |
+| challenge | To stop the alarm | Pour arrêter l’alarme |
+| choose | Use this sound | Utiliser ce son |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Quand vous ouvrez Ascend ailleurs, il demande d’abord. |
+| highLatitude | Fajr and Isha on short nights | Fajr et Isha lors des nuits courtes |
+| automatic | Automatic (recommended) | Automatique (recommandé) |
+| middleOfNight | Up to the middle of the night | Jusqu’au milieu de la nuit |
+| seventhOfNight | Within the first and last seventh of the night | Dans le premier et le dernier septième de la nuit |
+| twilightAngle | By the angle of the method | Selon l’angle de la méthode |
+| useSuggested | Use the usual method for my country | Utiliser la méthode habituelle de mon pays |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Affiche l’iqama de votre mosquée sous chaque prière sur l’accueil, comptée depuis l’adhan. Sans rappel. |
+| pureBlack | Pure black | Noir pur |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Pour le mode sombre. Peut économiser la batterie sur les écrans OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Prend les couleurs de votre fond d’écran au lieu de la couleur d’accent ci-dessous. |
+| allowReminders | Reminders | Rappels |
+| showPersistent | Show the next prayer | Afficher la prochaine prière |
+| defaultForAll | All prayers | Toutes les prières |
+| usesDefault | Same as “All prayers” | Comme « Toutes les prières » |
+| useDefault | Use the settings of “All prayers” | Utiliser les réglages de « Toutes les prières » |
+| delivery | How it alerts | Façon d’alerter |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Choisissez votre enregistrement dans Son. D’ici là, un son court est joué. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Pendant ces heures, les rappels arrivent sans son ni vibration, y compris Fajr s’il tombe dedans. Les alarmes sonnent toujours. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Votre enregistrement n’est pas joué. Le rappel arrive sans son. |
+| alarmDefaultsHint | New alarms start with these. | Les nouvelles alarmes commencent avec ces réglages. |
+| volumeRamp | Start quietly | Commencer doucement |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Les compteurs de tous les athkar repartent à zéro à Fajr. |
+| resumeReading | Continue reading on the Quran page | « Continuer la lecture » sur la page du Coran |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Votre place est gardée dans tous les cas. L’accueil a toujours le bouton. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arabie saoudite) |
+| tabular | Fixed pattern | Schéma fixe |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Utile si le mois a commencé un autre jour chez vous. Le Ramadan, les Jours blancs et les alarmes hégiriennes suivent. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Certains téléphones retiennent les rappels et les alarmes pour économiser l’énergie. Autorisez tout ici pour qu’ils arrivent à l’heure. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Sans cela, aucun rappel, compte à rebours ni écran d’alarme ne peut apparaître. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Sans cela, les rappels et les alarmes peuvent arriver en retard. |
+| rescheduleNow | Set everything again | Tout remettre en place |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | Rappels en place : {reminders}, alarmes : {alarms} |
+| diagnostics | Coming up | À venir |
+| scheduledCount | {count} set on this phone | {count} sur ce téléphone |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Votre téléphone peut aussi couper le son de chaque type de notification ou le masquer. |
+| shownDetails | What the widgets show | Ce que les widgets affichent |
+| showCountdown | Time left | Temps restant |
+| askOnHome | Ask if I am fasting | Demander si je jeûne |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Les jours hors de votre plan, l’accueil vous le demande. Après un oui, il décompte jusqu’à l’iftar. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Ils arrivent les jours de votre plan. Ceux de l’iftar arrivent aussi quand vous indiquez sur l’accueil que vous jeûnez. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Les rappels sont désactivés dans les réglages de notification. Ceux-ci n’arriveront donc pas. |
+| nothingScheduled | Nothing is set. | Rien n’est en place. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Ce fichier ne peut pas être restauré. Choisissez-en un créé avec « Sauvegarder ». S’il vient d’un Ascend plus récent, mettez d’abord à jour. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Efface votre plan de jeûne, les corrections d’horaires, les rappels et tous les autres réglages. Lieu, langue, alarmes et signets restent. |
+| channelReminders | Reminders | Rappels |
+| adhanVolume | Volume of your own sounds | Volume de vos propres sons |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % correspond au volume des alarmes du téléphone. |
+| pageApp | Same as the app | Comme l’application |
+| highLatitudeHint | Another choice for short nights may help. | Un autre choix pour les nuits courtes peut aider. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Les versets lus avec « Continuer la lecture » comptent, chacun une fois par jour. Vous seul voyez cela. |
+| saveAthkar | Save these athkar | Enregistrer ces athkar |
+| tryAgain | Try again | Réessayer |
+| settingsLostTitle | Some settings were damaged | Certains réglages étaient endommagés |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Ils n’ont pas pu être lus et sont revenus à leurs valeurs par défaut. Vos alarmes, vos signets et votre lecture n’ont pas été touchés. Vérifiez votre ville et vos rappels. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Certaines alarmes enregistrées sont endommagées et ne sonneront pas. Supprimez-les et réglez-les à nouveau. |
+| deleteDamagedAlarms | Delete damaged alarms | Supprimer les alarmes endommagées |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Vos alarmes n’ont pas pu être chargées. Fermez Ascend et ouvrez-le à nouveau. |
+| planFailed | Reminders and alarms could not be updated | Les rappels et les alarmes n’ont pas pu être mis à jour |
+| planFailedHint | Those already set still ring. Tap to try again. | Ceux déjà réglés sonnent toujours. Touchez pour réessayer. |
+| errorLog | Share error log | Partager le journal des erreurs |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Aide à trouver un problème. Il reste sur ce téléphone jusqu’à ce que vous le partagiez. |
+| startFailed | Ascend could not start | Ascend n’a pas pu démarrer |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Rien n’a été supprimé. Réessayez ou redémarrez votre téléphone. |
+| exportFailed | The backup could not be saved. | La sauvegarde n’a pas pu être enregistrée. |
+| soundFailed | This file could not be added. Try another audio file. | Ce fichier n’a pas pu être ajouté. Essayez un autre fichier audio. |
+| deleteSound | Delete {name}? | Supprimer {name} ? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Les rappels et alarmes qui l’utilisent joueront « {sound} » à la place. |
+| deleteLabel | Delete | Supprimer |
+| remindersAreOff | Reminders are off | Les rappels sont désactivés |
+| turnOn | Turn on | Activer |
+| bellOneDay | For this day only. After it, your settings apply again. | Pour ce jour seulement. Ensuite, vos réglages s'appliquent à nouveau. |
+| restore | Restore | Restaurer |
+| backupFrom | This backup is from {date}. | Cette sauvegarde date du {date}. |
+| undoForDays | You can undo this here for 7 days. | Vous pouvez annuler ici pendant 7 jours. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Votre plan de jeûne, les corrections d'horaires, les heures d'iqama, les rappels, l'apparence de l'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue, les alarmes, les signets, la progression de lecture et les compteurs restent. |
+| undoReplace | Undo restore or reset | Annuler la restauration ou la réinitialisation |
+| backFrom | Everything goes back to how it was on {date}. | Tout redevient comme le {date}. |
+| undone | Everything is back as it was | Tout est redevenu comme avant |
+| backupPrivate | Anyone who has the file can read it, including your location. | Toute personne qui possède le fichier peut le lire, y compris votre lieu. |
+| notSaved | Your changes were not saved | Vos modifications n'ont pas été enregistrées |
+| keepEditing | Keep editing | Continuer |
+| notLoaded | This could not be loaded. | Impossible de charger ce contenu. |
+| timeZoneUnknown | Choose a time zone from the list. | Choisissez un fuseau horaire dans la liste. |
+| startAgainHint | All counts of these athkar are cleared. | Tous les compteurs de ces athkar repartent de zéro. |
+| wrongAnswer | Not right. Try again. | Ce n'est pas juste. Réessayez. |
+| colorGreen | Green | Vert |
+| colorBlue | Blue | Bleu |
+| colorPurple | Purple | Violet |
+| colorRed | Red | Rouge |
+| colorOrange | Orange | Orange |
+| colorOlive | Olive | Olive |
+| colorGray | Gray | Gris |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser. |
+| fastDaysUndone | Changes to single days were removed | Les changements de jours isolés ont été retirés |
+| settingsReset | Settings are back to their defaults | Réglages réinitialisés |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Pour les prières, les athkar, le jeûne et les autres moments. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Aucun rappel n’arrive. Les alarmes sonnent toujours et le compte à rebours reste. |
+| offsetBefore | {offset} before | {offset} avant |
+| offsetAfter | {offset} after | {offset} après |
+| silentHint | Arrives without sound or vibration. | Arrive sans son ni vibration. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Reste muet quand le téléphone est en silencieux ou en mode Ne pas déranger. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Joue tout votre enregistrement à l’heure de la prière. Vous pouvez l’arrêter depuis la notification. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Pour entendre l’adhan, ajoutez votre propre enregistrement dans Son. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Pour l’adhan et les autres sons que vous avez ajoutés. 100 % correspond au volume de la sonnerie du téléphone. |
+| timeLeftHint | When off, only the time of the prayer shows. | Sinon, seule l’heure de la prière s’affiche. |
+| expandHint | Swipe down on the notification to see them. | Balayez la notification vers le bas pour les voir. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Les rappels envoyés à l’avance disparaissent aussi quand l’heure arrive. |
+| changeTo | Change to {mode} | Passer à : {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Change surtout Fajr et Isha. Choisissez celle de votre mosquée. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Les écoles diffèrent sur le début d’Asr. Il est plus tard chez les hanafites. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Utile loin de l’équateur, où il ne fait parfois pas tout à fait nuit en été. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Pour une mosquée toujours en avance ou en retard de quelques minutes. Les rappels et les alarmes suivent. |
+| gpsHint | Your position stays on this phone. | Votre position reste sur ce téléphone. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Quand vous ouvrez Ascend ailleurs, les horaires s’adaptent d’eux-mêmes. |
+| travelNeedsGps | Works after you tap Use my location. | Fonctionne après avoir touché « Utiliser ma position ». |
+| zoneOf | {city} time | heure de {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Pour les lieux absents de la liste. Le sud et l’ouest sont négatifs. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | Le volume et le début en douceur valent pour toutes les alarmes. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | L’alarme monte pendant cette durée au lieu de commencer à plein volume. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Plus difficile à moitié endormi. Répéter l’alarme ne le demande pas. |
+| anchorHint | Moves with this time from day to day. | Suit cette heure de jour en jour. |
+| labelHint | Shown while it rings. | Affiché pendant la sonnerie. |
+| noSnoozeHint | The alarm has no snooze button. | L’alarme n’a pas de bouton pour répéter. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Une alarme que personne n’arrête pendant 10 minutes se répète d’elle-même, jusqu’à épuisement de ce nombre. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Suit vos réglages du calendrier hégirien. |
+| widgetLook | Appearance of both widgets | Apparence des deux widgets |
+| opacityHint | At {percent} your wallpaper shows through. | À {percent}, votre fond d’écran apparaît derrière. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | L’accueil propose les athkar du matin de Fajr jusqu’à ce moment. |
+| eveningHint | Home offers the evening athkar between these times. | L’accueil propose les athkar du soir entre ces deux moments. |
+| arrivesAfter | Arrives after {prayer}. | Arrive après {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Touchez-le pour ouvrir les athkar. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Le son et la vibration sont ceux de « Toutes les prières » dans les réglages de notification. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Les compteurs restent jusqu’à ce que vous choisissiez « Recommencer ». Le compteur de dhikr repart toujours à Fajr. |
+| counterSettings | Counter settings | Réglages du compteur |
+| keepAwakeHint | Uses more battery. | Consomme plus de batterie. |
+| goToPageOrJuz | Go to a page or juz | Aller à une page ou un juz |
+| languageHint | For the app, notifications and widgets. | Pour l’application, les notifications et les widgets. |
+| showsTime | Shows {time}. | Affiche {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Pour les calendriers et les listes de jours. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Pour les barres et les anneaux des athkar et du Coran. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Plus c’est élevé, plus c’est rapide. Pas d’animation si votre téléphone réduit les mouvements. |
+| calendarSystemHint | They can differ by a day or two. | Ils peuvent différer d’un jour ou deux. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Essayez ceci si quelque chose n’est pas arrivé. Vos réglages restent tels quels. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Rien n’a été modifié, car le retour en arrière n’a pas pu être enregistré. Libérez de l’espace et réessayez. |
+| undoFailed | This could not be undone. | Impossible d’annuler ceci. |
+
+## Spanish (`es`): 151 texts
+
+| Key | English | Spanish |
+|---|---|---|
+| update | Use this place | Usar este lugar |
+| anchor | When | Cuándo |
+| label | Name | Nombre |
+| challenge | To stop the alarm | Para parar la alarma |
+| choose | Use this sound | Usar este sonido |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Al abrir Ascend en otro lugar, pregunta primero. |
+| highLatitude | Fajr and Isha on short nights | Fajr e Isha en noches cortas |
+| automatic | Automatic (recommended) | Automático (recomendado) |
+| middleOfNight | Up to the middle of the night | Hasta la mitad de la noche |
+| seventhOfNight | Within the first and last seventh of the night | En el primer y el último séptimo de la noche |
+| twilightAngle | By the angle of the method | Según el ángulo del método |
+| useSuggested | Use the usual method for my country | Usar el método habitual de mi país |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Muestra la iqama de tu mezquita debajo de cada oración en la pantalla de inicio, contada desde el adhan. No te avisa. |
+| pureBlack | Pure black | Negro puro |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Para el modo oscuro. Puede ahorrar batería en pantallas OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Toma los colores de tu fondo de pantalla en vez del color de acento de abajo. |
+| allowReminders | Reminders | Recordatorios |
+| showPersistent | Show the next prayer | Mostrar la próxima oración |
+| defaultForAll | All prayers | Todas las oraciones |
+| usesDefault | Same as “All prayers” | Igual que «Todas las oraciones» |
+| useDefault | Use the settings of “All prayers” | Usar los ajustes de «Todas las oraciones» |
+| delivery | How it alerts | Cómo avisa |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Elige tu grabación en Sonido. Hasta entonces suena un tono corto. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | En estas horas los recordatorios llegan sin sonido ni vibración, también Fajr si cae en ellas. Las alarmas siguen sonando. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Tu grabación no se reproduce. El recordatorio llega sin sonido. |
+| alarmDefaultsHint | New alarms start with these. | Las alarmas nuevas empiezan con estos ajustes. |
+| volumeRamp | Start quietly | Empezar suave |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Las cuentas de todos los adhkar se borran en Fajr. |
+| resumeReading | Continue reading on the Quran page | «Seguir leyendo» en la página del Corán |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Tu lugar se guarda en ambos casos. La pantalla de inicio siempre tiene el botón. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arabia Saudí) |
+| tabular | Fixed pattern | Patrón fijo |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Úsalo si el mes empezó otro día donde vives. Ramadán, los Días Blancos y las alarmas hijri también se mueven. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Algunos teléfonos retienen recordatorios y alarmas para ahorrar energía. Permite todo lo de aquí para que lleguen a tiempo. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Sin esto no puede aparecer ningún recordatorio, cuenta atrás ni pantalla de alarma. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Sin esto, los recordatorios y las alarmas pueden llegar tarde. |
+| rescheduleNow | Set everything again | Volver a poner todo |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | Recordatorios puestos: {reminders}, alarmas: {alarms} |
+| diagnostics | Coming up | Lo que viene |
+| scheduledCount | {count} set on this phone | {count} en este teléfono |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Tu teléfono también puede silenciar u ocultar cada tipo de notificación. |
+| shownDetails | What the widgets show | Lo que muestran los widgets |
+| showCountdown | Time left | Tiempo restante |
+| askOnHome | Ask if I am fasting | Preguntar si estoy ayunando |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Los días fuera de tu plan, la pantalla de inicio te pregunta. Tras un sí, cuenta atrás hasta el iftar. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Llegan los días de tu plan. Los del iftar llegan también cuando dices en la pantalla de inicio que estás ayunando. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Los recordatorios están desactivados en los ajustes de notificaciones, así que estos no llegarán. |
+| nothingScheduled | Nothing is set. | No hay nada puesto. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Este archivo no se puede restaurar. Elige uno hecho con «Hacer copia de seguridad». Si viene de un Ascend más nuevo, actualiza primero. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Borra tu plan de ayuno, las correcciones de horarios, los recordatorios y los demás ajustes. Ubicación, idioma, alarmas y marcadores se quedan. |
+| channelReminders | Reminders | Recordatorios |
+| adhanVolume | Volume of your own sounds | Volumen de tus propios sonidos |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | El 100 % suena tan alto como el volumen de alarma del teléfono. |
+| pageApp | Same as the app | Igual que la app |
+| highLatitudeHint | Another choice for short nights may help. | Otra opción para las noches cortas puede ayudar. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Cuentan los versículos que lees con «Seguir leyendo», cada uno una vez al día. Solo tú lo ves. |
+| saveAthkar | Save these athkar | Guardar estos adhkar |
+| tryAgain | Try again | Reintentar |
+| settingsLostTitle | Some settings were damaged | Algunos ajustes estaban dañados |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | No se pudieron leer y han vuelto a sus valores predeterminados. Tus alarmas, marcadores y progreso de lectura no han cambiado. Revisa tu ciudad y tus recordatorios. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Algunas alarmas guardadas están dañadas y no sonarán. Elimínalas y vuelve a crearlas. |
+| deleteDamagedAlarms | Delete damaged alarms | Eliminar las alarmas dañadas |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | No se pudieron cargar tus alarmas. Cierra Ascend y ábrelo de nuevo. |
+| planFailed | Reminders and alarms could not be updated | No se pudieron actualizar los recordatorios y las alarmas |
+| planFailedHint | Those already set still ring. Tap to try again. | Los que ya estaban programados siguen sonando. Toca para reintentar. |
+| errorLog | Share error log | Compartir el registro de errores |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Ayuda a encontrar un problema. Se queda en este teléfono hasta que lo compartas. |
+| startFailed | Ascend could not start | Ascend no pudo iniciarse |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | No se ha borrado nada. Vuelve a intentarlo o reinicia el teléfono. |
+| exportFailed | The backup could not be saved. | No se pudo guardar la copia de seguridad. |
+| soundFailed | This file could not be added. Try another audio file. | No se pudo añadir este archivo. Prueba con otro archivo de audio. |
+| deleteSound | Delete {name}? | ¿Eliminar {name}? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Los recordatorios y alarmas que lo usan sonarán con «{sound}». |
+| deleteLabel | Delete | Eliminar |
+| remindersAreOff | Reminders are off | Los recordatorios están desactivados |
+| turnOn | Turn on | Activar |
+| bellOneDay | For this day only. After it, your settings apply again. | Solo para este día. Después vuelven a valer tus ajustes. |
+| restore | Restore | Restaurar |
+| backupFrom | This backup is from {date}. | Esta copia es del {date}. |
+| undoForDays | You can undo this here for 7 days. | Puedes deshacerlo aquí durante 7 días. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Tu plan de ayuno, las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma, alarmas, marcadores, progreso de lectura y cuentas. |
+| undoReplace | Undo restore or reset | Deshacer la restauración o el restablecimiento |
+| backFrom | Everything goes back to how it was on {date}. | Todo vuelve a como estaba el {date}. |
+| undone | Everything is back as it was | Todo está como antes |
+| backupPrivate | Anyone who has the file can read it, including your location. | Cualquiera que tenga el archivo puede leerlo, incluida tu ubicación. |
+| notSaved | Your changes were not saved | No se guardaron tus cambios |
+| keepEditing | Keep editing | Seguir editando |
+| notLoaded | This could not be loaded. | No se pudo cargar. |
+| timeZoneUnknown | Choose a time zone from the list. | Elige una zona horaria de la lista. |
+| startAgainHint | All counts of these athkar are cleared. | Se borran todas las cuentas de estos adhkar. |
+| wrongAnswer | Not right. Try again. | No es correcto. Inténtalo de nuevo. |
+| colorGreen | Green | Verde |
+| colorBlue | Blue | Azul |
+| colorPurple | Purple | Morado |
+| colorRed | Red | Rojo |
+| colorOrange | Orange | Naranja |
+| colorOlive | Olive | Oliva |
+| colorGray | Gray | Gris |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Solo se muestran los primeros {count} versículos. Añade una palabra para afinar. |
+| fastDaysUndone | Changes to single days were removed | Se quitaron los cambios de días sueltos |
+| settingsReset | Settings are back to their defaults | Ajustes restablecidos |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Para las oraciones, los adhkar, el ayuno y otros momentos. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | No llega ningún recordatorio. Las alarmas siguen sonando y la cuenta atrás se mantiene. |
+| offsetBefore | {offset} before | {offset} antes |
+| offsetAfter | {offset} after | {offset} después |
+| silentHint | Arrives without sound or vibration. | Llega sin sonido ni vibración. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | No suena si el teléfono está en silencio o en No molestar. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Reproduce toda tu grabación a la hora de la oración. Puedes pararla desde la notificación. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Para oír el adhan, añade tu propia grabación en Sonido. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Para el adhan y otros sonidos que añadiste. El 100 % suena tan alto como el tono de llamada del teléfono. |
+| timeLeftHint | When off, only the time of the prayer shows. | Si está desactivado, solo se muestra la hora de la oración. |
+| expandHint | Swipe down on the notification to see them. | Desliza la notificación hacia abajo para verlas. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Los avisos anticipados también desaparecen cuando llega la hora. |
+| changeTo | Change to {mode} | Cambiar a: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Cambia sobre todo Fajr e Isha. Elige el que usa tu mezquita. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Las escuelas difieren sobre cuándo empieza Asr. Con la hanafí es más tarde. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Importa lejos del ecuador, donde en verano puede no oscurecer del todo. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Para una mezquita que siempre va unos minutos antes o después. Los recordatorios y las alarmas también se mueven. |
+| gpsHint | Your position stays on this phone. | Tu posición se queda en este teléfono. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Al abrir Ascend en otro lugar, los horarios se adaptan solos. |
+| travelNeedsGps | Works after you tap Use my location. | Funciona después de tocar «Usar mi ubicación». |
+| zoneOf | {city} time | hora de {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Para lugares que no están en la lista. El sur y el oeste son negativos. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | El volumen y el inicio suave valen para todas las alarmas. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | La alarma sube durante este tiempo en vez de empezar a todo volumen. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Más difícil medio dormido. Para posponer no hace falta. |
+| anchorHint | Moves with this time from day to day. | Se mueve con esta hora de un día a otro. |
+| labelHint | Shown while it rings. | Se muestra mientras suena. |
+| noSnoozeHint | The alarm has no snooze button. | La alarma no tiene botón para posponer. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Una alarma que nadie para en 10 minutos se pospone sola, hasta agotar estas pausas. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Sigue tus ajustes del calendario hijri. |
+| widgetLook | Appearance of both widgets | Apariencia de ambos widgets |
+| opacityHint | At {percent} your wallpaper shows through. | Con {percent} se ve tu fondo de pantalla. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | La pantalla de inicio ofrece los adhkar de la mañana desde Fajr hasta entonces. |
+| eveningHint | Home offers the evening athkar between these times. | La pantalla de inicio ofrece los adhkar de la tarde entre estas horas. |
+| arrivesAfter | Arrives after {prayer}. | Llega después de {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Tócalo para abrir los adhkar. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | El sonido y la vibración son los de «Todas las oraciones» en los ajustes de notificaciones. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Las cuentas se quedan hasta que elijas «Empezar de nuevo». El contador de dhikr se borra igualmente en Fajr. |
+| counterSettings | Counter settings | Ajustes del contador |
+| keepAwakeHint | Uses more battery. | Gasta más batería. |
+| goToPageOrJuz | Go to a page or juz | Ir a una página o un yuz |
+| languageHint | For the app, notifications and widgets. | Para la app, las notificaciones y los widgets. |
+| showsTime | Shows {time}. | Muestra {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Para calendarios y listas de días. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Para las barras y anillos de los adhkar y del Corán. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Cuanto más alto, más rápido. No hay animación si tu teléfono reduce el movimiento. |
+| calendarSystemHint | They can differ by a day or two. | Pueden diferir en uno o dos días. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Pruébalo si algo no llegó. Tus ajustes se quedan como están. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | No se cambió nada, porque no se pudo guardar la forma de volver atrás. Libera espacio e inténtalo de nuevo. |
+| undoFailed | This could not be undone. | No se pudo deshacer. |
+
+## Portuguese (`pt`): 150 texts
+
+| Key | English | Portuguese |
+|---|---|---|
+| update | Use this place | Usar este lugar |
+| anchor | When | Quando |
+| challenge | To stop the alarm | Para parar o alarme |
+| choose | Use this sound | Usar este som |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Quando você abre o Ascend em outro lugar, ele pergunta antes. |
+| highLatitude | Fajr and Isha on short nights | Fajr e Isha em noites curtas |
+| automatic | Automatic (recommended) | Automático (recomendado) |
+| middleOfNight | Up to the middle of the night | Até a metade da noite |
+| seventhOfNight | Within the first and last seventh of the night | No primeiro e no último sétimo da noite |
+| twilightAngle | By the angle of the method | Pelo ângulo do método |
+| useSuggested | Use the usual method for my country | Usar o método habitual do meu país |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Mostra a iqama da sua mesquita abaixo de cada oração na tela inicial, contada a partir do adhan. Não envia lembrete. |
+| pureBlack | Pure black | Preto puro |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Para o modo escuro. Pode economizar bateria em telas OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Usa as cores do seu papel de parede em vez da cor de destaque abaixo. |
+| allowReminders | Reminders | Lembretes |
+| showPersistent | Show the next prayer | Mostrar a próxima oração |
+| defaultForAll | All prayers | Todas as orações |
+| usesDefault | Same as “All prayers” | Igual a “Todas as orações” |
+| useDefault | Use the settings of “All prayers” | Usar as configurações de “Todas as orações” |
+| delivery | How it alerts | Como avisa |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Escolha sua gravação em Som. Até lá, toca um som curto. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Nestas horas os lembretes chegam sem som nem vibração, inclusive Fajr se cair nelas. Os alarmes continuam tocando. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Sua gravação não toca. O lembrete chega sem som. |
+| alarmDefaultsHint | New alarms start with these. | Novos alarmes começam com estas opções. |
+| volumeRamp | Start quietly | Começar suave |
+| dailyResetHint | The counts of all athkar clear at Fajr. | As contagens de todos os adhkar zeram em Fajr. |
+| resumeReading | Continue reading on the Quran page | “Continuar a leitura” na página do Alcorão |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Seu lugar é guardado de qualquer forma. A tela inicial sempre tem o botão. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arábia Saudita) |
+| tabular | Fixed pattern | Padrão fixo |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Use se o mês começou em outro dia onde você mora. Ramadã, Dias Brancos e alarmes Hijri acompanham. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Alguns celulares seguram lembretes e alarmes para economizar energia. Permita tudo aqui para que cheguem na hora. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Sem isto, nenhum lembrete, contagem ou tela de alarme pode aparecer. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Sem isto, lembretes e alarmes podem chegar atrasados. |
+| rescheduleNow | Set everything again | Definir tudo de novo |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | Lembretes definidos: {reminders}, alarmes: {alarms} |
+| diagnostics | Coming up | A seguir |
+| scheduledCount | {count} set on this phone | {count} neste celular |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Seu celular também pode silenciar ou ocultar cada tipo de notificação. |
+| shownDetails | What the widgets show | O que os widgets mostram |
+| showCountdown | Time left | Tempo restante |
+| askOnHome | Ask if I am fasting | Perguntar se estou jejuando |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Nos dias fora do seu plano, a tela inicial pergunta. Depois de um sim, ela faz a contagem até o iftar. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Chegam nos dias do seu plano. Os do iftar chegam também quando você diz na tela inicial que está jejuando. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Os lembretes estão desligados nas configurações de notificação, então estes não chegarão. |
+| nothingScheduled | Nothing is set. | Nada definido. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Este arquivo não pode ser restaurado. Escolha um feito com “Fazer backup”. Se veio de um Ascend mais novo, atualize primeiro. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Apaga seu plano de jejum, as correções de horário, os lembretes e todas as outras configurações. Localização, idioma, alarmes e marcadores ficam. |
+| channelReminders | Reminders | Lembretes |
+| adhanVolume | Volume of your own sounds | Volume dos seus próprios sons |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% é tão alto quanto o volume de alarme do celular. |
+| pageApp | Same as the app | Igual ao app |
+| highLatitudeHint | Another choice for short nights may help. | Outra opção para noites curtas pode ajudar. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Contam os versículos lidos com “Continuar a leitura”, cada um uma vez por dia. Só você vê isto. |
+| saveAthkar | Save these athkar | Salvar estes adhkar |
+| tryAgain | Try again | Tentar novamente |
+| settingsLostTitle | Some settings were damaged | Alguns ajustes estavam danificados |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Não foi possível lê-los e eles voltaram ao padrão. Seus alarmes, marcadores e progresso de leitura não foram alterados. Verifique sua cidade e seus lembretes. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Alguns alarmes salvos estão danificados e não vão tocar. Exclua-os e crie-os novamente. |
+| deleteDamagedAlarms | Delete damaged alarms | Excluir alarmes danificados |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Não foi possível carregar seus alarmes. Feche o Ascend e abra-o novamente. |
+| planFailed | Reminders and alarms could not be updated | Não foi possível atualizar os lembretes e alarmes |
+| planFailedHint | Those already set still ring. Tap to try again. | Os que já estavam definidos ainda tocam. Toque para tentar novamente. |
+| errorLog | Share error log | Compartilhar registro de erros |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Ajuda a encontrar um problema. Fica neste aparelho até você compartilhá-lo. |
+| startFailed | Ascend could not start | Não foi possível iniciar o Ascend |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Nada foi apagado. Tente novamente ou reinicie o aparelho. |
+| exportFailed | The backup could not be saved. | Não foi possível salvar o backup. |
+| soundFailed | This file could not be added. Try another audio file. | Não foi possível adicionar este arquivo. Tente outro arquivo de áudio. |
+| deleteSound | Delete {name}? | Excluir {name}? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Os lembretes e alarmes que o usam tocarão “{sound}” no lugar. |
+| deleteLabel | Delete | Excluir |
+| remindersAreOff | Reminders are off | Os lembretes estão desativados |
+| turnOn | Turn on | Ativar |
+| bellOneDay | For this day only. After it, your settings apply again. | Só neste dia. Depois, seus ajustes voltam a valer. |
+| restore | Restore | Restaurar |
+| backupFrom | This backup is from {date}. | Este backup é de {date}. |
+| undoForDays | You can undo this here for 7 days. | Você pode desfazer aqui por 7 dias. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Seu plano de jejum, as correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma, alarmes, marcadores, progresso de leitura e contagens ficam. |
+| undoReplace | Undo restore or reset | Desfazer restauração ou redefinição |
+| backFrom | Everything goes back to how it was on {date}. | Tudo volta a como estava em {date}. |
+| undone | Everything is back as it was | Tudo voltou a ser como antes |
+| backupPrivate | Anyone who has the file can read it, including your location. | Quem tiver o arquivo pode lê-lo, inclusive sua localização. |
+| notSaved | Your changes were not saved | Suas alterações não foram salvas |
+| keepEditing | Keep editing | Continuar editando |
+| notLoaded | This could not be loaded. | Não foi possível carregar. |
+| timeZoneUnknown | Choose a time zone from the list. | Escolha um fuso horário da lista. |
+| startAgainHint | All counts of these athkar are cleared. | Todas as contagens destes adhkar são zeradas. |
+| wrongAnswer | Not right. Try again. | Não está certo. Tente de novo. |
+| colorGreen | Green | Verde |
+| colorBlue | Blue | Azul |
+| colorPurple | Purple | Roxo |
+| colorRed | Red | Vermelho |
+| colorOrange | Orange | Laranja |
+| colorOlive | Olive | Oliva |
+| colorGray | Gray | Cinza |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar. |
+| fastDaysUndone | Changes to single days were removed | As mudanças de dias avulsos foram removidas |
+| settingsReset | Settings are back to their defaults | Ajustes redefinidos |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Para as orações, os adhkar, o jejum e outros horários. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Nenhum lembrete chega. Os alarmes continuam tocando e a contagem permanece. |
+| offsetBefore | {offset} before | {offset} antes |
+| offsetAfter | {offset} after | {offset} depois |
+| silentHint | Arrives without sound or vibration. | Chega sem som nem vibração. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Não toca enquanto o celular está no silencioso ou em Não perturbe. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Toca sua gravação inteira na hora da oração. Você pode pará-la pela notificação. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Para ouvir o adhan, adicione sua própria gravação em Som. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Para o adhan e outros sons que você adicionou. 100% é tão alto quanto o toque do celular. |
+| timeLeftHint | When off, only the time of the prayer shows. | Se desligado, só aparece a hora da oração. |
+| expandHint | Swipe down on the notification to see them. | Deslize a notificação para baixo para vê-las. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Os lembretes antecipados também somem quando chega a hora. |
+| changeTo | Change to {mode} | Mudar para: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Muda principalmente Fajr e Isha. Escolha o que sua mesquita usa. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | As escolas divergem sobre quando Asr começa. Na hanafi é mais tarde. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Importa longe do equador, onde no verão pode não escurecer por completo. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Para uma mesquita que está sempre alguns minutos adiantada ou atrasada. Lembretes e alarmes acompanham. |
+| gpsHint | Your position stays on this phone. | Sua posição fica neste celular. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Quando você abre o Ascend em outro lugar, os horários se ajustam sozinhos. |
+| travelNeedsGps | Works after you tap Use my location. | Funciona depois que você toca em “Usar minha localização”. |
+| zoneOf | {city} time | horário de {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Para lugares que não estão na lista. Sul e oeste são negativos. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | O volume e o início suave valem para todos os alarmes. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | O alarme aumenta durante este tempo em vez de começar no volume máximo. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Mais difícil de fazer meio dormindo. A soneca não exige isso. |
+| anchorHint | Moves with this time from day to day. | Acompanha este horário de um dia para o outro. |
+| labelHint | Shown while it rings. | Aparece enquanto toca. |
+| noSnoozeHint | The alarm has no snooze button. | O alarme não tem botão de soneca. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Um alarme que ninguém para em 10 minutos entra em soneca sozinho, até estas acabarem. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Segue suas configurações do calendário Hijri. |
+| widgetLook | Appearance of both widgets | Aparência dos dois widgets |
+| opacityHint | At {percent} your wallpaper shows through. | Com {percent}, seu papel de parede aparece por trás. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | A tela inicial oferece os adhkar da manhã de Fajr até então. |
+| eveningHint | Home offers the evening athkar between these times. | A tela inicial oferece os adhkar da tarde entre estes horários. |
+| arrivesAfter | Arrives after {prayer}. | Chega depois de {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Toque nele para abrir os adhkar. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | O som e a vibração são os de “Todas as orações” nas configurações de notificação. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | As contagens ficam até você escolher “Recomeçar”. O contador de dhikr ainda zera em Fajr. |
+| counterSettings | Counter settings | Configurações do contador |
+| keepAwakeHint | Uses more battery. | Gasta mais bateria. |
+| goToPageOrJuz | Go to a page or juz | Ir para uma página ou um juz |
+| languageHint | For the app, notifications and widgets. | Para o app, as notificações e os widgets. |
+| showsTime | Shows {time}. | Mostra {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Para calendários e listas de dias. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Para as barras e anéis dos adhkar e do Alcorão. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Quanto maior, mais rápido. Não há animação enquanto o celular reduz os movimentos. |
+| calendarSystemHint | They can differ by a day or two. | Podem diferir em um ou dois dias. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Tente isto se algo não chegou. Suas configurações ficam como estão. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Nada foi alterado, porque não foi possível guardar o caminho de volta. Libere espaço e tente de novo. |
+| undoFailed | This could not be undone. | Não foi possível desfazer. |
+
+## German (`de`): 149 texts
+
+| Key | English | German |
+|---|---|---|
+| update | Use this place | Diesen Ort verwenden |
+| anchor | When | Wann |
+| challenge | To stop the alarm | Zum Ausschalten des Weckers |
+| choose | Use this sound | Diesen Ton verwenden |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Wenn du Ascend an einem anderen Ort öffnest, fragt es zuerst. |
+| highLatitude | Fajr and Isha on short nights | Fajr und Isha in kurzen Nächten |
+| automatic | Automatic (recommended) | Automatisch (empfohlen) |
+| middleOfNight | Up to the middle of the night | Bis zur Mitte der Nacht |
+| seventhOfNight | Within the first and last seventh of the night | Im ersten und letzten Siebtel der Nacht |
+| twilightAngle | By the angle of the method | Nach dem Winkel der Methode |
+| useSuggested | Use the usual method for my country | Übliche Methode meines Landes verwenden |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Zeigt die Iqama deiner Moschee auf der Startseite unter jedem Gebet, gerechnet ab dem Adhan. Sie erinnert dich nicht. |
+| pureBlack | Pure black | Reines Schwarz |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Für das dunkle Design. Kann auf OLED-Bildschirmen Akku sparen. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Nimmt die Farben deines Hintergrundbilds statt der Akzentfarbe unten. |
+| allowReminders | Reminders | Erinnerungen |
+| showPersistent | Show the next prayer | Nächstes Gebet zeigen |
+| defaultForAll | All prayers | Alle Gebete |
+| usesDefault | Same as “All prayers” | Wie „Alle Gebete“ |
+| useDefault | Use the settings of “All prayers” | Einstellungen von „Alle Gebete“ verwenden |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Wähle deine Aufnahme unter Ton. Bis dahin spielt ein kurzer Ton. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | In diesen Stunden kommen Erinnerungen ohne Ton und Vibration, auch Fajr, wenn es hineinfällt. Wecker klingeln weiterhin. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Deine Aufnahme spielt nicht. Die Erinnerung kommt ohne Ton. |
+| alarmDefaultsHint | New alarms start with these. | Neue Wecker beginnen mit diesen Einstellungen. |
+| volumeRamp | Start quietly | Leise beginnen |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Alle Adhkar werden bei Fajr wieder auf null gesetzt. |
+| resumeReading | Continue reading on the Quran page | „Weiterlesen“ auf der Koran-Seite |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Deine Stelle bleibt in jedem Fall gemerkt. Die Startseite hat die Taste immer. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Saudi-Arabien) |
+| tabular | Fixed pattern | Festes Muster |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Nutze dies, wenn der Monat bei dir an einem anderen Tag begann. Ramadan, Weiße Tage und Hidschri-Wecker ziehen mit. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Manche Handys halten Erinnerungen und Wecker zurück, um Strom zu sparen. Erlaube hier alles, damit sie pünktlich kommen. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Ohne dies können keine Erinnerung, kein Countdown und kein Weckerbildschirm erscheinen. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Ohne dies können Erinnerungen und Wecker zu spät kommen. |
+| rescheduleNow | Set everything again | Alles neu stellen |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders} Erinnerungen und {alarms} Wecker sind gestellt |
+| diagnostics | Coming up | Als Nächstes |
+| scheduledCount | {count} set on this phone | {count} auf diesem Handy gestellt |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Dein Handy kann auch einzelne Arten von Benachrichtigungen stummschalten oder ausblenden. |
+| shownDetails | What the widgets show | Was die Widgets zeigen |
+| showCountdown | Time left | Verbleibende Zeit |
+| askOnHome | Ask if I am fasting | Fragen, ob ich faste |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | An Tagen außerhalb deines Plans fragt die Startseite. Nach einem Ja zählt sie bis zum Iftar herunter. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Sie kommen an den Tagen deines Plans. Die zum Iftar kommen auch, wenn du auf der Startseite sagst, dass du fastest. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Erinnerungen sind in den Einstellungen der Benachrichtigungen aus, daher kommen diese nicht. |
+| nothingScheduled | Nothing is set. | Nichts ist gestellt. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Diese Datei kann nicht wiederhergestellt werden. Wähle eine, die mit „Sichern“ erstellt wurde. Stammt sie aus einem neueren Ascend, aktualisiere zuerst. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Löscht deinen Fastenplan, Zeitkorrekturen, Erinnerungen und alle anderen Einstellungen. Ort, Sprache, Wecker und Lesezeichen bleiben. |
+| channelReminders | Reminders | Erinnerungen |
+| adhanVolume | Volume of your own sounds | Lautstärke deiner eigenen Töne |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % ist so laut wie die Wecker-Lautstärke deines Handys. |
+| pageApp | Same as the app | Wie die App |
+| highLatitudeHint | Another choice for short nights may help. | Eine andere Wahl für kurze Nächte kann helfen. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Verse, die du mit „Weiterlesen“ liest, zählen einmal am Tag. Nur du siehst das. |
+| saveAthkar | Save these athkar | Diese Adhkar merken |
+| tryAgain | Try again | Erneut versuchen |
+| settingsLostTitle | Some settings were damaged | Einige Einstellungen waren beschädigt |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Sie konnten nicht gelesen werden und stehen wieder auf den Standardwerten. Wecker, Lesezeichen und Lesefortschritt sind unverändert. Bitte prüfe deine Stadt und deine Erinnerungen. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Einige gespeicherte Wecker sind beschädigt und klingeln nicht. Lösche sie und stelle sie neu. |
+| deleteDamagedAlarms | Delete damaged alarms | Beschädigte Wecker löschen |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Deine Wecker konnten nicht geladen werden. Schließe Ascend und öffne es erneut. |
+| planFailed | Reminders and alarms could not be updated | Erinnerungen und Wecker konnten nicht aktualisiert werden |
+| planFailedHint | Those already set still ring. Tap to try again. | Bereits gestellte klingeln weiterhin. Tippe, um es erneut zu versuchen. |
+| errorLog | Share error log | Fehlerprotokoll teilen |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Hilft, ein Problem zu finden. Es bleibt auf diesem Telefon, bis du es teilst. |
+| startFailed | Ascend could not start | Ascend konnte nicht starten |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Es wurde nichts gelöscht. Versuche es erneut oder starte dein Telefon neu. |
+| exportFailed | The backup could not be saved. | Die Sicherung konnte nicht gespeichert werden. |
+| soundFailed | This file could not be added. Try another audio file. | Diese Datei konnte nicht hinzugefügt werden. Versuche eine andere Audiodatei. |
+| deleteSound | Delete {name}? | {name} löschen? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Erinnerungen und Wecker, die ihn verwenden, spielen stattdessen „{sound}“. |
+| deleteLabel | Delete | Löschen |
+| remindersAreOff | Reminders are off | Erinnerungen sind aus |
+| turnOn | Turn on | Einschalten |
+| bellOneDay | For this day only. After it, your settings apply again. | Nur für diesen Tag. Danach gelten wieder deine Einstellungen. |
+| restore | Restore | Wiederherstellen |
+| backupFrom | This backup is from {date}. | Diese Sicherung ist vom {date}. |
+| undoForDays | You can undo this here for 7 days. | Du kannst das hier 7 Tage lang rückgängig machen. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Dein Fastenplan, Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache, Wecker, Lesezeichen, Lesefortschritt und Zählstände bleiben. |
+| undoReplace | Undo restore or reset | Wiederherstellen oder Zurücksetzen rückgängig machen |
+| backFrom | Everything goes back to how it was on {date}. | Alles wird wieder so, wie es am {date} war. |
+| undone | Everything is back as it was | Alles ist wieder wie vorher |
+| backupPrivate | Anyone who has the file can read it, including your location. | Wer die Datei hat, kann sie lesen, auch deinen Ort. |
+| notSaved | Your changes were not saved | Deine Änderungen wurden nicht gespeichert |
+| keepEditing | Keep editing | Weiter bearbeiten |
+| notLoaded | This could not be loaded. | Das konnte nicht geladen werden. |
+| timeZoneUnknown | Choose a time zone from the list. | Wähle eine Zeitzone aus der Liste. |
+| startAgainHint | All counts of these athkar are cleared. | Alle Zählstände dieser Adhkar werden gelöscht. |
+| wrongAnswer | Not right. Try again. | Das stimmt nicht. Versuch es noch einmal. |
+| colorGreen | Green | Grün |
+| colorBlue | Blue | Blau |
+| colorPurple | Purple | Lila |
+| colorRed | Red | Rot |
+| colorOrange | Orange | Orange |
+| colorOlive | Olive | Oliv |
+| colorGray | Gray | Grau |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer. |
+| fastDaysUndone | Changes to single days were removed | Änderungen einzelner Tage wurden entfernt |
+| settingsReset | Settings are back to their defaults | Einstellungen sind wieder auf Standard |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Für Gebete, Adhkar, Fasten und andere Zeiten. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Es kommt keine Erinnerung. Wecker klingeln weiterhin, und der Countdown bleibt. |
+| offsetBefore | {offset} before | {offset} vorher |
+| offsetAfter | {offset} after | {offset} danach |
+| silentHint | Arrives without sound or vibration. | Kommt ohne Ton und ohne Vibration. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Bleibt stumm, solange dein Handy lautlos oder auf „Bitte nicht stören“ gestellt ist. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Spielt zur Gebetszeit deine ganze Aufnahme. Du kannst sie in der Benachrichtigung stoppen. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Um den Adhan zu hören, füge unter Ton deine eigene Aufnahme hinzu. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Für den Adhan und andere Töne, die du hinzugefügt hast. 100 % ist so laut wie der Klingelton deines Handys. |
+| timeLeftHint | When off, only the time of the prayer shows. | Wenn aus, wird nur die Gebetszeit angezeigt. |
+| expandHint | Swipe down on the notification to see them. | Wische auf der Benachrichtigung nach unten, um sie zu sehen. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Erinnerungen im Voraus verschwinden auch, sobald die Zeit da ist. |
+| changeTo | Change to {mode} | Ändern zu: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Ändert vor allem Fajr und Isha. Wähle die, die deine Moschee nutzt. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Die Rechtsschulen sind uneins, wann Asr beginnt. Bei Hanafi ist es später. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Wichtig weit weg vom Äquator, wo es im Sommer oft nicht ganz dunkel wird. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Für eine Moschee, die immer ein paar Minuten früher oder später ist. Erinnerungen und Wecker ziehen mit. |
+| gpsHint | Your position stays on this phone. | Dein Standort bleibt auf diesem Handy. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Wenn du Ascend an einem anderen Ort öffnest, passen sich die Zeiten von selbst an. |
+| travelNeedsGps | Works after you tap Use my location. | Wirkt, nachdem du „Meinen Standort verwenden“ getippt hast. |
+| zoneOf | {city} time | Zeit von {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Für Orte, die nicht in der Liste stehen. Süden und Westen sind negativ. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | Lautstärke und leiser Beginn gelten für alle Wecker. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | Der Wecker wird in dieser Zeit lauter, statt gleich in voller Lautstärke zu beginnen. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Im Halbschlaf schwerer. Zum Schlummern ist es nicht nötig. |
+| anchorHint | Moves with this time from day to day. | Wandert mit dieser Zeit von Tag zu Tag. |
+| labelHint | Shown while it rings. | Wird beim Klingeln angezeigt. |
+| noSnoozeHint | The alarm has no snooze button. | Der Wecker hat keine Schlummertaste. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Ein Wecker, den 10 Minuten lang niemand ausschaltet, schlummert von selbst, bis die Zahl aufgebraucht ist. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Richtet sich nach deinen Einstellungen zum Hidschri-Kalender. |
+| widgetLook | Appearance of both widgets | Darstellung beider Widgets |
+| opacityHint | At {percent} your wallpaper shows through. | Bei {percent} scheint dein Hintergrundbild durch. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | Die Startseite bietet die Morgen-Adhkar von Fajr bis dahin an. |
+| eveningHint | Home offers the evening athkar between these times. | Die Startseite bietet die Abend-Adhkar zwischen diesen Zeiten an. |
+| arrivesAfter | Arrives after {prayer}. | Kommt nach {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Ein Tippen öffnet die Adhkar. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Ton und Vibration sind die von „Alle Gebete“ in den Einstellungen der Benachrichtigungen. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Der Stand bleibt, bis du „Neu beginnen“ wählst. Der Dhikr-Zähler beginnt trotzdem bei Fajr von vorn. |
+| counterSettings | Counter settings | Einstellungen des Zählers |
+| keepAwakeHint | Uses more battery. | Verbraucht mehr Akku. |
+| goToPageOrJuz | Go to a page or juz | Zu einer Seite oder einem Dschuz |
+| languageHint | For the app, notifications and widgets. | Für App, Benachrichtigungen und Widgets. |
+| showsTime | Shows {time}. | Zeigt {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Für Kalender und Listen von Tagen. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Für die Balken und Ringe der Adhkar und des Korans. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Höher ist schneller. Ohne Animation, solange dein Handy Bewegungen reduziert. |
+| calendarSystemHint | They can differ by a day or two. | Sie können um ein bis zwei Tage abweichen. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Versuche dies, wenn etwas nicht gekommen ist. Deine Einstellungen bleiben, wie sie sind. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Es wurde nichts geändert, weil der Weg zurück nicht gespeichert werden konnte. Gib Speicher frei und versuche es erneut. |
+| undoFailed | This could not be undone. | Das konnte nicht rückgängig gemacht werden. |
+
+## Turkish (`tr`): 151 texts
+
+| Key | English | Turkish |
+|---|---|---|
+| update | Use this place | Bu yeri kullan |
+| anchor | When | Ne zaman |
+| label | Name | Ad |
+| challenge | To stop the alarm | Alarmı durdurmak için |
+| choose | Use this sound | Bu sesi kullan |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Ascend’i başka bir yerde açtığınızda önce sorar. |
+| highLatitude | Fajr and Isha on short nights | Kısa gecelerde imsak ve yatsı |
+| automatic | Automatic (recommended) | Otomatik (önerilen) |
+| middleOfNight | Up to the middle of the night | Gecenin ortasına kadar |
+| seventhOfNight | Within the first and last seventh of the night | Gecenin ilk ve son yedide biri içinde |
+| twilightAngle | By the angle of the method | Yöntemin açısına göre |
+| useSuggested | Use the usual method for my country | Ülkemde yaygın olan yöntemi kullan |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Caminizin kametini ana sayfada her namazın altında, ezandan itibaren gösterir. Hatırlatma yapmaz. |
+| pureBlack | Pure black | Tam siyah |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Koyu mod için. OLED ekranlarda pil tasarrufu sağlayabilir. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Aşağıdaki vurgu rengi yerine duvar kâğıdınızın renklerini alır. |
+| allowReminders | Reminders | Hatırlatmalar |
+| showPersistent | Show the next prayer | Sonraki namazı göster |
+| defaultForAll | All prayers | Tüm namazlar |
+| usesDefault | Same as “All prayers” | “Tüm namazlar” ile aynı |
+| useDefault | Use the settings of “All prayers” | “Tüm namazlar” ayarlarını kullan |
+| delivery | How it alerts | Uyarma şekli |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Ses bölümünden kaydınızı seçin. O zamana kadar kısa bir ses çalar. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Bu saatlerde hatırlatmalar ses ve titreşim olmadan gelir; bu saatlere denk gelirse imsak da. Alarmlar yine çalar. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Kaydınız çalmaz. Hatırlatma sessizce gelir. |
+| alarmDefaultsHint | New alarms start with these. | Yeni alarmlar bunlarla başlar. |
+| volumeRamp | Start quietly | Hafif başla |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Tüm zikirlerin sayıları imsakta sıfırlanır. |
+| resumeReading | Continue reading on the Quran page | Kur’an sayfasında “Okumaya devam et” |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Kaldığınız yer her durumda saklanır. Düğme ana sayfada her zaman vardır. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Ümmü’l-Kura (Suudi Arabistan) |
+| tabular | Fixed pattern | Sabit düzen |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Yaşadığınız yerde ay başka bir günde başladıysa kullanın. Ramazan, eyyâm-ı bîd ve hicri alarmlar da kayar. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Bazı telefonlar güç tasarrufu için hatırlatma ve alarmları geciktirir. Vaktinde gelmeleri için buradaki her şeye izin verin. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Bu olmadan hatırlatma, geri sayım veya alarm ekranı görünemez. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Bu olmadan hatırlatmalar ve alarmlar gecikebilir. |
+| rescheduleNow | Set everything again | Her şeyi yeniden kur |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders} hatırlatma ve {alarms} alarm kuruldu |
+| diagnostics | Coming up | Sırada |
+| scheduledCount | {count} set on this phone | Bu telefonda {count} kayıt kurulu |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Telefonunuz da her bildirim türünü sessize alabilir veya gizleyebilir. |
+| shownDetails | What the widgets show | Araç takımlarının gösterdikleri |
+| showCountdown | Time left | Kalan süre |
+| askOnHome | Ask if I am fasting | Oruçlu olup olmadığımı sor |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Planınız dışındaki günlerde ana sayfa sorar. Evet derseniz iftara geri sayar. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Planınızdaki günlerde gelirler. İftar hatırlatmaları, ana sayfada oruçlu olduğunuzu söylediğinizde de gelir. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez. |
+| nothingScheduled | Nothing is set. | Kurulu bir şey yok. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Bu dosya geri yüklenemez. “Yedekle” ile oluşturulmuş birini seçin. Daha yeni bir Ascend’den geliyorsa önce güncelleyin. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Oruç planınızı, vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil, alarmlar ve yer imleri kalır. |
+| channelReminders | Reminders | Hatırlatmalar |
+| adhanVolume | Volume of your own sounds | Kendi seslerinizin düzeyi |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | %100, telefonunuzun alarm sesi kadar yüksektir. |
+| pageApp | Same as the app | Uygulamayla aynı |
+| highLatitudeHint | Another choice for short nights may help. | Kısa geceler için başka bir seçim yardımcı olabilir. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “Okumaya devam et” ile okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz. |
+| saveAthkar | Save these athkar | Bu zikirleri kaydet |
+| tryAgain | Try again | Tekrar dene |
+| settingsLostTitle | Some settings were damaged | Bazı ayarlar bozulmuştu |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Okunamadılar ve varsayılan değerlerine döndüler. Alarmlarınıza, yer işaretlerinize ve okuma ilerlemenize dokunulmadı. Lütfen şehrinizi ve hatırlatmalarınızı kontrol edin. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Kayıtlı bazı alarmlar bozuk ve çalmayacak. Onları silip yeniden kurun. |
+| deleteDamagedAlarms | Delete damaged alarms | Bozuk alarmları sil |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Alarmlarınız yüklenemedi. Ascend’i kapatıp yeniden açın. |
+| planFailed | Reminders and alarms could not be updated | Hatırlatmalar ve alarmlar güncellenemedi |
+| planFailedHint | Those already set still ring. Tap to try again. | Önceden kurulmuş olanlar yine çalar. Tekrar denemek için dokunun. |
+| errorLog | Share error log | Hata kaydını paylaş |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Bir sorunu bulmaya yardımcı olur. Siz paylaşana kadar bu telefonda kalır. |
+| startFailed | Ascend could not start | Ascend başlatılamadı |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Hiçbir şey silinmedi. Tekrar deneyin veya telefonunuzu yeniden başlatın. |
+| exportFailed | The backup could not be saved. | Yedek kaydedilemedi. |
+| soundFailed | This file could not be added. Try another audio file. | Bu dosya eklenemedi. Başka bir ses dosyası deneyin. |
+| deleteSound | Delete {name}? | {name} silinsin mi? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Onu kullanan hatırlatmalar ve alarmlar bunun yerine “{sound}” sesini çalar. |
+| deleteLabel | Delete | Sil |
+| remindersAreOff | Reminders are off | Hatırlatmalar kapalı |
+| turnOn | Turn on | Aç |
+| bellOneDay | For this day only. After it, your settings apply again. | Yalnızca bu gün için. Sonra ayarların yeniden geçerli olur. |
+| restore | Restore | Geri yükle |
+| backupFrom | This backup is from {date}. | Bu yedeğin tarihi: {date}. |
+| undoForDays | You can undo this here for 7 days. | Bunu 7 gün boyunca buradan geri alabilirsin. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Oruç planın, vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin, alarmların, yer imlerin, okuma ilerlemen ve sayıların kalır. |
+| undoReplace | Undo restore or reset | Geri yüklemeyi veya sıfırlamayı geri al |
+| backFrom | Everything goes back to how it was on {date}. | Her şey {date} tarihindeki hâline döner. |
+| undone | Everything is back as it was | Her şey eski hâline döndü |
+| backupPrivate | Anyone who has the file can read it, including your location. | Dosyaya sahip olan herkes onu okuyabilir, konumun da dahil. |
+| notSaved | Your changes were not saved | Değişikliklerin kaydedilmedi |
+| keepEditing | Keep editing | Düzenlemeye devam et |
+| notLoaded | This could not be loaded. | Bu yüklenemedi. |
+| timeZoneUnknown | Choose a time zone from the list. | Listeden bir saat dilimi seç. |
+| startAgainHint | All counts of these athkar are cleared. | Bu zikirlerin tüm sayıları sıfırlanır. |
+| wrongAnswer | Not right. Try again. | Doğru değil. Tekrar dene. |
+| colorGreen | Green | Yeşil |
+| colorBlue | Blue | Mavi |
+| colorPurple | Purple | Mor |
+| colorRed | Red | Kırmızı |
+| colorOrange | Orange | Turuncu |
+| colorOlive | Olive | Zeytin yeşili |
+| colorGray | Gray | Gri |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle. |
+| fastDaysUndone | Changes to single days were removed | Tek günlük değişiklikler kaldırıldı |
+| settingsReset | Settings are back to their defaults | Ayarlar varsayılana döndü |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Namazlar, zikirler, oruç ve diğer vakitler için. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Hiçbir hatırlatma gelmez. Alarmlar yine çalar, geri sayım da kalır. |
+| offsetBefore | {offset} before | {offset} önce |
+| offsetAfter | {offset} after | {offset} sonra |
+| silentHint | Arrives without sound or vibration. | Ses ve titreşim olmadan gelir. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Telefonunuz sessizdeyken veya Rahatsız Etmeyin açıkken ses çıkarmaz. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Namaz vaktinde kaydınızın tamamını çalar. Bildirimden durdurabilirsiniz. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Ezanı duymak için Ses bölümünden kendi kaydınızı ekleyin. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Ezan ve eklediğiniz diğer sesler için. %100, telefonunuzun zil sesi kadar yüksektir. |
+| timeLeftHint | When off, only the time of the prayer shows. | Kapalıyken yalnızca namaz vakti görünür. |
+| expandHint | Swipe down on the notification to see them. | Görmek için bildirimi aşağı kaydırın. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Önceden gelen hatırlatmalar vakit girince de kaybolur. |
+| changeTo | Change to {mode} | Şuna değiştir: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | En çok imsak ve yatsıyı değiştirir. Caminizin kullandığını seçin. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Mezhepler ikindinin başlangıcında farklıdır. Hanefî’de daha geçtir. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Ekvatordan uzak yerlerde önemlidir; yazın hava tam kararmayabilir. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Her zaman birkaç dakika erken veya geç olan bir cami için. Hatırlatmalar ve alarmlar da kayar. |
+| gpsHint | Your position stays on this phone. | Konumunuz bu telefonda kalır. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Ascend’i başka bir yerde açtığınızda vakitler kendiliğinden değişir. |
+| travelNeedsGps | Works after you tap Use my location. | “Konumumu kullan”a dokunduktan sonra çalışır. |
+| zoneOf | {city} time | {city} saati |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Listede olmayan yerler için. Güney ve batı eksi değerdir. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | Ses düzeyi ve hafif başlangıç tüm alarmlar için geçerlidir. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | Alarm tam sesle başlamak yerine bu süre içinde yükselir. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Yarı uykuluyken daha zordur. Ertelemek için gerekmez. |
+| anchorHint | Moves with this time from day to day. | Günden güne bu vakitle birlikte değişir. |
+| labelHint | Shown while it rings. | Alarm çalarken gösterilir. |
+| noSnoozeHint | The alarm has no snooze button. | Alarmda erteleme düğmesi olmaz. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | 10 dakika boyunca kimsenin durdurmadığı alarm, bu hak bitene kadar kendini erteler. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Hicri takvim ayarlarınıza uyar. |
+| widgetLook | Appearance of both widgets | Her iki araç takımının görünümü |
+| opacityHint | At {percent} your wallpaper shows through. | {percent} iken duvar kâğıdınız arkadan görünür. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | Ana sayfa sabah zikirlerini imsaktan o vakte kadar sunar. |
+| eveningHint | Home offers the evening athkar between these times. | Ana sayfa akşam zikirlerini bu vakitler arasında sunar. |
+| arrivesAfter | Arrives after {prayer}. | {prayer} sonrasında gelir. |
+| tapOpensAthkar | A tap opens the athkar. | Dokununca zikirler açılır. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Ses ve titreşim, bildirim ayarlarındaki “Tüm namazlar” ile aynıdır. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Sayılar siz “Baştan başla”yı seçene kadar kalır. Zikir sayacı yine imsakta sıfırlanır. |
+| counterSettings | Counter settings | Sayaç ayarları |
+| keepAwakeHint | Uses more battery. | Daha çok pil harcar. |
+| goToPageOrJuz | Go to a page or juz | Bir sayfaya veya cüze git |
+| languageHint | For the app, notifications and widgets. | Uygulama, bildirimler ve araç takımları için. |
+| showsTime | Shows {time}. | {time} olarak gösterir. |
+| firstWeekdayHint | For calendars and lists of days. | Takvimler ve gün listeleri için. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Zikirlerin ve Kur’an’ın çubukları ve halkaları için. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Yüksek değer daha hızlıdır. Telefonunuz hareketi azaltıyorsa animasyon olmaz. |
+| calendarSystemHint | They can differ by a day or two. | Aralarında bir iki gün fark olabilir. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Bir şey gelmediyse bunu deneyin. Ayarlarınız olduğu gibi kalır. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Geri dönüş kaydedilemediği için hiçbir şey değiştirilmedi. Biraz yer açıp yeniden deneyin. |
+| undoFailed | This could not be undone. | Bu geri alınamadı. |
+
+## Indonesian (`id`): 151 texts
+
+| Key | English | Indonesian |
+|---|---|---|
+| update | Use this place | Gunakan tempat ini |
+| anchor | When | Kapan |
+| label | Name | Nama |
+| challenge | To stop the alarm | Untuk menghentikan alarm |
+| choose | Use this sound | Gunakan suara ini |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Saat Anda membuka Ascend di tempat lain, aplikasi bertanya dulu. |
+| highLatitude | Fajr and Isha on short nights | Subuh dan Isya pada malam yang pendek |
+| automatic | Automatic (recommended) | Otomatis (disarankan) |
+| middleOfNight | Up to the middle of the night | Sampai pertengahan malam |
+| seventhOfNight | Within the first and last seventh of the night | Dalam sepertujuh pertama dan terakhir malam |
+| twilightAngle | By the angle of the method | Menurut sudut metode |
+| useSuggested | Use the usual method for my country | Gunakan metode yang lazim di negara saya |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Menampilkan ikamah masjid Anda di bawah tiap salat di beranda, dihitung dari azan. Tanpa pengingat. |
+| pureBlack | Pure black | Hitam pekat |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Untuk mode gelap. Dapat menghemat baterai pada layar OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Memakai warna wallpaper Anda, bukan warna aksen di bawah. |
+| allowReminders | Reminders | Pengingat |
+| showPersistent | Show the next prayer | Tampilkan salat berikutnya |
+| defaultForAll | All prayers | Semua salat |
+| usesDefault | Same as “All prayers” | Sama dengan “Semua salat” |
+| useDefault | Use the settings of “All prayers” | Gunakan setelan “Semua salat” |
+| delivery | How it alerts | Cara memberi tahu |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Pilih rekaman Anda di Suara. Sampai saat itu, nada pendek yang diputar. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Pada jam-jam ini pengingat datang tanpa suara atau getaran, termasuk Subuh jika jatuh di dalamnya. Alarm tetap berbunyi. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Rekaman Anda tidak diputar. Pengingat datang tanpa suara. |
+| alarmDefaultsHint | New alarms start with these. | Alarm baru dimulai dengan setelan ini. |
+| volumeRamp | Start quietly | Mulai pelan |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Hitungan semua zikir dihapus saat Subuh. |
+| resumeReading | Continue reading on the Quran page | “Lanjut membaca” di halaman Al-Qur’an |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Tempat Anda tetap disimpan. Tombolnya selalu ada di beranda. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arab Saudi) |
+| tabular | Fixed pattern | Pola tetap |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Gunakan ini jika bulan dimulai pada hari lain di tempat Anda. Ramadan, Ayyamul Bidh, dan alarm Hijriah ikut bergeser. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Beberapa ponsel menahan pengingat dan alarm untuk menghemat daya. Izinkan semuanya di sini agar datang tepat waktu. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Tanpa ini, pengingat, hitung mundur, dan layar alarm tidak dapat muncul. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Tanpa ini, pengingat dan alarm bisa terlambat. |
+| rescheduleNow | Set everything again | Atur semuanya lagi |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders} pengingat dan {alarms} alarm telah diatur |
+| diagnostics | Coming up | Berikutnya |
+| scheduledCount | {count} set on this phone | {count} diatur di ponsel ini |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Ponsel Anda juga dapat membisukan atau menyembunyikan tiap jenis notifikasi. |
+| shownDetails | What the widgets show | Yang ditampilkan widget |
+| showCountdown | Time left | Sisa waktu |
+| askOnHome | Ask if I am fasting | Tanyakan apakah saya berpuasa |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Pada hari di luar rencana Anda, beranda bertanya. Setelah menjawab ya, beranda menghitung mundur ke buka puasa. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Pengingat ini datang pada hari-hari rencana Anda. Pengingat buka puasa juga datang saat Anda menyatakan di beranda bahwa Anda berpuasa. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang. |
+| nothingScheduled | Nothing is set. | Tidak ada yang diatur. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Berkas ini tidak dapat dipulihkan. Pilih berkas yang dibuat dengan “Cadangkan”. Jika berasal dari Ascend yang lebih baru, perbarui dulu. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Menghapus rencana puasa, koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, alarm, dan penanda tetap ada. |
+| channelReminders | Reminders | Pengingat |
+| adhanVolume | Volume of your own sounds | Volume suara Anda sendiri |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% sekeras volume alarm ponsel Anda. |
+| pageApp | Same as the app | Sama dengan aplikasi |
+| highLatitudeHint | Another choice for short nights may help. | Pilihan lain untuk malam yang pendek mungkin membantu. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Ayat yang Anda baca dengan “Lanjut membaca” dihitung, masing-masing sekali sehari. Hanya Anda yang melihatnya. |
+| saveAthkar | Save these athkar | Simpan zikir ini |
+| tryAgain | Try again | Coba lagi |
+| settingsLostTitle | Some settings were damaged | Beberapa setelan rusak |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Setelan itu tidak dapat dibaca dan kembali ke nilai bawaan. Alarm, penanda, dan kemajuan bacaan Anda tidak berubah. Periksa kota dan pengingat Anda. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Beberapa alarm tersimpan rusak dan tidak akan berbunyi. Hapus lalu atur kembali. |
+| deleteDamagedAlarms | Delete damaged alarms | Hapus alarm yang rusak |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Alarm Anda tidak dapat dimuat. Tutup Ascend lalu buka kembali. |
+| planFailed | Reminders and alarms could not be updated | Pengingat dan alarm tidak dapat diperbarui |
+| planFailedHint | Those already set still ring. Tap to try again. | Yang sudah diatur tetap berbunyi. Ketuk untuk mencoba lagi. |
+| errorLog | Share error log | Bagikan catatan kesalahan |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Membantu menemukan masalah. Tetap di ponsel ini sampai Anda membagikannya. |
+| startFailed | Ascend could not start | Ascend tidak dapat dimulai |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Tidak ada yang dihapus. Coba lagi atau mulai ulang ponsel Anda. |
+| exportFailed | The backup could not be saved. | Cadangan tidak dapat disimpan. |
+| soundFailed | This file could not be added. Try another audio file. | Berkas ini tidak dapat ditambahkan. Coba berkas audio lain. |
+| deleteSound | Delete {name}? | Hapus {name}? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Pengingat dan alarm yang memakainya akan memutar “{sound}”. |
+| deleteLabel | Delete | Hapus |
+| remindersAreOff | Reminders are off | Pengingat nonaktif |
+| turnOn | Turn on | Aktifkan |
+| bellOneDay | For this day only. After it, your settings apply again. | Hanya untuk hari ini. Setelah itu setelan Anda berlaku lagi. |
+| restore | Restore | Pulihkan |
+| backupFrom | This backup is from {date}. | Cadangan ini dari {date}. |
+| undoForDays | You can undo this here for 7 days. | Anda dapat mengurungkannya di sini selama 7 hari. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Rencana puasa, koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, alarm, penanda, kemajuan bacaan, dan hitungan Anda tetap ada. |
+| undoReplace | Undo restore or reset | Urungkan pemulihan atau reset |
+| backFrom | Everything goes back to how it was on {date}. | Semuanya kembali seperti pada {date}. |
+| undone | Everything is back as it was | Semuanya kembali seperti semula |
+| backupPrivate | Anyone who has the file can read it, including your location. | Siapa pun yang memiliki berkas ini dapat membacanya, termasuk lokasi Anda. |
+| notSaved | Your changes were not saved | Perubahan Anda tidak disimpan |
+| keepEditing | Keep editing | Lanjutkan mengedit |
+| notLoaded | This could not be loaded. | Ini tidak dapat dimuat. |
+| timeZoneUnknown | Choose a time zone from the list. | Pilih zona waktu dari daftar. |
+| startAgainHint | All counts of these athkar are cleared. | Semua hitungan zikir ini dihapus. |
+| wrongAnswer | Not right. Try again. | Belum benar. Coba lagi. |
+| colorGreen | Green | Hijau |
+| colorBlue | Blue | Biru |
+| colorPurple | Purple | Ungu |
+| colorRed | Red | Merah |
+| colorOrange | Orange | Oranye |
+| colorOlive | Olive | Zaitun |
+| colorGray | Gray | Abu-abu |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit. |
+| fastDaysUndone | Changes to single days were removed | Perubahan hari tertentu dihapus |
+| settingsReset | Settings are back to their defaults | Setelan kembali ke bawaan |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Untuk salat, zikir, puasa, dan waktu lainnya. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Tidak ada pengingat yang datang. Alarm tetap berbunyi dan hitung mundur tetap ada. |
+| offsetBefore | {offset} before | {offset} sebelumnya |
+| offsetAfter | {offset} after | {offset} sesudahnya |
+| silentHint | Arrives without sound or vibration. | Datang tanpa suara atau getaran. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Tidak berbunyi saat ponsel Anda dalam mode senyap atau Jangan Ganggu. |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Memutar seluruh rekaman Anda pada waktu salat. Anda dapat menghentikannya dari notifikasi. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Untuk mendengar azan, tambahkan rekaman Anda sendiri di Suara. |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Untuk azan dan suara lain yang Anda tambahkan. 100% sekeras nada dering ponsel Anda. |
+| timeLeftHint | When off, only the time of the prayer shows. | Jika nonaktif, hanya waktu salat yang ditampilkan. |
+| expandHint | Swipe down on the notification to see them. | Geser notifikasi ke bawah untuk melihatnya. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Pengingat yang datang lebih awal juga hilang saat waktunya tiba. |
+| changeTo | Change to {mode} | Ubah ke: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Terutama mengubah Subuh dan Isya. Pilih yang dipakai masjid Anda. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Mazhab berbeda tentang awal Asar. Menurut Hanafi lebih lambat. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Penting di tempat jauh dari khatulistiwa, yang mungkin tidak benar-benar gelap di musim panas. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Untuk masjid yang selalu beberapa menit lebih awal atau lambat. Pengingat dan alarm ikut bergeser. |
+| gpsHint | Your position stays on this phone. | Posisi Anda tetap berada di ponsel ini. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Saat Anda membuka Ascend di tempat lain, waktunya menyesuaikan sendiri. |
+| travelNeedsGps | Works after you tap Use my location. | Berfungsi setelah Anda mengetuk “Gunakan lokasi saya”. |
+| zoneOf | {city} time | waktu {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Untuk tempat yang tidak ada di daftar. Selatan dan barat bernilai negatif. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | Volume dan mulai pelan berlaku untuk semua alarm. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | Alarm makin keras selama waktu ini, tidak langsung dengan volume penuh. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | Lebih sulit dilakukan saat setengah tidur. Untuk menunda tidak diperlukan. |
+| anchorHint | Moves with this time from day to day. | Ikut bergeser bersama waktu ini dari hari ke hari. |
+| labelHint | Shown while it rings. | Ditampilkan saat alarm berbunyi. |
+| noSnoozeHint | The alarm has no snooze button. | Alarm tidak memiliki tombol tunda. |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Alarm yang tidak dihentikan selama 10 menit akan menunda sendiri sampai jatah ini habis. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Mengikuti setelan kalender Hijriah Anda. |
+| widgetLook | Appearance of both widgets | Tampilan kedua widget |
+| opacityHint | At {percent} your wallpaper shows through. | Pada {percent}, wallpaper Anda terlihat di baliknya. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | Beranda menawarkan zikir pagi dari Subuh sampai saat itu. |
+| eveningHint | Home offers the evening athkar between these times. | Beranda menawarkan zikir petang di antara waktu ini. |
+| arrivesAfter | Arrives after {prayer}. | Datang setelah {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Ketuk untuk membuka zikirnya. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Suara dan getarannya sama dengan “Semua salat” di setelan notifikasi. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Hitungan tetap ada sampai Anda memilih “Mulai lagi”. Penghitung zikir tetap dihapus saat Subuh. |
+| counterSettings | Counter settings | Setelan penghitung |
+| keepAwakeHint | Uses more battery. | Memakai lebih banyak baterai. |
+| goToPageOrJuz | Go to a page or juz | Buka halaman atau juz |
+| languageHint | For the app, notifications and widgets. | Untuk aplikasi, notifikasi, dan widget. |
+| showsTime | Shows {time}. | Menampilkan {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Untuk kalender dan daftar hari. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Untuk bilah dan lingkaran zikir dan Al-Qur’an. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Makin tinggi makin cepat. Tidak ada animasi saat ponsel Anda mengurangi gerakan. |
+| calendarSystemHint | They can differ by a day or two. | Keduanya bisa berbeda satu atau dua hari. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Coba ini jika ada yang tidak datang. Setelan Anda tetap seperti semula. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Tidak ada yang diubah, karena cara untuk kembali tidak dapat disimpan. Kosongkan penyimpanan lalu coba lagi. |
+| undoFailed | This could not be undone. | Ini tidak dapat diurungkan. |
+
+## Russian (`ru`): 149 texts
+
+| Key | English | Russian |
+|---|---|---|
+| update | Use this place | Использовать это место |
+| anchor | When | Когда |
+| challenge | To stop the alarm | Чтобы выключить будильник |
+| choose | Use this sound | Использовать этот звук |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Когда вы открываете Ascend в другом месте, он сначала спрашивает. |
+| highLatitude | Fajr and Isha on short nights | Фаджр и иша в короткие ночи |
+| automatic | Automatic (recommended) | Автоматически (рекомендуется) |
+| middleOfNight | Up to the middle of the night | До середины ночи |
+| seventhOfNight | Within the first and last seventh of the night | В первой и последней седьмой части ночи |
+| twilightAngle | By the angle of the method | По углу метода |
+| useSuggested | Use the usual method for my country | Использовать обычный метод моей страны |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Показывает икамат вашей мечети под каждым намазом на главной, считая от азана. Не напоминает. |
+| pureBlack | Pure black | Чистый чёрный |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | Для тёмной темы. Может экономить заряд на экранах OLED. |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Берёт цвета ваших обоев вместо акцентного цвета ниже. |
+| allowReminders | Reminders | Напоминания |
+| showPersistent | Show the next prayer | Показывать следующий намаз |
+| defaultForAll | All prayers | Все намазы |
+| usesDefault | Same as “All prayers” | Как «Все намазы» |
+| useDefault | Use the settings of “All prayers” | Использовать настройки «Все намазы» |
+| delivery | How it alerts | Как оповещает |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Выберите свою запись в разделе «Звук». До этого звучит короткий сигнал. |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | В эти часы напоминания приходят без звука и вибрации, в том числе о фаджре, если он попадает в них. Будильники звонят. |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Ваша запись не звучит. Напоминание приходит без звука. |
+| alarmDefaultsHint | New alarms start with these. | Новые будильники начинают с этих настроек. |
+| volumeRamp | Start quietly | Начинать тихо |
+| dailyResetHint | The counts of all athkar clear at Fajr. | Счёт всех азкаров сбрасывается на фаджр. |
+| resumeReading | Continue reading on the Quran page | «Продолжить чтение» на странице Корана |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | Ваше место сохраняется в любом случае. На главной кнопка есть всегда. |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | Умм аль-Кура (Саудовская Аравия) |
+| tabular | Fixed pattern | Постоянная схема |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Если у вас месяц начался в другой день. Рамадан, Белые дни и будильники по хиджре тоже сдвигаются. |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | Некоторые телефоны задерживают напоминания и будильники ради экономии заряда. Разрешите здесь всё, чтобы они приходили вовремя. |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | Без этого не появятся ни напоминания, ни отсчёт, ни экран будильника. |
+| permissionExactWhy | Without this, reminders and alarms can come late. | Без этого напоминания и будильники могут опаздывать. |
+| rescheduleNow | Set everything again | Поставить всё заново |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | Поставлено напоминаний: {reminders}, будильников: {alarms} |
+| diagnostics | Coming up | Ближайшие |
+| scheduledCount | {count} set on this phone | Поставлено на этом телефоне: {count} |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Телефон тоже может отключить звук или скрыть отдельные виды уведомлений. |
+| shownDetails | What the widgets show | Что показывают виджеты |
+| showCountdown | Time left | Оставшееся время |
+| askOnHome | Ask if I am fasting | Спрашивать, держу ли я пост |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | В дни вне вашего плана главная страница спрашивает. После «Да» идёт отсчёт до ифтара. |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Они приходят в дни вашего плана. Об ифтаре — и тогда, когда вы отметили на главной, что держите пост. |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | Напоминания выключены в настройках уведомлений, поэтому эти не придут. |
+| nothingScheduled | Nothing is set. | Ничего не поставлено. |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Этот файл нельзя восстановить. Выберите файл, созданный через «Создать копию». Если он из более новой версии Ascend, сначала обновите приложение. |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Стирает план поста, поправки времени, напоминания и все остальные настройки. Место, язык, будильники и закладки остаются. |
+| channelReminders | Reminders | Напоминания |
+| adhanVolume | Volume of your own sounds | Громкость ваших звуков |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % — громкость будильника в телефоне. |
+| highLatitudeHint | Another choice for short nights may help. | Может помочь другой вариант для коротких ночей. |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Засчитываются аяты, прочитанные через «Продолжить чтение», каждый раз в день. Это видите только вы. |
+| saveAthkar | Save these athkar | Сохранить эти азкары |
+| tryAgain | Try again | Повторить |
+| settingsLostTitle | Some settings were damaged | Некоторые настройки были повреждены |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Их не удалось прочитать, и они сброшены на значения по умолчанию. Будильники, закладки и прогресс чтения не затронуты. Проверьте город и напоминания. |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Некоторые сохранённые будильники повреждены и не прозвонят. Удалите их и создайте заново. |
+| deleteDamagedAlarms | Delete damaged alarms | Удалить повреждённые будильники |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Не удалось загрузить будильники. Закройте Ascend и откройте снова. |
+| planFailed | Reminders and alarms could not be updated | Не удалось обновить напоминания и будильники |
+| planFailedHint | Those already set still ring. Tap to try again. | Уже заданные всё равно прозвонят. Нажмите, чтобы повторить. |
+| errorLog | Share error log | Поделиться журналом ошибок |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | Помогает найти причину сбоя. Остаётся на этом телефоне, пока вы им не поделитесь. |
+| startFailed | Ascend could not start | Не удалось запустить Ascend |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | Ничего не удалено. Повторите попытку или перезагрузите телефон. |
+| exportFailed | The backup could not be saved. | Не удалось сохранить резервную копию. |
+| soundFailed | This file could not be added. Try another audio file. | Не удалось добавить этот файл. Попробуйте другой аудиофайл. |
+| deleteSound | Delete {name}? | Удалить «{name}»? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | Напоминания и будильники с этим звуком будут играть «{sound}». |
+| deleteLabel | Delete | Удалить |
+| remindersAreOff | Reminders are off | Напоминания выключены |
+| turnOn | Turn on | Включить |
+| bellOneDay | For this day only. After it, your settings apply again. | Только на этот день. Потом снова действуют ваши настройки. |
+| restore | Restore | Восстановить |
+| backupFrom | This backup is from {date}. | Дата этой копии: {date}. |
+| undoForDays | You can undo this here for 7 days. | Это можно отменить здесь в течение 7 дней. |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | План поста, поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык, будильники, закладки, прогресс чтения и счёт останутся. |
+| undoReplace | Undo restore or reset | Отменить восстановление или сброс |
+| backFrom | Everything goes back to how it was on {date}. | Всё станет таким, каким было на дату: {date}. |
+| undone | Everything is back as it was | Всё снова как было |
+| backupPrivate | Anyone who has the file can read it, including your location. | Любой, у кого есть файл, может его прочитать, включая ваше место. |
+| notSaved | Your changes were not saved | Изменения не сохранены |
+| keepEditing | Keep editing | Продолжить |
+| notLoaded | This could not be loaded. | Не удалось загрузить. |
+| timeZoneUnknown | Choose a time zone from the list. | Выберите часовой пояс из списка. |
+| startAgainHint | All counts of these athkar are cleared. | Весь счёт этих азкаров будет сброшен. |
+| wrongAnswer | Not right. Try again. | Неверно. Попробуйте ещё раз. |
+| colorGreen | Green | Зелёный |
+| colorBlue | Blue | Синий |
+| colorPurple | Purple | Фиолетовый |
+| colorRed | Red | Красный |
+| colorOrange | Orange | Оранжевый |
+| colorOlive | Olive | Оливковый |
+| colorGray | Gray | Серый |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Показаны только первые аяты ({count}). Добавьте слово, чтобы уточнить поиск. |
+| fastDaysUndone | Changes to single days were removed | Изменения отдельных дней удалены |
+| settingsReset | Settings are back to their defaults | Настройки сброшены |
+| remindersOnHint | For prayers, athkar, fasting and other times. | Для намазов, азкаров, поста и других времён. |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Напоминания не приходят. Будильники звонят, и отсчёт остаётся. |
+| offsetBefore | {offset} before | за {offset} |
+| offsetAfter | {offset} after | спустя {offset} |
+| silentHint | Arrives without sound or vibration. | Приходит без звука и вибрации. |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | Не звучит, пока телефон в беззвучном режиме или в режиме «Не беспокоить». |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | Во время намаза звучит вся ваша запись. Остановить её можно в уведомлении. |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | Чтобы слышать азан, добавьте свою запись в разделе «Звук». |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | Для азана и других добавленных вами звуков. 100 % — громкость звонка телефона. |
+| timeLeftHint | When off, only the time of the prayer shows. | Если выключено, видно только время намаза. |
+| expandHint | Swipe down on the notification to see them. | Чтобы увидеть их, проведите по уведомлению вниз. |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | Заблаговременные напоминания исчезают и тогда, когда наступает время. |
+| changeTo | Change to {mode} | Сменить на: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | Больше всего влияет на фаджр и иша. Выберите тот, что принят в вашей мечети. |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | Школы расходятся в том, когда начинается аср. По ханафитской — позже. |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | Важно вдали от экватора, где летом может не темнеть полностью. |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | Для мечети, где время всегда на несколько минут раньше или позже. Напоминания и будильники тоже сдвигаются. |
+| gpsHint | Your position stays on this phone. | Ваше местоположение остаётся на этом телефоне. |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | Когда вы открываете Ascend в другом месте, времена меняются сами. |
+| travelNeedsGps | Works after you tap Use my location. | Работает после нажатия «Использовать моё местоположение». |
+| zoneOf | {city} time | время: {city} |
+| coordinatesHint | For places that are not in the list. South and west are negative. | Для мест, которых нет в списке. Юг и запад — со знаком минус. |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | Громкость и тихое начало действуют для всех будильников. |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | Будильник становится громче за это время, а не звучит сразу на полной громкости. |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | В полусне это сделать труднее. Чтобы отложить, это не нужно. |
+| anchorHint | Moves with this time from day to day. | Сдвигается вместе с этим временем изо дня в день. |
+| labelHint | Shown while it rings. | Показывается во время звонка. |
+| noSnoozeHint | The alarm has no snooze button. | У будильника нет кнопки «Отложить». |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | Если будильник 10 минут никто не выключает, он откладывается сам, пока не исчерпает это число. |
+| hijriMonthsHint | Follows your Hijri calendar settings. | Следует вашим настройкам календаря хиджры. |
+| widgetLook | Appearance of both widgets | Оформление обоих виджетов |
+| opacityHint | At {percent} your wallpaper shows through. | При {percent} сквозь виджет видны обои. |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | Главная страница предлагает утренние азкары с фаджра до этого времени. |
+| eveningHint | Home offers the evening athkar between these times. | Главная страница предлагает вечерние азкары между этими временами. |
+| arrivesAfter | Arrives after {prayer}. | Приходит после: {prayer}. |
+| tapOpensAthkar | A tap opens the athkar. | Нажатие открывает азкары. |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Звук и вибрация — как у «Все намазы» в настройках уведомлений. |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Счёт сохраняется, пока вы не выберете «Начать заново». Счётчик зикра всё равно сбрасывается на фаджр. |
+| counterSettings | Counter settings | Настройки счётчика |
+| keepAwakeHint | Uses more battery. | Расходует больше заряда. |
+| goToPageOrJuz | Go to a page or juz | Перейти к странице или джузу |
+| languageHint | For the app, notifications and widgets. | Для приложения, уведомлений и виджетов. |
+| showsTime | Shows {time}. | Показывает {time}. |
+| firstWeekdayHint | For calendars and lists of days. | Для календарей и списков дней. |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | Для полос и колец в азкарах и Коране. |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Чем больше, тем быстрее. Анимации нет, если на телефоне уменьшено движение. |
+| calendarSystemHint | They can differ by a day or two. | Они могут расходиться на день-два. |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Попробуйте, если что-то не пришло. Ваши настройки не изменятся. |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | Ничего не изменено: не удалось сохранить возможность вернуть всё назад. Освободите место и попробуйте снова. |
+| undoFailed | This could not be undone. | Не удалось отменить. |
+
+## Chinese (`zh`): 149 texts
+
+| Key | English | Chinese |
+|---|---|---|
+| update | Use this place | 使用此地点 |
+| anchor | When | 何时响铃 |
+| label | Name | 名称 |
+| challenge | To stop the alarm | 停止闹钟的方式 |
+| choose | Use this sound | 使用此声音 |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | 您在其他地方打开 Ascend 时，会先询问您。 |
+| highLatitude | Fajr and Isha on short nights | 短夜时的晨礼和宵礼 |
+| automatic | Automatic (recommended) | 自动（推荐） |
+| middleOfNight | Up to the middle of the night | 以夜晚的中点为限 |
+| seventhOfNight | Within the first and last seventh of the night | 在夜晚的前七分之一和后七分之一之内 |
+| twilightAngle | By the angle of the method | 按所选方法的角度 |
+| useSuggested | Use the usual method for my country | 使用我所在国家的常用方法 |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | 在首页每次礼拜下方显示您清真寺的成拜时间，从宣礼算起。不会发出提醒。 |
+| pureBlack | Pure black | 纯黑 |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | 用于深色模式。在 OLED 屏幕上可以省电。 |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | 使用壁纸的颜色，而不是下方的强调色。 |
+| allowReminders | Reminders | 提醒 |
+| showPersistent | Show the next prayer | 显示下一次礼拜 |
+| defaultForAll | All prayers | 所有礼拜 |
+| usesDefault | Same as “All prayers” | 与“所有礼拜”相同 |
+| useDefault | Use the settings of “All prayers” | 使用“所有礼拜”的设置 |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | 请在“声音”中选择您的录音。在此之前会播放一段短音。 |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | 在此时段内，提醒送达时没有声音和振动，晨礼若在其中也一样。闹钟仍会响铃。 |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | 不播放您的录音。提醒静音送达。 |
+| alarmDefaultsHint | New alarms start with these. | 新闹钟会采用这些设置。 |
+| volumeRamp | Start quietly | 轻声开始 |
+| dailyResetHint | The counts of all athkar clear at Fajr. | 所有记主词的计数在晨礼时清零。 |
+| resumeReading | Continue reading on the Quran page | 在古兰经页面显示“继续阅读” |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | 无论开关与否，都会保留您的位置。首页始终有此按钮。 |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | 乌姆古拉历（沙特阿拉伯） |
+| tabular | Fixed pattern | 固定规律 |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | 如果您所在地的月份从另一天开始，请使用此项。斋月、白日斋和伊斯兰历闹钟也会随之调整。 |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | 有些手机会为了省电而延迟提醒和闹钟。请允许此处的所有项目，让它们准时送达。 |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | 没有此权限，就无法显示提醒、倒计时或闹钟界面。 |
+| permissionExactWhy | Without this, reminders and alarms can come late. | 没有此权限，提醒和闹钟可能会延迟。 |
+| rescheduleNow | Set everything again | 重新设置全部 |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | 已设置 {reminders} 个提醒和 {alarms} 个闹钟 |
+| diagnostics | Coming up | 接下来 |
+| scheduledCount | {count} set on this phone | 这部手机上已设置 {count} 个 |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | 手机也可以分别静音或隐藏每类通知。 |
+| shownDetails | What the widgets show | 小组件显示的内容 |
+| showCountdown | Time left | 剩余时间 |
+| askOnHome | Ask if I am fasting | 询问我是否封斋 |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | 在计划以外的日子，首页会询问您。回答“是”后，会显示到开斋的倒计时。 |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | 它们会在计划中的日子送达。您在首页表示正在封斋时，也会收到开斋提醒。 |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | 通知设置中的提醒已关闭，因此这些提醒不会送达。 |
+| nothingScheduled | Nothing is set. | 没有任何设置。 |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | 无法恢复此文件。请选择用“备份”创建的文件。如果它来自更新版本的 Ascend，请先更新应用。 |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | 清除您的封斋计划、时间校正、提醒和所有其他设置。位置、语言、闹钟和书签会保留。 |
+| channelReminders | Reminders | 提醒 |
+| adhanVolume | Volume of your own sounds | 您添加的声音的音量 |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% 与手机的闹钟音量一样响。 |
+| highLatitudeHint | Another choice for short nights may help. | 换一种短夜选项也许可以解决。 |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | 通过“继续阅读”读的经文会计入，每节每天一次。只有您能看到。 |
+| saveAthkar | Save these athkar | 收藏这些记主词 |
+| tryAgain | Try again | 重试 |
+| settingsLostTitle | Some settings were damaged | 部分设置已损坏 |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | 这些设置无法读取，已恢复为默认值。您的闹钟、书签和阅读进度没有改变。请检查您的城市和提醒。 |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | 部分已保存的闹钟已损坏，不会响铃。请删除后重新设置。 |
+| deleteDamagedAlarms | Delete damaged alarms | 删除损坏的闹钟 |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | 无法加载闹钟。请关闭 Ascend 后重新打开。 |
+| planFailed | Reminders and alarms could not be updated | 无法更新提醒和闹钟 |
+| planFailedHint | Those already set still ring. Tap to try again. | 已设置的仍会响铃。点按重试。 |
+| errorLog | Share error log | 分享错误日志 |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | 有助于查找问题。在您分享之前，它只保留在此手机上。 |
+| startFailed | Ascend could not start | Ascend 无法启动 |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | 没有删除任何内容。请重试或重启手机。 |
+| exportFailed | The backup could not be saved. | 无法保存备份。 |
+| soundFailed | This file could not be added. Try another audio file. | 无法添加此文件。请尝试其他音频文件。 |
+| deleteSound | Delete {name}? | 删除“{name}”？ |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | 使用它的提醒和闹钟将改为播放“{sound}”。 |
+| deleteLabel | Delete | 删除 |
+| remindersAreOff | Reminders are off | 提醒已关闭 |
+| turnOn | Turn on | 打开 |
+| bellOneDay | For this day only. After it, your settings apply again. | 仅限这一天。之后恢复您的设置。 |
+| restore | Restore | 恢复 |
+| backupFrom | This backup is from {date}. | 此备份的日期是{date}。 |
+| undoForDays | You can undo this here for 7 days. | 7 天内可以在这里撤销。 |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | 斋戒计划、时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。 |
+| undoReplace | Undo restore or reset | 撤销恢复或重置 |
+| backFrom | Everything goes back to how it was on {date}. | 一切会回到{date}时的状态。 |
+| undone | Everything is back as it was | 一切已恢复原样 |
+| backupPrivate | Anyone who has the file can read it, including your location. | 任何拿到此文件的人都能读取其中内容，包括您的位置。 |
+| notSaved | Your changes were not saved | 您的更改未保存 |
+| keepEditing | Keep editing | 继续编辑 |
+| notLoaded | This could not be loaded. | 无法加载此内容。 |
+| timeZoneUnknown | Choose a time zone from the list. | 请从列表中选择时区。 |
+| startAgainHint | All counts of these athkar are cleared. | 这组记主词的所有计数都会清零。 |
+| wrongAnswer | Not right. Try again. | 不正确，请再试一次。 |
+| colorGreen | Green | 绿色 |
+| colorBlue | Blue | 蓝色 |
+| colorPurple | Purple | 紫色 |
+| colorRed | Red | 红色 |
+| colorOrange | Orange | 橙色 |
+| colorOlive | Olive | 橄榄色 |
+| colorGray | Gray | 灰色 |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | 仅显示前 {count} 节经文。再加一个词可缩小范围。 |
+| fastDaysUndone | Changes to single days were removed | 单日更改已移除 |
+| settingsReset | Settings are back to their defaults | 设置已恢复默认 |
+| remindersOnHint | For prayers, athkar, fasting and other times. | 用于礼拜、记主词、封斋和其他时间。 |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | 不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。 |
+| offsetBefore | {offset} before | 提前 {offset} |
+| offsetAfter | {offset} after | {offset}后 |
+| silentHint | Arrives without sound or vibration. | 送达时没有声音和振动。 |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | 手机处于静音或勿扰模式时不会发出声音。 |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | 礼拜时间到时播放您的完整录音。可在通知中停止。 |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | 想听宣礼，请在“声音”中添加您自己的录音。 |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | 用于宣礼和您添加的其他声音。100% 与手机铃声一样响。 |
+| timeLeftHint | When off, only the time of the prayer shows. | 关闭时，只显示礼拜时间。 |
+| expandHint | Swipe down on the notification to see them. | 在通知上向下滑动即可查看。 |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | 提前送达的提醒也会在时间到时消失。 |
+| changeTo | Change to {mode} | 更改为{mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | 主要影响晨礼和宵礼。请选择您的清真寺使用的方法。 |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | 各教法学派对晡礼开始时间看法不同。哈乃斐派较晚。 |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | 适用于远离赤道的地区，那里夏天可能不会完全天黑。 |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | 适用于总是早几分钟或晚几分钟的清真寺。提醒和闹钟也会随之调整。 |
+| gpsHint | Your position stays on this phone. | 您的位置只保存在这部手机上。 |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | 您在其他地方打开 Ascend 时，时间会自动更新。 |
+| travelNeedsGps | Works after you tap Use my location. | 点按“使用我的位置”后才会生效。 |
+| zoneOf | {city} time | {city} 时间 |
+| coordinatesHint | For places that are not in the list. South and west are negative. | 用于列表中没有的地方。南纬和西经为负数。 |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | 音量和轻声开始适用于所有闹钟。 |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | 闹钟会在这段时间内逐渐变响，而不是一开始就用最大音量。 |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | 半睡半醒时更难完成。稍后提醒不需要这样做。 |
+| anchorHint | Moves with this time from day to day. | 每天随此时间变化。 |
+| labelHint | Shown while it rings. | 响铃时显示。 |
+| noSnoozeHint | The alarm has no snooze button. | 闹钟没有稍后提醒按钮。 |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | 闹钟若 10 分钟无人停止，会自动稍后再响，直到用完这些次数。 |
+| hijriMonthsHint | Follows your Hijri calendar settings. | 依照您的伊斯兰历设置。 |
+| widgetLook | Appearance of both widgets | 两个小组件的外观 |
+| opacityHint | At {percent} your wallpaper shows through. | {percent} 时会透出您的壁纸。 |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | 首页会从晨礼到此时间显示早晨记主词。 |
+| eveningHint | Home offers the evening athkar between these times. | 首页会在这两个时间之间显示傍晚记主词。 |
+| arrivesAfter | Arrives after {prayer}. | 在{prayer}后送达。 |
+| tapOpensAthkar | A tap opens the athkar. | 点按即可打开记主词。 |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | 声音和振动与通知设置中的“所有礼拜”相同。 |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | 计数会保留，直到您选择“重新开始”。记主词计数器仍会在晨礼时清零。 |
+| counterSettings | Counter settings | 计数器设置 |
+| keepAwakeHint | Uses more battery. | 会更耗电。 |
+| goToPageOrJuz | Go to a page or juz | 前往某页或某卷 |
+| languageHint | For the app, notifications and widgets. | 用于应用、通知和小组件。 |
+| showsTime | Shows {time}. | 显示为 {time}。 |
+| firstWeekdayHint | For calendars and lists of days. | 用于日历和星期列表。 |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | 用于记主词和古兰经的进度条和圆环。 |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | 数值越高越快。手机开启减弱动态效果时没有动画。 |
+| calendarSystemHint | They can differ by a day or two. | 两者可能相差一两天。 |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | 如果有提醒没有送达，请试试这个。您的设置保持不变。 |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | 未作任何更改，因为无法保存用于撤销的副本。请释放一些存储空间后重试。 |
+| undoFailed | This could not be undone. | 无法撤销。 |
+
+## Hindi (`hi`): 150 texts
+
+| Key | English | Hindi |
+|---|---|---|
+| update | Use this place | यह जगह इस्तेमाल करें |
+| anchor | When | कब |
+| challenge | To stop the alarm | अलार्म बंद करने के लिए |
+| choose | Use this sound | यह आवाज़ इस्तेमाल करें |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | जब आप किसी और जगह Ascend खोलते हैं, वह पहले पूछता है। |
+| highLatitude | Fajr and Isha on short nights | छोटी रातों में फ़ज्र और इशा |
+| automatic | Automatic (recommended) | अपने आप (सुझाया गया) |
+| middleOfNight | Up to the middle of the night | रात के मध्य तक |
+| seventhOfNight | Within the first and last seventh of the night | रात के पहले और आख़िरी सातवें हिस्से में |
+| twilightAngle | By the angle of the method | विधि के कोण के हिसाब से |
+| useSuggested | Use the usual method for my country | मेरे देश की आम विधि इस्तेमाल करें |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | होम पेज पर हर नमाज़ के नीचे आपकी मस्जिद की इक़ामत दिखाता है, अज़ान से गिनकर। यह याद नहीं दिलाता। |
+| pureBlack | Pure black | पूरा काला |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | गहरी थीम के लिए। OLED स्क्रीन पर बैटरी बचा सकता है। |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | नीचे के मुख्य रंग की जगह आपके वॉलपेपर के रंग लेता है। |
+| allowReminders | Reminders | रिमाइंडर |
+| showPersistent | Show the next prayer | अगली नमाज़ दिखाएँ |
+| defaultForAll | All prayers | सभी नमाज़ें |
+| usesDefault | Same as “All prayers” | “सभी नमाज़ें” जैसा |
+| useDefault | Use the settings of “All prayers” | “सभी नमाज़ें” की सेटिंग इस्तेमाल करें |
+| delivery | How it alerts | सूचना देने का तरीका |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | आवाज़ में अपनी रिकॉर्डिंग चुनें। तब तक एक छोटी धुन बजती है। |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | इन घंटों में रिमाइंडर बिना आवाज़ और कंपन के आते हैं, फ़ज्र भी अगर इनमें पड़े। अलार्म फिर भी बजते हैं। |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | आपकी रिकॉर्डिंग नहीं बजती। रिमाइंडर बिना आवाज़ आता है। |
+| alarmDefaultsHint | New alarms start with these. | नए अलार्म इन्हीं से शुरू होते हैं। |
+| volumeRamp | Start quietly | धीमी शुरुआत |
+| dailyResetHint | The counts of all athkar clear at Fajr. | सभी अज़कार की गिनती फ़ज्र पर मिट जाती है। |
+| resumeReading | Continue reading on the Quran page | क़ुरआन पेज पर “पढ़ना जारी रखें” |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | आपकी जगह दोनों हालत में याद रहती है। होम पेज पर बटन हमेशा रहता है। |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | उम्म अल-क़ुरा (सऊदी अरब) |
+| tabular | Fixed pattern | निश्चित क्रम |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | अगर आपके यहाँ महीना किसी और दिन शुरू हुआ हो तो इस्तेमाल करें। रमज़ान, अय्याम-ए-बीज़ और हिजरी अलार्म भी साथ बदलते हैं। |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | कुछ फ़ोन बिजली बचाने के लिए रिमाइंडर और अलार्म रोक लेते हैं। यहाँ सब कुछ की अनुमति दें ताकि वे समय पर आएँ। |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | इसके बिना कोई रिमाइंडर, काउंटडाउन या अलार्म स्क्रीन नहीं दिख सकती। |
+| permissionExactWhy | Without this, reminders and alarms can come late. | इसके बिना रिमाइंडर और अलार्म देर से आ सकते हैं। |
+| rescheduleNow | Set everything again | सब कुछ फिर से सेट करें |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders} रिमाइंडर और {alarms} अलार्म सेट हैं |
+| diagnostics | Coming up | आगे |
+| scheduledCount | {count} set on this phone | इस फ़ोन पर {count} सेट हैं |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | आपका फ़ोन भी हर तरह की सूचना को मौन कर या छिपा सकता है। |
+| shownDetails | What the widgets show | विजेट क्या दिखाते हैं |
+| showCountdown | Time left | बचा हुआ समय |
+| askOnHome | Ask if I am fasting | पूछें कि मेरा रोज़ा है या नहीं |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | योजना से बाहर के दिनों में होम पेज आपसे पूछता है। हाँ कहने पर वह इफ़्तार तक गिनता है। |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | ये आपकी योजना के दिनों में आते हैं। इफ़्तार वाले तब भी आते हैं जब आप होम पेज पर बताएँ कि आपका रोज़ा है। |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | सूचना सेटिंग में रिमाइंडर बंद हैं, इसलिए ये नहीं आएँगे। |
+| nothingScheduled | Nothing is set. | कुछ सेट नहीं है। |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | यह फ़ाइल बहाल नहीं की जा सकती। “बैकअप लें” से बनी फ़ाइल चुनें। अगर वह नए Ascend की है तो पहले ऐप अपडेट करें। |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | आपकी रोज़े की योजना, समय के सुधार, रिमाइंडर और बाक़ी सारी सेटिंग मिटाता है। जगह, भाषा, अलार्म और बुकमार्क बने रहते हैं। |
+| channelReminders | Reminders | रिमाइंडर |
+| adhanVolume | Volume of your own sounds | आपकी अपनी आवाज़ों का वॉल्यूम |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% यानी फ़ोन के अलार्म वॉल्यूम जितनी तेज़। |
+| pageApp | Same as the app | ऐप जैसा |
+| highLatitudeHint | Another choice for short nights may help. | छोटी रातों के लिए कोई दूसरा विकल्प मदद कर सकता है। |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “पढ़ना जारी रखें” से पढ़ी आयतें गिनी जाती हैं, हर एक दिन में एक बार। यह केवल आप देखते हैं। |
+| saveAthkar | Save these athkar | ये अज़कार सहेजें |
+| tryAgain | Try again | फिर कोशिश करें |
+| settingsLostTitle | Some settings were damaged | कुछ सेटिंग्स खराब हो गई थीं |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | उन्हें पढ़ा नहीं जा सका और वे डिफ़ॉल्ट पर लौट आई हैं। आपके अलार्म, बुकमार्क और पढ़ने की प्रगति नहीं बदली है। कृपया अपना शहर और रिमाइंडर जाँच लें। |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | कुछ सहेजे गए अलार्म खराब हैं और नहीं बजेंगे। उन्हें हटाकर फिर से लगाएँ। |
+| deleteDamagedAlarms | Delete damaged alarms | खराब अलार्म हटाएँ |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | आपके अलार्म लोड नहीं हो सके। Ascend को बंद करके फिर खोलें। |
+| planFailed | Reminders and alarms could not be updated | रिमाइंडर और अलार्म अपडेट नहीं हो सके |
+| planFailedHint | Those already set still ring. Tap to try again. | पहले से लगे हुए फिर भी बजेंगे। दोबारा कोशिश के लिए टैप करें। |
+| errorLog | Share error log | त्रुटि लॉग साझा करें |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | समस्या ढूँढने में मदद करता है। जब तक आप साझा न करें, यह इसी फ़ोन पर रहता है। |
+| startFailed | Ascend could not start | Ascend शुरू नहीं हो सका |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | कुछ भी हटाया नहीं गया है। फिर कोशिश करें या फ़ोन रीस्टार्ट करें। |
+| exportFailed | The backup could not be saved. | बैकअप सहेजा नहीं जा सका। |
+| soundFailed | This file could not be added. Try another audio file. | यह फ़ाइल जोड़ी नहीं जा सकी। कोई दूसरी ऑडियो फ़ाइल आज़माएँ। |
+| deleteSound | Delete {name}? | {name} हटाएँ? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | इसका उपयोग करने वाले रिमाइंडर और अलार्म इसकी जगह “{sound}” बजाएँगे। |
+| deleteLabel | Delete | हटाएँ |
+| remindersAreOff | Reminders are off | रिमाइंडर बंद हैं |
+| turnOn | Turn on | चालू करें |
+| bellOneDay | For this day only. After it, your settings apply again. | सिर्फ़ इस दिन के लिए। इसके बाद फिर आपकी सेटिंग लागू होगी। |
+| restore | Restore | बहाल करें |
+| backupFrom | This backup is from {date}. | यह बैकअप {date} का है। |
+| undoForDays | You can undo this here for 7 days. | आप इसे 7 दिन तक यहाँ से वापस ला सकते हैं। |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | आपकी रोज़े की योजना, समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती बनी रहेंगी। |
+| undoReplace | Undo restore or reset | बहाली या रीसेट वापस लें |
+| backFrom | Everything goes back to how it was on {date}. | सब कुछ वैसा हो जाएगा जैसा {date} को था। |
+| undone | Everything is back as it was | सब कुछ पहले जैसा हो गया |
+| backupPrivate | Anyone who has the file can read it, including your location. | जिसके पास यह फ़ाइल है, वह इसे पढ़ सकता है, आपकी जगह भी। |
+| notSaved | Your changes were not saved | आपके बदलाव सहेजे नहीं गए |
+| keepEditing | Keep editing | बदलना जारी रखें |
+| notLoaded | This could not be loaded. | यह लोड नहीं हो सका। |
+| timeZoneUnknown | Choose a time zone from the list. | सूची में से समय क्षेत्र चुनें। |
+| startAgainHint | All counts of these athkar are cleared. | इन अज़कार की सारी गिनती मिट जाएगी। |
+| wrongAnswer | Not right. Try again. | सही नहीं है। फिर कोशिश करें। |
+| colorGreen | Green | हरा |
+| colorBlue | Blue | नीला |
+| colorPurple | Purple | बैंगनी |
+| colorRed | Red | लाल |
+| colorOrange | Orange | नारंगी |
+| colorOlive | Olive | ज़ैतूनी |
+| colorGray | Gray | स्लेटी |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | सिर्फ़ पहली {count} आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें। |
+| fastDaysUndone | Changes to single days were removed | अलग-अलग दिनों के बदलाव हटा दिए गए |
+| settingsReset | Settings are back to their defaults | सेटिंग शुरुआती हाल पर लौट गई |
+| remindersOnHint | For prayers, athkar, fasting and other times. | नमाज़, अज़कार, रोज़े और दूसरे समय के लिए। |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | कोई रिमाइंडर नहीं आता। अलार्म फिर भी बजते हैं और काउंटडाउन बना रहता है। |
+| offsetBefore | {offset} before | {offset} पहले |
+| offsetAfter | {offset} after | {offset} बाद |
+| silentHint | Arrives without sound or vibration. | बिना आवाज़ और कंपन के आता है। |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | फ़ोन साइलेंट या परेशान न करें पर हो तो आवाज़ नहीं आती। |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | नमाज़ के समय आपकी पूरी रिकॉर्डिंग बजती है। इसे सूचना से रोका जा सकता है। |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | अज़ान सुनने के लिए आवाज़ में अपनी रिकॉर्डिंग जोड़ें। |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | अज़ान और आपकी जोड़ी हुई दूसरी आवाज़ों के लिए। 100% यानी फ़ोन की रिंगटोन जितनी तेज़। |
+| timeLeftHint | When off, only the time of the prayer shows. | बंद होने पर केवल नमाज़ का समय दिखता है। |
+| expandHint | Swipe down on the notification to see them. | इन्हें देखने के लिए सूचना पर नीचे की ओर स्वाइप करें। |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | पहले से आए रिमाइंडर समय होने पर भी हट जाते हैं। |
+| changeTo | Change to {mode} | बदलकर करें: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | इससे मुख्य रूप से फ़ज्र और इशा बदलते हैं। वही चुनें जो आपकी मस्जिद इस्तेमाल करती है। |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | अस्र कब शुरू होता है, इस पर मसलकों में फ़र्क़ है। हनफ़ी में यह देर से होता है। |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | भूमध्य रेखा से दूर की जगहों के लिए ज़रूरी, जहाँ गर्मियों में शायद पूरा अँधेरा न हो। |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | ऐसी मस्जिद के लिए जो हमेशा कुछ मिनट पहले या बाद में हो। रिमाइंडर और अलार्म भी साथ बदलते हैं। |
+| gpsHint | Your position stays on this phone. | आपकी जगह इसी फ़ोन पर रहती है। |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | जब आप किसी और जगह Ascend खोलते हैं, समय अपने आप बदल जाते हैं। |
+| travelNeedsGps | Works after you tap Use my location. | “मेरी मौजूदा जगह इस्तेमाल करें” पर टैप करने के बाद काम करता है। |
+| zoneOf | {city} time | {city} का समय |
+| coordinatesHint | For places that are not in the list. South and west are negative. | उन जगहों के लिए जो सूची में नहीं हैं। दक्षिण और पश्चिम ऋणात्मक होते हैं। |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | वॉल्यूम और धीमी शुरुआत सभी अलार्म पर लागू होते हैं। |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | अलार्म पूरी आवाज़ से शुरू होने के बजाय इतने समय में तेज़ होता है। |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | आधी नींद में यह मुश्किल होता है। स्नूज़ के लिए इसकी ज़रूरत नहीं। |
+| anchorHint | Moves with this time from day to day. | दिन-ब-दिन इस समय के साथ बदलता है। |
+| labelHint | Shown while it rings. | बजते समय दिखता है। |
+| noSnoozeHint | The alarm has no snooze button. | अलार्म में स्नूज़ बटन नहीं होता। |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | जिस अलार्म को 10 मिनट तक कोई बंद न करे, वह ख़ुद स्नूज़ होता है, जब तक ये बार ख़त्म न हों। |
+| hijriMonthsHint | Follows your Hijri calendar settings. | आपकी हिजरी कैलेंडर सेटिंग के अनुसार चलता है। |
+| widgetLook | Appearance of both widgets | दोनों विजेट का रूप-रंग |
+| opacityHint | At {percent} your wallpaper shows through. | {percent} पर आपका वॉलपेपर आर-पार दिखता है। |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | होम पेज फ़ज्र से तब तक सुबह के अज़कार दिखाता है। |
+| eveningHint | Home offers the evening athkar between these times. | होम पेज इन समयों के बीच शाम के अज़कार दिखाता है। |
+| arrivesAfter | Arrives after {prayer}. | {prayer} के बाद आता है। |
+| tapOpensAthkar | A tap opens the athkar. | टैप करने पर अज़कार खुलते हैं। |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | आवाज़ और कंपन सूचना सेटिंग की “सभी नमाज़ें” वाले होते हैं। |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | गिनती तब तक रहती है जब तक आप “फिर से शुरू करें” न चुनें। ज़िक्र काउंटर फिर भी फ़ज्र पर मिटता है। |
+| counterSettings | Counter settings | काउंटर की सेटिंग |
+| keepAwakeHint | Uses more battery. | बैटरी ज़्यादा ख़र्च होती है। |
+| goToPageOrJuz | Go to a page or juz | किसी पृष्ठ या जुज़ पर जाएँ |
+| languageHint | For the app, notifications and widgets. | ऐप, सूचनाओं और विजेट के लिए। |
+| showsTime | Shows {time}. | {time} दिखाता है। |
+| firstWeekdayHint | For calendars and lists of days. | कैलेंडर और दिनों की सूची के लिए। |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | अज़कार और क़ुरआन की पट्टियों और छल्लों के लिए। |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | ज़्यादा यानी तेज़। फ़ोन में गति कम करने का विकल्प चालू हो तो एनिमेशन नहीं होता। |
+| calendarSystemHint | They can differ by a day or two. | इनमें एक-दो दिन का फ़र्क़ हो सकता है। |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | अगर कुछ नहीं आया तो इसे आज़माएँ। आपकी सेटिंग वैसी ही रहती हैं। |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | कुछ नहीं बदला गया, क्योंकि वापस लौटने की प्रति सहेजी नहीं जा सकी। थोड़ी जगह ख़ाली करें और फिर कोशिश करें। |
+| undoFailed | This could not be undone. | इसे वापस नहीं लाया जा सका। |
+
+## Bengali (`bn`): 150 texts
+
+| Key | English | Bengali |
+|---|---|---|
+| update | Use this place | এই জায়গা ব্যবহার করুন |
+| anchor | When | কখন |
+| challenge | To stop the alarm | অ্যালার্ম বন্ধ করতে |
+| choose | Use this sound | এই শব্দ ব্যবহার করুন |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | অন্য জায়গায় Ascend খুললে আগে জিজ্ঞেস করে। |
+| highLatitude | Fajr and Isha on short nights | ছোট রাতে ফজর ও এশা |
+| automatic | Automatic (recommended) | স্বয়ংক্রিয় (প্রস্তাবিত) |
+| middleOfNight | Up to the middle of the night | রাতের মধ্যভাগ পর্যন্ত |
+| seventhOfNight | Within the first and last seventh of the night | রাতের প্রথম ও শেষ এক-সপ্তমাংশের মধ্যে |
+| twilightAngle | By the angle of the method | পদ্ধতির কোণ অনুযায়ী |
+| useSuggested | Use the usual method for my country | আমার দেশের প্রচলিত পদ্ধতি ব্যবহার করুন |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | হোম পেজে প্রতিটি নামাজের নিচে আপনার মসজিদের ইকামত দেখায়, আজান থেকে গুনে। এটি মনে করিয়ে দেয় না। |
+| pureBlack | Pure black | পুরো কালো |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | গাঢ় থিমের জন্য। OLED পর্দায় ব্যাটারি বাঁচাতে পারে। |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | নিচের মূল রঙের বদলে আপনার ওয়ালপেপারের রং নেয়। |
+| allowReminders | Reminders | রিমাইন্ডার |
+| showPersistent | Show the next prayer | পরের নামাজ দেখান |
+| defaultForAll | All prayers | সব নামাজ |
+| usesDefault | Same as “All prayers” | “সব নামাজ”-এর মতো |
+| useDefault | Use the settings of “All prayers” | “সব নামাজ”-এর সেটিংস ব্যবহার করুন |
+| delivery | How it alerts | যেভাবে জানায় |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | শব্দ অংশে আপনার রেকর্ডিং বেছে নিন। ততক্ষণ একটি ছোট সুর বাজে। |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | এই সময়ে রিমাইন্ডার শব্দ ও কম্পন ছাড়া আসে, ফজর এর মধ্যে পড়লে সেটিও। অ্যালার্ম তবু বাজে। |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | আপনার রেকর্ডিং বাজে না। রিমাইন্ডার শব্দ ছাড়া আসে। |
+| alarmDefaultsHint | New alarms start with these. | নতুন অ্যালার্ম এগুলো দিয়ে শুরু হয়। |
+| volumeRamp | Start quietly | ধীরে শুরু |
+| dailyResetHint | The counts of all athkar clear at Fajr. | সব জিকিরের গণনা ফজরে মুছে যায়। |
+| resumeReading | Continue reading on the Quran page | কুরআন পেজে “পড়া চালিয়ে যান” |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | আপনার জায়গা দুই ক্ষেত্রেই মনে রাখা হয়। হোম পেজে বোতামটি সব সময় থাকে। |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | উম্মুল কুরা (সৌদি আরব) |
+| tabular | Fixed pattern | নির্দিষ্ট ধারা |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | আপনার এলাকায় মাস অন্য দিনে শুরু হলে এটি ব্যবহার করুন। রমজান, আইয়ামে বীজ ও হিজরি অ্যালার্মও সরে যায়। |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | কিছু ফোন চার্জ বাঁচাতে রিমাইন্ডার ও অ্যালার্ম আটকে রাখে। এগুলো সময়মতো আসতে এখানে সবকিছুর অনুমতি দিন। |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | এটি ছাড়া রিমাইন্ডার, কাউন্টডাউন বা অ্যালার্মের পর্দা দেখা যাবে না। |
+| permissionExactWhy | Without this, reminders and alarms can come late. | এটি ছাড়া রিমাইন্ডার ও অ্যালার্ম দেরিতে আসতে পারে। |
+| rescheduleNow | Set everything again | সব আবার সেট করুন |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders}টি রিমাইন্ডার ও {alarms}টি অ্যালার্ম সেট আছে |
+| diagnostics | Coming up | এরপর |
+| scheduledCount | {count} set on this phone | এই ফোনে {count}টি সেট আছে |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | আপনার ফোনও প্রতিটি ধরনের নোটিফিকেশন নীরব বা আড়াল করতে পারে। |
+| shownDetails | What the widgets show | উইজেটে যা দেখা যায় |
+| showCountdown | Time left | বাকি সময় |
+| askOnHome | Ask if I am fasting | রোজা রেখেছি কি না জিজ্ঞেস করুন |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | পরিকল্পনার বাইরের দিনে হোম পেজ জিজ্ঞেস করে। হ্যাঁ বললে ইফতার পর্যন্ত কাউন্টডাউন চলে। |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | এগুলো আপনার পরিকল্পনার দিনে আসে। হোম পেজে রোজা রেখেছেন জানালে ইফতারের রিমাইন্ডারও আসে। |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | নোটিফিকেশন সেটিংসে রিমাইন্ডার বন্ধ, তাই এগুলো আসবে না। |
+| nothingScheduled | Nothing is set. | কিছুই সেট নেই। |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | এই ফাইল ফিরিয়ে আনা যাবে না। “ব্যাকআপ নিন” দিয়ে তৈরি একটি ফাইল বেছে নিন। এটি নতুন Ascend-এর হলে আগে অ্যাপ আপডেট করুন। |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা, অ্যালার্ম ও বুকমার্ক থাকে। |
+| channelReminders | Reminders | রিমাইন্ডার |
+| adhanVolume | Volume of your own sounds | আপনার নিজের শব্দের ভলিউম |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% মানে ফোনের অ্যালার্ম ভলিউমের সমান জোরে। |
+| pageApp | Same as the app | অ্যাপের মতো |
+| highLatitudeHint | Another choice for short nights may help. | ছোট রাতের জন্য অন্য কোনো বিকল্প সাহায্য করতে পারে। |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “পড়া চালিয়ে যান” দিয়ে পড়া আয়াত গোনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনি দেখেন। |
+| saveAthkar | Save these athkar | এই জিকিরগুলো সংরক্ষণ করুন |
+| tryAgain | Try again | আবার চেষ্টা করুন |
+| settingsLostTitle | Some settings were damaged | কিছু সেটিংস নষ্ট হয়ে গিয়েছিল |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | সেগুলো পড়া যায়নি এবং ডিফল্ট মানে ফিরে গেছে। আপনার অ্যালার্ম, বুকমার্ক ও পড়ার অগ্রগতি বদলায়নি। আপনার শহর ও রিমাইন্ডার দেখে নিন। |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | সংরক্ষিত কিছু অ্যালার্ম নষ্ট এবং বাজবে না। সেগুলো মুছে আবার সেট করুন। |
+| deleteDamagedAlarms | Delete damaged alarms | নষ্ট অ্যালার্ম মুছুন |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | আপনার অ্যালার্ম লোড করা যায়নি। Ascend বন্ধ করে আবার খুলুন। |
+| planFailed | Reminders and alarms could not be updated | রিমাইন্ডার ও অ্যালার্ম আপডেট করা যায়নি |
+| planFailedHint | Those already set still ring. Tap to try again. | আগে সেট করাগুলো তবু বাজবে। আবার চেষ্টা করতে ট্যাপ করুন। |
+| errorLog | Share error log | ত্রুটির লগ শেয়ার করুন |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | সমস্যা খুঁজতে সাহায্য করে। আপনি শেয়ার না করা পর্যন্ত এটি এই ফোনেই থাকে। |
+| startFailed | Ascend could not start | Ascend চালু করা যায়নি |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | কিছুই মোছা হয়নি। আবার চেষ্টা করুন বা ফোন রিস্টার্ট করুন। |
+| exportFailed | The backup could not be saved. | ব্যাকআপ সংরক্ষণ করা যায়নি। |
+| soundFailed | This file could not be added. Try another audio file. | এই ফাইলটি যোগ করা যায়নি। অন্য একটি অডিও ফাইল চেষ্টা করুন। |
+| deleteSound | Delete {name}? | {name} মুছবেন? |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | যেসব রিমাইন্ডার ও অ্যালার্ম এটি ব্যবহার করে, সেগুলো এর বদলে “{sound}” বাজাবে। |
+| deleteLabel | Delete | মুছুন |
+| remindersAreOff | Reminders are off | রিমাইন্ডার বন্ধ আছে |
+| turnOn | Turn on | চালু করুন |
+| bellOneDay | For this day only. After it, your settings apply again. | শুধু এই দিনের জন্য। এরপর আবার আপনার সেটিংস কার্যকর হবে। |
+| restore | Restore | ফিরিয়ে আনুন |
+| backupFrom | This backup is from {date}. | এই ব্যাকআপটি {date} তারিখের। |
+| undoForDays | You can undo this here for 7 days. | ৭ দিন পর্যন্ত এখান থেকে এটি বাতিল করা যাবে। |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি ও গণনা থাকবে। |
+| undoReplace | Undo restore or reset | ফিরিয়ে আনা বা রিসেট বাতিল করুন |
+| backFrom | Everything goes back to how it was on {date}. | সবকিছু {date} তারিখের অবস্থায় ফিরে যাবে। |
+| undone | Everything is back as it was | সবকিছু আগের মতো হয়েছে |
+| backupPrivate | Anyone who has the file can read it, including your location. | যার কাছে ফাইলটি আছে সে এটি পড়তে পারে, আপনার অবস্থানও। |
+| notSaved | Your changes were not saved | আপনার পরিবর্তন সংরক্ষণ করা হয়নি |
+| keepEditing | Keep editing | সম্পাদনা চালিয়ে যান |
+| notLoaded | This could not be loaded. | এটি লোড করা যায়নি। |
+| timeZoneUnknown | Choose a time zone from the list. | তালিকা থেকে একটি টাইম জোন বেছে নিন। |
+| startAgainHint | All counts of these athkar are cleared. | এই আজকারের সব গণনা মুছে যাবে। |
+| wrongAnswer | Not right. Try again. | সঠিক হয়নি। আবার চেষ্টা করুন। |
+| colorGreen | Green | সবুজ |
+| colorBlue | Blue | নীল |
+| colorPurple | Purple | বেগুনি |
+| colorRed | Red | লাল |
+| colorOrange | Orange | কমলা |
+| colorOlive | Olive | জলপাই |
+| colorGray | Gray | ধূসর |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | শুধু প্রথম {count}টি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন। |
+| fastDaysUndone | Changes to single days were removed | আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে |
+| settingsReset | Settings are back to their defaults | সেটিংস শুরুর অবস্থায় ফিরেছে |
+| remindersOnHint | For prayers, athkar, fasting and other times. | নামাজ, জিকির, রোজা ও অন্যান্য সময়ের জন্য। |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | কোনো রিমাইন্ডার আসে না। অ্যালার্ম তবু বাজে, কাউন্টডাউনও থাকে। |
+| offsetBefore | {offset} before | {offset} আগে |
+| offsetAfter | {offset} after | {offset} পরে |
+| silentHint | Arrives without sound or vibration. | শব্দ ও কম্পন ছাড়া আসে। |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | ফোন সাইলেন্ট বা বিরক্ত করবেন না মোডে থাকলে শব্দ হয় না। |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | নামাজের সময়ে আপনার পুরো রেকর্ডিং বাজে। নোটিফিকেশন থেকে থামানো যায়। |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | আজান শুনতে শব্দ অংশে নিজের রেকর্ডিং যোগ করুন। |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | আজান ও আপনার যোগ করা অন্য শব্দের জন্য। 100% মানে ফোনের রিংটোনের সমান জোরে। |
+| timeLeftHint | When off, only the time of the prayer shows. | বন্ধ থাকলে শুধু নামাজের সময় দেখা যায়। |
+| expandHint | Swipe down on the notification to see them. | দেখতে নোটিফিকেশনের ওপর নিচের দিকে সোয়াইপ করুন। |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | আগে আসা রিমাইন্ডার সময় হলেও মিলিয়ে যায়। |
+| changeTo | Change to {mode} | বদলে করুন: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | এতে মূলত ফজর ও এশা বদলায়। আপনার মসজিদ যেটি ব্যবহার করে সেটি বেছে নিন। |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | আসর কখন শুরু হয় তা নিয়ে মাযহাবে মতভেদ আছে। হানাফি মতে দেরিতে। |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | বিষুবরেখা থেকে দূরে জরুরি, যেখানে গ্রীষ্মে পুরো অন্ধকার না-ও হতে পারে। |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | যে মসজিদে সব সময় কয়েক মিনিট আগে বা পরে হয় তার জন্য। রিমাইন্ডার ও অ্যালার্মও সরে যায়। |
+| gpsHint | Your position stays on this phone. | আপনার অবস্থান এই ফোনেই থাকে। |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | অন্য জায়গায় Ascend খুললে সময় নিজে থেকেই বদলে যায়। |
+| travelNeedsGps | Works after you tap Use my location. | “আমার অবস্থান ব্যবহার করুন”-এ ট্যাপ করার পর কাজ করে। |
+| zoneOf | {city} time | {city}-এর সময় |
+| coordinatesHint | For places that are not in the list. South and west are negative. | তালিকায় নেই এমন জায়গার জন্য। দক্ষিণ ও পশ্চিম ঋণাত্মক। |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | ভলিউম ও ধীরে শুরু সব অ্যালার্মে প্রযোজ্য। |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | অ্যালার্ম পুরো শব্দে শুরু না হয়ে এই সময়ের মধ্যে জোরালো হয়। |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | আধোঘুমে এটি করা কঠিন। স্নুজের জন্য এটি লাগে না। |
+| anchorHint | Moves with this time from day to day. | প্রতিদিন এই সময়ের সঙ্গে বদলায়। |
+| labelHint | Shown while it rings. | বাজার সময় দেখা যায়। |
+| noSnoozeHint | The alarm has no snooze button. | অ্যালার্মে স্নুজ বোতাম থাকে না। |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | 10 মিনিট ধরে কেউ অ্যালার্ম বন্ধ না করলে সেটি নিজেই স্নুজ হয়, যতক্ষণ না এই সংখ্যা শেষ হয়। |
+| hijriMonthsHint | Follows your Hijri calendar settings. | আপনার হিজরি ক্যালেন্ডারের সেটিংস অনুযায়ী চলে। |
+| widgetLook | Appearance of both widgets | দুই উইজেটের চেহারা |
+| opacityHint | At {percent} your wallpaper shows through. | {percent}-এ আপনার ওয়ালপেপার দেখা যায়। |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | হোম পেজ ফজর থেকে তখন পর্যন্ত সকালের জিকির দেখায়। |
+| eveningHint | Home offers the evening athkar between these times. | হোম পেজ এই দুই সময়ের মধ্যে সন্ধ্যার জিকির দেখায়। |
+| arrivesAfter | Arrives after {prayer}. | {prayer}-এর পরে আসে। |
+| tapOpensAthkar | A tap opens the athkar. | ট্যাপ করলে জিকির খোলে। |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | শব্দ ও কম্পন নোটিফিকেশন সেটিংসের “সব নামাজ”-এর মতো। |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | “আবার শুরু করুন” বেছে না নেওয়া পর্যন্ত গণনা থাকে। জিকির কাউন্টার তবু ফজরে মুছে যায়। |
+| counterSettings | Counter settings | কাউন্টারের সেটিংস |
+| keepAwakeHint | Uses more battery. | বেশি ব্যাটারি খরচ হয়। |
+| goToPageOrJuz | Go to a page or juz | কোনো পৃষ্ঠা বা পারায় যান |
+| languageHint | For the app, notifications and widgets. | অ্যাপ, নোটিফিকেশন ও উইজেটের জন্য। |
+| showsTime | Shows {time}. | {time} দেখায়। |
+| firstWeekdayHint | For calendars and lists of days. | ক্যালেন্ডার ও দিনের তালিকার জন্য। |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | জিকির ও কুরআনের বার ও বৃত্তের জন্য। |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | বেশি মানে দ্রুত। ফোনে গতি কমানো থাকলে অ্যানিমেশন হয় না। |
+| calendarSystemHint | They can differ by a day or two. | এদের মধ্যে এক-দুই দিনের পার্থক্য হতে পারে। |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | কিছু না এলে এটি চেষ্টা করুন। আপনার সেটিংস যেমন আছে তেমনই থাকে। |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | কিছুই বদলানো হয়নি, কারণ ফিরে যাওয়ার কপি রাখা যায়নি। কিছু জায়গা খালি করে আবার চেষ্টা করুন। |
+| undoFailed | This could not be undone. | এটি ফেরানো যায়নি। |
+
+## Urdu (`ur`): 150 texts
+
+| Key | English | Urdu |
+|---|---|---|
+| update | Use this place | یہ مقام استعمال کریں |
+| anchor | When | کب |
+| challenge | To stop the alarm | الارم بند کرنے کے لیے |
+| choose | Use this sound | یہ آواز استعمال کریں |
+| autoUpdateLocationHint | When you open Ascend in another place, it asks first. | جب آپ کسی اور جگہ Ascend کھولیں تو وہ پہلے پوچھتا ہے۔ |
+| highLatitude | Fajr and Isha on short nights | چھوٹی راتوں میں فجر اور عشاء |
+| automatic | Automatic (recommended) | خودکار (تجویز کردہ) |
+| middleOfNight | Up to the middle of the night | آدھی رات تک |
+| seventhOfNight | Within the first and last seventh of the night | رات کے پہلے اور آخری ساتویں حصے میں |
+| twilightAngle | By the angle of the method | طریقے کے زاویے کے مطابق |
+| useSuggested | Use the usual method for my country | میرے ملک کا عام طریقہ استعمال کریں |
+| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | ہوم پیج پر ہر نماز کے نیچے آپ کی مسجد کی اقامت دکھاتا ہے، اذان سے گن کر۔ یہ یاد نہیں دلاتا۔ |
+| pureBlack | Pure black | مکمل سیاہ |
+| pureBlackHint | For dark mode. Can save battery on OLED screens. | گہری تھیم کے لیے۔ OLED اسکرین پر بیٹری بچا سکتا ہے۔ |
+| dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | نیچے کے نمایاں رنگ کے بجائے آپ کے وال پیپر کے رنگ لیتا ہے۔ |
+| allowReminders | Reminders | یاد دہانیاں |
+| showPersistent | Show the next prayer | اگلی نماز دکھائیں |
+| defaultForAll | All prayers | تمام نمازیں |
+| usesDefault | Same as “All prayers” | ”تمام نمازیں“ جیسا |
+| useDefault | Use the settings of “All prayers” | ”تمام نمازیں“ کی ترتیبات استعمال کریں |
+| delivery | How it alerts | اطلاع دینے کا طریقہ |
+| adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | آواز میں اپنی ریکارڈنگ منتخب کریں۔ تب تک ایک مختصر دھن بجتی ہے۔ |
+| quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | ان گھنٹوں میں یاد دہانیاں آواز اور تھرتھراہٹ کے بغیر آتی ہیں، فجر بھی اگر ان میں ہو۔ الارم پھر بھی بجتے ہیں۔ |
+| silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | آپ کی ریکارڈنگ نہیں بجتی۔ یاد دہانی بغیر آواز آتی ہے۔ |
+| alarmDefaultsHint | New alarms start with these. | نئے الارم انہی سے شروع ہوتے ہیں۔ |
+| volumeRamp | Start quietly | دھیمی شروعات |
+| dailyResetHint | The counts of all athkar clear at Fajr. | تمام اذکار کی گنتی فجر پر صاف ہو جاتی ہے۔ |
+| resumeReading | Continue reading on the Quran page | قرآن کے صفحے پر ”پڑھنا جاری رکھیں“ |
+| resumeReadingHint | Your place is kept either way. Home always has the button. | آپ کی جگہ دونوں صورتوں میں محفوظ رہتی ہے۔ ہوم پیج پر بٹن ہمیشہ ہوتا ہے۔ |
+| ummAlQura | Umm al-Qura (Saudi Arabia) | ام القریٰ (سعودی عرب) |
+| tabular | Fixed pattern | مقررہ ترتیب |
+| dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | اگر آپ کے ہاں مہینہ کسی اور دن شروع ہوا ہو تو استعمال کریں۔ رمضان، ایامِ بیض اور ہجری الارم بھی ساتھ بدلتے ہیں۔ |
+| reliabilityAndroid | Some phones hold reminders and alarms back to save power. Allow everything here so that they arrive on time. | بعض فون بجلی بچانے کے لیے یاد دہانیاں اور الارم روک لیتے ہیں۔ یہاں سب کی اجازت دیں تاکہ وہ وقت پر آئیں۔ |
+| permissionNotificationsWhy | Without this, no reminder, countdown or alarm screen can appear. | اس کے بغیر کوئی یاد دہانی، الٹی گنتی یا الارم کی اسکرین ظاہر نہیں ہو سکتی۔ |
+| permissionExactWhy | Without this, reminders and alarms can come late. | اس کے بغیر یاد دہانیاں اور الارم دیر سے آ سکتے ہیں۔ |
+| rescheduleNow | Set everything again | سب کچھ دوبارہ سیٹ کریں |
+| rescheduled | {reminders} reminders and {alarms} alarms are set | {reminders} یاد دہانیاں اور {alarms} الارم سیٹ ہیں |
+| diagnostics | Coming up | آگے |
+| scheduledCount | {count} set on this phone | اس فون پر {count} سیٹ ہیں |
+| phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | آپ کا فون بھی ہر قسم کی اطلاع کو خاموش یا پوشیدہ کر سکتا ہے۔ |
+| shownDetails | What the widgets show | ویجیٹس کیا دکھاتے ہیں |
+| showCountdown | Time left | باقی وقت |
+| askOnHome | Ask if I am fasting | پوچھیں کہ میرا روزہ ہے یا نہیں |
+| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | منصوبے سے باہر کے دنوں میں ہوم پیج پوچھتا ہے۔ ہاں کہنے پر وہ افطار تک گنتا ہے۔ |
+| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | یہ آپ کے منصوبے کے دنوں میں آتی ہیں۔ افطار کی یاد دہانیاں تب بھی آتی ہیں جب آپ ہوم پیج پر بتائیں کہ آپ کا روزہ ہے۔ |
+| remindersOff | Reminders are off in the notification settings, so these will not arrive. | اطلاعات کی ترتیبات میں یاد دہانیاں بند ہیں، اس لیے یہ نہیں آئیں گی۔ |
+| nothingScheduled | Nothing is set. | کچھ سیٹ نہیں ہے۔ |
+| importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | یہ فائل بحال نہیں ہو سکتی۔ ”بیک اپ لیں“ سے بنی فائل منتخب کریں۔ اگر وہ نئے Ascend کی ہے تو پہلے ایپ اپ ڈیٹ کریں۔ |
+| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، یاد دہانیاں اور باقی تمام ترتیبات مٹا دیتا ہے۔ مقام، زبان، الارم اور نشانیاں باقی رہتی ہیں۔ |
+| channelReminders | Reminders | یاد دہانیاں |
+| adhanVolume | Volume of your own sounds | آپ کی اپنی آوازوں کی سطح |
+| volumeHint | 100% is as loud as the alarm volume of your phone. | 100% فون کے الارم کی آواز جتنی بلند ہے۔ |
+| pageApp | Same as the app | ایپ جیسا |
+| highLatitudeHint | Another choice for short nights may help. | چھوٹی راتوں کے لیے کوئی دوسرا انتخاب مدد دے سکتا ہے۔ |
+| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | ”پڑھنا جاری رکھیں“ سے پڑھی آیات گنی جاتی ہیں، ہر ایک دن میں ایک بار۔ یہ صرف آپ دیکھتے ہیں۔ |
+| saveAthkar | Save these athkar | یہ اذکار محفوظ کریں |
+| tryAgain | Try again | دوبارہ کوشش کریں |
+| settingsLostTitle | Some settings were damaged | کچھ ترتیبات خراب ہو گئی تھیں |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | انہیں پڑھا نہیں جا سکا اور وہ ڈیفالٹ پر واپس آ گئی ہیں۔ آپ کے الارم، بک مارک اور پڑھنے کی پیش رفت تبدیل نہیں ہوئی۔ براہ کرم اپنا شہر اور یاد دہانیاں دیکھ لیں۔ |
+| damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | کچھ محفوظ الارم خراب ہیں اور نہیں بجیں گے۔ انہیں حذف کر کے دوبارہ لگائیں۔ |
+| deleteDamagedAlarms | Delete damaged alarms | خراب الارم حذف کریں |
+| alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | آپ کے الارم لوڈ نہیں ہو سکے۔ Ascend بند کر کے دوبارہ کھولیں۔ |
+| planFailed | Reminders and alarms could not be updated | یاد دہانیاں اور الارم اپ ڈیٹ نہیں ہو سکے |
+| planFailedHint | Those already set still ring. Tap to try again. | پہلے سے لگے ہوئے پھر بھی بجیں گے۔ دوبارہ کوشش کے لیے ٹیپ کریں۔ |
+| errorLog | Share error log | غلطیوں کا ریکارڈ شیئر کریں |
+| errorLogHint | Helps to find a problem. It stays on this phone until you share it. | مسئلہ تلاش کرنے میں مدد دیتا ہے۔ جب تک آپ شیئر نہ کریں یہ اسی فون پر رہتا ہے۔ |
+| startFailed | Ascend could not start | Ascend شروع نہیں ہو سکا |
+| startFailedHint | Nothing was deleted. Try again, or restart your phone. | کچھ حذف نہیں ہوا۔ دوبارہ کوشش کریں یا فون ری اسٹارٹ کریں۔ |
+| exportFailed | The backup could not be saved. | بیک اپ محفوظ نہیں ہو سکا۔ |
+| soundFailed | This file could not be added. Try another audio file. | یہ فائل شامل نہیں ہو سکی۔ کوئی دوسری آڈیو فائل آزمائیں۔ |
+| deleteSound | Delete {name}? | {name} حذف کریں؟ |
+| deleteSoundHint | Reminders and alarms that use it will play “{sound}” instead. | جو یاد دہانیاں اور الارم اسے استعمال کرتے ہیں وہ اس کی جگہ “{sound}” بجائیں گے۔ |
+| deleteLabel | Delete | حذف کریں |
+| remindersAreOff | Reminders are off | یاد دہانیاں بند ہیں |
+| turnOn | Turn on | چالو کریں |
+| bellOneDay | For this day only. After it, your settings apply again. | صرف اس دن کے لیے۔ اس کے بعد پھر آپ کی ترتیبات چلیں گی۔ |
+| restore | Restore | بحال کریں |
+| backupFrom | This backup is from {date}. | یہ بیک اپ {date} کا ہے۔ |
+| undoForDays | You can undo this here for 7 days. | آپ 7 دن تک یہیں سے اسے واپس لا سکتے ہیں۔ |
+| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی باقی رہیں گے۔ |
+| undoReplace | Undo restore or reset | بحالی یا ری سیٹ واپس لیں |
+| backFrom | Everything goes back to how it was on {date}. | سب کچھ ویسا ہو جائے گا جیسا {date} کو تھا۔ |
+| undone | Everything is back as it was | سب کچھ پہلے جیسا ہو گیا |
+| backupPrivate | Anyone who has the file can read it, including your location. | جس کے پاس یہ فائل ہو وہ اسے پڑھ سکتا ہے، آپ کا مقام بھی۔ |
+| notSaved | Your changes were not saved | آپ کی تبدیلیاں محفوظ نہیں ہوئیں |
+| keepEditing | Keep editing | ترمیم جاری رکھیں |
+| notLoaded | This could not be loaded. | یہ لوڈ نہیں ہو سکا۔ |
+| timeZoneUnknown | Choose a time zone from the list. | فہرست میں سے ٹائم زون چنیں۔ |
+| startAgainHint | All counts of these athkar are cleared. | ان اذکار کی تمام گنتی صاف ہو جائے گی۔ |
+| wrongAnswer | Not right. Try again. | درست نہیں۔ دوبارہ کوشش کریں۔ |
+| colorGreen | Green | سبز |
+| colorBlue | Blue | نیلا |
+| colorPurple | Purple | جامنی |
+| colorRed | Red | سرخ |
+| colorOrange | Orange | نارنجی |
+| colorOlive | Olive | زیتونی |
+| colorGray | Gray | سرمئی |
+| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | صرف پہلی {count} آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔ |
+| fastDaysUndone | Changes to single days were removed | الگ دنوں کی تبدیلیاں ہٹا دی گئیں |
+| settingsReset | Settings are back to their defaults | ترتیبات ابتدائی حالت پر آ گئیں |
+| remindersOnHint | For prayers, athkar, fasting and other times. | نماز، اذکار، روزے اور دیگر اوقات کے لیے۔ |
+| remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | کوئی یاد دہانی نہیں آتی۔ الارم پھر بھی بجتے ہیں اور الٹی گنتی باقی رہتی ہے۔ |
+| offsetBefore | {offset} before | {offset} پہلے |
+| offsetAfter | {offset} after | {offset} بعد |
+| silentHint | Arrives without sound or vibration. | آواز اور تھرتھراہٹ کے بغیر آتی ہے۔ |
+| soundHint | Stays quiet while your phone is on silent or Do Not Disturb. | فون خاموش یا ڈسٹرب نہ کریں پر ہو تو آواز نہیں آتی۔ |
+| adhanHint | Plays your whole recording at prayer time. You can stop it from the notification. | نماز کے وقت آپ کی پوری ریکارڈنگ بجتی ہے۔ اسے اطلاع سے روکا جا سکتا ہے۔ |
+| addAdhanHint | To hear the adhan, add your own recording under Sound. | اذان سننے کے لیے آواز میں اپنی ریکارڈنگ شامل کریں۔ |
+| ownSoundsHint | For the adhan and other sounds you added. 100% is as loud as your phone’s ringtone. | اذان اور آپ کی شامل کی ہوئی دوسری آوازوں کے لیے۔ 100% فون کی رنگ ٹون جتنی بلند ہے۔ |
+| timeLeftHint | When off, only the time of the prayer shows. | بند ہو تو صرف نماز کا وقت دکھائی دیتا ہے۔ |
+| expandHint | Swipe down on the notification to see them. | انہیں دیکھنے کے لیے اطلاع پر نیچے کی طرف سوائپ کریں۔ |
+| removeAfterHint | Reminders in advance also disappear when their time comes. | پہلے سے آنے والی یاد دہانیاں وقت ہونے پر بھی ہٹ جاتی ہیں۔ |
+| changeTo | Change to {mode} | بدل کر کریں: {mode} |
+| methodHint | Mostly changes Fajr and Isha. Choose the one your mosque uses. | اس سے زیادہ تر فجر اور عشاء بدلتے ہیں۔ وہی منتخب کریں جو آپ کی مسجد استعمال کرتی ہے۔ |
+| madhabHint | The schools differ on when Asr begins. With Hanafi it is later. | عصر کب شروع ہوتی ہے، اس میں مسالک کا اختلاف ہے۔ حنفی کے مطابق دیر سے ہوتی ہے۔ |
+| shortNightsHint | Matters far from the equator, where it may not get fully dark in summer. | خطِ استوا سے دور اہم ہے، جہاں گرمیوں میں شاید پورا اندھیرا نہ ہو۔ |
+| adjustmentsHint | For a mosque that is always a few minutes earlier or later. Reminders and alarms move too. | ایسی مسجد کے لیے جو ہمیشہ چند منٹ پہلے یا بعد میں ہو۔ یاد دہانیاں اور الارم بھی ساتھ بدلتے ہیں۔ |
+| gpsHint | Your position stays on this phone. | آپ کا مقام اسی فون پر رہتا ہے۔ |
+| travelOnHint | When you open Ascend in another place, the times follow by themselves. | جب آپ کسی اور جگہ Ascend کھولیں تو اوقات خود بدل جاتے ہیں۔ |
+| travelNeedsGps | Works after you tap Use my location. | ”میرا مقام استعمال کریں“ دبانے کے بعد کام کرتا ہے۔ |
+| zoneOf | {city} time | {city} کا وقت |
+| coordinatesHint | For places that are not in the list. South and west are negative. | ان جگہوں کے لیے جو فہرست میں نہیں۔ جنوب اور مغرب منفی ہوتے ہیں۔ |
+| alarmDefaultsShared | Volume and quiet start apply to all alarms. | آواز کی سطح اور دھیمی شروعات تمام الارم پر لاگو ہوتی ہیں۔ |
+| volumeRampHint | The alarm gets louder over this time instead of starting at full volume. | الارم پوری آواز سے شروع ہونے کے بجائے اتنی دیر میں بلند ہوتا ہے۔ |
+| challengeHint | Harder to do half asleep. Snoozing needs neither. | آدھی نیند میں یہ مشکل ہوتا ہے۔ اسنوز کے لیے اس کی ضرورت نہیں۔ |
+| anchorHint | Moves with this time from day to day. | ہر دن اس وقت کے ساتھ بدلتا ہے۔ |
+| labelHint | Shown while it rings. | بجتے وقت دکھائی دیتا ہے۔ |
+| noSnoozeHint | The alarm has no snooze button. | الارم میں اسنوز کا بٹن نہیں ہوتا۔ |
+| snoozeLimitHint | An alarm that nobody stops for 10 minutes snoozes by itself, until these are used up. | جس الارم کو 10 منٹ تک کوئی بند نہ کرے وہ خود اسنوز ہو جاتا ہے، جب تک یہ تعداد ختم نہ ہو۔ |
+| hijriMonthsHint | Follows your Hijri calendar settings. | آپ کے ہجری کیلنڈر کی ترتیبات کے مطابق چلتا ہے۔ |
+| widgetLook | Appearance of both widgets | دونوں ویجیٹس کی ظاہری شکل |
+| opacityHint | At {percent} your wallpaper shows through. | {percent} پر آپ کا وال پیپر آر پار دکھائی دیتا ہے۔ |
+| morningEndsHint | Home offers the morning athkar from Fajr until then. | ہوم پیج فجر سے اس وقت تک صبح کے اذکار پیش کرتا ہے۔ |
+| eveningHint | Home offers the evening athkar between these times. | ہوم پیج ان اوقات کے درمیان شام کے اذکار پیش کرتا ہے۔ |
+| arrivesAfter | Arrives after {prayer}. | {prayer} کے بعد آتی ہے۔ |
+| tapOpensAthkar | A tap opens the athkar. | ٹیپ کرنے سے اذکار کھلتے ہیں۔ |
+| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | آواز اور تھرتھراہٹ اطلاعات کی ترتیبات میں ”تمام نمازیں“ والی ہوتی ہیں۔ |
+| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | گنتی تب تک رہتی ہے جب تک آپ ”دوبارہ شروع کریں“ نہ چنیں۔ ذکر کاؤنٹر پھر بھی فجر پر صاف ہوتا ہے۔ |
+| counterSettings | Counter settings | کاؤنٹر کی ترتیبات |
+| keepAwakeHint | Uses more battery. | بیٹری زیادہ خرچ ہوتی ہے۔ |
+| goToPageOrJuz | Go to a page or juz | کسی صفحے یا پارے پر جائیں |
+| languageHint | For the app, notifications and widgets. | ایپ، اطلاعات اور ویجیٹس کے لیے۔ |
+| showsTime | Shows {time}. | {time} دکھاتا ہے۔ |
+| firstWeekdayHint | For calendars and lists of days. | کیلنڈر اور دنوں کی فہرستوں کے لیے۔ |
+| thicknessHint | For the bars and rings of the athkar and the Quran. | اذکار اور قرآن کی پٹیوں اور حلقوں کے لیے۔ |
+| animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | زیادہ یعنی تیز۔ فون میں حرکت کم کرنے کا اختیار آن ہو تو اینیمیشن نہیں ہوتی۔ |
+| calendarSystemHint | They can differ by a day or two. | ان میں ایک دو دن کا فرق ہو سکتا ہے۔ |
+| rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | اگر کچھ نہ آیا ہو تو یہ آزمائیں۔ آپ کی ترتیبات ویسی ہی رہتی ہیں۔ |
+| nothingReplaced | Nothing was changed, because the way back could not be saved. Free some storage and try again. | کچھ نہیں بدلا گیا، کیونکہ واپسی کی نقل محفوظ نہ ہو سکی۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔ |
+| undoFailed | This could not be undone. | اسے واپس نہیں کیا جا سکا۔ |
