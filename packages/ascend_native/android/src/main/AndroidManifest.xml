@@ -22,14 +22,18 @@
         android:required="false" />
 
     <application>
+        <!-- What rings also works before the phone is first unlocked. -->
         <receiver
             android:name=".TriggerReceiver"
+            android:directBootAware="true"
             android:exported="false" />
 
         <receiver
             android:name=".SystemEventReceiver"
+            android:directBootAware="true"
             android:exported="true">
             <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIME_SET" />
@@ -85,11 +89,13 @@
 
         <service
             android:name=".RingService"
+            android:directBootAware="true"
             android:exported="false"
             android:foregroundServiceType="systemExempted" />
 
         <activity
             android:name=".AlarmActivity"
+            android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleInstance"

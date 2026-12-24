@@ -10,7 +10,7 @@ import android.content.Context
  */
 internal class PrayerSilence(private val context: Context) {
     private val manager = context.getSystemService(NotificationManager::class.java)
-    private val prefs = context.getSharedPreferences("ascend_native", Context.MODE_PRIVATE)
+    private val prefs = BootStorage.preferences(context)
 
     val allowed: Boolean get() = manager.isNotificationPolicyAccessGranted
 

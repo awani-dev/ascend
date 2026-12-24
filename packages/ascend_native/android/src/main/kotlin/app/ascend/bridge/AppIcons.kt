@@ -17,7 +17,10 @@ class AppIcons(private val context: Context) {
         manager.getPackageInfo(
             context.packageName,
             PackageManager.GET_ACTIVITIES or PackageManager.GET_META_DATA or
-                PackageManager.MATCH_DISABLED_COMPONENTS,
+                PackageManager.MATCH_DISABLED_COMPONENTS or
+                // Without these, the activities are left out until the phone is unlocked.
+                PackageManager.MATCH_DIRECT_BOOT_AWARE or
+                PackageManager.MATCH_DIRECT_BOOT_UNAWARE,
         ).activities.orEmpty()
             .mapNotNull { info -> info.metaData?.getString(NAME)?.let { it to info } }
             .toMap()
@@ -72,7 +75,8 @@ class AppIcons(private val context: Context) {
      * to an alias would stop working when the user picks another icon.
      */
     fun launchIntent(): Intent {
-        val launch = manager.getLaunchIntentForPackage(context.packageName) ?: Intent()
+        val launch = manager.getLaunchIntentForPackage(context.packageName)
+            ?: Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val activity = aliases.values.firstOrNull()?.targetActivity ?: return launch
         return launch.setClassName(context.packageName, activity)
     }

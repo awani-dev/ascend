@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat
 /** Everything that displays the next prayer outside the app. */
 object Surfaces {
     fun refresh(context: Context) {
+        // Until then neither can be shown. Unlocking the phone brings them back.
+        if (!BootStorage.isUnlocked(context)) return
         PersistentService.sync(context)
         Widgets.refresh(context)
     }

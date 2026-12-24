@@ -48,12 +48,16 @@ class SystemEventReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) AppIcons(context).repair()
         TriggerScheduler(context).registerAll()
         Surfaces.refresh(context)
+        // WorkManager and Dart need the files that are still locked.
+        // BOOT_COMPLETED follows once the user has unlocked the phone.
+        if (!BootStorage.isUnlocked(context)) return
         // Localized times and the rolling window need Dart to re-plan.
         ReplanWorker.runSoon(context)
     }
 
     private companion object {
         val HANDLED = setOf(
+            Intent.ACTION_LOCKED_BOOT_COMPLETED,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,

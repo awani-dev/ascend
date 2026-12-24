@@ -1,10 +1,8 @@
 package app.ascend.bridge
 
 import android.content.Context
-import android.util.AtomicFile
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.File
 import java.io.IOException
 
 /** A snoozed alarm waiting to ring again. */
@@ -15,8 +13,8 @@ data class Snooze(val alarm: NativeAlarm, val atMs: Long, val count: Int)
  * alarm callbacks can work without starting a Flutter engine.
  */
 class PlanStore(context: Context) {
-    private val planFile = AtomicFile(File(context.filesDir, "ascend_plan.json"))
-    private val prefs = context.getSharedPreferences("ascend_native", Context.MODE_PRIVATE)
+    private val planFile = BootStorage.planFile(context)
+    private val prefs = BootStorage.preferences(context)
 
     fun save(plan: NativePlan) = synchronized(lock) {
         val stream = planFile.startWrite()
