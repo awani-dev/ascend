@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,8 +68,14 @@ class _PermissionListState extends ConsumerState<PermissionList> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final device = ref.watch(servicesProvider).device;
-    final status = ref.watch(deviceStatusProvider).value;
-    if (status == null) return const SizedBox.shrink();
+    final loaded = ref.watch(deviceStatusProvider);
+    final status = loaded.value;
+    if (status == null) {
+      return Unread.row(
+        hasFailed: loaded.hasError,
+        onRetry: () => ref.invalidate(deviceStatusProvider),
+      );
+    }
     Future<void> open(SystemSettingsTarget target) =>
         device.openSettings(target);
     final maker = status.manufacturer;

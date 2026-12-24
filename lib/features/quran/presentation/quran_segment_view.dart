@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -61,8 +62,8 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final quran = ref.watch(settingsProvider.select((s) => s.quran));
-    final ayahs =
-        ref.watch(segmentAyahsProvider(widget.segment)).value ?? const [];
+    final loaded = ref.watch(segmentAyahsProvider(widget.segment));
+    final ayahs = loaded.value ?? const [];
     final bookmarked = {
       for (final b
           in ref.watch(bookmarksProvider).value ?? const <QuranBookmark>[])
@@ -112,6 +113,12 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
         children: [
           if (widget.startsPage) _PageBreak(page: widget.segment.page),
           if (opening) _SurahHeading(surah: widget.surah),
+          if (!loaded.hasValue)
+            Unread.row(
+              hasFailed: loaded.hasError,
+              onRetry: () =>
+                  ref.invalidate(segmentAyahsProvider(widget.segment)),
+            ),
           if (basmala != null)
             Text(
               basmala,

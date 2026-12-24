@@ -17,7 +17,17 @@ final class AssetDatabases {
   final Map<String, Future<Database>> _open = {};
 
   Future<Database> open(String name) =>
-      _open.putIfAbsent(name, () => _copyAndOpen(name));
+      _open.putIfAbsent(name, () => _openOrForget(name));
+
+  /// Whatever went wrong, such as a full phone, may be over at the next try.
+  Future<Database> _openOrForget(String name) async {
+    try {
+      return await _copyAndOpen(name);
+    } on Object {
+      _open.remove(name)?.ignore();
+      rethrow;
+    }
+  }
 
   Future<Database> _copyAndOpen(String name) async {
     final target = File(p.join(_directory.path, 'v$_version-$name'));
@@ -31,8 +41,24 @@ final class AssetDatabases {
         flush: true,
       );
       await partial.rename(target.path);
+      await _deleteOldCopies(name);
     }
     return sqlite3.open(target.path, mode: OpenMode.readOnly);
+  }
+
+  /// Those of earlier versions of the app. They only take up space.
+  Future<void> _deleteOldCopies(String name) async {
+    final copy = RegExp(r'^v(\d+)-(.+)$');
+    await for (final file in _directory.list()) {
+      final match = copy.firstMatch(p.basename(file.path));
+      if (file is! File || match == null || match[2] != name) continue;
+      if (int.parse(match[1]!) >= _version) continue;
+      try {
+        await file.delete();
+      } on FileSystemException {
+        // It stays until the next update.
+      }
+    }
   }
 }
 

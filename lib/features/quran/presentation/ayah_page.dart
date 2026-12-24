@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -108,12 +109,14 @@ class _AyahPageState extends ConsumerState<AyahPage> {
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final size = ref.watch(settingsProvider.select((s) => s.quran.fontSize));
-    final ayah = ref
-        .watch(segmentAyahsProvider(widget.segment))
-        .value
-        ?.where((a) => a.ref == widget.at)
-        .firstOrNull;
-    if (ayah == null) return const SizedBox.expand();
+    final loaded = ref.watch(segmentAyahsProvider(widget.segment));
+    final ayah = loaded.value?.where((a) => a.ref == widget.at).firstOrNull;
+    if (ayah == null) {
+      return Unread(
+        hasFailed: loaded.hasError,
+        onRetry: () => ref.invalidate(segmentAyahsProvider(widget.segment)),
+      );
+    }
     if (widget.isCurrent) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) widget.onShown(ayah);

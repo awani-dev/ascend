@@ -42,9 +42,15 @@ final ayahProvider = FutureProvider.autoDispose.family<Ayah?, AyahRef>((
   return found.firstOrNull;
 });
 
+/// How many verses a search shows. The provider finds one more, if there is.
+const quranSearchLimit = 100;
+
 final quranSearchProvider = FutureProvider.autoDispose
     .family<List<Ayah>, String>(
-      (ref, query) => ref.watch(servicesProvider).quran.search(query),
+      (ref, query) => ref
+          .watch(servicesProvider)
+          .quran
+          .search(query, limit: quranSearchLimit + 1),
     );
 
 /// Opens the Quran at [ref] to look something up. This records nothing.

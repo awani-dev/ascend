@@ -4,6 +4,9 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/result.dart';
+import 'package:ascend/core/search_field.dart';
+import 'package:ascend/core/services.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/platform/device_platform.dart';
@@ -108,9 +111,16 @@ class LocationPicker extends ConsumerStatefulWidget {
 }
 
 class _LocationPickerState extends ConsumerState<LocationPicker> {
+  final _search = TextEditingController();
   String _query = '';
   bool _locating = false;
   Failure? _failure;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _useGps() async {
     setState(() {
@@ -144,9 +154,10 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
     final l10n = context.l10n;
     final language = context.languageCode;
     final query = _query.trim();
-    final cities = query.length < 2
-        ? const <Place>[]
-        : ref.watch(citySearchProvider(query)).value;
+    final found = query.length < 2
+        ? const AsyncData(<Place>[])
+        : ref.watch(citySearchProvider(query));
+    final cities = found.value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -178,13 +189,17 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
             child: Text(l10n.openSettings),
           ),
         const SizedBox(height: 16),
-        SearchBar(
-          hintText: l10n.searchCity,
-          elevation: const WidgetStatePropertyAll(0),
-          leading: const Icon(Icons.search_outlined),
+        SearchField(
+          hint: l10n.searchCity,
+          controller: _search,
           onChanged: (value) => setState(() => _query = value),
         ),
-        if (cities != null)
+        if (cities == null)
+          Unread.row(
+            hasFailed: found.hasError,
+            onRetry: () => ref.invalidate(citySearchProvider(query)),
+          )
+        else
           for (final city in cities)
             ListTile(
               title: Text(city.nameFor(language)),
@@ -195,6 +210,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
               ),
               onTap: () async {
                 FocusScope.of(context).unfocus();
+                _search.clear();
                 setState(() => _query = '');
                 await widget.onPicked(city);
               },
@@ -228,7 +244,11 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
   final _latitude = TextEditingController();
   final _longitude = TextEditingController();
   String _zone = 'UTC';
+
+  /// What the field of the time zone says, chosen or typed.
+  late String _typedZone = _zone;
   bool _invalid = false;
+  bool _isZoneUnknown = false;
 
   @override
   void initState() {
@@ -237,7 +257,7 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
     if (place != null) {
       _latitude.text = '${place.point.latitude}';
       _longitude.text = '${place.point.longitude}';
-      _zone = place.zoneId;
+      _zone = _typedZone = place.zoneId;
     } else {
       unawaited(_readDeviceZone());
     }
@@ -245,7 +265,7 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
 
   Future<void> _readDeviceZone() async {
     final zone = await ref.read(servicesProvider).locator.deviceZoneId();
-    if (mounted) setState(() => _zone = zone);
+    if (mounted) setState(() => _zone = _typedZone = zone);
   }
 
   @override
@@ -259,13 +279,22 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
     double parse(TextEditingController c) =>
         double.tryParse(c.text.trim().replaceAll(',', '.')) ?? double.nan;
     final point = GeoPoint.tryCreate(parse(_latitude), parse(_longitude));
-    setState(() => _invalid = point is Err);
-    if (point case Ok(:final value)) {
-      final near = await ref.read(servicesProvider).cities.nearest(value);
+    final AppServices(:zones, :cities) = ref.read(servicesProvider);
+    final typed = _asZone(_typedZone);
+    final zone = [
+      _zone,
+      ...zones.zoneIds,
+    ].where((z) => z.toLowerCase() == typed).firstOrNull;
+    setState(() {
+      _invalid = point is Err;
+      _isZoneUnknown = zone == null;
+    });
+    if (point case Ok(:final value) when zone != null) {
+      final near = await cities.nearest(value);
       await widget.onPicked(
         Place(
           point: value,
-          zoneId: _zone,
+          zoneId: zone,
           name:
               near?.name ??
               '${value.latitude.toStringAsFixed(2)}, '
@@ -277,6 +306,9 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
       );
     }
   }
+
+  static String _asZone(String text) =>
+      text.trim().toLowerCase().replaceAll(' ', '_');
 
   @override
   Widget build(BuildContext context) {
@@ -311,16 +343,20 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
             key: ValueKey(_zone),
             initialValue: TextEditingValue(text: _zone),
             optionsBuilder: (value) => zones.where(
-              (z) => z.toLowerCase().contains(
-                value.text.trim().toLowerCase().replaceAll(' ', '_'),
-              ),
+              (z) => z.toLowerCase().contains(_asZone(value.text)),
             ),
-            onSelected: (zone) => setState(() => _zone = zone),
+            onSelected: (zone) => setState(() {
+              _zone = _typedZone = zone;
+              _isZoneUnknown = false;
+            }),
             fieldViewBuilder: (_, controller, focus, _) => TextField(
               controller: controller,
               focusNode: focus,
               textDirection: TextDirection.ltr,
-              decoration: decoration(l10n.timeZone),
+              onChanged: (text) => _typedZone = text,
+              decoration: decoration(l10n.timeZone).copyWith(
+                errorText: _isZoneUnknown ? l10n.timeZoneUnknown : null,
+              ),
             ),
           ),
           if (_invalid)

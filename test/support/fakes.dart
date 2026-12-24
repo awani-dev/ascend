@@ -297,7 +297,7 @@ final class FakeDevice implements DevicePlatform {
   Future<void> backgroundFinished({required bool success}) async {}
 }
 
-final class EmptyAthkar implements AthkarRepository {
+base class EmptyAthkar implements AthkarRepository {
   var _saved = const <String>[];
 
   @override

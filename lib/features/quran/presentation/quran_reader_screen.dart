@@ -5,6 +5,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -70,6 +71,10 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     final segments = ref.watch(segmentsProvider).value;
     final order = ref.watch(ayahOrderProvider).value;
     ref.watch(readingsProvider.select((r) => r.hasValue));
+    final hasFailed =
+        ref.watch(segmentsProvider.select((s) => s.hasError)) ||
+        ref.watch(ayahOrderProvider.select((o) => o.hasError)) ||
+        ref.watch(readingsProvider.select((r) => r.hasError));
     final reading = ref.read(readingsProvider).value?.current;
     final quarters = ref.watch(quartersProvider).value ?? const [];
     final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
@@ -79,7 +84,16 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     return Theme(
       data: AscendTheme.page(Theme.of(context), appearance, page),
       child: !isReady
-          ? Scaffold(appBar: AppBar())
+          ? Scaffold(
+              appBar: AppBar(),
+              body: Unread(
+                hasFailed: hasFailed,
+                onRetry: () => ref
+                  ..invalidate(segmentsProvider)
+                  ..invalidate(surahsProvider)
+                  ..invalidate(readingsProvider),
+              ),
+            )
           : layout == QuranLayout.ayah
           ? AyahReader(
               start: _at ??= _resume(reading, order, segments, layout),

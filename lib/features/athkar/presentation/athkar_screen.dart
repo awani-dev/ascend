@@ -5,7 +5,9 @@ import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
@@ -74,7 +76,9 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final categories = ref.watch(athkarCategoriesProvider).value ?? const [];
+    final loaded = ref.watch(athkarCategoriesProvider);
+    final categories = loaded.value ?? const [];
+    final hasFailed = loaded.hasError && !loaded.hasValue;
     final byId = {for (final c in categories) c.id: c};
     final saved = [
       for (final id in ref.watch(savedAthkarProvider).value ?? const <String>[])
@@ -89,10 +93,8 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
           sliver: SliverToBoxAdapter(
-            child: SearchBar(
-              hintText: l10n.searchAthkar,
-              elevation: const WidgetStatePropertyAll(0),
-              leading: const Icon(Icons.search_outlined),
+            child: SearchField(
+              hint: l10n.searchAthkar,
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
@@ -104,11 +106,17 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: SliverList.list(
               children: [
-                _Periods(
-                  morning: byId[AthkarCategory.morningId],
-                  evening: byId[AthkarCategory.eveningId],
-                  active: active,
-                ),
+                if (hasFailed)
+                  Unread(
+                    hasFailed: true,
+                    onRetry: () => ref.invalidate(athkarCategoriesProvider),
+                  )
+                else
+                  _Periods(
+                    morning: byId[AthkarCategory.morningId],
+                    evening: byId[AthkarCategory.eveningId],
+                    active: active,
+                  ),
                 const SizedBox(height: 12),
                 Card(
                   clipBehavior: Clip.antiAlias,
@@ -140,16 +148,18 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
                     ),
                   ),
                 ],
-                _Heading(l10n.allAthkar),
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: [
-                      for (final topic in AthkarTopic.values)
-                        _Topic(topic: topic, categories: categories),
-                    ],
+                if (!hasFailed) ...[
+                  _Heading(l10n.allAthkar),
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        for (final topic in AthkarTopic.values)
+                          _Topic(topic: topic, categories: categories),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -350,7 +360,16 @@ class _Results extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final results = ref.watch(athkarSearchProvider(query));
     final hits = results.value;
-    if (hits == null) return const SliverToBoxAdapter();
+    if (hits == null) {
+      return SliverToBoxAdapter(
+        child: !results.hasError
+            ? null
+            : Unread(
+                hasFailed: true,
+                onRetry: () => ref.invalidate(athkarSearchProvider(query)),
+              ),
+      );
+    }
     if (hits.isEmpty) {
       return SliverToBoxAdapter(
         child: Padding(

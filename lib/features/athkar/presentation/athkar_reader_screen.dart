@@ -8,6 +8,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
@@ -151,8 +152,8 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     ref.listen(athkarSessionKeyProvider(widget.categoryId), (_, _) {
       if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
     });
-    final items =
-        ref.watch(athkarItemsProvider(widget.categoryId)).value ?? const [];
+    final loaded = ref.watch(athkarItemsProvider(widget.categoryId));
+    final items = loaded.value ?? const [];
     final saved = ref.watch(athkarProgressProvider(session));
     final progress = saved.value ?? const {};
     if (items.isNotEmpty && (saved.hasValue || saved.hasError)) {
@@ -236,7 +237,12 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
             ),
             Expanded(
               child: pages == null
-                  ? const SizedBox.shrink()
+                  ? Unread(
+                      hasFailed: loaded.hasError,
+                      onRetry: () => ref
+                        ..invalidate(athkarItemsProvider(widget.categoryId))
+                        ..invalidate(athkarCategoriesProvider),
+                    )
                   : PageView.builder(
                       controller: pages,
                       itemCount: items.length,

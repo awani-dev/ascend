@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -128,7 +129,14 @@ class _JuzListState extends ConsumerState<JuzList> {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final surahs = widget.surahs;
-    final quarters = ref.watch(quartersProvider).value ?? const [];
+    final loaded = ref.watch(quartersProvider);
+    final quarters = loaded.value ?? const [];
+    if (!loaded.hasValue) {
+      return Unread(
+        hasFailed: loaded.hasError,
+        onRetry: () => ref.invalidate(quartersProvider),
+      );
+    }
     if (surahs.isEmpty || quarters.isEmpty) return const SizedBox.shrink();
     final current = switch (ref.watch(readingsProvider).value?.current.place) {
       final at? => quarters.juzOf(at),
@@ -200,7 +208,14 @@ class BookmarkList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final bookmarks = ref.watch(bookmarksProvider).value ?? const [];
+    final loaded = ref.watch(bookmarksProvider);
+    final bookmarks = loaded.value ?? const [];
+    if (!loaded.hasValue) {
+      return Unread(
+        hasFailed: loaded.hasError,
+        onRetry: () => ref.invalidate(bookmarksProvider),
+      );
+    }
     if (bookmarks.isEmpty || surahs.isEmpty) {
       return EmptyState(
         icon: Icons.bookmark_border_outlined,
@@ -321,7 +336,16 @@ class QuranSearchResults extends ConsumerWidget {
               s.meaning.toLowerCase().contains(folded),
         )
         .toList();
-    final verses = ref.watch(quranSearchProvider(query)).value ?? const [];
+    final found = ref.watch(quranSearchProvider(query));
+    if (found.hasError || (!found.hasValue && names.isEmpty)) {
+      return Unread(
+        hasFailed: found.hasError,
+        onRetry: () => ref.invalidate(quranSearchProvider(query)),
+      );
+    }
+    final hasMore = (found.value?.length ?? 0) > quranSearchLimit;
+    final verses =
+        found.value?.take(quranSearchLimit).toList() ?? const <Ayah>[];
     if (names.isEmpty && verses.isEmpty) {
       return EmptyState(
         icon: Icons.search_off_outlined,
@@ -330,8 +354,17 @@ class QuranSearchResults extends ConsumerWidget {
     }
     return ListView.builder(
       padding: _listPadding,
-      itemCount: names.length + verses.length,
+      itemCount: names.length + verses.length + (hasMore ? 1 : 0),
       itemBuilder: (context, index) {
+        if (index == names.length + verses.length) {
+          return Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text(
+              format.digits(context.l10n.searchLimited('$quranSearchLimit')),
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
         if (index < names.length) {
           final surah = names[index];
           return _Row(

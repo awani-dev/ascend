@@ -1,6 +1,8 @@
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/search_field.dart';
+import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/goal_card.dart';
@@ -23,7 +25,8 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final surahs = ref.watch(surahsProvider).value ?? const [];
+    final loaded = ref.watch(surahsProvider);
+    final surahs = loaded.value ?? const [];
     final resume = ref.watch(settingsProvider.select((s) => s.quran.resume));
     final reading = ref.watch(readingsProvider).value?.current;
     final query = _query.trim();
@@ -39,25 +42,21 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                    child: SearchBar(
-                      hintText: l10n.searchQuran,
-                      elevation: const WidgetStatePropertyAll(0),
-                      leading: const Icon(Icons.search_outlined),
-                      trailing: [
-                        IconButton(
-                          tooltip: l10n.goTo,
-                          icon: const Icon(Icons.find_in_page_outlined),
-                          onPressed: () async {
-                            final to = await showGoToSheet(
-                              context,
-                              at: reading?.place,
-                            );
-                            if (to != null && context.mounted) {
-                              openAyah(context, to);
-                            }
-                          },
-                        ),
-                      ],
+                    child: SearchField(
+                      hint: l10n.searchQuran,
+                      action: IconButton(
+                        tooltip: l10n.goTo,
+                        icon: const Icon(Icons.find_in_page_outlined),
+                        onPressed: () async {
+                          final to = await showGoToSheet(
+                            context,
+                            at: reading?.place,
+                          );
+                          if (to != null && context.mounted) {
+                            openAyah(context, to);
+                          }
+                        },
+                      ),
                       onChanged: (value) => setState(() => _query = value),
                     ),
                   ),
@@ -72,7 +71,12 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                   const SliverToBoxAdapter(child: _Tabs()),
                 ],
               ],
-              body: query.isNotEmpty
+              body: !loaded.hasValue
+                  ? Unread(
+                      hasFailed: loaded.hasError,
+                      onRetry: () => ref.invalidate(surahsProvider),
+                    )
+                  : query.isNotEmpty
                   ? QuranSearchResults(query: query, surahs: surahs)
                   : TabBarView(
                       children: [

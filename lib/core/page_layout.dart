@@ -9,13 +9,16 @@ import 'package:material_ui/material_ui.dart';
 
 /// What a page shows when it has nothing to list yet.
 class EmptyState extends StatelessWidget {
-  const new({required this.text, this.icon, this.art, super.key});
+  const new({required this.text, this.icon, this.art, this.action, super.key});
 
   final IconData? icon;
 
   /// A picture in place of the icon.
   final Widget? art;
   final String text;
+
+  /// A button below the text.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +52,8 @@ class EmptyState extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ),
+            if (action case final action?)
+              Padding(padding: const EdgeInsets.only(top: 12), child: action),
           ],
         ),
       ),

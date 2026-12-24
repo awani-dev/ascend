@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/search_field.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -229,10 +230,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: SearchBar(
-                hintText: l10n.searchSettings,
-                elevation: const WidgetStatePropertyAll(0),
-                leading: const Icon(Icons.search_outlined),
+              child: SearchField(
+                hint: l10n.searchSettings,
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
