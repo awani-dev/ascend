@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -164,24 +165,12 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
   Future<void> _delete(Reading reading) async {
     final l10n = context.l10n;
     final navigator = Navigator.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.deleteReading),
-        content: Text(l10n.deleteReadingHint),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.deleteReading),
-          ),
-        ],
-      ),
+    final confirmed = await confirm(
+      context,
+      action: l10n.deleteReading,
+      text: l10n.deleteReadingHint,
     );
-    if (!(confirmed ?? false) || !mounted) return;
+    if (!confirmed || !mounted) return;
     await ref.read(readingsProvider.notifier).delete(reading.id);
     navigator.pop();
   }

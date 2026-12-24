@@ -1,3 +1,4 @@
+import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
@@ -111,24 +112,12 @@ class DataSettingsView extends ConsumerWidget {
           title: Text(l10n.resetSettings),
           subtitle: Text(l10n.resetHint),
           onTap: () async {
-            final confirmed = await showDialog<bool>(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: Text(l10n.resetSettings),
-                content: Text(l10n.resetHint),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(false),
-                    child: Text(l10n.cancel),
-                  ),
-                  FilledButton(
-                    onPressed: () => Navigator.of(context).pop(true),
-                    child: Text(l10n.resetSettings),
-                  ),
-                ],
-              ),
+            final confirmed = await confirm(
+              context,
+              action: l10n.resetSettings,
+              text: l10n.resetHint,
             );
-            if (confirmed ?? false) {
+            if (confirmed) {
               ref.change(
                 (s) => AppSettings(
                   onboarded: true,

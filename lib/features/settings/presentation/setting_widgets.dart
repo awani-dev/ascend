@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
@@ -282,24 +283,14 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
   }
 
   Future<void> _delete(String id, String name) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.deleteSound(name)),
-        content: Text(context.l10n.deleteSoundHint(context.l10n.soundChime)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.deleteLabel),
-          ),
-        ],
-      ),
+    final l10n = context.l10n;
+    final confirmed = await confirm(
+      context,
+      title: l10n.deleteSound(name),
+      action: l10n.deleteLabel,
+      text: l10n.deleteSoundHint(l10n.soundChime),
     );
-    if (!(confirmed ?? false) || !mounted) return;
+    if (!confirmed || !mounted) return;
     final services = ref.read(servicesProvider);
     await services.device.stopPreview();
     if (!mounted) return;

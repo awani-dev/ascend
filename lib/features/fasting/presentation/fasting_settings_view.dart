@@ -3,7 +3,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
-import 'package:ascend/features/settings/presentation/fine_controls.dart';
+import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,37 +14,12 @@ class FastingSettingsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = ref.formatter(context);
     final fasting = ref.watch(settingsProvider.select((s) => s.fasting));
     final remindersOn = ref.watch(
       settingsProvider.select((s) => s.notifications.enabled),
     );
     void set(FastingSettings value) =>
         ref.change((s) => s.copyWith(fasting: value));
-    Widget reminder({
-      required String title,
-      required Minutes? value,
-      required Minutes initial,
-      required ValueChanged<Minutes?> onChanged,
-    }) => Column(
-      children: [
-        SettingSwitch(
-          title: title,
-          value: value != null,
-          onChanged: (on) => onChanged(on ? initial : null),
-        ),
-        if (value != null)
-          SliderTile(
-            label: l10n.offset,
-            value: value.value.toDouble(),
-            format: (v) => format.minutes(v.round()),
-            min: FastingSettings.minReminder.toDouble(),
-            max: FastingSettings.maxReminder.toDouble(),
-            defaultValue: initial.value.toDouble(),
-            onChanged: (v) => onChanged(Minutes(v.round())),
-          ),
-      ],
-    );
     const defaults = FastingSettings();
     return SettingsColumn(
       children: [
@@ -57,16 +32,20 @@ class FastingSettingsView extends ConsumerWidget {
         ),
         SettingsHeading(l10n.reminders),
         if (!remindersOn) Text(l10n.remindersOff),
-        reminder(
+        TimedReminderTile(
           title: l10n.suhoorReminder,
           value: fasting.suhoorReminder,
           initial: defaults.suhoorReminder!,
+          min: const Minutes(FastingSettings.minReminder),
+          max: const Minutes(FastingSettings.maxReminder),
           onChanged: (v) => set(fasting.copyWith(suhoorReminder: () => v)),
         ),
-        reminder(
+        TimedReminderTile(
           title: l10n.iftarReminder,
           value: fasting.iftarReminder,
           initial: defaults.iftarReminder!,
+          min: const Minutes(FastingSettings.minReminder),
+          max: const Minutes(FastingSettings.maxReminder),
           onChanged: (v) => set(fasting.copyWith(iftarReminder: () => v)),
         ),
         SettingSwitch(
