@@ -570,5 +570,6 @@
   "alarmsSilenced": "No molestar bloquea las alarmas",
   "alarmsSilencedWhy": "Las alarmas no suenan mientras esté así activado. Permítelas en sus ajustes.",
   "alarmScreenBlocked": "Las notificaciones de alarma están reducidas",
-  "alarmScreenBlockedWhy": "Es posible que la alarma no aparezca sobre la pantalla de bloqueo."
+  "alarmScreenBlockedWhy": "Es posible que la alarma no aparezca sobre la pantalla de bloqueo.",
+  "sharedWithMorning": "También cuenta en tus adhkar de la mañana."
 }

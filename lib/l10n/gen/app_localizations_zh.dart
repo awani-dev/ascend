@@ -1889,4 +1889,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get alarmScreenBlockedWhy => '响铃的闹钟可能不会显示在锁屏上。';
+
+  @override
+  String get sharedWithMorning => '同时计入早晨记主词。';
 }

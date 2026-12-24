@@ -1969,4 +1969,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'O alarme pode não aparecer sobre a tela de bloqueio.';
+
+  @override
+  String get sharedWithMorning => 'Também conta nos seus adhkar da manhã.';
 }

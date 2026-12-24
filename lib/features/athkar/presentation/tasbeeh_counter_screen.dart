@@ -65,7 +65,7 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
     final item = tasbeehList[_index];
     final counts =
         ref.watch(tasbeehProvider).value ??
-        TasbeehCounts(day: ref.watch(todayProvider));
+        TasbeehCounts(day: ref.watch(athkarDayProvider));
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 8,
@@ -461,6 +461,14 @@ class _Words extends ConsumerWidget {
           textAlign: TextAlign.center,
           style: theme.textTheme.labelMedium?.copyWith(color: muted),
         ),
+        if (item.isAlsoMorning) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.sharedWithMorning,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(color: muted),
+          ),
+        ],
         if (item.narratedTotal == null) ...[
           const SizedBox(height: 12),
           ActionChip(

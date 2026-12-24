@@ -1,11 +1,20 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// The day whose athkar are said now. It begins at Fajr.
+final athkarDayProvider = Provider.autoDispose<CivilDate>((ref) {
+  final schedule = ref.watch(scheduleProvider);
+  if (schedule == null) return ref.watch(todayProvider);
+  return const AthkarWindows().dayAt(schedule, ref.watch(nowProvider));
+});
 
 final tasbeehProvider =
     AsyncNotifierProvider.autoDispose<TasbeehController, TasbeehCounts>(
@@ -17,7 +26,7 @@ final class TasbeehController extends AsyncNotifier<TasbeehCounts> {
 
   @override
   Future<TasbeehCounts> build() async {
-    final today = ref.watch(todayProvider);
+    final today = ref.watch(athkarDayProvider);
     final stored = await _repository.load();
     return stored?.on(today) ?? TasbeehCounts(day: today);
   }
@@ -41,6 +50,10 @@ final class TasbeehController extends AsyncNotifier<TasbeehCounts> {
     _haptics.play(counts.cueAfter(item));
     _change((counts) => counts.withCount(item, counts.of(item) + 1));
   }
+
+  /// Takes over a count made in the morning athkar.
+  void share(Tasbeeh item, int count) =>
+      _change((counts) => counts.withShared(item, count));
 
   void undo(Tasbeeh item) {
     _haptics.play(HapticCue.change);

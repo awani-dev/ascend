@@ -3542,6 +3542,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A ringing alarm may not appear over the lock screen.'**
   String get alarmScreenBlockedWhy;
+
+  /// No description provided for @sharedWithMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Also counts in your morning athkar.'**
+  String get sharedWithMorning;
 }
 
 class _AppLocalizationsDelegate

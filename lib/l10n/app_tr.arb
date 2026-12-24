@@ -570,5 +570,6 @@
   "alarmsSilenced": "Rahatsız Etmeyin alarmları engelliyor",
   "alarmsSilencedWhy": "Bu şekilde açıkken alarmlar sessiz kalır. Ayarlarında alarmlara izin ver.",
   "alarmScreenBlocked": "Alarm bildirimleri kısıtlanmış",
-  "alarmScreenBlockedWhy": "Çalan alarm kilit ekranında görünmeyebilir."
+  "alarmScreenBlockedWhy": "Çalan alarm kilit ekranında görünmeyebilir.",
+  "sharedWithMorning": "Sabah zikirlerinizde de sayılır."
 }

@@ -1958,4 +1958,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'Alarm yang berbunyi mungkin tidak muncul di atas layar kunci.';
+
+  @override
+  String get sharedWithMorning => 'Dihitung juga dalam zikir pagi.';
 }

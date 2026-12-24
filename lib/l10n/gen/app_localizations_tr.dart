@@ -1958,4 +1958,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'Çalan alarm kilit ekranında görünmeyebilir.';
+
+  @override
+  String get sharedWithMorning => 'Sabah zikirlerinizde de sayılır.';
 }

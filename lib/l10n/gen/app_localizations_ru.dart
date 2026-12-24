@@ -1988,4 +1988,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'Звонящий будильник может не появиться поверх экрана блокировки.';
+
+  @override
+  String get sharedWithMorning => 'Засчитывается и в утренних азкарах.';
 }

@@ -1964,4 +1964,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'A ringing alarm may not appear over the lock screen.';
+
+  @override
+  String get sharedWithMorning => 'Also counts in your morning athkar.';
 }

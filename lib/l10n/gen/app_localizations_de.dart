@@ -1972,4 +1972,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm.';
+
+  @override
+  String get sharedWithMorning => 'Zählt auch in deinen Morgen-Adhkar.';
 }

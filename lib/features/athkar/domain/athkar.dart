@@ -220,10 +220,15 @@ final class AthkarWindows {
     DateTime now,
   ) {
     if (!settings.dailyReset) return '$categoryId|always';
+    return '$categoryId|${dayAt(schedule, now)}';
+  }
+
+  /// The day whose athkar are said at [now]. It lasts from Fajr to Fajr.
+  CivilDate dayAt(PrayerSchedule schedule, DateTime now) {
     final today = schedule.dateAt(now);
     final fajr = schedule.day(today).valueOrNull?[Prayer.fajr];
     final isNight = fajr != null && now.isBefore(fajr);
-    return '$categoryId|${isNight ? today.addDays(-1) : today}';
+    return isNight ? today.addDays(-1) : today;
   }
 }
 

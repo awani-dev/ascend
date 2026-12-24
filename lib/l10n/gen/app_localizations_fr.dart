@@ -1981,4 +1981,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'L’alarme risque de ne pas s’afficher sur l’écran verrouillé.';
+
+  @override
+  String get sharedWithMorning => 'Compte aussi dans vos athkar du matin.';
 }

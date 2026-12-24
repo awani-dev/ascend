@@ -5,7 +5,9 @@
 library;
 
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
+import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 
 /// The same words in the app's three languages.
 typedef Words = ({String ar, String en, String fr});
@@ -36,6 +38,7 @@ final class Tasbeeh {
     required this.source,
     this.name,
     this.kind = TasbeehKind.single,
+    this.isAlsoMorning = false,
   });
 
   /// Stable: counts are stored under it.
@@ -49,6 +52,11 @@ final class Tasbeeh {
   /// What the narration says, in short.
   final Words virtue;
   final Words source;
+
+  /// The morning athkar have the same words, number and narration, so both
+  /// places share one count. Where only the words are the same, and another
+  /// narration gives the number, each place keeps its own.
+  final bool isAlsoMorning;
 
   /// Repetitions in one round, or null when no number is narrated.
   int? get narratedTotal => steps.any((s) => s.times == null)
@@ -196,6 +204,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
   ),
   Tasbeeh(
     id: 'tahlil',
+    isAlsoMorning: true,
     name: (
       ar: 'لا إله إلا الله',
       en: 'La ilaha illa Allah',
@@ -251,6 +260,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
   ),
   const Tasbeeh(
     id: 'istighfar',
+    isAlsoMorning: true,
     name: (ar: 'أستغفر الله', en: 'Astaghfiru Allah', fr: 'Astaghfiru Allah'),
     steps: [
       (
@@ -279,46 +289,6 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       ar: 'البخاري، برقم 6307، ومسلم، برقم 2702',
       en: 'Sahih al-Bukhari 6307, Sahih Muslim 2702',
       fr: 'Sahih al-Bukhari 6307, Sahih Muslim 2702',
-    ),
-  ),
-  const Tasbeeh(
-    id: 'adadaKhalqih',
-    name: (ar: 'عدد خلقه', en: '‘Adada khalqih', fr: '‘Adada khalqih'),
-    steps: [
-      (
-        arabic:
-            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، '
-            'وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',
-        latin:
-            'Subhan Allahi wa bihamdih, ‘adada khalqih, wa rida nafsih, wa '
-            'zinata ‘arshih, wa midada kalimatih',
-        meaning: (
-          ar: 'تسبيح بعدد لا يُحصى',
-          en:
-              'Glory and praise be to Allah, as many times as His creation, as '
-              'pleases Him, as the weight of His Throne and the ink of His '
-              'words',
-          fr:
-              'Gloire et louange à Allah, autant que Ses créatures, autant '
-              'qu’Il l’agrée, autant que le poids de Son Trône et l’encre de '
-              'Ses paroles',
-        ),
-        times: 3,
-      ),
-    ],
-    virtue: (
-      ar: 'ثلاث مرات في الصباح: تزن ذكرًا طويلًا من الفجر إلى الضحى.',
-      en:
-          'Three times in the morning: outweighs a long remembrance from Fajr '
-          'until Duha.',
-      fr:
-          'Trois fois le matin : l’emporte sur une longue invocation du Fajr '
-          'jusqu’au Duha.',
-    ),
-    source: (
-      ar: 'مسلم، برقم 2726',
-      en: 'Sahih Muslim 2726',
-      fr: 'Sahih Muslim 2726',
     ),
   ),
   const Tasbeeh(
@@ -506,8 +476,8 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
   ),
 ]);
 
-/// Today's counts, and the user's own goals for texts without a narrated
-/// number.
+/// The counts of one day, which begins at Fajr as for the athkar, and the user's
+/// own goals for texts without a narrated number.
 final class TasbeehCounts {
   const new({
     required this.day,
@@ -576,11 +546,16 @@ final class TasbeehCounts {
     ];
   }
 
-  TasbeehCounts withCount(Tasbeeh item, int count) => TasbeehCounts(
+  TasbeehCounts withCount(Tasbeeh item, int count) =>
+      withShared(item, count).withLast(item);
+
+  /// A count made in the morning athkar. The counter still goes on with the
+  /// dhikr that was last counted there.
+  TasbeehCounts withShared(Tasbeeh item, int count) => TasbeehCounts(
     day: day,
     counts: {...counts, item.id: count < 0 ? 0 : count},
     goals: goals,
-    last: item.id,
+    last: last,
   );
 
   /// Makes [item] the one to go on with.
@@ -609,6 +584,21 @@ final class TasbeehCounts {
     last: last,
   );
 }
+
+/// The counters that share their count with one of [morning], by the id of the
+/// dhikr there.
+Map<int, Tasbeeh> sharedCounters(List<Dhikr> morning) => {
+  for (final item in tasbeehList)
+    if (item.isAlsoMorning)
+      for (final dhikr in morning)
+        if (dhikr.repeat == item.narratedTotal &&
+            _letters(dhikr.arabic) == _letters(item.steps.single.arabic))
+          dhikr.id: item,
+};
+
+/// The two sources differ in marks and commas only.
+String _letters(String arabic) =>
+    foldArabic(arabic).replaceAll(RegExp('[^\u0621-\u064A]'), '');
 
 abstract interface class TasbeehRepository {
   Future<TasbeehCounts?> load();

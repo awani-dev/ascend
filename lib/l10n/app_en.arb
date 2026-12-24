@@ -622,5 +622,6 @@
   "alarmsSilenced": "Do Not Disturb holds alarms back",
   "alarmsSilencedWhy": "Alarms stay silent while it is on like this. Allow alarms in its settings.",
   "alarmScreenBlocked": "Alarm notifications are turned down",
-  "alarmScreenBlockedWhy": "A ringing alarm may not appear over the lock screen."
+  "alarmScreenBlockedWhy": "A ringing alarm may not appear over the lock screen.",
+  "sharedWithMorning": "Also counts in your morning athkar."
 }

@@ -1987,4 +1987,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'قد لا يظهر المنبّه فوق شاشة القفل عند الرنين.';
+
+  @override
+  String get sharedWithMorning => 'يُحتسب أيضًا في أذكار الصباح.';
 }

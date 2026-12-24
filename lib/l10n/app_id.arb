@@ -570,5 +570,6 @@
   "alarmsSilenced": "Jangan Ganggu menahan alarm",
   "alarmsSilencedWhy": "Alarm tidak bersuara selama mode ini aktif seperti sekarang. Izinkan alarm di setelannya.",
   "alarmScreenBlocked": "Notifikasi alarm dibatasi",
-  "alarmScreenBlockedWhy": "Alarm yang berbunyi mungkin tidak muncul di atas layar kunci."
+  "alarmScreenBlockedWhy": "Alarm yang berbunyi mungkin tidak muncul di atas layar kunci.",
+  "sharedWithMorning": "Dihitung juga dalam zikir pagi."
 }

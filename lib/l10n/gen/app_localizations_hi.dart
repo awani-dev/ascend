@@ -1956,4 +1956,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get alarmScreenBlockedWhy => 'बजता अलार्म शायद लॉक स्क्रीन पर न दिखे।';
+
+  @override
+  String get sharedWithMorning => 'यह सुबह के अज़कार में भी गिना जाता है।';
 }

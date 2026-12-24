@@ -1957,4 +1957,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'بجتا الارم شاید لاک اسکرین پر نظر نہ آئے۔';
+
+  @override
+  String get sharedWithMorning => 'یہ صبح کے اذکار میں بھی گنا جاتا ہے۔';
 }

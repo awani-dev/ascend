@@ -570,5 +570,6 @@
   "alarmsSilenced": "„Nicht stören“ hält Wecker zurück",
   "alarmsSilencedWhy": "Wecker bleiben stumm, solange es so eingeschaltet ist. Erlaube Wecker in den Einstellungen dazu.",
   "alarmScreenBlocked": "Wecker-Benachrichtigungen sind eingeschränkt",
-  "alarmScreenBlockedWhy": "Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm."
+  "alarmScreenBlockedWhy": "Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm.",
+  "sharedWithMorning": "Zählt auch in deinen Morgen-Adhkar."
 }

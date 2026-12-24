@@ -1948,4 +1948,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'বাজতে থাকা অ্যালার্ম লক স্ক্রিনে না-ও দেখা যেতে পারে।';
+
+  @override
+  String get sharedWithMorning => 'এটি সকালের জিকিরেও গণনা হয়।';
 }

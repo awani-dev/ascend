@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/fonts.dart';
@@ -8,8 +9,10 @@ import 'package:ascend/core/share.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
+import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/settings/presentation/fine_controls.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,22 +44,50 @@ final class AthkarProgress extends AsyncNotifier<Map<int, int>> {
   new(this.sessionKey);
   final String sessionKey;
 
+  /// Counters that hold the count of a dhikr of this set, by its id.
+  Map<int, Tasbeeh> _shared = const {};
+
   AthkarRepository get _repository => ref.read(servicesProvider).athkar;
 
   @override
-  Future<Map<int, int>> build() => _repository.progress(sessionKey);
+  Future<Map<int, int>> build() async {
+    // Counters begin anew each day. A set that never does cannot share theirs.
+    final [category, day] = sessionKey.split('|');
+    final shares = category == AthkarCategory.morningId && day != 'always';
+    final items = shares
+        ? ref.watch(athkarItemsProvider(category).future)
+        : null;
+    final counting = shares ? ref.watch(tasbeehProvider.future) : null;
+    final own = await _repository.progress(sessionKey);
+    final shared = sharedCounters(await items ?? const []);
+    final counts = await counting;
+    _shared = shared;
+    return {
+      ...own,
+      if (counts != null)
+        for (final MapEntry(key: id, value: item) in shared.entries)
+          id: min(item.narratedTotal!, max(own[id] ?? 0, counts.of(item))),
+    };
+  }
 
   /// Counts one repetition. Returns the new count.
   int count(Dhikr dhikr) {
     final current = state.value ?? const {};
     final next = ((current[dhikr.id] ?? 0) + 1).clamp(0, dhikr.repeat);
     state = AsyncData({...current, dhikr.id: next});
-    unawaited(_repository.saveProgress(sessionKey, dhikr.id, next));
+    if (_shared[dhikr.id] case final item?) {
+      ref.read(tasbeehProvider.notifier).share(item, next);
+    } else {
+      unawaited(_repository.saveProgress(sessionKey, dhikr.id, next));
+    }
     return next;
   }
 
   Future<void> reset() async {
     await _repository.clearProgress(sessionKey);
+    for (final item in _shared.values) {
+      ref.read(tasbeehProvider.notifier).share(item, 0);
+    }
     state = const AsyncData({});
   }
 }

@@ -578,5 +578,6 @@
   "alarmsSilenced": "Ne pas déranger bloque les alarmes",
   "alarmsSilencedWhy": "Les alarmes restent muettes tant qu’il est activé ainsi. Autorisez-les dans ses réglages.",
   "alarmScreenBlocked": "Les notifications d’alarme sont réduites",
-  "alarmScreenBlockedWhy": "L’alarme risque de ne pas s’afficher sur l’écran verrouillé."
+  "alarmScreenBlockedWhy": "L’alarme risque de ne pas s’afficher sur l’écran verrouillé.",
+  "sharedWithMorning": "Compte aussi dans vos athkar du matin."
 }

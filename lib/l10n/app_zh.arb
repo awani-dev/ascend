@@ -570,5 +570,6 @@
   "alarmsSilenced": "勿扰模式阻止了闹钟",
   "alarmsSilencedWhy": "此模式这样开启时，闹钟不会发声。请在其设置中允许闹钟。",
   "alarmScreenBlocked": "闹钟通知受限",
-  "alarmScreenBlockedWhy": "响铃的闹钟可能不会显示在锁屏上。"
+  "alarmScreenBlockedWhy": "响铃的闹钟可能不会显示在锁屏上。",
+  "sharedWithMorning": "同时计入早晨记主词。"
 }
