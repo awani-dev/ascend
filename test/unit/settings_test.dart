@@ -83,7 +83,7 @@ final _custom = AppSettings(
     quietHours: (start: MinuteOfDay(1380), end: MinuteOfDay(240)),
     silenceAdhan: true,
     vibrateOnly: true,
-    mutes: {'2026-03-10|asr'},
+    bells: {'2026-03-10|asr': BellMode.vibrate},
     iqamaOffsets: {Prayer.dhuhr: 15},
     icon: NotificationIcon.prayer,
     color: NotificationColor.neutral,

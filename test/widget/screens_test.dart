@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/app.dart';
+import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -14,6 +15,7 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -298,32 +300,37 @@ void main() {
     await tester.stop();
   });
 
-  testWidgets('every prayer has a bell, and a passed one mutes tomorrow', (
+  testWidgets('every prayer has a bell, and a passed one is for tomorrow', (
     tester,
   ) async {
     final a = app();
     await tester.start(a);
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
-    expect(find.byIcon(Icons.notifications_outlined), findsNWidgets(5));
-    await tester.ensureVisible(find.byTooltip('Mute Fajr: Tomorrow'));
+    expect(
+      find.byWidgetPredicate((w) => w is DrawnIcon && w.glyph == Glyph.bell),
+      findsNWidgets(5),
+    );
+    await tester.ensureVisible(find.byTooltip('Fajr · Sound · Tomorrow'));
     await tester.settle();
-    await tester.tap(find.byTooltip('Mute Fajr: Tomorrow'));
+    await tester.tap(find.byTooltip('Fajr · Sound · Tomorrow'));
     await tester.settle();
-    expect(find.text('Fajr reminders off: Tomorrow'), findsOneWidget);
-    expect(a.store.value.notifications.mutes, {'2026-03-11|fajr'});
-    await tester.ensureVisible(find.byTooltip('Mute Asr: Today'));
+    expect(find.text('Fajr · Vibrate only · Tomorrow'), findsOneWidget);
+    expect(a.store.value.notifications.bells, {
+      '2026-03-11|fajr': BellMode.vibrate,
+    });
+    await tester.ensureVisible(find.byTooltip('Asr · Sound · Today'));
     await tester.settle();
-    await tester.tap(find.byTooltip('Mute Asr: Today'));
+    await tester.tap(find.byTooltip('Asr · Sound · Today'));
     await tester.settle();
-    expect(a.store.value.notifications.mutes, {
-      '2026-03-11|fajr',
-      '2026-03-10|asr',
+    expect(a.store.value.notifications.bells, {
+      '2026-03-11|fajr': BellMode.vibrate,
+      '2026-03-10|asr': BellMode.vibrate,
     });
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
     await tester.settle();
-    expect(find.byTooltip('Unmute Fajr: Tomorrow'), findsOneWidget);
+    expect(find.byTooltip('Fajr · Vibrate only · Tomorrow'), findsOneWidget);
     await tester.stop();
   });
   testWidgets('a holiday in the calendar opens its month', (tester) async {
@@ -969,12 +976,12 @@ void main() {
     );
     await tester.start(a);
     for (final name in ['Sunrise', 'Duha']) {
-      final bell = find.byTooltip('Unmute $name: Every day');
+      final bell = find.byTooltip('$name · Off · Every day');
       await tester.ensureVisible(bell);
       await tester.settle();
       await tester.tap(bell);
       await tester.settle();
-      expect(find.text('$name reminders on: Every day'), findsOneWidget);
+      expect(find.text('$name · Sound · Every day'), findsOneWidget);
     }
     expect(a.store.value.notifications.reminds(ExtraTime.sunrise), isTrue);
     expect(a.store.value.notifications.reminds(ExtraTime.duha), isTrue);

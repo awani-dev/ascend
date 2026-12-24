@@ -17,6 +17,9 @@ enum Glyph {
   sunset,
   midnight,
   lastThird,
+  bell,
+  bellVibrate,
+  bellSilent,
 }
 
 /// A [Glyph] sized and coloured like an [Icon], with the line weight of the
@@ -117,6 +120,28 @@ class _GlyphPainter extends CustomPainter {
     ..lineTo(10.6, 14.6)
     ..cubicTo(10.6, 12.4, 9.2, 10.8, 7.4, 9.6);
 
+  /// Outline, rim, knob and clapper.
+  static final Path _bell = Path()
+    ..moveTo(4.5, 17.5)
+    ..lineTo(19.5, 17.5)
+    ..moveTo(6.5, 17.5)
+    ..lineTo(6.5, 11)
+    ..cubicTo(6.5, 7.4, 8.8, 5, 12, 5)
+    ..cubicTo(15.2, 5, 17.5, 7.4, 17.5, 11)
+    ..lineTo(17.5, 17.5)
+    ..moveTo(12, 3.5)
+    ..lineTo(12, 5)
+    ..moveTo(10.8, 21)
+    ..lineTo(13.2, 21);
+
+  /// A jagged line on the left, as on the sign for a vibrating phone.
+  static final Path _shaking = Path()
+    ..moveTo(2.6, 6.6)
+    ..lineTo(1.2, 9.3)
+    ..lineTo(3, 12)
+    ..lineTo(1.2, 14.7)
+    ..lineTo(2.6, 17.4);
+
   /// The left page and the spine.
   static final Path _page = Path()
     ..moveTo(12, 6.6)
@@ -187,6 +212,33 @@ class _GlyphPainter extends CustomPainter {
         // Low over the land, as the night ends.
         _crescent(canvas, line, const Offset(12, 10), 6.4);
         canvas.drawLine(const Offset(3, 20.5), const Offset(21, 20.5), line);
+      case Glyph.bell:
+        canvas.drawPath(_bell, line);
+      case Glyph.bellVibrate:
+        // A smaller bell between the waves of its shaking.
+        canvas
+          ..save()
+          ..translate(12, 12)
+          ..scale(0.74)
+          ..translate(-12, -12)
+          ..drawPath(_bell, line..strokeWidth = 2 / 0.74)
+          ..restore();
+        line.strokeWidth = 2;
+        _mirrored(canvas, () => canvas.drawPath(_shaking, line));
+      case Glyph.bellSilent:
+        // A gap along one side keeps the stroke apart from the bell.
+        canvas
+          ..saveLayer(const Rect.fromLTWH(-2, -2, 28, 28), Paint())
+          ..drawPath(_bell, line)
+          ..drawLine(
+            const Offset(4.2, 2.8),
+            const Offset(22, 20.6),
+            Paint()
+              ..blendMode = BlendMode.clear
+              ..strokeWidth = 4,
+          )
+          ..drawLine(const Offset(3.5, 3.5), const Offset(21, 21), line)
+          ..restore();
       case Glyph.clock || Glyph.alarm || Glyph.gear:
         // The long hand goes round once.
         final angle = Curves.easeInOutCubic.transform(progress) * 2 * pi;

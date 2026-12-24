@@ -874,26 +874,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String muteOn(String prayer, String day) {
-    return 'Отключить звук, $prayer: $day';
-  }
-
-  @override
-  String unmuteOn(String prayer, String day) {
-    return 'Включить звук, $prayer: $day';
-  }
-
-  @override
-  String mutedOn(String prayer, String day) {
-    return '$prayer, напоминания выключены: $day';
-  }
-
-  @override
-  String unmutedOn(String prayer, String day) {
-    return '$prayer, напоминания включены: $day';
-  }
-
-  @override
   String get fastingToday => 'Вы сегодня поститесь?';
 
   @override

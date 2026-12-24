@@ -117,8 +117,8 @@ void main() {
 
     test('ring at the time itself, without the adhan', () {
       final on = const NotificationSettings()
-          .toggleExtra(ExtraTime.sunrise)
-          .toggleExtra(ExtraTime.duha);
+          .withExtraBell(ExtraTime.sunrise, BellMode.sound)
+          .withExtraBell(ExtraTime.duha, BellMode.sound);
       final reminders = plan(on);
       final day = schedule.day(CivilDate(2026, 3, 10)).valueOrNull!;
       expect(reminders.first.at, day[Prayer.sunrise]);
@@ -129,8 +129,18 @@ void main() {
         everyElement(ReminderDelivery.standard),
       );
       expect(
-        plan(on.toggleExtra(ExtraTime.sunrise)).first.id,
+        plan(on.withExtraBell(ExtraTime.sunrise, BellMode.silent)).first.id,
         contains('duha'),
+      );
+      final quiet = on.withExtraBell(ExtraTime.duha, BellMode.vibrate);
+      expect(quiet.extraBell(ExtraTime.duha), BellMode.vibrate);
+      expect(plan(quiet)[1].delivery, ReminderDelivery.vibrate);
+      expect(
+        quiet
+            .withExtraBell(ExtraTime.duha, BellMode.sound)
+            .extraRule(ExtraTime.duha)
+            .delivery,
+        ReminderDelivery.standard,
       );
     });
 
@@ -144,13 +154,21 @@ void main() {
           ),
         },
       );
-      expect(none.toggleExtra(ExtraTime.duha).reminds(ExtraTime.duha), isTrue);
+      expect(
+        none
+            .withExtraBell(ExtraTime.duha, BellMode.sound)
+            .reminds(ExtraTime.duha),
+        isTrue,
+      );
     });
   });
 
   test('new settings are stored, and may be missing from older files', () {
     final settings = AppSettings(
-      notifications: const NotificationSettings().toggleExtra(ExtraTime.duha),
+      notifications: const NotificationSettings().withExtraBell(
+        ExtraTime.duha,
+        BellMode.sound,
+      ),
     );
     final json =
         jsonDecode(jsonEncode(settings.toJson())) as Map<String, Object?>;

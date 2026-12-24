@@ -1,10 +1,14 @@
 import 'dart:async';
+import 'dart:math';
 
+import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/athkar/presentation/haptics.dart';
+import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
@@ -426,7 +430,8 @@ class _LinePainter extends CustomPainter {
       old.rightToLeft != rightToLeft;
 }
 
-/// Mutes [prayer] on [date] only, and says which day that is.
+/// The bell of [prayer] on [date] only. After that day the settings count
+/// again.
 class _Bell extends ConsumerWidget {
   const new({required this.prayer, required this.date, required this.color});
 
@@ -436,48 +441,27 @@ class _Bell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
-    final muted = ref.watch(
-      settingsProvider.select((s) => s.notifications.isMuted(date, prayer)),
-    );
-    final name = format.prayer(prayer);
     final daysAway = date.differenceInDays(today);
-    final when = daysAway <= 1 ? l10n.inDays(daysAway) : format.shortDate(date);
-    return IconButton(
-      tooltip: muted ? l10n.unmuteOn(name, when) : l10n.muteOn(name, when),
-      onPressed: () {
-        unawaited(
-          ref
-              .read(settingsProvider.notifier)
-              .change(
-                (s) => s.copyWith(
-                  notifications: s.notifications.toggleMute(
-                    date,
-                    prayer,
-                    today: today,
-                  ),
-                ),
-              ),
-        );
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              duration: const Duration(seconds: 2),
-              content: Text(
-                muted ? l10n.unmutedOn(name, when) : l10n.mutedOn(name, when),
-              ),
-            ),
-          );
-      },
-      icon: _BellIcon(isOn: !muted, color: color),
+    return _BellButton(
+      name: format.prayer(prayer),
+      when: daysAway <= 1
+          ? context.l10n.inDays(daysAway)
+          : format.shortDate(date),
+      mode: ref.watch(
+        settingsProvider.select((s) => s.notifications.bell(date, prayer)),
+      ),
+      silentName: context.l10n.deliverySilent,
+      vibration: (settings) => settings.ruleFor(prayer).vibration,
+      change: (settings, mode) =>
+          settings.withBell(date, prayer, mode, today: today),
+      color: color,
     );
   }
 }
 
-/// Turns the reminder for [time] on or off for every day.
+/// The bell of [time] for every day. These reminders are off until wanted.
 class _ExtraBell extends ConsumerWidget {
   const new({required this.time, required this.color});
 
@@ -485,58 +469,124 @@ class _ExtraBell extends ConsumerWidget {
   final Color color;
 
   @override
+  Widget build(BuildContext context, WidgetRef ref) => _BellButton(
+    name: ref.formatter(context).extra(time),
+    when: context.l10n.everyDay,
+    mode: ref.watch(
+      settingsProvider.select((s) => s.notifications.extraBell(time)),
+    ),
+    silentName: context.l10n.off,
+    // The switch that makes every reminder vibrate leaves no sound here.
+    hasSound: !ref.watch(
+      settingsProvider.select((s) => s.notifications.vibrateOnly),
+    ),
+    vibration: (settings) => settings.extraRule(time).vibration,
+    change: (settings, mode) => settings.withExtraBell(time, mode),
+    color: color,
+  );
+}
+
+/// Each tap goes on from sound to vibration to silence, and says so.
+class _BellButton extends ConsumerWidget {
+  const new({
+    required this.name,
+    required this.when,
+    required this.mode,
+    required this.silentName,
+    required this.vibration,
+    required this.change,
+    required this.color,
+    this.hasSound = true,
+  });
+
+  final String name;
+  final String when;
+  final BellMode mode;
+  final String silentName;
+  final bool hasSound;
+  final ReminderVibration Function(NotificationSettings) vibration;
+  final NotificationSettings Function(NotificationSettings, BellMode) change;
+  final Color color;
+
+  @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final on = ref.watch(
-      settingsProvider.select((s) => s.notifications.reminds(time)),
-    );
-    final name = ref.formatter(context).extra(time);
+    final device = ref.watch(servicesProvider).device;
+    // On iPhone the system alone decides about vibration.
+    final canVibrate =
+        device.isAndroid && (ref.watch(canVibrateProvider).value ?? true);
+    final modes = [
+      if (hasSound) BellMode.sound,
+      if (canVibrate) BellMode.vibrate,
+      BellMode.silent,
+    ];
+    final next = modes[(modes.indexOf(mode) + 1) % modes.length];
+    String describe(BellMode mode) => [
+      name,
+      switch (mode) {
+        BellMode.sound => l10n.deliveryStandard,
+        BellMode.vibrate => l10n.deliveryVibrate,
+        BellMode.silent => silentName,
+      },
+      when,
+    ].join(' · ');
     return IconButton(
-      tooltip: on
-          ? l10n.muteOn(name, l10n.everyDay)
-          : l10n.unmuteOn(name, l10n.everyDay),
+      tooltip: describe(mode),
       onPressed: () {
+        final settings = ref.read(settingsProvider).notifications;
         unawaited(
           ref
               .read(settingsProvider.notifier)
               .change(
-                (s) => s.copyWith(
-                  notifications: s.notifications.toggleExtra(time),
-                ),
+                (s) => s.copyWith(notifications: change(s.notifications, next)),
               ),
         );
+        // Lets the user feel what will come.
+        if (next == BellMode.vibrate) {
+          unawaited(device.previewVibration(vibration(settings).orNormal));
+        }
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
               duration: const Duration(seconds: 2),
-              content: Text(
-                on
-                    ? l10n.mutedOn(name, l10n.everyDay)
-                    : l10n.unmutedOn(name, l10n.everyDay),
-              ),
+              content: Text(describe(next)),
             ),
           );
       },
-      icon: _BellIcon(isOn: on, color: color),
+      icon: _BellIcon(mode: mode, color: color),
     );
   }
 }
 
 class _BellIcon extends StatelessWidget {
-  const new({required this.isOn, required this.color});
-  final bool isOn;
+  const new({required this.mode, required this.color});
+  final BellMode mode;
   final Color color;
 
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: Motion.of(context, Motion.short),
-    transitionBuilder: (child, animation) =>
-        ScaleTransition(scale: animation, child: child),
-    child: Icon(
-      isOn ? Icons.notifications_outlined : Icons.notifications_off_outlined,
-      key: ValueKey(isOn),
-      color: color,
+  Widget build(BuildContext context) => IconTheme.merge(
+    data: IconThemeData(color: color),
+    child: AnimatedSwitcher(
+      duration: Motion.of(context, Motion.medium),
+      // The new bell swings and comes to rest.
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: AnimatedBuilder(
+          animation: animation,
+          builder: (_, child) => Transform.rotate(
+            angle: sin(animation.value * 4 * pi) * (1 - animation.value) * 0.3,
+            alignment: const Alignment(0, -0.7),
+            child: child,
+          ),
+          child: child,
+        ),
+      ),
+      child: DrawnIcon(switch (mode) {
+        BellMode.sound => Glyph.bell,
+        BellMode.vibrate => Glyph.bellVibrate,
+        BellMode.silent => Glyph.bellSilent,
+      }, key: ValueKey(mode)),
     ),
   );
 }

@@ -869,26 +869,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String muteOn(String prayer, String day) {
-    return 'Silenciar $prayer: $day';
-  }
-
-  @override
-  String unmuteOn(String prayer, String day) {
-    return 'Reativar $prayer: $day';
-  }
-
-  @override
-  String mutedOn(String prayer, String day) {
-    return 'Lembretes de $prayer desligados: $day';
-  }
-
-  @override
-  String unmutedOn(String prayer, String day) {
-    return 'Lembretes de $prayer ligados: $day';
-  }
-
-  @override
   String get fastingToday => 'Jejuando hoje?';
 
   @override

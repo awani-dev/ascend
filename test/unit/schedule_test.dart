@@ -278,24 +278,108 @@ void main() {
       expect(result, isNotEmpty);
     });
 
-    test('muting covers one prayer on one day', () {
+    test('a bell covers one prayer on one day', () {
       final today = CivilDate(2026, 3, 10);
-      final settings = const NotificationSettings(
-        defaults: ReminderRule(before: {}),
-      ).toggleMute(today, Prayer.asr, today: today);
-      final asr = plan(settings).where((r) => r.id.contains('|asr|'));
-      expect(asr.first.at, local(_zone, 2026, 3, 11, 15, 45));
-      final undone = settings.toggleMute(today, Prayer.asr, today: today);
-      expect(undone.mutes, isEmpty);
-
-      // Muting tomorrow keeps today's mute, until today is over.
       final tomorrow = today.addDays(1);
-      final both = settings.toggleMute(tomorrow, Prayer.fajr, today: today);
-      expect(both.isMuted(today, Prayer.asr), isTrue);
-      expect(both.isMuted(tomorrow, Prayer.fajr), isTrue);
-      final later = both.toggleMute(tomorrow, Prayer.isha, today: tomorrow);
-      expect(later.isMuted(today, Prayer.asr), isFalse);
-      expect(later.isMuted(tomorrow, Prayer.fajr), isTrue);
+      const usual = NotificationSettings(
+        defaults: ReminderRule(vibration: ReminderVibration.off),
+      );
+      List<PlannedReminder> asr(NotificationSettings settings, CivilDate day) =>
+          plan(settings).where((r) => r.id.startsWith('$day|asr|')).toList();
+
+      expect(usual.bell(today, Prayer.asr), BellMode.sound);
+      for (final (mode, delivery, vibration) in [
+        (BellMode.vibrate, ReminderDelivery.vibrate, ReminderVibration.normal),
+        (BellMode.silent, ReminderDelivery.silent, ReminderVibration.off),
+      ]) {
+        final settings = usual.withBell(today, Prayer.asr, mode, today: today);
+        expect(settings.bell(today, Prayer.asr), mode);
+        // The one before it as well.
+        expect(asr(settings, today), hasLength(2));
+        for (final reminder in asr(settings, today)) {
+          expect(reminder.delivery, delivery);
+          expect(reminder.vibration, vibration);
+        }
+        for (final reminder in asr(settings, tomorrow)) {
+          expect(reminder.delivery, ReminderDelivery.standard);
+        }
+        final back = settings.withBell(
+          today,
+          Prayer.asr,
+          BellMode.sound,
+          today: today,
+        );
+        expect(back.bells, isEmpty);
+      }
+
+      // Changing tomorrow keeps today's bell, until today is over.
+      final both = usual
+          .withBell(today, Prayer.asr, BellMode.silent, today: today)
+          .withBell(tomorrow, Prayer.fajr, BellMode.vibrate, today: today);
+      expect(both.bell(today, Prayer.asr), BellMode.silent);
+      final later = both.withBell(
+        tomorrow,
+        Prayer.isha,
+        BellMode.silent,
+        today: tomorrow,
+      );
+      expect(later.bell(today, Prayer.asr), BellMode.sound);
+      expect(later.bell(tomorrow, Prayer.fajr), BellMode.vibrate);
+    });
+
+    test('a bell shows what the settings do, and goes before them', () {
+      final today = CivilDate(2026, 3, 10);
+      NotificationSettings sound(NotificationSettings settings) =>
+          settings.withBell(today, Prayer.asr, BellMode.sound, today: today);
+      ReminderDelivery atAsr(NotificationSettings settings) =>
+          plan(settings).firstWhere((r) => r.id == '$today|asr|at').delivery;
+
+      for (final (settings, mode) in const [
+        (NotificationSettings(vibrateOnly: true), BellMode.vibrate),
+        (
+          NotificationSettings(
+            defaults: ReminderRule(delivery: ReminderDelivery.vibrate),
+          ),
+          BellMode.vibrate,
+        ),
+        (
+          NotificationSettings(
+            defaults: ReminderRule(delivery: ReminderDelivery.silent),
+          ),
+          BellMode.silent,
+        ),
+        (
+          NotificationSettings(
+            defaults: ReminderRule(delivery: ReminderDelivery.adhan),
+            silenceAdhan: true,
+          ),
+          BellMode.silent,
+        ),
+        // Nothing would come at all.
+        (
+          NotificationSettings(
+            defaults: ReminderRule(before: {}, atTime: false),
+          ),
+          BellMode.silent,
+        ),
+        (
+          NotificationSettings(defaults: ReminderRule(enabled: false)),
+          BellMode.silent,
+        ),
+      ]) {
+        expect(settings.bell(today, Prayer.asr), mode);
+        expect(atAsr(sound(settings)), ReminderDelivery.standard);
+      }
+      const adhan = NotificationSettings(
+        defaults: ReminderRule(delivery: ReminderDelivery.adhan),
+      );
+      final muted = adhan.withBell(
+        today,
+        Prayer.asr,
+        BellMode.vibrate,
+        today: today,
+      );
+      expect(atAsr(sound(muted)), ReminderDelivery.adhan);
     });
 
     test('quiet hours that cross midnight silence, but do not remove', () {

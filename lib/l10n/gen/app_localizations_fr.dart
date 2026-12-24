@@ -873,26 +873,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String muteOn(String prayer, String day) {
-    return 'Couper $prayer : $day';
-  }
-
-  @override
-  String unmuteOn(String prayer, String day) {
-    return 'Réactiver $prayer : $day';
-  }
-
-  @override
-  String mutedOn(String prayer, String day) {
-    return 'Rappels de $prayer coupés : $day';
-  }
-
-  @override
-  String unmutedOn(String prayer, String day) {
-    return 'Rappels de $prayer activés : $day';
-  }
-
-  @override
   String get fastingToday => 'Jeûne aujourd’hui ?';
 
   @override

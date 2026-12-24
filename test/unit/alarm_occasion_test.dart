@@ -35,14 +35,16 @@ void main() {
     int limit = 99,
   }) => [
     for (final at
-        in ComputeAlarmTrigger(hijriOf, isFasted: isFasted ?? (_) => false)
-            .upcoming(
-              alarm: alarm,
-              schedule: schedule,
-              now: now,
-              horizonDays: 70,
-              limit: limit,
-            ))
+        in ComputeAlarmTrigger(
+          hijriOf,
+          isFasted: isFasted ?? (_) => false,
+        ).upcoming(
+          alarm: alarm,
+          schedule: schedule,
+          now: now,
+          horizonDays: 70,
+          limit: limit,
+        ))
       '${schedule.dateAt(at)}',
   ];
 
@@ -129,8 +131,7 @@ void main() {
 
   test('it is saved, and alarms from before ring on every day', () {
     final saved = alarm(const PrayerAnchor(Prayer.fajr), -45);
-    final json =
-        jsonDecode(jsonEncode(saved.toJson())) as Map<String, Object?>;
+    final json = jsonDecode(jsonEncode(saved.toJson())) as Map<String, Object?>;
     expect(PrayerAlarm.fromJson(json).occasion, AlarmOccasion.ramadan);
     json.remove('occasion');
     expect(PrayerAlarm.fromJson(json).occasion, AlarmOccasion.always);

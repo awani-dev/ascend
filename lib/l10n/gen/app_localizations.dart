@@ -1623,30 +1623,6 @@ abstract class AppLocalizations {
   /// **'{count} registered with the system'**
   String scheduledCount(int count);
 
-  /// No description provided for @muteOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Mute {prayer}: {day}'**
-  String muteOn(String prayer, String day);
-
-  /// No description provided for @unmuteOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Unmute {prayer}: {day}'**
-  String unmuteOn(String prayer, String day);
-
-  /// No description provided for @mutedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'{prayer} reminders off: {day}'**
-  String mutedOn(String prayer, String day);
-
-  /// No description provided for @unmutedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'{prayer} reminders on: {day}'**
-  String unmutedOn(String prayer, String day);
-
   /// No description provided for @fastingToday.
   ///
   /// In en, this message translates to:

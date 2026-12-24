@@ -207,6 +207,7 @@ On both platforms:
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
+- [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
 - [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
 - [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.
 - [ ] iOS: check the default, dark and tinted icons.

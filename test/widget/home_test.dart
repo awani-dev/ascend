@@ -107,8 +107,14 @@ void main() {
       above = y;
     }
     // Asr has not come yet, so its bell is for today.
-    await tapOn(tester, find.byTooltip('Mute Asr: Today'));
-    expect(find.byTooltip('Unmute Asr: Today'), findsOneWidget);
+    for (final (state, next) in [
+      ('Sound', 'Vibrate only'),
+      ('Vibrate only', 'Silent'),
+      ('Silent', 'Sound'),
+    ]) {
+      await tapOn(tester, find.byTooltip('Asr · $state · Today'));
+      expect(find.byTooltip('Asr · $next · Today'), findsOneWidget);
+    }
     await stop(tester);
   });
 

@@ -100,7 +100,7 @@ void main() {
     expect(s.appearance.dynamicColor, isFalse);
     expect(s.appearance.athkarFontSize, 31.4);
     expect(s.notifications.iqamaOffsets, {Prayer.fajr: 25});
-    expect(s.notifications.mutes, {'2026-12-23|asr'});
+    expect(s.notifications.bells, {'2026-12-23|asr': BellMode.silent});
     expect(s.alarmDefaults.soundId, 'soft');
     expect(s.alarmDefaults.snooze, const Minutes(7));
     expect(s.alarmDefaults.rampSeconds, 40);

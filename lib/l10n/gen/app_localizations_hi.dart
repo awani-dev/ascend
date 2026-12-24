@@ -858,26 +858,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String muteOn(String prayer, String day) {
-    return '$prayer मौन करें: $day';
-  }
-
-  @override
-  String unmuteOn(String prayer, String day) {
-    return '$prayer की आवाज़ चालू करें: $day';
-  }
-
-  @override
-  String mutedOn(String prayer, String day) {
-    return '$prayer के रिमाइंडर बंद: $day';
-  }
-
-  @override
-  String unmutedOn(String prayer, String day) {
-    return '$prayer के रिमाइंडर चालू: $day';
-  }
-
-  @override
   String get fastingToday => 'आज रोज़ा है?';
 
   @override

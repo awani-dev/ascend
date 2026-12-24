@@ -51,6 +51,19 @@ final class AfterPrayer extends ReminderTrigger {
 
 enum ReminderDelivery { silent, vibrate, standard, adhan }
 
+/// What the bell beside a time is set to.
+enum BellMode {
+  sound,
+  vibrate,
+  silent;
+
+  static BellMode of(ReminderDelivery delivery) => switch (delivery) {
+    ReminderDelivery.silent => silent,
+    ReminderDelivery.vibrate => vibrate,
+    ReminderDelivery.standard || ReminderDelivery.adhan => sound,
+  };
+}
+
 /// How the phone vibrates for a reminder. Android only.
 enum ReminderVibration {
   off,
@@ -315,7 +328,7 @@ final class NotificationSettings {
     this.quietHours,
     this.silenceAdhan = false,
     this.vibrateOnly = false,
-    this.mutes = const {},
+    this.bells = const {},
     this.iqamaOffsets = const {},
     this.icon = NotificationIcon.moon,
     this.color = NotificationColor.amber,
@@ -356,7 +369,14 @@ final class NotificationSettings {
     silenceAdhan: json['silenceAdhan']! as bool,
     // Missing in settings saved by earlier versions.
     vibrateOnly: json['vibrateOnly'] as bool? ?? false,
-    mutes: {...(json['mutes']! as List<Object?>).cast<String>()},
+    bells: {
+      // Earlier versions could only mute.
+      for (final key in json['mutes'] as List<Object?>? ?? const [])
+        key! as String: BellMode.silent,
+      for (final MapEntry(:key, :value)
+          in (json['bells'] as Map<String, Object?>? ?? const {}).entries)
+        key: BellMode.values.byName(value! as String),
+    },
     iqamaOffsets: {
       for (final MapEntry(:key, :value)
           in (json['iqama']! as Map<String, Object?>).entries)
@@ -394,8 +414,8 @@ final class NotificationSettings {
   /// sounds are kept for when it is turned off. Android only.
   final bool vibrateOnly;
 
-  /// One-day mutes, stored as `yyyy-MM-dd|prayer`.
-  final Set<String> mutes;
+  /// Bells that were changed for one day, by `yyyy-MM-dd|prayer`.
+  final Map<String, BellMode> bells;
 
   /// Minutes from adhan to iqama, by prayer. Missing means not shown.
   final Map<Prayer, int> iqamaOffsets;
@@ -416,10 +436,17 @@ final class NotificationSettings {
   /// Whether [time] has at least one reminder.
   bool reminds(ExtraTime time) => extraRule(time).triggers.isNotEmpty;
 
-  NotificationSettings toggleExtra(ExtraTime time) {
+  BellMode extraBell(ExtraTime time) =>
+      reminds(time) ? _modeOf(extraRule(time)) : BellMode.silent;
+
+  /// Sets the bell of [time] for every day. Silent turns its reminders off.
+  NotificationSettings withExtraBell(ExtraTime time, BellMode mode) {
     final rule = extraRule(time);
-    final on = !reminds(time);
-    final changed = rule.copyWith(enabled: on);
+    final on = mode != BellMode.silent;
+    final changed = rule.copyWith(
+      enabled: on,
+      delivery: on ? _deliveryFor(mode, rule.delivery) : null,
+    );
     return copyWith(
       extras: {
         ...extras,
@@ -431,28 +458,70 @@ final class NotificationSettings {
     );
   }
 
-  static String muteKey(CivilDate date, Prayer prayer) =>
+  static String _bellKey(CivilDate date, Prayer prayer) =>
       '$date|${prayer.name}';
 
-  bool isMuted(CivilDate date, Prayer prayer) =>
-      mutes.contains(muteKey(date, prayer));
+  /// What the bell of [prayer] was changed to on [date], or null when it
+  /// follows the settings.
+  BellMode? changedBell(CivilDate date, Prayer prayer) =>
+      bells[_bellKey(date, prayer)];
 
-  /// Toggles the mute on [date] and drops mutes from before [today].
-  NotificationSettings toggleMute(
-    CivilDate date,
-    Prayer prayer, {
-    required CivilDate today,
-  }) {
-    final key = muteKey(date, prayer);
-    final current = mutes
-        .where((m) => m.split('|').first.compareTo('$today') >= 0)
-        .toSet();
-    return copyWith(
-      mutes: current.contains(key)
-          ? current.difference({key})
-          : {...current, key},
-    );
+  BellMode bell(CivilDate date, Prayer prayer) =>
+      changedBell(date, prayer) ?? _usualBell(prayer);
+
+  BellMode _usualBell(Prayer prayer) {
+    final rule = ruleFor(prayer);
+    return rule.triggers.isEmpty ? BellMode.silent : _modeOf(rule);
   }
+
+  /// Sets the bell on [date] and forgets changes from before [today].
+  NotificationSettings withBell(
+    CivilDate date,
+    Prayer prayer,
+    BellMode mode, {
+    required CivilDate today,
+  }) => copyWith(
+    bells:
+        {
+          for (final MapEntry(:key, :value) in bells.entries)
+            if (key.split('|').first.compareTo('$today') >= 0) key: value,
+          _bellKey(date, prayer): mode,
+        }..removeWhere(
+          // What the settings say anyway is no change, and follows them later.
+          (key, mode) =>
+              key == _bellKey(date, prayer) && mode == _usualBell(prayer),
+        ),
+  );
+
+  /// The rule of [prayer] on [date], with its bell applied.
+  ReminderRule ruleOn(CivilDate date, Prayer prayer) {
+    final rule = ruleFor(prayer);
+    final mode = changedBell(date, prayer);
+    if (mode == null) return rule;
+    final changed = rule.copyWith(delivery: _deliveryFor(mode, rule.delivery));
+    if (mode == BellMode.silent) return changed;
+    // A bell that is turned on must bring a reminder.
+    final on = changed.copyWith(enabled: true);
+    return on.triggers.isEmpty ? on.copyWith(atTime: true) : on;
+  }
+
+  BellMode _modeOf(ReminderRule rule) => switch (rule.delivery) {
+    ReminderDelivery.silent => BellMode.silent,
+    ReminderDelivery.adhan when silenceAdhan => BellMode.silent,
+    _ when vibrateOnly => BellMode.vibrate,
+    final delivery => BellMode.of(delivery),
+  };
+
+  /// The adhan stays the adhan while the bell is set to sound.
+  ReminderDelivery _deliveryFor(BellMode mode, ReminderDelivery usual) =>
+      switch (mode) {
+        BellMode.silent => ReminderDelivery.silent,
+        BellMode.vibrate => ReminderDelivery.vibrate,
+        BellMode.sound when BellMode.of(usual) != BellMode.sound =>
+          ReminderDelivery.standard,
+        BellMode.sound when silenceAdhan => ReminderDelivery.standard,
+        BellMode.sound => usual,
+      };
 
   NotificationSettings copyWith({
     bool? enabled,
@@ -463,7 +532,7 @@ final class NotificationSettings {
     QuietHours? Function()? quietHours,
     bool? silenceAdhan,
     bool? vibrateOnly,
-    Set<String>? mutes,
+    Map<String, BellMode>? bells,
     Map<Prayer, int>? iqamaOffsets,
     NotificationIcon? icon,
     NotificationColor? color,
@@ -478,7 +547,7 @@ final class NotificationSettings {
     quietHours: quietHours == null ? this.quietHours : quietHours(),
     silenceAdhan: silenceAdhan ?? this.silenceAdhan,
     vibrateOnly: vibrateOnly ?? this.vibrateOnly,
-    mutes: mutes ?? this.mutes,
+    bells: bells ?? this.bells,
     iqamaOffsets: iqamaOffsets ?? this.iqamaOffsets,
     icon: icon ?? this.icon,
     color: color ?? this.color,
@@ -504,7 +573,9 @@ final class NotificationSettings {
     },
     'silenceAdhan': silenceAdhan,
     'vibrateOnly': vibrateOnly,
-    'mutes': mutes.toList()..sort(),
+    'bells': {
+      for (final MapEntry(:key, :value) in bells.entries) key: value.name,
+    },
     'iqama': {
       for (final MapEntry(:key, :value) in iqamaOffsets.entries)
         key.name: value,

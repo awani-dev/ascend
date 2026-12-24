@@ -835,26 +835,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String muteOn(String prayer, String day) {
-    return '将$prayer静音：$day';
-  }
-
-  @override
-  String unmuteOn(String prayer, String day) {
-    return '取消$prayer静音：$day';
-  }
-
-  @override
-  String mutedOn(String prayer, String day) {
-    return '$prayer提醒已关闭：$day';
-  }
-
-  @override
-  String unmutedOn(String prayer, String day) {
-    return '$prayer提醒已开启：$day';
-  }
-
-  @override
   String get fastingToday => '今天封斋吗？';
 
   @override

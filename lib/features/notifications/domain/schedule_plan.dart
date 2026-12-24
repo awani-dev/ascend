@@ -172,8 +172,8 @@ final class ReminderPlanner {
       final fasted = fastingDays.isFasted(day.date);
       var iftarAnnounced = false;
       for (final prayer in Prayer.obligatory) {
-        if (notifications.isMuted(day.date, prayer)) continue;
-        final rule = notifications.ruleFor(prayer);
+        final rule = notifications.ruleOn(day.date, prayer);
+        final bell = notifications.changedBell(day.date, prayer);
         for (final trigger in rule.triggers) {
           final beforeIftar = fasted && prayer == Prayer.maghrib;
           // The iftar reminder says the same at the same moment.
@@ -205,8 +205,11 @@ final class ReminderPlanner {
                 at,
                 schedule.place.zoneId,
                 notifications,
+                isChosen: bell != null,
               ),
-              vibration: rule.vibration,
+              vibration: bell == BellMode.vibrate
+                  ? rule.vibration.orNormal
+                  : rule.vibration,
               soundId: rule.soundId,
             ),
           );
@@ -345,12 +348,15 @@ final class ReminderPlanner {
     ReminderDelivery wanted,
     DateTime at,
     String zoneId,
-    NotificationSettings settings,
-  ) {
+    NotificationSettings settings, {
+    bool isChosen = false,
+  }) {
     if (settings.silenceAdhan && wanted == ReminderDelivery.adhan) {
       return ReminderDelivery.silent;
     }
-    final alert = settings.vibrateOnly && wanted != ReminderDelivery.silent
+    // A bell set for this very day goes before the switch for all.
+    final alert =
+        settings.vibrateOnly && !isChosen && wanted != ReminderDelivery.silent
         ? ReminderDelivery.vibrate
         : wanted;
     final quiet = settings.quietHours;
