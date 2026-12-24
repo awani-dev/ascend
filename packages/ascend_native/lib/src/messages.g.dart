@@ -1744,6 +1744,7 @@ class AscendHostApi {
     ;
   }
 
+  /// Off the thread that draws, because setting every alarm takes a while.
   Future<void> applyPlan(NativePlan plan) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.applyPlan$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(

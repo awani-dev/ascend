@@ -392,6 +392,8 @@ abstract class AscendHostApi {
   /// Called by the background isolate when its re-plan has finished.
   void backgroundWorkFinished(bool success);
 
+  /// Off the thread that draws, because setting every alarm takes a while.
+  @asyncCallback
   void applyPlan(NativePlan plan);
   List<NativePending> pendingTriggers();
 

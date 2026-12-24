@@ -26,7 +26,7 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         BackgroundReplan.finished(success)
     }
 
-    func applyPlan(plan: NativePlan) throws {
+    func applyPlan(plan: NativePlan, completion: @escaping (Result<Void, Error>) -> Void) {
         strings = plan.strings
         let systemAlarms = SystemAlarms.isReady
         ReminderCenter.shared.apply(plan, includeAlarms: !systemAlarms)
@@ -35,6 +35,7 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         WidgetCenter.shared.reloadAllTimelines()
         PrayerActivityController.sync(plan)
         PendingRecord.save(plan)
+        completion(.success(()))
     }
 
     func startAlarmTest(alarm: NativeAlarm) throws {

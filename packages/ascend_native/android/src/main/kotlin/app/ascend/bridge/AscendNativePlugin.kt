@@ -13,6 +13,8 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
@@ -24,6 +26,8 @@ import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.PluginRegistry
 import java.io.IOException
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 /** Entry point. Registered in the UI engine and in background engines alike. */
 class AscendNativePlugin :
@@ -56,11 +60,14 @@ class AscendNativePlugin :
 
     override fun backgroundWorkFinished(success: Boolean) = ReplanWorker.finished(success)
 
-    override fun applyPlan(plan: NativePlan) {
-        PlanStore(context).save(plan)
-        TriggerScheduler(context).registerAll()
-        Surfaces.refresh(context)
-        Widgets.publishPreviews(context, plan)
+    override fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit) = worker.execute {
+        val result = runCatching {
+            PlanStore(context).save(plan)
+            TriggerScheduler(context).registerAll()
+            Surfaces.refresh(context)
+            Widgets.publishPreviews(context, plan)
+        }
+        Handler(Looper.getMainLooper()).post { callback(result) }
     }
 
     override fun pendingTriggers(): List<NativePending> = TriggerScheduler(context).pending()
@@ -73,7 +80,7 @@ class AscendNativePlugin :
         val store = PlanStore(context)
         store.testAlarm = alarm
         // A test that rang may have been snoozed.
-        store.snoozes = store.snoozes.filterNot { it.alarm.id.startsWith(TEST_ID) }
+        store.editSnoozes { all -> all.filterNot { it.alarm.id.startsWith(TEST_ID) } }
         TriggerScheduler(context).registerAll()
     }
 
@@ -354,6 +361,9 @@ class AscendNativePlugin :
 
     private companion object {
         const val REQUEST_CODE = 7341
+
+        /** Applies plans one after the other, in the order they came. */
+        val worker: ExecutorService = Executors.newSingleThreadExecutor()
 
         /** Dart begins the id of a test with this. */
         const val TEST_ID = "test|"

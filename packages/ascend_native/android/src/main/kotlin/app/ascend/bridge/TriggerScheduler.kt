@@ -15,13 +15,15 @@ import android.os.Build
 class TriggerScheduler(private val context: Context) {
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
     private val store = PlanStore(context)
+    private val openApp by lazy { openAppIntent(context) }
 
     val canScheduleExact: Boolean
         get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
 
-    fun registerAll() {
+    /** One at a time: a trigger may fire while the app applies a new plan. */
+    fun registerAll() = synchronized(lock) {
         val now = System.currentTimeMillis()
-        store.snoozes = store.snoozes.filter { it.atMs > now }
+        store.editSnoozes { all -> all.filter { it.atMs > now } }
         val upcoming = pending(now)
         val uris = upcoming.map { uriFor(it.kind, it.id) }.toSet()
         (store.registeredUris - uris).forEach(::cancel)
@@ -60,7 +62,7 @@ class TriggerScheduler(private val context: Context) {
             NativeTriggerKind.ALARM, NativeTriggerKind.SNOOZE ->
                 if (canScheduleExact) {
                     alarmManager.setAlarmClock(
-                        AlarmManager.AlarmClockInfo(trigger.atMs, openAppIntent(context)),
+                        AlarmManager.AlarmClockInfo(trigger.atMs, openApp),
                         intent,
                     )
                 } else {
@@ -111,6 +113,7 @@ class TriggerScheduler(private val context: Context) {
     )
 
     companion object {
+        private val lock = Any()
         const val EXTRA_AT = "at"
         private const val MAX_REMINDERS = 60
         private const val MAX_ALARMS = 40

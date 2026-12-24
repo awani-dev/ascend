@@ -193,8 +193,9 @@ class RingService : Service() {
         ringing?.takeIf { it.count < it.alarm.maxSnoozes }?.let { current ->
             val store = PlanStore(this)
             val at = System.currentTimeMillis() + current.alarm.snoozeMinutes * 60_000
-            store.snoozes = store.snoozes.filter { it.alarm.id != current.alarm.id } +
-                Snooze(current.alarm, at, current.count + 1)
+            store.editSnoozes { all ->
+                all.filter { it.alarm.id != current.alarm.id } + Snooze(current.alarm, at, current.count + 1)
+            }
             TriggerScheduler(this).registerAll()
         }
         finish()

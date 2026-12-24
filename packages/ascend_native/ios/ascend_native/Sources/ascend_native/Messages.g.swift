@@ -1843,7 +1843,8 @@ protocol AscendHostApi {
   func registerBackgroundCallback(callbackHandle: Int64) throws
   /// Called by the background isolate when its re-plan has finished.
   func backgroundWorkFinished(success: Bool) throws
-  func applyPlan(plan: NativePlan) throws
+  /// Off the thread that draws, because setting every alarm takes a while.
+  func applyPlan(plan: NativePlan, completion: @escaping (Result<Void, Error>) -> Void)
   func pendingTriggers() throws -> [NativePending]
   /// Rings [alarm] at its time, beside the plan and in the same way. There is
   /// one test at a time, and a new plan leaves it alone.
@@ -1918,16 +1919,19 @@ class AscendHostApiSetup {
     } else {
       backgroundWorkFinishedChannel.setMessageHandler(nil)
     }
+    /// Off the thread that draws, because setting every alarm takes a while.
     let applyPlanChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.applyPlan\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       applyPlanChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let planArg = args[0] as! NativePlan
-        do {
-          try api.applyPlan(plan: planArg)
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
+        api.applyPlan(plan: planArg) { result in
+          switch result {
+          case .success:
+            reply(wrapResult(nil))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
         }
       }
     } else {

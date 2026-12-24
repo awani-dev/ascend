@@ -24,7 +24,7 @@ class TriggerReceiver : BroadcastReceiver() {
             }
 
             "snooze" -> store.snoozes.firstOrNull { it.alarm.id == id }?.let { snooze ->
-                store.snoozes = store.snoozes - snooze
+                store.editSnoozes { it - snooze }
                 RingService.startAlarm(context, snooze.alarm, snooze.count)
             }
 

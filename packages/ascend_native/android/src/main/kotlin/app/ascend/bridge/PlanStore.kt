@@ -52,6 +52,11 @@ class PlanStore(context: Context) {
         get() = prefs.getString("testAlarm", null)?.let { decodeAlarm(JSONObject(it)) }
         set(value) = prefs.edit().putString("testAlarm", value?.let { encodeAlarm(it).toString() }).apply()
 
+    /** In one step, as the app and a ringing alarm may both change them. */
+    fun editSnoozes(edit: (List<Snooze>) -> List<Snooze>) = synchronized(lock) {
+        snoozes = edit(snoozes)
+    }
+
     var snoozes: List<Snooze>
         get() {
             val array = JSONArray(prefs.getString("snoozes", "[]"))

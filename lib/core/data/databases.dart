@@ -48,6 +48,8 @@ Database _migrate(Database db) {
   // The background isolate can hold a second connection.
   db
     ..execute('PRAGMA journal_mode = WAL')
+    // Enough with this journal, and saving never waits for the disk.
+    ..execute('PRAGMA synchronous = NORMAL')
     ..execute('PRAGMA busy_timeout = 4000');
   if (db.userVersion < 1) {
     db

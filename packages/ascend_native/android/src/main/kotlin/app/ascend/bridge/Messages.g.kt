@@ -1881,7 +1881,8 @@ interface AscendHostApi {
   fun registerBackgroundCallback(callbackHandle: Long)
   /** Called by the background isolate when its re-plan has finished. */
   fun backgroundWorkFinished(success: Boolean)
-  fun applyPlan(plan: NativePlan)
+  /** Off the thread that draws, because setting every alarm takes a while. */
+  fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit)
   fun pendingTriggers(): List<NativePending>
   /**
    * Rings [alarm] at its time, beside the plan and in the same way. There is
@@ -1975,13 +1976,14 @@ interface AscendHostApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val planArg = args[0] as NativePlan
-            val wrapped: List<Any?> = try {
-              api.applyPlan(planArg)
-              listOf(null)
-            } catch (exception: Throwable) {
-              MessagesPigeonUtils.wrapError(exception)
+            api.applyPlan(planArg) { result: Result<Unit> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(MessagesPigeonUtils.wrapError(error))
+              } else {
+                reply.reply(MessagesPigeonUtils.wrapResult(null))
+              }
             }
-            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)
