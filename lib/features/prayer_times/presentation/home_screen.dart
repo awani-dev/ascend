@@ -132,6 +132,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const BlockedWarning(),
                           const ForbiddenNow(),
+                          if (hasTimes) ...[
+                            const Entrance(order: 1, child: _DateLine()),
+                            const SizedBox(height: 8),
+                          ],
                           // The one main button, unless the sky has it.
                           Entrance(
                             order: 1,
@@ -140,8 +144,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(height: 8),
                           const Entrance(order: 1, child: DhikrButtons()),
                           if (hasTimes) ...[
-                            const SizedBox(height: 4),
-                            const Entrance(order: 2, child: _DateLine()),
+                            const SizedBox(height: 8),
                             const Entrance(order: 2, child: DayTimes()),
                           ],
                         ],
