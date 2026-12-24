@@ -152,6 +152,9 @@ final class FakeCities implements CityRepository {
   Future<Place?> nearest(GeoPoint point) async => algiers;
 
   @override
+  Future<List<GeoPoint>> points() async => [algiers.point, newYork.point];
+
+  @override
   Future<List<Place>> search(String query, {int limit = 40}) async => [
     for (final place in [algiers, newYork])
       if (place.name.toLowerCase().contains(query.toLowerCase())) place,
@@ -160,10 +163,10 @@ final class FakeCities implements CityRepository {
 
 final class FakeLocator implements DeviceLocator {
   new(this.result);
-  Result<GeoPoint> result;
+  Result<LocationFix> result;
 
   @override
-  Future<Result<GeoPoint>> locate() async => result;
+  Future<Result<LocationFix>> locate({required bool exact}) async => result;
 
   @override
   Future<String> deviceZoneId() async => 'Africa/Algiers';
@@ -335,6 +338,7 @@ final class TestApp {
     ),
     AthkarRepository? athkar,
     QuranRepository? quran,
+    CityRepository? cities,
   }) : clock = FixedClock(now),
        store = MemorySettings(settings),
        initial = settings {
@@ -354,7 +358,7 @@ final class TestApp {
       tasbeeh: SqliteTasbeehRepository(db),
       quran: quran ?? EmptyQuran(),
       fasting: SqliteFastingRepository(db),
-      cities: FakeCities(),
+      cities: cities ?? FakeCities(),
       locator: FakeLocator(const Err(LocationUnavailable())),
       device: device,
       files: UserFiles(Directory.systemTemp),

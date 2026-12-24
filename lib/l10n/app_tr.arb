@@ -509,7 +509,6 @@
   "quranFinished": "Kur’an’ı hatmettiniz",
   "quranFinishedDetail": "Sıradaki okumanız şimdi başlıyor.",
   "wholeQuran": "Tüm Kur’an: {total} ayetten {count}",
-  "turnPhone": "Kâbe çerçeveye oturana kadar dönün.",
   "toYourRight": "sağınızda",
   "toYourLeft": "solunuzda",
   "backToTop": "Başa dön",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "Bu şekilde açıkken alarmlar sessiz kalır. Ayarlarında alarmlara izin ver.",
   "alarmScreenBlocked": "Alarm bildirimleri kısıtlanmış",
   "alarmScreenBlockedWhy": "Çalan alarm kilit ekranında görünmeyebilir.",
-  "sharedWithMorning": "Sabah zikirlerinizde de sayılır."
+  "sharedWithMorning": "Sabah zikirlerinizde de sayılır.",
+  "compassName": "Pusula",
+  "metersShort": "{number} m",
+  "kilometersShort": "{number} km",
+  "locationWithin": "Konum {distance} hassasiyetle",
+  "locationCityCenter": "Şehir merkezi",
+  "locationByHand": "Girdiğiniz koordinatlar",
+  "locationFromGps": "GPS konumu",
+  "locationUpdateHint": "Ne kadar kesin olduğunu görmek için güncelleyin.",
+  "qiblaUnaffected": "Yeterince kesin: burada kıbleyi değiştirmez.",
+  "qiblaAffected": "Burada kıbleyi {degrees}° kadar değiştirebilir.",
+  "qiblaTooClose": "Kâbe’ye çok yakın: yön bundan belirlenemez."
 }

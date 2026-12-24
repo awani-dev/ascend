@@ -517,7 +517,6 @@
   "@daysInARow": {"placeholders": {"count": {"type": "int"}}},
   "@surahFinished": {"placeholders": {"surah": {"type": "String"}}},
   "@wholeQuran": {"placeholders": {"count": {"type": "String"}, "total": {"type": "String"}}},
-  "turnPhone": "Tournez jusqu’à ce que la Kaaba entre dans le cadre.",
   "toYourRight": "à votre droite",
   "toYourLeft": "à votre gauche",
   "backToTop": "Revenir en haut",
@@ -579,5 +578,16 @@
   "alarmsSilencedWhy": "Les alarmes restent muettes tant qu’il est activé ainsi. Autorisez-les dans ses réglages.",
   "alarmScreenBlocked": "Les notifications d’alarme sont réduites",
   "alarmScreenBlockedWhy": "L’alarme risque de ne pas s’afficher sur l’écran verrouillé.",
-  "sharedWithMorning": "Compte aussi dans vos athkar du matin."
+  "sharedWithMorning": "Compte aussi dans vos athkar du matin.",
+  "compassName": "Boussole",
+  "metersShort": "{number} m",
+  "kilometersShort": "{number} km",
+  "locationWithin": "Position à {distance} près",
+  "locationCityCenter": "Centre de la ville",
+  "locationByHand": "Coordonnées saisies",
+  "locationFromGps": "Position GPS",
+  "locationUpdateHint": "Actualisez-la pour connaître sa précision.",
+  "qiblaUnaffected": "Assez précis : cela ne change pas la Qibla ici.",
+  "qiblaAffected": "Ici, cela peut décaler la Qibla jusqu’à {degrees}°.",
+  "qiblaTooClose": "Trop près de la Kaaba pour en déduire la direction."
 }

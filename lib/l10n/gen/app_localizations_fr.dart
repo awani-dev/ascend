@@ -1789,10 +1789,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get turnPhone =>
-      'Tournez jusqu’à ce que la Kaaba entre dans le cadre.';
-
-  @override
   String get toYourRight => 'à votre droite';
 
   @override
@@ -1984,4 +1980,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'Compte aussi dans vos athkar du matin.';
+
+  @override
+  String get compassName => 'Boussole';
+
+  @override
+  String metersShort(String number) {
+    return '$number m';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number km';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'Position à $distance près';
+  }
+
+  @override
+  String get locationCityCenter => 'Centre de la ville';
+
+  @override
+  String get locationByHand => 'Coordonnées saisies';
+
+  @override
+  String get locationFromGps => 'Position GPS';
+
+  @override
+  String get locationUpdateHint => 'Actualisez-la pour connaître sa précision.';
+
+  @override
+  String get qiblaUnaffected =>
+      'Assez précis : cela ne change pas la Qibla ici.';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'Ici, cela peut décaler la Qibla jusqu’à $degrees°.';
+  }
+
+  @override
+  String get qiblaTooClose =>
+      'Trop près de la Kaaba pour en déduire la direction.';
 }

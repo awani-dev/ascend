@@ -1769,9 +1769,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'Kâbe çerçeveye oturana kadar dönün.';
-
-  @override
   String get toYourRight => 'sağınızda';
 
   @override
@@ -1961,4 +1958,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'Sabah zikirlerinizde de sayılır.';
+
+  @override
+  String get compassName => 'Pusula';
+
+  @override
+  String metersShort(String number) {
+    return '$number m';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number km';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'Konum $distance hassasiyetle';
+  }
+
+  @override
+  String get locationCityCenter => 'Şehir merkezi';
+
+  @override
+  String get locationByHand => 'Girdiğiniz koordinatlar';
+
+  @override
+  String get locationFromGps => 'GPS konumu';
+
+  @override
+  String get locationUpdateHint =>
+      'Ne kadar kesin olduğunu görmek için güncelleyin.';
+
+  @override
+  String get qiblaUnaffected => 'Yeterince kesin: burada kıbleyi değiştirmez.';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'Burada kıbleyi $degrees° kadar değiştirebilir.';
+  }
+
+  @override
+  String get qiblaTooClose => 'Kâbe’ye çok yakın: yön bundan belirlenemez.';
 }

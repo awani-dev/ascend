@@ -1798,9 +1798,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'استدر حتى تدخل الكعبة في الإطار.';
-
-  @override
   String get toYourRight => 'إلى يمينك';
 
   @override
@@ -1990,4 +1987,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'يُحتسب أيضًا في أذكار الصباح.';
+
+  @override
+  String get compassName => 'البوصلة';
+
+  @override
+  String metersShort(String number) {
+    return '$number م';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number كم';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'الموقع بدقة $distance';
+  }
+
+  @override
+  String get locationCityCenter => 'مركز المدينة';
+
+  @override
+  String get locationByHand => 'إحداثيات أدخلتها';
+
+  @override
+  String get locationFromGps => 'الموقع من GPS';
+
+  @override
+  String get locationUpdateHint => 'حدّثه لتعرف مدى دقته.';
+
+  @override
+  String get qiblaUnaffected => 'دقة كافية: لا تغيّر اتجاه القبلة هنا.';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'قد يغيّر هذا اتجاه القبلة هنا حتى $degrees°.';
+  }
+
+  @override
+  String get qiblaTooClose =>
+      'أنت قريب جدًا من الكعبة، فلا يكفي هذا لتحديد الاتجاه.';
 }

@@ -3,9 +3,13 @@ import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
+import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -22,6 +26,7 @@ void main() {
     CompassSample? compass,
     List<PrayerAlarm> alarms = const [],
     double scale = 1,
+    Place place = algiers,
   }) async {
     tester.view
       ..physicalSize = const Size(380, 800)
@@ -29,7 +34,10 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      settings: AppSettings(onboarded: true, place: place),
+    );
     app.device.compass = compass;
     for (final alarm in alarms) {
       await app.services.alarms.save(alarm);
@@ -61,7 +69,8 @@ void main() {
   testWidgets('a good compass confirms the Qibla', (tester) async {
     await open(tester, '/qibla', compass: facing(Calibration.good, error: 6));
     expect(find.text('You are facing the Qibla.'), findsOneWidget);
-    expect(find.text('High accuracy · Within about 6°'), findsOneWidget);
+    expect(find.text('Compass · High accuracy'), findsOneWidget);
+    expect(find.text('Within about 6°'), findsOneWidget);
     await close(tester);
   });
 
@@ -95,7 +104,7 @@ void main() {
     // Not claimed before the sensor had time to answer.
     expect(find.textContaining('has no compass'), findsNothing);
     // The dial does not wait for the sensor.
-    expect(find.byType(QiblaCompass), findsOneWidget);
+    expect(find.byType(QiblaScene), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
     expect(find.textContaining('has no compass'), findsOneWidget);
@@ -107,8 +116,113 @@ void main() {
   testWidgets('an unreliable compass does not', (tester) async {
     await open(tester, '/qibla', compass: facing(Calibration.poor), scale: 2);
     expect(find.text('You are facing the Qibla.'), findsNothing);
-    expect(find.text('Low accuracy'), findsOneWidget);
+    expect(find.text('Compass · Low accuracy'), findsOneWidget);
     await close(tester);
+  });
+
+  testWidgets('the location has its own accuracy, and says what it changes', (
+    tester,
+  ) async {
+    Place at(GeoPoint point, LocationSource source, [double? meters]) => Place(
+      point: point,
+      zoneId: 'Africa/Algiers',
+      name: 'Here',
+      source: source,
+      accuracyMeters: meters,
+    );
+    const jeddah = GeoPoint(21.54, 39.17);
+    const unchanged = 'Exact enough: it does not change the Qibla here.';
+    for (final (place, title, effect) in [
+      (at(algiers.point, .gps, 18), 'Location within 20 m', unchanged),
+      (at(algiers.point, .gps, 2400), 'Location within 3 km', unchanged),
+      (at(algiers.point, .city), 'City center', unchanged),
+      // A few kilometres matter close to Makkah.
+      (
+        at(jeddah, .city),
+        'City center',
+        'Here this can turn the Qibla by up to 13°.',
+      ),
+      (at(jeddah, .gps, 18), 'Location within 20 m', unchanged),
+      (
+        at(const GeoPoint(21.43, 39.83), .city),
+        'City center',
+        'Too close to the Kaaba to tell the direction from this.',
+      ),
+      // Saved before the accuracy was kept.
+      (
+        at(algiers.point, .gps),
+        'Location from GPS',
+        'Update it to see how exact it is.',
+      ),
+      (at(algiers.point, .manual), 'Coordinates you entered', null),
+    ]) {
+      await open(tester, '/qibla', place: place);
+      expect(find.text(title), findsOneWidget);
+      if (effect != null) expect(find.text(effect), findsOneWidget);
+      await close(tester);
+    }
+  });
+
+  testWidgets('the Kaaba shows only where the compass can be trusted', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(380, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final heading = SmoothHeading(tester)..moveTo(90);
+
+    /// The middle of the gold band, or null without one.
+    Future<double?> gold(QiblaState state, double bearing) async {
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: RepaintBoundary(
+            key: key,
+            child: QiblaScene(
+              heading: heading,
+              bearing: bearing,
+              state: state,
+              horizon: 350,
+              north: 'N',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final box =
+          key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      return await tester.runAsync<double?>(() async {
+        final image = await box.toImage();
+        final pixels = (await image.toByteData())!;
+        var (sum, count) = (0, 0);
+        for (var i = 0; i < pixels.lengthInBytes; i += 4) {
+          if (pixels.getUint32(i) >>> 8 != 0xE0B252) continue;
+          sum += (i ~/ 4) % image.width;
+          count++;
+        }
+        image.dispose();
+        return count == 0 ? null : sum / count;
+      });
+    }
+
+    expect(await gold(QiblaState.facing, 90), closeTo(190, 40));
+    final right = await gold(QiblaState.turning, 105);
+    expect(right, inExclusiveRange(240, 380));
+    final left = await gold(QiblaState.turning, 75);
+    expect(left, inExclusiveRange(0, 190));
+    // Behind the user it waits at the side to turn to.
+    expect(await gold(QiblaState.turning, 200), greaterThan(300));
+    expect(await gold(QiblaState.turning, 340), lessThan(80));
+    for (final state in [
+      QiblaState.waiting,
+      QiblaState.unreliable,
+      QiblaState.still,
+    ]) {
+      expect(await gold(state, 90), isNull, reason: state.name);
+    }
+    await tester.pumpWidget(const SizedBox());
+    heading.dispose();
   });
 
   testWidgets('a finger on the button already wakes the compass', (

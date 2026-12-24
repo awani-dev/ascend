@@ -509,7 +509,6 @@
   "quranFinished": "आपने पूरा क़ुरआन पढ़ लिया",
   "quranFinishedDetail": "आपका अगला पाठ अब शुरू होता है।",
   "wholeQuran": "पूरा क़ुरआन: {total} में से {count} आयतें",
-  "turnPhone": "तब तक मुड़ें जब तक काबा फ़्रेम में न आ जाए।",
   "toYourRight": "आपके दाएँ",
   "toYourLeft": "आपके बाएँ",
   "backToTop": "ऊपर जाएँ",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "जब तक यह ऐसे चालू है, अलार्म चुप रहेंगे। इसकी सेटिंग में अलार्म की अनुमति दें।",
   "alarmScreenBlocked": "अलार्म की सूचनाएँ सीमित हैं",
   "alarmScreenBlockedWhy": "बजता अलार्म शायद लॉक स्क्रीन पर न दिखे।",
-  "sharedWithMorning": "यह सुबह के अज़कार में भी गिना जाता है।"
+  "sharedWithMorning": "यह सुबह के अज़कार में भी गिना जाता है।",
+  "compassName": "कंपास",
+  "metersShort": "{number} मी॰",
+  "kilometersShort": "{number} कि॰मी॰",
+  "locationWithin": "स्थान {distance} के भीतर",
+  "locationCityCenter": "शहर का केंद्र",
+  "locationByHand": "आपके दर्ज निर्देशांक",
+  "locationFromGps": "GPS से मिला स्थान",
+  "locationUpdateHint": "सटीकता देखने के लिए इसे अपडेट करें।",
+  "qiblaUnaffected": "काफ़ी सटीक: यहाँ क़िबला नहीं बदलता।",
+  "qiblaAffected": "यहाँ इससे क़िबला {degrees}° तक बदल सकता है।",
+  "qiblaTooClose": "काबा के बहुत पास: इससे दिशा तय नहीं हो सकती।"
 }

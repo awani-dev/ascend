@@ -509,7 +509,6 @@
   "quranFinished": "Du hast den ganzen Koran gelesen",
   "quranFinishedDetail": "Deine nächste Lesung beginnt jetzt.",
   "wholeQuran": "Ganzer Koran: {count} von {total} Versen",
-  "turnPhone": "Drehe dich, bis die Kaaba im Rahmen steht.",
   "toYourRight": "nach rechts",
   "toYourLeft": "nach links",
   "backToTop": "Nach oben",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "Wecker bleiben stumm, solange es so eingeschaltet ist. Erlaube Wecker in den Einstellungen dazu.",
   "alarmScreenBlocked": "Wecker-Benachrichtigungen sind eingeschränkt",
   "alarmScreenBlockedWhy": "Ein klingelnder Wecker erscheint vielleicht nicht über dem Sperrbildschirm.",
-  "sharedWithMorning": "Zählt auch in deinen Morgen-Adhkar."
+  "sharedWithMorning": "Zählt auch in deinen Morgen-Adhkar.",
+  "compassName": "Kompass",
+  "metersShort": "{number} m",
+  "kilometersShort": "{number} km",
+  "locationWithin": "Standort auf {distance} genau",
+  "locationCityCenter": "Stadtzentrum",
+  "locationByHand": "Eingegebene Koordinaten",
+  "locationFromGps": "Standort über GPS",
+  "locationUpdateHint": "Aktualisiere ihn, um die Genauigkeit zu sehen.",
+  "qiblaUnaffected": "Genau genug: Die Qibla ändert sich hier nicht.",
+  "qiblaAffected": "Hier kann das die Qibla um bis zu {degrees}° verschieben.",
+  "qiblaTooClose": "Zu nah an der Kaaba, um die Richtung daraus zu bestimmen."
 }

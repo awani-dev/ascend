@@ -1759,9 +1759,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'কাবা ফ্রেমে না আসা পর্যন্ত ঘুরুন।';
-
-  @override
   String get toYourRight => 'আপনার ডানে';
 
   @override
@@ -1951,4 +1948,45 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'এটি সকালের জিকিরেও গণনা হয়।';
+
+  @override
+  String get compassName => 'কম্পাস';
+
+  @override
+  String metersShort(String number) {
+    return '$number মি';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number কিমি';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'অবস্থান $distance এর মধ্যে';
+  }
+
+  @override
+  String get locationCityCenter => 'শহরের কেন্দ্র';
+
+  @override
+  String get locationByHand => 'আপনার দেওয়া স্থানাঙ্ক';
+
+  @override
+  String get locationFromGps => 'GPS থেকে অবস্থান';
+
+  @override
+  String get locationUpdateHint => 'কতটা সঠিক তা দেখতে হালনাগাদ করুন।';
+
+  @override
+  String get qiblaUnaffected => 'যথেষ্ট সঠিক: এখানে কিবলা বদলায় না।';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'এখানে কিবলা $degrees° পর্যন্ত সরতে পারে।';
+  }
+
+  @override
+  String get qiblaTooClose => 'কাবার খুব কাছে: এতে দিক নির্ণয় করা যায় না।';
 }

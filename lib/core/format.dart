@@ -212,6 +212,15 @@ final class Formatter {
     _ => ', ',
   };
 
+  /// Rounded up, so it never promises too much.
+  String distance(double meters) => digits(
+    meters <= 100
+        ? l10n.metersShort('${(meters / 5).ceil() * 5}')
+        : meters < 950
+        ? l10n.metersShort('${(meters / 50).ceil() * 50}')
+        : l10n.kilometersShort('${(meters / 1000).ceil()}'),
+  );
+
   /// [share] of a whole, from 0 to 1.
   String percent(double share) => digits('${(share * 100).round()}%');
 

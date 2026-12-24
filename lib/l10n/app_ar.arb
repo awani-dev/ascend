@@ -517,7 +517,6 @@
   "@daysInARow": {"placeholders": {"count": {"type": "int"}}},
   "@surahFinished": {"placeholders": {"surah": {"type": "String"}}},
   "@wholeQuran": {"placeholders": {"count": {"type": "String"}, "total": {"type": "String"}}},
-  "turnPhone": "استدر حتى تدخل الكعبة في الإطار.",
   "toYourRight": "إلى يمينك",
   "toYourLeft": "إلى يسارك",
   "backToTop": "العودة إلى الأعلى",
@@ -579,5 +578,16 @@
   "alarmsSilencedWhy": "تبقى المنبّهات صامتة ما دام مفعّلًا هكذا. اسمح بالمنبّهات في إعداداته.",
   "alarmScreenBlocked": "إشعارات المنبّهات مخفّضة",
   "alarmScreenBlockedWhy": "قد لا يظهر المنبّه فوق شاشة القفل عند الرنين.",
-  "sharedWithMorning": "يُحتسب أيضًا في أذكار الصباح."
+  "sharedWithMorning": "يُحتسب أيضًا في أذكار الصباح.",
+  "compassName": "البوصلة",
+  "metersShort": "{number} م",
+  "kilometersShort": "{number} كم",
+  "locationWithin": "الموقع بدقة {distance}",
+  "locationCityCenter": "مركز المدينة",
+  "locationByHand": "إحداثيات أدخلتها",
+  "locationFromGps": "الموقع من GPS",
+  "locationUpdateHint": "حدّثه لتعرف مدى دقته.",
+  "qiblaUnaffected": "دقة كافية: لا تغيّر اتجاه القبلة هنا.",
+  "qiblaAffected": "قد يغيّر هذا اتجاه القبلة هنا حتى {degrees}°.",
+  "qiblaTooClose": "أنت قريب جدًا من الكعبة، فلا يكفي هذا لتحديد الاتجاه."
 }

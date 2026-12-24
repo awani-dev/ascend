@@ -1705,9 +1705,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => '转动身体，直到克尔白进入框内。';
-
-  @override
   String get toYourRight => '向右转';
 
   @override
@@ -1892,4 +1889,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sharedWithMorning => '同时计入早晨记主词。';
+
+  @override
+  String get compassName => '指南针';
+
+  @override
+  String metersShort(String number) {
+    return '$number 米';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number 公里';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return '位置误差在 $distance 以内';
+  }
+
+  @override
+  String get locationCityCenter => '城市中心';
+
+  @override
+  String get locationByHand => '您输入的坐标';
+
+  @override
+  String get locationFromGps => 'GPS 位置';
+
+  @override
+  String get locationUpdateHint => '更新后可查看精确程度。';
+
+  @override
+  String get qiblaUnaffected => '足够精确：不影响此处的朝向。';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return '在此处可能使朝向偏差达 $degrees°。';
+  }
+
+  @override
+  String get qiblaTooClose => '离克尔白太近，无法据此确定方向。';
 }

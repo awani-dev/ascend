@@ -3171,12 +3171,6 @@ abstract class AppLocalizations {
   /// **'Whole Quran: {count} of {total} verses'**
   String wholeQuran(String count, String total);
 
-  /// No description provided for @turnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn until the Kaaba sits in the frame.'**
-  String get turnPhone;
-
   /// No description provided for @toYourRight.
   ///
   /// In en, this message translates to:
@@ -3548,6 +3542,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also counts in your morning athkar.'**
   String get sharedWithMorning;
+
+  /// No description provided for @compassName.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get compassName;
+
+  /// No description provided for @metersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} m'**
+  String metersShort(String number);
+
+  /// No description provided for @kilometersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} km'**
+  String kilometersShort(String number);
+
+  /// No description provided for @locationWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Location within {distance}'**
+  String locationWithin(String distance);
+
+  /// No description provided for @locationCityCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'City center'**
+  String get locationCityCenter;
+
+  /// No description provided for @locationByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates you entered'**
+  String get locationByHand;
+
+  /// No description provided for @locationFromGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Location from GPS'**
+  String get locationFromGps;
+
+  /// No description provided for @locationUpdateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Update it to see how exact it is.'**
+  String get locationUpdateHint;
+
+  /// No description provided for @qiblaUnaffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact enough: it does not change the Qibla here.'**
+  String get qiblaUnaffected;
+
+  /// No description provided for @qiblaAffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Here this can turn the Qibla by up to {degrees}°.'**
+  String qiblaAffected(String degrees);
+
+  /// No description provided for @qiblaTooClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Too close to the Kaaba to tell the direction from this.'**
+  String get qiblaTooClose;
 }
 
 class _AppLocalizationsDelegate

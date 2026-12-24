@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ascend/core/result.dart';
 
 final class GeoPoint {
@@ -15,6 +17,16 @@ final class GeoPoint {
     return valid
         ? Ok(GeoPoint(latitude, longitude))
         : const Err(InvalidCoordinates());
+  }
+
+  double metersTo(GeoPoint other) {
+    double rad(double degrees) => degrees * pi / 180;
+    final h =
+        pow(sin(rad(other.latitude - latitude) / 2), 2) +
+        cos(rad(latitude)) *
+            cos(rad(other.latitude)) *
+            pow(sin(rad(other.longitude - longitude) / 2), 2);
+    return 12742000 * asin(min(1, sqrt(h)));
   }
 
   @override
@@ -38,6 +50,7 @@ final class Place {
     required this.source,
     this.arabicName,
     this.countryCode,
+    this.accuracyMeters,
   });
 
   factory fromJson(Map<String, Object?> json) => Place(
@@ -50,6 +63,7 @@ final class Place {
     arabicName: json['nameAr'] as String?,
     countryCode: json['country'] as String?,
     source: LocationSource.values.byName(json['source']! as String),
+    accuracyMeters: (json['accuracy'] as num?)?.toDouble(),
   );
 
   final GeoPoint point;
@@ -58,6 +72,10 @@ final class Place {
   final String? arabicName;
   final String? countryCode;
   final LocationSource source;
+
+  /// How far off [point] may be, as the phone said when it was measured. Null
+  /// if it was not measured, or saved before this was kept.
+  final double? accuracyMeters;
 
   String nameFor(String languageCode) =>
       languageCode == 'ar' ? arabicName ?? name : name;
@@ -70,6 +88,7 @@ final class Place {
     'nameAr': arabicName,
     'country': countryCode,
     'source': source.name,
+    if (accuracyMeters != null) 'accuracy': accuracyMeters,
   };
 
   @override
@@ -80,22 +99,37 @@ final class Place {
       other.name == name &&
       other.arabicName == arabicName &&
       other.countryCode == countryCode &&
-      other.source == source;
+      other.source == source &&
+      other.accuracyMeters == accuracyMeters;
 
   @override
-  int get hashCode =>
-      Object.hash(point, zoneId, name, arabicName, countryCode, source);
+  int get hashCode => Object.hash(
+    point,
+    zoneId,
+    name,
+    arabicName,
+    countryCode,
+    source,
+    accuracyMeters,
+  );
 }
 
 /// Offline city database.
 abstract interface class CityRepository {
   Future<List<Place>> search(String query, {int limit = 40});
   Future<Place?> nearest(GeoPoint point);
+
+  /// Where the cities of the world are. Together they draw its land.
+  Future<List<GeoPoint>> points();
 }
+
+/// A measured position, and how far off it may be if the phone says so.
+typedef LocationFix = ({GeoPoint point, double? accuracyMeters});
 
 /// Device positioning. Needs no network.
 abstract interface class DeviceLocator {
-  Future<Result<GeoPoint>> locate();
+  /// An [exact] fix takes longer and uses more battery than a rough one.
+  Future<Result<LocationFix>> locate({required bool exact});
   Future<String> deviceZoneId();
 }
 
@@ -106,24 +140,25 @@ final class DetectPlace {
   final DeviceLocator _locator;
   final CityRepository _cities;
 
-  Future<Result<Place>> call() async {
-    final located = await _locator.locate();
+  Future<Result<Place>> call({bool exact = true}) async {
+    final located = await _locator.locate(exact: exact);
     switch (located) {
       case Err(:final failure):
         return Err(failure);
-      case Ok(:final value):
-        final city = await _cities.nearest(value);
+      case Ok(value: (:final point, :final accuracyMeters)):
+        final city = await _cities.nearest(point);
         final coordinates =
-            '${value.latitude.toStringAsFixed(2)}, '
-            '${value.longitude.toStringAsFixed(2)}';
+            '${point.latitude.toStringAsFixed(2)}, '
+            '${point.longitude.toStringAsFixed(2)}';
         return Ok(
           Place(
-            point: value,
+            point: point,
             zoneId: await _locator.deviceZoneId(),
             name: city?.name ?? coordinates,
             arabicName: city?.arabicName,
             countryCode: city?.countryCode,
             source: LocationSource.gps,
+            accuracyMeters: accuracyMeters,
           ),
         );
     }

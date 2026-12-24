@@ -509,7 +509,6 @@
   "quranFinished": "您已读完整部古兰经",
   "quranFinishedDetail": "下一遍阅读现在开始。",
   "wholeQuran": "整部古兰经：{count}/{total} 节",
-  "turnPhone": "转动身体，直到克尔白进入框内。",
   "toYourRight": "向右转",
   "toYourLeft": "向左转",
   "backToTop": "返回顶部",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "此模式这样开启时，闹钟不会发声。请在其设置中允许闹钟。",
   "alarmScreenBlocked": "闹钟通知受限",
   "alarmScreenBlockedWhy": "响铃的闹钟可能不会显示在锁屏上。",
-  "sharedWithMorning": "同时计入早晨记主词。"
+  "sharedWithMorning": "同时计入早晨记主词。",
+  "compassName": "指南针",
+  "metersShort": "{number} 米",
+  "kilometersShort": "{number} 公里",
+  "locationWithin": "位置误差在 {distance} 以内",
+  "locationCityCenter": "城市中心",
+  "locationByHand": "您输入的坐标",
+  "locationFromGps": "GPS 位置",
+  "locationUpdateHint": "更新后可查看精确程度。",
+  "qiblaUnaffected": "足够精确：不影响此处的朝向。",
+  "qiblaAffected": "在此处可能使朝向偏差达 {degrees}°。",
+  "qiblaTooClose": "离克尔白太近，无法据此确定方向。"
 }

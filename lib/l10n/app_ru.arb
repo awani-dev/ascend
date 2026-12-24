@@ -509,7 +509,6 @@
   "quranFinished": "Вы прочитали весь Коран",
   "quranFinishedDetail": "Следующее чтение начинается сейчас.",
   "wholeQuran": "Весь Коран: {count} из {total} аятов",
-  "turnPhone": "Поворачивайтесь, пока Кааба не окажется в рамке.",
   "toYourRight": "направо",
   "toYourLeft": "налево",
   "backToTop": "Наверх",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "Пока он включён так, будильники молчат. Разрешите их в его настройках.",
   "alarmScreenBlocked": "Уведомления будильника ограничены",
   "alarmScreenBlockedWhy": "Звонящий будильник может не появиться поверх экрана блокировки.",
-  "sharedWithMorning": "Засчитывается и в утренних азкарах."
+  "sharedWithMorning": "Засчитывается и в утренних азкарах.",
+  "compassName": "Компас",
+  "metersShort": "{number} м",
+  "kilometersShort": "{number} км",
+  "locationWithin": "Место с точностью до {distance}",
+  "locationCityCenter": "Центр города",
+  "locationByHand": "Введённые координаты",
+  "locationFromGps": "Место по GPS",
+  "locationUpdateHint": "Обновите, чтобы увидеть точность.",
+  "qiblaUnaffected": "Достаточно точно: на киблу здесь не влияет.",
+  "qiblaAffected": "Здесь это может сместить киблу до {degrees}°.",
+  "qiblaTooClose": "Слишком близко к Каабе, чтобы определить направление."
 }

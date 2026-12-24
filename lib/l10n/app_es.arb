@@ -509,7 +509,6 @@
   "quranFinished": "Has terminado todo el Corán",
   "quranFinishedDetail": "Tu próxima lectura empieza ahora.",
   "wholeQuran": "Todo el Corán: {count} de {total} versículos",
-  "turnPhone": "Gira hasta que la Kaaba quede en el marco.",
   "toYourRight": "a tu derecha",
   "toYourLeft": "a tu izquierda",
   "backToTop": "Volver arriba",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "Las alarmas no suenan mientras esté así activado. Permítelas en sus ajustes.",
   "alarmScreenBlocked": "Las notificaciones de alarma están reducidas",
   "alarmScreenBlockedWhy": "Es posible que la alarma no aparezca sobre la pantalla de bloqueo.",
-  "sharedWithMorning": "También cuenta en tus adhkar de la mañana."
+  "sharedWithMorning": "También cuenta en tus adhkar de la mañana.",
+  "compassName": "Brújula",
+  "metersShort": "{number} m",
+  "kilometersShort": "{number} km",
+  "locationWithin": "Ubicación con un margen de {distance}",
+  "locationCityCenter": "Centro de la ciudad",
+  "locationByHand": "Coordenadas introducidas",
+  "locationFromGps": "Ubicación por GPS",
+  "locationUpdateHint": "Actualízala para ver su precisión.",
+  "qiblaUnaffected": "Suficiente: aquí no cambia la Qibla.",
+  "qiblaAffected": "Aquí puede desviar la Qibla hasta {degrees}°.",
+  "qiblaTooClose": "Demasiado cerca de la Kaaba para saber la dirección con esto."
 }

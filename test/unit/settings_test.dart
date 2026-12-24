@@ -17,6 +17,7 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/surfaces.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -258,5 +259,29 @@ void main() {
       await repository.delete(alarm.id);
       expect(await repository.all(), isEmpty);
     });
+  });
+
+  test('a place keeps how exact it was, and older ones still open', () {
+    const place = Place(
+      point: GeoPoint(36.75, 3.06),
+      zoneId: 'Africa/Algiers',
+      name: 'Algiers',
+      source: LocationSource.gps,
+      accuracyMeters: 18.5,
+    );
+    expect(Place.fromJson(place.toJson()), place);
+    final old = place.toJson()..remove('accuracy');
+    expect(Place.fromJson(old).accuracyMeters, isNull);
+  });
+
+  test('the Qibla depends on the place only close to Makkah', () {
+    double error(double latitude, double longitude, double meters) =>
+        qiblaError(GeoPoint(latitude, longitude), meters);
+    expect(error(36.75, 3.06, 20), lessThan(0.001));
+    expect(error(36.75, 3.06, 15000), closeTo(0.24, 0.05));
+    expect(error(21.54, 39.17, 15000), closeTo(12.5, 1));
+    expect(error(21.4225, 39.83, 1000), 180);
+    // Across the line where the days change.
+    expect(error(-16.8, -179.99, 15000), lessThan(1));
   });
 }

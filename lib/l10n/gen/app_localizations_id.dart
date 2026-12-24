@@ -1769,9 +1769,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'Berputarlah sampai Kakbah berada dalam bingkai.';
-
-  @override
   String get toYourRight => 'ke kanan Anda';
 
   @override
@@ -1961,4 +1958,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'Dihitung juga dalam zikir pagi.';
+
+  @override
+  String get compassName => 'Kompas';
+
+  @override
+  String metersShort(String number) {
+    return '$number m';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number km';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'Lokasi dalam jarak $distance';
+  }
+
+  @override
+  String get locationCityCenter => 'Pusat kota';
+
+  @override
+  String get locationByHand => 'Koordinat yang Anda masukkan';
+
+  @override
+  String get locationFromGps => 'Lokasi dari GPS';
+
+  @override
+  String get locationUpdateHint => 'Perbarui untuk melihat ketepatannya.';
+
+  @override
+  String get qiblaUnaffected => 'Cukup tepat: tidak mengubah kiblat di sini.';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'Di sini kiblat bisa bergeser hingga $degrees°.';
+  }
+
+  @override
+  String get qiblaTooClose =>
+      'Terlalu dekat dengan Kakbah untuk menentukan arah dari ini.';
 }

@@ -3,11 +3,15 @@ import 'dart:async';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
+import 'package:ascend/features/prayer_times/presentation/qibla_globe.dart';
+import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
+import 'package:ascend/features/prayer_times/presentation/qibla_trust.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,14 +44,6 @@ void warmUpCompass(BuildContext context) {
   ).listen(compassProvider, (_, _) {});
   Timer(const Duration(seconds: 2), warm.close);
 }
-
-/// What the page says about a reading. It changes far less often than the
-/// heading, so the page is not built again for every sample.
-typedef _Quality = ({
-  CompassAccuracy? accuracy,
-  int? errorDegrees,
-  bool hasMagnetNearby,
-});
 
 class QiblaScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -117,9 +113,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = ref.formatter(context);
     final place = ref.watch(settingsProvider.select((s) => s.place));
-    final theme = Theme.of(context);
     if (place == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.qibla)),
@@ -129,7 +123,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     final bearing = qiblaBearing(place.point);
     ref.listen(compassProvider, (_, now) => _onReading(now, bearing));
     final quality = ref.watch(
-      compassProvider.select<_Quality?>(
+      compassProvider.select<CompassQuality?>(
         (r) => r == null
             ? null
             : (
@@ -152,86 +146,144 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         : _aligned
         ? QiblaState.facing
         : QiblaState.turning;
+    final top = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    // The words over the view have a fixed room, so the horizon stays put.
+    final readoutHeight = MediaQuery.textScalerOf(context)
+        .scale(112)
+        .clamp(112.0, 168.0);
+    final isWaiting = state == QiblaState.waiting;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.qibla)),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-          child: Column(
-            children: [
-              // There from the first frame. The direction on it, the words
-              // and the accuracy appear in one go, once all are known.
-              QiblaCompass(
-                heading: _heading,
-                bearing: bearing,
-                state: state,
-                errorDegrees:
-                    quality?.errorDegrees?.toDouble() ??
-                    switch (quality?.accuracy) {
-                      CompassAccuracy.medium => 20,
-                      _ => 10,
-                    },
-                north: l10n.northShort,
-              ),
-              const SizedBox(height: 16),
-              AnimatedOpacity(
-                opacity: state == QiblaState.waiting ? 0 : 1,
-                duration: Motion.of(context, Motion.medium),
-                curve: Motion.curve,
-                child: Column(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: Text(l10n.qibla),
+        backgroundColor: Colors.transparent,
+      ),
+      body: CustomScrollView(
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Stack(
+              children: [
+                // There from the first frame. The direction in it, the words
+                // and the accuracy appear in one go, once all are known.
+                Positioned.fill(
+                  child: QiblaScene(
+                    heading: _heading,
+                    bearing: bearing,
+                    state: state,
+                    horizon:
+                        top +
+                        readoutHeight +
+                        (MediaQuery.heightOf(context) * 0.165).clamp(104, 136),
+                    north: l10n.northShort,
+                  ),
+                ),
+                Column(
                   children: [
-                    // As tall as the tallest, so nothing below ever jumps.
-                    IndexedStack(
-                      alignment: Alignment.center,
-                      index: state.index,
-                      children: [
-                        const SizedBox.shrink(),
-                        _Headline(
-                          format.digits(l10n.degreesFromNorth(bearing.round())),
+                    SizedBox(height: top),
+                    SizedBox(
+                      height: readoutHeight,
+                      width: double.infinity,
+                      child: AnimatedOpacity(
+                        opacity: isWaiting ? 0 : 1,
+                        duration: Motion.of(context, Motion.medium),
+                        curve: Motion.curve,
+                        child: _Readout(
+                          state: state,
+                          heading: _heading,
+                          bearing: bearing,
                         ),
-                        _Headline(l10n.compassUnreliable),
-                        _TurnReadout(heading: _heading, bearing: bearing),
-                        _Headline(l10n.facingQibla),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    // Invisible while waiting, but its room is kept.
-                    if (!hasNoCompass)
-                      _Accuracy(
-                        quality ??
-                            const (
-                              accuracy: CompassAccuracy.high,
-                              errorDegrees: null,
-                              hasMagnetNearby: false,
-                            ),
                       ),
-                    const SizedBox(height: 12),
-                    Text(
-                      switch (quality) {
-                        null when hasNoCompass => l10n.noCompass,
-                        null => l10n.turnPhone,
-                        _ when quality.hasMagnetNearby => l10n.magnetNearby,
-                        _ when quality.accuracy == CompassAccuracy.low =>
-                          l10n.calibrateHint,
-                        _ when _aligned =>
-                          quality.accuracy == CompassAccuracy.high
-                              ? l10n.compassHint
-                              : l10n.calibrateHint,
-                        _ => l10n.turnPhone,
-                      },
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    Expanded(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 280),
+                        child: switch (state) {
+                          QiblaState.still => Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 360,
+                                ),
+                                child: AspectRatio(
+                                  aspectRatio: 1,
+                                  child: QiblaGlobe(
+                                    from: place.point,
+                                    isLarge: true,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          QiblaState.unreliable => const Center(
+                            child: FigureEight(size: 200),
+                          ),
+                          _ => Align(
+                            alignment: AlignmentDirectional.bottomStart,
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: SizedBox.square(
+                                dimension: 96,
+                                child: QiblaGlobe(from: place.point),
+                              ),
+                            ),
+                          ),
+                        },
+                      ),
+                    ),
+                    ReadableWidth(
+                      child: SafeArea(
+                        top: false,
+                        minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: QiblaTrust(
+                          compass: quality,
+                          hasNoCompass: hasNoCompass,
+                          isWaiting: isWaiting,
+                          place: place,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
+    );
+  }
+}
+
+/// Which way to turn, or why that cannot be told.
+class _Readout extends ConsumerWidget {
+  const new({
+    required this.state,
+    required this.heading,
+    required this.bearing,
+  });
+
+  final QiblaState state;
+  final SmoothHeading heading;
+  final double bearing;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: switch (state) {
+        QiblaState.waiting => null,
+        QiblaState.still => _Headline(
+          ref.formatter(context).digits(l10n.degreesFromNorth(bearing.round())),
+        ),
+        QiblaState.unreliable => _Headline(l10n.compassUnreliable),
+        QiblaState.turning => FittedBox(
+          fit: BoxFit.scaleDown,
+          child: _TurnReadout(heading: heading, bearing: bearing),
+        ),
+        QiblaState.facing => _Headline(l10n.facingQibla),
+      },
     );
   }
 }
@@ -243,10 +295,22 @@ class _Headline extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
-    child: Text(
-      text,
-      textAlign: TextAlign.center,
-      style: context.titleFont(Theme.of(context).textTheme.headlineMedium),
+    child: Center(
+      child: LayoutBuilder(
+        builder: (context, constraints) => FittedBox(
+          fit: BoxFit.scaleDown,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: context.titleFont(
+                Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -294,81 +358,6 @@ class _TurnReadout extends ConsumerWidget {
           ),
         );
       },
-    );
-  }
-}
-
-/// How far the compass can be trusted, on one line under it.
-class _Accuracy extends ConsumerWidget {
-  const new(this.reading);
-  final _Quality reading;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final isLow = reading.accuracy == CompassAccuracy.low;
-    final color = isLow ? colors.onErrorContainer : colors.onSurface;
-    final bars = switch (reading.accuracy) {
-      null => 0,
-      CompassAccuracy.low => 1,
-      CompassAccuracy.medium => 2,
-      CompassAccuracy.high => 3,
-    };
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: isLow ? colors.errorContainer : colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (var i = 1; i <= 3; i++)
-                    Container(
-                      width: 4,
-                      height: 4.0 + 4 * i,
-                      margin: const EdgeInsetsDirectional.only(end: 3),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(2),
-                        color: i <= bars
-                            ? (isLow ? color : colors.primary)
-                            : color.withValues(alpha: 0.25),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 7),
-            Flexible(
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  [
-                    switch (reading.accuracy) {
-                      null => l10n.accuracyUnknown,
-                      CompassAccuracy.low => l10n.accuracyLow,
-                      CompassAccuracy.medium => l10n.accuracyMedium,
-                      CompassAccuracy.high => l10n.accuracyHigh,
-                    },
-                    if (reading.errorDegrees case final error?)
-                      ref
-                          .formatter(context)
-                          .digits(l10n.accuracyWithin('$error')),
-                  ].join(' \u00B7 '),
-                  style: theme.textTheme.labelLarge?.copyWith(color: color),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

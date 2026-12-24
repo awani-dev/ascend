@@ -58,7 +58,8 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     final old = settings.place;
     if (!settings.onboarded || old?.source != LocationSource.gps) return;
     final services = ref.read(servicesProvider);
-    final found = await DetectPlace(services.locator, services.cities)();
+    final detect = DetectPlace(services.locator, services.cities);
+    final found = await detect(exact: false);
     final place = found.valueOrNull;
     if (!mounted || place == null || !_hasMoved(old!, place)) return;
     final controller = ref.read(settingsProvider.notifier);

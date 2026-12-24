@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
@@ -40,8 +38,7 @@ final class SqliteCityRepository implements CityRepository {
       Row? best;
       var bestDistance = double.infinity;
       for (final row in rows) {
-        final distance = _distanceKm(
-          point,
+        final distance = point.metersTo(
           GeoPoint(row['lat'] as double, row['lon'] as double),
         );
         if (distance < bestDistance) {
@@ -50,19 +47,18 @@ final class SqliteCityRepository implements CityRepository {
         }
       }
       // Within the band's own half-height the nearest cannot be outside it.
-      if (best != null && bestDistance <= reach * 111) return _place(best);
+      if (best != null && bestDistance <= reach * 111000) return _place(best);
     }
     return null;
   }
 
-  static double _distanceKm(GeoPoint a, GeoPoint b) {
-    double rad(double degrees) => degrees * pi / 180;
-    final h =
-        pow(sin(rad(b.latitude - a.latitude) / 2), 2) +
-        cos(rad(a.latitude)) *
-            cos(rad(b.latitude)) *
-            pow(sin(rad(b.longitude - a.longitude) / 2), 2);
-    return 12742 * asin(min(1, sqrt(h)));
+  @override
+  Future<List<GeoPoint>> points() async {
+    final db = await _databases.open('cities.db');
+    return [
+      for (final row in db.select('SELECT lat, lon FROM city'))
+        GeoPoint(row['lat'] as double, row['lon'] as double),
+    ];
   }
 
   static Place _place(Row row) => Place(
@@ -93,7 +89,7 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
   }
 
   @override
-  Future<Result<GeoPoint>> locate() async {
+  Future<Result<LocationFix>> locate({required bool exact}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return const Err(LocationServiceDisabled());
     }
@@ -109,20 +105,36 @@ final class GeolocatorDeviceLocator implements DeviceLocator {
         ),
       );
     }
-    try {
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          // City-level accuracy changes prayer times by seconds at most.
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 25),
-        ),
-      );
-      return GeoPoint.tryCreate(position.latitude, position.longitude);
-    } on Exception {
-      final last = await Geolocator.getLastKnownPosition();
-      return last == null
-          ? const Err(LocationUnavailable())
-          : GeoPoint.tryCreate(last.latitude, last.longitude);
+    // The Qibla near Makkah needs an exact place. Indoors that can take too
+    // long, and then a rough one will do, as the page shows how rough it is.
+    for (final (accuracy, seconds) in [
+      if (exact) (LocationAccuracy.high, 15),
+      (LocationAccuracy.low, 25),
+    ]) {
+      try {
+        return _fix(
+          await Geolocator.getCurrentPosition(
+            locationSettings: LocationSettings(
+              accuracy: accuracy,
+              timeLimit: Duration(seconds: seconds),
+            ),
+          ),
+        );
+      } on Exception {
+        // Tries the next.
+      }
     }
+    final last = await Geolocator.getLastKnownPosition();
+    return last == null ? const Err(LocationUnavailable()) : _fix(last);
   }
+
+  static Result<LocationFix> _fix(Position position) =>
+      switch (GeoPoint.tryCreate(position.latitude, position.longitude)) {
+        Ok(:final value) => Ok((
+          point: value,
+          // Zero stands for unknown.
+          accuracyMeters: position.accuracy > 0 ? position.accuracy : null,
+        )),
+        Err(:final failure) => Err(failure),
+      };
 }

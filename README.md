@@ -194,7 +194,9 @@ On both platforms:
 - [ ] Android: set the alarm volume to 40% and let an alarm ring, with and without the volume rise. It is quieter than at 100%, and still audible.
 - [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
 - [ ] Compare the moon page with the sky.
-- [ ] Turn slowly on the Qibla page. The dial follows without trailing, and the phone buzzes once when the Kaaba sits in the frame. The dial is there as the page opens, and the direction and accuracy fade in together.
+- [ ] Turn slowly on the Qibla page. The ground, the path and the Kaaba follow without trailing or stuttering, and the phone buzzes once when the Kaaba is under the mark. The view is there as the page opens, and the direction and accuracy fade in together.
+- [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
+- [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
 - [ ] On home, tap a prayer in the list. The page with every time and its bell opens, and after Isha it shows tomorrow.
 - [ ] On home, tap Morning athkar beside Fajr and Evening athkar beside Asr. Each opens its own set. Answer the question about the fast: the answer moves beside Maghrib.
 - [ ] At night, drag the sun along its path under the horizon. The names stay easy to read, and letting go returns to now.

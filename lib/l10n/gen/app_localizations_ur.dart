@@ -1768,9 +1768,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'اس وقت تک مڑیں جب تک کعبہ فریم میں نہ آ جائے۔';
-
-  @override
   String get toYourRight => 'آپ کے دائیں';
 
   @override
@@ -1960,4 +1957,45 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'یہ صبح کے اذکار میں بھی گنا جاتا ہے۔';
+
+  @override
+  String get compassName => 'قطب نما';
+
+  @override
+  String metersShort(String number) {
+    return '$number میٹر';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number کلومیٹر';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'مقام $distance کے اندر';
+  }
+
+  @override
+  String get locationCityCenter => 'شہر کا مرکز';
+
+  @override
+  String get locationByHand => 'آپ کے درج کردہ نقاط';
+
+  @override
+  String get locationFromGps => 'GPS سے مقام';
+
+  @override
+  String get locationUpdateHint => 'درستی دیکھنے کے لیے اسے اپ ڈیٹ کریں۔';
+
+  @override
+  String get qiblaUnaffected => 'کافی درست: یہاں قبلہ نہیں بدلتا۔';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'یہاں قبلہ $degrees° تک بدل سکتا ہے۔';
+  }
+
+  @override
+  String get qiblaTooClose => 'کعبہ کے بہت قریب: اس سے سمت معلوم نہیں ہو سکتی۔';
 }

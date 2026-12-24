@@ -509,7 +509,6 @@
   "quranFinished": "آپ نے پورا قرآن مکمل کر لیا",
   "quranFinishedDetail": "آپ کی اگلی تلاوت اب شروع ہوتی ہے۔",
   "wholeQuran": "پورا قرآن: {total} میں سے {count} آیات",
-  "turnPhone": "اس وقت تک مڑیں جب تک کعبہ فریم میں نہ آ جائے۔",
   "toYourRight": "آپ کے دائیں",
   "toYourLeft": "آپ کے بائیں",
   "backToTop": "اوپر جائیں",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "جب تک یہ اس طرح آن ہے، الارم خاموش رہیں گے۔ اس کی ترتیبات میں الارم کی اجازت دیں۔",
   "alarmScreenBlocked": "الارم کی اطلاعات محدود ہیں",
   "alarmScreenBlockedWhy": "بجتا الارم شاید لاک اسکرین پر نظر نہ آئے۔",
-  "sharedWithMorning": "یہ صبح کے اذکار میں بھی گنا جاتا ہے۔"
+  "sharedWithMorning": "یہ صبح کے اذکار میں بھی گنا جاتا ہے۔",
+  "compassName": "قطب نما",
+  "metersShort": "{number} میٹر",
+  "kilometersShort": "{number} کلومیٹر",
+  "locationWithin": "مقام {distance} کے اندر",
+  "locationCityCenter": "شہر کا مرکز",
+  "locationByHand": "آپ کے درج کردہ نقاط",
+  "locationFromGps": "GPS سے مقام",
+  "locationUpdateHint": "درستی دیکھنے کے لیے اسے اپ ڈیٹ کریں۔",
+  "qiblaUnaffected": "کافی درست: یہاں قبلہ نہیں بدلتا۔",
+  "qiblaAffected": "یہاں قبلہ {degrees}° تک بدل سکتا ہے۔",
+  "qiblaTooClose": "کعبہ کے بہت قریب: اس سے سمت معلوم نہیں ہو سکتی۔"
 }

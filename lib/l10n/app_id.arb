@@ -509,7 +509,6 @@
   "quranFinished": "Anda telah khatam Al-Qur’an",
   "quranFinishedDetail": "Bacaan berikutnya dimulai sekarang.",
   "wholeQuran": "Seluruh Al-Qur’an: {count} dari {total} ayat",
-  "turnPhone": "Berputarlah sampai Kakbah berada dalam bingkai.",
   "toYourRight": "ke kanan Anda",
   "toYourLeft": "ke kiri Anda",
   "backToTop": "Kembali ke atas",
@@ -571,5 +570,16 @@
   "alarmsSilencedWhy": "Alarm tidak bersuara selama mode ini aktif seperti sekarang. Izinkan alarm di setelannya.",
   "alarmScreenBlocked": "Notifikasi alarm dibatasi",
   "alarmScreenBlockedWhy": "Alarm yang berbunyi mungkin tidak muncul di atas layar kunci.",
-  "sharedWithMorning": "Dihitung juga dalam zikir pagi."
+  "sharedWithMorning": "Dihitung juga dalam zikir pagi.",
+  "compassName": "Kompas",
+  "metersShort": "{number} m",
+  "kilometersShort": "{number} km",
+  "locationWithin": "Lokasi dalam jarak {distance}",
+  "locationCityCenter": "Pusat kota",
+  "locationByHand": "Koordinat yang Anda masukkan",
+  "locationFromGps": "Lokasi dari GPS",
+  "locationUpdateHint": "Perbarui untuk melihat ketepatannya.",
+  "qiblaUnaffected": "Cukup tepat: tidak mengubah kiblat di sini.",
+  "qiblaAffected": "Di sini kiblat bisa bergeser hingga {degrees}°.",
+  "qiblaTooClose": "Terlalu dekat dengan Kakbah untuk menentukan arah dari ini."
 }

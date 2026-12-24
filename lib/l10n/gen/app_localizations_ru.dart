@@ -1798,9 +1798,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get turnPhone => 'Поворачивайтесь, пока Кааба не окажется в рамке.';
-
-  @override
   String get toYourRight => 'направо';
 
   @override
@@ -1991,4 +1988,46 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sharedWithMorning => 'Засчитывается и в утренних азкарах.';
+
+  @override
+  String get compassName => 'Компас';
+
+  @override
+  String metersShort(String number) {
+    return '$number м';
+  }
+
+  @override
+  String kilometersShort(String number) {
+    return '$number км';
+  }
+
+  @override
+  String locationWithin(String distance) {
+    return 'Место с точностью до $distance';
+  }
+
+  @override
+  String get locationCityCenter => 'Центр города';
+
+  @override
+  String get locationByHand => 'Введённые координаты';
+
+  @override
+  String get locationFromGps => 'Место по GPS';
+
+  @override
+  String get locationUpdateHint => 'Обновите, чтобы увидеть точность.';
+
+  @override
+  String get qiblaUnaffected => 'Достаточно точно: на киблу здесь не влияет.';
+
+  @override
+  String qiblaAffected(String degrees) {
+    return 'Здесь это может сместить киблу до $degrees°.';
+  }
+
+  @override
+  String get qiblaTooClose =>
+      'Слишком близко к Каабе, чтобы определить направление.';
 }
