@@ -254,7 +254,11 @@ final class PrayerAlarm {
 }
 
 abstract interface class AlarmRepository {
+  /// Every alarm that can be read. The others are kept, see [damaged].
   Future<List<PrayerAlarm>> all();
+
+  /// Saved alarms that cannot be read, and so do not ring.
+  Future<List<AlarmId>> damaged();
   Future<void> save(PrayerAlarm alarm);
   Future<void> delete(AlarmId id);
 }

@@ -39,18 +39,38 @@ final class AssetDatabases {
 /// The user's own data: alarms, bookmarks, counters, reading and fasts.
 Database openUserDatabase(String path) {
   final db = sqlite3.open(path);
-  return _migrate(db);
+  return upgradeUserDatabase(db);
 }
 
-Database openInMemoryUserDatabase() => _migrate(sqlite3.openInMemory());
+Database openInMemoryUserDatabase() =>
+    upgradeUserDatabase(sqlite3.openInMemory());
 
-Database _migrate(Database db) {
+/// Brings [db] to the current version, or leaves it as it was.
+Database upgradeUserDatabase(Database db) {
   // The background isolate can hold a second connection.
   db
     ..execute('PRAGMA journal_mode = WAL')
     // Enough with this journal, and saving never waits for the disk.
     ..execute('PRAGMA synchronous = NORMAL')
     ..execute('PRAGMA busy_timeout = 4000');
+  if (db.userVersion < _userVersion) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      // The versions are read again: the other connection may have been first.
+      _upgrade(db);
+      db.execute('COMMIT');
+    } on Object {
+      db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
+  return db;
+}
+
+const _userVersion = 4;
+
+/// Runs in one transaction, so an interrupted upgrade begins again.
+void _upgrade(Database db) {
   if (db.userVersion < 1) {
     db
       ..execute('''
@@ -80,49 +100,38 @@ Database _migrate(Database db) {
       ..userVersion = 3;
   }
   if (db.userVersion < 4) _addReadings(db);
-  return db;
 }
 
 /// There can be several readings of the Quran. What was read before belongs to
 /// the first.
 void _addReadings(Database db) {
-  db.execute('BEGIN IMMEDIATE');
-  try {
-    // The other connection may have been first.
-    if (db.userVersion < 4) {
-      String? value(String key) =>
-          db.select('SELECT text FROM value WHERE key = ?', [
-                key,
-              ]).firstOrNull?['text']
-              as String?;
-      final first = Reading.fromSinglePlace(
-        last: value('quran.lastRead'),
-        round: value('quran.round'),
-      );
-      db
-        ..execute('''
-          CREATE TABLE quran_reading(reading INTEGER PRIMARY KEY, json TEXT);
-          DROP INDEX quran_read_day;
-          ALTER TABLE quran_read RENAME TO quran_read_old;
-          CREATE TABLE quran_read(reading INTEGER, round INTEGER, day TEXT,
-            surah INTEGER, ayah INTEGER,
-            PRIMARY KEY (reading, round, surah, ayah, day));
-          CREATE INDEX quran_read_day ON quran_read(day);
-          INSERT INTO quran_read
-            SELECT 1, round, day, surah, ayah FROM quran_read_old;
-          DROP TABLE quran_read_old;
-          DELETE FROM value WHERE key IN ('quran.lastRead', 'quran.round');
-        ''')
-        ..execute('INSERT INTO quran_reading VALUES (1, ?)', [
-          jsonEncode(first.toJson()),
-        ])
-        ..userVersion = 4;
-    }
-    db.execute('COMMIT');
-  } on Object {
-    db.execute('ROLLBACK');
-    rethrow;
-  }
+  String? value(String key) =>
+      db.select('SELECT text FROM value WHERE key = ?', [
+            key,
+          ]).firstOrNull?['text']
+          as String?;
+  final first = Reading.fromSinglePlace(
+    last: value('quran.lastRead'),
+    round: value('quran.round'),
+  );
+  db
+    ..execute('''
+      CREATE TABLE quran_reading(reading INTEGER PRIMARY KEY, json TEXT);
+      DROP INDEX quran_read_day;
+      ALTER TABLE quran_read RENAME TO quran_read_old;
+      CREATE TABLE quran_read(reading INTEGER, round INTEGER, day TEXT,
+        surah INTEGER, ayah INTEGER,
+        PRIMARY KEY (reading, round, surah, ayah, day));
+      CREATE INDEX quran_read_day ON quran_read(day);
+      INSERT INTO quran_read
+        SELECT 1, round, day, surah, ayah FROM quran_read_old;
+      DROP TABLE quran_read_old;
+      DELETE FROM value WHERE key IN ('quran.lastRead', 'quran.round');
+    ''')
+    ..execute('INSERT INTO quran_reading VALUES (1, ?)', [
+      jsonEncode(first.toJson()),
+    ])
+    ..userVersion = 4;
 }
 
 /// Escapes LIKE wildcards; use together with `ESCAPE '\'`.

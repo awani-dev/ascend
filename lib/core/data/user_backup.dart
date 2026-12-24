@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/user_files.dart';
@@ -52,7 +52,8 @@ final class UserBackup {
           for (final row in _db.select(
             'SELECT ${columns.join(', ')} FROM $table',
           ))
-            row.values,
+            // One damaged row would make the whole file useless.
+            if (_isValidRow(table, columns, row.values)) row.values,
         ],
     },
     'sounds': {
@@ -182,40 +183,30 @@ final class UserBackup {
     }
   }
 
-  /// Whether every row has the shape the app reads back later.
-  static bool _isValid(Map<String, Object?> data) {
-    for (final MapEntry(key: table, value: columns) in _tables.entries) {
-      final rows = data[table];
-      if (rows is! List<Object?>) return false;
-      for (final row in rows) {
-        if (row is! List<Object?> || row.length != columns.length) return false;
-        for (final (index, cell) in row.indexed) {
-          final isText = const {
-            ...{'id', 'json', 'session', 'key', 'text', 'day'},
-          }.contains(columns[index]);
-          if (isText ? cell is! String : cell is! int) return false;
-        }
-        if (table == 'alarm' && !_isAlarm(row.last! as String)) return false;
-        if (table == 'quran_reading' &&
-            !_isReading(row.first! as int, row.last! as String)) {
-          return false;
-        }
-        if (table == 'value' &&
-            !_isValue(row.first! as String, row.last! as String)) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
+  static bool _isValid(Map<String, Object?> data) => _tables.entries.every(
+    (table) => switch (data[table.key]) {
+      final List<Object?> rows => rows.every(
+        (row) => _isValidRow(table.key, table.value, row),
+      ),
+      _ => false,
+    },
+  );
 
-  static bool _isAlarm(String json) {
-    try {
-      PrayerAlarm.fromJson(jsonDecode(json) as Map<String, Object?>);
-      return true;
-    } on Object {
-      return false;
+  /// Whether a row has the shape the app reads back later.
+  static bool _isValidRow(String table, List<String> columns, Object? row) {
+    if (row is! List<Object?> || row.length != columns.length) return false;
+    for (final (index, cell) in row.indexed) {
+      final isText = const {
+        ...{'id', 'json', 'session', 'key', 'text', 'day'},
+      }.contains(columns[index]);
+      if (isText ? cell is! String : cell is! int) return false;
     }
+    return switch (table) {
+      'alarm' => tryReadAlarm(row.last) != null,
+      'quran_reading' => _isReading(row.first! as int, row.last! as String),
+      'value' => _isValue(row.first! as String, row.last! as String),
+      _ => true,
+    };
   }
 
   static bool _isReading(int id, String json) {

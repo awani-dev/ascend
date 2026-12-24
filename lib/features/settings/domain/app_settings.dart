@@ -261,45 +261,112 @@ final class AppSettings {
   });
 
   /// Throws on malformed input; use [tryParse] for untrusted files.
-  factory fromJson(Map<String, Object?> json) {
-    Map<String, Object?> section(String key) =>
-        json[key]! as Map<String, Object?>;
+  factory fromJson(Map<String, Object?> json) =>
+      AppSettings._parts(json, <T>(_, read, _) => read());
+
+  /// Reads each part with [part], which decides what happens when it cannot be
+  /// read: its name, how to read it, and what to use in its place.
+  factory _parts(
+    Map<String, Object?> json,
+    T Function<T>(String name, T Function() read, T fallback) part,
+  ) {
+    T section<T>(
+      String name,
+      T Function(Map<String, Object?>) read,
+      T fallback, {
+      bool isNew = false,
+    }) =>
+        // Missing in settings saved by earlier versions.
+        isNew && !json.containsKey(name)
+        ? fallback
+        : part(name, () => read(json[name]! as Map<String, Object?>), fallback);
     return AppSettings(
-      onboarded: json['onboarded']! as bool,
-      place: switch (json['place']) {
-        final Map<String, Object?> place => Place.fromJson(place),
-        _ => null,
-      },
-      autoUpdateLocation: json['autoUpdateLocation']! as bool,
-      calculation: CalculationSettings.fromJson(section('calculation')),
-      display: DisplaySettings.fromJson(section('display')),
-      appearance: AppearanceSettings.fromJson(section('appearance')),
-      notifications: NotificationSettings.fromJson(section('notifications')),
-      alarmDefaults: AlarmDefaults.fromJson(section('alarmDefaults')),
-      athkar: AthkarSettings.fromJson(section('athkar')),
-      quran: QuranSettings.fromJson(section('quran')),
-      hijri: HijriSettings.fromJson(section('hijri')),
-      // Missing in settings saved by earlier versions.
-      alarmOrder: json.containsKey('alarmOrder')
-          ? AlarmOrder.fromJson(section('alarmOrder'))
-          : const AlarmOrder(),
-      fasting: json.containsKey('fasting')
-          ? FastingSettings.fromJson(section('fasting'))
-          : const FastingSettings(),
-      widget: json.containsKey('widget')
-          ? WidgetSettings.fromJson(section('widget'))
-          : const WidgetSettings(),
-      doNotDisturb: json.containsKey('doNotDisturb')
-          ? DoNotDisturbSettings.fromJson(section('doNotDisturb'))
-          : const DoNotDisturbSettings(),
-      customSounds: {
-        for (final MapEntry(:key, :value) in section('customSounds').entries)
-          key: value! as String,
-      },
+      // Someone who has settings has been through the welcome pages.
+      onboarded: part('onboarded', () => json['onboarded']! as bool, true),
+      place: part(
+        placePart,
+        () => switch (json[placePart]) {
+          final Map<String, Object?> place => Place.fromJson(place),
+          _ => null,
+        },
+        null,
+      ),
+      autoUpdateLocation: part(
+        'autoUpdateLocation',
+        () => json['autoUpdateLocation']! as bool,
+        false,
+      ),
+      calculation: section(
+        'calculation',
+        CalculationSettings.fromJson,
+        const CalculationSettings(),
+      ),
+      display: section(
+        'display',
+        DisplaySettings.fromJson,
+        const DisplaySettings(),
+      ),
+      appearance: section(
+        'appearance',
+        AppearanceSettings.fromJson,
+        const AppearanceSettings(),
+      ),
+      notifications: section(
+        'notifications',
+        NotificationSettings.fromJson,
+        const NotificationSettings(),
+      ),
+      alarmDefaults: section(
+        'alarmDefaults',
+        AlarmDefaults.fromJson,
+        const AlarmDefaults(),
+      ),
+      athkar: section(
+        'athkar',
+        AthkarSettings.fromJson,
+        const AthkarSettings(),
+      ),
+      quran: section('quran', QuranSettings.fromJson, const QuranSettings()),
+      hijri: section('hijri', HijriSettings.fromJson, const HijriSettings()),
+      alarmOrder: section(
+        'alarmOrder',
+        AlarmOrder.fromJson,
+        const AlarmOrder(),
+        isNew: true,
+      ),
+      fasting: section(
+        'fasting',
+        FastingSettings.fromJson,
+        const FastingSettings(),
+        isNew: true,
+      ),
+      widget: section(
+        'widget',
+        WidgetSettings.fromJson,
+        const WidgetSettings(),
+        isNew: true,
+      ),
+      doNotDisturb: section(
+        'doNotDisturb',
+        DoNotDisturbSettings.fromJson,
+        const DoNotDisturbSettings(),
+        isNew: true,
+      ),
+      customSounds: section(
+        'customSounds',
+        (sounds) => {
+          for (final MapEntry(:key, :value) in sounds.entries)
+            key: value! as String,
+        },
+        const {},
+      ),
     );
   }
 
   static const schemaVersion = 4;
+
+  /// The place in the saved settings. Without it nothing can be planned.
+  static const placePart = 'place';
 
   /// Reads settings of this and every earlier version.
   static Result<AppSettings> tryParse(Object? json) {
@@ -308,10 +375,35 @@ final class AppSettings {
       if (current case {'schema': schemaVersion}) {
         return Ok(AppSettings.fromJson(current));
       }
+    } on Object {
       // Casts and enum lookups fail with Errors on foreign files.
-      // ignore: avoid_catches_without_on_clauses
-    } catch (_) {}
+    }
     return const Err(InvalidSettingsFile());
+  }
+
+  /// Reads what it can when [tryParse] fails: one bad value costs its part and
+  /// not the others. `lost` has the names of the parts that are back to their
+  /// defaults, or only [placePart] and `all` when nothing could be read.
+  static ({AppSettings settings, Set<String> lost}) recover(Object? json) {
+    if (json is! Map<String, Object?>) {
+      return (settings: const AppSettings(), lost: const {'all', placePart});
+    }
+    var current = json;
+    try {
+      current = migrateSettings(json);
+    } on Object {
+      // Its parts are then read as they are.
+    }
+    final lost = <String>{};
+    final settings = AppSettings._parts(current, <T>(name, read, fallback) {
+      try {
+        return read();
+      } on Object {
+        lost.add(name);
+        return fallback;
+      }
+    });
+    return (settings: settings, lost: lost);
   }
 
   final bool onboarded;
@@ -391,6 +483,15 @@ final class AppSettings {
 }
 
 abstract interface class SettingsRepository {
+  /// Never fails on damaged settings. See [lostParts].
   Future<AppSettings> load();
+
+  /// The parts of the settings that could not be read, by the names of
+  /// [AppSettings.recover], until [acknowledgeLoss].
+  Future<Set<String>> lostParts();
+
+  /// The user knows. A lost place stays on record, as the alarms that were
+  /// planned for it must not be cancelled.
+  Future<void> acknowledgeLoss();
   Future<void> save(AppSettings settings);
 }

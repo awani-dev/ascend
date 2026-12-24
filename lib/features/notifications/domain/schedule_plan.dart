@@ -458,6 +458,12 @@ typedef ReplanReport = ({DateTime at, int reminders, int alarms});
 
 /// Re-plans everything. Every trigger path ends here: app open, settings or
 /// location change, boot, clock change and the periodic background task.
+/// The saved place could not be read, so nothing new can be planned. What the
+/// phone has scheduled stays as it is until the user chooses a place.
+final class PlaceLost implements Exception {
+  const new();
+}
+
 final class RescheduleEverything {
   const new({
     required this._settings,
@@ -484,6 +490,10 @@ final class RescheduleEverything {
     final settings = await _settings.load();
     final place = settings.place;
     if (place == null) {
+      // An empty plan would cancel the alarms that were set for it.
+      if ((await _settings.lostParts()).contains(AppSettings.placePart)) {
+        throw const PlaceLost();
+      }
       await _scheduler.apply(SchedulePlan.empty, settings);
       return (at: now, reminders: 0, alarms: 0);
     }

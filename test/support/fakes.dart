@@ -117,6 +117,15 @@ final class MemorySettings implements SettingsRepository {
   @override
   Future<AppSettings> load() async => value;
 
+  Set<String> lost = {};
+
+  @override
+  Future<Set<String>> lostParts() async => lost;
+
+  @override
+  Future<void> acknowledgeLoss() async =>
+      lost = lost.intersection({AppSettings.placePart});
+
   @override
   Future<void> save(AppSettings settings) async => value = settings;
 }
