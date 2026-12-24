@@ -544,5 +544,6 @@
   "widgetDayHint": "五次礼拜的时间，并标出下一次。",
   "timesNeedUpdate": "时间需要更新",
   "tapToOpen": "点按以打开 Ascend",
-  "chooseCity": "选择您的城市"
+  "chooseCity": "选择您的城市",
+  "deleteAlarm": "删除闹钟"
 }

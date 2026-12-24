@@ -544,5 +544,6 @@
   "widgetDayHint": "Alle fünf Gebetszeiten, die nächste hervorgehoben.",
   "timesNeedUpdate": "Zeiten müssen aktualisiert werden",
   "tapToOpen": "Tippen, um Ascend zu öffnen",
-  "chooseCity": "Wähle deine Stadt"
+  "chooseCity": "Wähle deine Stadt",
+  "deleteAlarm": "Wecker löschen"
 }

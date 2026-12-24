@@ -1899,4 +1899,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chooseCity => 'Choisissez votre ville';
+
+  @override
+  String get deleteAlarm => 'Supprimer l’alarme';
 }

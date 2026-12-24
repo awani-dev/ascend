@@ -544,5 +544,6 @@
   "widgetDayHint": "Las cinco oraciones, con la próxima destacada.",
   "timesNeedUpdate": "Hay que actualizar los horarios",
   "tapToOpen": "Toca para abrir Ascend",
-  "chooseCity": "Elige tu ciudad"
+  "chooseCity": "Elige tu ciudad",
+  "deleteAlarm": "Eliminar alarma"
 }

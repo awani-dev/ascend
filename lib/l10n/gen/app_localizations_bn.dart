@@ -1866,4 +1866,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chooseCity => 'আপনার শহর বেছে নিন';
+
+  @override
+  String get deleteAlarm => 'অ্যালার্ম মুছুন';
 }

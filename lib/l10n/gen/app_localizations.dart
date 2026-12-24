@@ -3386,6 +3386,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your city'**
   String get chooseCity;
+
+  /// No description provided for @deleteAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete alarm'**
+  String get deleteAlarm;
 }
 
 class _AppLocalizationsDelegate

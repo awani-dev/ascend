@@ -1876,4 +1876,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chooseCity => 'Şehrinizi seçin';
+
+  @override
+  String get deleteAlarm => 'Alarmı sil';
 }

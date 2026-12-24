@@ -7,6 +7,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
@@ -49,7 +50,10 @@ class AlarmsScreen extends ConsumerWidget {
             sliver: SliverList.separated(
               itemCount: alarms.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (_, index) => _AlarmTile(alarm: alarms[index]),
+              itemBuilder: (_, index) => _AlarmTile(
+                key: ValueKey(alarms[index].id.value),
+                alarm: alarms[index],
+              ),
             ),
           ),
       ],
@@ -109,12 +113,11 @@ class _Suggestions extends ConsumerWidget {
 }
 
 class _AlarmTile extends ConsumerWidget {
-  const new({required this.alarm});
+  const new({required this.alarm, super.key});
   final PrayerAlarm alarm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final controller = ref.read(alarmsProvider.notifier);
@@ -133,32 +136,15 @@ class _AlarmTile extends ConsumerWidget {
       borderRadius: BorderRadius.circular(24),
       child: Dismissible(
         key: ValueKey(alarm.id.value),
-        background: ColoredBox(
-          color: theme.colorScheme.errorContainer,
-          child: Align(
-            child: Icon(
-              Icons.delete_outlined,
-              color: theme.colorScheme.onErrorContainer,
-            ),
-          ),
+        background: const _DeleteBackground(AlignmentDirectional.centerStart),
+        secondaryBackground: const _DeleteBackground(
+          AlignmentDirectional.centerEnd,
         ),
-        onDismissed: (_) {
-          final messenger = ScaffoldMessenger.of(context);
-          unawaited(controller.delete(alarm.id));
-          messenger
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(l10n.alarmDeleted),
-                persist: false,
-                action: SnackBarAction(
-                  label: l10n.undo,
-                  onPressed: () => unawaited(controller.save(alarm)),
-                ),
-              ),
-            );
-        },
+        onDismissed: (_) => deleteAlarm(context, controller, alarm),
         child: Card(
+          // Square, so that it meets the red without a gap. The clip around
+          // the whole tile rounds its ends.
+          shape: const RoundedRectangleBorder(),
           clipBehavior: Clip.antiAlias,
           child: Ink(
             decoration: BoxDecoration(gradient: sky?.sideways),
@@ -241,6 +227,28 @@ class _AlarmTile extends ConsumerWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The red behind an alarm that is swiped away, with its sign where it is
+/// uncovered first.
+class _DeleteBackground extends StatelessWidget {
+  const new(this.alignment);
+  final AlignmentDirectional alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return ColoredBox(
+      color: colors.errorContainer,
+      child: Align(
+        alignment: alignment,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Icon(Icons.delete_outlined, color: colors.onErrorContainer),
         ),
       ),
     );

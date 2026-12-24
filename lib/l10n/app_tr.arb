@@ -544,5 +544,6 @@
   "widgetDayHint": "Beş vaktin saatleri, sıradaki vurgulanır.",
   "timesNeedUpdate": "Vakitler güncellenmeli",
   "tapToOpen": "Ascend’i açmak için dokunun",
-  "chooseCity": "Şehrinizi seçin"
+  "chooseCity": "Şehrinizi seçin",
+  "deleteAlarm": "Alarmı sil"
 }

@@ -1875,4 +1875,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chooseCity => 'अपना शहर चुनें';
+
+  @override
+  String get deleteAlarm => 'अलार्म हटाएँ';
 }

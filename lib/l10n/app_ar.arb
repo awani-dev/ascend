@@ -552,5 +552,6 @@
   "widgetDayHint": "أوقات الصلوات الخمس مع تمييز الصلاة التالية.",
   "timesNeedUpdate": "الأوقات بحاجة إلى تحديث",
   "tapToOpen": "اضغط لفتح Ascend",
-  "chooseCity": "اختر مدينتك"
+  "chooseCity": "اختر مدينتك",
+  "deleteAlarm": "حذف المنبّه"
 }

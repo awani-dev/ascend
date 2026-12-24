@@ -1811,4 +1811,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chooseCity => '选择您的城市';
+
+  @override
+  String get deleteAlarm => '删除闹钟';
 }

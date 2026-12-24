@@ -1905,4 +1905,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseCity => 'اختر مدينتك';
+
+  @override
+  String get deleteAlarm => 'حذف المنبّه';
 }

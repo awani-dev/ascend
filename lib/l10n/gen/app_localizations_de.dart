@@ -1889,4 +1889,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chooseCity => 'Wähle deine Stadt';
+
+  @override
+  String get deleteAlarm => 'Wecker löschen';
 }

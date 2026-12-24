@@ -544,5 +544,6 @@
   "widgetDayHint": "पाँचों नमाज़ों का समय, अगली नमाज़ अलग से दिखती है।",
   "timesNeedUpdate": "समय अपडेट करना होगा",
   "tapToOpen": "Ascend खोलने के लिए टैप करें",
-  "chooseCity": "अपना शहर चुनें"
+  "chooseCity": "अपना शहर चुनें",
+  "deleteAlarm": "अलार्म हटाएँ"
 }

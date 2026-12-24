@@ -596,5 +596,6 @@
   "widgetDayHint": "All five prayer times, with the next one marked.",
   "timesNeedUpdate": "Times need an update",
   "tapToOpen": "Tap to open Ascend",
-  "chooseCity": "Choose your city"
+  "chooseCity": "Choose your city",
+  "deleteAlarm": "Delete alarm"
 }

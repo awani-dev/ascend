@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_schedule_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
@@ -60,6 +61,12 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     final next = ref.read(alarmsProvider.notifier).nextTrigger(_alarm);
     // Without a place nothing can be calculated yet, but it can be saved.
     final neverRings = schedule != null && next == null;
+    final isSaved =
+        ref
+            .watch(alarmsProvider)
+            .value
+            ?.any((alarm) => alarm.id == widget.initial.id) ??
+        false;
     // The header is always in view, so very large text must leave it room.
     final isLarge = MediaQuery.textScalerOf(context).scale(10) > 14;
     return Padding(
@@ -184,12 +191,30 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: neverRings ? null : () => unawaited(_save()),
-                child: Text(l10n.save),
-              ),
+            child: Row(
+              children: [
+                if (isSaved) ...[
+                  IconButton.outlined(
+                    tooltip: l10n.deleteAlarm,
+                    onPressed: () {
+                      deleteAlarm(
+                        context,
+                        ref.read(alarmsProvider.notifier),
+                        widget.initial,
+                      );
+                      Navigator.of(context).pop();
+                    },
+                    icon: const Icon(Icons.delete_outlined),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: FilledButton(
+                    onPressed: neverRings ? null : () => unawaited(_save()),
+                    child: Text(l10n.save),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

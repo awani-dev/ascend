@@ -1887,4 +1887,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chooseCity => 'Escolha sua cidade';
+
+  @override
+  String get deleteAlarm => 'Excluir alarme';
 }

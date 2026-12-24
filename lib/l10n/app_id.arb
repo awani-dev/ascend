@@ -544,5 +544,6 @@
   "widgetDayHint": "Lima waktu salat, yang berikutnya ditandai.",
   "timesNeedUpdate": "Waktu perlu diperbarui",
   "tapToOpen": "Ketuk untuk membuka Ascend",
-  "chooseCity": "Pilih kota Anda"
+  "chooseCity": "Pilih kota Anda",
+  "deleteAlarm": "Hapus alarm"
 }

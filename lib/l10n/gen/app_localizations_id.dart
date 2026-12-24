@@ -1876,4 +1876,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chooseCity => 'Pilih kota Anda';
+
+  @override
+  String get deleteAlarm => 'Hapus alarm';
 }

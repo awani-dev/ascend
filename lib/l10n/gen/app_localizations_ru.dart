@@ -1905,4 +1905,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chooseCity => 'Выберите свой город';
+
+  @override
+  String get deleteAlarm => 'Удалить будильник';
 }

@@ -1888,4 +1888,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chooseCity => 'Elige tu ciudad';
+
+  @override
+  String get deleteAlarm => 'Eliminar alarma';
 }

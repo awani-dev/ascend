@@ -544,5 +544,6 @@
   "widgetDayHint": "পাঁচ ওয়াক্ত নামাজের সময়, পরেরটি চিহ্নিত।",
   "timesNeedUpdate": "সময় আপডেট করা দরকার",
   "tapToOpen": "Ascend খুলতে ট্যাপ করুন",
-  "chooseCity": "আপনার শহর বেছে নিন"
+  "chooseCity": "আপনার শহর বেছে নিন",
+  "deleteAlarm": "অ্যালার্ম মুছুন"
 }

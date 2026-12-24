@@ -1875,4 +1875,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chooseCity => 'اپنا شہر منتخب کریں';
+
+  @override
+  String get deleteAlarm => 'الارم حذف کریں';
 }
