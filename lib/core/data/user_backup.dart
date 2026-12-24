@@ -1,17 +1,29 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/platform/user_files.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-/// Everything the user set or entered, as one readable file. Audio files are
-/// left out, since they stay on the device they were added on.
+/// What a backup held besides the tables, which are already back in place.
+typedef RestoredBackup = ({
+  AppSettings settings,
+
+  /// Audio files by the id they are saved under.
+  Map<String, Uint8List> sounds,
+
+  /// Null in files that do not know it.
+  String? appIcon,
+});
+
+/// Everything the user set or entered, as one readable file.
 final class UserBackup {
   const new(this._db);
   final Database _db;
 
-  static const _version = 2;
+  static const _version = 3;
 
   /// The tables of the user database with their columns.
   static const _tables = {
@@ -24,26 +36,35 @@ final class UserBackup {
     'quran_goal_day': ['day'],
   };
 
-  String write(AppSettings settings) =>
-      const JsonEncoder.withIndent(' ').convert({
-        'app': 'ascend',
-        'version': _version,
-        'settings': settings.toJson(),
-        'data': {
-          for (final MapEntry(key: table, value: columns) in _tables.entries)
-            table: [
-              for (final row in _db.select(
-                'SELECT ${columns.join(', ')} FROM $table',
-              ))
-                row.values,
-            ],
-        },
-      });
+  /// [sounds] and [appIcon] are kept outside of the database, by the phone.
+  String write(
+    AppSettings settings, {
+    Map<String, Uint8List> sounds = const {},
+    String? appIcon,
+  }) => const JsonEncoder.withIndent(' ').convert({
+    'app': 'ascend',
+    'version': _version,
+    'settings': settings.toJson(),
+    'appIcon': appIcon,
+    'data': {
+      for (final MapEntry(key: table, value: columns) in _tables.entries)
+        table: [
+          for (final row in _db.select(
+            'SELECT ${columns.join(', ')} FROM $table',
+          ))
+            row.values,
+        ],
+    },
+    'sounds': {
+      for (final MapEntry(:key, :value) in sounds.entries)
+        key: base64Encode(value),
+    },
+  });
 
-  /// Puts back what [text] holds and returns its settings, or null when it is
+  /// Puts back the tables of [text] and returns the rest, or null when it is
   /// not a backup, and then nothing has changed. Files from before backups
   /// had settings only, and they leave the rest alone.
-  AppSettings? restore(String text) {
+  RestoredBackup? restore(String text) {
     final Object? file;
     try {
       file = jsonDecode(text);
@@ -58,9 +79,39 @@ final class UserBackup {
     }) {
       final parsed = AppSettings.tryParse(settings).valueOrNull;
       final rows = version == 1 ? _withReadings(data) : data;
-      return parsed != null && rows != null && _replace(rows) ? parsed : null;
+      final sounds = _sounds(file['sounds']);
+      return parsed != null && rows != null && sounds != null && _replace(rows)
+          ? (
+              settings: parsed,
+              sounds: sounds,
+              appIcon: switch (file['appIcon']) {
+                final String name => name,
+                _ => null,
+              },
+            )
+          : null;
     }
-    return AppSettings.tryParse(file).valueOrNull;
+    final settings = AppSettings.tryParse(file).valueOrNull;
+    return settings == null
+        ? null
+        : (settings: settings, sounds: const {}, appIcon: null);
+  }
+
+  /// Null when they are damaged. Files of earlier versions have none.
+  static Map<String, Uint8List>? _sounds(Object? json) {
+    if (json == null) return const {};
+    if (json is! Map<String, Object?>) return null;
+    final sounds = <String, Uint8List>{};
+    for (final MapEntry(:key, :value) in json.entries) {
+      // The id becomes a file name, so it must not lead anywhere else.
+      if (value is! String || !UserFiles.isSoundId(key)) return null;
+      try {
+        sounds[key] = base64Decode(value);
+      } on FormatException {
+        return null;
+      }
+    }
+    return sounds;
   }
 
   /// Files of the first version know one reading, whose place is a value.

@@ -328,7 +328,7 @@
   "nothingScheduled": "Planlanan bir şey yok.",
   "data": "Verileriniz",
   "exportSettings": "Yedekle",
-  "exportHint": "Ayar, konum, alarm, yer imi, okuma ilerlemesi ve sayıları tek dosyaya kaydeder. Eklediğiniz sesler dahil değildir.",
+  "exportHint": "Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, oruç planı, yer imleri, okuma ilerlemesi, sayılar, eklediğiniz sesler ve uygulama simgesi.",
   "exported": "Yedek kaydedildi",
   "importSettings": "Yedeği geri yükle",
   "imported": "Yedek geri yüklendi",
@@ -607,5 +607,6 @@
   "occasionFasting": "Oruç günleri",
   "occasionFastingHint": "Oruç planınızdaki günlerde ve ana ekranda evet dediğiniz gün çalar. Hayır derseniz çalmaz.",
   "occasionNightHint": "Gece, ardından gelen güne aittir. Yatsı veya sahur alarmı ilk günden önceki gece de çalar.",
-  "waitsForFast": "Bir sonraki oruç gününüzü bekliyor"
+  "waitsForFast": "Bir sonraki oruç gününüzü bekliyor",
+  "exportedWithout": "Yedek kaydedildi. Eklenemeyecek kadar büyük: {names}"
 }

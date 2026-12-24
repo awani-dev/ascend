@@ -1131,7 +1131,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'يحفظ ملفًا واحدًا فيه إعداداتك وموقعك ومنبّهاتك وعلاماتك وتقدّم قراءتك وعدّادك. لا يشمل الأصوات التي أضفتها.';
+      'يحفظ كل ما يخصّك في ملف واحد: الإعدادات والموقع والمنبّهات وخطة الصيام والعلامات وتقدّم القراءة والعدّادات والأصوات التي أضفتها وأيقونة التطبيق.';
 
   @override
   String get exported => 'حُفظت النسخة الاحتياطية';
@@ -2110,4 +2110,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get waitsForFast => 'ينتظر يوم صيامك القادم';
+
+  @override
+  String exportedWithout(String names) {
+    return 'حُفظت النسخة. أصوات أكبر من أن تُضمَّن: $names';
+  }
 }

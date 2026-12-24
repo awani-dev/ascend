@@ -328,7 +328,7 @@
   "nothingScheduled": "Rien n’est programmé.",
   "data": "Vos données",
   "exportSettings": "Sauvegarder",
-  "exportHint": "Enregistre un seul fichier avec vos réglages, votre lieu, vos alarmes, signets, progrès de lecture et compteurs. Les sons ajoutés ne sont pas inclus.",
+  "exportHint": "Enregistre tout dans un seul fichier : réglages, lieu, alarmes, plan de jeûne, signets, progrès de lecture, compteurs, sons ajoutés et icône de l’application.",
   "exported": "Sauvegarde enregistrée",
   "importSettings": "Restaurer une sauvegarde",
   "imported": "Sauvegarde restaurée",
@@ -615,5 +615,6 @@
   "occasionFasting": "Jours de jeûne",
   "occasionFastingHint": "Sonne les jours de votre plan de jeûne, et un jour où vous répondez oui à l’accueil. Pas si vous répondez non.",
   "occasionNightHint": "La nuit appartient au jour qui la suit : une alarme pour Isha ou le suhoor sonne donc aussi la veille au soir ou la nuit avant le premier jour.",
-  "waitsForFast": "Attend votre prochain jour de jeûne"
+  "waitsForFast": "Attend votre prochain jour de jeûne",
+  "exportedWithout": "Sauvegarde enregistrée. Trop volumineux pour être inclus : {names}"
 }

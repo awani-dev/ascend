@@ -27,6 +27,7 @@ import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/platform/device_platform.dart';
+import 'package:ascend/platform/user_files.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -328,6 +329,22 @@ base class EmptyQuran implements QuranRepository {
   }) async {}
 }
 
+/// Keeps the exported file instead of asking where to save it.
+final class FakeFiles extends UserFiles {
+  new() : super(Directory.systemTemp.createTempSync('ascend'));
+
+  String? file;
+
+  @override
+  Future<bool> export(String json) async {
+    file = json;
+    return true;
+  }
+
+  @override
+  Future<String?> import() async => file;
+}
+
 /// Everything a widget test needs, with only the platform edges faked.
 final class TestApp {
   new({
@@ -361,12 +378,13 @@ final class TestApp {
       cities: cities ?? FakeCities(),
       locator: FakeLocator(const Err(LocationUnavailable())),
       device: device,
-      files: UserFiles(Directory.systemTemp),
+      files: files,
       backup: UserBackup(db),
       scheduler: scheduler,
     );
   }
 
+  final files = FakeFiles();
   final FixedClock clock;
   final MemorySettings store;
   final AppSettings initial;

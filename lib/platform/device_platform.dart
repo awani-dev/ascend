@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -9,10 +6,8 @@ import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/platform/native_vibration.dart';
 import 'package:ascend_native/ascend_native.dart' as native;
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:path/path.dart' as p;
 
 typedef DeviceStatus = ({
   bool notifications,
@@ -240,51 +235,4 @@ final class NativeDevicePlatform implements DevicePlatform {
   @override
   Future<void> backgroundFinished({required bool success}) =>
       _host.backgroundWorkFinished(success);
-}
-
-typedef PickedSound = ({String id, String name});
-
-/// Copies user-chosen audio and settings files in and out of app storage.
-final class UserFiles {
-  const new(this._directory);
-  final Directory _directory;
-
-  String soundPath(String id) => p.join(_directory.path, 'sounds', id);
-
-  Future<PickedSound?> pickSound() async {
-    final file = await FilePicker.pickFile(type: FileType.audio);
-    final source = file?.path;
-    if (file == null || source == null) return null;
-    // The extension must survive: iOS uses it to recognize the format.
-    final id =
-        'custom_${DateTime.now().millisecondsSinceEpoch}'
-        '${p.extension(source)}';
-    final target = File(soundPath(id));
-    await target.parent.create(recursive: true);
-    await File(source).copy(target.path);
-    return (id: id, name: p.basenameWithoutExtension(file.name));
-  }
-
-  Future<bool> export(String json) async {
-    final path = await FilePicker.saveFile(
-      fileName: 'ascend-backup.json',
-      mimeType: 'application/json',
-      bytes: utf8.encode(json),
-    );
-    return path != null;
-  }
-
-  Future<String?> import() async {
-    final picked = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: ['json'],
-    );
-    final path = picked?.path;
-    if (path == null) return null;
-    try {
-      return await File(path).readAsString();
-    } on FileSystemException {
-      return '';
-    }
-  }
 }

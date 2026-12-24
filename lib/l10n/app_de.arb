@@ -328,7 +328,7 @@
   "nothingScheduled": "Nichts geplant.",
   "data": "Deine Daten",
   "exportSettings": "Sichern",
-  "exportHint": "Speichert eine Datei mit Einstellungen, Ort, Weckern, Lesezeichen, Lesefortschritt und Zählern. Eigene Töne sind nicht dabei.",
+  "exportHint": "Speichert alles in einer Datei: Einstellungen, Ort, Wecker, Fastenplan, Lesezeichen, Lesefortschritt, Zähler, eigene Töne und das App-Symbol.",
   "exported": "Sicherung gespeichert",
   "importSettings": "Sicherung wiederherstellen",
   "imported": "Sicherung wiederhergestellt",
@@ -607,5 +607,6 @@
   "occasionFasting": "Fastentage",
   "occasionFastingHint": "Klingelt an den Tagen deines Fastenplans und an Tagen, an denen du auf der Startseite Ja antwortest. Nicht bei Nein.",
   "occasionNightHint": "Die Nacht gehört zum Tag danach. Ein Wecker für Ischa oder Suhur klingelt also auch am Abend oder in der Nacht vor dem ersten Tag.",
-  "waitsForFast": "Wartet auf deinen nächsten Fastentag"
+  "waitsForFast": "Wartet auf deinen nächsten Fastentag",
+  "exportedWithout": "Sicherung gespeichert. Zu groß und nicht dabei: {names}"
 }

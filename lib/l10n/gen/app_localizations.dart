@@ -2088,7 +2088,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportHint.
   ///
   /// In en, this message translates to:
-  /// **'Saves one file with your settings, location, alarms, bookmarks, reading progress and counts. Sounds you added are not included.'**
+  /// **'Saves everything of yours in one file: settings, location, alarms, fasting plan, bookmarks, reading progress, counts, the sounds you added and the app icon.'**
   String get exportHint;
 
   /// No description provided for @exported.
@@ -3764,6 +3764,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waits for your next day of fasting'**
   String get waitsForFast;
+
+  /// No description provided for @exportedWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved. Too large to include: {names}'**
+  String exportedWithout(String names);
 }
 
 class _AppLocalizationsDelegate

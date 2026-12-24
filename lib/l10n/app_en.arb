@@ -355,7 +355,7 @@
   "nothingScheduled": "Nothing is scheduled.",
   "data": "Your data",
   "exportSettings": "Back up",
-  "exportHint": "Saves one file with your settings, location, alarms, bookmarks, reading progress and counts. Sounds you added are not included.",
+  "exportHint": "Saves everything of yours in one file: settings, location, alarms, fasting plan, bookmarks, reading progress, counts, the sounds you added and the app icon.",
   "exported": "Backup saved",
   "importSettings": "Restore a backup",
   "imported": "Backup restored",
@@ -661,5 +661,7 @@
   "occasionFasting": "Fasting days",
   "occasionFastingHint": "Rings on the days of your fasting plan, and on a day when you answer yes on the home screen. Not when you answer no.",
   "occasionNightHint": "The night belongs to the day after it, so an alarm for Isha or suhoor also rings the evening or night before the first day.",
-  "waitsForFast": "Waits for your next day of fasting"
+  "waitsForFast": "Waits for your next day of fasting",
+  "exportedWithout": "Backup saved. Too large to include: {names}",
+  "@exportedWithout": {"placeholders": {"names": {"type": "String"}}}
 }

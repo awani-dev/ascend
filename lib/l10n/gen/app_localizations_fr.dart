@@ -1133,7 +1133,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Enregistre un seul fichier avec vos réglages, votre lieu, vos alarmes, signets, progrès de lecture et compteurs. Les sons ajoutés ne sont pas inclus.';
+      'Enregistre tout dans un seul fichier : réglages, lieu, alarmes, plan de jeûne, signets, progrès de lecture, compteurs, sons ajoutés et icône de l’application.';
 
   @override
   String get exported => 'Sauvegarde enregistrée';
@@ -2105,4 +2105,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Attend votre prochain jour de jeûne';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Sauvegarde enregistrée. Trop volumineux pour être inclus : $names';
+  }
 }

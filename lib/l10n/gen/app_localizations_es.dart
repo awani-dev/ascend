@@ -1127,7 +1127,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Guarda un archivo con tus ajustes, ubicación, alarmas, marcadores, progreso de lectura y cuentas. No incluye los sonidos que añadiste.';
+      'Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, plan de ayuno, marcadores, progreso de lectura, cuentas, los sonidos que añadiste y el icono de la app.';
 
   @override
   String get exported => 'Copia guardada';
@@ -2095,4 +2095,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Espera a tu próximo día de ayuno';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Copia guardada. Demasiado grandes para incluirse: $names';
+  }
 }

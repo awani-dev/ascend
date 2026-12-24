@@ -328,7 +328,7 @@
   "nothingScheduled": "Tidak ada yang dijadwalkan.",
   "data": "Data Anda",
   "exportSettings": "Cadangkan",
-  "exportHint": "Menyimpan satu berkas berisi setelan, lokasi, alarm, penanda, kemajuan membaca, dan hitungan. Suara yang Anda tambahkan tidak disertakan.",
+  "exportHint": "Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, rencana puasa, penanda, kemajuan membaca, hitungan, suara yang Anda tambahkan, dan ikon aplikasi.",
   "exported": "Cadangan disimpan",
   "importSettings": "Pulihkan cadangan",
   "imported": "Cadangan dipulihkan",
@@ -607,5 +607,6 @@
   "occasionFasting": "Hari puasa",
   "occasionFastingHint": "Berbunyi pada hari dalam rencana puasa Anda, dan pada hari Anda menjawab ya di beranda. Tidak berbunyi jika Anda menjawab tidak.",
   "occasionNightHint": "Malam termasuk hari sesudahnya, jadi alarm untuk Isya atau sahur juga berbunyi pada malam sebelum hari pertama.",
-  "waitsForFast": "Menunggu hari puasa Anda berikutnya"
+  "waitsForFast": "Menunggu hari puasa Anda berikutnya",
+  "exportedWithout": "Cadangan tersimpan. Terlalu besar untuk disertakan: {names}"
 }

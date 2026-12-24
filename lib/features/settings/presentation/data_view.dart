@@ -7,7 +7,9 @@ import 'package:ascend/features/fasting/presentation/fasting_line.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
@@ -33,10 +35,29 @@ class DataSettingsView extends ConsumerWidget {
           title: Text(l10n.exportSettings),
           subtitle: Text(l10n.exportHint),
           onTap: () async {
-            final saved = await services.files.export(
-              services.backup.write(ref.read(settingsProvider)),
+            final settings = ref.read(settingsProvider);
+            final (:sounds, :tooLarge) = await services.files.readSounds(
+              settings.customSounds.keys,
             );
-            if (saved && context.mounted) _say(context, l10n.exported);
+            final icon = await services.device.appIcon();
+            final saved = await services.files.export(
+              services.backup.write(
+                settings,
+                sounds: sounds,
+                appIcon: icon?.name,
+              ),
+            );
+            if (!saved || !context.mounted) return;
+            _say(
+              context,
+              tooLarge.isEmpty
+                  ? l10n.exported
+                  : l10n.exportedWithout(
+                      tooLarge
+                          .map((id) => settings.customSounds[id])
+                          .join(' · '),
+                    ),
+            );
           },
         ),
         ListTile(
@@ -47,21 +68,32 @@ class DataSettingsView extends ConsumerWidget {
           onTap: () async {
             final text = await services.files.import();
             if (text == null || !context.mounted) return;
-            final parsed = services.backup.restore(text);
-            if (parsed == null) {
+            final restored = services.backup.restore(text);
+            if (restored == null) {
               _say(context, l10n.importFailed);
               return;
             }
+            final (:settings, :sounds, :appIcon) = restored;
+            final icons = ref.read(appIconProvider.notifier);
             _reload(ref);
-            // Audio files stay on the device they were added on.
-            ref.change(
-              (s) => parsed.copyWith(
-                onboarded: true,
-                place: parsed.place ?? s.place,
-                customSounds: s.customSounds,
-              ),
-            );
-            _say(context, l10n.imported);
+            final saved = await services.files.writeSounds(sounds);
+            await ref
+                .read(settingsProvider.notifier)
+                .change(
+                  (s) => settings.copyWith(
+                    onboarded: true,
+                    place: settings.place ?? s.place,
+                    customSounds: {
+                      ...s.customSounds,
+                      for (final id in saved) id: ?settings.customSounds[id],
+                    },
+                  ),
+                );
+            if (AppIcon.named(appIcon) case final icon?
+                when icon != await services.device.appIcon()) {
+              await icons.choose(icon);
+            }
+            if (context.mounted) _say(context, l10n.imported);
           },
         ),
         ListTile(

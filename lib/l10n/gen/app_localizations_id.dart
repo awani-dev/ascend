@@ -1118,7 +1118,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Menyimpan satu berkas berisi setelan, lokasi, alarm, penanda, kemajuan membaca, dan hitungan. Suara yang Anda tambahkan tidak disertakan.';
+      'Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, rencana puasa, penanda, kemajuan membaca, hitungan, suara yang Anda tambahkan, dan ikon aplikasi.';
 
   @override
   String get exported => 'Cadangan disimpan';
@@ -2082,4 +2082,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Menunggu hari puasa Anda berikutnya';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Cadangan tersimpan. Terlalu besar untuk disertakan: $names';
+  }
 }

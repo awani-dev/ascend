@@ -1119,7 +1119,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Ayar, konum, alarm, yer imi, okuma ilerlemesi ve sayıları tek dosyaya kaydeder. Eklediğiniz sesler dahil değildir.';
+      'Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, oruç planı, yer imleri, okuma ilerlemesi, sayılar, eklediğiniz sesler ve uygulama simgesi.';
 
   @override
   String get exported => 'Yedek kaydedildi';
@@ -2083,4 +2083,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Bir sonraki oruç gününüzü bekliyor';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Yedek kaydedildi. Eklenemeyecek kadar büyük: $names';
+  }
 }

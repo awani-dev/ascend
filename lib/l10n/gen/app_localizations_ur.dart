@@ -1117,7 +1117,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'ترتیبات، مقام، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی ایک فائل میں محفوظ کرتا ہے۔ آپ کی شامل کردہ آوازیں اس میں نہیں۔';
+      'آپ کا سب کچھ ایک فائل میں محفوظ کرتا ہے: ترتیبات، مقام، الارم، روزوں کا منصوبہ، نشانیاں، پڑھنے کی پیش رفت، گنتی، آپ کی شامل کردہ آوازیں اور ایپ کا آئیکن۔';
 
   @override
   String get exported => 'بیک اپ محفوظ ہو گیا';
@@ -2081,4 +2081,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get waitsForFast => 'آپ کے اگلے روزے کا انتظار';
+
+  @override
+  String exportedWithout(String names) {
+    return 'بیک اپ محفوظ ہو گیا۔ بہت بڑی ہونے کی وجہ سے شامل نہیں: $names';
+  }
 }

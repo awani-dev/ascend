@@ -328,7 +328,7 @@
   "nothingScheduled": "No hay nada programado.",
   "data": "Tus datos",
   "exportSettings": "Hacer copia de seguridad",
-  "exportHint": "Guarda un archivo con tus ajustes, ubicación, alarmas, marcadores, progreso de lectura y cuentas. No incluye los sonidos que añadiste.",
+  "exportHint": "Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, plan de ayuno, marcadores, progreso de lectura, cuentas, los sonidos que añadiste y el icono de la app.",
   "exported": "Copia guardada",
   "importSettings": "Restaurar una copia",
   "imported": "Copia restaurada",
@@ -607,5 +607,6 @@
   "occasionFasting": "Días de ayuno",
   "occasionFastingHint": "Suena los días de tu plan de ayuno y el día en que respondas que sí en el inicio. No suena si respondes que no.",
   "occasionNightHint": "La noche pertenece al día siguiente: una alarma para Isha o el suhur suena también la noche anterior al primer día.",
-  "waitsForFast": "Espera a tu próximo día de ayuno"
+  "waitsForFast": "Espera a tu próximo día de ayuno",
+  "exportedWithout": "Copia guardada. Demasiado grandes para incluirse: {names}"
 }

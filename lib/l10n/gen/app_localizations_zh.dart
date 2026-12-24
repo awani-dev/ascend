@@ -1081,7 +1081,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportSettings => '备份';
 
   @override
-  String get exportHint => '将设置、位置、闹钟、书签、阅读进度和计数保存为一个文件。不包含您添加的声音。';
+  String get exportHint =>
+      '将您的全部内容保存为一个文件：设置、位置、闹钟、封斋计划、书签、阅读进度、计数、您添加的声音和应用图标。';
 
   @override
   String get exported => '备份已保存';
@@ -2007,4 +2008,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get waitsForFast => '等待您的下一个封斋日';
+
+  @override
+  String exportedWithout(String names) {
+    return '备份已保存。因文件过大而未包含：$names';
+  }
 }

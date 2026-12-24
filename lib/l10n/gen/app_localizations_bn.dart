@@ -1110,7 +1110,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'সেটিংস, অবস্থান, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি ও গণনা একটি ফাইলে সেভ করে। আপনার যোগ করা শব্দ এতে নেই।';
+      'আপনার সবকিছু একটি ফাইলে সেভ করে: সেটিংস, অবস্থান, অ্যালার্ম, রোজার পরিকল্পনা, বুকমার্ক, পড়ার অগ্রগতি, গণনা, আপনার যোগ করা শব্দ ও অ্যাপের আইকন।';
 
   @override
   String get exported => 'ব্যাকআপ সেভ হয়েছে';
@@ -2071,4 +2071,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get waitsForFast => 'আপনার পরের রোজার দিনের অপেক্ষায়';
+
+  @override
+  String exportedWithout(String names) {
+    return 'ব্যাকআপ সেভ হয়েছে। খুব বড় বলে বাদ পড়েছে: $names';
+  }
 }

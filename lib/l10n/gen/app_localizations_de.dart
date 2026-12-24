@@ -1125,7 +1125,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Speichert eine Datei mit Einstellungen, Ort, Weckern, Lesezeichen, Lesefortschritt und Zählern. Eigene Töne sind nicht dabei.';
+      'Speichert alles in einer Datei: Einstellungen, Ort, Wecker, Fastenplan, Lesezeichen, Lesefortschritt, Zähler, eigene Töne und das App-Symbol.';
 
   @override
   String get exported => 'Sicherung gespeichert';
@@ -2099,4 +2099,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Wartet auf deinen nächsten Fastentag';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Sicherung gespeichert. Zu groß und nicht dabei: $names';
+  }
 }

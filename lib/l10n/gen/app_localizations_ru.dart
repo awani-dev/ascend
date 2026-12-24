@@ -1133,7 +1133,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Сохраняет в один файл настройки, место, будильники, закладки, прогресс чтения и счётчики. Добавленные вами звуки не входят.';
+      'Сохраняет всё ваше в один файл: настройки, место, будильники, план поста, закладки, прогресс чтения, счётчики, добавленные звуки и значок приложения.';
 
   @override
   String get exported => 'Копия сохранена';
@@ -2113,4 +2113,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Ждёт вашего следующего дня поста';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Копия сохранена. Слишком большие и не вошли: $names';
+  }
 }

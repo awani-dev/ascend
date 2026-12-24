@@ -328,7 +328,7 @@
   "nothingScheduled": "没有安排。",
   "data": "您的数据",
   "exportSettings": "备份",
-  "exportHint": "将设置、位置、闹钟、书签、阅读进度和计数保存为一个文件。不包含您添加的声音。",
+  "exportHint": "将您的全部内容保存为一个文件：设置、位置、闹钟、封斋计划、书签、阅读进度、计数、您添加的声音和应用图标。",
   "exported": "备份已保存",
   "importSettings": "恢复备份",
   "imported": "备份已恢复",
@@ -607,5 +607,6 @@
   "occasionFasting": "封斋日",
   "occasionFastingHint": "在封斋计划的日子，以及您在主页回答“是”的当天响铃。回答“否”则不响。",
   "occasionNightHint": "夜晚属于其后的那一天，因此宵礼或封斋饭的闹钟在第一天的前一晚也会响。",
-  "waitsForFast": "等待您的下一个封斋日"
+  "waitsForFast": "等待您的下一个封斋日",
+  "exportedWithout": "备份已保存。因文件过大而未包含：{names}"
 }

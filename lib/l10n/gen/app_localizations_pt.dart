@@ -1127,7 +1127,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Salva um arquivo com ajustes, localização, alarmes, marcadores, progresso de leitura e contagens. Sons adicionados não são incluídos.';
+      'Salva tudo o que é seu em um arquivo: ajustes, localização, alarmes, plano de jejum, marcadores, progresso de leitura, contagens, os sons adicionados e o ícone do app.';
 
   @override
   String get exported => 'Backup salvo';
@@ -2094,4 +2094,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Aguarda seu próximo dia de jejum';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Backup salvo. Grandes demais para incluir: $names';
+  }
 }

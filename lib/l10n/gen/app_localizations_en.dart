@@ -1121,7 +1121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Saves one file with your settings, location, alarms, bookmarks, reading progress and counts. Sounds you added are not included.';
+      'Saves everything of yours in one file: settings, location, alarms, fasting plan, bookmarks, reading progress, counts, the sounds you added and the app icon.';
 
   @override
   String get exported => 'Backup saved';
@@ -2089,4 +2089,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitsForFast => 'Waits for your next day of fasting';
+
+  @override
+  String exportedWithout(String names) {
+    return 'Backup saved. Too large to include: $names';
+  }
 }

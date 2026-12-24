@@ -328,7 +328,7 @@
   "nothingScheduled": "Nada agendado.",
   "data": "Seus dados",
   "exportSettings": "Fazer backup",
-  "exportHint": "Salva um arquivo com ajustes, localização, alarmes, marcadores, progresso de leitura e contagens. Sons adicionados não são incluídos.",
+  "exportHint": "Salva tudo o que é seu em um arquivo: ajustes, localização, alarmes, plano de jejum, marcadores, progresso de leitura, contagens, os sons adicionados e o ícone do app.",
   "exported": "Backup salvo",
   "importSettings": "Restaurar um backup",
   "imported": "Backup restaurado",
@@ -607,5 +607,6 @@
   "occasionFasting": "Dias de jejum",
   "occasionFastingHint": "Toca nos dias do seu plano de jejum e no dia em que você responder sim no início. Não toca se responder não.",
   "occasionNightHint": "A noite pertence ao dia seguinte: um alarme para o Isha ou o suhoor toca também na noite antes do primeiro dia.",
-  "waitsForFast": "Aguarda seu próximo dia de jejum"
+  "waitsForFast": "Aguarda seu próximo dia de jejum",
+  "exportedWithout": "Backup salvo. Grandes demais para incluir: {names}"
 }

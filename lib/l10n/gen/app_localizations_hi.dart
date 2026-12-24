@@ -1115,7 +1115,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'सेटिंग, जगह, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती एक फ़ाइल में सेव करता है। आपकी जोड़ी हुई आवाज़ें शामिल नहीं हैं।';
+      'आपका सब कुछ एक फ़ाइल में सेव करता है: सेटिंग, जगह, अलार्म, रोज़ों की योजना, बुकमार्क, पढ़ने की प्रगति, गिनती, आपकी जोड़ी आवाज़ें और ऐप आइकन।';
 
   @override
   String get exported => 'बैकअप सेव हुआ';
@@ -2080,4 +2080,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get waitsForFast => 'आपके अगले रोज़े का इंतज़ार';
+
+  @override
+  String exportedWithout(String names) {
+    return 'बैकअप सेव हुआ। बहुत बड़ी होने से शामिल नहीं: $names';
+  }
 }
