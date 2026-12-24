@@ -35,7 +35,7 @@ enum NativePulse { count, change, milestone, complete }
 enum NativeTriggerKind { reminder, alarm, snooze, refresh, silence }
 
 class NativeReminder {
-  NativeReminder({
+  new({
     required this.id,
     required this.atMs,
     required this.title,
@@ -66,7 +66,7 @@ class NativeReminder {
 }
 
 class NativeAlarm {
-  NativeAlarm({
+  new({
     required this.id,
     required this.atMs,
     required this.title,
@@ -97,7 +97,7 @@ class NativeAlarm {
 }
 
 class NativeTimelineEntry {
-  NativeTimelineEntry({
+  new({
     required this.prayerId,
     required this.name,
     required this.timeText,
@@ -116,14 +116,14 @@ class NativeTimelineEntry {
 }
 
 class NativeHijriLabel {
-  NativeHijriLabel({required this.fromMs, required this.text});
+  new({required this.fromMs, required this.text});
   int fromMs;
   String text;
 }
 
 /// Text shown by native UI, already localized by Dart.
 class NativeStrings {
-  NativeStrings({
+  new({
     required this.next,
     required this.snooze,
     required this.dismiss,
@@ -167,7 +167,7 @@ enum NativeWidgetTheme { system, dark, light, accent }
 
 /// The colours of a widget, as ARGB.
 class NativePalette {
-  NativePalette({
+  new({
     required this.background,
     required this.text,
     required this.accent,
@@ -182,7 +182,7 @@ class NativePalette {
 /// How the notifications and the home screen widgets look. Sizes are in
 /// sp, colours are ARGB. Android only.
 class NativeStyle {
-  NativeStyle({
+  new({
     required this.colorFromWallpaper,
     required this.usesWallpaper,
     required this.showCountdown,
@@ -261,20 +261,20 @@ class NativeStyle {
 
 /// A day of fasting, from Fajr to Maghrib.
 class NativeFast {
-  NativeFast({required this.startMs, required this.endMs});
+  new({required this.startMs, required this.endMs});
   int startMs;
   int endMs;
 }
 
 /// A stretch of time in which the phone does not disturb. Android only.
 class NativeSilence {
-  NativeSilence({required this.startMs, required this.endMs});
+  new({required this.startMs, required this.endMs});
   int startMs;
   int endMs;
 }
 
 class NativePlan {
-  NativePlan({
+  new({
     required this.reminders,
     required this.alarms,
     required this.timeline,
@@ -309,7 +309,7 @@ class NativePlan {
 }
 
 class NativeStatus {
-  NativeStatus({
+  new({
     required this.notificationsAllowed,
     required this.exactAlarmsAllowed,
     required this.fullScreenAllowed,
@@ -346,7 +346,7 @@ class NativeStatus {
 }
 
 class NativePending {
-  NativePending({required this.id, required this.atMs, required this.kind});
+  new({required this.id, required this.atMs, required this.kind});
   String id;
   int atMs;
   NativeTriggerKind kind;
@@ -355,7 +355,7 @@ class NativePending {
 enum NativeCalibration { unknown, poor, fair, good }
 
 class NativeHeading {
-  NativeHeading({
+  new({
     required this.degrees,
     required this.isTrueNorth,
     required this.calibration,
@@ -374,7 +374,7 @@ class NativeHeading {
 }
 
 class NativeMagneticField {
-  NativeMagneticField({
+  new({
     required this.declination,
     required this.strengthMicrotesla,
   });
