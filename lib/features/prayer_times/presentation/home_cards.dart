@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/ui.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -96,11 +98,13 @@ class DhikrButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final due = ref.watch(activeAthkarProvider)?.period;
+    final due = ref.watch(activeAthkarProvider);
+    final zone = ref.watch(scheduleProvider)?.place.zoneId;
     // The counter opens with the dhikr that was used last.
-    final last = ref.watch(tasbeehProvider.select((t) => t.value?.current));
+    final counts = ref.watch(tasbeehProvider).value;
+    final last = counts?.current;
     final buttons = [
-      if (due case final period?)
+      if (due case (:final period, :final end, day: _, start: _))
         (
           icon: DayMoment.ofPrayer(switch (period) {
             AthkarPeriod.morning => Prayer.sunrise,
@@ -110,12 +114,21 @@ class DhikrButtons extends ConsumerWidget {
             AthkarPeriod.morning => l10n.morningAthkar,
             AthkarPeriod.evening => l10n.eveningAthkar,
           },
+          detail: zone == null
+              ? null
+              : l10n.untilTime(ref.formatter(context).time(end, zone)),
+          fills: const <double>[],
           isDue: true,
           route: '/read-athkar/${period.categoryId}',
         ),
       (
         icon: const Icon(Icons.touch_app_outlined),
         label: l10n.tasbeeh,
+        detail: last == null ? null : tasbeehName(context, last),
+        // An empty line would only be a decoration.
+        fills: last == null || counts!.of(last) == 0
+            ? const <double>[]
+            : counts.fills(last),
         isDue: false,
         route: last == null ? '/tasbeeh' : '/tasbeeh/${last.id}',
       ),
@@ -129,6 +142,8 @@ class DhikrButtons extends ConsumerWidget {
         _DhikrButton(
           icon: button.icon,
           label: button.label,
+          detail: button.detail,
+          fills: button.fills,
           isDue: button.isDue,
           isTall: isWide,
           onTap: () => unawaited(context.push(button.route)),
@@ -146,10 +161,14 @@ class DhikrButtons extends ConsumerWidget {
   }
 }
 
-class _DhikrButton extends StatelessWidget {
+/// A card with a round key on it, which gives way under the finger as the
+/// counter itself does.
+class _DhikrButton extends StatefulWidget {
   const new({
     required this.icon,
     required this.label,
+    required this.detail,
+    required this.fills,
     required this.isDue,
     required this.isTall,
     required this.onTap,
@@ -157,25 +176,68 @@ class _DhikrButton extends StatelessWidget {
 
   final Widget icon;
   final String label;
+  final String? detail;
+
+  /// How far each phrase of the round is. Empty when nothing is under way.
+  final List<double> fills;
   final bool isDue;
 
-  /// The icon stands above the label, or else beside it.
+  /// The key stands above the words, or else beside them.
   final bool isTall;
   final VoidCallback onTap;
+
+  @override
+  State<_DhikrButton> createState() => _DhikrButtonState();
+}
+
+class _DhikrButtonState extends State<_DhikrButton> {
+  bool _isPressed = false;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final color = isDue ? colors.onPrimaryContainer : colors.onSurface;
-    final image = IconTheme.merge(
-      data: IconThemeData(size: 26, color: color),
-      child: icon,
+    final _DhikrButton(:label, :detail, :fills, :isDue, :isTall) = widget;
+    final key = AnimatedScale(
+      scale: _isPressed ? 0.88 : 1,
+      duration: Motion.of(context, Motion.short),
+      curve: Motion.curve,
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          color: isDue ? colors.primary : colors.primaryContainer,
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: IconTheme.merge(
+          data: IconThemeData(
+            size: 24,
+            color: isDue ? colors.onPrimary : colors.onPrimaryContainer,
+          ),
+          child: widget.icon,
+        ),
+      ),
     );
-    final text = Text(
-      label,
-      textAlign: isTall ? TextAlign.center : null,
-      style: theme.textTheme.labelLarge?.copyWith(color: color),
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: isDue ? colors.onPrimaryContainer : colors.onSurface,
+          ),
+        ),
+        if (detail != null)
+          Text(
+            detail,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: isDue
+                  ? colors.onPrimaryContainer
+                  : colors.onSurfaceVariant,
+            ),
+          ),
+      ],
     );
     return Semantics(
       button: true,
@@ -184,25 +246,40 @@ class _DhikrButton extends StatelessWidget {
         color: isDue ? colors.primaryContainer : null,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: widget.onTap,
+          onHighlightChanged: (on) => setState(() => _isPressed = on),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isTall ? 6 : 16,
-              vertical: 12,
+              horizontal: 16,
+              vertical: isTall ? 14 : 10,
             ),
-            child: isTall
-                ? Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 6,
-                    children: [image, text],
-                  )
-                : Row(
-                    spacing: 16,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (isTall) ...[
+                  key,
+                  const SizedBox(height: 10),
+                  words,
+                ] else
+                  Row(
+                    spacing: 14,
                     children: [
-                      image,
-                      Expanded(child: text),
+                      key,
+                      Expanded(child: words),
+                      Icon(
+                        Icons.chevron_right_outlined,
+                        color: isDue
+                            ? colors.onPrimaryContainer
+                            : colors.onSurfaceVariant,
+                      ),
                     ],
                   ),
+                if (fills.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  CountBar(fills),
+                ],
+              ],
+            ),
           ),
         ),
       ),

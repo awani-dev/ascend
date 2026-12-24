@@ -5,6 +5,7 @@ import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
+import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/domain/location.dart';
@@ -235,6 +236,27 @@ void main() {
     await settle(tester);
     expect(find.byType(BlockedWarning), findsOneWidget);
     expect(find.text(warning), findsNothing);
+    await stop(tester);
+  });
+
+  testWidgets('the counter button shows its dhikr and how far the round is', (
+    tester,
+  ) async {
+    await start(tester);
+    final card = find.ancestor(
+      of: find.text('Dhikr counter'),
+      matching: find.byType(InkWell),
+    );
+    Finder on(Finder what) => find.descendant(of: card, matching: what);
+    expect(on(find.text('After prayer')), findsOneWidget);
+    expect(find.byType(CountBar), findsNothing);
+    await tapOn(tester, find.text('Dhikr counter'));
+    await tester.tap(find.byKey(const ValueKey('tasbeeh-tap')));
+    await settle(tester);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(on(find.byType(CountBar)), findsOneWidget);
+    expect(on(find.textContaining('33')), findsNothing);
     await stop(tester);
   });
 
