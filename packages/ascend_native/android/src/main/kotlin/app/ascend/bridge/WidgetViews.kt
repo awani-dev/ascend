@@ -2,20 +2,13 @@ package app.ascend.bridge
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
-import android.content.res.Configuration
-import android.graphics.Paint
-import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
-import android.text.Layout
-import android.text.StaticLayout
-import android.text.TextPaint
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
-import kotlin.math.ceil
 
 /**
  * Draws the home screen widgets from the stored plan.
@@ -29,6 +22,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
     private val style = plan?.style
     private val now = plan?.let(::PlanNow)
     private val metrics = context.resources.displayMetrics
+    private val colors = WidgetColors(context, style)
     private val size = style?.widgetTextSize?.toFloat() ?: USUAL_SIZE
 
     /** For the widget picker, where a running countdown would be wrong. */
@@ -163,15 +157,15 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             val views = views(R.layout.ascend_widget_next)
             views.show(R.id.ascend_icon, hasIcon)
             views.setImageViewResource(R.id.ascend_icon, momentIcon(next.prayerId))
-            views.paint(R.id.ascend_icon, "setColorFilter", accent)
+            colors.paint(views, R.id.ascend_icon, "setColorFilter", colors.accent)
             val date = hijri.takeIf { hasDetails }.orEmpty()
             val city = place.takeIf { hasDetails }.orEmpty()
             val texts = listOf(
-                views.write(R.id.ascend_name, title, size, text, isBold = true),
-                views.write(R.id.ascend_time, next.timeText, size + 12, text),
+                views.write(R.id.ascend_name, title, size, colors.text, isBold = true),
+                views.write(R.id.ascend_time, next.timeText, size + 12, colors.text),
                 views.countDown(R.id.ascend_countdown, next.atMs, size + 1),
-                views.write(R.id.ascend_hijri, date, small, muted),
-                views.write(R.id.ascend_place, city, small, muted),
+                views.write(R.id.ascend_hijri, date, small, colors.muted),
+                views.write(R.id.ascend_place, city, small, colors.muted),
             )
             val gaps = (if (hasIcon) 34 else 0) +
                 (if (date.isEmpty()) 0 else 6) + (if (city.isEmpty()) 0 else 2)
@@ -187,7 +181,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                     R.id.ascend_name,
                     "$title \u00B7 ${next.timeText}",
                     size,
-                    text,
+                    colors.text,
                     isBold = true,
                 ),
                 views.countDown(R.id.ascend_countdown, next.atMs, size + 4),
@@ -208,10 +202,10 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 R.id.ascend_name,
                 "$title \u00B7 ${next.timeText}",
                 size + 1,
-                text,
+                colors.text,
                 isBold = true,
             )
-            val below = views.write(R.id.ascend_details, details, small, muted)
+            val below = views.write(R.id.ascend_details, details, small, colors.muted)
             val countdown = views.countDown(R.id.ascend_countdown, next.atMs, size + 6)
             val head = Part(
                 views,
@@ -251,22 +245,22 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                     R.id.ascend_cell_name,
                     entry.name,
                     lettering,
-                    if (isNext) accent else if (isList) text else muted,
+                    if (isNext) colors.accent else if (isList) colors.text else colors.muted,
                 )
                 val time = cell.write(
                     R.id.ascend_cell_time,
                     entry.timeText,
                     if (isPlain) size - 3 else if (isList) size else size - 2,
-                    if (isNext) accent else text,
+                    if (isNext) colors.accent else colors.text,
                 )
                 if (!isPlain) {
                     cell.show(R.id.ascend_cell_icon, day != Day.NAMES)
                     cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
-                    cell.paint(R.id.ascend_cell_icon, "setColorFilter", if (isNext) accent else muted)
+                    colors.paint(cell, R.id.ascend_cell_icon, "setColorFilter", if (isNext) colors.accent else colors.muted)
                 }
                 if (isNext) {
                     cell.show(R.id.ascend_highlight, true)
-                    cell.paint(R.id.ascend_highlight, "setColorFilter", accent)
+                    colors.paint(cell, R.id.ascend_highlight, "setColorFilter", colors.accent)
                     cell.setInt(R.id.ascend_highlight, "setImageAlpha", HIGHLIGHT_ALPHA)
                     cell.setContentDescription(
                         R.id.ascend_cell,
@@ -294,12 +288,12 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
 
         private fun iftarLine(iftar: NativeTimelineEntry): Part {
             val views = views(R.layout.ascend_widget_iftar)
-            views.paint(R.id.ascend_icon, "setColorFilter", accent)
+            colors.paint(views, R.id.ascend_icon, "setColorFilter", colors.accent)
             val name = views.write(
                 R.id.ascend_name,
                 "${plan.strings.iftar} \u00B7 ${iftar.timeText}",
                 size,
-                text,
+                colors.text,
             )
             val countdown = views.countDown(R.id.ascend_countdown, iftar.atMs, size, isKept = true)
             return Part(
@@ -322,10 +316,10 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         return listOf(true, false).map { hasIcon ->
             val views = views(R.layout.ascend_widget_message)
             views.show(R.id.ascend_icon, hasIcon)
-            views.paint(R.id.ascend_icon, "setColorFilter", accent)
+            colors.paint(views, R.id.ascend_icon, "setColorFilter", colors.accent)
             val texts = listOf(
-                views.write(R.id.ascend_name, title, 16f, text, isBold = true, within = MESSAGE_WIDTH),
-                views.write(R.id.ascend_details, hint, 13f, muted, within = MESSAGE_WIDTH),
+                views.write(R.id.ascend_name, title, 16f, colors.text, isBold = true, within = MESSAGE_WIDTH),
+                views.write(R.id.ascend_details, hint, 13f, colors.muted, within = MESSAGE_WIDTH),
             )
             frame(
                 Part(
@@ -340,7 +334,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
     /** For the smallest sizes, where nothing else fits. */
     private fun line(value: String): Choice {
         val views = views(R.layout.ascend_widget_line)
-        views.write(R.id.ascend_name, value, size, text, isBold = true)
+        views.write(R.id.ascend_name, value, size, colors.text, isBold = true)
         return frame(Part(views, 40f, 16f), isTight = true)
     }
 
@@ -353,7 +347,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             "setLayoutDirection",
             if (plan?.rightToLeft == true) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
         )
-        views.paint(R.id.ascend_background, "setColorFilter", background)
+        colors.paint(views, R.id.ascend_background, "setColorFilter", colors.background)
         views.setInt(
             R.id.ascend_background,
             "setImageAlpha",
@@ -401,8 +395,8 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         if (value.isEmpty()) return SizeF(0f, 0f)
         setTextViewText(view, value)
         setTextViewTextSize(view, TypedValue.COMPLEX_UNIT_SP, sp)
-        paint(view, "setTextColor", ink)
-        return measure(value, sp, isBold, within)
+        colors.paint(this, view, "setTextColor", ink)
+        return spaceOf(value, sp, isBold, within, metrics)
     }
 
     /** The time left until [atMs]. [isKept] shows it even when countdowns are off. */
@@ -422,7 +416,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             left >= 3_600 -> "0:00:00"
             else -> "00:00"
         }
-        val space = write(view, longest, sp, accent, isBold = true)
+        val space = write(view, longest, sp, colors.accent, isBold = true)
         if (isPreview) {
             val (hours, minutes) = left / 3600 to left / 60 % 60
             setTextViewText(view, "%d:%02d:%02d".format(hours, minutes, left % 60))
@@ -431,100 +425,6 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             setChronometer(view, SystemClock.elapsedRealtime() + left * 1000, null, true)
         }
         return space
-    }
-
-    /** The space [value] takes in dp, on one line or wrapped [within] a width. */
-    private fun measure(value: String, sp: Float, isBold: Boolean, within: Float?): SizeF {
-        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
-        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)
-        paint.typeface = if (isBold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        paint.fontFeatureSettings = "tnum"
-        val natural = ceil(Layout.getDesiredWidth(value, paint)).toInt() + 1
-        val width = within?.let { (it * metrics.density).toInt() } ?: natural
-        val layout = StaticLayout.Builder.obtain(value, 0, value.length, paint, width)
-            .setIncludePad(false)
-            .apply {
-                // Scripts such as Urdu's need higher lines, as in a TextView.
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    setUseLineSpacingFromFallbacks(true)
-                }
-            }
-            .build()
-        return SizeF(width / metrics.density, layout.height / metrics.density)
-    }
-
-    /** A colour in light and in dark mode. */
-    private class Ink(val light: Int, val dark: Int)
-
-    private fun ink(
-        light: Int?,
-        dark: Int?,
-        part: (NativePalette) -> Long,
-    ): Ink {
-        val inLight = style?.widgetInLight?.let(part)?.toInt()
-        val inDark = style?.widgetInDark?.let(part)?.toInt()
-        val hasWallpaper = style?.usesWallpaper == true &&
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        fun wall(color: Int?) = color?.takeIf { hasWallpaper }?.let(context::getColor)
-        return Ink(
-            wall(light) ?: inLight ?: part(DEFAULT).toInt(),
-            wall(dark) ?: inDark ?: part(DEFAULT).toInt(),
-        )
-    }
-
-    /** Which of the phone's own colours each theme takes, light and dark. */
-    private val background = when (style?.widgetTheme) {
-        NativeWidgetTheme.SYSTEM -> ink(
-            android.R.color.system_neutral1_50,
-            android.R.color.system_neutral1_900,
-        ) { it.background }
-        NativeWidgetTheme.ACCENT -> ink(
-            android.R.color.system_accent1_700,
-            android.R.color.system_accent1_700,
-        ) { it.background }
-        else -> ink(null, null) { it.background }
-    }
-    private val text = ink(null, null) { it.text }
-    private val accent = when (style?.widgetTheme) {
-        NativeWidgetTheme.SYSTEM -> ink(
-            android.R.color.system_accent1_600,
-            android.R.color.system_accent1_200,
-        ) { it.accent }
-        NativeWidgetTheme.LIGHT -> ink(
-            android.R.color.system_accent1_600,
-            android.R.color.system_accent1_600,
-        ) { it.accent }
-        NativeWidgetTheme.ACCENT -> ink(
-            android.R.color.system_accent1_100,
-            android.R.color.system_accent1_100,
-        ) { it.accent }
-        else -> ink(
-            android.R.color.system_accent1_200,
-            android.R.color.system_accent1_200,
-        ) { it.accent }
-    }
-    private val muted = when (style?.widgetTheme) {
-        NativeWidgetTheme.SYSTEM -> ink(
-            android.R.color.system_neutral2_700,
-            android.R.color.system_neutral2_200,
-        ) { it.muted }
-        NativeWidgetTheme.ACCENT -> ink(
-            android.R.color.system_accent1_100,
-            android.R.color.system_accent1_100,
-        ) { it.muted }
-        else -> ink(null, null) { it.muted }
-    }
-
-    private val isNight = context.resources.configuration.uiMode and
-        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-
-    private fun RemoteViews.paint(view: Int, method: String, ink: Ink) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Follows the phone when its theme changes later.
-            setColorInt(view, method, ink.light, ink.dark)
-        } else {
-            setInt(view, method, if (isNight) ink.dark else ink.light)
-        }
     }
 
     private fun <T> Iterable<T>.sumOf(part: (T) -> Float): Float =
@@ -542,13 +442,5 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
 
         /** Android accepts no more in one RemoteViews. */
         const val MOST_CHOICES = 16
-
-        /** Before the app has sent its own colours. */
-        val DEFAULT = NativePalette(
-            background = 0xFF0B0F0E,
-            text = 0xFFFFFFFF,
-            accent = 0xFF9FD8C8,
-            muted = 0xFFB8C4BF,
-        )
     }
 }
