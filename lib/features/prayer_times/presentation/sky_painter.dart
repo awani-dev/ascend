@@ -14,6 +14,9 @@ typedef SkySpan = ({
 
   /// Prayers from [start] to [end]. By night they are named.
   List<({DateTime at, String name})> marks,
+
+  /// When voluntary prayers are forbidden, by day.
+  List<({DateTime start, DateTime end})> forbidden,
 });
 
 /// The way of the sun: over the land by day, and under it by night. The lowest
@@ -241,6 +244,19 @@ class SkyPainter extends CustomPainter {
       scrolled,
     );
     if (isNight) drawWay();
+    if (span != null) {
+      _drawForbidden(
+        canvas,
+        path,
+        body,
+        now,
+        [for (final mark in span.marks) fraction(mark.at)],
+        [
+          for (final time in span.forbidden)
+            (from: fraction(time.start), to: fraction(time.end)),
+        ],
+      );
+    }
     canvas.restore();
   }
 
@@ -249,6 +265,9 @@ class SkyPainter extends CustomPainter {
 
   /// The land where it is cut open.
   static const _ground = Color(0xFF0B0F1F);
+
+  /// The times when prayer is forbidden, here and in their list.
+  static const forbiddenBand = Color(0xFFD32F2F);
 
   static const _gapRadius = 26.0;
 
@@ -309,6 +328,64 @@ class SkyPainter extends CustomPainter {
           Paint()..color = hasPassed ? light : Colors.white,
         );
     }
+  }
+
+  /// Bands where prayer is forbidden, in front of the land that hides the ends
+  /// of the way. While the sun covers one, a ring around the sun stands for it.
+  void _drawForbidden(
+    Canvas canvas,
+    SkyPath path,
+    Offset body,
+    double now,
+    List<double> marks,
+    List<({double from, double to})> times,
+  ) {
+    if (times.isEmpty) return;
+    // The outline keeps it clear on every sky, in any colour vision.
+    void draw(Path line, {double scale = 1}) {
+      for (final (color, width) in [
+        (Colors.white, 9.0),
+        (forbiddenBand, 5.5),
+      ]) {
+        canvas.drawPath(
+          line,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = width * scale
+            ..color = color,
+        );
+      }
+    }
+
+    if (times.any((time) => time.from <= now && now < time.to)) {
+      draw(
+        Path()..addOval(Rect.fromCircle(center: body, radius: 24)),
+        scale: 0.7,
+      );
+    }
+    final length = math.pi * (path.radiusX + path.radiusY) / 2;
+    // The shortest band that is still easy to see, about twenty minutes, and
+    // the room of a prayer's dot.
+    final shortest = 14 / length;
+    final dot = 11 / length;
+    canvas
+      ..save()
+      ..clipPath(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRect(Offset.zero & path.size)
+          ..addOval(Rect.fromCircle(center: body, radius: 21)),
+      );
+    for (var (:from, :to) in times) {
+      if (from <= now && now < to) continue;
+      if (marks.any((mark) => (mark - to).abs() < dot)) to -= dot;
+      if (to - from < shortest) {
+        from == 0 ? to = shortest : from = to - shortest;
+      }
+      draw(path.between(from, to));
+    }
+    canvas.restore();
   }
 
   /// White-hot in the middle. Near the horizon it grows, reddens and flattens,

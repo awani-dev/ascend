@@ -23,6 +23,10 @@ enum ForbiddenTime {
 
 typedef ForbiddenWindow = ({ForbiddenTime time, DateTime start, DateTime end});
 
+extension ForbiddenWindowAt on ForbiddenWindow {
+  bool contains(DateTime at) => !at.isBefore(start) && at.isBefore(end);
+}
+
 /// All computed instants (UTC) for one civil day at one place.
 final class PrayerDay {
   const new({

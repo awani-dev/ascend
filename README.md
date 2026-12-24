@@ -164,7 +164,7 @@ On both platforms:
 - [ ] Close the app from recents and restart the phone. Without opening the app, reminders and alarms still arrive on time.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
-- [ ] Answer yes on the fasting pill. It counts down to Maghrib, then shows the fast as completed. It asks again the next day.
+- [ ] Turn on **Ask on the home screen** in the fasting settings and answer yes on home. It counts down to Maghrib, then shows the fast as completed. It asks again the next day.
 - [ ] Turn on the system's reduced motion setting. Screens change without animation.
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
@@ -199,8 +199,9 @@ On both platforms:
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
 - [ ] On home, scroll to the times. Each has its bell, the arrows show other days, and after Isha it shows tomorrow.
-- [ ] On home, tap Morning athkar, Evening athkar and Dhikr counter. Each opens its own page. Answer the question about the fast: the answer moves beside the Hijri date.
-- [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
+- [ ] On home, tap Dhikr counter, and the athkar beside it. The athkar appear and leave at the times chosen in their settings.
+- [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. On the arc, a red ring surrounds the sun meanwhile.
+- [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] At night, drag the sun along its path under the horizon. The names stay easy to read, and letting go returns to now.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.

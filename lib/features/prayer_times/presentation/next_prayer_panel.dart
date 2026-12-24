@@ -42,6 +42,15 @@ class NextPrayerPanel extends ConsumerWidget {
     final shown = preview == null
         ? next
         : const GetNextPrayer()(schedule, preview).valueOrNull?.current ?? next;
+    // Says what a band on the way of the sun means, while the sun is on it.
+    final forbidden = preview == null
+        ? null
+        : schedule
+              .day(schedule.dateAt(preview))
+              .valueOrNull
+              ?.forbidden
+              .where((time) => time.contains(preview))
+              .firstOrNull;
     final figure = Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -60,7 +69,9 @@ class NextPrayerPanel extends ConsumerWidget {
             ),
             // Says what the first number counts.
             Text(
-              preview != null
+              forbidden != null
+                  ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
+                  : preview != null
                   ? ''
                   : remaining.inHours > 0
                   ? l10n.hoursLeft
@@ -190,6 +201,9 @@ SkySpan? _span(
       end: sunset,
       isDay: true,
       marks: [mark(day, Prayer.dhuhr), mark(day, Prayer.asr)],
+      forbidden: [
+        for (final time in day.forbidden) (start: time.start, end: time.end),
+      ],
     );
   }
   final beforeDawn = now.isBefore(sunrise);
@@ -208,5 +222,7 @@ SkySpan? _span(
       mark(morning, Prayer.fajr),
       mark(morning, Prayer.sunrise),
     ],
+    // They all fall into the day.
+    forbidden: const [],
   );
 }

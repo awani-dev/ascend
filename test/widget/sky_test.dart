@@ -148,6 +148,7 @@ void main() {
                   : after[Prayer.sunrise],
               isDay: isDay,
               marks: const [],
+              forbidden: const [],
             ),
             at: at,
             scrolled: 0,
@@ -236,7 +237,13 @@ void main() {
           frame: () => (
             sky: Sky.at(schedule, at),
             seconds: 0,
-            span: (start: start, end: end, isDay: false, marks: const []),
+            span: (
+              start: start,
+              end: end,
+              isDay: false,
+              marks: const [],
+              forbidden: const [],
+            ),
             at: at,
             scrolled: 0,
           ),
@@ -380,6 +387,27 @@ void main() {
       expect((await _moon(0.1, isSouthern: true)).right, isFalse);
       expect((await _moon(0.99)).lit, lessThan(0.05));
     });
+  });
+
+  testWidgets('the sun on a forbidden time says until when', (tester) async {
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 14, 20),
+      calculator: const AdhanDartCalculator(),
+    );
+    await tester.pumpWidget(app.wrap(const AscendApp()));
+    for (var i = 0; i < 24; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    final box = tester.getRect(find.byType(SkyStage));
+    final gesture = await tester.startGesture(box.center);
+    await gesture.moveBy(const Offset(30, 0));
+    // Sunset, at the right end of the way.
+    await gesture.moveTo(Offset(box.right - 40.1, box.center.dy));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('No voluntary prayers until 18:50'), findsOneWidget);
+    await gesture.up();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   for (final language in [AppLanguage.english, AppLanguage.arabic]) {
