@@ -230,9 +230,14 @@ void main() {
       NotificationSettings notifications, {
       PlanLimits limits = PlatformPlanLimits.ios,
       AthkarSettings athkar = const AthkarSettings(),
+      Map<String, String> customSounds = const {},
     }) => planner.plan(
       schedule: fixed,
-      settings: AppSettings(notifications: notifications, athkar: athkar),
+      settings: AppSettings(
+        notifications: notifications,
+        athkar: athkar,
+        customSounds: customSounds,
+      ),
       now: now,
       limits: limits,
       fastingDays: FastingDays(
@@ -422,6 +427,39 @@ void main() {
       expect(
         silenced.where((r) => r.id.endsWith('|at')).map((r) => r.delivery),
         everyElement(ReminderDelivery.silent),
+      );
+    });
+
+    test('a recording of the adhan plays at prayer time only', () {
+      List<PlannedReminder> withSound(ReminderDelivery delivery, String id) =>
+          plan(
+            NotificationSettings(
+              defaults: ReminderRule(
+                after: const {5},
+                delivery: delivery,
+                soundId: id,
+              ),
+            ),
+            athkar: const AthkarSettings(morningReminder: Minutes(20)),
+            customSounds: const {'mine.mp3': 'Adhan'},
+          );
+      final adhan = withSound(ReminderDelivery.adhan, 'mine.mp3');
+      expect(adhan.any((r) => r.id.endsWith('|morning')), isTrue);
+      for (final reminder in adhan) {
+        expect(
+          reminder.soundId,
+          reminder.id.endsWith('|at') ? 'mine.mp3' : 'chime',
+          reason: reminder.id,
+        );
+      }
+      // As a plain sound it is what the user picked for all of them.
+      expect(
+        withSound(ReminderDelivery.standard, 'mine.mp3').map((r) => r.soundId),
+        everyElement('mine.mp3'),
+      );
+      expect(
+        withSound(ReminderDelivery.adhan, 'dawn').map((r) => r.soundId),
+        everyElement('dawn'),
       );
     });
 

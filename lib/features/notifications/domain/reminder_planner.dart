@@ -74,7 +74,9 @@ final class ReminderPlanner {
               vibration: bell == BellMode.vibrate
                   ? rule.vibration.orNormal
                   : rule.vibration,
-              soundId: rule.soundId,
+              soundId: trigger is AtPrayer
+                  ? rule.soundId
+                  : _withoutRecording(rule, settings),
             ),
           );
         }
@@ -154,7 +156,7 @@ final class ReminderPlanner {
           settings.notifications,
         ),
         vibration: alert.vibration,
-        soundId: alert.soundId,
+        soundId: _withoutRecording(alert, settings),
       );
     }
   }
@@ -207,6 +209,14 @@ final class ReminderPlanner {
   /// The full adhan belongs to the prayer time itself, not to its reminders.
   ReminderDelivery _withoutAdhan(ReminderDelivery delivery) =>
       delivery == ReminderDelivery.adhan ? ReminderDelivery.standard : delivery;
+
+  /// Nor does the user's recording of it. Minutes before the prayer it would
+  /// sound as if the time had come.
+  String _withoutRecording(ReminderRule rule, AppSettings settings) =>
+      rule.delivery == ReminderDelivery.adhan &&
+          settings.customSounds.containsKey(rule.soundId)
+      ? const ReminderRule().soundId
+      : rule.soundId;
 
   ReminderDelivery _delivery(
     ReminderDelivery wanted,
