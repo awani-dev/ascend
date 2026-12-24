@@ -385,6 +385,7 @@ check. Commits stay small and nothing is merged without your word.
    *Done on 24 December 2026, see `WORDING.md`, item 117 in `PLAN.md` and
    `TRANSLATIONS.md`.*
 7. **Suggestions.** `SUGGESTIONS.md` with ideas only.
+   *Written on 24 December 2026. Nothing in it has been built.*
 
 ## 7. Decisions I need from you
 
