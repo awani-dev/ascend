@@ -11,7 +11,7 @@ Feature-first Clean Architecture. Inside each feature, `presentation → domain 
 - `lib/platform`: Dart wrappers that hide the native bridge behind domain interfaces.
 - `packages/ascend_native`: our Kotlin and Swift, exposed through one Pigeon definition.
 
-Everything that can change a schedule (app open, settings, location, boot, clock change, periodic background work) ends in one use case, `RescheduleEverything`. It builds a complete `SchedulePlan` and hands it to the native side, which replaces whatever was registered. There are no partial updates to get out of step.
+Everything that can change a schedule (app open, settings, location, boot, clock change, periodic background work) ends in one use case, `Replanner`. It builds a complete `SchedulePlan` and hands it to the native side, which replaces whatever was registered. There are no partial updates to get out of step.
 
 ### How things fire
 

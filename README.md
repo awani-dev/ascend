@@ -49,8 +49,7 @@ Regenerating files:
    presentation ──▶ domain ◀── data
    (Riverpod, UI)   (pure Dart)  (SQLite, adhan_dart, hijri_core)
                        ▲
-                       │ implements ReminderScheduler, AlarmScheduler,
-                       │ PersistentNotificationController
+                       │ implements PlanScheduler, DevicePlatform
                   lib/platform
                        │ Pigeon
             packages/ascend_native
@@ -59,8 +58,8 @@ Regenerating files:
 
  app opened ─┐
  settings ───┤
- location ───┼─▶ RescheduleEverything ─▶ SchedulePlan ─▶ native side replaces
- boot, clock ┤                                           everything it had
+ location ───┼─▶ Replanner ─▶ SchedulePlan ─▶ native side replaces
+ boot, clock ┤                                everything it had
  background ─┘
 ```
 
