@@ -33,6 +33,7 @@ void main() {
       ..addAll([
         for (final period in AthkarPeriod.values)
           Uri.parse('ascend://open/athkar/${period.categoryId}'),
+        Uri.parse('ascend://open/zad/hifz'),
       ]);
 
     expect(links, hasLength(greaterThan(4)));

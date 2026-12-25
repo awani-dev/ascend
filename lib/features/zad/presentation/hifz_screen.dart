@@ -13,6 +13,7 @@ import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_settings.dart';
 import 'package:ascend/features/zad/presentation/hifz_surah_sheet.dart';
 import 'package:ascend/features/zad/presentation/narration.dart';
+import 'package:ascend/features/zad/presentation/pause_tile.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -145,7 +146,11 @@ class _Today extends ConsumerWidget {
         onRetry: () => ref.invalidate(letterCountsProvider),
       );
     }
-    final HifzDay(:today, :tomorrow, :answered) = loaded.requireValue;
+    if (ref.watch(pauseProvider) != null) return const PausedCard();
+    final HifzDay(:day, :today, :tomorrow, :answered) = loaded.requireValue;
+    final isBack =
+        answered == 0 &&
+        (ref.watch(zadDaysProvider).value?.isBack(day) ?? false);
     final quiet = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -168,6 +173,17 @@ class _Today extends ConsumerWidget {
                     ),
                 ]
               : [
+                  if (isBack) ...[
+                    Text(
+                      format.digits(
+                        l10n.welcomeBack(
+                          today.review.length + today.learn.length,
+                        ),
+                      ),
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   for (final task in [
                     if (today.review.isNotEmpty)
                       l10n.reviewVerses(today.review.length),
@@ -178,12 +194,7 @@ class _Today extends ConsumerWidget {
                       format.digits(task),
                       style: theme.textTheme.titleMedium,
                     ),
-                  Text(
-                    format.digits(
-                      l10n.aboutMinutes((today.time.inSeconds / 60).ceil()),
-                    ),
-                    style: quiet,
-                  ),
+                  Text(format.aboutMinutes(today.time), style: quiet),
                   const SizedBox(height: 8),
                   FilledButton(
                     style: FilledButton.styleFrom(

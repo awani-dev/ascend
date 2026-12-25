@@ -2858,4 +2858,89 @@ class AppLocalizationsAr extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah، $state، $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return 'مراجعة $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return 'حفظ $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'بعد $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'في الوقت الذي يناسبك';
+
+  @override
+  String get showOnHome => 'الإظهار في الشاشة الرئيسية';
+
+  @override
+  String get showOnHomeHint => 'يختفي السطر حين يتمّ ورد اليوم.';
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get pauseHint => 'تنتظر المراجعة ولا يصل تذكير، وتبقى أيامك.';
+
+  @override
+  String get pauseOpen => 'حتى أتابع بنفسي';
+
+  @override
+  String get pauseUntilDate => 'حتى تاريخ';
+
+  @override
+  String get paused => 'متوقف مؤقتًا. وتبقى أيامك كما هي.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مرحبًا بعودتك. نبدأ اليوم بـ$count آية.',
+      many: 'مرحبًا بعودتك. نبدأ اليوم بـ$count آية.',
+      few: 'مرحبًا بعودتك. نبدأ اليوم بـ$count آيات.',
+      two: 'مرحبًا بعودتك. نبدأ اليوم بآيتين.',
+      one: 'مرحبًا بعودتك. نبدأ اليوم بآية واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'إذا مرض العبد أو سافر، كُتب له مثل ما كان يعمل مقيمًا صحيحًا.';
+
+  @override
+  String get hadithAwaySource => 'البخاري، برقم 2996';
+
+  @override
+  String get remindMe => 'ذكّرني';
+
+  @override
+  String get remindAfterPrayer => 'بعد صلاة';
+
+  @override
+  String get remindAtTime => 'في وقت محدد';
+
+  @override
+  String get remindOnce => 'مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك.';
+
+  @override
+  String get remindQuiet => 'هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير.';
+
+  @override
+  String dueForReview(String place) {
+    return 'حان موعد مراجعة $place';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place جاهزة للحفظ';
+  }
 }

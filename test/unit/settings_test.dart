@@ -134,6 +134,8 @@ final _custom = AppSettings(
     withDhikr: true,
     minutes: 25,
     longestGap: 60,
+    isOnHome: false,
+    reminder: ClockAnchor(MinuteOfDay(1230)),
   ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   fasting: FastingSettings(

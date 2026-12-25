@@ -2809,4 +2809,89 @@ class AppLocalizationsPt extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return 'Revisar $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return 'Aprender $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'Depois de $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'Quando for melhor para você';
+
+  @override
+  String get showOnHome => 'Mostrar no início';
+
+  @override
+  String get showOnHomeHint => 'A linha some quando o dia está feito.';
+
+  @override
+  String get pause => 'Pausa';
+
+  @override
+  String get pauseHint =>
+      'As revisões esperam e nenhum lembrete chega. Seus dias ficam.';
+
+  @override
+  String get pauseOpen => 'Até eu continuar';
+
+  @override
+  String get pauseUntilDate => 'Até uma data';
+
+  @override
+  String get paused => 'Em pausa. Seus dias ficam como estão.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Que bom ter você de volta. Hoje começa com $count versículos.',
+      one: 'Que bom ter você de volta. Hoje começa com 1 versículo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'Quando o servo adoece ou viaja, é registrado para ele o que costumava fazer em casa e com saúde.';
+
+  @override
+  String get hadithAwaySource => 'al-Bukhari 2996';
+
+  @override
+  String get remindMe => 'Lembrar-me';
+
+  @override
+  String get remindAfterPrayer => 'Depois de uma oração';
+
+  @override
+  String get remindAtTime => 'A uma hora fixa';
+
+  @override
+  String get remindOnce =>
+      'No máximo uma vez por dia, e não quando você já terminou.';
+
+  @override
+  String get remindQuiet =>
+      'Isso cai nas suas horas de silêncio, então nenhum lembrete chega.';
+
+  @override
+  String dueForReview(String place) {
+    return 'Está na hora de revisar $place';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place está pronto para aprender';
+  }
 }

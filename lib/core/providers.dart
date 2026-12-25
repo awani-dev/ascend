@@ -71,6 +71,7 @@ final class PlanFailedNotifier extends Notifier<bool> {
 /// Runs [Replanner], merging bursts of requests into one.
 final class ReplanController extends Notifier<ReplanReport?> {
   static const _debounce = Duration(milliseconds: 400);
+  static const _later = Duration(seconds: 30);
 
   /// Long enough for the background isolate to let go of the database.
   static const _retryAfter = Duration(seconds: 2);
@@ -85,6 +86,13 @@ final class ReplanController extends Notifier<ReplanReport?> {
   void request() {
     _timer?.cancel();
     _timer = Timer(_debounce, () => unawaited(runNow()));
+  }
+
+  /// For changes that come one after the other for minutes, such as answers
+  /// while reviewing. A request that is waiting already goes first.
+  void requestLater() {
+    if (_timer?.isActive ?? false) return;
+    _timer = Timer(_later, () => unawaited(runNow()));
   }
 
   /// Null when it failed, also at the second attempt.

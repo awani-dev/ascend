@@ -2853,4 +2853,90 @@ class AppLocalizationsRu extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return 'Повторить: $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return 'Выучить: $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'После: $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'Когда вам удобно';
+
+  @override
+  String get showOnHome => 'Показывать на главной';
+
+  @override
+  String get showOnHomeHint => 'Строка исчезает, когда на сегодня всё сделано.';
+
+  @override
+  String get pause => 'Пауза';
+
+  @override
+  String get pauseHint =>
+      'Повторения ждут, напоминания не приходят. Ваши дни сохраняются.';
+
+  @override
+  String get pauseOpen => 'Пока не продолжу сам(а)';
+
+  @override
+  String get pauseUntilDate => 'До даты';
+
+  @override
+  String get paused => 'На паузе. Ваши дни остаются как есть.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'С возвращением. Сегодня начинаем с $count аята.',
+      many: 'С возвращением. Сегодня начинаем с $count аятов.',
+      few: 'С возвращением. Сегодня начинаем с $count аятов.',
+      one: 'С возвращением. Сегодня начинаем с $count аята.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'Когда раб болеет или находится в пути, ему записывается то, что он делал дома и будучи здоровым.';
+
+  @override
+  String get hadithAwaySource => 'аль-Бухари 2996';
+
+  @override
+  String get remindMe => 'Напоминать мне';
+
+  @override
+  String get remindAfterPrayer => 'После намаза';
+
+  @override
+  String get remindAtTime => 'В заданное время';
+
+  @override
+  String get remindOnce => 'Не чаще раза в день и не тогда, когда всё сделано.';
+
+  @override
+  String get remindQuiet =>
+      'Это время попадает в тихие часы, поэтому напоминание не придёт.';
+
+  @override
+  String dueForReview(String place) {
+    return 'Пора повторить: $place';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return 'Можно учить: $place';
+  }
 }

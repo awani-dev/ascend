@@ -147,3 +147,39 @@ final class ReviewPlan {
   /// About how many new verses there are in a day: three for ten minutes.
   static int newAyahs(int minutes) => max(1, (minutes * 3 / 10).round());
 }
+
+/// Makes the plan of any day, always by the same rules.
+final class DayPlanner {
+  /// [answers] are the last ones, which tell the pace of the user.
+  new({
+    required this._hifz,
+    required this._letters,
+    required List<HifzAnswer> answers,
+    required this._minutes,
+    required this._ladder,
+  }) {
+    _pace = Pace.of(answers, _lettersOf);
+  }
+
+  /// A verse has about this many letters.
+  static const _usualLetters = 52;
+
+  final Hifz _hifz;
+  final Map<AyahRef, int> _letters;
+  final int _minutes;
+  final ReviewLadder _ladder;
+  late final Pace _pace;
+
+  int _lettersOf(AyahRef at) => _letters[at] ?? _usualLetters;
+
+  /// What is left on [day] after [done].
+  ReviewPlan plan(CivilDate day, List<HifzAnswer> done) => ReviewPlan(
+    hifz: _hifz,
+    day: day,
+    minutes: _minutes,
+    letters: _lettersOf,
+    ladder: _ladder,
+    pace: _pace,
+    today: done,
+  );
+}

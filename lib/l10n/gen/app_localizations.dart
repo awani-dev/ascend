@@ -4814,6 +4814,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{surah}, {state}, {verses}'**
   String surahState(String surah, String state, String verses);
+
+  /// No description provided for @reviewPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Review {place}'**
+  String reviewPlace(String place);
+
+  /// No description provided for @learnPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn {place}'**
+  String learnPlace(String place);
+
+  /// No description provided for @afterPrayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'After {prayer}'**
+  String afterPrayerName(String prayer);
+
+  /// No description provided for @whenItSuits.
+  ///
+  /// In en, this message translates to:
+  /// **'When it suits you'**
+  String get whenItSuits;
+
+  /// No description provided for @showOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on home'**
+  String get showOnHome;
+
+  /// No description provided for @showOnHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The row leaves when today is done.'**
+  String get showOnHomeHint;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @pauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews wait and no reminder arrives. Your days stay.'**
+  String get pauseHint;
+
+  /// No description provided for @pauseOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Until I continue'**
+  String get pauseOpen;
+
+  /// No description provided for @pauseUntilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Until a date'**
+  String get pauseUntilDate;
+
+  /// No description provided for @paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Your days stay as they are.'**
+  String get paused;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}}'**
+  String welcomeBack(int count);
+
+  /// No description provided for @hadithAway.
+  ///
+  /// In en, this message translates to:
+  /// **'When a servant falls ill or travels, what they used to do at home and in good health is written for them.'**
+  String get hadithAway;
+
+  /// No description provided for @hadithAwaySource.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Bukhari 2996'**
+  String get hadithAwaySource;
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remindMe;
+
+  /// No description provided for @remindAfterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'After a prayer'**
+  String get remindAfterPrayer;
+
+  /// No description provided for @remindAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'At a time'**
+  String get remindAtTime;
+
+  /// No description provided for @remindOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day at most, and not when you are done.'**
+  String get remindOnce;
+
+  /// No description provided for @remindQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'This falls in your quiet hours, so no reminder arrives.'**
+  String get remindQuiet;
+
+  /// No description provided for @dueForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is due for review'**
+  String dueForReview(String place);
+
+  /// No description provided for @readyToLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is ready to learn'**
+  String readyToLearn(String place);
 }
 
 class _AppLocalizationsDelegate

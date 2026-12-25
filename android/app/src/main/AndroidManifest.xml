@@ -35,6 +35,7 @@
                 <data android:path="/alarms"/>
                 <data android:path="/athkar/morning"/>
                 <data android:path="/athkar/evening"/>
+                <data android:path="/zad/hifz"/>
                 <data android:path="/widget/next"/>
                 <data android:path="/widget/day"/>
             </intent-filter>

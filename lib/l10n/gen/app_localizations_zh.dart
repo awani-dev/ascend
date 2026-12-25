@@ -2666,4 +2666,84 @@ class AppLocalizationsZh extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah，$state，$verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return '复习 $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return '背诵 $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return '$prayer之后';
+  }
+
+  @override
+  String get whenItSuits => '在您方便的时候';
+
+  @override
+  String get showOnHome => '在首页显示';
+
+  @override
+  String get showOnHomeHint => '今天完成后，这一行会消失。';
+
+  @override
+  String get pause => '暂停';
+
+  @override
+  String get pauseHint => '复习会等待，也不会有提醒。您的天数会保留。';
+
+  @override
+  String get pauseOpen => '直到我继续';
+
+  @override
+  String get pauseUntilDate => '直到某个日期';
+
+  @override
+  String get paused => '已暂停。您的天数保持不变。';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '欢迎回来。今天从 $count 节开始。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway => '当仆人生病或旅行时，会为他记录他居家健康时所做的善功。';
+
+  @override
+  String get hadithAwaySource => '布哈里圣训集 2996';
+
+  @override
+  String get remindMe => '提醒我';
+
+  @override
+  String get remindAfterPrayer => '礼拜之后';
+
+  @override
+  String get remindAtTime => '在指定时间';
+
+  @override
+  String get remindOnce => '每天最多一次，完成后就不再提醒。';
+
+  @override
+  String get remindQuiet => '这个时间在您的安静时段内，因此不会有提醒。';
+
+  @override
+  String dueForReview(String place) {
+    return '$place 该复习了';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place 可以开始背诵';
+  }
 }

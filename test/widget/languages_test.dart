@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:ascend/app.dart';
@@ -9,6 +10,7 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -18,6 +20,9 @@ import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
+import 'package:ascend/features/zad/presentation/narration.dart';
+import 'package:ascend/features/zad/presentation/pause_tile.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -215,7 +220,47 @@ void main() {
       )..invalidate(hifzProvider);
       await scope
           .read(settingsProvider.notifier)
-          .change((s) => s.copyWith(zad: const ZadSettings(withDhikr: true)));
+          .change(
+            (s) => s.copyWith(
+              zad: const ZadSettings(
+                withDhikr: true,
+                reminder: PrayerAnchor(Prayer.isha),
+              ),
+              notifications: s.notifications.copyWith(
+                quietHours: () => (
+                  start: const MinuteOfDay(18 * 60),
+                  end: const MinuteOfDay(4 * 60),
+                ),
+              ),
+            ),
+          );
+      for (final path in ['/', '/section/quran']) {
+        router.go(path);
+        await settle();
+        check('$path, with a reminder');
+      }
+      expect(find.byType(PauseTile, skipOffstage: false), findsOne);
+      await tester.ensureVisible(find.byType(PauseTile, skipOffstage: false));
+      await settle();
+      check('the settings of Zad');
+      await tester.tap(find.byType(PauseTile));
+      await settle();
+      expect(find.byType(Narration), findsOne);
+      check('the choices of a pause');
+      await tester.binding.handlePopRoute();
+      await settle();
+      unawaited(scope.read(zadDaysProvider.notifier).pause(last: day));
+      await settle();
+      expect(find.byType(PausedNotice), findsOne);
+      check('a pause in the settings');
+      for (final path in ['/quran', '/zad', '/zad/hifz']) {
+        router.go(path);
+        await settle();
+        expect(find.byType(PausedNotice), findsOne);
+        check('$path, during a pause');
+      }
+      unawaited(scope.read(zadDaysProvider.notifier).resume());
+      await settle();
       for (final path in ['/quran', '/zad', '/zad/hifz', '/zad/session']) {
         router.go(path);
         await settle();

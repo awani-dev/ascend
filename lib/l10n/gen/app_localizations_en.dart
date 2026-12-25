@@ -2803,4 +2803,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return 'Review $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return 'Learn $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'After $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'When it suits you';
+
+  @override
+  String get showOnHome => 'Show on home';
+
+  @override
+  String get showOnHomeHint => 'The row leaves when today is done.';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get pauseHint =>
+      'Reviews wait and no reminder arrives. Your days stay.';
+
+  @override
+  String get pauseOpen => 'Until I continue';
+
+  @override
+  String get pauseUntilDate => 'Until a date';
+
+  @override
+  String get paused => 'Paused. Your days stay as they are.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Welcome back. Today starts with $count verses.',
+      one: 'Welcome back. Today starts with 1 verse.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'When a servant falls ill or travels, what they used to do at home and in good health is written for them.';
+
+  @override
+  String get hadithAwaySource => 'al-Bukhari 2996';
+
+  @override
+  String get remindMe => 'Remind me';
+
+  @override
+  String get remindAfterPrayer => 'After a prayer';
+
+  @override
+  String get remindAtTime => 'At a time';
+
+  @override
+  String get remindOnce => 'Once a day at most, and not when you are done.';
+
+  @override
+  String get remindQuiet =>
+      'This falls in your quiet hours, so no reminder arrives.';
+
+  @override
+  String dueForReview(String place) {
+    return '$place is due for review';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place is ready to learn';
+  }
 }

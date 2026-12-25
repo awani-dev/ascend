@@ -87,7 +87,7 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
       for (final ayah in hifz.bySurah[surah.number] ?? const <HifzAyah>[])
         if (ayah.ref.ayah >= _first && ayah.ref.ayah <= _last) ayah,
     ];
-    final place = rangeName(context, format, widget.surahs, (
+    final place = rangeName(format, widget.surahs, (
       surah: surah.number,
       first: _first,
       last: _last,

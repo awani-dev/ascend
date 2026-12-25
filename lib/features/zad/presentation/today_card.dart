@@ -8,6 +8,8 @@ import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/domain/today_steps.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/pause_tile.dart';
+import 'package:ascend/features/zad/presentation/today_line.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,29 +22,11 @@ class TodayCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goal = ref.watch(settingsProvider.select((s) => s.quran.dailyGoal));
-    final withDhikr = ref.watch(
-      settingsProvider.select((s) => s.zad.withDhikr),
-    );
-    final progress = ref.watch(readingProgressProvider).value;
-    final days = ref.watch(zadDaysProvider).value;
-    final hifz = ref.watch(hifzDayProvider);
+    final read = ref.watch(readingProgressProvider).value?.today.length;
+    final steps = ref.watch(todayStepsProvider);
     // The card appears once, in its full height.
-    if (progress == null ||
-        days == null ||
-        (hifz.isLoading && !hifz.hasValue)) {
-      return const SizedBox.shrink();
-    }
-    final day = hifz.value;
-    final left =
-        (day?.today.review.length ?? 0) + (day?.today.learn.length ?? 0);
-    final steps = todaySteps(
-      done: days.on(ref.watch(zadDayProvider)),
-      goal: goal,
-      read: progress.today.length,
-      answered: (day?.toReview ?? 0) + (day?.toLearn ?? 0) - left,
-      left: left,
-      withDhikr: withDhikr,
-    );
+    if (read == null || steps == null) return const SizedBox.shrink();
+    final isPaused = ref.watch(pauseProvider) != null;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Card(
@@ -56,16 +40,17 @@ class TodayCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: switch (steps) {
+                    _ when isPaused => const PausedNotice(),
                     [] => const _NoSteps(),
                     [TodayStep(step: ZadStep.read)] => _Goal(
-                      read: progress.today.length,
+                      read: read,
                       goal: goal,
                     ),
                     _ => _Steps(
                       steps: steps,
-                      read: progress.today.length,
+                      read: read,
                       goal: goal,
-                      hifz: day,
+                      hifz: ref.watch(hifzDayProvider).value,
                     ),
                   },
                 ),
@@ -188,18 +173,7 @@ class _Steps extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 10),
-        Semantics(
-          label: l10n.stepsDoneToday(
-            format.digits(done),
-            format.digits(steps.length),
-          ),
-          child: Row(
-            spacing: 4,
-            children: [
-              for (final step in steps) Expanded(child: _Part(step.share)),
-            ],
-          ),
-        ),
+        TodayLine(steps),
         const SizedBox(height: 8),
         for (final step in steps)
           Padding(
@@ -267,27 +241,6 @@ class _StepRow extends StatelessWidget {
       ],
     );
   }
-}
-
-/// The part of the line that belongs to one step.
-class _Part extends ConsumerWidget {
-  const new(this.value);
-  final double value;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ExcludeSemantics(
-    child: TweenAnimationBuilder<double>(
-      tween: Tween(end: value),
-      duration: Motion.of(context, Motion.long * 2),
-      curve: Motion.curve,
-      builder: (context, value, _) => LinearProgressIndicator(
-        value: value,
-        minHeight: 6 * ref.progressThickness,
-        borderRadius: BorderRadius.circular(8),
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-      ),
-    ),
-  );
 }
 
 /// How many days in a row have something done. A row that ended is not

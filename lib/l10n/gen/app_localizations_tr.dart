@@ -2790,4 +2790,87 @@ class AppLocalizationsTr extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return '$place tekrarı';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return '$place ezberi';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return '$prayer sonrası';
+  }
+
+  @override
+  String get whenItSuits => 'Size uygun olduğunda';
+
+  @override
+  String get showOnHome => 'Ana sayfada göster';
+
+  @override
+  String get showOnHomeHint => 'Bugünkü tamamlanınca satır kaybolur.';
+
+  @override
+  String get pause => 'Ara ver';
+
+  @override
+  String get pauseHint =>
+      'Tekrarlar bekler ve hatırlatma gelmez. Günleriniz kalır.';
+
+  @override
+  String get pauseOpen => 'Ben devam edene kadar';
+
+  @override
+  String get pauseUntilDate => 'Bir tarihe kadar';
+
+  @override
+  String get paused => 'Ara verildi. Günleriniz olduğu gibi kalır.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tekrar hoş geldiniz. Bugün $count ayetle başlıyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'Kul hastalandığında veya yolculuğa çıktığında, evinde ve sağlıklıyken yaptıklarının benzeri ona yazılır.';
+
+  @override
+  String get hadithAwaySource => 'Buhârî 2996';
+
+  @override
+  String get remindMe => 'Bana hatırlat';
+
+  @override
+  String get remindAfterPrayer => 'Bir namazdan sonra';
+
+  @override
+  String get remindAtTime => 'Belirli bir saatte';
+
+  @override
+  String get remindOnce => 'Günde en fazla bir kez, bitirdiyseniz hiç gelmez.';
+
+  @override
+  String get remindQuiet =>
+      'Bu, sessiz saatlerinize denk geliyor, bu yüzden hatırlatma gelmez.';
+
+  @override
+  String dueForReview(String place) {
+    return '$place için tekrar zamanı';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place ezberlenmeye hazır';
+  }
 }

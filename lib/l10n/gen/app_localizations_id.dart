@@ -2793,4 +2793,88 @@ class AppLocalizationsId extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return 'Ulangi $place';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return 'Hafalkan $place';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'Setelah $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'Kapan pun Anda sempat';
+
+  @override
+  String get showOnHome => 'Tampilkan di beranda';
+
+  @override
+  String get showOnHomeHint => 'Baris ini hilang saat hari ini selesai.';
+
+  @override
+  String get pause => 'Jeda';
+
+  @override
+  String get pauseHint =>
+      'Pengulangan menunggu dan tidak ada pengingat. Hari-hari Anda tetap ada.';
+
+  @override
+  String get pauseOpen => 'Sampai saya melanjutkan';
+
+  @override
+  String get pauseUntilDate => 'Sampai tanggal tertentu';
+
+  @override
+  String get paused => 'Dijeda. Hari-hari Anda tetap seperti semula.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Selamat datang kembali. Hari ini dimulai dengan $count ayat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'Apabila seorang hamba sakit atau bepergian, dicatat baginya apa yang biasa ia kerjakan saat di rumah dan sehat.';
+
+  @override
+  String get hadithAwaySource => 'al-Bukhari 2996';
+
+  @override
+  String get remindMe => 'Ingatkan saya';
+
+  @override
+  String get remindAfterPrayer => 'Setelah salat';
+
+  @override
+  String get remindAtTime => 'Pada jam tertentu';
+
+  @override
+  String get remindOnce =>
+      'Paling banyak sekali sehari, dan tidak saat Anda sudah selesai.';
+
+  @override
+  String get remindQuiet =>
+      'Ini jatuh pada jam tenang Anda, jadi tidak ada pengingat.';
+
+  @override
+  String dueForReview(String place) {
+    return 'Waktunya mengulang $place';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place siap dihafal';
+  }
 }

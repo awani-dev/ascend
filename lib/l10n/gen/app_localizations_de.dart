@@ -2823,4 +2823,90 @@ class AppLocalizationsDe extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return '$place wiederholen';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return '$place lernen';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return 'Nach $prayer';
+  }
+
+  @override
+  String get whenItSuits => 'Wann es dir passt';
+
+  @override
+  String get showOnHome => 'Auf der Startseite zeigen';
+
+  @override
+  String get showOnHomeHint =>
+      'Die Zeile verschwindet, wenn der Tag geschafft ist.';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get pauseHint =>
+      'Wiederholungen warten, und keine Erinnerung kommt. Deine Tage bleiben.';
+
+  @override
+  String get pauseOpen => 'Bis ich weitermache';
+
+  @override
+  String get pauseUntilDate => 'Bis zu einem Datum';
+
+  @override
+  String get paused => 'Pausiert. Deine Tage bleiben, wie sie sind.';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Willkommen zurück. Heute beginnt mit $count Versen.',
+      one: 'Willkommen zurück. Heute beginnt mit 1 Vers.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'Wenn ein Diener krank wird oder reist, wird ihm aufgeschrieben, was er zu Hause und gesund zu tun pflegte.';
+
+  @override
+  String get hadithAwaySource => 'al-Bukhari 2996';
+
+  @override
+  String get remindMe => 'Erinnere mich';
+
+  @override
+  String get remindAfterPrayer => 'Nach einem Gebet';
+
+  @override
+  String get remindAtTime => 'Zu einer Uhrzeit';
+
+  @override
+  String get remindOnce =>
+      'Höchstens einmal am Tag, und nicht, wenn du fertig bist.';
+
+  @override
+  String get remindQuiet =>
+      'Das liegt in deinen Ruhezeiten, deshalb kommt keine Erinnerung.';
+
+  @override
+  String dueForReview(String place) {
+    return '$place ist zum Wiederholen dran';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place ist bereit zum Lernen';
+  }
 }

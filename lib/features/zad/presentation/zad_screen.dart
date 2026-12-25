@@ -8,6 +8,7 @@ import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/pause_tile.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
@@ -70,6 +71,10 @@ class ZadScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             children: [
               HintText(l10n.zadLine),
+              if (ref.watch(pauseProvider) != null) ...[
+                const SizedBox(height: 16),
+                const PausedCard(),
+              ],
               const SizedBox(height: 20),
               _Heading(format.digits(l10n.yourSurahs)),
               const SizedBox(height: 12),

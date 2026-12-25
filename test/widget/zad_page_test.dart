@@ -4,17 +4,21 @@ import 'dart:io';
 import 'package:ascend/app.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
+import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -305,6 +309,159 @@ void main() {
   testWidgets('without a goal the way to Zad stays', (tester) async {
     await open(tester, newApp(goal: 0), '/quran');
     expect(find.text('Zad'), findsOne);
+    await close(tester);
+  });
+
+  /// Everything that was ticked off, as the session leaves it.
+  Future<void> finishReviews(WidgetTester tester) async {
+    final hifz = container(tester).read(hifzProvider.notifier);
+    for (final ayah in container(
+      tester,
+    ).read(hifzProvider).requireValue.byRef.keys) {
+      unawaited(hifz.answer(ayah, Recall.known, seconds: 5));
+      await settle(tester);
+    }
+    unawaited(hifz.finishDay());
+    await settle(tester);
+  }
+
+  testWidgets('the row on home names what is due, and leaves when it is done', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    final app = newApp(zad: const ZadSettings(withDhikr: true));
+    await app.services.zad.save(verses(67, 5));
+    await open(tester, app, '/');
+    expect(find.text('Review Al-Mulk 1–5'), findsOne);
+    expect(find.text('When it suits you'), findsOne);
+    expect(find.bySemanticsLabel(RegExp('0 of 3 steps done today')), findsOne);
+    // Continue reading stays above it.
+    expect(
+      tester.getTopLeft(find.byType(ContinueReadingButton)).dy,
+      lessThan(tester.getTopLeft(find.text('Review Al-Mulk 1–5')).dy),
+    );
+    await finishReviews(tester);
+    expect(find.textContaining('Al-Mulk'), findsNothing);
+    await close(tester);
+    handle.dispose();
+  });
+
+  testWidgets('home has no row without verses, when off or hidden', (
+    tester,
+  ) async {
+    for (final (zad, count) in const [
+      (ZadSettings(), 0),
+      (ZadSettings(isOnHome: false), 5),
+      (ZadSettings(isShown: false), 5),
+    ]) {
+      final app = newApp(zad: zad);
+      await app.services.zad.save(verses(67, count));
+      await open(tester, app, '/');
+      expect(find.byType(ContinueReadingButton), findsOne);
+      expect(find.byIcon(Icons.school_outlined), findsNothing);
+      await close(tester);
+    }
+  });
+
+  testWidgets('a finished day takes its reminder along', (tester) async {
+    final app = newApp(
+      zad: const ZadSettings(reminder: PrayerAnchor(Prayer.isha)),
+    );
+    await app.services.zad.save(verses(67, 2));
+    await open(tester, app, '/');
+    expect(find.text('After Isha'), findsOne);
+    bool isPlanned() =>
+        app.scheduler.plans.last.reminders.any((r) => r.id == '$today|hifz');
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(isPlanned(), isTrue);
+    await finishReviews(tester);
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(isPlanned(), isFalse);
+    expect(app.scheduler.plans.last.reminders, isNotEmpty);
+    await close(tester);
+  });
+
+  testWidgets('a pause asks for nothing and keeps the days', (tester) async {
+    final app = newApp();
+    seedGoalDays(app, [1, 2, 3]);
+    await app.services.zad.save(verses(67, 5));
+    await open(tester, app, '/zad');
+    await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    final pause = find.text('Pause');
+    await tester.scrollUntilVisible(
+      pause,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(pause);
+    await settle(tester);
+    await tester.tap(pause);
+    await settle(tester);
+    expect(find.text('al-Bukhari 2996'), findsOne);
+    await tester.tap(find.text('Until I continue'));
+    await settle(tester);
+    expect((await app.services.zad.days()).isPaused(today), isTrue);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Paused. Your days stay as they are.'), findsOne);
+
+    void go(String path) =>
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
+    go('/');
+    await settle(tester);
+    expect(find.text('Review Al-Mulk 1–5'), findsNothing);
+    go('/zad/hifz');
+    await settle(tester);
+    expect(find.text('Start'), findsNothing);
+    go('/quran');
+    await settle(tester);
+    await tester.tap(find.text('Continue'));
+    await settle(tester);
+    expect(find.text('Review 5 verses'), findsOne);
+    expect(find.text('3 days in a row'), findsOne);
+    await close(tester);
+  });
+
+  testWidgets('the first day after a pause says how it starts', (tester) async {
+    final app = newApp();
+    await app.services.zad.save(verses(67, 5));
+    await app.services.zad.pause(
+      ZadPause(first: today.addDays(-9), last: today.addDays(-1)),
+    );
+    await open(tester, app, '/zad/hifz');
+    expect(find.text('Welcome back. Today starts with 5 verses.'), findsOne);
+    await close(tester);
+  });
+
+  testWidgets('a reminder is offered with the first verses only', (
+    tester,
+  ) async {
+    final app = newApp();
+    await open(tester, app, '/zad/hifz');
+    await tester.tap(find.text('Choose what to learn'));
+    await settle(tester);
+    final remind = find.text('Remind me');
+    expect(remind, findsOne);
+    expect(find.text('Off'), findsOne);
+    await tester.ensureVisible(remind);
+    await settle(tester);
+    await tester.tap(remind);
+    await settle(tester);
+    await tester.tap(find.text('After a prayer'));
+    await settle(tester);
+    expect(app.store.value.zad.reminder, const PrayerAnchor(Prayer.isha));
+    await close(tester);
+
+    final later = newApp();
+    await later.services.zad.save(verses(67, 5));
+    await open(tester, later, '/zad/hifz');
+    await tester.ensureVisible(find.text('Add verses'));
+    await tester.tap(find.text('Add verses'));
+    await settle(tester);
+    expect(find.text('Remind me'), findsNothing);
     await close(tester);
   });
 }

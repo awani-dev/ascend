@@ -13,6 +13,7 @@ import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
+import 'package:ascend/features/zad/presentation/zad_reminder_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,7 +114,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
             for (var ayah = range.first; ayah <= range.last; ayah++)
               (surah: surah.number, ayah: ayah),
           ],
-          rangeName(context, format, order.surahs, range),
+          rangeName(format, order.surahs, range),
         );
       case _Way.page:
         return (
@@ -252,6 +253,8 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
           value: _isKnown,
           onChanged: (v) => setState(() => _isKnown = v),
         ),
+        // Asked once, and later found in the settings.
+        if (hifz.byRef.isEmpty) const ZadReminderTile(),
         const SizedBox(height: 12),
         Semantics(
           liveRegion: true,

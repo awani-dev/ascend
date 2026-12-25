@@ -26,6 +26,7 @@ import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
+import 'package:ascend/features/zad/domain/hifz_due.dart';
 import 'package:ascend/features/zad/domain/zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/native_plan_scheduler.dart';
@@ -63,6 +64,9 @@ final class AppServices {
       settings: settings,
       alarms: alarms,
       fasting: fasting,
+      zones: zones,
+      forecast: HifzForecast(zad, quran),
+      onForecastError: log.add,
       scheduleFor: scheduleFor,
       builderFor: planBuilderFor,
       scheduler: scheduler,

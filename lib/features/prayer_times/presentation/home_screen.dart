@@ -14,6 +14,7 @@ import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
+import 'package:ascend/features/zad/presentation/home_row.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -145,6 +146,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             order: 1,
                             child: ContinueReadingButton(isMain: hasTimes),
                           ),
+                          const Entrance(order: 1, child: HifzHomeRow()),
                           const SizedBox(height: 8),
                           const Entrance(order: 1, child: DhikrButtons()),
                           if (hasTimes) ...[

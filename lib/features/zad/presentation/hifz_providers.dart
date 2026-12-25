@@ -2,7 +2,6 @@ import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/review_plan.dart';
@@ -26,11 +25,13 @@ class HifzController extends AsyncNotifier<Hifz> {
   Future<void> save(Iterable<HifzAyah> ayahs) async {
     await _zad.save(ayahs);
     state = AsyncData(await _zad.hifz());
+    ref.planZadReminder();
   }
 
   Future<void> remove(Iterable<AyahRef> refs) async {
     await _zad.remove(refs);
     state = AsyncData(await _zad.hifz());
+    ref.planZadReminder();
   }
 
   /// Stores how [at] went, before anything else can happen to it. [slipped]
@@ -55,6 +56,7 @@ class HifzController extends AsyncNotifier<Hifz> {
       HifzAnswer(day: day, ref: at, recall: recall, seconds: seconds),
     );
     state = AsyncData(Hifz({...hifz.byRef, at: after}.values));
+    ref.planZadReminder(soon: false);
   }
 
   /// Everything for today was reviewed and learned.
@@ -92,19 +94,15 @@ final hifzDayProvider = FutureProvider.autoDispose<HifzDay>((ref) async {
   final letters = hifz.byRef.isEmpty
       ? const <AyahRef, int>{}
       : await ref.watch(letterCountsProvider.future);
-  int lettersOf(AyahRef at) => letters[at] ?? _usualLetters;
   final today = await zad.answers(day: day);
-  final pace = Pace.of(await zad.answers(), lettersOf);
-  ReviewPlan plan(CivilDate day, List<HifzAnswer> done) => ReviewPlan(
+  final planner = DayPlanner(
     hifz: hifz,
-    day: day,
+    letters: letters,
+    answers: await zad.answers(),
     minutes: minutes,
-    letters: lettersOf,
     ladder: ReviewLadder(longest: longest),
-    pace: pace,
-    today: done,
   );
-  final left = plan(day, today);
+  final left = planner.plan(day, today);
   final learned = {
     for (final answer in today)
       if (answer.recall == Recall.learned) answer.ref,
@@ -113,32 +111,15 @@ final hifzDayProvider = FutureProvider.autoDispose<HifzDay>((ref) async {
   return (
     day: day,
     today: left,
-    tomorrow: plan(day.addDays(1), const []),
+    tomorrow: planner.plan(day.addDays(1), const []),
     answered: today.length,
     toReview: {...reviewed, ...left.review}.length,
     toLearn: {...learned, ...left.learn}.length,
   );
 });
 
-/// A verse has about this many letters.
-const _usualLetters = 52;
-
-/// "Al-Mulk 1–5", or only the name for the whole surah.
-String rangeName(
-  BuildContext context,
-  Formatter format,
-  List<Surah> surahs,
-  AyahRange range,
-) {
-  final surah = surahs[range.surah - 1];
-  final name = surah.name(context);
-  if (range.first == 1 && range.last == surah.ayahCount) return name;
-  return format.digits(
-    range.first == range.last
-        ? '$name ${range.first}'
-        : '$name ${range.first}–${range.last}',
-  );
-}
+String rangeName(Formatter format, List<Surah> surahs, AyahRange range) =>
+    format.ayahs(surahs[range.surah - 1], range.first, range.last);
 
 extension HifzOfSurah on Hifz {
   SurahMemory memoryOf(Surah surah, ReviewLadder ladder, CivilDate day) =>

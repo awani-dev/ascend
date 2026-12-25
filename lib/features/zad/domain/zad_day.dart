@@ -52,7 +52,14 @@ final class ZadDays {
 
   Set<ZadStep> on(CivilDate day) => steps[day] ?? const {};
 
-  bool isPaused(CivilDate day) => pauses.any((pause) => pause.contains(day));
+  ZadPause? pauseOn(CivilDate day) =>
+      pauses.where((pause) => pause.contains(day)).firstOrNull;
+
+  bool isPaused(CivilDate day) => pauseOn(day) != null;
+
+  /// Whether [day] is the first one after a pause.
+  bool isBack(CivilDate day) =>
+      !isPaused(day) && pauses.any((pause) => pause.last == day.addDays(-1));
 
   /// Days in a row up to [day]. A day still open breaks nothing. Rest days and
   /// paused days are passed over, and add nothing.

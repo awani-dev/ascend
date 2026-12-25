@@ -341,6 +341,15 @@ final class NativePlanScheduler implements PlanScheduler {
         l10n.eveningAthkar,
         l10n.athkarReminderBody,
       ),
+      HifzSubject(:final due) => (
+        switch (format.places(due)) {
+          final place? when due.isReview => l10n.dueForReview(place),
+          final place? => l10n.readyToLearn(place),
+          null when due.isReview => format.digits(l10n.reviewVerses(due.count)),
+          null => format.digits(l10n.learnVerses(due.count)),
+        },
+        format.aboutMinutes(due.time),
+      ),
     };
     return NativeReminder(
       id: reminder.id,
@@ -359,6 +368,7 @@ final class NativePlanScheduler implements PlanScheduler {
       customSoundPath: customPath(reminder.soundId),
       page: switch (reminder.subject) {
         AthkarSubject(:final period) => '/athkar/${period.categoryId}',
+        HifzSubject() => '/zad/hifz',
         _ => null,
       },
       targetMs: switch (reminder.subject) {

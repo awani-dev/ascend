@@ -2776,4 +2776,87 @@ class AppLocalizationsBn extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah, $state, $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return '$place পুনরাবৃত্তি করুন';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return '$place মুখস্থ করুন';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return '$prayer-এর পর';
+  }
+
+  @override
+  String get whenItSuits => 'যখন আপনার সুবিধা হয়';
+
+  @override
+  String get showOnHome => 'হোমে দেখান';
+
+  @override
+  String get showOnHomeHint => 'আজকের কাজ শেষ হলে সারিটি সরে যায়।';
+
+  @override
+  String get pause => 'বিরতি';
+
+  @override
+  String get pauseHint =>
+      'পুনরাবৃত্তি অপেক্ষা করে এবং কোনো রিমাইন্ডার আসে না। আপনার দিনগুলো থেকে যায়।';
+
+  @override
+  String get pauseOpen => 'যতক্ষণ না আমি আবার শুরু করি';
+
+  @override
+  String get pauseUntilDate => 'একটি তারিখ পর্যন্ত';
+
+  @override
+  String get paused => 'বিরতিতে আছে। আপনার দিনগুলো যেমন আছে তেমনই থাকে।';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আবার স্বাগতম। আজ $countটি আয়াত দিয়ে শুরু।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'বান্দা যখন অসুস্থ হয় বা সফর করে, তখন সে ঘরে ও সুস্থ অবস্থায় যা করত তা-ই তার জন্য লেখা হয়।';
+
+  @override
+  String get hadithAwaySource => 'বুখারী 2996';
+
+  @override
+  String get remindMe => 'আমাকে মনে করিয়ে দিন';
+
+  @override
+  String get remindAfterPrayer => 'কোনো নামাজের পর';
+
+  @override
+  String get remindAtTime => 'নির্দিষ্ট সময়ে';
+
+  @override
+  String get remindOnce => 'দিনে সর্বোচ্চ একবার, আর শেষ করে ফেললে নয়।';
+
+  @override
+  String get remindQuiet =>
+      'এটি আপনার নীরব সময়ে পড়ে, তাই কোনো রিমাইন্ডার আসবে না।';
+
+  @override
+  String dueForReview(String place) {
+    return '$place পুনরাবৃত্তির সময় হয়েছে';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place মুখস্থ করার জন্য প্রস্তুত';
+  }
 }

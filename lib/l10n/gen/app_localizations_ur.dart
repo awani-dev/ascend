@@ -2795,4 +2795,89 @@ class AppLocalizationsUr extends AppLocalizations {
   String surahState(String surah, String state, String verses) {
     return '$surah، $state، $verses';
   }
+
+  @override
+  String reviewPlace(String place) {
+    return '$place کی دہرائی';
+  }
+
+  @override
+  String learnPlace(String place) {
+    return '$place کا حفظ';
+  }
+
+  @override
+  String afterPrayerName(String prayer) {
+    return '$prayer کے بعد';
+  }
+
+  @override
+  String get whenItSuits => 'جب آپ کو سہولت ہو';
+
+  @override
+  String get showOnHome => 'ہوم پر دکھائیں';
+
+  @override
+  String get showOnHomeHint => 'آج کا کام پورا ہونے پر یہ سطر ہٹ جاتی ہے۔';
+
+  @override
+  String get pause => 'وقفہ';
+
+  @override
+  String get pauseHint =>
+      'دہرائی رکی رہتی ہے اور کوئی یاد دہانی نہیں آتی۔ آپ کے دن برقرار رہتے ہیں۔';
+
+  @override
+  String get pauseOpen => 'جب تک میں خود جاری نہ رکھوں';
+
+  @override
+  String get pauseUntilDate => 'کسی تاریخ تک';
+
+  @override
+  String get paused => 'وقفہ جاری ہے۔ آپ کے دن جوں کے توں رہتے ہیں۔';
+
+  @override
+  String welcomeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'واپسی پر خوش آمدید۔ آج $count آیات سے آغاز ہے۔',
+      one: 'واپسی پر خوش آمدید۔ آج 1 آیت سے آغاز ہے۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hadithAway =>
+      'جب بندہ بیمار ہوتا ہے یا سفر کرتا ہے تو اس کے لیے وہی لکھا جاتا ہے جو وہ گھر پر اور صحت میں کیا کرتا تھا۔';
+
+  @override
+  String get hadithAwaySource => 'بخاری 2996';
+
+  @override
+  String get remindMe => 'مجھے یاد دلائیں';
+
+  @override
+  String get remindAfterPrayer => 'کسی نماز کے بعد';
+
+  @override
+  String get remindAtTime => 'کسی مقررہ وقت پر';
+
+  @override
+  String get remindOnce =>
+      'دن میں زیادہ سے زیادہ ایک بار، اور مکمل کر لینے پر نہیں۔';
+
+  @override
+  String get remindQuiet =>
+      'یہ آپ کے خاموش اوقات میں آتا ہے، اس لیے کوئی یاد دہانی نہیں آئے گی۔';
+
+  @override
+  String dueForReview(String place) {
+    return '$place کی دہرائی کا وقت ہے';
+  }
+
+  @override
+  String readyToLearn(String place) {
+    return '$place حفظ کے لیے تیار ہے';
+  }
 }

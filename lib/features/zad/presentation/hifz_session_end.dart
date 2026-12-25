@@ -132,12 +132,7 @@ class HifzSessionEnd extends ConsumerWidget {
             if (next case (final range, final days)) ...[
               const SizedBox(height: 16),
               Text(
-                format.digits(switch (rangeName(
-                  context,
-                  format,
-                  surahs,
-                  range,
-                )) {
+                format.digits(switch (rangeName(format, surahs, range)) {
                   final place when days == 1 => l10n.nextTomorrow(place),
                   final place => l10n.nextDue(place, days),
                 }),
