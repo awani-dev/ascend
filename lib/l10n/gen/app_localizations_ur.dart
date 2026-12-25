@@ -2438,4 +2438,289 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔';
+
+  @override
+  String get memorize => 'حفظ کریں';
+
+  @override
+  String get memorizeIntro =>
+      'چند آیات یاد کریں، اور بھولنے سے پہلے Ascend انہیں دوبارہ سامنے لاتا ہے۔';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend آپ کو سن نہیں سکتا۔ تلفظ کسی استاد سے سیکھیں۔';
+
+  @override
+  String get memorizeChoose => 'چنیں کہ کیا یاد کرنا ہے';
+
+  @override
+  String get memorizeNone => 'کسی چھوٹی سورت سے شروع کریں';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$total میں سے $count آیات';
+  }
+
+  @override
+  String get addVerses => 'آیات شامل کریں';
+
+  @override
+  String get someVerses => 'آیات';
+
+  @override
+  String get fromVerse => 'آیت سے';
+
+  @override
+  String get toVerse => 'آیت تک';
+
+  @override
+  String get knowAlready => 'یہ مجھے پہلے سے یاد ہیں';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'یہ اگلے $count دنوں میں دہرائی کے لیے آئیں گی۔';
+  }
+
+  @override
+  String get memorizeFromHere => 'یہاں سے حفظ کریں';
+
+  @override
+  String get alreadyOnList => 'یہ آیات پہلے سے آپ کی فہرست میں ہیں۔';
+
+  @override
+  String versesAdded(String place) {
+    return '$place آپ کی فہرست میں ہے';
+  }
+
+  @override
+  String get stopReviewing => 'دہرانا بند کریں';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return '$place کو دہرانا بند کریں؟ اس کی پیش رفت حذف ہو جائے گی۔';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place اب نہیں دہرائی جائے گی';
+  }
+
+  @override
+  String get learnRead => 'آیت چند بار پڑھیں، ممکن ہو تو آواز سے۔';
+
+  @override
+  String get learnEveryOther => 'ہر دوسرا لفظ ڈھکا ہے۔ پوری آیت کہیں۔';
+
+  @override
+  String get learnFirstWord => 'صرف پہلا لفظ نظر آ رہا ہے۔';
+
+  @override
+  String get learnMemory => 'اب زبانی۔';
+
+  @override
+  String get learnJoined => 'اب اس سے پہلی آیت کے ساتھ۔';
+
+  @override
+  String get nextStep => 'اگلا';
+
+  @override
+  String get again => 'دوبارہ';
+
+  @override
+  String get skip => 'چھوڑیں';
+
+  @override
+  String get sayThenUncover => 'آیت کہیں، پھر اسے کھولیں۔';
+
+  @override
+  String get showNextWord => 'اگلا لفظ دکھائیں';
+
+  @override
+  String get showVerse => 'آیت دکھائیں';
+
+  @override
+  String get howDidItGo => 'کیسا رہا؟';
+
+  @override
+  String get neededHelp => 'مدد لگی';
+
+  @override
+  String get hesitated => 'اٹک اٹک کر';
+
+  @override
+  String get knewIt => 'یاد تھی';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن بعد دوبارہ آئے گی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'کل دوبارہ آئے گی';
+
+  @override
+  String verseOf(String count, String total) {
+    return '$total میں سے آیت $count';
+  }
+
+  @override
+  String get answersSaved => 'اب تک کے آپ کے جواب محفوظ ہیں۔';
+
+  @override
+  String get coveredWord => 'ڈھکا لفظ';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'آیت $verse، ڈھکی ہوئی';
+  }
+
+  @override
+  String get doneForToday => 'آج کا مکمل ہوا';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آیات دہرائیں',
+      one: '$count آیت دہرائی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آیات یاد کیں',
+      one: '$count آیت یاد کی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اگلا: $place، $count دن بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'اگلا: $place، کل';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah پختہ ہوئی';
+  }
+
+  @override
+  String get close => 'بند کریں';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آیات دہرائیں',
+      one: '$count آیت دہرائیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نئی آیات یاد کریں',
+      one: '$count نئی آیت یاد کریں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue => 'آج دہرانے کو کچھ نہیں۔ آپ کچھ نیا یاد کر سکتے ہیں۔';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'کل $count آیات دہرانی ہیں۔',
+      one: 'کل $count آیت دہرانی ہے۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تقریباً $count منٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'شروع نہیں ہوئی';
+
+  @override
+  String get hifzLearning => 'یاد ہو رہی ہے';
+
+  @override
+  String get hifzNeedsReview => 'دہرانے کی ضرورت';
+
+  @override
+  String get hifzFirm => 'پختہ';
+
+  @override
+  String get hifzFirmMeaning => 'پختہ: ہر آیت دو ہفتے آپ کو یاد رہی۔';
+
+  @override
+  String get timePerDay => 'روزانہ کا وقت';
+
+  @override
+  String get timePerDayHint =>
+      'جب دہرانے میں یہ وقت پورا ہو جائے تو نئی آیات انتظار کرتی ہیں۔';
+
+  @override
+  String reviewEvery(int count) {
+    return 'سب کچھ کم از کم ہر $count دن میں دہرائیں';
+  }
+
+  @override
+  String get helpedBefore => 'خط کشیدہ الفاظ میں پہلے مدد لگی تھی۔';
+
+  @override
+  String get hadithAscend =>
+      'صاحبِ قرآن سے کہا جائے گا: ”پڑھو اور چڑھتے جاؤ، اور ٹھہر ٹھہر کر پڑھو جیسے تم دنیا میں پڑھتے تھے۔“';
+
+  @override
+  String get hadithAscendSource => 'ترمذی 2914';
+
+  @override
+  String get hadithConstant =>
+      'اللہ کو سب سے پیارے اعمال وہ ہیں جو سب سے زیادہ پابندی سے ہوں، چاہے تھوڑے ہوں۔';
+
+  @override
+  String get hadithConstantSource => 'بخاری 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'قرآن کو برابر دہراتے رہو۔ اس کی قسم جس کے ہاتھ میں میری جان ہے، یہ اونٹوں کے اپنی رسیوں سے نکل بھاگنے سے بھی تیز نکل جاتا ہے۔';
+
+  @override
+  String get hadithKeepGoingSource => 'بخاری 5033';
 }

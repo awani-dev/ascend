@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 161 texts
+## Arabic (`ar`): 227 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -176,8 +176,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | اسمح بموقعك الدقيق لاستخدام الأقمار الصناعية. يبقى على هذا الهاتف. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | الموقع مُعطّل على هذا الهاتف. اضغط لتشغيله. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته. |
+| memorize | Memorize | الحفظ |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | احفظ آيات قليلة، ويعيدها إليك Ascend قبل أن تنساها. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | لا يستطيع Ascend سماعك، فتعلّم النطق على يد معلّم. |
+| memorizeChoose | Choose what to learn | اختر ما تحفظه |
+| memorizeNone | Start with a short surah | ابدأ بسورة قصيرة |
+| ofVerses | {count} of {total} verses | {count} من {total} آية |
+| addVerses | Add verses | إضافة آيات |
+| someVerses | Verses | آيات |
+| fromVerse | From verse | من الآية |
+| toVerse | To verse | إلى الآية |
+| knowAlready | I already know these | أحفظها من قبل |
+| knowAlreadyHint | They come up for review over the next {count} days. | {count, plural, few{تأتيك للمراجعة موزعةً على {count} أيام القادمة.} other{تأتيك للمراجعة موزعةً على {count} يومًا القادمة.}} |
+| memorizeFromHere | Memorize from here | ابدأ الحفظ من هنا |
+| alreadyOnList | These verses are already on your list. | هذه الآيات في قائمتك من قبل. |
+| versesAdded | {place} is on your list | أُضيفت {place} إلى قائمتك |
+| stopReviewing | Stop reviewing | إيقاف المراجعة |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | إيقاف مراجعة {place}؟ سيُحذف تقدّمها. |
+| stoppedReviewing | {place} is no longer reviewed | لم تعد {place} ضمن المراجعة |
+| learnRead | Read the verse a few times, aloud if you can. | اقرأ الآية مرات، وبصوت مسموع إن أمكن. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | كلمة ظاهرة وكلمة مخفية. قل الآية كاملة. |
+| learnFirstWord | Only the first word shows. | تظهر الكلمة الأولى وحدها. |
+| learnMemory | Now from memory. | والآن من حفظك. |
+| learnJoined | Now together with the verse before it. | والآن مع الآية التي قبلها. |
+| nextStep | Next | التالي |
+| again | Again | إعادة |
+| skip | Skip | تخطٍّ |
+| sayThenUncover | Say the verse, then uncover it. | قل الآية، ثم أظهرها. |
+| showNextWord | Show the next word | إظهار الكلمة التالية |
+| showVerse | Show the verse | إظهار الآية |
+| howDidItGo | How did it go? | كيف كان حفظك؟ |
+| neededHelp | Needed help | احتجت إلى مساعدة |
+| hesitated | Hesitated | تردّدت |
+| knewIt | Knew it | أتقنتها |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, =2{تعود بعد يومين} few{تعود بعد {count} أيام} many{تعود بعد {count} يومًا} other{تعود بعد {count} يوم}} |
+| comesBackTomorrow | Comes back tomorrow | تعود غدًا |
+| verseOf | Verse {count} of {total} | الآية {count} من {total} |
+| answersSaved | Your answers so far are saved. | حُفظت إجاباتك حتى الآن. |
+| coveredWord | Covered word | كلمة مخفية |
+| coveredVerse | Verse {verse}, covered | الآية {verse}، مخفية |
+| doneForToday | Done for today | تمّ ورد اليوم |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{راجعت آية واحدة} =2{راجعت آيتين} few{راجعت {count} آيات} many{راجعت {count} آية} other{راجعت {count} آية}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{حفظت آية واحدة} =2{حفظت آيتين} few{حفظت {count} آيات} many{حفظت {count} آية} other{حفظت {count} آية}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, =2{التالي: {place}، بعد يومين} few{التالي: {place}، بعد {count} أيام} many{التالي: {place}، بعد {count} يومًا} other{التالي: {place}، بعد {count} يوم}} |
+| nextTomorrow | Next: {place}, tomorrow | التالي: {place}، غدًا |
+| surahFirm | {surah} is firm | أتقنت سورة {surah} |
+| close | Close | إغلاق |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{مراجعة آية واحدة} =2{مراجعة آيتين} few{مراجعة {count} آيات} many{مراجعة {count} آية} other{مراجعة {count} آية}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{حفظ آية جديدة} =2{حفظ آيتين جديدتين} few{حفظ {count} آيات جديدة} many{حفظ {count} آية جديدة} other{حفظ {count} آية جديدة}} |
+| nothingDue | Nothing is due today. You can learn something new. | لا مراجعة اليوم. يمكنك حفظ شيء جديد. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{غدًا موعد آية واحدة.} =2{غدًا موعد آيتين.} few{غدًا موعد {count} آيات.} many{غدًا موعد {count} آية.} other{غدًا موعد {count} آية.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{نحو دقيقة واحدة} =2{نحو دقيقتين} few{نحو {count} دقائق} many{نحو {count} دقيقة} other{نحو {count} دقيقة}} |
+| hifzNotStarted | Not started | لم تبدأ |
+| hifzLearning | Learning | قيد الحفظ |
+| hifzNeedsReview | Needs review | تحتاج إلى مراجعة |
+| hifzFirm | Firm | متقنة |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | متقنة: ثبتت كل آياتها عندك أسبوعين. |
+| timePerDay | Time per day | الوقت في اليوم |
+| timePerDayHint | When reviews fill this time, new verses wait. | إذا ملأت المراجعة هذا الوقت انتظرت الآيات الجديدة. |
+| reviewEvery | Review everything at least every {count} days | {count, plural, few{مراجعة كل شيء مرة كل {count} أيام على الأقل} other{مراجعة كل شيء مرة كل {count} يومًا على الأقل}} |
+| helpedBefore | Underlined words needed help before. | احتجت من قبل إلى مساعدة في الكلمات التي تحتها خط. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | يُقال لصاحب القرآن: اقرأ وارتقِ، ورتّل كما كنت ترتّل في الدنيا. |
+| hadithAscendSource | at-Tirmidhi 2914 | الترمذي، برقم 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | أحبّ الأعمال أدومها إلى الله وإن قلّ. |
+| hadithConstantSource | al-Bukhari 6464 | البخاري، برقم 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | تعاهدوا القرآن، فوالذي نفسي بيده لهو أشدّ تفصّيًا من الإبل في عُقُلها. |
+| hadithKeepGoingSource | al-Bukhari 5033 | البخاري، برقم 5033 |
 
-## French (`fr`): 161 texts
+## French (`fr`): 227 texts
 
 | Key | English | French |
 |---|---|---|
@@ -342,8 +408,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Autorisez votre position exacte pour utiliser les satellites. Elle reste sur ce téléphone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La localisation est désactivée sur ce téléphone. Touchez pour l’activer. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ce téléphone ne capte pas les satellites. Le lieu que vous avez choisi est utilisé. |
+| memorize | Memorize | Mémoriser |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Apprenez quelques versets, et Ascend vous les ramène avant que vous ne les oubliiez. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend ne peut pas vous entendre. Apprenez la prononciation avec un enseignant. |
+| memorizeChoose | Choose what to learn | Choisir quoi apprendre |
+| memorizeNone | Start with a short surah | Commencez par une sourate courte |
+| ofVerses | {count} of {total} verses | {count} versets sur {total} |
+| addVerses | Add verses | Ajouter des versets |
+| someVerses | Verses | Versets |
+| fromVerse | From verse | Du verset |
+| toVerse | To verse | Au verset |
+| knowAlready | I already know these | Je les connais déjà |
+| knowAlreadyHint | They come up for review over the next {count} days. | Ils reviennent en révision au cours des {count} prochains jours. |
+| memorizeFromHere | Memorize from here | Mémoriser à partir d’ici |
+| alreadyOnList | These verses are already on your list. | Ces versets sont déjà dans votre liste. |
+| versesAdded | {place} is on your list | {place} est dans votre liste |
+| stopReviewing | Stop reviewing | Arrêter la révision |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Arrêter la révision de {place} ? Sa progression sera supprimée. |
+| stoppedReviewing | {place} is no longer reviewed | {place} n’est plus en révision |
+| learnRead | Read the verse a few times, aloud if you can. | Lisez le verset plusieurs fois, à voix haute si possible. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Un mot sur deux est caché. Dites le verset en entier. |
+| learnFirstWord | Only the first word shows. | Seul le premier mot est visible. |
+| learnMemory | Now from memory. | Maintenant de mémoire. |
+| learnJoined | Now together with the verse before it. | Maintenant avec le verset qui précède. |
+| nextStep | Next | Suivant |
+| again | Again | Encore |
+| skip | Skip | Passer |
+| sayThenUncover | Say the verse, then uncover it. | Dites le verset, puis découvrez-le. |
+| showNextWord | Show the next word | Montrer le mot suivant |
+| showVerse | Show the verse | Montrer le verset |
+| howDidItGo | How did it go? | Comment ça s’est passé ? |
+| neededHelp | Needed help | Besoin d’aide |
+| hesitated | Hesitated | Hésité |
+| knewIt | Knew it | Je savais |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Revient dans {count} jours}} |
+| comesBackTomorrow | Comes back tomorrow | Revient demain |
+| verseOf | Verse {count} of {total} | Verset {count} sur {total} |
+| answersSaved | Your answers so far are saved. | Vos réponses jusqu’ici sont enregistrées. |
+| coveredWord | Covered word | Mot caché |
+| coveredVerse | Verse {verse}, covered | Verset {verse}, caché |
+| doneForToday | Done for today | C’est tout pour aujourd’hui |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} verset révisé} other{{count} versets révisés}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} verset appris} other{{count} versets appris}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Ensuite : {place}, dans {count} jours}} |
+| nextTomorrow | Next: {place}, tomorrow | Ensuite : {place}, demain |
+| surahFirm | {surah} is firm | {surah} est bien ancrée |
+| close | Close | Fermer |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Réviser {count} verset} other{Réviser {count} versets}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Apprendre {count} nouveau verset} other{Apprendre {count} nouveaux versets}} |
+| nothingDue | Nothing is due today. You can learn something new. | Rien à réviser aujourd’hui. Vous pouvez apprendre du nouveau. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{{count} verset est à réviser demain.} other{{count} versets sont à réviser demain.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Environ {count} minute} other{Environ {count} minutes}} |
+| hifzNotStarted | Not started | Pas commencée |
+| hifzLearning | Learning | En cours |
+| hifzNeedsReview | Needs review | À réviser |
+| hifzFirm | Firm | Ancrée |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Ancrée : chaque verset est resté avec vous pendant deux semaines. |
+| timePerDay | Time per day | Temps par jour |
+| timePerDayHint | When reviews fill this time, new verses wait. | Quand les révisions remplissent ce temps, les nouveaux versets attendent. |
+| reviewEvery | Review everything at least every {count} days | Tout réviser au moins tous les {count} jours |
+| helpedBefore | Underlined words needed help before. | Les mots soulignés ont déjà demandé de l’aide. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | On dira au compagnon du Coran : « Récite et élève-toi, et récite posément comme tu le faisais dans ce monde. » |
+| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Les œuvres les plus aimées d’Allah sont les plus constantes, même si elles sont peu nombreuses. |
+| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Révisez régulièrement le Coran. Par Celui qui tient mon âme dans Sa main, il s’échappe plus vite que les chameaux de leurs entraves. |
+| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
 
-## Spanish (`es`): 162 texts
+## Spanish (`es`): 228 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -509,8 +641,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permite tu ubicación exacta para usar los satélites. Se queda en este teléfono. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La ubicación está desactivada en este teléfono. Toca para activarla. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este teléfono no puede recibir satélites. Se usa el lugar que elegiste. |
+| memorize | Memorize | Memorizar |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Aprende unos pocos versículos y Ascend te los trae de vuelta antes de que los olvides. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend no puede oírte. Aprende la pronunciación con un maestro. |
+| memorizeChoose | Choose what to learn | Elegir qué aprender |
+| memorizeNone | Start with a short surah | Empieza con una sura corta |
+| ofVerses | {count} of {total} verses | {count} de {total} versículos |
+| addVerses | Add verses | Añadir versículos |
+| someVerses | Verses | Versículos |
+| fromVerse | From verse | Desde el versículo |
+| toVerse | To verse | Hasta el versículo |
+| knowAlready | I already know these | Ya me los sé |
+| knowAlreadyHint | They come up for review over the next {count} days. | Aparecerán para repasar durante los próximos {count} días. |
+| memorizeFromHere | Memorize from here | Memorizar desde aquí |
+| alreadyOnList | These verses are already on your list. | Estos versículos ya están en tu lista. |
+| versesAdded | {place} is on your list | {place} está en tu lista |
+| stopReviewing | Stop reviewing | Dejar de repasar |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | ¿Dejar de repasar {place}? Se borrará su progreso. |
+| stoppedReviewing | {place} is no longer reviewed | {place} ya no se repasa |
+| learnRead | Read the verse a few times, aloud if you can. | Lee el versículo varias veces, en voz alta si puedes. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Una de cada dos palabras está tapada. Di el versículo entero. |
+| learnFirstWord | Only the first word shows. | Solo se ve la primera palabra. |
+| learnMemory | Now from memory. | Ahora de memoria. |
+| learnJoined | Now together with the verse before it. | Ahora junto con el versículo anterior. |
+| nextStep | Next | Siguiente |
+| again | Again | Otra vez |
+| skip | Skip | Saltar |
+| sayThenUncover | Say the verse, then uncover it. | Di el versículo y luego descúbrelo. |
+| showNextWord | Show the next word | Mostrar la palabra siguiente |
+| showVerse | Show the verse | Mostrar el versículo |
+| howDidItGo | How did it go? | ¿Qué tal ha ido? |
+| neededHelp | Needed help | Necesité ayuda |
+| hesitated | Hesitated | Dudé |
+| knewIt | Knew it | Lo sabía |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Vuelve en {count} días}} |
+| comesBackTomorrow | Comes back tomorrow | Vuelve mañana |
+| verseOf | Verse {count} of {total} | Versículo {count} de {total} |
+| answersSaved | Your answers so far are saved. | Tus respuestas hasta ahora están guardadas. |
+| coveredWord | Covered word | Palabra tapada |
+| coveredVerse | Verse {verse}, covered | Versículo {verse}, tapado |
+| doneForToday | Done for today | Listo por hoy |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} versículo repasado} other{{count} versículos repasados}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} versículo aprendido} other{{count} versículos aprendidos}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Siguiente: {place}, en {count} días}} |
+| nextTomorrow | Next: {place}, tomorrow | Siguiente: {place}, mañana |
+| surahFirm | {surah} is firm | {surah} está firme |
+| close | Close | Cerrar |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Repasar {count} versículo} other{Repasar {count} versículos}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Aprender {count} versículo nuevo} other{Aprender {count} versículos nuevos}} |
+| nothingDue | Nothing is due today. You can learn something new. | Hoy no toca nada. Puedes aprender algo nuevo. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{Mañana toca {count} versículo.} other{Mañana tocan {count} versículos.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Alrededor de {count} minuto} other{Unos {count} minutos}} |
+| hifzNotStarted | Not started | Sin empezar |
+| hifzLearning | Learning | Aprendiendo |
+| hifzNeedsReview | Needs review | Necesita repaso |
+| hifzFirm | Firm | Firme |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Firme: cada versículo se ha quedado contigo dos semanas. |
+| timePerDay | Time per day | Tiempo al día |
+| timePerDayHint | When reviews fill this time, new verses wait. | Cuando los repasos llenan este tiempo, los versículos nuevos esperan. |
+| reviewEvery | Review everything at least every {count} days | Repasar todo al menos cada {count} días |
+| helpedBefore | Underlined words needed help before. | Las palabras subrayadas ya necesitaron ayuda. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Al compañero del Corán se le dirá: «Recita y asciende, y recita con calma como lo hacías en el mundo». |
+| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Las obras más amadas por Allah son las más constantes, aunque sean pocas. |
+| hadithConstantSource | al-Bukhari 6464 | al-Bujari 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Repasad el Corán con constancia. Por Aquel en cuya mano está mi alma, se escapa más rápido que los camellos de sus cuerdas. |
+| hadithKeepGoingSource | al-Bukhari 5033 | al-Bujari 5033 |
 
-## Portuguese (`pt`): 161 texts
+## Portuguese (`pt`): 227 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -675,8 +873,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permita sua localização exata para usar os satélites. Ela fica neste telefone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | A localização está desativada neste telefone. Toque para ativar. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este telefone não recebe satélites. É usado o lugar que você escolheu. |
+| memorize | Memorize | Memorizar |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Aprenda alguns versículos, e o Ascend os traz de volta antes que você os esqueça. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | O Ascend não pode ouvir você. Aprenda a pronúncia com um professor. |
+| memorizeChoose | Choose what to learn | Escolher o que aprender |
+| memorizeNone | Start with a short surah | Comece com uma sura curta |
+| ofVerses | {count} of {total} verses | {count} de {total} versículos |
+| addVerses | Add verses | Adicionar versículos |
+| someVerses | Verses | Versículos |
+| fromVerse | From verse | Do versículo |
+| toVerse | To verse | Até o versículo |
+| knowAlready | I already know these | Já sei estes |
+| knowAlreadyHint | They come up for review over the next {count} days. | Eles aparecem para revisão ao longo dos próximos {count} dias. |
+| memorizeFromHere | Memorize from here | Memorizar a partir daqui |
+| alreadyOnList | These verses are already on your list. | Estes versículos já estão na sua lista. |
+| versesAdded | {place} is on your list | {place} está na sua lista |
+| stopReviewing | Stop reviewing | Parar de revisar |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Parar de revisar {place}? O progresso será excluído. |
+| stoppedReviewing | {place} is no longer reviewed | {place} não é mais revisada |
+| learnRead | Read the verse a few times, aloud if you can. | Leia o versículo algumas vezes, em voz alta se puder. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Uma palavra sim, outra não, está coberta. Diga o versículo inteiro. |
+| learnFirstWord | Only the first word shows. | Só a primeira palavra aparece. |
+| learnMemory | Now from memory. | Agora de memória. |
+| learnJoined | Now together with the verse before it. | Agora junto com o versículo anterior. |
+| nextStep | Next | Avançar |
+| again | Again | De novo |
+| skip | Skip | Pular |
+| sayThenUncover | Say the verse, then uncover it. | Diga o versículo e depois descubra-o. |
+| showNextWord | Show the next word | Mostrar a próxima palavra |
+| showVerse | Show the verse | Mostrar o versículo |
+| howDidItGo | How did it go? | Como foi? |
+| neededHelp | Needed help | Precisei de ajuda |
+| hesitated | Hesitated | Hesitei |
+| knewIt | Knew it | Sabia |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Volta em {count} dias}} |
+| comesBackTomorrow | Comes back tomorrow | Volta amanhã |
+| verseOf | Verse {count} of {total} | Versículo {count} de {total} |
+| answersSaved | Your answers so far are saved. | Suas respostas até aqui estão salvas. |
+| coveredWord | Covered word | Palavra coberta |
+| coveredVerse | Verse {verse}, covered | Versículo {verse}, coberto |
+| doneForToday | Done for today | Pronto por hoje |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} versículo revisado} other{{count} versículos revisados}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} versículo aprendido} other{{count} versículos aprendidos}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{A seguir: {place}, em {count} dias}} |
+| nextTomorrow | Next: {place}, tomorrow | A seguir: {place}, amanhã |
+| surahFirm | {surah} is firm | {surah} está firme |
+| close | Close | Fechar |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Revisar {count} versículo} other{Revisar {count} versículos}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Aprender {count} versículo novo} other{Aprender {count} versículos novos}} |
+| nothingDue | Nothing is due today. You can learn something new. | Nada para hoje. Você pode aprender algo novo. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{{count} versículo para amanhã.} other{{count} versículos para amanhã.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Cerca de {count} minuto} other{Cerca de {count} minutos}} |
+| hifzNotStarted | Not started | Não iniciada |
+| hifzLearning | Learning | Aprendendo |
+| hifzNeedsReview | Needs review | Precisa de revisão |
+| hifzFirm | Firm | Firme |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Firme: cada versículo ficou com você por duas semanas. |
+| timePerDay | Time per day | Tempo por dia |
+| timePerDayHint | When reviews fill this time, new verses wait. | Quando as revisões ocupam este tempo, os versículos novos esperam. |
+| reviewEvery | Review everything at least every {count} days | Revisar tudo pelo menos a cada {count} dias |
+| helpedBefore | Underlined words needed help before. | As palavras sublinhadas já precisaram de ajuda. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Ao companheiro do Alcorão será dito: “Recita e ascende, e recita com calma como fazias no mundo.” |
+| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | As obras mais amadas por Allah são as mais constantes, mesmo que sejam poucas. |
+| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Revisai sempre o Alcorão. Por Aquele em cuja mão está a minha alma, ele escapa mais depressa do que os camelos das suas cordas. |
+| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
 
-## German (`de`): 160 texts
+## German (`de`): 226 texts
 
 | Key | English | German |
 |---|---|---|
@@ -840,8 +1104,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Erlaube deinen genauen Standort, um Satelliten zu nutzen. Er bleibt auf diesem Handy. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Der Standort ist auf diesem Handy aus. Tippe, um ihn einzuschalten. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Dieses Handy kann keine Satelliten empfangen. Der gewählte Ort wird verwendet. |
+| memorize | Memorize | Auswendig lernen |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Lerne ein paar Verse, und Ascend bringt sie zurück, bevor du sie vergisst. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend kann dich nicht hören. Lerne die Aussprache bei einem Lehrer. |
+| memorizeChoose | Choose what to learn | Auswählen, was du lernst |
+| memorizeNone | Start with a short surah | Beginne mit einer kurzen Sure |
+| ofVerses | {count} of {total} verses | {count} von {total} Versen |
+| addVerses | Add verses | Verse hinzufügen |
+| someVerses | Verses | Verse |
+| fromVerse | From verse | Von Vers |
+| toVerse | To verse | Bis Vers |
+| knowAlready | I already know these | Die kann ich schon |
+| knowAlreadyHint | They come up for review over the next {count} days. | Sie kommen in den nächsten {count} Tagen zur Wiederholung. |
+| memorizeFromHere | Memorize from here | Ab hier auswendig lernen |
+| alreadyOnList | These verses are already on your list. | Diese Verse stehen schon auf deiner Liste. |
+| versesAdded | {place} is on your list | {place} steht auf deiner Liste |
+| stopReviewing | Stop reviewing | Nicht mehr wiederholen |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} nicht mehr wiederholen? Der Fortschritt wird gelöscht. |
+| stoppedReviewing | {place} is no longer reviewed | {place} wird nicht mehr wiederholt |
+| learnRead | Read the verse a few times, aloud if you can. | Lies den Vers ein paarmal, laut, wenn es geht. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Jedes zweite Wort ist verdeckt. Sprich den ganzen Vers. |
+| learnFirstWord | Only the first word shows. | Nur das erste Wort ist zu sehen. |
+| learnMemory | Now from memory. | Jetzt auswendig. |
+| learnJoined | Now together with the verse before it. | Jetzt zusammen mit dem Vers davor. |
+| nextStep | Next | Weiter |
+| again | Again | Noch einmal |
+| skip | Skip | Überspringen |
+| sayThenUncover | Say the verse, then uncover it. | Sprich den Vers und decke ihn dann auf. |
+| showNextWord | Show the next word | Nächstes Wort zeigen |
+| showVerse | Show the verse | Vers zeigen |
+| howDidItGo | How did it go? | Wie ging es? |
+| neededHelp | Needed help | Brauchte Hilfe |
+| hesitated | Hesitated | Gezögert |
+| knewIt | Knew it | Gewusst |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Kommt in {count} Tagen wieder}} |
+| comesBackTomorrow | Comes back tomorrow | Kommt morgen wieder |
+| verseOf | Verse {count} of {total} | Vers {count} von {total} |
+| answersSaved | Your answers so far are saved. | Deine bisherigen Antworten sind gespeichert. |
+| coveredWord | Covered word | Verdecktes Wort |
+| coveredVerse | Verse {verse}, covered | Vers {verse}, verdeckt |
+| doneForToday | Done for today | Für heute fertig |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} Vers wiederholt} other{{count} Verse wiederholt}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} Vers gelernt} other{{count} Verse gelernt}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Als Nächstes: {place}, in {count} Tagen}} |
+| nextTomorrow | Next: {place}, tomorrow | Als Nächstes: {place}, morgen |
+| surahFirm | {surah} is firm | {surah} sitzt fest |
+| close | Close | Schließen |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} Vers wiederholen} other{{count} Verse wiederholen}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} neuen Vers lernen} other{{count} neue Verse lernen}} |
+| nothingDue | Nothing is due today. You can learn something new. | Heute ist nichts fällig. Du kannst etwas Neues lernen. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{Morgen ist {count} Vers fällig.} other{Morgen sind {count} Verse fällig.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Etwa {count} Minute} other{Etwa {count} Minuten}} |
+| hifzNotStarted | Not started | Nicht begonnen |
+| hifzLearning | Learning | Wird gelernt |
+| hifzNeedsReview | Needs review | Braucht Wiederholung |
+| hifzFirm | Firm | Sitzt fest |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Sitzt fest: Jeder Vers ist dir zwei Wochen lang geblieben. |
+| timePerDay | Time per day | Zeit pro Tag |
+| timePerDayHint | When reviews fill this time, new verses wait. | Wenn Wiederholungen diese Zeit füllen, warten neue Verse. |
+| reviewEvery | Review everything at least every {count} days | Alles mindestens alle {count} Tage wiederholen |
+| helpedBefore | Underlined words needed help before. | Bei unterstrichenen Wörtern brauchtest du schon Hilfe. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Zum Gefährten des Quran wird gesagt werden: „Trage vor und steige auf, und trage mit Sorgfalt vor, wie du es in der Welt getan hast.“ |
+| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Die Taten, die Allah am liebsten sind, sind die beständigsten, auch wenn es wenige sind. |
+| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Wiederholt den Quran beständig. Bei Dem, in Dessen Hand meine Seele ist, er entgleitet schneller als Kamele ihren Stricken. |
+| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
 
-## Turkish (`tr`): 162 texts
+## Turkish (`tr`): 228 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1007,8 +1337,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Uyduları kullanmak için tam konumunuza izin verin. Bu telefonda kalır. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Bu telefonda konum kapalı. Açmak için dokunun. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor. |
+| memorize | Memorize | Ezberle |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Birkaç ayet ezberleyin; Ascend onları siz unutmadan geri getirir. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend sizi duyamaz. Telaffuzu bir hocadan öğrenin. |
+| memorizeChoose | Choose what to learn | Ne ezberleyeceğinizi seçin |
+| memorizeNone | Start with a short surah | Kısa bir sureyle başlayın |
+| ofVerses | {count} of {total} verses | {total} ayetten {count} |
+| addVerses | Add verses | Ayet ekle |
+| someVerses | Verses | Ayetler |
+| fromVerse | From verse | Başlangıç ayeti |
+| toVerse | To verse | Bitiş ayeti |
+| knowAlready | I already know these | Bunları zaten biliyorum |
+| knowAlreadyHint | They come up for review over the next {count} days. | Önümüzdeki {count} gün içinde tekrar için gelirler. |
+| memorizeFromHere | Memorize from here | Buradan itibaren ezberle |
+| alreadyOnList | These verses are already on your list. | Bu ayetler zaten listenizde. |
+| versesAdded | {place} is on your list | {place} listenizde |
+| stopReviewing | Stop reviewing | Tekrarı bırak |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} tekrarı bırakılsın mı? İlerlemesi silinir. |
+| stoppedReviewing | {place} is no longer reviewed | {place} artık tekrar edilmiyor |
+| learnRead | Read the verse a few times, aloud if you can. | Ayeti birkaç kez okuyun, mümkünse sesli. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Her ikinci kelime kapalı. Ayetin tamamını söyleyin. |
+| learnFirstWord | Only the first word shows. | Yalnızca ilk kelime görünüyor. |
+| learnMemory | Now from memory. | Şimdi ezberden. |
+| learnJoined | Now together with the verse before it. | Şimdi önceki ayetle birlikte. |
+| nextStep | Next | İleri |
+| again | Again | Tekrar |
+| skip | Skip | Atla |
+| sayThenUncover | Say the verse, then uncover it. | Ayeti söyleyin, sonra açın. |
+| showNextWord | Show the next word | Sonraki kelimeyi göster |
+| showVerse | Show the verse | Ayeti göster |
+| howDidItGo | How did it go? | Nasıl geçti? |
+| neededHelp | Needed help | Yardım gerekti |
+| hesitated | Hesitated | Duraksadım |
+| knewIt | Knew it | Biliyordum |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} gün sonra geri gelir}} |
+| comesBackTomorrow | Comes back tomorrow | Yarın geri gelir |
+| verseOf | Verse {count} of {total} | Ayet {count} / {total} |
+| answersSaved | Your answers so far are saved. | Şu ana kadarki yanıtlarınız kaydedildi. |
+| coveredWord | Covered word | Kapalı kelime |
+| coveredVerse | Verse {verse}, covered | Ayet {verse}, kapalı |
+| doneForToday | Done for today | Bugünlük tamam |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} ayet tekrar edildi}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} ayet ezberlendi}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Sıradaki: {place}, {count} gün sonra}} |
+| nextTomorrow | Next: {place}, tomorrow | Sıradaki: {place}, yarın |
+| surahFirm | {surah} is firm | {surah} sağlam |
+| close | Close | Kapat |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{{count} ayeti tekrar et}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{{count} yeni ayet ezberle}} |
+| nothingDue | Nothing is due today. You can learn something new. | Bugün tekrar yok. Yeni bir şey ezberleyebilirsiniz. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{Yarın {count} ayet var.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{Yaklaşık {count} dakika}} |
+| hifzNotStarted | Not started | Başlanmadı |
+| hifzLearning | Learning | Ezberleniyor |
+| hifzNeedsReview | Needs review | Tekrar gerekiyor |
+| hifzFirm | Firm | Sağlam |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Sağlam: her ayet iki hafta boyunca aklınızda kaldı. |
+| timePerDay | Time per day | Günlük süre |
+| timePerDayHint | When reviews fill this time, new verses wait. | Tekrarlar bu süreyi doldurduğunda yeni ayetler bekler. |
+| reviewEvery | Review everything at least every {count} days | Her şeyi en az {count} günde bir tekrar et |
+| helpedBefore | Underlined words needed help before. | Altı çizili kelimelerde daha önce yardım gerekti. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Kur’an ehline şöyle denilecek: “Oku ve yüksel; dünyada ağır ağır okuduğun gibi oku.” |
+| hadithAscendSource | at-Tirmidhi 2914 | Tirmizî 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Allah’a en sevimli gelen ameller, az da olsa en devamlı olanlarıdır. |
+| hadithConstantSource | al-Bukhari 6464 | Buhârî 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Kur’an’ı sürekli tekrar edin. Canım elinde olana yemin ederim ki o, develerin bağlarından kurtulmasından daha hızlı kaçar. |
+| hadithKeepGoingSource | al-Bukhari 5033 | Buhârî 5033 |
 
-## Indonesian (`id`): 162 texts
+## Indonesian (`id`): 228 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -1174,8 +1570,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Izinkan lokasi persis Anda untuk memakai satelit. Data tetap di ponsel ini. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Lokasi di ponsel ini mati. Ketuk untuk menyalakannya. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai. |
+| memorize | Memorize | Hafalan |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Hafalkan beberapa ayat, dan Ascend menghadirkannya kembali sebelum Anda lupa. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend tidak dapat mendengar Anda. Pelajari pelafalannya dengan seorang guru. |
+| memorizeChoose | Choose what to learn | Pilih yang akan dihafal |
+| memorizeNone | Start with a short surah | Mulai dengan surah pendek |
+| ofVerses | {count} of {total} verses | {count} dari {total} ayat |
+| addVerses | Add verses | Tambah ayat |
+| someVerses | Verses | Ayat |
+| fromVerse | From verse | Dari ayat |
+| toVerse | To verse | Sampai ayat |
+| knowAlready | I already know these | Saya sudah hafal ini |
+| knowAlreadyHint | They come up for review over the next {count} days. | Ayat ini muncul untuk diulang selama {count} hari ke depan. |
+| memorizeFromHere | Memorize from here | Hafalkan mulai dari sini |
+| alreadyOnList | These verses are already on your list. | Ayat-ayat ini sudah ada di daftar Anda. |
+| versesAdded | {place} is on your list | {place} ada di daftar Anda |
+| stopReviewing | Stop reviewing | Berhenti mengulang |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Berhenti mengulang {place}? Kemajuannya akan dihapus. |
+| stoppedReviewing | {place} is no longer reviewed | {place} tidak lagi diulang |
+| learnRead | Read the verse a few times, aloud if you can. | Bacalah ayat ini beberapa kali, dengan suara jika bisa. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Setiap kata kedua ditutup. Ucapkan seluruh ayat. |
+| learnFirstWord | Only the first word shows. | Hanya kata pertama yang terlihat. |
+| learnMemory | Now from memory. | Sekarang dari hafalan. |
+| learnJoined | Now together with the verse before it. | Sekarang bersama ayat sebelumnya. |
+| nextStep | Next | Lanjut |
+| again | Again | Ulangi |
+| skip | Skip | Lewati |
+| sayThenUncover | Say the verse, then uncover it. | Ucapkan ayatnya, lalu bukalah. |
+| showNextWord | Show the next word | Tampilkan kata berikutnya |
+| showVerse | Show the verse | Tampilkan ayat |
+| howDidItGo | How did it go? | Bagaimana hasilnya? |
+| neededHelp | Needed help | Perlu bantuan |
+| hesitated | Hesitated | Ragu-ragu |
+| knewIt | Knew it | Hafal |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Kembali dalam {count} hari}} |
+| comesBackTomorrow | Comes back tomorrow | Kembali besok |
+| verseOf | Verse {count} of {total} | Ayat {count} dari {total} |
+| answersSaved | Your answers so far are saved. | Jawaban Anda sejauh ini tersimpan. |
+| coveredWord | Covered word | Kata tertutup |
+| coveredVerse | Verse {verse}, covered | Ayat {verse}, tertutup |
+| doneForToday | Done for today | Selesai untuk hari ini |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} ayat diulang}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} ayat dihafal}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Berikutnya: {place}, dalam {count} hari}} |
+| nextTomorrow | Next: {place}, tomorrow | Berikutnya: {place}, besok |
+| surahFirm | {surah} is firm | {surah} sudah kuat |
+| close | Close | Tutup |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{Ulangi {count} ayat}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{Hafalkan {count} ayat baru}} |
+| nothingDue | Nothing is due today. You can learn something new. | Tidak ada yang perlu diulang hari ini. Anda bisa menghafal yang baru. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{{count} ayat perlu diulang besok.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{Sekitar {count} menit}} |
+| hifzNotStarted | Not started | Belum dimulai |
+| hifzLearning | Learning | Sedang dihafal |
+| hifzNeedsReview | Needs review | Perlu diulang |
+| hifzFirm | Firm | Kuat |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Kuat: setiap ayat tetap Anda ingat selama dua minggu. |
+| timePerDay | Time per day | Waktu per hari |
+| timePerDayHint | When reviews fill this time, new verses wait. | Bila pengulangan mengisi waktu ini, ayat baru menunggu. |
+| reviewEvery | Review everything at least every {count} days | Ulangi semuanya setidaknya setiap {count} hari |
+| helpedBefore | Underlined words needed help before. | Kata bergaris bawah pernah perlu bantuan. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Akan dikatakan kepada sahabat Al-Qur’an: “Bacalah dan naiklah, dan bacalah dengan tartil sebagaimana engkau membacanya di dunia.” |
+| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidzi 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Amalan yang paling dicintai Allah adalah yang paling terus-menerus, walaupun sedikit. |
+| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Jagalah Al-Qur’an dengan terus mengulangnya. Demi Dia yang jiwaku di tangan-Nya, ia lebih cepat lepas daripada unta dari ikatannya. |
+| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
 
-## Russian (`ru`): 160 texts
+## Russian (`ru`): 226 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -1339,8 +1801,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Разрешите точное местоположение, чтобы использовать спутники. Оно остаётся на этом телефоне. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Геолокация на этом телефоне выключена. Нажмите, чтобы включить. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Этот телефон не принимает спутники. Используется выбранное вами место. |
+| memorize | Memorize | Заучивание |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Выучите несколько аятов, и Ascend вернёт их, прежде чем вы их забудете. |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend вас не слышит. Учите произношение с учителем. |
+| memorizeChoose | Choose what to learn | Выбрать, что учить |
+| memorizeNone | Start with a short surah | Начните с короткой суры |
+| ofVerses | {count} of {total} verses | Аятов: {count} из {total} |
+| addVerses | Add verses | Добавить аяты |
+| someVerses | Verses | Аяты |
+| fromVerse | From verse | С аята |
+| toVerse | To verse | По аят |
+| knowAlready | I already know these | Я уже знаю их |
+| knowAlreadyHint | They come up for review over the next {count} days. | Они придут на повторение в течение следующих {count} дней. |
+| memorizeFromHere | Memorize from here | Заучивать отсюда |
+| alreadyOnList | These verses are already on your list. | Эти аяты уже в вашем списке. |
+| versesAdded | {place} is on your list | {place}: добавлено в ваш список |
+| stopReviewing | Stop reviewing | Прекратить повторение |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Прекратить повторение: {place}? Прогресс будет удалён. |
+| stoppedReviewing | {place} is no longer reviewed | {place}: повторение прекращено |
+| learnRead | Read the verse a few times, aloud if you can. | Прочитайте аят несколько раз, по возможности вслух. |
+| learnEveryOther | Every other word is covered. Say the whole verse. | Каждое второе слово закрыто. Произнесите весь аят. |
+| learnFirstWord | Only the first word shows. | Видно только первое слово. |
+| learnMemory | Now from memory. | Теперь по памяти. |
+| learnJoined | Now together with the verse before it. | Теперь вместе с предыдущим аятом. |
+| nextStep | Next | Далее |
+| again | Again | Ещё раз |
+| skip | Skip | Пропустить |
+| sayThenUncover | Say the verse, then uncover it. | Произнесите аят, затем откройте его. |
+| showNextWord | Show the next word | Показать следующее слово |
+| showVerse | Show the verse | Показать аят |
+| howDidItGo | How did it go? | Как получилось? |
+| neededHelp | Needed help | Нужна была помощь |
+| hesitated | Hesitated | С запинкой |
+| knewIt | Knew it | Знаю |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, one{Вернётся через {count} день} few{Вернётся через {count} дня} many{Вернётся через {count} дней} other{Вернётся через {count} дня}} |
+| comesBackTomorrow | Comes back tomorrow | Вернётся завтра |
+| verseOf | Verse {count} of {total} | Аят {count} из {total} |
+| answersSaved | Your answers so far are saved. | Ваши ответы сохранены. |
+| coveredWord | Covered word | Закрытое слово |
+| coveredVerse | Verse {verse}, covered | Аят {verse}, закрыт |
+| doneForToday | Done for today | На сегодня всё |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, one{Повторён {count} аят} few{Повторено {count} аята} many{Повторено {count} аятов} other{Повторено {count} аята}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, one{Выучен {count} аят} few{Выучено {count} аята} many{Выучено {count} аятов} other{Выучено {count} аята}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, one{Далее: {place}, через {count} день} few{Далее: {place}, через {count} дня} many{Далее: {place}, через {count} дней} other{Далее: {place}, через {count} дня}} |
+| nextTomorrow | Next: {place}, tomorrow | Далее: {place}, завтра |
+| surahFirm | {surah} is firm | {surah}: закреплена |
+| close | Close | Закрыть |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, one{Повторить {count} аят} few{Повторить {count} аята} many{Повторить {count} аятов} other{Повторить {count} аята}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, one{Выучить {count} новый аят} few{Выучить {count} новых аята} many{Выучить {count} новых аятов} other{Выучить {count} новых аята}} |
+| nothingDue | Nothing is due today. You can learn something new. | На сегодня ничего нет. Можно выучить что-то новое. |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, one{Завтра — {count} аят.} few{Завтра — {count} аята.} many{Завтра — {count} аятов.} other{Завтра — {count} аята.}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, one{Около {count} минуты} few{Около {count} минут} many{Около {count} минут} other{Около {count} минуты}} |
+| hifzNotStarted | Not started | Не начата |
+| hifzLearning | Learning | Заучивается |
+| hifzNeedsReview | Needs review | Нужно повторить |
+| hifzFirm | Firm | Закреплена |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Закреплена: каждый аят оставался с вами две недели. |
+| timePerDay | Time per day | Время в день |
+| timePerDayHint | When reviews fill this time, new verses wait. | Когда повторение занимает всё это время, новые аяты ждут. |
+| reviewEvery | Review everything at least every {count} days | Повторять всё не реже чем раз в {count} дней |
+| helpedBefore | Underlined words needed help before. | В подчёркнутых словах раньше нужна была помощь. |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Спутнику Корана скажут: «Читай и поднимайся, и читай размеренно, как ты читал в земной жизни». |
+| hadithAscendSource | at-Tirmidhi 2914 | ат-Тирмизи 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Самые любимые Аллахом дела — самые постоянные, даже если их немного. |
+| hadithConstantSource | al-Bukhari 6464 | аль-Бухари 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Постоянно повторяйте Коран. Клянусь Тем, в Чьей руке моя душа, он ускользает быстрее, чем верблюды из своих пут. |
+| hadithKeepGoingSource | al-Bukhari 5033 | аль-Бухари 5033 |
 
-## Chinese (`zh`): 160 texts
+## Chinese (`zh`): 226 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -1504,8 +2032,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | 允许使用精确位置才能使用卫星。位置只保留在本手机上。 |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | 本手机的定位已关闭。点按即可开启。 |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | 本手机无法接收卫星信号。将使用您选择的地点。 |
+| memorize | Memorize | 背诵 |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | 背几节经文，Ascend 会在您忘记之前让它们再次出现。 |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend 听不到您的声音。请跟老师学习发音。 |
+| memorizeChoose | Choose what to learn | 选择要背诵的内容 |
+| memorizeNone | Start with a short surah | 从一个短章开始 |
+| ofVerses | {count} of {total} verses | {count}/{total} 节 |
+| addVerses | Add verses | 添加经文 |
+| someVerses | Verses | 经文 |
+| fromVerse | From verse | 起始节 |
+| toVerse | To verse | 结束节 |
+| knowAlready | I already know these | 这些我已经会背 |
+| knowAlreadyHint | They come up for review over the next {count} days. | 它们会在接下来的 {count} 天里陆续出现供您复习。 |
+| memorizeFromHere | Memorize from here | 从这里开始背诵 |
+| alreadyOnList | These verses are already on your list. | 这些经文已在您的列表中。 |
+| versesAdded | {place} is on your list | {place}已加入您的列表 |
+| stopReviewing | Stop reviewing | 停止复习 |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | 停止复习{place}？其进度将被删除。 |
+| stoppedReviewing | {place} is no longer reviewed | {place}不再复习 |
+| learnRead | Read the verse a few times, aloud if you can. | 把这节读几遍，可以的话读出声来。 |
+| learnEveryOther | Every other word is covered. Say the whole verse. | 每隔一个词被遮住。请说出整节。 |
+| learnFirstWord | Only the first word shows. | 只显示第一个词。 |
+| learnMemory | Now from memory. | 现在凭记忆背诵。 |
+| learnJoined | Now together with the verse before it. | 现在连同前一节一起背。 |
+| nextStep | Next | 下一步 |
+| again | Again | 再来一次 |
+| skip | Skip | 跳过 |
+| sayThenUncover | Say the verse, then uncover it. | 先说出这节，再揭开它。 |
+| showNextWord | Show the next word | 显示下一个词 |
+| showVerse | Show the verse | 显示整节 |
+| howDidItGo | How did it go? | 背得怎么样？ |
+| neededHelp | Needed help | 需要帮助 |
+| hesitated | Hesitated | 有些犹豫 |
+| knewIt | Knew it | 记得 |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} 天后再出现}} |
+| comesBackTomorrow | Comes back tomorrow | 明天再出现 |
+| verseOf | Verse {count} of {total} | 第 {count} 节，共 {total} 节 |
+| answersSaved | Your answers so far are saved. | 您目前的回答已保存。 |
+| coveredWord | Covered word | 被遮住的词 |
+| coveredVerse | Verse {verse}, covered | 第 {verse} 节，已遮住 |
+| doneForToday | Done for today | 今天的已完成 |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{复习了 {count} 节}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{背会 {count} 节}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{接下来：{place}，{count} 天后}} |
+| nextTomorrow | Next: {place}, tomorrow | 接下来：{place}，明天 |
+| surahFirm | {surah} is firm | {surah}已牢固 |
+| close | Close | 关闭 |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{复习 {count} 节}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{学习 {count} 节新经文}} |
+| nothingDue | Nothing is due today. You can learn something new. | 今天没有要复习的。您可以背些新的。 |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{明天有 {count} 节要复习。}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{约 {count} 分钟}} |
+| hifzNotStarted | Not started | 未开始 |
+| hifzLearning | Learning | 背诵中 |
+| hifzNeedsReview | Needs review | 需要复习 |
+| hifzFirm | Firm | 牢固 |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | 牢固：每一节都在您的记忆中保持了两周。 |
+| timePerDay | Time per day | 每天的时间 |
+| timePerDayHint | When reviews fill this time, new verses wait. | 当复习占满这段时间时，新经文会等待。 |
+| reviewEvery | Review everything at least every {count} days | 至少每 {count} 天复习一遍全部 |
+| helpedBefore | Underlined words needed help before. | 带下划线的词以前需要过帮助。 |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | 将对《古兰经》的同伴说：“诵读并上升吧，像你在今世那样从容地诵读。” |
+| hadithAscendSource | at-Tirmidhi 2914 | 提尔米济圣训集 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | 安拉最喜爱的善功是最持久的，即使它微少。 |
+| hadithConstantSource | al-Bukhari 6464 | 布哈里圣训集 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | 你们要经常温习《古兰经》。以掌握我生命的主发誓，它比骆驼挣脱绳索溜走得更快。 |
+| hadithKeepGoingSource | al-Bukhari 5033 | 布哈里圣训集 5033 |
 
-## Hindi (`hi`): 161 texts
+## Hindi (`hi`): 227 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -1670,8 +2264,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | सैटेलाइट के लिए अपनी सटीक लोकेशन की अनुमति दें। यह इसी फ़ोन पर रहती है। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | इस फ़ोन पर लोकेशन बंद है। चालू करने के लिए टैप करें। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | यह फ़ोन सैटेलाइट नहीं पकड़ सकता। आपकी चुनी हुई जगह उपयोग होती है। |
+| memorize | Memorize | याद करें |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | कुछ आयतें याद करें, और भूलने से पहले Ascend उन्हें फिर सामने लाता है। |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend आपको सुन नहीं सकता। उच्चारण किसी उस्ताद से सीखें। |
+| memorizeChoose | Choose what to learn | चुनें कि क्या याद करना है |
+| memorizeNone | Start with a short surah | किसी छोटी सूरह से शुरू करें |
+| ofVerses | {count} of {total} verses | {total} में से {count} आयतें |
+| addVerses | Add verses | आयतें जोड़ें |
+| someVerses | Verses | आयतें |
+| fromVerse | From verse | आयत से |
+| toVerse | To verse | आयत तक |
+| knowAlready | I already know these | ये मुझे पहले से याद हैं |
+| knowAlreadyHint | They come up for review over the next {count} days. | ये अगले {count} दिनों में दोहराने के लिए आएँगी। |
+| memorizeFromHere | Memorize from here | यहाँ से याद करें |
+| alreadyOnList | These verses are already on your list. | ये आयतें पहले से आपकी सूची में हैं। |
+| versesAdded | {place} is on your list | {place} आपकी सूची में है |
+| stopReviewing | Stop reviewing | दोहराना बंद करें |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} को दोहराना बंद करें? इसकी प्रगति मिट जाएगी। |
+| stoppedReviewing | {place} is no longer reviewed | {place} अब नहीं दोहराई जाएगी |
+| learnRead | Read the verse a few times, aloud if you can. | आयत को कुछ बार पढ़ें, हो सके तो आवाज़ से। |
+| learnEveryOther | Every other word is covered. Say the whole verse. | हर दूसरा शब्द ढका है। पूरी आयत बोलें। |
+| learnFirstWord | Only the first word shows. | केवल पहला शब्द दिखता है। |
+| learnMemory | Now from memory. | अब याद से। |
+| learnJoined | Now together with the verse before it. | अब इससे पहले वाली आयत के साथ। |
+| nextStep | Next | आगे |
+| again | Again | फिर से |
+| skip | Skip | छोड़ें |
+| sayThenUncover | Say the verse, then uncover it. | आयत बोलें, फिर उसे खोलें। |
+| showNextWord | Show the next word | अगला शब्द दिखाएँ |
+| showVerse | Show the verse | आयत दिखाएँ |
+| howDidItGo | How did it go? | कैसा रहा? |
+| neededHelp | Needed help | मदद लगी |
+| hesitated | Hesitated | रुक-रुक कर |
+| knewIt | Knew it | याद थी |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} दिन में फिर आएगी}} |
+| comesBackTomorrow | Comes back tomorrow | कल फिर आएगी |
+| verseOf | Verse {count} of {total} | {total} में से आयत {count} |
+| answersSaved | Your answers so far are saved. | अब तक के आपके जवाब सहेजे गए हैं। |
+| coveredWord | Covered word | ढका शब्द |
+| coveredVerse | Verse {verse}, covered | आयत {verse}, ढकी हुई |
+| doneForToday | Done for today | आज का पूरा हुआ |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} आयत दोहराई} other{{count} आयतें दोहराईं}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} आयत याद की} other{{count} आयतें याद कीं}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{अगला: {place}, {count} दिन में}} |
+| nextTomorrow | Next: {place}, tomorrow | अगला: {place}, कल |
+| surahFirm | {surah} is firm | {surah} पक्की हुई |
+| close | Close | बंद करें |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} आयत दोहराएँ} other{{count} आयतें दोहराएँ}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} नई आयत याद करें} other{{count} नई आयतें याद करें}} |
+| nothingDue | Nothing is due today. You can learn something new. | आज दोहराने को कुछ नहीं। आप कुछ नया याद कर सकते हैं। |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{कल {count} आयत दोहरानी है।} other{कल {count} आयतें दोहरानी हैं।}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{लगभग {count} मिनट}} |
+| hifzNotStarted | Not started | शुरू नहीं हुई |
+| hifzLearning | Learning | याद हो रही है |
+| hifzNeedsReview | Needs review | दोहराने की ज़रूरत |
+| hifzFirm | Firm | पक्की |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | पक्की: हर आयत दो हफ़्ते आपको याद रही। |
+| timePerDay | Time per day | रोज़ का समय |
+| timePerDayHint | When reviews fill this time, new verses wait. | जब दोहराने में यह समय पूरा हो जाए, तो नई आयतें रुकती हैं। |
+| reviewEvery | Review everything at least every {count} days | सब कुछ कम से कम हर {count} दिन में दोहराएँ |
+| helpedBefore | Underlined words needed help before. | रेखांकित शब्दों में पहले मदद लगी थी। |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | क़ुरआन वाले से कहा जाएगा: “पढ़ो और चढ़ते जाओ, और ठहर-ठहर कर पढ़ो जैसे तुम दुनिया में पढ़ते थे।” |
+| hadithAscendSource | at-Tirmidhi 2914 | तिर्मिज़ी 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | अल्लाह को सबसे प्यारे अमल वे हैं जो सबसे पाबंदी से किए जाएँ, चाहे थोड़े हों। |
+| hadithConstantSource | al-Bukhari 6464 | बुख़ारी 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | क़ुरआन को बराबर दोहराते रहो। उसकी क़सम जिसके हाथ में मेरी जान है, यह ऊँटों के अपनी रस्सियों से छूटने से भी तेज़ निकल जाता है। |
+| hadithKeepGoingSource | al-Bukhari 5033 | बुख़ारी 5033 |
 
-## Bengali (`bn`): 161 texts
+## Bengali (`bn`): 227 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -1836,8 +2496,74 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | স্যাটেলাইট ব্যবহার করতে আপনার সঠিক অবস্থানের অনুমতি দিন। এটি এই ফোনেই থাকে। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | এই ফোনে অবস্থান বন্ধ আছে। চালু করতে ট্যাপ করুন। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে। |
+| memorize | Memorize | মুখস্থ করুন |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | কয়েকটি আয়াত মুখস্থ করুন, ভুলে যাওয়ার আগেই Ascend সেগুলো আবার সামনে আনবে। |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend আপনাকে শুনতে পায় না। উচ্চারণ একজন শিক্ষকের কাছে শিখুন। |
+| memorizeChoose | Choose what to learn | কী মুখস্থ করবেন বেছে নিন |
+| memorizeNone | Start with a short surah | একটি ছোট সূরা দিয়ে শুরু করুন |
+| ofVerses | {count} of {total} verses | {total}-এর মধ্যে {count} আয়াত |
+| addVerses | Add verses | আয়াত যোগ করুন |
+| someVerses | Verses | আয়াত |
+| fromVerse | From verse | যে আয়াত থেকে |
+| toVerse | To verse | যে আয়াত পর্যন্ত |
+| knowAlready | I already know these | এগুলো আমার আগেই মুখস্থ |
+| knowAlreadyHint | They come up for review over the next {count} days. | এগুলো আগামী {count} দিনে ভাগ হয়ে পুনরাবৃত্তির জন্য আসবে। |
+| memorizeFromHere | Memorize from here | এখান থেকে মুখস্থ করুন |
+| alreadyOnList | These verses are already on your list. | এই আয়াতগুলো আগেই আপনার তালিকায় আছে। |
+| versesAdded | {place} is on your list | {place} আপনার তালিকায় আছে |
+| stopReviewing | Stop reviewing | পুনরাবৃত্তি বন্ধ করুন |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} পুনরাবৃত্তি বন্ধ করবেন? এর অগ্রগতি মুছে যাবে। |
+| stoppedReviewing | {place} is no longer reviewed | {place} আর পুনরাবৃত্তি হবে না |
+| learnRead | Read the verse a few times, aloud if you can. | আয়াতটি কয়েকবার পড়ুন, পারলে শব্দ করে। |
+| learnEveryOther | Every other word is covered. Say the whole verse. | একটি বাদে একটি শব্দ ঢাকা। পুরো আয়াতটি বলুন। |
+| learnFirstWord | Only the first word shows. | শুধু প্রথম শব্দটি দেখা যাচ্ছে। |
+| learnMemory | Now from memory. | এবার মুখস্থ থেকে। |
+| learnJoined | Now together with the verse before it. | এবার আগের আয়াতের সঙ্গে একসাথে। |
+| nextStep | Next | পরবর্তী |
+| again | Again | আবার |
+| skip | Skip | এড়িয়ে যান |
+| sayThenUncover | Say the verse, then uncover it. | আয়াতটি বলুন, তারপর খুলুন। |
+| showNextWord | Show the next word | পরের শব্দ দেখান |
+| showVerse | Show the verse | আয়াত দেখান |
+| howDidItGo | How did it go? | কেমন হলো? |
+| neededHelp | Needed help | সাহায্য লেগেছে |
+| hesitated | Hesitated | থেমে থেমে |
+| knewIt | Knew it | মনে ছিল |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} দিন পর আবার আসবে}} |
+| comesBackTomorrow | Comes back tomorrow | আগামীকাল আবার আসবে |
+| verseOf | Verse {count} of {total} | {total}-এর মধ্যে আয়াত {count} |
+| answersSaved | Your answers so far are saved. | এ পর্যন্ত আপনার উত্তরগুলো সংরক্ষিত হয়েছে। |
+| coveredWord | Covered word | ঢাকা শব্দ |
+| coveredVerse | Verse {verse}, covered | আয়াত {verse}, ঢাকা |
+| doneForToday | Done for today | আজকের মতো শেষ |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} আয়াত পুনরাবৃত্তি}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} আয়াত মুখস্থ}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{পরবর্তী: {place}, {count} দিন পর}} |
+| nextTomorrow | Next: {place}, tomorrow | পরবর্তী: {place}, আগামীকাল |
+| surahFirm | {surah} is firm | {surah} পাকা হয়েছে |
+| close | Close | বন্ধ করুন |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{{count} আয়াত পুনরাবৃত্তি করুন}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{{count} নতুন আয়াত মুখস্থ করুন}} |
+| nothingDue | Nothing is due today. You can learn something new. | আজ পুনরাবৃত্তির কিছু নেই। আপনি নতুন কিছু মুখস্থ করতে পারেন। |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{আগামীকাল {count} আয়াত পুনরাবৃত্তির জন্য আছে।}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{প্রায় {count} মিনিট}} |
+| hifzNotStarted | Not started | শুরু হয়নি |
+| hifzLearning | Learning | মুখস্থ চলছে |
+| hifzNeedsReview | Needs review | পুনরাবৃত্তি দরকার |
+| hifzFirm | Firm | পাকা |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | পাকা: প্রতিটি আয়াত দুই সপ্তাহ আপনার মনে থেকেছে। |
+| timePerDay | Time per day | প্রতিদিনের সময় |
+| timePerDayHint | When reviews fill this time, new verses wait. | পুনরাবৃত্তিতে এই সময় পূর্ণ হলে নতুন আয়াত অপেক্ষা করে। |
+| reviewEvery | Review everything at least every {count} days | অন্তত প্রতি {count} দিনে সবকিছু পুনরাবৃত্তি করুন |
+| helpedBefore | Underlined words needed help before. | নিচে দাগ দেওয়া শব্দে আগে সাহায্য লেগেছিল। |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | কুরআনের সঙ্গীকে বলা হবে: “পড়ো এবং উপরে ওঠো, আর ধীরে ধীরে পড়ো যেমন দুনিয়ায় পড়তে।” |
+| hadithAscendSource | at-Tirmidhi 2914 | তিরমিযী 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা সবচেয়ে নিয়মিত, যদিও তা অল্প হয়। |
+| hadithConstantSource | al-Bukhari 6464 | বুখারী 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | কুরআন নিয়মিত পুনরাবৃত্তি করতে থাকো। যাঁর হাতে আমার প্রাণ তাঁর শপথ, এটি দড়ি থেকে উটের ছুটে যাওয়ার চেয়েও দ্রুত চলে যায়। |
+| hadithKeepGoingSource | al-Bukhari 5033 | বুখারী 5033 |
 
-## Urdu (`ur`): 161 texts
+## Urdu (`ur`): 227 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -2002,3 +2728,69 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | سیٹلائٹ استعمال کرنے کے لیے اپنے درست مقام کی اجازت دیں۔ یہ اسی فون پر رہتا ہے۔ |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | اس فون پر مقام بند ہے۔ آن کرنے کے لیے ٹیپ کریں۔ |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔ |
+| memorize | Memorize | حفظ کریں |
+| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | چند آیات یاد کریں، اور بھولنے سے پہلے Ascend انہیں دوبارہ سامنے لاتا ہے۔ |
+| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend آپ کو سن نہیں سکتا۔ تلفظ کسی استاد سے سیکھیں۔ |
+| memorizeChoose | Choose what to learn | چنیں کہ کیا یاد کرنا ہے |
+| memorizeNone | Start with a short surah | کسی چھوٹی سورت سے شروع کریں |
+| ofVerses | {count} of {total} verses | {total} میں سے {count} آیات |
+| addVerses | Add verses | آیات شامل کریں |
+| someVerses | Verses | آیات |
+| fromVerse | From verse | آیت سے |
+| toVerse | To verse | آیت تک |
+| knowAlready | I already know these | یہ مجھے پہلے سے یاد ہیں |
+| knowAlreadyHint | They come up for review over the next {count} days. | یہ اگلے {count} دنوں میں دہرائی کے لیے آئیں گی۔ |
+| memorizeFromHere | Memorize from here | یہاں سے حفظ کریں |
+| alreadyOnList | These verses are already on your list. | یہ آیات پہلے سے آپ کی فہرست میں ہیں۔ |
+| versesAdded | {place} is on your list | {place} آپ کی فہرست میں ہے |
+| stopReviewing | Stop reviewing | دہرانا بند کریں |
+| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} کو دہرانا بند کریں؟ اس کی پیش رفت حذف ہو جائے گی۔ |
+| stoppedReviewing | {place} is no longer reviewed | {place} اب نہیں دہرائی جائے گی |
+| learnRead | Read the verse a few times, aloud if you can. | آیت چند بار پڑھیں، ممکن ہو تو آواز سے۔ |
+| learnEveryOther | Every other word is covered. Say the whole verse. | ہر دوسرا لفظ ڈھکا ہے۔ پوری آیت کہیں۔ |
+| learnFirstWord | Only the first word shows. | صرف پہلا لفظ نظر آ رہا ہے۔ |
+| learnMemory | Now from memory. | اب زبانی۔ |
+| learnJoined | Now together with the verse before it. | اب اس سے پہلی آیت کے ساتھ۔ |
+| nextStep | Next | اگلا |
+| again | Again | دوبارہ |
+| skip | Skip | چھوڑیں |
+| sayThenUncover | Say the verse, then uncover it. | آیت کہیں، پھر اسے کھولیں۔ |
+| showNextWord | Show the next word | اگلا لفظ دکھائیں |
+| showVerse | Show the verse | آیت دکھائیں |
+| howDidItGo | How did it go? | کیسا رہا؟ |
+| neededHelp | Needed help | مدد لگی |
+| hesitated | Hesitated | اٹک اٹک کر |
+| knewIt | Knew it | یاد تھی |
+| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} دن بعد دوبارہ آئے گی}} |
+| comesBackTomorrow | Comes back tomorrow | کل دوبارہ آئے گی |
+| verseOf | Verse {count} of {total} | {total} میں سے آیت {count} |
+| answersSaved | Your answers so far are saved. | اب تک کے آپ کے جواب محفوظ ہیں۔ |
+| coveredWord | Covered word | ڈھکا لفظ |
+| coveredVerse | Verse {verse}, covered | آیت {verse}، ڈھکی ہوئی |
+| doneForToday | Done for today | آج کا مکمل ہوا |
+| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} آیت دہرائی} other{{count} آیات دہرائیں}} |
+| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} آیت یاد کی} other{{count} آیات یاد کیں}} |
+| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{اگلا: {place}، {count} دن بعد}} |
+| nextTomorrow | Next: {place}, tomorrow | اگلا: {place}، کل |
+| surahFirm | {surah} is firm | {surah} پختہ ہوئی |
+| close | Close | بند کریں |
+| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} آیت دہرائیں} other{{count} آیات دہرائیں}} |
+| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} نئی آیت یاد کریں} other{{count} نئی آیات یاد کریں}} |
+| nothingDue | Nothing is due today. You can learn something new. | آج دہرانے کو کچھ نہیں۔ آپ کچھ نیا یاد کر سکتے ہیں۔ |
+| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{کل {count} آیت دہرانی ہے۔} other{کل {count} آیات دہرانی ہیں۔}} |
+| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{تقریباً {count} منٹ}} |
+| hifzNotStarted | Not started | شروع نہیں ہوئی |
+| hifzLearning | Learning | یاد ہو رہی ہے |
+| hifzNeedsReview | Needs review | دہرانے کی ضرورت |
+| hifzFirm | Firm | پختہ |
+| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | پختہ: ہر آیت دو ہفتے آپ کو یاد رہی۔ |
+| timePerDay | Time per day | روزانہ کا وقت |
+| timePerDayHint | When reviews fill this time, new verses wait. | جب دہرانے میں یہ وقت پورا ہو جائے تو نئی آیات انتظار کرتی ہیں۔ |
+| reviewEvery | Review everything at least every {count} days | سب کچھ کم از کم ہر {count} دن میں دہرائیں |
+| helpedBefore | Underlined words needed help before. | خط کشیدہ الفاظ میں پہلے مدد لگی تھی۔ |
+| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | صاحبِ قرآن سے کہا جائے گا: ”پڑھو اور چڑھتے جاؤ، اور ٹھہر ٹھہر کر پڑھو جیسے تم دنیا میں پڑھتے تھے۔“ |
+| hadithAscendSource | at-Tirmidhi 2914 | ترمذی 2914 |
+| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | اللہ کو سب سے پیارے اعمال وہ ہیں جو سب سے زیادہ پابندی سے ہوں، چاہے تھوڑے ہوں۔ |
+| hadithConstantSource | al-Bukhari 6464 | بخاری 6464 |
+| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | قرآن کو برابر دہراتے رہو۔ اس کی قسم جس کے ہاتھ میں میری جان ہے، یہ اونٹوں کے اپنی رسیوں سے نکل بھاگنے سے بھی تیز نکل جاتا ہے۔ |
+| hadithKeepGoingSource | al-Bukhari 5033 | بخاری 5033 |

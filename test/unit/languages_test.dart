@@ -62,6 +62,16 @@ void main() {
           l10n.datesChosen(count),
           l10n.days(count),
           l10n.daysInARow(count),
+          l10n.versesReviewed(count),
+          l10n.versesLearned(count),
+          l10n.reviewVerses(count),
+          l10n.learnVerses(count),
+          l10n.dueTomorrow(count),
+          l10n.aboutMinutes(count),
+          if (count > 1) l10n.comesBackIn(count),
+          if (count > 1) l10n.nextDue('X', count),
+          if (count > 6) l10n.knowAlreadyHint(count),
+          if (count > 6) l10n.reviewEvery(count),
         ]) {
           // Arabic has words for one and two.
           if (language == AppLanguage.arabic && (count == 1 || count == 2)) {

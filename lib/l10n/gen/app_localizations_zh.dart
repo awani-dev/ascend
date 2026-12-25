@@ -2325,4 +2325,278 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get satellitesUnavailable => '本手机无法接收卫星信号。将使用您选择的地点。';
+
+  @override
+  String get memorize => '背诵';
+
+  @override
+  String get memorizeIntro => '背几节经文，Ascend 会在您忘记之前让它们再次出现。';
+
+  @override
+  String get memorizeTeacher => 'Ascend 听不到您的声音。请跟老师学习发音。';
+
+  @override
+  String get memorizeChoose => '选择要背诵的内容';
+
+  @override
+  String get memorizeNone => '从一个短章开始';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$count/$total 节';
+  }
+
+  @override
+  String get addVerses => '添加经文';
+
+  @override
+  String get someVerses => '经文';
+
+  @override
+  String get fromVerse => '起始节';
+
+  @override
+  String get toVerse => '结束节';
+
+  @override
+  String get knowAlready => '这些我已经会背';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return '它们会在接下来的 $count 天里陆续出现供您复习。';
+  }
+
+  @override
+  String get memorizeFromHere => '从这里开始背诵';
+
+  @override
+  String get alreadyOnList => '这些经文已在您的列表中。';
+
+  @override
+  String versesAdded(String place) {
+    return '$place已加入您的列表';
+  }
+
+  @override
+  String get stopReviewing => '停止复习';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return '停止复习$place？其进度将被删除。';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place不再复习';
+  }
+
+  @override
+  String get learnRead => '把这节读几遍，可以的话读出声来。';
+
+  @override
+  String get learnEveryOther => '每隔一个词被遮住。请说出整节。';
+
+  @override
+  String get learnFirstWord => '只显示第一个词。';
+
+  @override
+  String get learnMemory => '现在凭记忆背诵。';
+
+  @override
+  String get learnJoined => '现在连同前一节一起背。';
+
+  @override
+  String get nextStep => '下一步';
+
+  @override
+  String get again => '再来一次';
+
+  @override
+  String get skip => '跳过';
+
+  @override
+  String get sayThenUncover => '先说出这节，再揭开它。';
+
+  @override
+  String get showNextWord => '显示下一个词';
+
+  @override
+  String get showVerse => '显示整节';
+
+  @override
+  String get howDidItGo => '背得怎么样？';
+
+  @override
+  String get neededHelp => '需要帮助';
+
+  @override
+  String get hesitated => '有些犹豫';
+
+  @override
+  String get knewIt => '记得';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天后再出现',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => '明天再出现';
+
+  @override
+  String verseOf(String count, String total) {
+    return '第 $count 节，共 $total 节';
+  }
+
+  @override
+  String get answersSaved => '您目前的回答已保存。';
+
+  @override
+  String get coveredWord => '被遮住的词';
+
+  @override
+  String coveredVerse(String verse) {
+    return '第 $verse 节，已遮住';
+  }
+
+  @override
+  String get doneForToday => '今天的已完成';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '复习了 $count 节',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '背会 $count 节',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '接下来：$place，$count 天后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return '接下来：$place，明天';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah已牢固';
+  }
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '复习 $count 节',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '学习 $count 节新经文',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue => '今天没有要复习的。您可以背些新的。';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '明天有 $count 节要复习。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '约 $count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => '未开始';
+
+  @override
+  String get hifzLearning => '背诵中';
+
+  @override
+  String get hifzNeedsReview => '需要复习';
+
+  @override
+  String get hifzFirm => '牢固';
+
+  @override
+  String get hifzFirmMeaning => '牢固：每一节都在您的记忆中保持了两周。';
+
+  @override
+  String get timePerDay => '每天的时间';
+
+  @override
+  String get timePerDayHint => '当复习占满这段时间时，新经文会等待。';
+
+  @override
+  String reviewEvery(int count) {
+    return '至少每 $count 天复习一遍全部';
+  }
+
+  @override
+  String get helpedBefore => '带下划线的词以前需要过帮助。';
+
+  @override
+  String get hadithAscend => '将对《古兰经》的同伴说：“诵读并上升吧，像你在今世那样从容地诵读。”';
+
+  @override
+  String get hadithAscendSource => '提尔米济圣训集 2914';
+
+  @override
+  String get hadithConstant => '安拉最喜爱的善功是最持久的，即使它微少。';
+
+  @override
+  String get hadithConstantSource => '布哈里圣训集 6464';
+
+  @override
+  String get hadithKeepGoing => '你们要经常温习《古兰经》。以掌握我生命的主发誓，它比骆驼挣脱绳索溜走得更快。';
+
+  @override
+  String get hadithKeepGoingSource => '布哈里圣训集 5033';
 }

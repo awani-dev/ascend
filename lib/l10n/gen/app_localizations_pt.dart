@@ -2447,4 +2447,293 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'Este telefone não recebe satélites. É usado o lugar que você escolheu.';
+
+  @override
+  String get memorize => 'Memorizar';
+
+  @override
+  String get memorizeIntro =>
+      'Aprenda alguns versículos, e o Ascend os traz de volta antes que você os esqueça.';
+
+  @override
+  String get memorizeTeacher =>
+      'O Ascend não pode ouvir você. Aprenda a pronúncia com um professor.';
+
+  @override
+  String get memorizeChoose => 'Escolher o que aprender';
+
+  @override
+  String get memorizeNone => 'Comece com uma sura curta';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$count de $total versículos';
+  }
+
+  @override
+  String get addVerses => 'Adicionar versículos';
+
+  @override
+  String get someVerses => 'Versículos';
+
+  @override
+  String get fromVerse => 'Do versículo';
+
+  @override
+  String get toVerse => 'Até o versículo';
+
+  @override
+  String get knowAlready => 'Já sei estes';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'Eles aparecem para revisão ao longo dos próximos $count dias.';
+  }
+
+  @override
+  String get memorizeFromHere => 'Memorizar a partir daqui';
+
+  @override
+  String get alreadyOnList => 'Estes versículos já estão na sua lista.';
+
+  @override
+  String versesAdded(String place) {
+    return '$place está na sua lista';
+  }
+
+  @override
+  String get stopReviewing => 'Parar de revisar';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return 'Parar de revisar $place? O progresso será excluído.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place não é mais revisada';
+  }
+
+  @override
+  String get learnRead =>
+      'Leia o versículo algumas vezes, em voz alta se puder.';
+
+  @override
+  String get learnEveryOther =>
+      'Uma palavra sim, outra não, está coberta. Diga o versículo inteiro.';
+
+  @override
+  String get learnFirstWord => 'Só a primeira palavra aparece.';
+
+  @override
+  String get learnMemory => 'Agora de memória.';
+
+  @override
+  String get learnJoined => 'Agora junto com o versículo anterior.';
+
+  @override
+  String get nextStep => 'Avançar';
+
+  @override
+  String get again => 'De novo';
+
+  @override
+  String get skip => 'Pular';
+
+  @override
+  String get sayThenUncover => 'Diga o versículo e depois descubra-o.';
+
+  @override
+  String get showNextWord => 'Mostrar a próxima palavra';
+
+  @override
+  String get showVerse => 'Mostrar o versículo';
+
+  @override
+  String get howDidItGo => 'Como foi?';
+
+  @override
+  String get neededHelp => 'Precisei de ajuda';
+
+  @override
+  String get hesitated => 'Hesitei';
+
+  @override
+  String get knewIt => 'Sabia';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Volta em $count dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'Volta amanhã';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'Versículo $count de $total';
+  }
+
+  @override
+  String get answersSaved => 'Suas respostas até aqui estão salvas.';
+
+  @override
+  String get coveredWord => 'Palavra coberta';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'Versículo $verse, coberto';
+  }
+
+  @override
+  String get doneForToday => 'Pronto por hoje';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versículos revisados',
+      one: '$count versículo revisado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versículos aprendidos',
+      one: '$count versículo aprendido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A seguir: $place, em $count dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'A seguir: $place, amanhã';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah está firme';
+  }
+
+  @override
+  String get close => 'Fechar';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Revisar $count versículos',
+      one: 'Revisar $count versículo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aprender $count versículos novos',
+      one: 'Aprender $count versículo novo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue => 'Nada para hoje. Você pode aprender algo novo.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versículos para amanhã.',
+      one: '$count versículo para amanhã.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cerca de $count minutos',
+      one: 'Cerca de $count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'Não iniciada';
+
+  @override
+  String get hifzLearning => 'Aprendendo';
+
+  @override
+  String get hifzNeedsReview => 'Precisa de revisão';
+
+  @override
+  String get hifzFirm => 'Firme';
+
+  @override
+  String get hifzFirmMeaning =>
+      'Firme: cada versículo ficou com você por duas semanas.';
+
+  @override
+  String get timePerDay => 'Tempo por dia';
+
+  @override
+  String get timePerDayHint =>
+      'Quando as revisões ocupam este tempo, os versículos novos esperam.';
+
+  @override
+  String reviewEvery(int count) {
+    return 'Revisar tudo pelo menos a cada $count dias';
+  }
+
+  @override
+  String get helpedBefore => 'As palavras sublinhadas já precisaram de ajuda.';
+
+  @override
+  String get hadithAscend =>
+      'Ao companheiro do Alcorão será dito: “Recita e ascende, e recita com calma como fazias no mundo.”';
+
+  @override
+  String get hadithAscendSource => 'at-Tirmidhi 2914';
+
+  @override
+  String get hadithConstant =>
+      'As obras mais amadas por Allah são as mais constantes, mesmo que sejam poucas.';
+
+  @override
+  String get hadithConstantSource => 'al-Bukhari 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'Revisai sempre o Alcorão. Por Aquele em cuja mão está a minha alma, ele escapa mais depressa do que os camelos das suas cordas.';
+
+  @override
+  String get hadithKeepGoingSource => 'al-Bukhari 5033';
 }

@@ -2460,4 +2460,294 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'Dieses Handy kann keine Satelliten empfangen. Der gewählte Ort wird verwendet.';
+
+  @override
+  String get memorize => 'Auswendig lernen';
+
+  @override
+  String get memorizeIntro =>
+      'Lerne ein paar Verse, und Ascend bringt sie zurück, bevor du sie vergisst.';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend kann dich nicht hören. Lerne die Aussprache bei einem Lehrer.';
+
+  @override
+  String get memorizeChoose => 'Auswählen, was du lernst';
+
+  @override
+  String get memorizeNone => 'Beginne mit einer kurzen Sure';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$count von $total Versen';
+  }
+
+  @override
+  String get addVerses => 'Verse hinzufügen';
+
+  @override
+  String get someVerses => 'Verse';
+
+  @override
+  String get fromVerse => 'Von Vers';
+
+  @override
+  String get toVerse => 'Bis Vers';
+
+  @override
+  String get knowAlready => 'Die kann ich schon';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'Sie kommen in den nächsten $count Tagen zur Wiederholung.';
+  }
+
+  @override
+  String get memorizeFromHere => 'Ab hier auswendig lernen';
+
+  @override
+  String get alreadyOnList => 'Diese Verse stehen schon auf deiner Liste.';
+
+  @override
+  String versesAdded(String place) {
+    return '$place steht auf deiner Liste';
+  }
+
+  @override
+  String get stopReviewing => 'Nicht mehr wiederholen';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return '$place nicht mehr wiederholen? Der Fortschritt wird gelöscht.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place wird nicht mehr wiederholt';
+  }
+
+  @override
+  String get learnRead => 'Lies den Vers ein paarmal, laut, wenn es geht.';
+
+  @override
+  String get learnEveryOther =>
+      'Jedes zweite Wort ist verdeckt. Sprich den ganzen Vers.';
+
+  @override
+  String get learnFirstWord => 'Nur das erste Wort ist zu sehen.';
+
+  @override
+  String get learnMemory => 'Jetzt auswendig.';
+
+  @override
+  String get learnJoined => 'Jetzt zusammen mit dem Vers davor.';
+
+  @override
+  String get nextStep => 'Weiter';
+
+  @override
+  String get again => 'Noch einmal';
+
+  @override
+  String get skip => 'Überspringen';
+
+  @override
+  String get sayThenUncover => 'Sprich den Vers und decke ihn dann auf.';
+
+  @override
+  String get showNextWord => 'Nächstes Wort zeigen';
+
+  @override
+  String get showVerse => 'Vers zeigen';
+
+  @override
+  String get howDidItGo => 'Wie ging es?';
+
+  @override
+  String get neededHelp => 'Brauchte Hilfe';
+
+  @override
+  String get hesitated => 'Gezögert';
+
+  @override
+  String get knewIt => 'Gewusst';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kommt in $count Tagen wieder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'Kommt morgen wieder';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'Vers $count von $total';
+  }
+
+  @override
+  String get answersSaved => 'Deine bisherigen Antworten sind gespeichert.';
+
+  @override
+  String get coveredWord => 'Verdecktes Wort';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'Vers $verse, verdeckt';
+  }
+
+  @override
+  String get doneForToday => 'Für heute fertig';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verse wiederholt',
+      one: '$count Vers wiederholt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verse gelernt',
+      one: '$count Vers gelernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Als Nächstes: $place, in $count Tagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'Als Nächstes: $place, morgen';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah sitzt fest';
+  }
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verse wiederholen',
+      one: '$count Vers wiederholen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue Verse lernen',
+      one: '$count neuen Vers lernen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue =>
+      'Heute ist nichts fällig. Du kannst etwas Neues lernen.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Morgen sind $count Verse fällig.',
+      one: 'Morgen ist $count Vers fällig.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Etwa $count Minuten',
+      one: 'Etwa $count Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'Nicht begonnen';
+
+  @override
+  String get hifzLearning => 'Wird gelernt';
+
+  @override
+  String get hifzNeedsReview => 'Braucht Wiederholung';
+
+  @override
+  String get hifzFirm => 'Sitzt fest';
+
+  @override
+  String get hifzFirmMeaning =>
+      'Sitzt fest: Jeder Vers ist dir zwei Wochen lang geblieben.';
+
+  @override
+  String get timePerDay => 'Zeit pro Tag';
+
+  @override
+  String get timePerDayHint =>
+      'Wenn Wiederholungen diese Zeit füllen, warten neue Verse.';
+
+  @override
+  String reviewEvery(int count) {
+    return 'Alles mindestens alle $count Tage wiederholen';
+  }
+
+  @override
+  String get helpedBefore =>
+      'Bei unterstrichenen Wörtern brauchtest du schon Hilfe.';
+
+  @override
+  String get hadithAscend =>
+      'Zum Gefährten des Quran wird gesagt werden: „Trage vor und steige auf, und trage mit Sorgfalt vor, wie du es in der Welt getan hast.“';
+
+  @override
+  String get hadithAscendSource => 'at-Tirmidhi 2914';
+
+  @override
+  String get hadithConstant =>
+      'Die Taten, die Allah am liebsten sind, sind die beständigsten, auch wenn es wenige sind.';
+
+  @override
+  String get hadithConstantSource => 'al-Bukhari 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'Wiederholt den Quran beständig. Bei Dem, in Dessen Hand meine Seele ist, er entgleitet schneller als Kamele ihren Stricken.';
+
+  @override
+  String get hadithKeepGoingSource => 'al-Bukhari 5033';
 }

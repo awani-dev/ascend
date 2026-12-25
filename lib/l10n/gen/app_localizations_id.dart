@@ -2439,4 +2439,288 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai.';
+
+  @override
+  String get memorize => 'Hafalan';
+
+  @override
+  String get memorizeIntro =>
+      'Hafalkan beberapa ayat, dan Ascend menghadirkannya kembali sebelum Anda lupa.';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend tidak dapat mendengar Anda. Pelajari pelafalannya dengan seorang guru.';
+
+  @override
+  String get memorizeChoose => 'Pilih yang akan dihafal';
+
+  @override
+  String get memorizeNone => 'Mulai dengan surah pendek';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$count dari $total ayat';
+  }
+
+  @override
+  String get addVerses => 'Tambah ayat';
+
+  @override
+  String get someVerses => 'Ayat';
+
+  @override
+  String get fromVerse => 'Dari ayat';
+
+  @override
+  String get toVerse => 'Sampai ayat';
+
+  @override
+  String get knowAlready => 'Saya sudah hafal ini';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'Ayat ini muncul untuk diulang selama $count hari ke depan.';
+  }
+
+  @override
+  String get memorizeFromHere => 'Hafalkan mulai dari sini';
+
+  @override
+  String get alreadyOnList => 'Ayat-ayat ini sudah ada di daftar Anda.';
+
+  @override
+  String versesAdded(String place) {
+    return '$place ada di daftar Anda';
+  }
+
+  @override
+  String get stopReviewing => 'Berhenti mengulang';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return 'Berhenti mengulang $place? Kemajuannya akan dihapus.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place tidak lagi diulang';
+  }
+
+  @override
+  String get learnRead =>
+      'Bacalah ayat ini beberapa kali, dengan suara jika bisa.';
+
+  @override
+  String get learnEveryOther =>
+      'Setiap kata kedua ditutup. Ucapkan seluruh ayat.';
+
+  @override
+  String get learnFirstWord => 'Hanya kata pertama yang terlihat.';
+
+  @override
+  String get learnMemory => 'Sekarang dari hafalan.';
+
+  @override
+  String get learnJoined => 'Sekarang bersama ayat sebelumnya.';
+
+  @override
+  String get nextStep => 'Lanjut';
+
+  @override
+  String get again => 'Ulangi';
+
+  @override
+  String get skip => 'Lewati';
+
+  @override
+  String get sayThenUncover => 'Ucapkan ayatnya, lalu bukalah.';
+
+  @override
+  String get showNextWord => 'Tampilkan kata berikutnya';
+
+  @override
+  String get showVerse => 'Tampilkan ayat';
+
+  @override
+  String get howDidItGo => 'Bagaimana hasilnya?';
+
+  @override
+  String get neededHelp => 'Perlu bantuan';
+
+  @override
+  String get hesitated => 'Ragu-ragu';
+
+  @override
+  String get knewIt => 'Hafal';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kembali dalam $count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'Kembali besok';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'Ayat $count dari $total';
+  }
+
+  @override
+  String get answersSaved => 'Jawaban Anda sejauh ini tersimpan.';
+
+  @override
+  String get coveredWord => 'Kata tertutup';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'Ayat $verse, tertutup';
+  }
+
+  @override
+  String get doneForToday => 'Selesai untuk hari ini';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat diulang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat dihafal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Berikutnya: $place, dalam $count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'Berikutnya: $place, besok';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah sudah kuat';
+  }
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ulangi $count ayat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hafalkan $count ayat baru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue =>
+      'Tidak ada yang perlu diulang hari ini. Anda bisa menghafal yang baru.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat perlu diulang besok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sekitar $count menit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'Belum dimulai';
+
+  @override
+  String get hifzLearning => 'Sedang dihafal';
+
+  @override
+  String get hifzNeedsReview => 'Perlu diulang';
+
+  @override
+  String get hifzFirm => 'Kuat';
+
+  @override
+  String get hifzFirmMeaning =>
+      'Kuat: setiap ayat tetap Anda ingat selama dua minggu.';
+
+  @override
+  String get timePerDay => 'Waktu per hari';
+
+  @override
+  String get timePerDayHint =>
+      'Bila pengulangan mengisi waktu ini, ayat baru menunggu.';
+
+  @override
+  String reviewEvery(int count) {
+    return 'Ulangi semuanya setidaknya setiap $count hari';
+  }
+
+  @override
+  String get helpedBefore => 'Kata bergaris bawah pernah perlu bantuan.';
+
+  @override
+  String get hadithAscend =>
+      'Akan dikatakan kepada sahabat Al-Qur’an: “Bacalah dan naiklah, dan bacalah dengan tartil sebagaimana engkau membacanya di dunia.”';
+
+  @override
+  String get hadithAscendSource => 'at-Tirmidzi 2914';
+
+  @override
+  String get hadithConstant =>
+      'Amalan yang paling dicintai Allah adalah yang paling terus-menerus, walaupun sedikit.';
+
+  @override
+  String get hadithConstantSource => 'al-Bukhari 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'Jagalah Al-Qur’an dengan terus mengulangnya. Demi Dia yang jiwaku di tangan-Nya, ia lebih cepat lepas daripada unta dari ikatannya.';
+
+  @override
+  String get hadithKeepGoingSource => 'al-Bukhari 5033';
 }

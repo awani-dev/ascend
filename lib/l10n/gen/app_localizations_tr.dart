@@ -2437,4 +2437,288 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor.';
+
+  @override
+  String get memorize => 'Ezberle';
+
+  @override
+  String get memorizeIntro =>
+      'Birkaç ayet ezberleyin; Ascend onları siz unutmadan geri getirir.';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend sizi duyamaz. Telaffuzu bir hocadan öğrenin.';
+
+  @override
+  String get memorizeChoose => 'Ne ezberleyeceğinizi seçin';
+
+  @override
+  String get memorizeNone => 'Kısa bir sureyle başlayın';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$total ayetten $count';
+  }
+
+  @override
+  String get addVerses => 'Ayet ekle';
+
+  @override
+  String get someVerses => 'Ayetler';
+
+  @override
+  String get fromVerse => 'Başlangıç ayeti';
+
+  @override
+  String get toVerse => 'Bitiş ayeti';
+
+  @override
+  String get knowAlready => 'Bunları zaten biliyorum';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'Önümüzdeki $count gün içinde tekrar için gelirler.';
+  }
+
+  @override
+  String get memorizeFromHere => 'Buradan itibaren ezberle';
+
+  @override
+  String get alreadyOnList => 'Bu ayetler zaten listenizde.';
+
+  @override
+  String versesAdded(String place) {
+    return '$place listenizde';
+  }
+
+  @override
+  String get stopReviewing => 'Tekrarı bırak';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return '$place tekrarı bırakılsın mı? İlerlemesi silinir.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place artık tekrar edilmiyor';
+  }
+
+  @override
+  String get learnRead => 'Ayeti birkaç kez okuyun, mümkünse sesli.';
+
+  @override
+  String get learnEveryOther =>
+      'Her ikinci kelime kapalı. Ayetin tamamını söyleyin.';
+
+  @override
+  String get learnFirstWord => 'Yalnızca ilk kelime görünüyor.';
+
+  @override
+  String get learnMemory => 'Şimdi ezberden.';
+
+  @override
+  String get learnJoined => 'Şimdi önceki ayetle birlikte.';
+
+  @override
+  String get nextStep => 'İleri';
+
+  @override
+  String get again => 'Tekrar';
+
+  @override
+  String get skip => 'Atla';
+
+  @override
+  String get sayThenUncover => 'Ayeti söyleyin, sonra açın.';
+
+  @override
+  String get showNextWord => 'Sonraki kelimeyi göster';
+
+  @override
+  String get showVerse => 'Ayeti göster';
+
+  @override
+  String get howDidItGo => 'Nasıl geçti?';
+
+  @override
+  String get neededHelp => 'Yardım gerekti';
+
+  @override
+  String get hesitated => 'Duraksadım';
+
+  @override
+  String get knewIt => 'Biliyordum';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün sonra geri gelir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'Yarın geri gelir';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'Ayet $count / $total';
+  }
+
+  @override
+  String get answersSaved => 'Şu ana kadarki yanıtlarınız kaydedildi.';
+
+  @override
+  String get coveredWord => 'Kapalı kelime';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'Ayet $verse, kapalı';
+  }
+
+  @override
+  String get doneForToday => 'Bugünlük tamam';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayet tekrar edildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayet ezberlendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sıradaki: $place, $count gün sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'Sıradaki: $place, yarın';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah sağlam';
+  }
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayeti tekrar et',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yeni ayet ezberle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue =>
+      'Bugün tekrar yok. Yeni bir şey ezberleyebilirsiniz.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yarın $count ayet var.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yaklaşık $count dakika',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'Başlanmadı';
+
+  @override
+  String get hifzLearning => 'Ezberleniyor';
+
+  @override
+  String get hifzNeedsReview => 'Tekrar gerekiyor';
+
+  @override
+  String get hifzFirm => 'Sağlam';
+
+  @override
+  String get hifzFirmMeaning =>
+      'Sağlam: her ayet iki hafta boyunca aklınızda kaldı.';
+
+  @override
+  String get timePerDay => 'Günlük süre';
+
+  @override
+  String get timePerDayHint =>
+      'Tekrarlar bu süreyi doldurduğunda yeni ayetler bekler.';
+
+  @override
+  String reviewEvery(int count) {
+    return 'Her şeyi en az $count günde bir tekrar et';
+  }
+
+  @override
+  String get helpedBefore =>
+      'Altı çizili kelimelerde daha önce yardım gerekti.';
+
+  @override
+  String get hadithAscend =>
+      'Kur’an ehline şöyle denilecek: “Oku ve yüksel; dünyada ağır ağır okuduğun gibi oku.”';
+
+  @override
+  String get hadithAscendSource => 'Tirmizî 2914';
+
+  @override
+  String get hadithConstant =>
+      'Allah’a en sevimli gelen ameller, az da olsa en devamlı olanlarıdır.';
+
+  @override
+  String get hadithConstantSource => 'Buhârî 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'Kur’an’ı sürekli tekrar edin. Canım elinde olana yemin ederim ki o, develerin bağlarından kurtulmasından daha hızlı kaçar.';
+
+  @override
+  String get hadithKeepGoingSource => 'Buhârî 5033';
 }

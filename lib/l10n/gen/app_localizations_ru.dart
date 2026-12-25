@@ -2469,4 +2469,310 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'Этот телефон не принимает спутники. Используется выбранное вами место.';
+
+  @override
+  String get memorize => 'Заучивание';
+
+  @override
+  String get memorizeIntro =>
+      'Выучите несколько аятов, и Ascend вернёт их, прежде чем вы их забудете.';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend вас не слышит. Учите произношение с учителем.';
+
+  @override
+  String get memorizeChoose => 'Выбрать, что учить';
+
+  @override
+  String get memorizeNone => 'Начните с короткой суры';
+
+  @override
+  String ofVerses(String count, String total) {
+    return 'Аятов: $count из $total';
+  }
+
+  @override
+  String get addVerses => 'Добавить аяты';
+
+  @override
+  String get someVerses => 'Аяты';
+
+  @override
+  String get fromVerse => 'С аята';
+
+  @override
+  String get toVerse => 'По аят';
+
+  @override
+  String get knowAlready => 'Я уже знаю их';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'Они придут на повторение в течение следующих $count дней.';
+  }
+
+  @override
+  String get memorizeFromHere => 'Заучивать отсюда';
+
+  @override
+  String get alreadyOnList => 'Эти аяты уже в вашем списке.';
+
+  @override
+  String versesAdded(String place) {
+    return '$place: добавлено в ваш список';
+  }
+
+  @override
+  String get stopReviewing => 'Прекратить повторение';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return 'Прекратить повторение: $place? Прогресс будет удалён.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place: повторение прекращено';
+  }
+
+  @override
+  String get learnRead => 'Прочитайте аят несколько раз, по возможности вслух.';
+
+  @override
+  String get learnEveryOther =>
+      'Каждое второе слово закрыто. Произнесите весь аят.';
+
+  @override
+  String get learnFirstWord => 'Видно только первое слово.';
+
+  @override
+  String get learnMemory => 'Теперь по памяти.';
+
+  @override
+  String get learnJoined => 'Теперь вместе с предыдущим аятом.';
+
+  @override
+  String get nextStep => 'Далее';
+
+  @override
+  String get again => 'Ещё раз';
+
+  @override
+  String get skip => 'Пропустить';
+
+  @override
+  String get sayThenUncover => 'Произнесите аят, затем откройте его.';
+
+  @override
+  String get showNextWord => 'Показать следующее слово';
+
+  @override
+  String get showVerse => 'Показать аят';
+
+  @override
+  String get howDidItGo => 'Как получилось?';
+
+  @override
+  String get neededHelp => 'Нужна была помощь';
+
+  @override
+  String get hesitated => 'С запинкой';
+
+  @override
+  String get knewIt => 'Знаю';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Вернётся через $count дня',
+      many: 'Вернётся через $count дней',
+      few: 'Вернётся через $count дня',
+      one: 'Вернётся через $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'Вернётся завтра';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'Аят $count из $total';
+  }
+
+  @override
+  String get answersSaved => 'Ваши ответы сохранены.';
+
+  @override
+  String get coveredWord => 'Закрытое слово';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'Аят $verse, закрыт';
+  }
+
+  @override
+  String get doneForToday => 'На сегодня всё';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Повторено $count аята',
+      many: 'Повторено $count аятов',
+      few: 'Повторено $count аята',
+      one: 'Повторён $count аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выучено $count аята',
+      many: 'Выучено $count аятов',
+      few: 'Выучено $count аята',
+      one: 'Выучен $count аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Далее: $place, через $count дня',
+      many: 'Далее: $place, через $count дней',
+      few: 'Далее: $place, через $count дня',
+      one: 'Далее: $place, через $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'Далее: $place, завтра';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah: закреплена';
+  }
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Повторить $count аята',
+      many: 'Повторить $count аятов',
+      few: 'Повторить $count аята',
+      one: 'Повторить $count аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выучить $count новых аята',
+      many: 'Выучить $count новых аятов',
+      few: 'Выучить $count новых аята',
+      one: 'Выучить $count новый аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue => 'На сегодня ничего нет. Можно выучить что-то новое.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Завтра — $count аята.',
+      many: 'Завтра — $count аятов.',
+      few: 'Завтра — $count аята.',
+      one: 'Завтра — $count аят.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Около $count минуты',
+      many: 'Около $count минут',
+      few: 'Около $count минут',
+      one: 'Около $count минуты',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'Не начата';
+
+  @override
+  String get hifzLearning => 'Заучивается';
+
+  @override
+  String get hifzNeedsReview => 'Нужно повторить';
+
+  @override
+  String get hifzFirm => 'Закреплена';
+
+  @override
+  String get hifzFirmMeaning =>
+      'Закреплена: каждый аят оставался с вами две недели.';
+
+  @override
+  String get timePerDay => 'Время в день';
+
+  @override
+  String get timePerDayHint =>
+      'Когда повторение занимает всё это время, новые аяты ждут.';
+
+  @override
+  String reviewEvery(int count) {
+    return 'Повторять всё не реже чем раз в $count дней';
+  }
+
+  @override
+  String get helpedBefore => 'В подчёркнутых словах раньше нужна была помощь.';
+
+  @override
+  String get hadithAscend =>
+      'Спутнику Корана скажут: «Читай и поднимайся, и читай размеренно, как ты читал в земной жизни».';
+
+  @override
+  String get hadithAscendSource => 'ат-Тирмизи 2914';
+
+  @override
+  String get hadithConstant =>
+      'Самые любимые Аллахом дела — самые постоянные, даже если их немного.';
+
+  @override
+  String get hadithConstantSource => 'аль-Бухари 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'Постоянно повторяйте Коран. Клянусь Тем, в Чьей руке моя душа, он ускользает быстрее, чем верблюды из своих пут.';
+
+  @override
+  String get hadithKeepGoingSource => 'аль-Бухари 5033';
 }

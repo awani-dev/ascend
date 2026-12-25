@@ -2425,4 +2425,286 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে।';
+
+  @override
+  String get memorize => 'মুখস্থ করুন';
+
+  @override
+  String get memorizeIntro =>
+      'কয়েকটি আয়াত মুখস্থ করুন, ভুলে যাওয়ার আগেই Ascend সেগুলো আবার সামনে আনবে।';
+
+  @override
+  String get memorizeTeacher =>
+      'Ascend আপনাকে শুনতে পায় না। উচ্চারণ একজন শিক্ষকের কাছে শিখুন।';
+
+  @override
+  String get memorizeChoose => 'কী মুখস্থ করবেন বেছে নিন';
+
+  @override
+  String get memorizeNone => 'একটি ছোট সূরা দিয়ে শুরু করুন';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$total-এর মধ্যে $count আয়াত';
+  }
+
+  @override
+  String get addVerses => 'আয়াত যোগ করুন';
+
+  @override
+  String get someVerses => 'আয়াত';
+
+  @override
+  String get fromVerse => 'যে আয়াত থেকে';
+
+  @override
+  String get toVerse => 'যে আয়াত পর্যন্ত';
+
+  @override
+  String get knowAlready => 'এগুলো আমার আগেই মুখস্থ';
+
+  @override
+  String knowAlreadyHint(int count) {
+    return 'এগুলো আগামী $count দিনে ভাগ হয়ে পুনরাবৃত্তির জন্য আসবে।';
+  }
+
+  @override
+  String get memorizeFromHere => 'এখান থেকে মুখস্থ করুন';
+
+  @override
+  String get alreadyOnList => 'এই আয়াতগুলো আগেই আপনার তালিকায় আছে।';
+
+  @override
+  String versesAdded(String place) {
+    return '$place আপনার তালিকায় আছে';
+  }
+
+  @override
+  String get stopReviewing => 'পুনরাবৃত্তি বন্ধ করুন';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return '$place পুনরাবৃত্তি বন্ধ করবেন? এর অগ্রগতি মুছে যাবে।';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return '$place আর পুনরাবৃত্তি হবে না';
+  }
+
+  @override
+  String get learnRead => 'আয়াতটি কয়েকবার পড়ুন, পারলে শব্দ করে।';
+
+  @override
+  String get learnEveryOther => 'একটি বাদে একটি শব্দ ঢাকা। পুরো আয়াতটি বলুন।';
+
+  @override
+  String get learnFirstWord => 'শুধু প্রথম শব্দটি দেখা যাচ্ছে।';
+
+  @override
+  String get learnMemory => 'এবার মুখস্থ থেকে।';
+
+  @override
+  String get learnJoined => 'এবার আগের আয়াতের সঙ্গে একসাথে।';
+
+  @override
+  String get nextStep => 'পরবর্তী';
+
+  @override
+  String get again => 'আবার';
+
+  @override
+  String get skip => 'এড়িয়ে যান';
+
+  @override
+  String get sayThenUncover => 'আয়াতটি বলুন, তারপর খুলুন।';
+
+  @override
+  String get showNextWord => 'পরের শব্দ দেখান';
+
+  @override
+  String get showVerse => 'আয়াত দেখান';
+
+  @override
+  String get howDidItGo => 'কেমন হলো?';
+
+  @override
+  String get neededHelp => 'সাহায্য লেগেছে';
+
+  @override
+  String get hesitated => 'থেমে থেমে';
+
+  @override
+  String get knewIt => 'মনে ছিল';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন পর আবার আসবে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'আগামীকাল আবার আসবে';
+
+  @override
+  String verseOf(String count, String total) {
+    return '$total-এর মধ্যে আয়াত $count';
+  }
+
+  @override
+  String get answersSaved => 'এ পর্যন্ত আপনার উত্তরগুলো সংরক্ষিত হয়েছে।';
+
+  @override
+  String get coveredWord => 'ঢাকা শব্দ';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'আয়াত $verse, ঢাকা';
+  }
+
+  @override
+  String get doneForToday => 'আজকের মতো শেষ';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count আয়াত পুনরাবৃত্তি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count আয়াত মুখস্থ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'পরবর্তী: $place, $count দিন পর',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'পরবর্তী: $place, আগামীকাল';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return '$surah পাকা হয়েছে';
+  }
+
+  @override
+  String get close => 'বন্ধ করুন';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count আয়াত পুনরাবৃত্তি করুন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count নতুন আয়াত মুখস্থ করুন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue =>
+      'আজ পুনরাবৃত্তির কিছু নেই। আপনি নতুন কিছু মুখস্থ করতে পারেন।';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আগামীকাল $count আয়াত পুনরাবৃত্তির জন্য আছে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'প্রায় $count মিনিট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'শুরু হয়নি';
+
+  @override
+  String get hifzLearning => 'মুখস্থ চলছে';
+
+  @override
+  String get hifzNeedsReview => 'পুনরাবৃত্তি দরকার';
+
+  @override
+  String get hifzFirm => 'পাকা';
+
+  @override
+  String get hifzFirmMeaning =>
+      'পাকা: প্রতিটি আয়াত দুই সপ্তাহ আপনার মনে থেকেছে।';
+
+  @override
+  String get timePerDay => 'প্রতিদিনের সময়';
+
+  @override
+  String get timePerDayHint =>
+      'পুনরাবৃত্তিতে এই সময় পূর্ণ হলে নতুন আয়াত অপেক্ষা করে।';
+
+  @override
+  String reviewEvery(int count) {
+    return 'অন্তত প্রতি $count দিনে সবকিছু পুনরাবৃত্তি করুন';
+  }
+
+  @override
+  String get helpedBefore => 'নিচে দাগ দেওয়া শব্দে আগে সাহায্য লেগেছিল।';
+
+  @override
+  String get hadithAscend =>
+      'কুরআনের সঙ্গীকে বলা হবে: “পড়ো এবং উপরে ওঠো, আর ধীরে ধীরে পড়ো যেমন দুনিয়ায় পড়তে।”';
+
+  @override
+  String get hadithAscendSource => 'তিরমিযী 2914';
+
+  @override
+  String get hadithConstant =>
+      'আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা সবচেয়ে নিয়মিত, যদিও তা অল্প হয়।';
+
+  @override
+  String get hadithConstantSource => 'বুখারী 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'কুরআন নিয়মিত পুনরাবৃত্তি করতে থাকো। যাঁর হাতে আমার প্রাণ তাঁর শপথ, এটি দড়ি থেকে উটের ছুটে যাওয়ার চেয়েও দ্রুত চলে যায়।';
+
+  @override
+  String get hadithKeepGoingSource => 'বুখারী 5033';
 }

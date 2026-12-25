@@ -2460,4 +2460,326 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get satellitesUnavailable =>
       'لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته.';
+
+  @override
+  String get memorize => 'الحفظ';
+
+  @override
+  String get memorizeIntro =>
+      'احفظ آيات قليلة، ويعيدها إليك Ascend قبل أن تنساها.';
+
+  @override
+  String get memorizeTeacher =>
+      'لا يستطيع Ascend سماعك، فتعلّم النطق على يد معلّم.';
+
+  @override
+  String get memorizeChoose => 'اختر ما تحفظه';
+
+  @override
+  String get memorizeNone => 'ابدأ بسورة قصيرة';
+
+  @override
+  String ofVerses(String count, String total) {
+    return '$count من $total آية';
+  }
+
+  @override
+  String get addVerses => 'إضافة آيات';
+
+  @override
+  String get someVerses => 'آيات';
+
+  @override
+  String get fromVerse => 'من الآية';
+
+  @override
+  String get toVerse => 'إلى الآية';
+
+  @override
+  String get knowAlready => 'أحفظها من قبل';
+
+  @override
+  String knowAlreadyHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تأتيك للمراجعة موزعةً على $count يومًا القادمة.',
+      few: 'تأتيك للمراجعة موزعةً على $count أيام القادمة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memorizeFromHere => 'ابدأ الحفظ من هنا';
+
+  @override
+  String get alreadyOnList => 'هذه الآيات في قائمتك من قبل.';
+
+  @override
+  String versesAdded(String place) {
+    return 'أُضيفت $place إلى قائمتك';
+  }
+
+  @override
+  String get stopReviewing => 'إيقاف المراجعة';
+
+  @override
+  String stopReviewingAsk(String place) {
+    return 'إيقاف مراجعة $place؟ سيُحذف تقدّمها.';
+  }
+
+  @override
+  String stoppedReviewing(String place) {
+    return 'لم تعد $place ضمن المراجعة';
+  }
+
+  @override
+  String get learnRead => 'اقرأ الآية مرات، وبصوت مسموع إن أمكن.';
+
+  @override
+  String get learnEveryOther => 'كلمة ظاهرة وكلمة مخفية. قل الآية كاملة.';
+
+  @override
+  String get learnFirstWord => 'تظهر الكلمة الأولى وحدها.';
+
+  @override
+  String get learnMemory => 'والآن من حفظك.';
+
+  @override
+  String get learnJoined => 'والآن مع الآية التي قبلها.';
+
+  @override
+  String get nextStep => 'التالي';
+
+  @override
+  String get again => 'إعادة';
+
+  @override
+  String get skip => 'تخطٍّ';
+
+  @override
+  String get sayThenUncover => 'قل الآية، ثم أظهرها.';
+
+  @override
+  String get showNextWord => 'إظهار الكلمة التالية';
+
+  @override
+  String get showVerse => 'إظهار الآية';
+
+  @override
+  String get howDidItGo => 'كيف كان حفظك؟';
+
+  @override
+  String get neededHelp => 'احتجت إلى مساعدة';
+
+  @override
+  String get hesitated => 'تردّدت';
+
+  @override
+  String get knewIt => 'أتقنتها';
+
+  @override
+  String comesBackIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعود بعد $count يوم',
+      many: 'تعود بعد $count يومًا',
+      few: 'تعود بعد $count أيام',
+      two: 'تعود بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comesBackTomorrow => 'تعود غدًا';
+
+  @override
+  String verseOf(String count, String total) {
+    return 'الآية $count من $total';
+  }
+
+  @override
+  String get answersSaved => 'حُفظت إجاباتك حتى الآن.';
+
+  @override
+  String get coveredWord => 'كلمة مخفية';
+
+  @override
+  String coveredVerse(String verse) {
+    return 'الآية $verse، مخفية';
+  }
+
+  @override
+  String get doneForToday => 'تمّ ورد اليوم';
+
+  @override
+  String versesReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'راجعت $count آية',
+      many: 'راجعت $count آية',
+      few: 'راجعت $count آيات',
+      two: 'راجعت آيتين',
+      one: 'راجعت آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حفظت $count آية',
+      many: 'حفظت $count آية',
+      few: 'حفظت $count آيات',
+      two: 'حفظت آيتين',
+      one: 'حفظت آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextDue(String place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'التالي: $place، بعد $count يوم',
+      many: 'التالي: $place، بعد $count يومًا',
+      few: 'التالي: $place، بعد $count أيام',
+      two: 'التالي: $place، بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextTomorrow(String place) {
+    return 'التالي: $place، غدًا';
+  }
+
+  @override
+  String surahFirm(String surah) {
+    return 'أتقنت سورة $surah';
+  }
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String reviewVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مراجعة $count آية',
+      many: 'مراجعة $count آية',
+      few: 'مراجعة $count آيات',
+      two: 'مراجعة آيتين',
+      one: 'مراجعة آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حفظ $count آية جديدة',
+      many: 'حفظ $count آية جديدة',
+      few: 'حفظ $count آيات جديدة',
+      two: 'حفظ آيتين جديدتين',
+      one: 'حفظ آية جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingDue => 'لا مراجعة اليوم. يمكنك حفظ شيء جديد.';
+
+  @override
+  String dueTomorrow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'غدًا موعد $count آية.',
+      many: 'غدًا موعد $count آية.',
+      few: 'غدًا موعد $count آيات.',
+      two: 'غدًا موعد آيتين.',
+      one: 'غدًا موعد آية واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نحو $count دقيقة',
+      many: 'نحو $count دقيقة',
+      few: 'نحو $count دقائق',
+      two: 'نحو دقيقتين',
+      one: 'نحو دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzNotStarted => 'لم تبدأ';
+
+  @override
+  String get hifzLearning => 'قيد الحفظ';
+
+  @override
+  String get hifzNeedsReview => 'تحتاج إلى مراجعة';
+
+  @override
+  String get hifzFirm => 'متقنة';
+
+  @override
+  String get hifzFirmMeaning => 'متقنة: ثبتت كل آياتها عندك أسبوعين.';
+
+  @override
+  String get timePerDay => 'الوقت في اليوم';
+
+  @override
+  String get timePerDayHint =>
+      'إذا ملأت المراجعة هذا الوقت انتظرت الآيات الجديدة.';
+
+  @override
+  String reviewEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مراجعة كل شيء مرة كل $count يومًا على الأقل',
+      few: 'مراجعة كل شيء مرة كل $count أيام على الأقل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get helpedBefore =>
+      'احتجت من قبل إلى مساعدة في الكلمات التي تحتها خط.';
+
+  @override
+  String get hadithAscend =>
+      'يُقال لصاحب القرآن: اقرأ وارتقِ، ورتّل كما كنت ترتّل في الدنيا.';
+
+  @override
+  String get hadithAscendSource => 'الترمذي، برقم 2914';
+
+  @override
+  String get hadithConstant => 'أحبّ الأعمال أدومها إلى الله وإن قلّ.';
+
+  @override
+  String get hadithConstantSource => 'البخاري، برقم 6464';
+
+  @override
+  String get hadithKeepGoing =>
+      'تعاهدوا القرآن، فوالذي نفسي بيده لهو أشدّ تفصّيًا من الإبل في عُقُلها.';
+
+  @override
+  String get hadithKeepGoingSource => 'البخاري، برقم 5033';
 }
