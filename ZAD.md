@@ -159,7 +159,8 @@ forgotten, and not from real people. A page has about 10 verses. So:
 
 - You set **minutes per day**, not verses. Ascend learns your pace from your own
   sessions and stops offering new verses while reviews fill the time.
-- The start is 3 new verses a day.
+- The start is 3 new verses a day. One more is allowed when it is the last of its
+  surah, so that a surah of four verses is not left open.
 - After a break, the most shaky verses come first, and the rest is spread over
   several days. It never says "412 overdue".
 
@@ -369,7 +370,7 @@ lib/features/zad/
   source beside them. Only progress is stored.
 - Look-alikes are worked out by `tool/build_assets.dart` and stored in
   `quran.db`, so the phone does not have to compare 6,236 verses.
-- New pages: `/zad`, `/zad/session`, `/zad/challenge/:name`. Existing addresses
+- New pages: `/zad`, `/zad/hifz`, `/zad/session`, `/zad/challenge/:name`. Existing addresses
   stay.
 
 ### Cases to get right
@@ -391,7 +392,7 @@ check, and an installation that leaves your alarms unchanged.
 |---|---|---|---|
 | **0. Sources and words** | Check every source. Write all English and Arabic texts for your approval. *Written, see [ZAD-TEXTS.md](ZAD-TEXTS.md)* | S | You approved the list |
 | **1. Foundation** *(built)* | Tables, rules, review plan, days with rest and pause, backup | M | Old data and old backups load, and a simulated year of reviews stays within the minutes |
-| **2. Memorizing** | Adding, learning, reviewing, "I know this already" | L | You can learn Al-Ikhlas and meet it again tomorrow |
+| **2. Memorizing** *(built)* | Adding, learning, reviewing, "I know this already" | L | You can learn Al-Ikhlas and meet it again tomorrow |
 | **3. Today and Zad page** | Today card, map of stars, numbers | M | The goal card is replaced and no old day is missing |
 | **4. Home and reminder** | The quiet row, the reminder, pause | M | Both leave when the day is done, and alarms and other reminders are unchanged |
 | **5. Challenges and milestones** | The ten challenges, milestones, sharing by link | M | Every card shows its basis |

@@ -1,11 +1,13 @@
 # Zad: sources and texts
 
-Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. **Waiting for your approval.**
-Nothing here is in the app yet.
+Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. The texts for memorizing are in
+the app since phase 2. You asked for no change to them, and any can still be
+changed. The others are not in the app yet.
 
 - **Part A** is the check of every source, and what it changes in the plan.
 - **Part B** is every English and Arabic text, numbered, so that you can write
-  "change 41 to ...". The other 11 languages follow in phase 7.
+  "change 41 to ...". The other 11 languages come with each phase and are listed
+  in [TRANSLATIONS.md](TRANSLATIONS.md) for native readers.
 - `{count}` and the like are filled in by the app. Arabic shows one form of each
   number. The app uses the six Arabic plural forms, as it does now.
 

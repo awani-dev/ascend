@@ -250,6 +250,8 @@ On both platforms:
 - [ ] iPhone: the alarm editor has a Snooze switch, and there is no quiet start.
 - [ ] Use TalkBack and VoiceOver on home, alarms and settings.
 - [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
+- [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Continue reading has not moved.
+- [ ] Turn on TalkBack or VoiceOver in a session. It does not read out covered words.
 
 ## Known limitations
 
