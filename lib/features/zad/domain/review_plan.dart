@@ -69,11 +69,11 @@ final class ReviewPlan {
     final due =
         <(HifzAyah, double)>[
           for (final ayah in hifz.byRef.values)
-            if (ayah.memory case final memory? when memory.isDue(day))
+            if (ayah.memory case final memory? when ladder.isDue(memory, day))
               (ayah, ladder.urgency(memory, day)),
         ]..sort((a, b) {
           final byUrgency = b.$2.compareTo(a.$2);
-          return byUrgency != 0 ? byUrgency : _inOrder(a.$1.ref, b.$1.ref);
+          return byUrgency != 0 ? byUrgency : compareAyahs(a.$1.ref, b.$1.ref);
         });
     final review = <AyahRef>[];
     for (final (ayah, _) in due) {
@@ -92,7 +92,21 @@ final class ReviewPlan {
         for (final ayah in hifz.byRef.values)
           if (ayah.memory == null) ayah,
       ]..sort((a, b) => a.place.compareTo(b.place));
-      for (final ayah in waiting.take(max(0, newAyahs(minutes) - learned))) {
+      var count = min(waiting.length, max(0, newAyahs(minutes) - learned));
+      // Nobody likes to stop one verse before the end of a surah.
+      if (count < waiting.length) {
+        final surah = waiting[count].ref.surah;
+        final isLast = !waiting
+            .skip(count + 1)
+            .any((a) => a.ref.surah == surah);
+        final isBegun =
+            waiting.take(count).any((a) => a.ref.surah == surah) ||
+            today.any(
+              (a) => a.recall == Recall.learned && a.ref.surah == surah,
+            );
+        if (isLast && isBegun) count++;
+      }
+      for (final ayah in waiting.take(count)) {
         final next = pace.toLearn(letters(ayah.ref));
         // Some verses take longer than a whole day has. They come alone, on a
         // day with little to review.
@@ -105,7 +119,7 @@ final class ReviewPlan {
     }
     return ReviewPlan._(
       // Verses that belong together are said together.
-      review: review..sort(_inOrder),
+      review: review..sort(compareAyahs),
       learn: learn,
       isEverythingDue: review.length == due.length,
       time: time,
@@ -130,9 +144,6 @@ final class ReviewPlan {
 
   bool get isDone => review.isEmpty && learn.isEmpty;
 
-  /// The most new verses in a day: three for ten minutes.
+  /// About how many new verses there are in a day: three for ten minutes.
   static int newAyahs(int minutes) => max(1, (minutes * 3 / 10).round());
-
-  static int _inOrder(AyahRef a, AyahRef b) =>
-      a.surah != b.surah ? a.surah - b.surah : a.ayah - b.ayah;
 }

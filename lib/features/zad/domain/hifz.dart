@@ -47,7 +47,8 @@ final class HifzAyah {
   /// Null while it waits to be learned.
   final Memory? memory;
 
-  /// How often each word needed help, by its number in the verse from 0.
+  /// How often each word needed help, by its number in the verse from 0. The
+  /// basmala before a surah does not count.
   final Map<int, int> slips;
 
   HifzAyah remembered(Memory memory, {Iterable<int> slipped = const []}) =>
@@ -103,6 +104,16 @@ final class ReviewLadder {
 
   int gap(int step) => min(_gaps[step], longest);
 
+  /// The day on which [memory] comes back. It may have been planned while the
+  /// longest distance was longer than it is now.
+  CivilDate dueOf(Memory memory) {
+    final latest = memory.last.addDays(longest);
+    return memory.due.compareTo(latest) > 0 ? latest : memory.due;
+  }
+
+  bool isDue(Memory memory, CivilDate day) =>
+      memory.isDue(day) || dueOf(memory).compareTo(day) <= 0;
+
   /// The first step with the longest distance. Going back starts here, or it
   /// would change nothing.
   int get _top => _gaps.indexWhere((gap) => gap >= longest);
@@ -112,7 +123,7 @@ final class ReviewLadder {
   Memory after(Memory? memory, Recall recall, CivilDate day) {
     if (memory == null) return _at(0, day);
     // Knowing it ahead of time says little about how long it stays.
-    if (recall == Recall.known && !memory.isDue(day)) return memory;
+    if (recall == Recall.known && !isDue(memory, day)) return memory;
     final step = switch (recall) {
       Recall.learned => 0,
       Recall.helped => max(0, min(memory.step, _top) - 2),
@@ -125,10 +136,12 @@ final class ReviewLadder {
   Memory _at(int step, CivilDate day) =>
       Memory(step: step, due: day.addDays(gap(step)), last: day);
 
-  /// [count] verses that the user knew before [day], in their order. They are
-  /// spread over a month, so that they do not all come tomorrow.
+  /// Over how many days verses are spread that the user knew before, so that
+  /// they do not all come tomorrow.
+  int get spread => min(longest, defaultLongest);
+
+  /// [count] verses that the user knew before [day], in their order.
   List<Memory> knownBefore(int count, CivilDate day) {
-    final spread = min(longest, defaultLongest);
     return [
       for (var i = 0; i < count; i++)
         Memory(
@@ -187,21 +200,46 @@ final class Hifz {
   int get learnedCount =>
       byRef.values.where((ayah) => ayah.memory != null).length;
 
+  HifzAyah? get lastAdded => byRef.isEmpty
+      ? null
+      : byRef.values.reduce((a, b) => a.place > b.place ? a : b);
+
+  /// The verses of each surah that has any, in the order of the Quran.
+  late final Map<int, List<HifzAyah>> bySurah = () {
+    final all = byRef.values.toList()
+      ..sort((a, b) => compareAyahs(a.ref, b.ref));
+    final surahs = <int, List<HifzAyah>>{};
+    for (final ayah in all) {
+      (surahs[ayah.ref.surah] ??= []).add(ayah);
+    }
+    return surahs;
+  }();
+
   /// The entries for [refs], without those that are here already. With
-  /// [knownSince] the user knew them before that day.
+  /// [knownSince] the user knew them before that day, also those that are here
+  /// but still wait to be learned.
   List<HifzAyah> adding(
     Iterable<AyahRef> refs, {
     ReviewLadder ladder = const ReviewLadder(),
     CivilDate? knownSince,
   }) {
-    final added = {...refs}.where((ref) => !byRef.containsKey(ref)).toList();
+    final added = [
+      for (final ref in {...refs})
+        if (byRef[ref] case final here
+            when here == null || (knownSince != null && here.memory == null))
+          ref,
+    ];
     final memories = knownSince == null
         ? null
         : ladder.knownBefore(added.length, knownSince);
     final next = byRef.values.fold(0, (next, a) => max(next, a.place + 1));
     return [
       for (final (index, ref) in added.indexed)
-        HifzAyah(ref: ref, place: next + index, memory: memories?[index]),
+        HifzAyah(
+          ref: ref,
+          place: byRef[ref]?.place ?? next + index,
+          memory: memories?[index],
+        ),
     ];
   }
 }

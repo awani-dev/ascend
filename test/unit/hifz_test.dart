@@ -144,6 +144,42 @@ void main() {
     );
   });
 
+  test('a waiting verse that the user knows after all keeps its place', () {
+    final hifz = Hifz(_ayahs(3, (i) => i == 0 ? _memory(5) : null));
+    final verses = [for (var i = 1; i < 5; i++) (surah: 67, ayah: i)];
+    expect(hifz.adding(verses).map((a) => a.ref.ayah), [4]);
+    final known = hifz.adding(verses, knownSince: _day);
+    expect(
+      [for (final a in known) (a.ref.ayah, a.place)],
+      [(2, 1), (3, 2), (4, 5)],
+    );
+    expect(known.every((a) => a.memory != null), isTrue);
+  });
+
+  test('a shorter longest distance brings everything back in time', () {
+    final memory = _memory(6, due: 40, last: -20);
+    expect(const ReviewLadder(longest: 60).isDue(memory, _day), isFalse);
+    expect(_ladder.isDue(memory, _day), isFalse);
+    expect(_ladder.dueOf(memory), _day.addDays(10));
+    const short = ReviewLadder(longest: 14);
+    expect(short.isDue(memory, _day), isTrue);
+    expect(short.after(memory, Recall.known, _day).due, _day.addDays(14));
+  });
+
+  test('surahs and their verses are in the order of the Quran', () {
+    final hifz = Hifz([
+      for (final (place, ref) in [
+        (surah: 114, ayah: 2),
+        (surah: 114, ayah: 1),
+        (surah: 67, ayah: 1),
+      ].indexed)
+        HifzAyah(ref: ref, place: place),
+    ]);
+    expect(hifz.bySurah.keys, [67, 114]);
+    expect(hifz.bySurah[114]!.map((a) => a.ref.ayah), [1, 2]);
+    expect(hifz.lastAdded!.ref, (surah: 67, ayah: 1));
+  });
+
   test('slips are counted for each word', () {
     final ayah = _ayahs(1, (_) => null).single
         .remembered(_memory(0), slipped: [2, 2, 5])
@@ -201,6 +237,29 @@ void main() {
       );
       expect(ReviewPlan.newAyahs(5), 2);
       expect(ReviewPlan.newAyahs(60), 18);
+    });
+
+    test('one verse more, if it is the last of a surah', () {
+      List<HifzAyah> surah(int count) => [
+        for (var i = 1; i <= count; i++)
+          HifzAyah(ref: (surah: 112, ayah: i), place: i),
+        const HifzAyah(ref: (surah: 113, ayah: 1), place: 9),
+      ];
+      expect(plan(surah(4)).learn, hasLength(4));
+      expect(plan(surah(5)).learn, hasLength(3));
+      // Also after three were learned, but never a verse of another surah.
+      final learned = [
+        for (var i = 1; i <= 3; i++)
+          HifzAnswer(
+            day: _day,
+            ref: (surah: 112, ayah: i),
+            recall: Recall.learned,
+            seconds: 30,
+          ),
+      ];
+      final left = surah(4).skip(3).toList();
+      expect(plan(left, today: learned).learn, [(surah: 112, ayah: 4)]);
+      expect(plan(surah(3).skip(3).toList(), today: learned).learn, isEmpty);
     });
 
     test('what suffers most comes first, then everything in its order', () {

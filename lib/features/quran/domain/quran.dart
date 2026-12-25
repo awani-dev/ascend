@@ -20,6 +20,10 @@ final class Surah {
 
 typedef AyahRef = ({int surah, int ayah});
 
+/// In the order of the Quran.
+int compareAyahs(AyahRef a, AyahRef b) =>
+    a.surah != b.surah ? a.surah - b.surah : a.ayah - b.ayah;
+
 /// Verse text exactly as published by Tanzil. Never modify [text].
 final class Ayah {
   const new({
