@@ -5306,6 +5306,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show stars'**
   String get showStars;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
 }
 
 class _AppLocalizationsDelegate

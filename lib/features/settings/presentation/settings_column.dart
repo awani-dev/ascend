@@ -6,8 +6,8 @@ import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Column used by every section. Each [SettingsHeading] starts a new card,
-/// and plain texts are shown as hints.
+/// Column used by every section. Each [SettingsHeading] and [SettingsBreak]
+/// starts a new card, and plain texts are shown as hints.
 class SettingsColumn extends StatelessWidget {
   const new({required this.children, super.key});
   final List<Widget> children;
@@ -18,9 +18,9 @@ class SettingsColumn extends StatelessWidget {
     final hint = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final groups = <(SettingsHeading?, List<Widget>)>[];
+    final groups = <(Widget?, List<Widget>)>[];
     for (final child in children) {
-      if (child is SettingsHeading) {
+      if (child is SettingsHeading || child is SettingsBreak) {
         groups.add((child, []));
         continue;
       }
@@ -59,6 +59,14 @@ class SettingsColumn extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Begins another card that needs no name.
+class SettingsBreak extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(height: 12);
 }
 
 /// The name of a card of settings, smaller than a [SectionHeading].

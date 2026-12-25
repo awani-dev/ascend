@@ -3083,4 +3083,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get showStars => 'Show stars';
+
+  @override
+  String get on => 'On';
 }

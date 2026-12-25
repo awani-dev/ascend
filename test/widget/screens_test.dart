@@ -604,7 +604,7 @@ void main() {
     await tester.settle();
     expect(a.scheduler.plans.last.fasts, isNotEmpty);
     GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/section/notifications');
+        .go('/section/countdown');
     await tester.settle();
     expect(find.textContaining('Iftar · '), findsOneWidget);
     await tester.ensureVisible(find.text('Iftar countdown'));
@@ -643,17 +643,19 @@ void main() {
     expect(find.text('Algiers'), findsNothing);
     expect(a.store.value.widget.showPlace, isFalse);
 
-    router.go('/section/notifications');
-    await tester.settle();
-    // On one line with the date.
-    expect(find.textContaining('AH · Algiers'), findsOneWidget);
     // Off in the countdown, then on in reminders.
-    for (final (i, shown) in [(0, 0), (1, 1)]) {
-      await tester.ensureVisible(find.text('City').at(i));
+    for (final (page, before, after) in [
+      ('countdown', findsOneWidget, findsNothing),
+      ('reminderLook', findsNothing, findsOneWidget),
+    ]) {
+      router.go('/section/$page');
       await tester.settle();
-      await tester.tap(find.text('City').at(i));
+      expect(find.textContaining('Algiers'), before);
+      await tester.ensureVisible(find.text('City'));
       await tester.settle();
-      expect(find.textContaining('Algiers'), findsNWidgets(shown));
+      await tester.tap(find.text('City'));
+      await tester.settle();
+      expect(find.textContaining('Algiers'), after);
     }
     expect(a.store.value.notifications.persistent.showPlace, isFalse);
     expect(a.store.value.notifications.look.showPlace, isTrue);

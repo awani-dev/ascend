@@ -3,6 +3,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/fasting/presentation/fasting_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/do_not_disturb_view.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
+import 'package:ascend/features/notifications/presentation/notification_detail_views.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/settings/presentation/about_settings_view.dart';
 import 'package:ascend/features/settings/presentation/alarm_defaults_view.dart';
@@ -21,6 +22,10 @@ enum SettingsSection {
   display,
   appearance,
   notifications,
+  otherTimes,
+  quietHours,
+  countdown,
+  reminderLook,
   doNotDisturb,
   widget,
   alarms,
@@ -36,6 +41,10 @@ enum SettingsSection {
     display => l.display,
     appearance => l.appearance,
     notifications => l.notifications,
+    otherTimes => l.otherTimes,
+    quietHours => l.quietHours,
+    countdown => l.persistentNotification,
+    reminderLook => l.reminderLook,
     doNotDisturb => l.dnd,
     widget => l.homeWidget,
     fasting => l.fasting,
@@ -52,6 +61,10 @@ enum SettingsSection {
     display => const DisplaySettingsView(),
     appearance => const AppearanceSettingsView(),
     notifications => const NotificationSettingsView(),
+    otherTimes => const OtherTimesView(),
+    quietHours => const QuietHoursView(),
+    countdown => const CountdownSettingsView(),
+    reminderLook => const ReminderLookView(),
     doNotDisturb => const DoNotDisturbView(),
     widget => const HomeWidgetSettingsView(),
     fasting => const FastingSettingsView(),

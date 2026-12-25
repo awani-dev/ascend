@@ -5,10 +5,16 @@ import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
+import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/presentation/about_settings_view.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -197,6 +203,71 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   String _query = '';
 
+  /// What is chosen now on each page, by its path. A page of actions has none.
+  Map<String, String> _values(BuildContext context) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final settings = ref.watch(settingsProvider);
+    final isAndroid = ref.watch(servicesProvider).device.isAndroid;
+    final status = ref.watch(deviceStatusProvider).value;
+    final fast = ref.watch(nextFastProvider);
+    final version = ref.watch(versionProvider).value;
+    String onOff({required bool isOn}) => isOn ? l10n.on : l10n.off;
+    String page(SettingsSection section) => '/section/${section.name}';
+    return {
+      '/location': ?settings.place?.nameFor(settings.display.language.code),
+      page(.calculation): settings.calculation.method.label,
+      page(.display): settings.display.language.nativeName,
+      page(.appearance): switch (settings.appearance.themeMode) {
+        AppThemeMode.system => l10n.themeSystem,
+        AppThemeMode.light => l10n.themeLight,
+        AppThemeMode.dark => l10n.themeDark,
+      },
+      page(.hijri): switch (settings.hijri.system) {
+        HijriSystem.ummAlQura => l10n.ummAlQura,
+        HijriSystem.tabular => l10n.tabular,
+      },
+      page(.notifications): onOff(isOn: settings.notifications.enabled),
+      page(.alarms): [
+        l10n.sound,
+        soundName(
+          context,
+          settings.customSounds,
+          settings.alarmDefaults.soundId,
+        ),
+      ].join(' · '),
+      page(.doNotDisturb): onOff(isOn: settings.doNotDisturb.enabled),
+      page(.widget): switch (settings.widget.theme) {
+        HomeWidgetTheme.system => l10n.themeSystem,
+        HomeWidgetTheme.dark => l10n.themeDark,
+        HomeWidgetTheme.light => l10n.themeLight,
+        HomeWidgetTheme.accent => l10n.accentColor,
+      },
+      '/reliability': ?(status == null
+          ? null
+          : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??
+                l10n.noAlarmProblems),
+      page(.fasting): fast == null
+          ? l10n.fastNone
+          : l10n.fastNext(format.shortDate(fast)),
+      page(.athkar): [
+        l10n.reminders,
+        onOff(
+          isOn:
+              settings.athkar.morningReminder != null ||
+              settings.athkar.eveningReminder != null,
+        ),
+      ].join(' · '),
+      page(.quran): settings.zad.isShown && settings.quran.dailyGoal > 0
+          ? format.digits(l10n.readVerses(settings.quran.dailyGoal))
+          : [
+              l10n.textSize,
+              format.digits(settings.quran.fontSize.round()),
+            ].join(' · '),
+      page(.about): ?(version == null ? null : '${l10n.version} $version'),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -214,25 +285,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ].any((text) => foldArabic(text).contains(query)))
           entry,
     ];
-    final settings = ref.watch(settingsProvider);
-    // What is chosen now, where one value sums the page up.
-    final values = {
-      '/location': settings.place?.nameFor(settings.display.language.code),
-      '/section/${SettingsSection.calculation.name}':
-          settings.calculation.method.label,
-      '/section/${SettingsSection.display.name}':
-          settings.display.language.nativeName,
-      '/section/${SettingsSection.appearance.name}':
-          switch (settings.appearance.themeMode) {
-            AppThemeMode.system => l10n.themeSystem,
-            AppThemeMode.light => l10n.themeLight,
-            AppThemeMode.dark => l10n.themeDark,
-          },
-      '/section/${SettingsSection.hijri.name}': switch (settings.hijri.system) {
-        HijriSystem.ummAlQura => l10n.ummAlQura,
-        HijriSystem.tabular => l10n.tabular,
-      },
-    };
+    final values = _values(context);
     return ScrollPage(
       title: l10n.navSettings,
       slivers: [

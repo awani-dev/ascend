@@ -112,9 +112,19 @@ void main() {
       'Quiet hours',
       'Countdown notification',
       'What reminders show',
-      'Notification icon',
     ].map(tester.top).toList();
     expect(order, [...order]..sort());
+    // What is less often needed has its own page, and says how it is set.
+    expect(find.text('Notification icon'), findsNothing);
+    expect(find.text('Off'), findsNWidgets(2));
+    expect(find.text('On'), findsOneWidget);
+    await tester.tap(find.text('Quiet hours'));
+    await tester.settle();
+    await tester.tap(find.byType(Switch));
+    await tester.settle();
+    await tester.tap(find.byType(BackButton));
+    await tester.settle();
+    expect(find.text('23:00 – 04:00'), findsOneWidget);
     // Sentences instead of signs.
     expect(find.text('15 min before · At prayer time'), findsOneWidget);
     await tester.stop();

@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-final _versionProvider = FutureProvider<String>((ref) async {
+/// The version of the installed app, with its build.
+final versionProvider = FutureProvider<String>((ref) async {
   final info = await PackageInfo.fromPlatform();
   return '${info.version} (${info.buildNumber})';
 });
@@ -15,7 +16,7 @@ class AboutSettingsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final version = ref.watch(_versionProvider).value ?? '';
+    final version = ref.watch(versionProvider).value ?? '';
     return SettingsColumn(
       children: [
         ListTile(

@@ -3173,4 +3173,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showStars => 'عرض النجوم';
+
+  @override
+  String get on => 'مفعّل';
 }
