@@ -395,7 +395,7 @@ check, and an installation that leaves your alarms unchanged.
 | **2. Memorizing** *(built)* | Adding, learning, reviewing, "I know this already" | L | You can learn Al-Ikhlas and meet it again tomorrow |
 | **3. Today and Zad page** *(built)* | Today card, map of stars, numbers | M | The goal card is replaced and no old day is missing |
 | **4. Home and reminder** *(built)* | The quiet row, the reminder, pause | M | Both leave when the day is done, and alarms and other reminders are unchanged |
-| **5. Challenges and milestones** | The ten challenges, milestones, sharing by link | M | Every card shows its basis |
+| **5. Challenges and milestones** *(built)* | Nine of the ten challenges (look-alikes comes with its exercise), milestones, sharing by link | M | Every card shows its basis |
 | **6. Exercises and reciting to someone** | Three exercises, handing over the phone | M | No exercise ever shows a wrong verse |
 | **7. Finish** | 13 languages, screen reader, large text, speed, widget | M | Checked on your phone, and the texts are listed for native readers |
 

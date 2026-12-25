@@ -11,13 +11,13 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 265 texts
+## Arabic (`ar`): 317 texts
 
 | Key | English | Arabic |
 |---|---|---|
 | update | Use this place | استخدام هذا المكان |
 | anchor | When | متى |
-| challenge | To stop the alarm | لإيقاف المنبّه |
+| challenge | Challenge | تحدٍّ |
 | choose | Use this sound | استخدام هذا الصوت |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | عندما تفتح Ascend في مكان آخر، يسألك أولًا. |
 | highLatitude | Fajr and Isha on short nights | الفجر والعشاء في الليالي القصيرة |
@@ -280,14 +280,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
 | dueForReview | {place} is due for review | حان موعد مراجعة {place} |
 | readyToLearn | {place} is ready to learn | {place} جاهزة للحفظ |
+| narrated | Narrated | وارد في السنة |
+| yourOwnGoal | Your own goal | هدف من اختيارك |
+| challengeKahf | Ten verses of al-Kahf | عشر آيات من الكهف |
+| challengeKahfTask | Learn the first ten. | احفظ العشر الأولى. |
+| challengeBaqara | The end of al-Baqara | خواتيم البقرة |
+| challengeBaqaraTask | Learn the last two verses. | احفظ الآيتين الأخيرتين. |
+| challengeMulk | Al-Mulk | الملك |
+| challengeMulkTask | Learn its 30 verses, one a day. | احفظ آياتها الثلاثين، آية كل يوم. |
+| challengeJuzAmma | Juz Amma | جزء عمّ |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | احفظ سوره الـ37 على مهل. |
+| challengeMonth | The Quran in a month | القرآن في شهر |
+| challengeMonthTask | About 20 pages a day. | نحو 20 صفحة في اليوم. |
+| challengeRamadan | The Quran in Ramadan | القرآن في رمضان |
+| challengeRamadanTask | Read it all this month. | اختمه في هذا الشهر. |
+| challengeSteady | Small and steady | قليل دائم |
+| challengeSteadyTask | One step on 30 days. | خطوة واحدة في 30 يومًا. |
+| challengeFirm | Firm again | تثبيت |
+| challengeFirmTask | Review everything that needs it. | راجع كل ما يحتاج إلى مراجعة. |
+| challengeMornings | A week of mornings | أسبوع أذكار الصباح |
+| challengeMorningsTask | Your morning athkar on 7 days. | أذكار الصباح في 7 أيام. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | عدد الأيام اقتراح يمكنك تغييره. |
+| stopChallenge | Stop challenge | إنهاء التحدي |
+| challengeProgress | {done} of {total} | {done} من {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | انتهت الأيام وبقي ما أنجزته. هل تتابع؟ |
+| carryOnButton | Carry on | متابعة |
+| finishHere | Finish here | الاكتفاء بهذا |
+| challengeComplete | Challenge complete: {name} | اكتمل التحدي: {name} |
+| inviteToChallenge | Invite someone to this challenge | ادعُ أحدًا إلى هذا التحدي |
+| inviteMessage | {name}, in Ascend: {link} | {name}، في Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | لا يحمل الرابط إلا اسم التحدي. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | هذا التحدي غير موجود في نسختك من Ascend. قد يفيد التحديث. |
+| milestones | Milestones | محطات |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{أول سورة محفوظة} =2{سورتان محفوظتان} few{{count} سور محفوظة} many{{count} سورة محفوظة} other{{count} سورة محفوظة}} |
+| milestoneJuzAmma | Juz Amma by heart | حفظ جزء عمّ |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{حفظ جزء واحد} =2{حفظ جزأين} few{حفظ {count} أجزاء} many{حفظ {count} جزءًا} other{حفظ {count} جزء}} |
+| milestoneWholeQuran | The whole Quran by heart | حفظ القرآن كاملًا |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | اعرضه على شيخ يجيزك. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{ختمت القرآن} =2{ختمت القرآن مرتين} few{ختمت القرآن {count} مرات} many{ختمت القرآن {count} مرة} other{ختمت القرآن {count} مرة}} |
+| noMilestones | The first one comes with your first surah. | تأتي المحطة الأولى مع أول سورة. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | البخاري، برقم 5009، ومسلم، برقم 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | من حفظ عشر آيات من أول سورة الكهف عُصم من الدجال. |
+| hadithKahfSource | Muslim 809 | مسلم، برقم 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | الترمذي، برقم 2891، حسن |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | أمر النبي ﷺ عبد الله بن عمرو أن يقرأ القرآن في شهر، فلما قال إنه يجد قوة قال: في سبع، ولا تزد على ذلك. |
+| hadithMonthSource | al-Bukhari 5054 | البخاري، برقم 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | كان جبريل يلقى النبي ﷺ في كل ليلة من رمضان فيدارسه القرآن. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | البخاري، برقم 1902، ومسلم، برقم 2308 |
+| challengeLength | Length | المدة |
+| challengeRamadanLater | It can be started in Ramadan. | يمكن بدؤه في رمضان. |
+| challengeNothingToReview | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
 
-## French (`fr`): 265 texts
+## French (`fr`): 317 texts
 
 | Key | English | French |
 |---|---|---|
 | update | Use this place | Utiliser ce lieu |
 | anchor | When | Quand |
-| challenge | To stop the alarm | Pour arrêter l’alarme |
+| challenge | Challenge | Défi |
 | choose | Use this sound | Utiliser ce son |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Quand vous ouvrez Ascend ailleurs, il demande d’abord. |
 | highLatitude | Fajr and Isha on short nights | Fajr et Isha lors des nuits courtes |
@@ -550,15 +602,67 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ce moment tombe dans vos heures calmes : aucun rappel n’arrive. |
 | dueForReview | {place} is due for review | {place} est à réviser |
 | readyToLearn | {place} is ready to learn | {place} est à apprendre |
+| narrated | Narrated | Rapporté |
+| yourOwnGoal | Your own goal | Votre propre objectif |
+| challengeKahf | Ten verses of al-Kahf | Dix versets d’al-Kahf |
+| challengeKahfTask | Learn the first ten. | Apprenez les dix premiers. |
+| challengeBaqara | The end of al-Baqara | La fin d’al-Baqara |
+| challengeBaqaraTask | Learn the last two verses. | Apprenez les deux derniers versets. |
+| challengeMulk | Al-Mulk | Al-Mulk |
+| challengeMulkTask | Learn its 30 verses, one a day. | Apprenez ses 30 versets, un par jour. |
+| challengeJuzAmma | Juz Amma | Juz Amma |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Apprenez ses 37 sourates, aussi lentement que vous voulez. |
+| challengeMonth | The Quran in a month | Le Coran en un mois |
+| challengeMonthTask | About 20 pages a day. | Environ 20 pages par jour. |
+| challengeRamadan | The Quran in Ramadan | Le Coran pendant le Ramadan |
+| challengeRamadanTask | Read it all this month. | Lisez-le en entier ce mois-ci. |
+| challengeSteady | Small and steady | Peu mais régulier |
+| challengeSteadyTask | One step on 30 days. | Une étape sur 30 jours. |
+| challengeFirm | Firm again | De nouveau solide |
+| challengeFirmTask | Review everything that needs it. | Révisez tout ce qui en a besoin. |
+| challengeMornings | A week of mornings | Une semaine de matins |
+| challengeMorningsTask | Your morning athkar on 7 days. | Vos adhkar du matin pendant 7 jours. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | Le nombre de jours est une suggestion. Vous pouvez le changer. |
+| stopChallenge | Stop challenge | Arrêter le défi |
+| challengeProgress | {done} of {total} | {done} sur {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Les jours sont passés, et ce que vous avez fait reste. Continuer ? |
+| carryOnButton | Carry on | Continuer |
+| finishHere | Finish here | Terminer ici |
+| challengeComplete | Challenge complete: {name} | Défi accompli : {name} |
+| inviteToChallenge | Invite someone to this challenge | Inviter quelqu’un à ce défi |
+| inviteMessage | {name}, in Ascend: {link} | {name}, dans Ascend : {link} |
+| inviteHint | The link holds only the name of the challenge. | Le lien ne contient que le nom du défi. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Ce défi n’existe pas dans votre Ascend. Une mise à jour pourrait aider. |
+| milestones | Milestones | Jalons |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Première sourate par cœur} other{{count} sourates par cœur}} |
+| milestoneJuzAmma | Juz Amma by heart | Juz Amma par cœur |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz par cœur} other{{count} juz par cœur}} |
+| milestoneWholeQuran | The whole Quran by heart | Tout le Coran par cœur |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Récitez-le à un enseignant qui peut le confirmer. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Vous avez lu tout le Coran} other{Vous avez lu tout le Coran {count} fois}} |
+| noMilestones | The first one comes with your first surah. | Le premier arrive avec votre première sourate. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Celui qui récite les deux derniers versets d’al-Baqara dans une nuit, ils lui suffisent. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Celui qui mémorise dix versets du début d’al-Kahf est protégé du Dajjal. |
+| hadithKahfSource | Muslim 809 | Muslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Une sourate de trente versets du Coran a intercédé pour un homme jusqu’à ce qu’il soit pardonné. C’est al-Mulk. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Le Prophète ﷺ demanda à Abdullah ibn Amr de réciter le Coran en un mois. Quand il dit pouvoir faire davantage, il lui dit : en sept jours, et pas moins. |
+| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril rencontrait le Prophète ﷺ chaque nuit de Ramadan et étudiait le Coran avec lui. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
+| challengeLength | Length | Durée |
+| challengeRamadanLater | It can be started in Ramadan. | Il peut commencer pendant le Ramadan. |
+| challengeNothingToReview | Nothing needs review now. | Rien n’a besoin d’être révisé pour l’instant. |
 
-## Spanish (`es`): 266 texts
+## Spanish (`es`): 318 texts
 
 | Key | English | Spanish |
 |---|---|---|
 | update | Use this place | Usar este lugar |
 | anchor | When | Cuándo |
 | label | Name | Nombre |
-| challenge | To stop the alarm | Para parar la alarma |
+| challenge | Challenge | Reto |
 | choose | Use this sound | Usar este sonido |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Al abrir Ascend en otro lugar, pregunta primero. |
 | highLatitude | Fajr and Isha on short nights | Fajr e Isha en noches cortas |
@@ -821,14 +925,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Cae en tus horas de silencio, así que no llega ningún aviso. |
 | dueForReview | {place} is due for review | Toca repasar {place} |
 | readyToLearn | {place} is ready to learn | {place} te espera para aprender |
+| narrated | Narrated | Narrado |
+| yourOwnGoal | Your own goal | Tu propia meta |
+| challengeKahf | Ten verses of al-Kahf | Diez aleyas de al-Kahf |
+| challengeKahfTask | Learn the first ten. | Aprende las diez primeras. |
+| challengeBaqara | The end of al-Baqara | El final de al-Baqara |
+| challengeBaqaraTask | Learn the last two verses. | Aprende las dos últimas aleyas. |
+| challengeMulk | Al-Mulk | Al-Mulk |
+| challengeMulkTask | Learn its 30 verses, one a day. | Aprende sus 30 aleyas, una al día. |
+| challengeJuzAmma | Juz Amma | Juz Amma |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Aprende sus 37 suras, tan despacio como quieras. |
+| challengeMonth | The Quran in a month | El Corán en un mes |
+| challengeMonthTask | About 20 pages a day. | Unas 20 páginas al día. |
+| challengeRamadan | The Quran in Ramadan | El Corán en Ramadán |
+| challengeRamadanTask | Read it all this month. | Léelo entero este mes. |
+| challengeSteady | Small and steady | Poco y constante |
+| challengeSteadyTask | One step on 30 days. | Un paso en 30 días. |
+| challengeFirm | Firm again | Firme otra vez |
+| challengeFirmTask | Review everything that needs it. | Repasa todo lo que lo necesita. |
+| challengeMornings | A week of mornings | Una semana de mañanas |
+| challengeMorningsTask | Your morning athkar on 7 days. | Tus adhkar de la mañana en 7 días. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | El número de días es una sugerencia. Puedes cambiarlo. |
+| stopChallenge | Stop challenge | Terminar el reto |
+| challengeProgress | {done} of {total} | {done} de {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Los días han terminado y lo que hiciste se queda. ¿Sigues? |
+| carryOnButton | Carry on | Seguir |
+| finishHere | Finish here | Terminar aquí |
+| challengeComplete | Challenge complete: {name} | Reto cumplido: {name} |
+| inviteToChallenge | Invite someone to this challenge | Invita a alguien a este reto |
+| inviteMessage | {name}, in Ascend: {link} | {name}, en Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | El enlace solo lleva el nombre del reto. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Este reto no está en tu Ascend. Una actualización puede ayudar. |
+| milestones | Milestones | Hitos |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Primera sura de memoria} other{{count} suras de memoria}} |
+| milestoneJuzAmma | Juz Amma by heart | Juz Amma de memoria |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz de memoria} other{{count} juz de memoria}} |
+| milestoneWholeQuran | The whole Quran by heart | Todo el Corán de memoria |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Recítalo ante un maestro que pueda confirmarlo. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Has leído todo el Corán} other{Has leído todo el Corán {count} veces}} |
+| noMilestones | The first one comes with your first surah. | El primero llega con tu primera sura. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | A quien recite las dos últimas aleyas de al-Baqara en una noche, le bastan. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bujari 5009, Muslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Quien memorice diez aleyas del principio de al-Kahf queda protegido del Dayyal. |
+| hadithKahfSource | Muslim 809 | Muslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Una sura de treinta aleyas del Corán intercedió por un hombre hasta que fue perdonado. Es al-Mulk. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | El Profeta ﷺ dijo a Abdullah ibn Amr que recitara el Corán en un mes. Cuando él dijo que podía más, le dijo que en siete días, y no en menos. |
+| hadithMonthSource | al-Bukhari 5054 | al-Bujari 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Yibril se reunía con el Profeta ﷺ cada noche de Ramadán y estudiaba con él el Corán. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bujari 1902, Muslim 2308 |
+| challengeLength | Length | Duración |
+| challengeRamadanLater | It can be started in Ramadan. | Se puede empezar en Ramadán. |
+| challengeNothingToReview | Nothing needs review now. | Ahora no hay nada que repasar. |
 
-## Portuguese (`pt`): 265 texts
+## Portuguese (`pt`): 317 texts
 
 | Key | English | Portuguese |
 |---|---|---|
 | update | Use this place | Usar este lugar |
 | anchor | When | Quando |
-| challenge | To stop the alarm | Para parar o alarme |
+| challenge | Challenge | Desafio |
 | choose | Use this sound | Usar este som |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Quando você abre o Ascend em outro lugar, ele pergunta antes. |
 | highLatitude | Fajr and Isha on short nights | Fajr e Isha em noites curtas |
@@ -1091,14 +1247,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Isso cai nas suas horas de silêncio, então nenhum lembrete chega. |
 | dueForReview | {place} is due for review | Está na hora de revisar {place} |
 | readyToLearn | {place} is ready to learn | {place} está pronto para aprender |
+| narrated | Narrated | Narrado |
+| yourOwnGoal | Your own goal | Sua própria meta |
+| challengeKahf | Ten verses of al-Kahf | Dez versículos de al-Kahf |
+| challengeKahfTask | Learn the first ten. | Aprenda os dez primeiros. |
+| challengeBaqara | The end of al-Baqara | O final de al-Baqara |
+| challengeBaqaraTask | Learn the last two verses. | Aprenda os dois últimos versículos. |
+| challengeMulk | Al-Mulk | Al-Mulk |
+| challengeMulkTask | Learn its 30 verses, one a day. | Aprenda seus 30 versículos, um por dia. |
+| challengeJuzAmma | Juz Amma | Juz Amma |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Aprenda suas 37 suratas, no ritmo que quiser. |
+| challengeMonth | The Quran in a month | O Alcorão em um mês |
+| challengeMonthTask | About 20 pages a day. | Cerca de 20 páginas por dia. |
+| challengeRamadan | The Quran in Ramadan | O Alcorão no Ramadã |
+| challengeRamadanTask | Read it all this month. | Leia-o por inteiro neste mês. |
+| challengeSteady | Small and steady | Pouco e constante |
+| challengeSteadyTask | One step on 30 days. | Um passo em 30 dias. |
+| challengeFirm | Firm again | Firme de novo |
+| challengeFirmTask | Review everything that needs it. | Revise tudo o que precisa. |
+| challengeMornings | A week of mornings | Uma semana de manhãs |
+| challengeMorningsTask | Your morning athkar on 7 days. | Seus adhkar da manhã em 7 dias. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | O número de dias é uma sugestão. Você pode mudá-lo. |
+| stopChallenge | Stop challenge | Encerrar o desafio |
+| challengeProgress | {done} of {total} | {done} de {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Os dias acabaram, e o que você fez fica. Continuar? |
+| carryOnButton | Carry on | Continuar |
+| finishHere | Finish here | Terminar aqui |
+| challengeComplete | Challenge complete: {name} | Desafio concluído: {name} |
+| inviteToChallenge | Invite someone to this challenge | Convide alguém para este desafio |
+| inviteMessage | {name}, in Ascend: {link} | {name}, no Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | O link leva apenas o nome do desafio. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Este desafio não está no seu Ascend. Uma atualização pode ajudar. |
+| milestones | Milestones | Marcos |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Primeira surata de cor} other{{count} suratas de cor}} |
+| milestoneJuzAmma | Juz Amma by heart | Juz Amma de cor |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz de cor} other{{count} juz de cor}} |
+| milestoneWholeQuran | The whole Quran by heart | Todo o Alcorão de cor |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Recite-o a um professor que possa confirmar. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Você leu todo o Alcorão} other{Você leu todo o Alcorão {count} vezes}} |
+| noMilestones | The first one comes with your first surah. | O primeiro chega com sua primeira surata. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Quem recitar os dois últimos versículos de al-Baqara numa noite, eles lhe bastam. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Quem memorizar dez versículos do início de al-Kahf será protegido do Dajjal. |
+| hadithKahfSource | Muslim 809 | Muslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Uma surata de trinta versículos do Alcorão intercedeu por um homem até ele ser perdoado. É al-Mulk. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | O Profeta ﷺ disse a Abdullah ibn Amr que recitasse o Alcorão em um mês. Quando ele disse que podia mais, respondeu: em sete dias, e não menos. |
+| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril encontrava o Profeta ﷺ todas as noites do Ramadã e estudava o Alcorão com ele. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
+| challengeLength | Length | Duração |
+| challengeRamadanLater | It can be started in Ramadan. | Pode ser iniciado no Ramadã. |
+| challengeNothingToReview | Nothing needs review now. | Nada precisa de revisão agora. |
 
-## German (`de`): 264 texts
+## German (`de`): 316 texts
 
 | Key | English | German |
 |---|---|---|
 | update | Use this place | Diesen Ort verwenden |
 | anchor | When | Wann |
-| challenge | To stop the alarm | Zum Ausschalten des Weckers |
+| challenge | Challenge | Herausforderung |
 | choose | Use this sound | Diesen Ton verwenden |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Wenn du Ascend an einem anderen Ort öffnest, fragt es zuerst. |
 | highLatitude | Fajr and Isha on short nights | Fajr und Isha in kurzen Nächten |
@@ -1360,15 +1568,67 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Das liegt in deinen Ruhezeiten, deshalb kommt keine Erinnerung. |
 | dueForReview | {place} is due for review | {place} ist zum Wiederholen dran |
 | readyToLearn | {place} is ready to learn | {place} ist bereit zum Lernen |
+| narrated | Narrated | Überliefert |
+| yourOwnGoal | Your own goal | Dein eigenes Ziel |
+| challengeKahf | Ten verses of al-Kahf | Zehn Verse aus al-Kahf |
+| challengeKahfTask | Learn the first ten. | Lerne die ersten zehn. |
+| challengeBaqara | The end of al-Baqara | Das Ende von al-Baqara |
+| challengeBaqaraTask | Learn the last two verses. | Lerne die letzten zwei Verse. |
+| challengeMulk | Al-Mulk | Al-Mulk |
+| challengeMulkTask | Learn its 30 verses, one a day. | Lerne ihre 30 Verse, einen am Tag. |
+| challengeJuzAmma | Juz Amma | Juz Amma |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Lerne seine 37 Suren, so langsam du magst. |
+| challengeMonth | The Quran in a month | Der Koran in einem Monat |
+| challengeMonthTask | About 20 pages a day. | Etwa 20 Seiten am Tag. |
+| challengeRamadan | The Quran in Ramadan | Der Koran im Ramadan |
+| challengeRamadanTask | Read it all this month. | Lies ihn in diesem Monat ganz. |
+| challengeSteady | Small and steady | Wenig und beständig |
+| challengeSteadyTask | One step on 30 days. | Ein Schritt an 30 Tagen. |
+| challengeFirm | Firm again | Wieder fest |
+| challengeFirmTask | Review everything that needs it. | Wiederhole alles, was es braucht. |
+| challengeMornings | A week of mornings | Eine Woche Morgen |
+| challengeMorningsTask | Your morning athkar on 7 days. | Deine Morgen-Adhkar an 7 Tagen. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | Die Zahl der Tage ist ein Vorschlag. Du kannst sie ändern. |
+| stopChallenge | Stop challenge | Herausforderung beenden |
+| challengeProgress | {done} of {total} | {done} von {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Die Tage sind vorbei, und was du getan hast, bleibt. Weitermachen? |
+| carryOnButton | Carry on | Weitermachen |
+| finishHere | Finish here | Hier beenden |
+| challengeComplete | Challenge complete: {name} | Herausforderung geschafft: {name} |
+| inviteToChallenge | Invite someone to this challenge | Jemanden zu dieser Herausforderung einladen |
+| inviteMessage | {name}, in Ascend: {link} | {name}, in Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | Der Link enthält nur den Namen der Herausforderung. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Diese Herausforderung gibt es in deinem Ascend nicht. Ein Update kann helfen. |
+| milestones | Milestones | Meilensteine |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Erste Sure auswendig} other{{count} Suren auswendig}} |
+| milestoneJuzAmma | Juz Amma by heart | Juz Amma auswendig |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 Juz auswendig} other{{count} Juz auswendig}} |
+| milestoneWholeQuran | The whole Quran by heart | Der ganze Koran auswendig |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Trage ihn einem Lehrer vor, der es bestätigen kann. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Du hast den ganzen Koran gelesen} other{Du hast den ganzen Koran {count}-mal gelesen}} |
+| noMilestones | The first one comes with your first surah. | Der erste kommt mit deiner ersten Sure. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Wer in einer Nacht die letzten zwei Verse von al-Baqara rezitiert, dem genügen sie. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Wer zehn Verse vom Anfang von al-Kahf auswendig lernt, ist vor dem Dadschal geschützt. |
+| hadithKahfSource | Muslim 809 | Muslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Eine Sure des Korans mit dreißig Versen trat für einen Mann ein, bis ihm vergeben wurde. Es ist al-Mulk. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Der Prophet ﷺ sagte Abdullah ibn Amr, er solle den Koran in einem Monat rezitieren. Als er sagte, er könne mehr, sagte er ihm: in sieben Tagen, und nicht weniger. |
+| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Dschibril traf den Propheten ﷺ in jeder Nacht des Ramadan und studierte mit ihm den Koran. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
+| challengeLength | Length | Dauer |
+| challengeRamadanLater | It can be started in Ramadan. | Sie kann im Ramadan begonnen werden. |
+| challengeNothingToReview | Nothing needs review now. | Zurzeit braucht nichts eine Wiederholung. |
 
-## Turkish (`tr`): 266 texts
+## Turkish (`tr`): 318 texts
 
 | Key | English | Turkish |
 |---|---|---|
 | update | Use this place | Bu yeri kullan |
 | anchor | When | Ne zaman |
 | label | Name | Ad |
-| challenge | To stop the alarm | Alarmı durdurmak için |
+| challenge | Challenge | Hedef görevi |
 | choose | Use this sound | Bu sesi kullan |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Ascend’i başka bir yerde açtığınızda önce sorar. |
 | highLatitude | Fajr and Isha on short nights | Kısa gecelerde imsak ve yatsı |
@@ -1631,15 +1891,67 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Bu, sessiz saatlerinize denk geliyor, bu yüzden hatırlatma gelmez. |
 | dueForReview | {place} is due for review | {place} için tekrar zamanı |
 | readyToLearn | {place} is ready to learn | {place} ezberlenmeye hazır |
+| narrated | Narrated | Rivayet edilmiş |
+| yourOwnGoal | Your own goal | Kendi hedefiniz |
+| challengeKahf | Ten verses of al-Kahf | Kehf’ten on ayet |
+| challengeKahfTask | Learn the first ten. | İlk on ayeti ezberleyin. |
+| challengeBaqara | The end of al-Baqara | Bakara’nın sonu |
+| challengeBaqaraTask | Learn the last two verses. | Son iki ayeti ezberleyin. |
+| challengeMulk | Al-Mulk | Mülk |
+| challengeMulkTask | Learn its 30 verses, one a day. | 30 ayetini, günde bir ayet ezberleyin. |
+| challengeJuzAmma | Juz Amma | Amme cüzü |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | 37 suresini dilediğiniz kadar yavaş ezberleyin. |
+| challengeMonth | The Quran in a month | Bir ayda Kur’an |
+| challengeMonthTask | About 20 pages a day. | Günde yaklaşık 20 sayfa. |
+| challengeRamadan | The Quran in Ramadan | Ramazanda Kur’an |
+| challengeRamadanTask | Read it all this month. | Bu ay baştan sona okuyun. |
+| challengeSteady | Small and steady | Az ama devamlı |
+| challengeSteadyTask | One step on 30 days. | 30 gün boyunca bir adım. |
+| challengeFirm | Firm again | Yeniden sağlam |
+| challengeFirmTask | Review everything that needs it. | Tekrar isteyen her şeyi tekrar edin. |
+| challengeMornings | A week of mornings | Bir haftalık sabah zikri |
+| challengeMorningsTask | Your morning athkar on 7 days. | 7 gün sabah zikirleriniz. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | Gün sayısı bir öneridir. Değiştirebilirsiniz. |
+| stopChallenge | Stop challenge | Hedef görevini bitir |
+| challengeProgress | {done} of {total} | {done} / {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Günler bitti, yaptıklarınız duruyor. Devam mı? |
+| carryOnButton | Carry on | Devam et |
+| finishHere | Finish here | Burada bitir |
+| challengeComplete | Challenge complete: {name} | Hedef görevi tamamlandı: {name} |
+| inviteToChallenge | Invite someone to this challenge | Birini bu hedef görevine davet edin |
+| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend’de: {link} |
+| inviteHint | The link holds only the name of the challenge. | Bağlantıda yalnızca hedef görevinin adı bulunur. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Bu hedef görevi Ascend sürümünüzde yok. Güncelleme işe yarayabilir. |
+| milestones | Milestones | Kilometre taşları |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Ezberlenen ilk sure} other{{count} sure ezberde}} |
+| milestoneJuzAmma | Juz Amma by heart | Amme cüzü ezberde |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} cüz ezberde}} |
+| milestoneWholeQuran | The whole Quran by heart | Kur’an’ın tamamı ezberde |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Bunu onaylayabilecek bir hocaya okuyun. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Kur’an’ı hatmettiniz} other{Kur’an’ı {count} kez hatmettiniz}} |
+| noMilestones | The first one comes with your first surah. | İlki, ilk surenizle gelir. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Kim bir gecede Bakara sûresinin son iki âyetini okursa, bunlar ona yeter. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | Buhârî 5009, Müslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Kim Kehf sûresinin başından on âyet ezberlerse Deccâl’den korunur. |
+| hadithKahfSource | Muslim 809 | Müslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Kur’an’da otuz âyetlik bir sûre, bir adama bağışlanıncaya kadar şefaat etti. O, Mülk sûresidir. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | Tirmizî 2891, hasen |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Peygamber ﷺ Abdullah b. Amr’a Kur’an’ı bir ayda okumasını söyledi. O, daha fazlasına gücü yettiğini söyleyince, yedi günde okumasını, daha azına inmemesini söyledi. |
+| hadithMonthSource | al-Bukhari 5054 | Buhârî 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Cibrîl, Ramazanın her gecesinde Peygamber ﷺ ile buluşur, onunla Kur’an’ı karşılıklı okurdu. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | Buhârî 1902, Müslim 2308 |
+| challengeLength | Length | Süre |
+| challengeRamadanLater | It can be started in Ramadan. | Ramazanda başlatılabilir. |
+| challengeNothingToReview | Nothing needs review now. | Şu anda tekrar isteyen bir şey yok. |
 
-## Indonesian (`id`): 266 texts
+## Indonesian (`id`): 318 texts
 
 | Key | English | Indonesian |
 |---|---|---|
 | update | Use this place | Gunakan tempat ini |
 | anchor | When | Kapan |
 | label | Name | Nama |
-| challenge | To stop the alarm | Untuk menghentikan alarm |
+| challenge | Challenge | Tantangan |
 | choose | Use this sound | Gunakan suara ini |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Saat Anda membuka Ascend di tempat lain, aplikasi bertanya dulu. |
 | highLatitude | Fajr and Isha on short nights | Subuh dan Isya pada malam yang pendek |
@@ -1902,14 +2214,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ini jatuh pada jam tenang Anda, jadi tidak ada pengingat. |
 | dueForReview | {place} is due for review | Waktunya mengulang {place} |
 | readyToLearn | {place} is ready to learn | {place} siap dihafal |
+| narrated | Narrated | Diriwayatkan |
+| yourOwnGoal | Your own goal | Target Anda sendiri |
+| challengeKahf | Ten verses of al-Kahf | Sepuluh ayat al-Kahf |
+| challengeKahfTask | Learn the first ten. | Hafalkan sepuluh ayat pertama. |
+| challengeBaqara | The end of al-Baqara | Penutup al-Baqarah |
+| challengeBaqaraTask | Learn the last two verses. | Hafalkan dua ayat terakhir. |
+| challengeMulk | Al-Mulk | Al-Mulk |
+| challengeMulkTask | Learn its 30 verses, one a day. | Hafalkan 30 ayatnya, satu ayat sehari. |
+| challengeJuzAmma | Juz Amma | Juz Amma |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Hafalkan 37 surahnya, sepelan yang Anda mau. |
+| challengeMonth | The Quran in a month | Al-Qur’an dalam sebulan |
+| challengeMonthTask | About 20 pages a day. | Sekitar 20 halaman sehari. |
+| challengeRamadan | The Quran in Ramadan | Al-Qur’an di bulan Ramadan |
+| challengeRamadanTask | Read it all this month. | Khatamkan bulan ini. |
+| challengeSteady | Small and steady | Sedikit tapi rutin |
+| challengeSteadyTask | One step on 30 days. | Satu langkah pada 30 hari. |
+| challengeFirm | Firm again | Kuat kembali |
+| challengeFirmTask | Review everything that needs it. | Ulangi semua yang perlu diulang. |
+| challengeMornings | A week of mornings | Sepekan zikir pagi |
+| challengeMorningsTask | Your morning athkar on 7 days. | Zikir pagi Anda pada 7 hari. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | Jumlah hari hanyalah saran. Anda dapat mengubahnya. |
+| stopChallenge | Stop challenge | Hentikan tantangan |
+| challengeProgress | {done} of {total} | {done} dari {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Harinya sudah habis, dan yang Anda kerjakan tetap ada. Lanjutkan? |
+| carryOnButton | Carry on | Lanjutkan |
+| finishHere | Finish here | Selesai di sini |
+| challengeComplete | Challenge complete: {name} | Tantangan selesai: {name} |
+| inviteToChallenge | Invite someone to this challenge | Ajak seseorang ke tantangan ini |
+| inviteMessage | {name}, in Ascend: {link} | {name}, di Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | Tautan hanya memuat nama tantangan. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Tantangan ini tidak ada di Ascend Anda. Pembaruan mungkin membantu. |
+| milestones | Milestones | Tonggak |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Surah pertama dihafal} other{{count} surah dihafal}} |
+| milestoneJuzAmma | Juz Amma by heart | Juz Amma dihafal |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} juz dihafal}} |
+| milestoneWholeQuran | The whole Quran by heart | Seluruh Al-Qur’an dihafal |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Setorkan kepada guru yang dapat membenarkannya. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Anda mengkhatamkan Al-Qur’an} other{Anda mengkhatamkan Al-Qur’an {count} kali}} |
+| noMilestones | The first one comes with your first surah. | Yang pertama datang bersama surah pertama Anda. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Barang siapa membaca dua ayat terakhir al-Baqarah pada suatu malam, keduanya mencukupinya. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Barang siapa menghafal sepuluh ayat dari awal al-Kahf, ia dilindungi dari Dajjal. |
+| hadithKahfSource | Muslim 809 | Muslim 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Ada satu surah dalam Al-Qur’an berisi tiga puluh ayat yang memberi syafaat kepada seseorang hingga ia diampuni. Itu al-Mulk. |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidzi 2891, hasan |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Nabi ﷺ menyuruh Abdullah bin Amr membaca Al-Qur’an dalam sebulan. Ketika ia berkata mampu lebih dari itu, beliau menyuruhnya dalam tujuh hari, dan jangan kurang. |
+| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril menemui Nabi ﷺ setiap malam Ramadan dan mempelajari Al-Qur’an bersamanya. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
+| challengeLength | Length | Lamanya |
+| challengeRamadanLater | It can be started in Ramadan. | Bisa dimulai di bulan Ramadan. |
+| challengeNothingToReview | Nothing needs review now. | Saat ini tidak ada yang perlu diulang. |
 
-## Russian (`ru`): 264 texts
+## Russian (`ru`): 316 texts
 
 | Key | English | Russian |
 |---|---|---|
 | update | Use this place | Использовать это место |
 | anchor | When | Когда |
-| challenge | To stop the alarm | Чтобы выключить будильник |
+| challenge | Challenge | Испытание |
 | choose | Use this sound | Использовать этот звук |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | Когда вы открываете Ascend в другом месте, он сначала спрашивает. |
 | highLatitude | Fajr and Isha on short nights | Фаджр и иша в короткие ночи |
@@ -2171,15 +2535,67 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | Это время попадает в тихие часы, поэтому напоминание не придёт. |
 | dueForReview | {place} is due for review | Пора повторить: {place} |
 | readyToLearn | {place} is ready to learn | Можно учить: {place} |
+| narrated | Narrated | Из преданий |
+| yourOwnGoal | Your own goal | Ваша собственная цель |
+| challengeKahf | Ten verses of al-Kahf | Десять аятов «аль-Кахф» |
+| challengeKahfTask | Learn the first ten. | Выучите первые десять. |
+| challengeBaqara | The end of al-Baqara | Конец «аль-Бакары» |
+| challengeBaqaraTask | Learn the last two verses. | Выучите два последних аята. |
+| challengeMulk | Al-Mulk | «Аль-Мульк» |
+| challengeMulkTask | Learn its 30 verses, one a day. | Выучите её 30 аятов, по одному в день. |
+| challengeJuzAmma | Juz Amma | Джуз «Амма» |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Выучите его 37 сур, не торопясь. |
+| challengeMonth | The Quran in a month | Коран за месяц |
+| challengeMonthTask | About 20 pages a day. | Около 20 страниц в день. |
+| challengeRamadan | The Quran in Ramadan | Коран в Рамадан |
+| challengeRamadanTask | Read it all this month. | Прочитайте его целиком в этом месяце. |
+| challengeSteady | Small and steady | Понемногу, но постоянно |
+| challengeSteadyTask | One step on 30 days. | Один шаг в 30 дней. |
+| challengeFirm | Firm again | Снова твёрдо |
+| challengeFirmTask | Review everything that needs it. | Повторите всё, что этого требует. |
+| challengeMornings | A week of mornings | Неделя по утрам |
+| challengeMorningsTask | Your morning athkar on 7 days. | Ваши утренние азкары в течение 7 дней. |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | Число дней — предложение. Его можно изменить. |
+| stopChallenge | Stop challenge | Прекратить испытание |
+| challengeProgress | {done} of {total} | {done} из {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | Дни прошли, а сделанное остаётся. Продолжить? |
+| carryOnButton | Carry on | Продолжить |
+| finishHere | Finish here | Закончить здесь |
+| challengeComplete | Challenge complete: {name} | Испытание пройдено: {name} |
+| inviteToChallenge | Invite someone to this challenge | Пригласить кого-то в это испытание |
+| inviteMessage | {name}, in Ascend: {link} | {name}, в Ascend: {link} |
+| inviteHint | The link holds only the name of the challenge. | В ссылке есть только название испытания. |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | Этого испытания нет в вашем Ascend. Возможно, поможет обновление. |
+| milestones | Milestones | Вехи |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, one{Первая сура наизусть} few{{count} суры наизусть} many{{count} сур наизусть} other{{count} суры наизусть}} |
+| milestoneJuzAmma | Juz Amma by heart | Джуз «Амма» наизусть |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, one{{count} джуз наизусть} few{{count} джуза наизусть} many{{count} джузов наизусть} other{{count} джуза наизусть}} |
+| milestoneWholeQuran | The whole Quran by heart | Весь Коран наизусть |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | Прочитайте его учителю, который может это подтвердить. |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, one{Вы прочитали весь Коран {count} раз} few{Вы прочитали весь Коран {count} раза} many{Вы прочитали весь Коран {count} раз} other{Вы прочитали весь Коран {count} раза}} |
+| noMilestones | The first one comes with your first surah. | Первая появится с вашей первой сурой. |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Кто прочитает ночью два последних аята суры «аль-Бакара», тому этого достаточно. |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | аль-Бухари 5009, Муслим 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Кто выучит десять аятов из начала суры «аль-Кахф», будет защищён от Даджаля. |
+| hadithKahfSource | Muslim 809 | Муслим 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Одна сура Корана из тридцати аятов заступалась за человека, пока он не был прощён. Это «аль-Мульк». |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | ат-Тирмизи 2891, хасан |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Пророк ﷺ велел Абдуллаху ибн Амру читать весь Коран за месяц. Когда тот сказал, что может больше, он велел: за семь дней, и не меньше. |
+| hadithMonthSource | al-Bukhari 5054 | аль-Бухари 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Джибриль встречался с Пророком ﷺ каждую ночь Рамадана и изучал с ним Коран. |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | аль-Бухари 1902, Муслим 2308 |
+| challengeLength | Length | Срок |
+| challengeRamadanLater | It can be started in Ramadan. | Его можно начать в Рамадан. |
+| challengeNothingToReview | Nothing needs review now. | Сейчас повторять нечего. |
 
-## Chinese (`zh`): 264 texts
+## Chinese (`zh`): 316 texts
 
 | Key | English | Chinese |
 |---|---|---|
 | update | Use this place | 使用此地点 |
 | anchor | When | 何时响铃 |
 | label | Name | 名称 |
-| challenge | To stop the alarm | 停止闹钟的方式 |
+| challenge | Challenge | 挑战 |
 | choose | Use this sound | 使用此声音 |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | 您在其他地方打开 Ascend 时，会先询问您。 |
 | highLatitude | Fajr and Isha on short nights | 短夜时的晨礼和宵礼 |
@@ -2440,14 +2856,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | 这个时间在您的安静时段内，因此不会有提醒。 |
 | dueForReview | {place} is due for review | {place} 该复习了 |
 | readyToLearn | {place} is ready to learn | {place} 可以开始背诵 |
+| narrated | Narrated | 圣训记载 |
+| yourOwnGoal | Your own goal | 您自己的目标 |
+| challengeKahf | Ten verses of al-Kahf | 山洞章的十节经文 |
+| challengeKahfTask | Learn the first ten. | 背诵开头十节。 |
+| challengeBaqara | The end of al-Baqara | 黄牛章结尾 |
+| challengeBaqaraTask | Learn the last two verses. | 背诵最后两节。 |
+| challengeMulk | Al-Mulk | 国权章 |
+| challengeMulkTask | Learn its 30 verses, one a day. | 背诵它的30节，每天一节。 |
+| challengeJuzAmma | Juz Amma | 阿玛卷 |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | 背诵其中的37章，不必着急。 |
+| challengeMonth | The Quran in a month | 一个月读完《古兰经》 |
+| challengeMonthTask | About 20 pages a day. | 每天约20页。 |
+| challengeRamadan | The Quran in Ramadan | 斋月读《古兰经》 |
+| challengeRamadanTask | Read it all this month. | 在本月读完全经。 |
+| challengeSteady | Small and steady | 少而恒 |
+| challengeSteadyTask | One step on 30 days. | 30天，每天完成一步。 |
+| challengeFirm | Firm again | 重新巩固 |
+| challengeFirmTask | Review everything that needs it. | 复习所有需要复习的内容。 |
+| challengeMornings | A week of mornings | 一周晨间记主词 |
+| challengeMorningsTask | Your morning athkar on 7 days. | 7天的晨间记主词。 |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | 天数只是建议，您可以修改。 |
+| stopChallenge | Stop challenge | 结束挑战 |
+| challengeProgress | {done} of {total} | {done} / {total} |
+| challengeOver | The days are over, and what you did stays. Carry on? | 天数已到，您完成的部分仍然保留。继续吗？ |
+| carryOnButton | Carry on | 继续 |
+| finishHere | Finish here | 到此结束 |
+| challengeComplete | Challenge complete: {name} | 挑战完成：{name} |
+| inviteToChallenge | Invite someone to this challenge | 邀请他人参加此挑战 |
+| inviteMessage | {name}, in Ascend: {link} | {name}，在 Ascend 中：{link} |
+| inviteHint | The link holds only the name of the challenge. | 链接只包含挑战的名称。 |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | 您的 Ascend 中没有此挑战。更新应用可能有帮助。 |
+| milestones | Milestones | 里程碑 |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{背熟第一章} other{背熟{count}章}} |
+| milestoneJuzAmma | Juz Amma by heart | 背熟阿玛卷 |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{背熟{count}卷}} |
+| milestoneWholeQuran | The whole Quran by heart | 背熟全部《古兰经》 |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | 请向能够确认的老师背诵。 |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{您读完了全部《古兰经》} other{您读完了全部《古兰经》{count}遍}} |
+| noMilestones | The first one comes with your first surah. | 第一个里程碑随您的第一章而来。 |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | 谁在一夜中诵读黄牛章最后两节，这两节就足够他了。 |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | 布哈里圣训集 5009，穆斯林圣训集 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | 谁背诵山洞章开头十节，就会受到保护免遭旦扎里之害。 |
+| hadithKahfSource | Muslim 809 | 穆斯林圣训集 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | 《古兰经》中有一章三十节，为一个人求情，直到他获得饶恕，那就是国权章。 |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | 提尔密济圣训集 2891，哈桑 |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | 先知 ﷺ 让阿卜杜拉·本·阿慕尔一个月诵完《古兰经》。当他说自己能做得更多时，先知让他七天诵完，不要更短。 |
+| hadithMonthSource | al-Bukhari 5054 | 布哈里圣训集 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | 吉卜利勒在斋月的每个夜晚与先知 ﷺ 相会，和他一起研习《古兰经》。 |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | 布哈里圣训集 1902，穆斯林圣训集 2308 |
+| challengeLength | Length | 期限 |
+| challengeRamadanLater | It can be started in Ramadan. | 可在斋月开始。 |
+| challengeNothingToReview | Nothing needs review now. | 目前没有需要复习的内容。 |
 
-## Hindi (`hi`): 265 texts
+## Hindi (`hi`): 317 texts
 
 | Key | English | Hindi |
 |---|---|---|
 | update | Use this place | यह जगह इस्तेमाल करें |
 | anchor | When | कब |
-| challenge | To stop the alarm | अलार्म बंद करने के लिए |
+| challenge | Challenge | चुनौती |
 | choose | Use this sound | यह आवाज़ इस्तेमाल करें |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | जब आप किसी और जगह Ascend खोलते हैं, वह पहले पूछता है। |
 | highLatitude | Fajr and Isha on short nights | छोटी रातों में फ़ज्र और इशा |
@@ -2710,14 +3178,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | यह आपके शांत समय में आता है, इसलिए कोई रिमाइंडर नहीं आएगा। |
 | dueForReview | {place} is due for review | {place} दोहराने का समय है |
 | readyToLearn | {place} is ready to learn | {place} याद करने के लिए तैयार है |
+| narrated | Narrated | रिवायत से |
+| yourOwnGoal | Your own goal | आपका अपना लक्ष्य |
+| challengeKahf | Ten verses of al-Kahf | अल-कह्फ़ की दस आयतें |
+| challengeKahfTask | Learn the first ten. | पहली दस याद करें। |
+| challengeBaqara | The end of al-Baqara | अल-बक़रा का आख़िर |
+| challengeBaqaraTask | Learn the last two verses. | आख़िरी दो आयतें याद करें। |
+| challengeMulk | Al-Mulk | अल-मुल्क |
+| challengeMulkTask | Learn its 30 verses, one a day. | इसकी 30 आयतें याद करें, रोज़ एक। |
+| challengeJuzAmma | Juz Amma | पारा अम्म |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | इसकी 37 सूरतें इत्मीनान से याद करें। |
+| challengeMonth | The Quran in a month | एक महीने में क़ुरआन |
+| challengeMonthTask | About 20 pages a day. | रोज़ लगभग 20 पन्ने। |
+| challengeRamadan | The Quran in Ramadan | रमज़ान में क़ुरआन |
+| challengeRamadanTask | Read it all this month. | इस महीने पूरा पढ़ें। |
+| challengeSteady | Small and steady | थोड़ा मगर लगातार |
+| challengeSteadyTask | One step on 30 days. | 30 दिनों में एक-एक कदम। |
+| challengeFirm | Firm again | फिर से पक्का |
+| challengeFirmTask | Review everything that needs it. | जिसे ज़रूरत है, वह सब दोहराएँ। |
+| challengeMornings | A week of mornings | सुबह का एक हफ़्ता |
+| challengeMorningsTask | Your morning athkar on 7 days. | 7 दिन आपके सुबह के अज़कार। |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | दिनों की संख्या एक सुझाव है। आप इसे बदल सकते हैं। |
+| stopChallenge | Stop challenge | चुनौती बंद करें |
+| challengeProgress | {done} of {total} | {total} में से {done} |
+| challengeOver | The days are over, and what you did stays. Carry on? | दिन पूरे हो गए, और आपका किया हुआ बना रहता है। जारी रखें? |
+| carryOnButton | Carry on | जारी रखें |
+| finishHere | Finish here | यहीं समाप्त करें |
+| challengeComplete | Challenge complete: {name} | चुनौती पूरी हुई: {name} |
+| inviteToChallenge | Invite someone to this challenge | किसी को इस चुनौती में बुलाएँ |
+| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend में: {link} |
+| inviteHint | The link holds only the name of the challenge. | लिंक में सिर्फ़ चुनौती का नाम होता है। |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | यह चुनौती आपके Ascend में नहीं है। अपडेट से मदद मिल सकती है। |
+| milestones | Milestones | पड़ाव |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{पहली सूरत ज़बानी} other{{count} सूरतें ज़बानी}} |
+| milestoneJuzAmma | Juz Amma by heart | पारा अम्म ज़बानी |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 पारा ज़बानी} other{{count} पारे ज़बानी}} |
+| milestoneWholeQuran | The whole Quran by heart | पूरा क़ुरआन ज़बानी |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | इसे किसी ऐसे उस्ताद को सुनाएँ जो तस्दीक़ कर सके। |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{आपने पूरा क़ुरआन पढ़ा} other{आपने पूरा क़ुरआन {count} बार पढ़ा}} |
+| noMilestones | The first one comes with your first surah. | पहला आपकी पहली सूरत के साथ आता है। |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | जो रात में सूरह अल-बक़रा की आख़िरी दो आयतें पढ़े, वे उसके लिए काफ़ी हैं। |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | बुख़ारी 5009, मुस्लिम 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | जो सूरह अल-कह्फ़ की शुरुआत की दस आयतें याद करे, वह दज्जाल से बचाया जाएगा। |
+| hadithKahfSource | Muslim 809 | मुस्लिम 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | क़ुरआन की तीस आयतों वाली एक सूरत ने एक आदमी के लिए सिफ़ारिश की, यहाँ तक कि उसे बख़्श दिया गया। वह सूरह अल-मुल्क है। |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | तिर्मिज़ी 2891, हसन |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | नबी ﷺ ने अब्दुल्लाह बिन अम्र से एक महीने में क़ुरआन पढ़ने को कहा। जब उन्होंने कहा कि वे इससे ज़्यादा कर सकते हैं, तो आपने सात दिन में पढ़ने को कहा, और उससे कम में नहीं। |
+| hadithMonthSource | al-Bukhari 5054 | बुख़ारी 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | जिब्रील रमज़ान की हर रात नबी ﷺ से मिलते और उनके साथ क़ुरआन का दौर करते थे। |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | बुख़ारी 1902, मुस्लिम 2308 |
+| challengeLength | Length | अवधि |
+| challengeRamadanLater | It can be started in Ramadan. | इसे रमज़ान में शुरू किया जा सकता है। |
+| challengeNothingToReview | Nothing needs review now. | अभी किसी चीज़ को दोहराने की ज़रूरत नहीं। |
 
-## Bengali (`bn`): 265 texts
+## Bengali (`bn`): 317 texts
 
 | Key | English | Bengali |
 |---|---|---|
 | update | Use this place | এই জায়গা ব্যবহার করুন |
 | anchor | When | কখন |
-| challenge | To stop the alarm | অ্যালার্ম বন্ধ করতে |
+| challenge | Challenge | চ্যালেঞ্জ |
 | choose | Use this sound | এই শব্দ ব্যবহার করুন |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | অন্য জায়গায় Ascend খুললে আগে জিজ্ঞেস করে। |
 | highLatitude | Fajr and Isha on short nights | ছোট রাতে ফজর ও এশা |
@@ -2980,14 +3500,66 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | এটি আপনার নীরব সময়ে পড়ে, তাই কোনো রিমাইন্ডার আসবে না। |
 | dueForReview | {place} is due for review | {place} পুনরাবৃত্তির সময় হয়েছে |
 | readyToLearn | {place} is ready to learn | {place} মুখস্থ করার জন্য প্রস্তুত |
+| narrated | Narrated | বর্ণিত |
+| yourOwnGoal | Your own goal | আপনার নিজের লক্ষ্য |
+| challengeKahf | Ten verses of al-Kahf | সূরা কাহফের দশ আয়াত |
+| challengeKahfTask | Learn the first ten. | প্রথম দশটি মুখস্থ করুন। |
+| challengeBaqara | The end of al-Baqara | সূরা বাকারার শেষাংশ |
+| challengeBaqaraTask | Learn the last two verses. | শেষ দুই আয়াত মুখস্থ করুন। |
+| challengeMulk | Al-Mulk | সূরা মুলক |
+| challengeMulkTask | Learn its 30 verses, one a day. | এর ৩০টি আয়াত মুখস্থ করুন, প্রতিদিন একটি। |
+| challengeJuzAmma | Juz Amma | আম্মা পারা |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | এর ৩৭টি সূরা ধীরেসুস্থে মুখস্থ করুন। |
+| challengeMonth | The Quran in a month | এক মাসে কুরআন |
+| challengeMonthTask | About 20 pages a day. | প্রতিদিন প্রায় ২০ পৃষ্ঠা। |
+| challengeRamadan | The Quran in Ramadan | রমজানে কুরআন |
+| challengeRamadanTask | Read it all this month. | এই মাসে পুরোটা পড়ুন। |
+| challengeSteady | Small and steady | অল্প কিন্তু নিয়মিত |
+| challengeSteadyTask | One step on 30 days. | ৩০ দিনে একটি করে ধাপ। |
+| challengeFirm | Firm again | আবার পাকা |
+| challengeFirmTask | Review everything that needs it. | যা পুনরাবৃত্তি দরকার সব করুন। |
+| challengeMornings | A week of mornings | সকালের এক সপ্তাহ |
+| challengeMorningsTask | Your morning athkar on 7 days. | ৭ দিন আপনার সকালের যিকির। |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | দিনের সংখ্যা একটি প্রস্তাব। আপনি এটি বদলাতে পারেন। |
+| stopChallenge | Stop challenge | চ্যালেঞ্জ বন্ধ করুন |
+| challengeProgress | {done} of {total} | {total}টির মধ্যে {done} |
+| challengeOver | The days are over, and what you did stays. Carry on? | দিনগুলো শেষ, আর আপনি যা করেছেন তা থেকে গেছে। চালিয়ে যাবেন? |
+| carryOnButton | Carry on | চালিয়ে যান |
+| finishHere | Finish here | এখানেই শেষ |
+| challengeComplete | Challenge complete: {name} | চ্যালেঞ্জ সম্পন্ন: {name} |
+| inviteToChallenge | Invite someone to this challenge | কাউকে এই চ্যালেঞ্জে আমন্ত্রণ জানান |
+| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend-এ: {link} |
+| inviteHint | The link holds only the name of the challenge. | লিংকে শুধু চ্যালেঞ্জের নাম থাকে। |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | এই চ্যালেঞ্জ আপনার Ascend-এ নেই। আপডেট করলে কাজ হতে পারে। |
+| milestones | Milestones | মাইলফলক |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{প্রথম সূরা মুখস্থ} other{{count}টি সূরা মুখস্থ}} |
+| milestoneJuzAmma | Juz Amma by heart | আম্মা পারা মুখস্থ |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} পারা মুখস্থ}} |
+| milestoneWholeQuran | The whole Quran by heart | পুরো কুরআন মুখস্থ |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | এমন উস্তাদকে শোনান যিনি তা সত্যায়ন করতে পারেন। |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{আপনি পুরো কুরআন পড়েছেন} other{আপনি {count} বার পুরো কুরআন পড়েছেন}} |
+| noMilestones | The first one comes with your first surah. | প্রথমটি আসবে আপনার প্রথম সূরার সঙ্গে। |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | যে ব্যক্তি রাতে সূরা বাকারার শেষ দুই আয়াত পাঠ করে, তা তার জন্য যথেষ্ট। |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | বুখারী 5009, মুসলিম 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | যে ব্যক্তি সূরা কাহফের প্রথম দশ আয়াত মুখস্থ করে, সে দাজ্জাল থেকে রক্ষা পায়। |
+| hadithKahfSource | Muslim 809 | মুসলিম 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছে, যতক্ষণ না তাকে ক্ষমা করা হয়েছে। সেটি সূরা মুলক। |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | তিরমিযী 2891, হাসান |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | নবী ﷺ আবদুল্লাহ ইবনে আমরকে এক মাসে কুরআন পড়তে বলেছিলেন। তিনি আরও বেশি পারবেন বললে, তিনি সাত দিনে পড়তে বলেন, এর কমে নয়। |
+| hadithMonthSource | al-Bukhari 5054 | বুখারী 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | জিবরীল রমজানের প্রতি রাতে নবী ﷺ-এর সঙ্গে সাক্ষাৎ করে তাঁর সঙ্গে কুরআন চর্চা করতেন। |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | বুখারী 1902, মুসলিম 2308 |
+| challengeLength | Length | মেয়াদ |
+| challengeRamadanLater | It can be started in Ramadan. | রমজানে এটি শুরু করা যাবে। |
+| challengeNothingToReview | Nothing needs review now. | এখন কিছু পুনরাবৃত্তির দরকার নেই। |
 
-## Urdu (`ur`): 265 texts
+## Urdu (`ur`): 317 texts
 
 | Key | English | Urdu |
 |---|---|---|
 | update | Use this place | یہ مقام استعمال کریں |
 | anchor | When | کب |
-| challenge | To stop the alarm | الارم بند کرنے کے لیے |
+| challenge | Challenge | چیلنج |
 | choose | Use this sound | یہ آواز استعمال کریں |
 | autoUpdateLocationHint | When you open Ascend in another place, it asks first. | جب آپ کسی اور جگہ Ascend کھولیں تو وہ پہلے پوچھتا ہے۔ |
 | highLatitude | Fajr and Isha on short nights | چھوٹی راتوں میں فجر اور عشاء |
@@ -3250,3 +3822,55 @@ run `flutter gen-l10n`.
 | remindQuiet | This falls in your quiet hours, so no reminder arrives. | یہ آپ کے خاموش اوقات میں آتا ہے، اس لیے کوئی یاد دہانی نہیں آئے گی۔ |
 | dueForReview | {place} is due for review | {place} کی دہرائی کا وقت ہے |
 | readyToLearn | {place} is ready to learn | {place} حفظ کے لیے تیار ہے |
+| narrated | Narrated | روایت سے ثابت |
+| yourOwnGoal | Your own goal | آپ کا اپنا ہدف |
+| challengeKahf | Ten verses of al-Kahf | سورۂ کہف کی دس آیات |
+| challengeKahfTask | Learn the first ten. | پہلی دس آیات حفظ کریں۔ |
+| challengeBaqara | The end of al-Baqara | سورۂ بقرہ کا اختتام |
+| challengeBaqaraTask | Learn the last two verses. | آخری دو آیات حفظ کریں۔ |
+| challengeMulk | Al-Mulk | سورۂ ملک |
+| challengeMulkTask | Learn its 30 verses, one a day. | اس کی 30 آیات حفظ کریں، روزانہ ایک۔ |
+| challengeJuzAmma | Juz Amma | پارۂ عمّ |
+| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | اس کی 37 سورتیں اطمینان سے حفظ کریں۔ |
+| challengeMonth | The Quran in a month | ایک مہینے میں قرآن |
+| challengeMonthTask | About 20 pages a day. | روزانہ تقریباً 20 صفحات۔ |
+| challengeRamadan | The Quran in Ramadan | رمضان میں قرآن |
+| challengeRamadanTask | Read it all this month. | اس مہینے میں مکمل پڑھیں۔ |
+| challengeSteady | Small and steady | تھوڑا مگر مسلسل |
+| challengeSteadyTask | One step on 30 days. | 30 دنوں میں ایک ایک قدم۔ |
+| challengeFirm | Firm again | دوبارہ پختہ |
+| challengeFirmTask | Review everything that needs it. | جسے دہرائی کی ضرورت ہے وہ سب دہرائیں۔ |
+| challengeMornings | A week of mornings | صبح کا ایک ہفتہ |
+| challengeMorningsTask | Your morning athkar on 7 days. | 7 دن آپ کے صبح کے اذکار۔ |
+| challengeLengthHint | The number of days is a suggestion. You can change it. | دنوں کی تعداد ایک تجویز ہے۔ آپ اسے بدل سکتے ہیں۔ |
+| stopChallenge | Stop challenge | چیلنج ختم کریں |
+| challengeProgress | {done} of {total} | {total} میں سے {done} |
+| challengeOver | The days are over, and what you did stays. Carry on? | دن ختم ہو گئے، اور آپ کا کیا ہوا باقی ہے۔ جاری رکھیں؟ |
+| carryOnButton | Carry on | جاری رکھیں |
+| finishHere | Finish here | یہیں ختم کریں |
+| challengeComplete | Challenge complete: {name} | چیلنج مکمل: {name} |
+| inviteToChallenge | Invite someone to this challenge | کسی کو اس چیلنج کی دعوت دیں |
+| inviteMessage | {name}, in Ascend: {link} | {name}، Ascend میں: {link} |
+| inviteHint | The link holds only the name of the challenge. | لنک میں صرف چیلنج کا نام ہوتا ہے۔ |
+| unknownChallenge | This challenge is not in your Ascend. An update may help. | یہ چیلنج آپ کے Ascend میں نہیں ہے۔ اپ ڈیٹ سے مدد مل سکتی ہے۔ |
+| milestones | Milestones | سنگِ میل |
+| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{پہلی سورت حفظ} other{{count} سورتیں حفظ}} |
+| milestoneJuzAmma | Juz Amma by heart | پارۂ عمّ حفظ |
+| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 پارہ حفظ} other{{count} پارے حفظ}} |
+| milestoneWholeQuran | The whole Quran by heart | پورا قرآن حفظ |
+| milestoneTeacher | Recite it to a teacher who can confirm it. | اسے کسی ایسے استاد کو سنائیں جو تصدیق کر سکے۔ |
+| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{آپ نے پورا قرآن پڑھا} other{آپ نے {count} بار پورا قرآن پڑھا}} |
+| noMilestones | The first one comes with your first surah. | پہلا آپ کی پہلی سورت کے ساتھ آتا ہے۔ |
+| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | جو شخص رات میں سورۂ بقرہ کی آخری دو آیتیں پڑھے، وہ اسے کافی ہیں۔ |
+| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | بخاری 5009، مسلم 807 |
+| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | جو سورۂ کہف کے شروع کی دس آیتیں حفظ کر لے، وہ دجال سے محفوظ رہے گا۔ |
+| hadithKahfSource | Muslim 809 | مسلم 809 |
+| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | قرآن کی تیس آیات والی ایک سورت نے ایک آدمی کی سفارش کی یہاں تک کہ اسے بخش دیا گیا۔ وہ سورۂ ملک ہے۔ |
+| hadithMulkSource | at-Tirmidhi 2891, hasan | ترمذی 2891، حسن |
+| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | نبی ﷺ نے عبداللہ بن عمرو کو ایک مہینے میں قرآن پڑھنے کا حکم دیا۔ جب انہوں نے کہا کہ وہ اس سے زیادہ کر سکتے ہیں تو فرمایا: سات دن میں، اور اس سے کم میں نہیں۔ |
+| hadithMonthSource | al-Bukhari 5054 | بخاری 5054 |
+| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | جبریل رمضان کی ہر رات نبی ﷺ سے ملتے اور آپ کے ساتھ قرآن کا دور کرتے تھے۔ |
+| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | بخاری 1902، مسلم 2308 |
+| challengeLength | Length | مدت |
+| challengeRamadanLater | It can be started in Ramadan. | اسے رمضان میں شروع کیا جا سکتا ہے۔ |
+| challengeNothingToReview | Nothing needs review now. | ابھی کسی چیز کی دہرائی درکار نہیں۔ |

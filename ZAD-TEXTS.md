@@ -1,9 +1,12 @@
 # Zad: sources and texts
 
 Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. The texts for memorizing are in
-the app since phase 2, those for Today and the Zad page since phase 3, and those
-for the row on home, the pause and the reminder since phase 4. Any can still be
-changed. The others are not in the app yet.
+the app since phase 2, those for Today and the Zad page since phase 3, those for
+the row on home, the pause and the reminder since phase 4, and those for
+challenges, milestones and sharing since phase 5. Any can still be changed. Text
+79, for look-alikes, waits for its exercise. Phase 5 needed three texts that are
+not below and that you have not approved yet: "Length", "It can be started in
+Ramadan." and "Nothing needs review now."
 
 - **Part A** is the check of every source, and what it changes in the plan.
 - **Part B** is every English and Arabic text, numbered, so that you can write

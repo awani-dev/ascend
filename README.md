@@ -256,6 +256,8 @@ On both platforms:
 - [ ] Turn on "Remind me" under Settings, Quran, after a prayer. With verses due it arrives 30 minutes after that prayer and names them, and a tap opens them. Finish the reviews before it the next day: it does not come. The alarms and other reminders are unchanged.
 - [ ] Pause Zad. The row on home and the reminder are gone. Go on after a day or two: the days in a row are as before, and Memorize says how today starts.
 - [ ] Use TalkBack or VoiceOver on the Zad page. Each star says its surah, how well it is known and how many verses.
+- [ ] Start a challenge, and after a few days check its number on the Zad page.
+- [ ] Send an invitation to another phone with Ascend, and tap the link there. It opens that challenge. In a chat app that does not make it tappable, note which.
 
 ## Known limitations
 
