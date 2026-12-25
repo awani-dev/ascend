@@ -368,6 +368,8 @@ void main() {
       await start(tester);
       router.go('/');
       await settle(tester);
+      await tester.ensureVisible(find.text('Start reading'));
+      await settle(tester);
       await tester.tap(find.text('Start reading'));
       await stay(tester);
       expect((await current()).last, (surah: 1, ayah: 1));
@@ -400,8 +402,9 @@ void main() {
       await stay(tester);
       router.go('/');
       await settle(tester);
-      expect(find.text('Al-Faatiha 2'), findsOneWidget);
-      await tester.tap(find.text('Continue reading'));
+      await tester.ensureVisible(find.text('Al-Faatiha 2'));
+      await settle(tester);
+      await tester.tap(find.text('Al-Faatiha 2'));
       await settle(tester);
       expect(page(tester), 1);
       await stop(tester);

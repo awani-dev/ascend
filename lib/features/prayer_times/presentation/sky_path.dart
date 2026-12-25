@@ -17,7 +17,8 @@ typedef SkySpan = ({
 });
 
 /// The way of the sun: over the land by day, and under it by night. The lowest
-/// [arcHeight] of the scene is its room; the title is above that.
+/// [arcHeight] of the scene is its room; the name of the prayer is above
+/// that.
 class SkyPath {
   const new({
     required this.size,
@@ -33,6 +34,9 @@ class SkyPath {
 
   static const margin = 40.0;
 
+  /// Over the top of the arc, below the name of the prayer.
+  static const _above = 28.0;
+
   static double heightFor(BuildContext context, double width) =>
       [
         width * 0.47,
@@ -40,7 +44,28 @@ class SkyPath {
         // Leaves room for the rest when the phone lies on its side.
         MediaQuery.sizeOf(context).height * 0.4,
       ].reduce(math.min) +
-      26;
+      26 -
+      (margin - _above) +
+      _extraHeight(context);
+
+  /// The countdown is the largest text of the app already, so it grows less
+  /// than the words below it.
+  static TextScaler numberScaler(BuildContext context) =>
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+
+  /// What larger text needs, so that it is not made to fit instead.
+  static double _extraHeight(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final number = text.displayLarge!.fontSize!;
+    final words = text.bodyLarge!;
+    final more =
+        (numberScaler(context).scale(number) - number) * 1.1 +
+        (MediaQuery.textScalerOf(context).scale(words.fontSize!) -
+                words.fontSize!) *
+            words.height!;
+    // The countdown has this share of what is added, see [figureInsets].
+    return math.max(0, more) / 0.62;
+  }
 
   /// The land under the horizon. By night it is cut open to show the sun.
   static double landHeight(double arcHeight, {required bool isNight}) =>
@@ -60,7 +85,7 @@ class SkyPath {
 
   double get horizon => size.height - landHeight(arcHeight, isNight: isNight);
   double get radiusX => size.width / 2 - margin;
-  double get radiusY => arcHeight - 26 - margin;
+  double get radiusY => arcHeight - 26 - _above;
 
   /// How far under the horizon the sun is in the middle of the night.
   double get depth => (size.height - horizon) * 0.56;

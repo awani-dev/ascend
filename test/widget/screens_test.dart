@@ -30,6 +30,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/home.dart';
 
 const _zone = 'Africa/Algiers';
 
@@ -92,6 +93,7 @@ void main() {
       await tester.start(a);
       expect(find.text('Algiers'), findsOneWidget);
       expect(find.textContaining('2:45:00'), findsOneWidget);
+      await openWholeDay(tester);
       for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
@@ -179,11 +181,12 @@ void main() {
     await tester.start(a, size: const Size(412, 700));
     final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
     for (final (path, anchor) in [
-      ('/', 'Dhuhr'),
+      ('/', 'Asr'),
       ('/section/appearance', 'Accent color'),
     ]) {
       router.go(path);
       await tester.settle();
+      if (path == '/') await openWholeDay(tester);
       final page = find.byType(Scrollable).hitTestable().first;
       await tester.drag(page, const Offset(0, -200));
       await tester.settle();
@@ -247,7 +250,7 @@ void main() {
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.
     expect(ring, findsNothing);
-    final card = find.text('Dhikr counter');
+    final card = find.textContaining('Dhikr counter');
     await tester.ensureVisible(card);
     await tester.settle();
     final router = GoRouter.of(tester.element(card));
@@ -306,6 +309,7 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
+    await openWholeDay(tester);
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
     expect(
       find.byWidgetPredicate((w) => w is DrawnIcon && w.glyph == Glyph.bell),
@@ -673,6 +677,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
+    await openWholeDay(tester);
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
@@ -894,9 +899,16 @@ void main() {
         }
 
         await tapIn(answer(1), 'fasting countdown');
-        await tapIn(note, 'changing the answer');
+        // The countdown is on the card, or beside the date with athkar due.
+        final card = find.descendant(
+          of: find.byType(IftarCard),
+          matching: find.byType(InkWell),
+        );
+        await tapIn(tester.any(card) ? card : note, 'changing the answer');
         await tapIn(answer(0), 'not fasting');
         expect(note, findsOneWidget);
+        await openWholeDay(tester);
+        expect(tester.takeException(), isNull, reason: 'whole day');
         await tapIn(find.byIcon(Icons.calendar_month_outlined), 'calendar');
         expect(find.byType(CalendarScreen), findsOneWidget);
 
@@ -953,7 +965,7 @@ void main() {
   testWidgets('tasbeeh counts, moves on, and can be undone', (tester) async {
     await tester.start(app());
     await tester.openTab('Athkar');
-    await tester.tap(find.text('Dhikr counter'));
+    await tester.tap(find.textContaining('Dhikr counter'));
     await tester.settle();
     await tester.tap(find.text('After prayer'));
     await tester.settle();
@@ -978,6 +990,7 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     await tester.start(a);
+    await openWholeDay(tester);
     for (final name in ['Sunrise', 'Duha']) {
       final bell = find.byTooltip('$name · Off · Every day');
       await tester.ensureVisible(bell);

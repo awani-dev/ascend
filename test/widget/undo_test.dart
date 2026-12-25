@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/home.dart';
 
 extension on WidgetTester {
   /// Files and the database need real time.
@@ -61,6 +62,7 @@ void main() {
   testWidgets('a tap on a bell can be taken back', (tester) async {
     final app = TestApp(now: now);
     await tester.open(app);
+    await openWholeDay(tester);
     for (final name in ['Asr · Sound · Today', 'Sunrise · Off · Every day']) {
       final before = app.store.value.notifications.toJson();
       await tester.tapOn(find.byTooltip(name));
@@ -204,6 +206,7 @@ void main() {
 
   testWidgets('another day on home shows the way back', (tester) async {
     await tester.open(TestApp(now: now));
+    await openWholeDay(tester);
     final back = find.byIcon(Icons.today_outlined);
     expect(back, findsNothing);
     await tester.tapOn(find.byTooltip('Next day'));

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -99,12 +100,20 @@ class _Answer extends ConsumerWidget {
   );
 }
 
-/// The fast in a few words, for the row of Maghrib: the time left until then,
+/// The fast in a few words, beside the date: the time left until Maghrib,
 /// or that it is done. A tap changes the answer.
 class FastingNote extends ConsumerWidget {
-  const new({required this.color, required this.activeColor, super.key});
+  const new({
+    required this.color,
+    required this.activeColor,
+    this.hasCard = false,
+    super.key,
+  });
 
   final Color color;
+
+  /// Whether an [IftarCard] has the time left.
+  final bool hasCard;
 
   /// While fasting, and when the fast is done.
   final Color activeColor;
@@ -148,21 +157,54 @@ class FastingNote extends ConsumerWidget {
         );
       case FastingStatus.fasting:
         final maghrib = ref.watch(todayTimesProvider)?[Prayer.maghrib];
-        if (maghrib == null) return const SizedBox.shrink();
+        if (maghrib == null || hasCard) return const SizedBox.shrink();
         final format = ref.formatter(context);
-        // Started minutes count, so it never says 0 before Maghrib. Only the
-        // countdown in the sky has seconds.
-        final minutes = ref.watch(
-          nowProvider.select(
-            (now) => (maghrib.difference(now).inSeconds / 60).ceil(),
-          ),
-        );
+        final minutes = _minutesUntil(ref, maghrib);
         return _ChangeButton(
           l10n.iftarIn(format.shortDuration(minutes)),
           color: activeColor,
           spoken: l10n.iftarIn(format.timeLeft(minutes)),
         );
     }
+  }
+}
+
+/// Started minutes count, so it never says 0 before Maghrib. Only the countdown
+/// in the sky has seconds.
+int _minutesUntil(WidgetRef ref, DateTime maghrib) => ref.watch(
+  nowProvider.select((now) => (maghrib.difference(now).inSeconds / 60).ceil()),
+);
+
+/// The time left of the fast, as the one thing that matters now. A tap changes
+/// the answer.
+class IftarCard extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final maghrib = ref.watch(todayTimesProvider)?[Prayer.maghrib];
+    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
+    if (ref.watch(fastingStatusProvider) != FastingStatus.fasting ||
+        ref.watch(_changingAnswerProvider) ||
+        maghrib == null ||
+        zone == null) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final minutes = _minutesUntil(ref, maghrib);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: NowCard(
+        icon: const Icon(Icons.nightlight_outlined),
+        title: l10n.iftarIn(format.shortDuration(minutes)),
+        titleSpoken: l10n.iftarIn(format.timeLeft(minutes)),
+        detail: l10n.fasting,
+        trailing: Text(format.time(maghrib, zone)),
+        hint: l10n.changeAnswer,
+        onTap: ref.read(_changingAnswerProvider.notifier).start,
+      ),
+    );
   }
 }
 

@@ -202,6 +202,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get monthTable => 'Ver todo el mes';
 
   @override
+  String get wholeDay => 'Ver todo el día';
+
+  @override
+  String get showLess => 'Mostrar menos';
+
+  @override
+  String get doneToday => 'Hecho por hoy';
+
+  @override
   String get calendar => 'Calendario';
 
   @override
@@ -1830,10 +1839,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get unsaveAthkar => 'Quitar de guardados';
 
   @override
-  String get minutesLeft => 'minutos restantes';
-
-  @override
-  String get hoursLeft => 'horas restantes';
+  String untilNext(String prayer) {
+    return 'hasta $prayer';
+  }
 
   @override
   String get widgetNextHint => 'La próxima oración, su hora y cuánto falta.';

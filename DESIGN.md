@@ -1,0 +1,254 @@
+---
+name: Ascend
+description: The real sky of the moment above a calm, flat page
+colors:
+  primary: "#006b5e"
+  on-primary: "#ffffff"
+  primary-container: "#9ff2e1"
+  on-primary-container: "#005046"
+  secondary-container: "#cde8e1"
+  on-secondary-container: "#334b46"
+  surface: "#f4fbf8"
+  surface-container-low: "#eff5f2"
+  surface-container: "#e9efec"
+  surface-container-high: "#e3eae7"
+  surface-container-highest: "#dee4e1"
+  on-surface: "#171d1b"
+  on-surface-variant: "#3f4946"
+  outline: "#6f7976"
+  outline-variant: "#bec9c5"
+  error: "#ba1a1a"
+  dark-primary: "#83d5c5"
+  dark-on-primary: "#003730"
+  dark-surface: "#0e1513"
+  dark-surface-container: "#1b211f"
+  dark-on-surface: "#dee4e1"
+  dark-on-surface-variant: "#bec9c5"
+  sky-foreground: "#ffffff"
+  sun: "#ffd27a"
+  moon: "#f4f1e6"
+  kaaba-gold: "#e0b252"
+typography:
+  display:
+    fontFamily: "Roboto"
+    fontSize: "57px"
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: "-0.25px"
+  page-title:
+    fontFamily: "Amiri"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: "0px"
+  title-large:
+    fontFamily: "Roboto"
+    fontSize: "22px"
+    fontWeight: 400
+    lineHeight: 1.27
+  title-medium:
+    fontFamily: "Roboto"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: "0.15px"
+  body-large:
+    fontFamily: "Roboto"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0.5px"
+  body-medium:
+    fontFamily: "Roboto"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: "0.25px"
+  label-medium:
+    fontFamily: "Roboto"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: 1.33
+    letterSpacing: "0.5px"
+rounded:
+  bar: "8px"
+  badge: "12px"
+  field: "16px"
+  inner: "20px"
+  card: "24px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "20px"
+  xxl: "24px"
+components:
+  card:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.card}"
+  main-button:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.title-medium}"
+    rounded: "{rounded.card}"
+    padding: "10px 16px"
+    height: "64px"
+  icon-badge:
+    backgroundColor: "{colors.secondary-container}"
+    textColor: "{colors.on-secondary-container}"
+    rounded: "{rounded.badge}"
+    size: "40px"
+  icon-badge-highlighted:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.badge}"
+    size: "40px"
+  value-pill:
+    backgroundColor: "{colors.surface-container-highest}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-medium}"
+    rounded: "{rounded.badge}"
+    padding: "4px 10px"
+---
+
+# Design System: Ascend
+
+Recorded from the code on 25 December 2026. px means Flutter's logical pixels (dp, pt). The code in `lib/core` wins where this file has drifted.
+
+## Overview
+
+**Creative North Star: "The Living Sky"**
+
+The sky of this moment, at this place, leads. It is drawn from the prayer times: its colours, the sun on its arc and the night under the horizon all say what time it is before a word is read. It is information first and beauty second.
+
+Everything below it stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: Amiri titles, the eight-pointed star that divides the Quran, and thin outlined icons.
+
+**Key Characteristics:**
+- One living picture, then quiet pages
+- Depth from tone, never from shadow
+- Amiri for names and titles, the system font for everything else
+- Outlined icons only
+- The user picks accent, font, page colour and animation speed; the design must hold with all of them
+
+## Colors
+
+A deep green-teal by default, on surfaces tinted faintly towards it.
+
+The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, purple, red, orange, olive, gray or black and white, use the wallpaper's colour, or pure black (`#000000`) backgrounds.
+
+### Primary
+- **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item and progress.
+- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and the one card on home for what matters now.
+
+### Neutral
+- **Surface** (`#f4fbf8`, dark `#0e1513`): page, app bar and navigation bar.
+- **Surface Container** (`#e9efec`, dark `#1b211f`): cards.
+- **On Surface Variant** (`#3f4946`): help lines and secondary text.
+
+### Pictures
+- **The sky** has ten sets of three colours, from night to dusk, in `sky.dart`. Text on it is always white, and every colour is dark enough for that.
+- **Sun** (`#ffd27a`), **Moon** (`#f4f1e6`) and **Kaaba Gold** (`#e0b252`) belong to their pictures and are never accents.
+
+### Reading pages
+The Quran can be read on the app's colours, on sepia (`#f7efdf` with `#2b2117`) or at night (`#1a1611` with `#e6d9c3`).
+
+### Named Rules
+**The Role Rule.** Pages use `Theme.of(context).colorScheme` roles. A fixed colour is allowed only in a drawn picture, in a preview of something outside the app, or in `lib/core/theme.dart`.
+
+**The Same Sky Rule.** The sky, pictures and notifications keep their colours with every accent, black and white too.
+
+**The Few Skies Rule.** The sky shows at the top of home, on the morning and evening athkar, and on alarms. Other pages use icons.
+
+## Typography
+
+**Display Font:** Amiri Bold, for page titles and prayer names
+**Body Font:** the system font (Roboto on Android), or the one the user picked
+**Reading Fonts:** Amiri by default for Arabic, or the user's choice
+
+Sizes follow Material's type scale and grow with the system's text size.
+
+### Hierarchy
+- **Display** (400, 57px, 1.12): the countdown on the sky. It says what it counts to, and shows minutes without seconds in the last hour (5 min), so it never looks like a time of day. It grows to 1.3 times with large text, and the sky grows with it.
+- **Page title** (Amiri 700, 28px, 1.35): the title of every page.
+- **Title large** (400, 22px, 1.27): sections and important values.
+- **Title medium** (500, 16px, 1.5): names in rows, cards and the main button.
+- **Body large** (400, 16px, 1.5): reading text and empty pages.
+- **Body medium** (400, 14px, 1.43): details and help lines.
+- **Label medium** (500, 12px, 1.33): pills and small labels.
+
+### Named Rules
+**The One Font Rule.** A line never mixes two fonts. Where Amiri lacks the letters (Russian, Bengali, Hindi, Chinese), titles use the app's font in bold at 88% of the size. `context.titleFont` does this.
+
+**The Still Number Rule.** Times and countdowns use `tabularFigures`, so they do not shift.
+
+## Layout
+
+- Cards sit 16px from the edges. Gaps are mostly 4, 8, 12, 16 and 24px, and padding inside cards is mostly 16 or 20px.
+- Content is at most 720px wide and centred (`ReadableWidth`, `ScrollPage`).
+- Below 600px wide, five destinations are in a bottom bar, with Prayers in the middle. From 600px they move to a rail at the side.
+- Titles scroll away with the page. The status bar leaves on scrolling down and returns on scrolling up, but stays for screen readers.
+- List rows are at least 56px high.
+
+## Elevation & Depth
+
+There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from the surface containers: page, card, then `surfaceContainerHigh` for what sits on a card. Pure black keeps the same steps, just far enough apart to see.
+
+## Shapes
+
+- **Cards** 24px, **items inside or between cards** mostly 20px, **text fields** 16px, **badges and pills** 12px, **progress bars** 8px or less.
+- **The eight-pointed star** (`starPath`) carries surah numbers and progress. It fills when something is finished.
+- 14px (day cells) and 18px (the current prayer row, segments) are also in use. Prefer the steps above for new work.
+
+## Components
+
+### Main button
+Wide, calm and unmistakable. A primary card, at least 64px high, with an icon, a title, a detail line and an arrow. One on a page. It has a quieter form on the card colour.
+
+### Buttons
+Material's own: `FilledButton` for the main choice, `FilledButton.tonal` for a softer one, `TextButton` for the rest. Shapes and states are Material's defaults.
+
+### Cards
+Flat, 24px corners, no margin of their own, on `surfaceContainer`.
+
+### Home
+Under the sky: the Hijri date, at most one Now card in the primary container (athkar that are due, or else the iftar countdown), the next two times with "See the whole day", and three equal buttons (icon, name, one line). Above 1.15 times the text size the buttons are rows.
+
+### Badges
+- **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.
+- **StarBadge:** a 44px star with a number. Primary when finished.
+- **ValuePill:** a short value, such as a count.
+
+### Text fields
+Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
+
+### Navigation
+Outlined icons with labels. The marker behind the icon shows the open page. Icons never switch to filled ones.
+
+### Empty pages
+`EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do.
+
+### The sky (signature)
+A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It glows black while voluntary prayer is forbidden, always together with words that say so. Clouds are decoration, not weather.
+
+### Motion
+From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. The whole day on home opens in 900ms, at the user's wish. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** start from the pieces in `lib/core` (`ScrollPage`, `IconBadge`, `EmptyState`, `confirm`) before making a new one.
+- **Do** check every screen in light, dark, pure black, black and white, Arabic, and the largest text.
+- **Do** use start and end, not left and right, so layouts mirror.
+- **Do** make touch targets at least 48px on Android and 44pt on iPhone.
+- **Do** put one line of help under a control whose effect is not obvious.
+- **Do** offer Undo after deleting, rather than asking first, where it can be undone.
+
+### Don't:
+- **Don't** add shadows, blur or glass effects.
+- **Don't** use filled icons. A test checks this.
+- **Don't** put the sky on more pages.
+- **Don't** show a state by colour alone.
+- **Don't** use points, rankings, promised rewards or warnings about a lost row of days.
+- **Don't** restyle, shorten or decorate Quran and athkar texts in a way that changes them.

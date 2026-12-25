@@ -77,6 +77,32 @@ class StatusBarCover extends ConsumerWidget {
   );
 }
 
+/// The page's colour, fading out downwards, so the status bar looks see-through
+/// and its clock stays readable over what scrolls below.
+class StatusBarFade extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final surface = Theme.of(context).colorScheme.surface;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            surface.withValues(alpha: 0.92),
+            surface.withValues(alpha: 0.75),
+            surface.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.6, 1],
+        ),
+      ),
+      child: const SizedBox.expand(),
+    );
+  }
+}
+
 /// Keeps the room for the status bar while it is hidden, so that pages do not
 /// jump when it leaves or returns.
 class SteadyInsets extends StatefulWidget {

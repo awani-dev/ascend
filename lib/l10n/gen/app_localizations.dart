@@ -429,6 +429,24 @@ abstract class AppLocalizations {
   /// **'See the whole month'**
   String get monthTable;
 
+  /// No description provided for @wholeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'See the whole day'**
+  String get wholeDay;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @doneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get doneToday;
+
   /// No description provided for @calendar.
   ///
   /// In en, this message translates to:
@@ -3285,17 +3303,11 @@ abstract class AppLocalizations {
   /// **'Remove from saved'**
   String get unsaveAthkar;
 
-  /// No description provided for @minutesLeft.
+  /// No description provided for @untilNext.
   ///
   /// In en, this message translates to:
-  /// **'minutes left'**
-  String get minutesLeft;
-
-  /// No description provided for @hoursLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'hours left'**
-  String get hoursLeft;
+  /// **'until {prayer}'**
+  String untilNext(String prayer);
 
   /// No description provided for @widgetNextHint.
   ///

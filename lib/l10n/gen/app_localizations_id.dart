@@ -199,6 +199,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get monthTable => 'Lihat sebulan penuh';
 
   @override
+  String get wholeDay => 'Lihat sehari penuh';
+
+  @override
+  String get showLess => 'Tampilkan lebih sedikit';
+
+  @override
+  String get doneToday => 'Selesai hari ini';
+
+  @override
   String get calendar => 'Kalender';
 
   @override
@@ -1818,10 +1827,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get unsaveAthkar => 'Hapus dari tersimpan';
 
   @override
-  String get minutesLeft => 'menit lagi';
-
-  @override
-  String get hoursLeft => 'jam lagi';
+  String untilNext(String prayer) {
+    return 'menuju $prayer';
+  }
 
   @override
   String get widgetNextHint => 'Salat berikutnya, waktunya, dan sisa waktunya.';

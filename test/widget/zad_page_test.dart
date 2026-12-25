@@ -20,6 +20,9 @@ import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/hifz_screen.dart';
+import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
+import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -327,28 +330,31 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('the row on home names what is due, and leaves when it is done', (
+  testWidgets('home names what is due, and says when it is done', (
     tester,
   ) async {
-    final handle = tester.ensureSemantics();
-    final app = newApp(zad: const ZadSettings(withDhikr: true));
+    final app = newApp();
     await app.services.zad.save(verses(67, 5));
     await open(tester, app, '/');
-    expect(find.text('Review Al-Mulk 1–5'), findsOne);
-    expect(find.text('When it suits you'), findsOne);
-    expect(find.bySemanticsLabel(RegExp('0 of 3 steps done today')), findsOne);
-    // Continue reading stays above it.
-    expect(
-      tester.getTopLeft(find.byType(ContinueReadingButton)).dy,
-      lessThan(tester.getTopLeft(find.text('Review Al-Mulk 1–5')).dy),
+    Finder tile(String text) => find.descendant(
+      of: find.byType(MemorizeTile),
+      matching: find.text(text),
     );
+    expect(tile('Al-Mulk 1–5'), findsOne);
+    await tester.ensureVisible(find.byType(MemorizeTile));
+    await settle(tester);
+    await tester.tap(find.byType(MemorizeTile));
+    await settle(tester);
+    expect(find.byType(HifzSessionScreen), findsOne);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
     await finishReviews(tester);
-    expect(find.textContaining('Al-Mulk'), findsNothing);
+    expect(tile('Al-Mulk 1–5'), findsNothing);
+    expect(tile('Done today'), findsOne);
     await close(tester);
-    handle.dispose();
   });
 
-  testWidgets('home has no row without verses, when off or hidden', (
+  testWidgets('without verses home leads to choosing some, unless off', (
     tester,
   ) async {
     for (final (zad, count) in const [
@@ -360,7 +366,16 @@ void main() {
       await app.services.zad.save(verses(67, count));
       await open(tester, app, '/');
       expect(find.byType(ContinueReadingButton), findsOne);
-      expect(find.byIcon(Icons.school_outlined), findsNothing);
+      final tile = find.byType(MemorizeTile);
+      expect(tile, count == 0 ? findsOne : findsNothing);
+      if (count == 0) {
+        expect(find.text('Start'), findsOne);
+        await tester.ensureVisible(tile);
+        await settle(tester);
+        await tester.tap(tile);
+        await settle(tester);
+        expect(find.byType(HifzScreen), findsOne);
+      }
       await close(tester);
     }
   });
@@ -371,7 +386,6 @@ void main() {
     );
     await app.services.zad.save(verses(67, 2));
     await open(tester, app, '/');
-    expect(find.text('After Isha'), findsOne);
     bool isPlanned() =>
         app.scheduler.plans.last.reminders.any((r) => r.id == '$today|hifz');
     await tester.pump(const Duration(seconds: 1));

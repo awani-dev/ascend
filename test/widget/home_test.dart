@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:ascend/app.dart';
+import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
-import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/domain/location.dart';
@@ -14,6 +14,8 @@ import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
@@ -24,13 +26,14 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/home.dart';
 
 /// What the first screen shows, and when.
 void main() {
   setUpAll(initializeDateFormatting);
 
   Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 120));
     }
   }
@@ -95,10 +98,11 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('every time of the day is on home, in order, with its bell', (
+  testWidgets('the whole day has every time, in order, with its bell', (
     tester,
   ) async {
     await start(tester);
+    await openWholeDay(tester);
     var above = 0.0;
     for (final name in [
       ...['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
@@ -124,6 +128,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
+    await openWholeDay(tester);
     expect(inTimes('Today'), findsOneWidget);
     await tapOn(tester, find.byTooltip('Next day'));
     expect(inTimes('Tomorrow'), findsOneWidget);
@@ -134,7 +139,7 @@ void main() {
     await stop(tester);
   });
 
-  testWidgets('athkar stand beside the counter only while their time lasts', (
+  testWidgets('athkar have the card only while their time lasts', (
     tester,
   ) async {
     const labels = {8: 'Morning athkar', 13: null, 17: 'Evening athkar'};
@@ -155,17 +160,166 @@ void main() {
           await tester.tap(find.byType(BackButton));
           await settle(tester);
         }
-        await tapOn(tester, find.text('Dhikr counter'));
+        await tapOn(tester, find.textContaining('Dhikr counter'));
         expect(find.byType(TasbeehCounterScreen), findsOneWidget);
         await stop(tester);
       }
     }
   });
 
+  testWidgets('the countdown says what it counts to, unlike a time of day', (
+    tester,
+  ) async {
+    // Maghrib is at 18:10.
+    for (final (hour, minute, shown) in [
+      (17, 0, '1:10:00'),
+      (17, 10, '1:00:00'),
+      (17, 11, '59 min'),
+      (18, 5, '5 min'),
+    ]) {
+      await start(tester, hour: hour, minute: minute);
+      expect(find.text(shown), findsOneWidget);
+      expect(find.text('until Maghrib'), findsOneWidget);
+      await stop(tester);
+    }
+  });
+
+  testWidgets('home shows the next two times until the day is opened', (
+    tester,
+  ) async {
+    void shows(List<String> names) {
+      for (final name in [
+        'Fajr',
+        'Sunrise',
+        'Dhuhr',
+        'Asr',
+        'Maghrib',
+        'Isha',
+      ]) {
+        expect(
+          inTimes(name),
+          names.contains(name) ? findsOneWidget : findsNothing,
+          reason: name,
+        );
+      }
+    }
+
+    await start(tester);
+    shows(['Asr', 'Maghrib']);
+    await openWholeDay(tester);
+    shows(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']);
+    await tapOn(tester, find.byTooltip('Next day'));
+    await tapOn(tester, find.text('Show less'));
+    shows(['Asr', 'Maghrib']);
+    // It opens on the day of the next prayer again.
+    await openWholeDay(tester);
+    expect(inTimes('Today'), findsOneWidget);
+    await stop(tester);
+    // The last prayer of a day is followed by the first of the next.
+    await start(tester, hour: 19);
+    shows(['Isha', 'Fajr']);
+    await stop(tester);
+  });
+
+  testWidgets('the sky names the prayer, and its time is only in the list', (
+    tester,
+  ) async {
+    await start(tester, hour: 17);
+    Finder inSky(String text) =>
+        find.descendant(of: find.byType(SkyStage), matching: find.text(text));
+    expect(inSky('Maghrib'), findsOneWidget);
+    expect(inSky('المغرب'), findsOneWidget);
+    expect(find.text('18:10'), findsOneWidget);
+    expect(inTimes('18:10'), findsOneWidget);
+    await stop(tester);
+  });
+
+  testWidgets('the whole day opens and closes smoothly', (tester) async {
+    await start(tester);
+    double height() => tester.getSize(find.byType(DayTimes)).height;
+    final closed = height();
+    await tester.ensureVisible(find.text('See the whole day'));
+    await settle(tester);
+    await tester.tap(find.text('See the whole day'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final between = height();
+    await settle(tester);
+    final open = height();
+    expect(between, greaterThan(closed));
+    expect(between, lessThan(open));
+    await tapOn(tester, find.text('Show less'));
+    expect(height(), closed);
+    await stop(tester);
+  });
+
+  testWidgets('the iftar countdown has the card, unless athkar are due', (
+    tester,
+  ) async {
+    for (final (hour, left) in [(13, '5 h 10 min'), (17, '1 h 10 min')]) {
+      await start(tester, hour: hour, scale: 0.8);
+      await tester.tap(find.text('Yes'));
+      await settle(tester);
+      expect(find.text('Iftar in $left'), findsOneWidget);
+      final card = find.descendant(
+        of: find.byType(NowCard),
+        matching: find.text('Iftar in $left'),
+      );
+      expect(card, hour == 13 ? findsOneWidget : findsNothing);
+      if (hour == 13) {
+        // A tap still changes the answer.
+        await tapOn(tester, card);
+        await tester.tap(find.text('No'));
+        await settle(tester);
+        expect(find.byType(NowCard), findsNothing);
+        expect(find.text('Not fasting'), findsOneWidget);
+      }
+      await stop(tester);
+    }
+  });
+
+  testWidgets('the words in the sky grow with the text of the phone', (
+    tester,
+  ) async {
+    // On screen, after anything that makes them fit.
+    double heightOf(String text) =>
+        tester.getRect(find.text(text).first).height;
+    for (final (size, hour) in [
+      (const Size(412, 915), 17),
+      (const Size(599, 900), 17),
+      (const Size(599, 900), 22),
+    ]) {
+      final words = hour == 17 ? 'until Maghrib' : 'until Fajr';
+      await start(tester, hour: hour, size: size, scale: 0.7);
+      final name = find
+          .descendant(
+            of: find.byType(SkyStage),
+            matching: find.text(hour == 17 ? 'Maghrib' : 'Fajr'),
+          )
+          .first;
+      final small = heightOf(words);
+      final smallName = tester.getRect(name).height;
+      await stop(tester);
+      await start(tester, hour: hour, size: size, scale: 1.4);
+      expect(heightOf(words), greaterThan(small * 1.5), reason: '$size $hour');
+      // The wide test font makes both names together nearly fill the line.
+      expect(tester.getRect(name).height, greaterThan(smallName));
+      await stop(tester);
+    }
+  });
+
   testWidgets('all buttons are in view without scrolling', (tester) async {
     await start(tester, hour: 17, size: const Size(412, 915));
-    for (final label in ['Start reading', 'Evening athkar', 'Dhikr counter']) {
-      expect(tester.getRect(find.text(label)).bottom, lessThan(915 - 80));
+    for (final label in [
+      'Start reading',
+      'Memorize',
+      'Evening athkar',
+      'Dhikr counter',
+    ]) {
+      expect(
+        tester.getRect(find.textContaining(label)).bottom,
+        lessThan(915 - 80),
+      );
     }
     await stop(tester);
   });
@@ -192,6 +346,7 @@ void main() {
   ) async {
     // Algiers, with the real sun: it is highest at 12:58 that day.
     await start(tester, calculator: const AdhanDartCalculator());
+    await openWholeDay(tester);
     expect(find.text('Forbidden prayer times'), findsOneWidget);
     expect(find.text('12:48 – 12:59'), findsOneWidget);
     expect(find.textContaining('No voluntary prayers until'), findsNothing);
@@ -216,6 +371,7 @@ void main() {
 
   testWidgets('after Isha it shows tomorrow', (tester) async {
     await start(tester, hour: 21);
+    await openWholeDay(tester);
     expect(inTimes('Tomorrow'), findsOneWidget);
     expect(inTimes('Wednesday, March 11, 2026'), findsOneWidget);
     await stop(tester);
@@ -240,24 +396,19 @@ void main() {
     await stop(tester);
   });
 
-  testWidgets('the counter button shows its dhikr and how far the round is', (
+  testWidgets('the counter tile shows its dhikr, without a number', (
     tester,
   ) async {
     await start(tester);
-    final card = find.ancestor(
-      of: find.text('Dhikr counter'),
-      matching: find.byType(InkWell),
-    );
-    Finder on(Finder what) => find.descendant(of: card, matching: what);
+    final tile = find.byType(DhikrTile);
+    Finder on(Finder what) => find.descendant(of: tile, matching: what);
     expect(on(find.text('After prayer')), findsOneWidget);
-    expect(find.byType(CountBar), findsNothing);
-    await tapOn(tester, find.text('Dhikr counter'));
+    await tapOn(tester, tile);
     await tester.tap(find.byKey(const ValueKey('tasbeeh-tap')));
     await settle(tester);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    expect(on(find.byType(CountBar)), findsOneWidget);
-    expect(on(find.textContaining('33')), findsNothing);
+    expect(on(find.textContaining(RegExp('[0-9]'))), findsNothing);
     await stop(tester);
   });
 
@@ -267,7 +418,7 @@ void main() {
     await start(tester, hasPlace: false);
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
     expect(find.text('Start reading'), findsOneWidget);
-    expect(find.text('Dhikr counter'), findsOneWidget);
+    expect(find.textContaining('Dhikr counter'), findsOneWidget);
     expect(find.byType(DayTimes), findsNothing);
     await stop(tester);
   });
@@ -277,13 +428,11 @@ void main() {
   ) async {
     final quran = _OneSurah();
     await start(tester, quran: quran);
-    expect(find.text('Continue reading'), findsNothing);
     expect(find.text('Start reading'), findsOneWidget);
-    expect(find.text('Al-Fatihah'), findsOneWidget);
     await stop(tester);
     quran.last = (surah: 1, ayah: 5);
     await start(tester, quran: quran);
-    expect(find.text('Continue reading'), findsOneWidget);
+    expect(find.text('Start reading'), findsNothing);
     expect(find.text('Al-Fatihah 5'), findsOneWidget);
     await stop(tester);
   });

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -14,7 +15,7 @@ import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
-import 'package:ascend/features/zad/presentation/home_row.dart';
+import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -132,27 +133,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ReadableWidth(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       child: Column(
                         children: [
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
                           if (hasTimes) ...[
                             const Entrance(order: 1, child: _DateLine()),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 4),
                           ],
-                          // The one main button, unless the sky has it.
-                          Entrance(
-                            order: 1,
-                            child: ContinueReadingButton(isMain: hasTimes),
-                          ),
-                          const Entrance(order: 1, child: HifzHomeRow()),
-                          const SizedBox(height: 8),
-                          const Entrance(order: 1, child: DhikrButtons()),
+                          const Entrance(order: 1, child: NowOnHome()),
                           if (hasTimes) ...[
+                            const Entrance(order: 1, child: DayTimes()),
                             const SizedBox(height: 8),
-                            const Entrance(order: 2, child: DayTimes()),
                           ],
+                          Entrance(
+                            order: 2,
+                            child: HomeTiles(
+                              children: [
+                                const ContinueReadingButton(),
+                                if (ref.watch(hasMemorizeTileProvider))
+                                  const MemorizeTile(),
+                                const DhikrTile(),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -172,11 +177,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
 /// The moon and the Hijri date, with the fast of today beside it, or the
 /// question about it below.
-class _DateLine extends StatelessWidget {
+class _DateLine extends ConsumerWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     return Column(
       children: [
@@ -190,6 +195,8 @@ class _DateLine extends StatelessWidget {
               FastingNote(
                 color: colors.onSurfaceVariant,
                 activeColor: colors.primary,
+                // The athkar have the card while their time lasts.
+                hasCard: ref.watch(activeAthkarProvider) == null,
               ),
             ],
           ),
@@ -200,41 +207,24 @@ class _DateLine extends StatelessWidget {
   }
 }
 
-/// Keeps the clock and battery readable: it has the colours of the sky that is
-/// passing below it, and then those of the page.
-class _StatusStrip extends ConsumerWidget {
+/// The status bar is see-through over the sky. Once the page is below it, a
+/// soft fade keeps the clock and battery readable.
+class _StatusStrip extends StatelessWidget {
   const new({required this.behindStatusBar});
   final ValueNotifier<({double from, double to})> behindStatusBar;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final sky = ref.watch(skyProvider);
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ValueListenableBuilder(
       valueListenable: behindStatusBar,
       builder: (_, span, _) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: span.from < 1
+        value: span.to < 1
             ? SystemUiOverlayStyle.light.copyWith(
                 statusBarColor: Colors.transparent,
               )
             : theme.appBarTheme.systemOverlayStyle!,
-        child: DecoratedBox(
-          decoration: span.to == 0
-              ? const BoxDecoration()
-              : BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      for (final down in [span.from, span.to])
-                        if (down < 1)
-                          sky.colorAt(down)
-                        else
-                          theme.colorScheme.surface,
-                    ],
-                  ),
-                ),
-        ),
+        child: span.to < 1 ? const SizedBox.expand() : const StatusBarFade(),
       ),
     );
   }

@@ -10,10 +10,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PrayerRow extends ConsumerWidget {
-  const new({required this.day, required this.prayer, super.key});
+  const new({
+    required this.day,
+    required this.prayer,
+    this.isOnLine = true,
+    super.key,
+  });
 
   final PrayerDay day;
   final Prayer prayer;
+
+  /// Whether it is a stop on the line of the whole day.
+  final bool isOnLine;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,9 +56,10 @@ class PrayerRow extends ConsumerWidget {
               format.time(day[prayer].add(Minutes(iqama).duration), zone),
             ),
       isCurrent: isCurrent,
-      isNext: isNext,
+      isNext: isNext && isOnLine,
       isMain: prayer.isObligatory,
-      isFirst: prayer == Prayer.fajr,
+      isFirst: prayer == Prayer.fajr || !isOnLine,
+      isLast: !isOnLine,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
           : bellDate != null

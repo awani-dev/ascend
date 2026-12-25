@@ -199,6 +199,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthTable => '查看整月';
 
   @override
+  String get wholeDay => '查看全天';
+
+  @override
+  String get showLess => '收起';
+
+  @override
+  String get doneToday => '今日已完成';
+
+  @override
   String get calendar => '日历';
 
   @override
@@ -1751,10 +1760,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unsaveAthkar => '取消收藏';
 
   @override
-  String get minutesLeft => '剩余分钟';
-
-  @override
-  String get hoursLeft => '剩余小时';
+  String untilNext(String prayer) {
+    return '距$prayer';
+  }
 
   @override
   String get widgetNextHint => '下一次礼拜、时间和剩余时间。';

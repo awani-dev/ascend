@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 317 texts
+## Arabic (`ar`): 321 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -332,8 +332,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | المدة |
 | challengeRamadanLater | It can be started in Ramadan. | يمكن بدؤه في رمضان. |
 | challengeNothingToReview | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
+| untilNext | until {prayer} | حتى {prayer} |
+| wholeDay | See the whole day | عرض اليوم كاملًا |
+| showLess | Show less | عرض أقل |
+| doneToday | Done today | أُنجز اليوم |
 
-## French (`fr`): 317 texts
+## French (`fr`): 321 texts
 
 | Key | English | French |
 |---|---|---|
@@ -654,8 +658,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Durée |
 | challengeRamadanLater | It can be started in Ramadan. | Il peut commencer pendant le Ramadan. |
 | challengeNothingToReview | Nothing needs review now. | Rien n’a besoin d’être révisé pour l’instant. |
+| untilNext | until {prayer} | avant {prayer} |
+| wholeDay | See the whole day | Voir toute la journée |
+| showLess | Show less | Afficher moins |
+| doneToday | Done today | Terminé aujourd’hui |
 
-## Spanish (`es`): 318 texts
+## Spanish (`es`): 322 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -977,8 +985,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Duración |
 | challengeRamadanLater | It can be started in Ramadan. | Se puede empezar en Ramadán. |
 | challengeNothingToReview | Nothing needs review now. | Ahora no hay nada que repasar. |
+| untilNext | until {prayer} | hasta {prayer} |
+| wholeDay | See the whole day | Ver todo el día |
+| showLess | Show less | Mostrar menos |
+| doneToday | Done today | Hecho por hoy |
 
-## Portuguese (`pt`): 317 texts
+## Portuguese (`pt`): 321 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1299,8 +1311,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Duração |
 | challengeRamadanLater | It can be started in Ramadan. | Pode ser iniciado no Ramadã. |
 | challengeNothingToReview | Nothing needs review now. | Nada precisa de revisão agora. |
+| untilNext | until {prayer} | até {prayer} |
+| wholeDay | See the whole day | Ver o dia inteiro |
+| showLess | Show less | Mostrar menos |
+| doneToday | Done today | Concluído hoje |
 
-## German (`de`): 316 texts
+## German (`de`): 320 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1620,8 +1636,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Dauer |
 | challengeRamadanLater | It can be started in Ramadan. | Sie kann im Ramadan begonnen werden. |
 | challengeNothingToReview | Nothing needs review now. | Zurzeit braucht nichts eine Wiederholung. |
+| untilNext | until {prayer} | bis {prayer} |
+| wholeDay | See the whole day | Ganzen Tag ansehen |
+| showLess | Show less | Weniger anzeigen |
+| doneToday | Done today | Heute erledigt |
 
-## Turkish (`tr`): 318 texts
+## Turkish (`tr`): 322 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1943,8 +1963,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Süre |
 | challengeRamadanLater | It can be started in Ramadan. | Ramazanda başlatılabilir. |
 | challengeNothingToReview | Nothing needs review now. | Şu anda tekrar isteyen bir şey yok. |
+| untilNext | until {prayer} | {prayer} vaktine kadar |
+| wholeDay | See the whole day | Tüm günü gör |
+| showLess | Show less | Daha az göster |
+| doneToday | Done today | Bugün tamamlandı |
 
-## Indonesian (`id`): 318 texts
+## Indonesian (`id`): 322 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2266,8 +2290,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Lamanya |
 | challengeRamadanLater | It can be started in Ramadan. | Bisa dimulai di bulan Ramadan. |
 | challengeNothingToReview | Nothing needs review now. | Saat ini tidak ada yang perlu diulang. |
+| untilNext | until {prayer} | menuju {prayer} |
+| wholeDay | See the whole day | Lihat sehari penuh |
+| showLess | Show less | Tampilkan lebih sedikit |
+| doneToday | Done today | Selesai hari ini |
 
-## Russian (`ru`): 316 texts
+## Russian (`ru`): 320 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2587,8 +2615,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | Срок |
 | challengeRamadanLater | It can be started in Ramadan. | Его можно начать в Рамадан. |
 | challengeNothingToReview | Nothing needs review now. | Сейчас повторять нечего. |
+| untilNext | until {prayer} | до: {prayer} |
+| wholeDay | See the whole day | Весь день |
+| showLess | Show less | Свернуть |
+| doneToday | Done today | На сегодня всё |
 
-## Chinese (`zh`): 316 texts
+## Chinese (`zh`): 320 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2908,8 +2940,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | 期限 |
 | challengeRamadanLater | It can be started in Ramadan. | 可在斋月开始。 |
 | challengeNothingToReview | Nothing needs review now. | 目前没有需要复习的内容。 |
+| untilNext | until {prayer} | 距{prayer} |
+| wholeDay | See the whole day | 查看全天 |
+| showLess | Show less | 收起 |
+| doneToday | Done today | 今日已完成 |
 
-## Hindi (`hi`): 317 texts
+## Hindi (`hi`): 321 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3230,8 +3266,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | अवधि |
 | challengeRamadanLater | It can be started in Ramadan. | इसे रमज़ान में शुरू किया जा सकता है। |
 | challengeNothingToReview | Nothing needs review now. | अभी किसी चीज़ को दोहराने की ज़रूरत नहीं। |
+| untilNext | until {prayer} | {prayer} तक |
+| wholeDay | See the whole day | पूरा दिन देखें |
+| showLess | Show less | कम दिखाएँ |
+| doneToday | Done today | आज का पूरा हुआ |
 
-## Bengali (`bn`): 317 texts
+## Bengali (`bn`): 321 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3552,8 +3592,12 @@ run `flutter gen-l10n`.
 | challengeLength | Length | মেয়াদ |
 | challengeRamadanLater | It can be started in Ramadan. | রমজানে এটি শুরু করা যাবে। |
 | challengeNothingToReview | Nothing needs review now. | এখন কিছু পুনরাবৃত্তির দরকার নেই। |
+| untilNext | until {prayer} | {prayer} পর্যন্ত |
+| wholeDay | See the whole day | পুরো দিন দেখুন |
+| showLess | Show less | কম দেখান |
+| doneToday | Done today | আজকের পড়া শেষ |
 
-## Urdu (`ur`): 317 texts
+## Urdu (`ur`): 321 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -3874,3 +3918,8 @@ run `flutter gen-l10n`.
 | challengeLength | Length | مدت |
 | challengeRamadanLater | It can be started in Ramadan. | اسے رمضان میں شروع کیا جا سکتا ہے۔ |
 | challengeNothingToReview | Nothing needs review now. | ابھی کسی چیز کی دہرائی درکار نہیں۔ |
+| untilNext | until {prayer} | {prayer} تک |
+| wholeDay | See the whole day | پورا دن دیکھیں |
+| showLess | Show less | کم دکھائیں |
+| doneToday | Done today | آج کا مکمل ہوا |
+

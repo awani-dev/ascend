@@ -208,6 +208,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthTable => 'Весь месяц';
 
   @override
+  String get wholeDay => 'Весь день';
+
+  @override
+  String get showLess => 'Свернуть';
+
+  @override
+  String get doneToday => 'На сегодня всё';
+
+  @override
   String get calendar => 'Календарь';
 
   @override
@@ -1848,10 +1857,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unsaveAthkar => 'Убрать из сохранённых';
 
   @override
-  String get minutesLeft => 'осталось минут';
-
-  @override
-  String get hoursLeft => 'осталось часов';
+  String untilNext(String prayer) {
+    return 'до: $prayer';
+  }
 
   @override
   String get widgetNextHint => 'Следующий намаз, его время и сколько осталось.';

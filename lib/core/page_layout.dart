@@ -103,11 +103,7 @@ class PageFrame extends StatelessWidget {
             : Stack(
                 children: [
                   HidesStatusBar(child: body),
-                  StatusBarCover(
-                    child: ColoredBox(
-                      color: Theme.of(context).colorScheme.surface,
-                    ),
-                  ),
+                  const StatusBarCover(child: StatusBarFade()),
                 ],
               ),
       ),

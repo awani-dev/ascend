@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/presentation/count_button.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
@@ -15,199 +16,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The dhikr counter, and beside it the athkar of the morning or the evening
-/// while their time lasts.
-class DhikrButtons extends ConsumerWidget {
+/// The dhikr counter, and the dhikr it goes on with.
+class DhikrTile extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final due = ref.watch(activeAthkarProvider);
-    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
     // The counter opens with the dhikr that was used last.
-    final counts = ref.watch(tasbeehProvider).value;
-    final last = counts?.current;
-    final buttons = [
-      if (due case (:final period, :final end, day: _, start: _))
-        (
-          icon: DayMoment.ofPrayer(switch (period) {
-            AthkarPeriod.morning => Prayer.sunrise,
-            AthkarPeriod.evening => Prayer.maghrib,
-          }).icon,
-          label: switch (period) {
-            AthkarPeriod.morning => l10n.morningAthkar,
-            AthkarPeriod.evening => l10n.eveningAthkar,
-          },
-          detail: zone == null
-              ? null
-              : l10n.untilTime(ref.formatter(context).time(end, zone)),
-          phraseFractions: const <double>[],
-          isDue: true,
-          route: '/read-athkar/${period.categoryId}',
-        ),
-      (
-        icon: const Icon(Icons.touch_app_outlined),
-        label: l10n.tasbeeh,
-        detail: last == null ? null : tasbeehName(context, last),
-        // An empty line would only be a decoration.
-        phraseFractions: last == null || counts!.of(last) == 0
-            ? const <double>[]
-            : counts.phraseFractions(last),
-        isDue: false,
-        route: last == null ? '/tasbeeh' : '/tasbeeh/${last.id}',
+    final last = ref.watch(tasbeehProvider).value?.current;
+    return HomeTile(
+      icon: const Icon(Icons.touch_app_outlined),
+      title: context.l10n.tasbeeh,
+      detail: tasbeehName(context, last ?? tasbeehList.first),
+      onTap: () => unawaited(
+        context.push(last == null ? '/tasbeeh' : '/tasbeeh/${last.id}'),
       ),
-    ];
-    // One button is a line of its own, and large words need the whole width.
-    final isWide =
-        buttons.length > 1 &&
-        MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.3;
-    final children = [
-      for (final button in buttons)
-        _DhikrButton(
-          icon: button.icon,
-          label: button.label,
-          detail: button.detail,
-          phraseFractions: button.phraseFractions,
-          isDue: button.isDue,
-          isTall: isWide,
-          onTap: () => unawaited(context.push(button.route)),
-        ),
-    ];
-    return isWide
-        ? IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [for (final child in children) Expanded(child: child)],
-            ),
-          )
-        : Column(spacing: 8, children: children);
+    );
   }
 }
 
-/// A card with a round key on it, which gives way under the finger as the
-/// counter itself does.
-class _DhikrButton extends StatefulWidget {
-  const new({
-    required this.icon,
-    required this.label,
-    required this.detail,
-    required this.phraseFractions,
-    required this.isDue,
-    required this.isTall,
-    required this.onTap,
-  });
-
-  final Widget icon;
-  final String label;
-  final String? detail;
-
-  /// How far each phrase of the round is. Empty when nothing is under way.
-  final List<double> phraseFractions;
-  final bool isDue;
-
-  /// The key stands above the words, or else beside them.
-  final bool isTall;
-  final VoidCallback onTap;
+/// What matters now: the athkar while their time lasts, or else the time left
+/// of the fast. Nothing stands here on other days.
+class NowOnHome extends ConsumerWidget {
+  const new({super.key});
 
   @override
-  State<_DhikrButton> createState() => _DhikrButtonState();
-}
-
-class _DhikrButtonState extends State<_DhikrButton> {
-  bool _isPressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final _DhikrButton(:label, :detail, :phraseFractions, :isDue, :isTall) =
-        widget;
-    final key = AnimatedScale(
-      scale: _isPressed ? 0.88 : 1,
-      duration: Motion.of(context, Motion.short),
-      curve: Motion.curve,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: isDue ? colors.primary : colors.primaryContainer,
-          shape: BoxShape.circle,
-        ),
-        alignment: Alignment.center,
-        child: IconTheme.merge(
-          data: IconThemeData(
-            size: 24,
-            color: isDue ? colors.onPrimary : colors.onPrimaryContainer,
-          ),
-          child: widget.icon,
-        ),
-      ),
-    );
-    final words = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: isDue ? colors.onPrimaryContainer : colors.onSurface,
-          ),
-        ),
-        if (detail != null)
-          Text(
-            detail,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: isDue
-                  ? colors.onPrimaryContainer
-                  : colors.onSurfaceVariant,
-            ),
-          ),
-      ],
-    );
-    return Semantics(
-      button: true,
-      selected: isDue,
-      child: Card(
-        color: isDue ? colors.primaryContainer : null,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: widget.onTap,
-          onHighlightChanged: (on) => setState(() => _isPressed = on),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: isTall ? 14 : 10,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (isTall) ...[
-                  key,
-                  const SizedBox(height: 10),
-                  words,
-                ] else
-                  Row(
-                    spacing: 14,
-                    children: [
-                      key,
-                      Expanded(child: words),
-                      Icon(
-                        Icons.chevron_right_outlined,
-                        color: isDue
-                            ? colors.onPrimaryContainer
-                            : colors.onSurfaceVariant,
-                      ),
-                    ],
-                  ),
-                if (phraseFractions.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  CountBar(phraseFractions),
-                ],
-              ],
-            ),
-          ),
-        ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final due = ref.watch(activeAthkarProvider);
+    if (due == null) return const IftarCard();
+    final l10n = context.l10n;
+    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: NowCard(
+        icon: DayMoment.ofPrayer(switch (due.period) {
+          AthkarPeriod.morning => Prayer.sunrise,
+          AthkarPeriod.evening => Prayer.maghrib,
+        }).icon,
+        title: switch (due.period) {
+          AthkarPeriod.morning => l10n.morningAthkar,
+          AthkarPeriod.evening => l10n.eveningAthkar,
+        },
+        detail: zone == null
+            ? null
+            : l10n.untilTime(ref.formatter(context).time(due.end, zone)),
+        trailing: const Icon(Icons.chevron_right_outlined),
+        onTap: () =>
+            unawaited(context.push('/read-athkar/${due.period.categoryId}')),
       ),
     );
   }

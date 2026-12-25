@@ -199,6 +199,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthTable => 'Tüm ayı gör';
 
   @override
+  String get wholeDay => 'Tüm günü gör';
+
+  @override
+  String get showLess => 'Daha az göster';
+
+  @override
+  String get doneToday => 'Bugün tamamlandı';
+
+  @override
   String get calendar => 'Takvim';
 
   @override
@@ -1819,10 +1828,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get unsaveAthkar => 'Kaydedilenlerden kaldır';
 
   @override
-  String get minutesLeft => 'dakika kaldı';
-
-  @override
-  String get hoursLeft => 'saat kaldı';
+  String untilNext(String prayer) {
+    return '$prayer vaktine kadar';
+  }
 
   @override
   String get widgetNextHint => 'Sıradaki namaz, vakti ve kalan süre.';

@@ -13,6 +13,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/home.dart';
 
 /// Saving, sharing, suggestions, shortcuts and the layout of wide windows.
 void main() {
@@ -128,6 +129,7 @@ void main() {
 
     router.go('/');
     await settle(tester);
+    await openWholeDay(tester);
     await tapOn(tester, find.text('Share'));
     expect(shared.last, startsWith('Prayer times · Algiers\n'));
     expect(shared.last, contains('Asr: 15:45'));
@@ -167,7 +169,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await settle(tester);
       expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
-      expect(find.text('Dhuhr'), findsWidgets);
+      expect(find.text('Asr'), findsWidgets);
     }
     // A link that leads nowhere shows the prayers and no error page.
     await tester.binding.handlePushRoute('ascend://open/nowhere');

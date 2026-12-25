@@ -56,34 +56,45 @@ class NextPrayerPanel extends ConsumerWidget {
               .where((time) => time.contains(preview))
               .firstOrNull;
     final figure = Center(
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              preview == null
-                  ? format.countdown(remaining)
-                  : format.time(preview, zone),
-              style: text.displayLarge?.copyWith(
-                color: Sky.foreground,
-                fontFeatures: tabularFigures,
-                height: 1.1,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: ConstrainedBox(
+              // Leaves the sun its room beside the last digit.
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.54,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  preview == null
+                      ? format.untilNext(remaining)
+                      : format.time(preview, zone),
+                  textScaler: SkyPath.numberScaler(context),
+                  style: text.displayLarge?.copyWith(
+                    color: Sky.foreground,
+                    fontFeatures: tabularFigures,
+                    height: 1.1,
+                  ),
+                ),
               ),
             ),
-            // Says what the first number counts.
-            Text(
+          ),
+          // Says what the number counts to. Apart from it, so that a wide
+          // number does not make these words smaller.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
               forbidden != null
                   ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
                   : preview != null
                   ? ''
-                  : remaining.inHours > 0
-                  ? l10n.hoursLeft
-                  : l10n.minutesLeft,
+                  : l10n.untilNext(_name(l10n, next.prayer)),
               style: text.bodyLarge?.copyWith(color: Sky.foreground),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
 
@@ -103,13 +114,9 @@ class NextPrayerPanel extends ConsumerWidget {
       ),
       bar: bar,
       title: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: FadeSwitcher(
-          child: _Title(
-            key: ValueKey(shown.at),
-            prayer: shown.prayer,
-            time: format.time(shown.at, zone),
-          ),
+          child: _Title(shown.prayer, key: ValueKey(shown.at)),
         ),
       ),
       figure: figure,
@@ -117,74 +124,56 @@ class NextPrayerPanel extends ConsumerWidget {
   }
 }
 
-/// The prayer's name, with its Arabic name for readers of other languages.
+/// The prayer's name, with its Arabic name for readers of other languages. Its
+/// time is in the list below the sky.
 class _Title extends StatelessWidget {
-  const new({required this.prayer, required this.time, super.key});
-
+  const new(this.prayer, {super.key});
   final Prayer prayer;
-  final String time;
-
-  static String _name(AppLocalizations l10n, Prayer prayer) => switch (prayer) {
-    Prayer.fajr => l10n.fajr,
-    Prayer.sunrise => l10n.sunrise,
-    Prayer.dhuhr => l10n.dhuhr,
-    Prayer.asr => l10n.asr,
-    Prayer.maghrib => l10n.maghrib,
-    Prayer.isha => l10n.isha,
-  };
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final isArabic = context.readsArabic;
-    return Row(
-      children: [
-        Expanded(
-          flex: 3,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  _name(context.l10n, prayer),
-                  style: context
-                      .titleFont(text.displayMedium)
-                      ?.copyWith(color: Sky.foreground),
-                ),
-                if (!isArabic) ...[
-                  const SizedBox(width: 12),
-                  Text(
-                    _name(lookupAppLocalizations(const Locale('ar')), prayer),
-                    style: displayFont(text.headlineSmall)
-                        ?.copyWith(color: Sky.foreground),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          flex: 2,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(
-              time,
-              style: text.headlineSmall?.copyWith(
-                color: Sky.foreground,
-                fontFeatures: tabularFigures,
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: SizedBox(
+        width: double.infinity,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            spacing: 12,
+            children: [
+              Text(
+                _name(context.l10n, prayer),
+                style: context
+                    .titleFont(text.displayMedium)
+                    // Without the room above and below that Amiri asks for.
+                    ?.copyWith(color: Sky.foreground, height: 1),
               ),
-            ),
+              if (!context.readsArabic)
+                Text(
+                  _name(lookupAppLocalizations(const Locale('ar')), prayer),
+                  style: displayFont(text.headlineSmall)
+                      ?.copyWith(color: Sky.foreground, height: 1),
+                ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
+
+String _name(AppLocalizations l10n, Prayer prayer) => switch (prayer) {
+  Prayer.fajr => l10n.fajr,
+  Prayer.sunrise => l10n.sunrise,
+  Prayer.dhuhr => l10n.dhuhr,
+  Prayer.asr => l10n.asr,
+  Prayer.maghrib => l10n.maghrib,
+  Prayer.isha => l10n.isha,
+};
 
 /// The day or night around [now], or null where it cannot be calculated.
 SkySpan? _span(

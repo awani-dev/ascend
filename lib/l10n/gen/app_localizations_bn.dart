@@ -199,6 +199,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monthTable => 'পুরো মাস দেখুন';
 
   @override
+  String get wholeDay => 'পুরো দিন দেখুন';
+
+  @override
+  String get showLess => 'কম দেখান';
+
+  @override
+  String get doneToday => 'আজকের পড়া শেষ';
+
+  @override
   String get calendar => 'ক্যালেন্ডার';
 
   @override
@@ -1812,10 +1821,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get unsaveAthkar => 'সেভ থেকে সরান';
 
   @override
-  String get minutesLeft => 'মিনিট বাকি';
-
-  @override
-  String get hoursLeft => 'ঘণ্টা বাকি';
+  String untilNext(String prayer) {
+    return '$prayer পর্যন্ত';
+  }
 
   @override
   String get widgetNextHint => 'পরবর্তী নামাজ, তার সময় এবং কত সময় বাকি।';
