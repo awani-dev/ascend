@@ -3113,40 +3113,40 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zurzeit braucht nichts eine Wiederholung.';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => 'Wecker bearbeiten';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => 'Zu Fajr aufwachen?';
 
   @override
   String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+      'Ein Wecker klingelt, bis du ihn ausschaltest. Die Glocken auf der Startseite senden nur eine Benachrichtigung.';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint => 'Du kannst ihn später unter „Wecker“ ändern.';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => 'Tippe irgendwohin, um zu zählen.';
 
   @override
-  String get done => 'Done';
+  String get done => 'Fertig';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => 'Namen zeigen';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => 'Sterne zeigen';
 
   @override
-  String get on => 'On';
+  String get on => 'An';
 
   @override
   String athkarCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
+      other: '$count Adhkar',
+      one: '$count Dhikr',
     );
     return '$_temp0';
   }

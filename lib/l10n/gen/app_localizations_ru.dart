@@ -3146,40 +3146,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get challengeNothingToReview => 'Сейчас повторять нечего.';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => 'Изменить будильник';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => 'Разбудить вас на фаджр?';
 
   @override
   String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+      'Будильник звонит, пока вы его не остановите. Колокольчики на главной присылают только уведомление.';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint =>
+      'Позже его можно изменить в разделе «Будильники».';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => 'Нажмите в любом месте, чтобы считать.';
 
   @override
-  String get done => 'Done';
+  String get done => 'Готово';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => 'Показать названия';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => 'Показать звёзды';
 
   @override
-  String get on => 'On';
+  String get on => 'Вкл.';
 
   @override
   String athkarCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
+      other: '$count зикра',
+      many: '$count зикров',
+      few: '$count зикра',
+      one: '$count зикр',
     );
     return '$_temp0';
   }

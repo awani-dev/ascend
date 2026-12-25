@@ -3083,40 +3083,40 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी किसी चीज़ को दोहराने की ज़रूरत नहीं।';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => 'अलार्म बदलें';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => 'फ़ज्र के लिए जागना चाहते हैं?';
 
   @override
   String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+      'अलार्म तब तक बजता है जब तक आप उसे बंद न करें। होम पेज की घंटियाँ केवल सूचना भेजती हैं।';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint => 'इसे बाद में “अलार्म” में बदल सकते हैं।';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => 'गिनने के लिए कहीं भी टैप करें।';
 
   @override
-  String get done => 'Done';
+  String get done => 'हो गया';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => 'नाम दिखाएँ';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => 'तारे दिखाएँ';
 
   @override
-  String get on => 'On';
+  String get on => 'चालू';
 
   @override
   String athkarCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
+      other: '$count अज़कार',
+      one: '$count ज़िक्र',
     );
     return '$_temp0';
   }

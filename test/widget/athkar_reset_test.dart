@@ -243,4 +243,43 @@ void main() {
       await close(tester);
     }
   });
+
+  testWidgets('the end of the athkar fits in every language with double text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    addTearDown(tester.view.reset);
+    final problems = <String>[];
+    for (final language in AppLanguage.values) {
+      tester.view
+        ..physicalSize = const Size(360, 640)
+        ..devicePixelRatio = 1;
+      final app = TestApp(
+        now: local(zone, 2026, 3, 10, 18),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          display: DisplaySettings(language: language),
+        ),
+        athkar: _TwoAthkar(),
+      );
+      await tester.pumpWidget(app.wrap(const AscendApp()));
+      await settle(tester);
+      GoRouter.of(tester.element(find.byType(NavigationBar)))
+          .go('/read-athkar/evening');
+      await settle(tester);
+      for (var i = 0; i < 2; i++) {
+        await tester.tapAt(const Offset(180, 200));
+        await settle(tester);
+      }
+      expect(find.byType(FilledButton), findsOneWidget, reason: language.name);
+      if (tester.takeException() case final error?) {
+        problems.add('${language.name}: $error');
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(problems, isEmpty);
+  });
 }

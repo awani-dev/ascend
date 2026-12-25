@@ -3117,32 +3117,33 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n’a besoin d’être révisé pour l’instant.';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => 'Modifier l’alarme';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => 'Se réveiller pour Fajr ?';
 
   @override
   String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+      'Une alarme sonne jusqu’à ce que vous l’arrêtiez. Les cloches de l’accueil n’envoient qu’une notification.';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint =>
+      'Vous pourrez la modifier plus tard dans « Alarmes ».';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => 'Touchez n’importe où pour compter.';
 
   @override
-  String get done => 'Done';
+  String get done => 'Terminé';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => 'Afficher les noms';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => 'Afficher les étoiles';
 
   @override
-  String get on => 'On';
+  String get on => 'Activé';
 
   @override
   String athkarCount(int count) {
@@ -3150,7 +3151,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count athkar',
-      one: '1 dhikr',
+      one: '$count dhikr',
     );
     return '$_temp0';
   }

@@ -2939,40 +2939,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get challengeNothingToReview => '目前没有需要复习的内容。';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => '编辑闹钟';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => '需要叫您起来做晨礼吗？';
 
   @override
-  String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+  String get wakeForFajrReason => '闹钟会一直响，直到您停止它。首页的铃铛只发送通知。';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint => '以后可在“闹钟”中更改。';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => '点按任意位置即可计数。';
 
   @override
-  String get done => 'Done';
+  String get done => '完成';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => '显示名称';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => '显示星形';
 
   @override
-  String get on => 'On';
+  String get on => '开启';
 
   @override
   String athkarCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
+      other: '$count 条记主词',
     );
     return '$_temp0';
   }

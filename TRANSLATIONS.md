@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 321 texts
+## Arabic (`ar`): 331 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -336,8 +336,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | عرض اليوم كاملًا |
 | showLess | Show less | عرض أقل |
 | doneToday | Done today | أُنجز اليوم |
+| editAlarm | Edit alarm | تعديل المنبّه |
+| wakeForFajr | Wake up for Fajr? | أتريد الاستيقاظ للفجر؟ |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | يرنّ المنبّه حتى توقفه. أما الأجراس في الشاشة الرئيسية فترسل إشعارًا فقط. |
+| wakeForFajrHint | You can change it later under Alarms. | يمكنك تغييره لاحقًا في «المنبّهات». |
+| countAnywhere | Tap anywhere to count. | اضغط في أي مكان للعدّ. |
+| done | Done | تم |
+| showNames | Show names | عرض الأسماء |
+| showStars | Show stars | عرض النجوم |
+| on | On | مفعّل |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}} |
 
-## French (`fr`): 321 texts
+## French (`fr`): 331 texts
 
 | Key | English | French |
 |---|---|---|
@@ -662,8 +672,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Voir toute la journée |
 | showLess | Show less | Afficher moins |
 | doneToday | Done today | Terminé aujourd’hui |
+| editAlarm | Edit alarm | Modifier l’alarme |
+| wakeForFajr | Wake up for Fajr? | Se réveiller pour Fajr ? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Une alarme sonne jusqu’à ce que vous l’arrêtiez. Les cloches de l’accueil n’envoient qu’une notification. |
+| wakeForFajrHint | You can change it later under Alarms. | Vous pourrez la modifier plus tard dans « Alarmes ». |
+| countAnywhere | Tap anywhere to count. | Touchez n’importe où pour compter. |
+| done | Done | Terminé |
+| showNames | Show names | Afficher les noms |
+| showStars | Show stars | Afficher les étoiles |
+| on | On | Activé |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} athkar}} |
 
-## Spanish (`es`): 322 texts
+## Spanish (`es`): 332 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -989,8 +1009,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Ver todo el día |
 | showLess | Show less | Mostrar menos |
 | doneToday | Done today | Hecho por hoy |
+| editAlarm | Edit alarm | Editar alarma |
+| wakeForFajr | Wake up for Fajr? | ¿Quieres despertarte para Fajr? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Una alarma suena hasta que la detienes. Las campanas de la pantalla de inicio solo envían una notificación. |
+| wakeForFajrHint | You can change it later under Alarms. | Puedes cambiarla después en «Alarmas». |
+| countAnywhere | Tap anywhere to count. | Toca en cualquier lugar para contar. |
+| done | Done | Listo |
+| showNames | Show names | Mostrar nombres |
+| showStars | Show stars | Mostrar estrellas |
+| on | On | Activado |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 
-## Portuguese (`pt`): 321 texts
+## Portuguese (`pt`): 331 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1315,8 +1345,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Ver o dia inteiro |
 | showLess | Show less | Mostrar menos |
 | doneToday | Done today | Concluído hoje |
+| editAlarm | Edit alarm | Editar alarme |
+| wakeForFajr | Wake up for Fajr? | Quer acordar para Fajr? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Um alarme toca até você pará-lo. Os sinos da tela inicial só enviam uma notificação. |
+| wakeForFajrHint | You can change it later under Alarms. | Você pode mudá-lo depois em “Alarmes”. |
+| countAnywhere | Tap anywhere to count. | Toque em qualquer lugar para contar. |
+| done | Done | Concluído |
+| showNames | Show names | Mostrar nomes |
+| showStars | Show stars | Mostrar estrelas |
+| on | On | Ligado |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 
-## German (`de`): 320 texts
+## German (`de`): 330 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1640,8 +1680,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Ganzen Tag ansehen |
 | showLess | Show less | Weniger anzeigen |
 | doneToday | Done today | Heute erledigt |
+| editAlarm | Edit alarm | Wecker bearbeiten |
+| wakeForFajr | Wake up for Fajr? | Zu Fajr aufwachen? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Ein Wecker klingelt, bis du ihn ausschaltest. Die Glocken auf der Startseite senden nur eine Benachrichtigung. |
+| wakeForFajrHint | You can change it later under Alarms. | Du kannst ihn später unter „Wecker“ ändern. |
+| countAnywhere | Tap anywhere to count. | Tippe irgendwohin, um zu zählen. |
+| done | Done | Fertig |
+| showNames | Show names | Namen zeigen |
+| showStars | Show stars | Sterne zeigen |
+| on | On | An |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} Dhikr} other{{count} Adhkar}} |
 
-## Turkish (`tr`): 322 texts
+## Turkish (`tr`): 332 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1967,8 +2017,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Tüm günü gör |
 | showLess | Show less | Daha az göster |
 | doneToday | Done today | Bugün tamamlandı |
+| editAlarm | Edit alarm | Alarmı düzenle |
+| wakeForFajr | Wake up for Fajr? | Sabah namazına uyanmak ister misiniz? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Alarm, siz durdurana kadar çalar. Ana sayfadaki ziller yalnızca bildirim gönderir. |
+| wakeForFajrHint | You can change it later under Alarms. | Daha sonra “Alarmlar” bölümünden değiştirebilirsiniz. |
+| countAnywhere | Tap anywhere to count. | Saymak için herhangi bir yere dokunun. |
+| done | Done | Bitti |
+| showNames | Show names | Adları göster |
+| showStars | Show stars | Yıldızları göster |
+| on | On | Açık |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 
-## Indonesian (`id`): 322 texts
+## Indonesian (`id`): 332 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2294,8 +2354,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Lihat sehari penuh |
 | showLess | Show less | Tampilkan lebih sedikit |
 | doneToday | Done today | Selesai hari ini |
+| editAlarm | Edit alarm | Ubah alarm |
+| wakeForFajr | Wake up for Fajr? | Ingin bangun untuk Subuh? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Alarm berbunyi sampai Anda menghentikannya. Lonceng di beranda hanya mengirim notifikasi. |
+| wakeForFajrHint | You can change it later under Alarms. | Anda dapat mengubahnya nanti di “Alarm”. |
+| countAnywhere | Tap anywhere to count. | Ketuk di mana saja untuk menghitung. |
+| done | Done | Selesai |
+| showNames | Show names | Tampilkan nama |
+| showStars | Show stars | Tampilkan bintang |
+| on | On | Aktif |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 
-## Russian (`ru`): 320 texts
+## Russian (`ru`): 330 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2619,8 +2689,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | Весь день |
 | showLess | Show less | Свернуть |
 | doneToday | Done today | На сегодня всё |
+| editAlarm | Edit alarm | Изменить будильник |
+| wakeForFajr | Wake up for Fajr? | Разбудить вас на фаджр? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Будильник звонит, пока вы его не остановите. Колокольчики на главной присылают только уведомление. |
+| wakeForFajrHint | You can change it later under Alarms. | Позже его можно изменить в разделе «Будильники». |
+| countAnywhere | Tap anywhere to count. | Нажмите в любом месте, чтобы считать. |
+| done | Done | Готово |
+| showNames | Show names | Показать названия |
+| showStars | Show stars | Показать звёзды |
+| on | On | Вкл. |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}} |
 
-## Chinese (`zh`): 320 texts
+## Chinese (`zh`): 330 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2944,8 +3024,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | 查看全天 |
 | showLess | Show less | 收起 |
 | doneToday | Done today | 今日已完成 |
+| editAlarm | Edit alarm | 编辑闹钟 |
+| wakeForFajr | Wake up for Fajr? | 需要叫您起来做晨礼吗？ |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | 闹钟会一直响，直到您停止它。首页的铃铛只发送通知。 |
+| wakeForFajrHint | You can change it later under Alarms. | 以后可在“闹钟”中更改。 |
+| countAnywhere | Tap anywhere to count. | 点按任意位置即可计数。 |
+| done | Done | 完成 |
+| showNames | Show names | 显示名称 |
+| showStars | Show stars | 显示星形 |
+| on | On | 开启 |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} 条记主词}} |
 
-## Hindi (`hi`): 321 texts
+## Hindi (`hi`): 331 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3270,8 +3360,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | पूरा दिन देखें |
 | showLess | Show less | कम दिखाएँ |
 | doneToday | Done today | आज का पूरा हुआ |
+| editAlarm | Edit alarm | अलार्म बदलें |
+| wakeForFajr | Wake up for Fajr? | फ़ज्र के लिए जागना चाहते हैं? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | अलार्म तब तक बजता है जब तक आप उसे बंद न करें। होम पेज की घंटियाँ केवल सूचना भेजती हैं। |
+| wakeForFajrHint | You can change it later under Alarms. | इसे बाद में “अलार्म” में बदल सकते हैं। |
+| countAnywhere | Tap anywhere to count. | गिनने के लिए कहीं भी टैप करें। |
+| done | Done | हो गया |
+| showNames | Show names | नाम दिखाएँ |
+| showStars | Show stars | तारे दिखाएँ |
+| on | On | चालू |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}} |
 
-## Bengali (`bn`): 321 texts
+## Bengali (`bn`): 331 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3596,8 +3696,18 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | পুরো দিন দেখুন |
 | showLess | Show less | কম দেখান |
 | doneToday | Done today | আজকের পড়া শেষ |
+| editAlarm | Edit alarm | অ্যালার্ম সম্পাদনা |
+| wakeForFajr | Wake up for Fajr? | ফজরের জন্য উঠতে চান? |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | আপনি বন্ধ না করা পর্যন্ত অ্যালার্ম বাজে। হোম পেজের ঘণ্টাগুলো শুধু বিজ্ঞপ্তি পাঠায়। |
+| wakeForFajrHint | You can change it later under Alarms. | পরে “অ্যালার্ম” থেকে এটি বদলানো যাবে। |
+| countAnywhere | Tap anywhere to count. | গুনতে যেকোনো জায়গায় ট্যাপ করুন। |
+| done | Done | সম্পন্ন |
+| showNames | Show names | নাম দেখান |
+| showStars | Show stars | তারকা দেখান |
+| on | On | চালু |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count}টি জিকির}} |
 
-## Urdu (`ur`): 321 texts
+## Urdu (`ur`): 331 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -3922,4 +4032,13 @@ run `flutter gen-l10n`.
 | wholeDay | See the whole day | پورا دن دیکھیں |
 | showLess | Show less | کم دکھائیں |
 | doneToday | Done today | آج کا مکمل ہوا |
-
+| editAlarm | Edit alarm | الارم میں ترمیم |
+| wakeForFajr | Wake up for Fajr? | کیا آپ فجر کے لیے جاگنا چاہتے ہیں؟ |
+| wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | الارم اس وقت تک بجتا ہے جب تک آپ اسے بند نہ کریں۔ ہوم پیج کی گھنٹیاں صرف اطلاع بھیجتی ہیں۔ |
+| wakeForFajrHint | You can change it later under Alarms. | اسے بعد میں ”الارم“ میں بدل سکتے ہیں۔ |
+| countAnywhere | Tap anywhere to count. | گننے کے لیے کہیں بھی ٹیپ کریں۔ |
+| done | Done | ہو گیا |
+| showNames | Show names | نام دکھائیں |
+| showStars | Show stars | ستارے دکھائیں |
+| on | On | آن |
+| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ذکر} other{{count} اذکار}} |

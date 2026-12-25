@@ -137,14 +137,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
-                  child: Row(
+                  // One below the other where large text needs it.
+                  child: OverflowBar(
+                    alignment: _step == _Step.language
+                        ? MainAxisAlignment.end
+                        : MainAxisAlignment.spaceBetween,
+                    overflowAlignment: OverflowBarAlignment.end,
+                    overflowDirection: VerticalDirection.up,
                     children: [
                       if (_step != _Step.language)
                         TextButton(
                           onPressed: () => _go(-1),
                           child: Text(l10n.back),
                         ),
-                      const Spacer(),
                       FilledButton(
                         onPressed: !canContinue
                             ? null

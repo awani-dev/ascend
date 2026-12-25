@@ -3073,40 +3073,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String get challengeNothingToReview => 'Şu anda tekrar isteyen bir şey yok.';
 
   @override
-  String get editAlarm => 'Edit alarm';
+  String get editAlarm => 'Alarmı düzenle';
 
   @override
-  String get wakeForFajr => 'Wake up for Fajr?';
+  String get wakeForFajr => 'Sabah namazına uyanmak ister misiniz?';
 
   @override
   String get wakeForFajrReason =>
-      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+      'Alarm, siz durdurana kadar çalar. Ana sayfadaki ziller yalnızca bildirim gönderir.';
 
   @override
-  String get wakeForFajrHint => 'You can change it later under Alarms.';
+  String get wakeForFajrHint =>
+      'Daha sonra “Alarmlar” bölümünden değiştirebilirsiniz.';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
+  String get countAnywhere => 'Saymak için herhangi bir yere dokunun.';
 
   @override
-  String get done => 'Done';
+  String get done => 'Bitti';
 
   @override
-  String get showNames => 'Show names';
+  String get showNames => 'Adları göster';
 
   @override
-  String get showStars => 'Show stars';
+  String get showStars => 'Yıldızları göster';
 
   @override
-  String get on => 'On';
+  String get on => 'Açık';
 
   @override
   String athkarCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
+      other: '$count zikir',
     );
     return '$_temp0';
   }
