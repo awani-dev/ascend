@@ -2,7 +2,8 @@
 
 25 December 2026. **This is a plan. Nothing in it has been built.** It covers
 memorizing the Quran, daily steps, challenges and milestones, and where each of
-them goes in the app.
+them goes in the app. The sources and all texts of phase 0 are in
+[ZAD-TEXTS.md](ZAD-TEXTS.md) and wait for approval.
 
 - **Effort:** S is one work step with its tests, M is several, L is many.
 - Numbers about the Quran text were measured in the app's own database.
@@ -21,6 +22,8 @@ them goes in the app.
   challenge sees the app almost as it is today.
 
 ## 2. What I need from you
+
+You said to start, so the recommendations below apply. Each can still be changed.
 
 | # | Decision | My recommendation | Instead |
 |---|---|---|---|
@@ -134,9 +137,9 @@ once, then choose:
   it.
 - Thirty days is the longest distance, so everything known passes by once a
   month. It can be set to 7, 14 or 60 days.
-- A surah is **firm** when all its verses have reached 14 days, and **needs
-  review** when more than a tenth of them are overdue. Nothing is ever taken
-  away: its star only turns lighter.
+- A star has four states: **not started**, **learning**, **firm** once all verses
+  of the surah have reached 14 days, and **needs review** when more than a tenth
+  of them are overdue. Nothing is ever taken away: the star only turns lighter.
 - Words that needed help several times are underlined when the verse is next
   read.
 
@@ -181,12 +184,12 @@ or **Your own goal**.
 | Challenge | Task | Length | Basis |
 |---|---|---|---|
 | Ten verses of al-Kahf | Learn 18:1–10 | 10 days | Narrated: Muslim 809 |
-| The last two of al-Baqara | Learn 2:285–286 | 7 days | Narrated: al-Bukhari 5009 (their recitation at night) |
-| Al-Mulk | Learn 30 verses | 30 days | Narrated: at-Tirmidhi 2891 (its virtue) |
+| The last two of al-Baqara | Learn 2:285–286 | 7 days | Your own goal. Beside it al-Bukhari 5009, on reciting them at night |
+| Al-Mulk | Learn 30 verses | 30 days | Your own goal. Beside it at-Tirmidhi 2891, on the surah |
 | Juz Amma | 37 surahs, 564 verses | Open | Your own goal |
 | The Quran in a month | About 20 pages a day | 30 days | Narrated: al-Bukhari 5054 |
-| The Quran in Ramadan | The same, in Ramadan | Ramadan | Source to be checked |
-| Small and steady | One step on 30 days, with rest days | 30 days | Narrated: al-Bukhari 6464 (the principle) |
+| The Quran in Ramadan | The same, in Ramadan | Ramadan | Your own goal. Beside it al-Bukhari 1902, on studying the Quran in Ramadan |
+| Small and steady | One step on 30 days, with rest days | 30 days | Your own goal. Beside it al-Bukhari 6464, on constant deeds |
 | Firm again | Bring every light star back | 7 days | Your own goal |
 | Look-alikes | 20 pairs from what you know | 7 days | Your own goal |
 | A week of mornings | Morning athkar on 7 days | 7 days | Your own goal, each dhikr has its source |
@@ -194,7 +197,8 @@ or **Your own goal**.
 - The lengths are my suggestions, except the month for the whole Quran. The app
   must not present them as narrated.
 - No reading challenge is shorter than 7 days for the whole Quran, following
-  al-Bukhari 5054.
+  al-Bukhari 5054. The app does not call a faster reading forbidden, because
+  scholars understood that advice in different ways.
 - Seasons come from the Hijri calendar in the app. There is no challenge for a
   day whose special worship is not authentic, and none for the Mawlid.
 
@@ -218,8 +222,9 @@ Quran, and 7, 30, 100 and 365 days.
 - A row that ends is not announced. The best one stays as a milestone.
 - Current rows can only get longer through this, never shorter.
 
-The thought behind the pause is narrated: whoever falls ill or travels is
-credited with what they used to do (al-Bukhari 2996).
+Beside the pause stands al-Bukhari 2996: whoever falls ill or travels is credited
+with what they used to do. It names these two reasons only, so the app does not
+claim more.
 
 ### 6.7 With others, without the internet
 
@@ -279,7 +284,7 @@ fills the line once. A surah that becomes firm fills its star with a short
 light. All of it is still with reduced motion.
 
 **For everyone:** covered words are hidden from the screen reader too, which
-says "covered" and offers "Uncover". The three states of a star differ in shape
+says "covered" and offers "Uncover". The four states of a star differ in shape
 and not only in colour. The three answers stand below each other with large text.
 Arabic and Urdu mirror the page.
 
@@ -308,22 +313,10 @@ Arabic and Urdu mirror the page.
 
 ### Sources to use
 
-I found these through search results and did not open the books. Before anything
-ships, each is checked in a printed or official edition, best by someone with
-knowledge of hadith.
-
-| Statement | Reference | So far |
-|---|---|---|
-| Ten good deeds for every *harf* | at-Tirmidhi 2910 | Found. He graded it hasan sahih gharib |
-| "Recite and ascend" | Abu Dawud 1464, at-Tirmidhi 2914 | Found. Hasan sahih |
-| Keep going over the Quran, it slips away faster than camels | al-Bukhari 5033, Muslim 791 | Found |
-| The dearest deeds are the constant ones, even if small | al-Bukhari 6464 | Found. Muslim 783 not confirmed |
-| Illness and travel | al-Bukhari 2996 | Found |
-| First ten verses of al-Kahf | Muslim 809 | Found. Another wording has the last ten |
-| Last two verses of al-Baqara | al-Bukhari 5009 | Found |
-| Al-Mulk intercedes | at-Tirmidhi 2891 | Found. Hasan, from one secondary source |
-| The Quran in a month, and not in fewer than seven days | al-Bukhari 5054 | Found |
-| Going over the Quran every Ramadan | al-Bukhari, number open | Not looked up yet |
+The checked list, with gradings and limits, is part A of
+[ZAD-TEXTS.md](ZAD-TEXTS.md). It was compared with websites and not with printed
+books, so someone with knowledge of hadith should read it before the app is
+published.
 
 ## 9. Data and code
 
@@ -395,7 +388,7 @@ check, and an installation that leaves your alarms unchanged.
 
 | Phase | Content | Effort | Done when |
 |---|---|---|---|
-| **0. Sources and words** | Check every source. Write all English and Arabic texts for your approval | S | You approved the list |
+| **0. Sources and words** | Check every source. Write all English and Arabic texts for your approval. *Written, see [ZAD-TEXTS.md](ZAD-TEXTS.md)* | S | You approved the list |
 | **1. Foundation** | Tables, rules, review plan, days with rest and pause, backup | M | Old data and old backups load, and a simulated year of reviews stays within the minutes |
 | **2. Memorizing** | Adding, learning, reviewing, "I know this already" | L | You can learn Al-Ikhlas and meet it again tomorrow |
 | **3. Today and Zad page** | Today card, map of stars, numbers | M | The goal card is replaced and no old day is missing |
