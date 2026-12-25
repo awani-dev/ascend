@@ -7,10 +7,7 @@ sealed class ReadingEvent {
 }
 
 final class GoalReached extends ReadingEvent {
-  const new(this.streak);
-
-  /// Days in a row, this one included.
-  final int streak;
+  const new();
 }
 
 final class SurahFinished extends ReadingEvent {
@@ -53,17 +50,6 @@ final class ReadingProgress {
 
   int readIn(int surah) => _bySurah[surah] ?? 0;
 
-  /// Days in a row up to [day]. A goal still open today breaks nothing.
-  int streak(CivilDate day) {
-    var at = goalDays.contains(day) ? day : day.addDays(-1);
-    var length = 0;
-    while (goalDays.contains(at)) {
-      length++;
-      at = at.addDays(-1);
-    }
-    return length;
-  }
-
   /// After reading [refs] on [day], and what that achieved. A [goal] of 0
   /// means that there is none.
   (ReadingProgress, List<ReadingEvent>) after(
@@ -98,7 +84,7 @@ final class ReadingProgress {
       result,
       [
         if (isWhole) const QuranFinished() else ...finished,
-        if (reachesGoal) GoalReached(result.streak(day)),
+        if (reachesGoal) const GoalReached(),
       ],
     );
   }

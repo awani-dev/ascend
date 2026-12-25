@@ -13,6 +13,7 @@ import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_settings.dart';
 import 'package:ascend/features/zad/presentation/hifz_surah_sheet.dart';
 import 'package:ascend/features/zad/presentation/narration.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -167,7 +168,12 @@ class _Today extends ConsumerWidget {
                     ),
                 ]
               : [
-                  for (final task in hifzTasks(context, today))
+                  for (final task in [
+                    if (today.review.isNotEmpty)
+                      l10n.reviewVerses(today.review.length),
+                    if (today.learn.isNotEmpty)
+                      l10n.learnVerses(today.learn.length),
+                  ])
                     Text(
                       format.digits(task),
                       style: theme.textTheme.titleMedium,

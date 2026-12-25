@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
@@ -13,6 +14,7 @@ import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
+import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
@@ -38,6 +40,7 @@ const _pages = [
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
   ...['/location', '/reliability'],
   ...['/read-athkar/morning', '/read/2/255', '/read'],
+  '/zad',
   '/zad/hifz',
 ];
 
@@ -207,9 +210,13 @@ void main() {
       ]);
       router.go('/');
       await settle();
-      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
-          .invalidate(hifzProvider);
-      for (final path in ['/quran', '/zad/hifz', '/zad/session']) {
+      final scope = ProviderScope.containerOf(
+        tester.element(find.byType(Scaffold).first),
+      )..invalidate(hifzProvider);
+      await scope
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(zad: const ZadSettings(withDhikr: true)));
+      for (final path in ['/quran', '/zad', '/zad/hifz', '/zad/session']) {
         router.go(path);
         await settle();
         check('$path, with verses');

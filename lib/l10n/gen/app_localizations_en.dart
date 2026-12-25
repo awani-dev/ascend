@@ -1746,11 +1746,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quranFinishedDetail => 'Your next reading starts now.';
 
   @override
-  String wholeQuran(String count, String total) {
-    return 'Whole Quran: $count of $total verses';
-  }
-
-  @override
   String get toYourRight => 'to your right';
 
   @override
@@ -1764,12 +1759,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gregorian => 'Gregorian';
-
-  @override
-  String get yourReading => 'Your reading';
-
-  @override
-  String get lastSevenDays => 'Last 7 days';
 
   @override
   String get hijri => 'Hijri';
@@ -2731,4 +2720,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hadithKeepGoingSource => 'al-Bukhari 5033';
+
+  @override
+  String get zad => 'Zad';
+
+  @override
+  String get zadLine => 'What you read, learn and say';
+
+  @override
+  String get zadMeaning =>
+      'Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197).';
+
+  @override
+  String readVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Read $count verses',
+      one: 'Read 1 verse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dhikrStep => 'One round of dhikr or your athkar';
+
+  @override
+  String get carryOn => 'Carry on where you stopped.';
+
+  @override
+  String progressOf(String count, String total) {
+    return '$count of $total';
+  }
+
+  @override
+  String get yourSurahs => 'Your 114 surahs';
+
+  @override
+  String versesReadLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'verses read',
+      one: 'verse read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'verses known',
+      one: 'verse known',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastFiveWeeks => 'Last 5 weeks';
+
+  @override
+  String get restDayHint =>
+      'One missed day a week does not end your days in a row.';
+
+  @override
+  String get showZad => 'Show Zad';
+
+  @override
+  String get zadHidden => 'Hidden everywhere. Your progress is kept.';
+
+  @override
+  String get dhikrThird => 'Dhikr as a third step';
+
+  @override
+  String stepsDoneToday(String done, String total) {
+    return '$done of $total steps done today';
+  }
+
+  @override
+  String surahState(String surah, String state, String verses) {
+    return '$surah, $state, $verses';
+  }
 }

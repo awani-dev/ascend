@@ -3135,12 +3135,6 @@ abstract class AppLocalizations {
   /// **'Your next reading starts now.'**
   String get quranFinishedDetail;
 
-  /// No description provided for @wholeQuran.
-  ///
-  /// In en, this message translates to:
-  /// **'Whole Quran: {count} of {total} verses'**
-  String wholeQuran(String count, String total);
-
   /// No description provided for @toYourRight.
   ///
   /// In en, this message translates to:
@@ -3170,18 +3164,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gregorian'**
   String get gregorian;
-
-  /// No description provided for @yourReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Your reading'**
-  String get yourReading;
-
-  /// No description provided for @lastSevenDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 7 days'**
-  String get lastSevenDays;
 
   /// No description provided for @hijri.
   ///
@@ -4730,6 +4712,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'al-Bukhari 5033'**
   String get hadithKeepGoingSource;
+
+  /// No description provided for @zad.
+  ///
+  /// In en, this message translates to:
+  /// **'Zad'**
+  String get zad;
+
+  /// No description provided for @zadLine.
+  ///
+  /// In en, this message translates to:
+  /// **'What you read, learn and say'**
+  String get zadLine;
+
+  /// No description provided for @zadMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197).'**
+  String get zadMeaning;
+
+  /// No description provided for @readVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Read 1 verse} other{Read {count} verses}}'**
+  String readVerses(int count);
+
+  /// No description provided for @dhikrStep.
+  ///
+  /// In en, this message translates to:
+  /// **'One round of dhikr or your athkar'**
+  String get dhikrStep;
+
+  /// No description provided for @carryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on where you stopped.'**
+  String get carryOn;
+
+  /// No description provided for @progressOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String progressOf(String count, String total);
+
+  /// No description provided for @yourSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 114 surahs'**
+  String get yourSurahs;
+
+  /// No description provided for @versesReadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{verse read} other{verses read}}'**
+  String versesReadLabel(int count);
+
+  /// No description provided for @versesKnownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{verse known} other{verses known}}'**
+  String versesKnownLabel(int count);
+
+  /// No description provided for @lastFiveWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 5 weeks'**
+  String get lastFiveWeeks;
+
+  /// No description provided for @restDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One missed day a week does not end your days in a row.'**
+  String get restDayHint;
+
+  /// No description provided for @showZad.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Zad'**
+  String get showZad;
+
+  /// No description provided for @zadHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden everywhere. Your progress is kept.'**
+  String get zadHidden;
+
+  /// No description provided for @dhikrThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr as a third step'**
+  String get dhikrThird;
+
+  /// No description provided for @stepsDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} steps done today'**
+  String stepsDoneToday(String done, String total);
+
+  /// No description provided for @surahState.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah}, {state}, {verses}'**
+  String surahState(String surah, String state, String verses);
 }
 
 class _AppLocalizationsDelegate

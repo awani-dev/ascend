@@ -18,6 +18,7 @@ import 'package:ascend/features/quran/presentation/ayah_reader_footer.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -244,9 +245,9 @@ class _CelebrationState extends ConsumerState<_Celebration> {
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final (title, detail) = switch (widget.event) {
-      GoalReached(:final streak) => (
+      GoalReached() => (
         l10n.goalReached,
-        format.digits(l10n.daysInARow(streak)),
+        format.digits(l10n.daysInARow(ref.watch(daysInARowProvider))),
       ),
       SurahFinished(:final surah) => (
         l10n.surahFinished(widget.surahs[surah - 1].name(context)),

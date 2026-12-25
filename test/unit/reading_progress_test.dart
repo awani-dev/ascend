@@ -27,15 +27,13 @@ void main() {
       goalDays: {day.addDays(-1), day.addDays(-2), day.addDays(-4)},
     ).after([at(1, 1)], day: day, goal: 2, surahs: surahs);
     expect(events, isEmpty);
-    // Yesterday's streak stands while today is still open.
-    expect(now.streak(day), 2);
     (now, events) = now.after([at(1, 1)], day: day, goal: 2, surahs: surahs);
     expect(events, isEmpty);
     (now, events) = now.after([at(1, 2)], day: day, goal: 2, surahs: surahs);
-    expect((events.single as GoalReached).streak, 3);
+    expect(events.single, isA<GoalReached>());
+    expect(now.goalDays, contains(day));
     (now, events) = now.after([at(2, 1)], day: day, goal: 2, surahs: surahs);
     expect(events, isEmpty);
-    expect(now.streak(day.addDays(2)), 0);
   });
 
   test('without a goal nothing is reached', () {
@@ -94,7 +92,7 @@ void main() {
     final tomorrow = await quran.progress(day.addDays(1), reading);
     expect(tomorrow.today, isEmpty);
     expect(tomorrow.read, {at(1, 1), at(1, 2)});
-    expect(tomorrow.streak(day.addDays(1)), 1);
+    expect(tomorrow.goalDays, {day});
     final after = reading.copyWith(last: at(1, 3), round: 2);
     await quran.saveRead(
       after,
@@ -107,5 +105,17 @@ void main() {
     expect(next.round, 2);
     expect(next.read, isEmpty);
     expect(next.today, hasLength(3));
+    expect(await quran.versesRead(), 3);
+    // The same verse on another day adds nothing, a new round does.
+    for (final round in [1, 2]) {
+      await quran.saveRead(
+        after,
+        [at(1, 3)],
+        day: day.addDays(1),
+        round: round,
+        reachedGoal: false,
+      );
+    }
+    expect(await quran.versesRead(), 4);
   });
 }

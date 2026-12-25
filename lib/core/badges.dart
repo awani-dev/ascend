@@ -114,6 +114,22 @@ class StarBackdrop extends StatelessWidget {
   );
 }
 
+/// The eight-pointed star in the middle of [size].
+Path starPath(Size size) {
+  final center = size.center(Offset.zero);
+  final outer = size.shortestSide / 2 - 1;
+  // Where the sides of two crossed squares meet.
+  final inner = outer * 0.765;
+  final path = Path();
+  for (var i = 0; i < 16; i++) {
+    final point =
+        center +
+        Offset.fromDirection(i * math.pi / 8, i.isEven ? outer : inner);
+    i == 0 ? path.moveTo(point.dx, point.dy) : path.lineTo(point.dx, point.dy);
+  }
+  return path..close();
+}
+
 class _StarPainter extends CustomPainter {
   const new({required this.fill, required this.edge});
 
@@ -122,20 +138,7 @@ class _StarPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final outer = size.shortestSide / 2 - 1;
-    // Where the sides of two crossed squares meet.
-    final inner = outer * 0.765;
-    final path = Path();
-    for (var i = 0; i < 16; i++) {
-      final point =
-          center +
-          Offset.fromDirection(i * math.pi / 8, i.isEven ? outer : inner);
-      i == 0
-          ? path.moveTo(point.dx, point.dy)
-          : path.lineTo(point.dx, point.dy);
-    }
-    path.close();
+    final path = starPath(size);
     canvas
       ..drawPath(path, Paint()..color = fill)
       ..drawPath(

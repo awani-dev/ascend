@@ -9,6 +9,7 @@ import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/narration.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

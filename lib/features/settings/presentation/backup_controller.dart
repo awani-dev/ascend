@@ -12,6 +12,7 @@ import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
@@ -144,6 +145,7 @@ class BackupController {
     readingsProvider,
     readingProgressProvider,
     hifzProvider,
+    zadDaysProvider,
     tasbeehProvider,
     fastingProvider,
     savedAthkarProvider,

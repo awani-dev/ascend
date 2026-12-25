@@ -4,6 +4,7 @@ import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,12 +16,15 @@ class AyahReaderFooter extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final goal = ref.watch(settingsProvider.select((s) => s.quran.dailyGoal));
     final progress = ref.watch(readingProgressProvider).value;
-    if (goal == 0 || progress == null) return const SizedBox.shrink();
+    final isShown = ref.watch(settingsProvider.select((s) => s.zad.isShown));
+    if (goal == 0 || !isShown || progress == null) {
+      return const SizedBox.shrink();
+    }
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
-    final streak = progress.streak(ref.watch(todayProvider));
+    final streak = ref.watch(daysInARowProvider);
     final style = theme.textTheme.labelLarge?.copyWith(
       color: colors.onSurfaceVariant,
     );

@@ -18,6 +18,7 @@ import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -116,13 +117,19 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     super.dispose();
   }
 
-  void _count(Dhikr dhikr, String session, int index, int total) {
+  void _count(Dhikr dhikr, String session, int index, List<Dhikr> items) {
+    final total = items.length;
     final progress = ref.read(athkarProgressProvider(session));
     if ((progress.value?[dhikr.id] ?? 0) >= dhikr.repeat) return;
     final count = ref
         .read(athkarProgressProvider(session).notifier)
         .count(dhikr);
     final finished = count >= dhikr.repeat;
+    final counts = ref.read(athkarProgressProvider(session)).value ?? const {};
+    if (AthkarCategory.isDaily(widget.categoryId) &&
+        items.every((d) => (counts[d.id] ?? 0) >= d.repeat)) {
+      unawaited(ref.read(zadDaysProvider.notifier).finishDhikr());
+    }
     // The last dhikr of the session ends it, like a round.
     ref
         .read(hapticsProvider)
@@ -255,8 +262,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
                           position: format.digits(
                             '${index + 1} / ${items.length}',
                           ),
-                          onCount: () =>
-                              _count(dhikr, session, index, items.length),
+                          onCount: () => _count(dhikr, session, index, items),
                         );
                       },
                     ),

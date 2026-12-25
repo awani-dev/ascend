@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Leads from the Quran page to what is being memorized, and says what is due.
+/// Leads from the Quran page to what is being memorized.
 class HifzCard extends ConsumerWidget {
   const new({required this.surahs, super.key});
   final List<Surah> surahs;
@@ -62,15 +62,6 @@ class HifzCard extends ConsumerWidget {
                           color: colors.onSurfaceVariant,
                         ),
                       ),
-                      if (!day.today.isDone)
-                        Text(
-                          format.digits(
-                            hifzTasks(context, day.today).join(' · '),
-                          ),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colors.primary,
-                          ),
-                        ),
                     ],
                   ),
                 ),

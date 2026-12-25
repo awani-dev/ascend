@@ -1774,11 +1774,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quranFinishedDetail => 'تبدأ ختمتك التالية الآن.';
 
   @override
-  String wholeQuran(String count, String total) {
-    return 'القرآن كاملًا: $count من $total آية';
-  }
-
-  @override
   String get toYourRight => 'إلى يمينك';
 
   @override
@@ -1792,12 +1787,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gregorian => 'ميلادي';
-
-  @override
-  String get yourReading => 'قراءتك';
-
-  @override
-  String get lastSevenDays => 'آخر 7 أيام';
 
   @override
   String get hijri => 'هجري';
@@ -2782,4 +2771,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hadithKeepGoingSource => 'البخاري، برقم 5033';
+
+  @override
+  String get zad => 'زاد';
+
+  @override
+  String get zadLine => 'ما تقرؤه وتحفظه وتذكر الله به';
+
+  @override
+  String get zadMeaning =>
+      'الزاد ما يتزوّد به المسافر. وفي سورة البقرة (197) أن خير الزاد التقوى.';
+
+  @override
+  String readVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قراءة $count آية',
+      many: 'قراءة $count آية',
+      few: 'قراءة $count آيات',
+      two: 'قراءة آيتين',
+      one: 'قراءة آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dhikrStep => 'جولة ذكر أو أذكارك';
+
+  @override
+  String get carryOn => 'تابع من حيث توقفت.';
+
+  @override
+  String progressOf(String count, String total) {
+    return '$count من $total';
+  }
+
+  @override
+  String get yourSurahs => 'سورك الـ114';
+
+  @override
+  String versesReadLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آيات مقروءة',
+      two: 'آيتان مقروءتان',
+      one: 'آية مقروءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آيات محفوظة',
+      two: 'آيتان محفوظتان',
+      one: 'آية محفوظة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastFiveWeeks => 'آخر 5 أسابيع';
+
+  @override
+  String get restDayHint => 'يوم فائت واحد في الأسبوع لا يقطع أيامك المتتالية.';
+
+  @override
+  String get showZad => 'إظهار زاد';
+
+  @override
+  String get zadHidden => 'مخفي في كل مكان، ويبقى تقدّمك محفوظًا.';
+
+  @override
+  String get dhikrThird => 'الذكر خطوة ثالثة';
+
+  @override
+  String stepsDoneToday(String done, String total) {
+    return 'أُنجزت $done من $total خطوات اليوم';
+  }
+
+  @override
+  String surahState(String surah, String state, String verses) {
+    return '$surah، $state، $verses';
+  }
 }

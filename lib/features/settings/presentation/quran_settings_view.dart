@@ -1,9 +1,8 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/goal_card.dart';
 import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/zad/presentation/hifz_settings.dart';
+import 'package:ascend/features/zad/presentation/zad_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,16 +13,22 @@ class QuranSettingsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final quran = ref.watch(settingsProvider.select((s) => s.quran));
+    final hasZad = ref.watch(settingsProvider.select((s) => s.zad.isShown));
     void set(QuranSettings value) =>
         ref.change((s) => s.copyWith(quran: value));
     return SettingsColumn(
       children: [
         SettingsHeading(l10n.textAndPage),
         const QuranTextSettings(),
-        SettingsHeading(l10n.dailyGoal),
-        const DailyGoalTile(),
-        SettingsHeading(l10n.memorize),
-        const HifzSettings(),
+        SettingsHeading(l10n.zad),
+        SettingSwitch(
+          title: l10n.showZad,
+          subtitle: hasZad ? l10n.zadLine : l10n.zadHidden,
+          value: hasZad,
+          onChanged: (v) =>
+              ref.change((s) => s.copyWith(zad: s.zad.copyWith(isShown: v))),
+        ),
+        if (hasZad) const ZadSettingsView(),
         SettingsHeading(l10n.navQuran),
         SettingSwitch(
           title: l10n.keepAwake,

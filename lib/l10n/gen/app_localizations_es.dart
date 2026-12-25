@@ -1754,11 +1754,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quranFinishedDetail => 'Tu próxima lectura empieza ahora.';
 
   @override
-  String wholeQuran(String count, String total) {
-    return 'Todo el Corán: $count de $total versículos';
-  }
-
-  @override
   String get toYourRight => 'a tu derecha';
 
   @override
@@ -1772,12 +1767,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gregorian => 'Gregoriano';
-
-  @override
-  String get yourReading => 'Tu lectura';
-
-  @override
-  String get lastSevenDays => 'Últimos 7 días';
 
   @override
   String get hijri => 'Hiyri';
@@ -2743,4 +2732,87 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hadithKeepGoingSource => 'al-Bujari 5033';
+
+  @override
+  String get zad => 'Zad';
+
+  @override
+  String get zadLine => 'Lo que lees, aprendes y dices';
+
+  @override
+  String get zadMeaning =>
+      'Zad significa las provisiones para un viaje. El Corán dice que la mejor provisión es la taqwa (al-Baqara 197).';
+
+  @override
+  String readVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Leer $count versículos',
+      one: 'Leer $count versículo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dhikrStep => 'Una ronda de dhikr o tus adhkar';
+
+  @override
+  String get carryOn => 'Sigue donde lo dejaste.';
+
+  @override
+  String progressOf(String count, String total) {
+    return '$count de $total';
+  }
+
+  @override
+  String get yourSurahs => 'Tus 114 suras';
+
+  @override
+  String versesReadLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'versículos leídos',
+      one: 'versículo leído',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'versículos sabidos',
+      one: 'versículo sabido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastFiveWeeks => 'Últimas 5 semanas';
+
+  @override
+  String get restDayHint =>
+      'Un día perdido a la semana no corta tus días seguidos.';
+
+  @override
+  String get showZad => 'Mostrar Zad';
+
+  @override
+  String get zadHidden => 'Oculto en todas partes. Tu progreso se conserva.';
+
+  @override
+  String get dhikrThird => 'El dhikr como tercer paso';
+
+  @override
+  String stepsDoneToday(String done, String total) {
+    return '$done de $total pasos hechos hoy';
+  }
+
+  @override
+  String surahState(String surah, String state, String verses) {
+    return '$surah, $state, $verses';
+  }
 }

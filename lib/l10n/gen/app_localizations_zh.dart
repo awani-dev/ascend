@@ -1676,11 +1676,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quranFinishedDetail => '下一遍阅读现在开始。';
 
   @override
-  String wholeQuran(String count, String total) {
-    return '整部古兰经：$count/$total 节';
-  }
-
-  @override
   String get toYourRight => '向右转';
 
   @override
@@ -1694,12 +1689,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gregorian => '公历';
-
-  @override
-  String get yourReading => '您的阅读';
-
-  @override
-  String get lastSevenDays => '最近 7 天';
 
   @override
   String get hijri => '伊斯兰历';
@@ -2599,4 +2588,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hadithKeepGoingSource => '布哈里圣训集 5033';
+
+  @override
+  String get zad => 'Zad';
+
+  @override
+  String get zadLine => '您所读、所背、所念的';
+
+  @override
+  String get zadMeaning => 'Zad 意为旅途的干粮。《古兰经》说，最好的干粮是敬畏（黄牛章 197）。';
+
+  @override
+  String readVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '读 $count 节',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dhikrStep => '一轮记主，或您的记主词';
+
+  @override
+  String get carryOn => '从您停下的地方继续。';
+
+  @override
+  String progressOf(String count, String total) {
+    return '$count/$total';
+  }
+
+  @override
+  String get yourSurahs => '您的 114 章';
+
+  @override
+  String versesReadLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '节已读',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '节已背会',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastFiveWeeks => '最近 5 周';
+
+  @override
+  String get restDayHint => '每周漏掉一天不会中断您的连续天数。';
+
+  @override
+  String get showZad => '显示 Zad';
+
+  @override
+  String get zadHidden => '已在各处隐藏。您的进度会保留。';
+
+  @override
+  String get dhikrThird => '将记主作为第三步';
+
+  @override
+  String stepsDoneToday(String done, String total) {
+    return '今天已完成 $done/$total 步';
+  }
+
+  @override
+  String surahState(String surah, String state, String verses) {
+    return '$surah，$state，$verses';
+  }
 }

@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -63,11 +62,14 @@ void main() {
         for (var i = 0; i < 40; i++)
           if (chance.nextInt(5) > 0) _day.addDays(-i),
       };
-      final before = ReadingProgress(goalDays: goalDays).streak(_day);
-      expect(
-        ZadDays(goalDays: goalDays).streak(_day),
-        greaterThanOrEqualTo(before),
-      );
+      var before = 0;
+      var at = goalDays.contains(_day) ? _day : _day.addDays(-1);
+      for (; goalDays.contains(at); at = at.addDays(-1)) {
+        before++;
+      }
+      final days = ZadDays(goalDays: goalDays);
+      expect(days.streak(_day), greaterThanOrEqualTo(before));
+      expect(days.steps.keys.toSet(), goalDays);
     }
   });
 

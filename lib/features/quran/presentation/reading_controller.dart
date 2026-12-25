@@ -4,6 +4,8 @@ import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/zad/domain/zad_day.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final ayahOrderProvider = FutureProvider<AyahOrder>(
@@ -69,12 +71,18 @@ final readingProgressProvider =
       ReadingProgressController.new,
     );
 
-/// Keeps the place in the current reading, the verses already read in it, the
-/// daily goal and the streak.
+/// All verses ever read with Continue reading.
+final versesReadProvider = FutureProvider.autoDispose<int>((ref) {
+  ref.watch(readingProgressProvider);
+  return ref.watch(servicesProvider).quran.versesRead();
+});
+
+/// Keeps the place in the current reading, the verses already read in it, and
+/// the daily goal.
 class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
   @override
   Future<ReadingProgress> build() async {
-    final day = ref.watch(todayProvider);
+    final day = ref.watch(zadDayProvider);
     await ref.watch(readingsProvider.selectAsync((r) => r.current.id));
     final readings = await ref.read(readingsProvider.future);
     return await ref
@@ -96,7 +104,7 @@ class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
     final before = state.requireValue;
     final refs = order.newAyahsIn(reading, first, last);
     if (refs.isEmpty) return null;
-    final day = ref.read(todayProvider);
+    final day = ref.read(zadDayProvider);
     final (now, events) = before.after(
       refs,
       day: day,
@@ -106,13 +114,23 @@ class ReadingProgressController extends AsyncNotifier<ReadingProgress> {
     final after = reading.copyWith(last: refs.last, round: now.round);
     state = AsyncData(now);
     ref.read(readingsProvider.notifier)._replaceCurrent(after);
-    await quran.saveRead(
-      after,
-      refs,
-      day: day,
-      round: before.round,
-      reachedGoal: now.goalDays.length > before.goalDays.length,
-    );
-    return events;
+    final reachedGoal = now.goalDays.length > before.goalDays.length;
+    // Both begin at once, so that nothing can come between a goal and its day.
+    await Future.wait([
+      quran.saveRead(
+        after,
+        refs,
+        day: day,
+        round: before.round,
+        reachedGoal: reachedGoal,
+      ),
+      if (reachedGoal) ref.read(zadDaysProvider.notifier).finish(ZadStep.read),
+    ]);
+    // The goal is part of Zad, and quiet with it.
+    final isShown = ref.read(settingsProvider).zad.isShown;
+    return [
+      for (final event in events)
+        if (isShown || event is! GoalReached) event,
+    ];
   }
 }

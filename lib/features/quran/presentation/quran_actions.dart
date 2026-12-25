@@ -71,12 +71,14 @@ class AyahActions extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: 12),
-        IconButton.filledTonal(
-          tooltip: l10n.memorizeFromHere,
-          onPressed: () => unawaited(showAddVerses(context, from: ayah.ref)),
-          icon: const Icon(Icons.school_outlined),
-        ),
-        const SizedBox(width: 12),
+        if (ref.watch(settingsProvider.select((s) => s.zad.isShown))) ...[
+          IconButton.filledTonal(
+            tooltip: l10n.memorizeFromHere,
+            onPressed: () => unawaited(showAddVerses(context, from: ayah.ref)),
+            icon: const Icon(Icons.school_outlined),
+          ),
+          const SizedBox(width: 12),
+        ],
         IconButton.filledTonal(
           tooltip: l10n.copyVerse,
           onPressed: () => unawaited(copyAyah(context, ayah, surah)),

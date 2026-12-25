@@ -220,14 +220,15 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
                   await toggleBookmark(ref, ayah.ref, isMarked: isMarked);
                 },
               ),
-              ListTile(
-                leading: const Icon(Icons.school_outlined),
-                title: Text(l10n.memorizeFromHere),
-                onTap: () async {
-                  Navigator.of(sheet).pop();
-                  await showAddVerses(context, from: ayah.ref);
-                },
-              ),
+              if (ref.read(settingsProvider).zad.isShown)
+                ListTile(
+                  leading: const Icon(Icons.school_outlined),
+                  title: Text(l10n.memorizeFromHere),
+                  onTap: () async {
+                    Navigator.of(sheet).pop();
+                    await showAddVerses(context, from: ayah.ref);
+                  },
+                ),
               ListTile(
                 leading: const Icon(Icons.copy_outlined),
                 title: Text(l10n.copyVerse),

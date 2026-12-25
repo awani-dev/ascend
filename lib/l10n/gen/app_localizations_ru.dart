@@ -1772,11 +1772,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quranFinishedDetail => 'Следующее чтение начинается сейчас.';
 
   @override
-  String wholeQuran(String count, String total) {
-    return 'Весь Коран: $count из $total аятов';
-  }
-
-  @override
   String get toYourRight => 'направо';
 
   @override
@@ -1790,12 +1785,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gregorian => 'Григорианский';
-
-  @override
-  String get yourReading => 'Ваше чтение';
-
-  @override
-  String get lastSevenDays => 'Последние 7 дней';
 
   @override
   String get hijri => 'Хиджра';
@@ -2775,4 +2764,93 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hadithKeepGoingSource => 'аль-Бухари 5033';
+
+  @override
+  String get zad => 'Zad';
+
+  @override
+  String get zadLine => 'Что вы читаете, учите и произносите';
+
+  @override
+  String get zadMeaning =>
+      'Zad — это припасы в дорогу. В Коране сказано, что лучший припас — таква (аль-Бакара, 197).';
+
+  @override
+  String readVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Прочитать $count аята',
+      many: 'Прочитать $count аятов',
+      few: 'Прочитать $count аята',
+      one: 'Прочитать $count аят',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dhikrStep => 'Один круг зикра или ваши азкары';
+
+  @override
+  String get carryOn => 'Продолжайте с того места, где остановились.';
+
+  @override
+  String progressOf(String count, String total) {
+    return '$count из $total';
+  }
+
+  @override
+  String get yourSurahs => 'Ваши 114 сур';
+
+  @override
+  String versesReadLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'аята прочитано',
+      many: 'аятов прочитано',
+      few: 'аята прочитано',
+      one: 'аят прочитан',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String versesKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'аята выучено',
+      many: 'аятов выучено',
+      few: 'аята выучено',
+      one: 'аят выучен',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastFiveWeeks => 'Последние 5 недель';
+
+  @override
+  String get restDayHint =>
+      'Один пропущенный день в неделю не прерывает ваши дни подряд.';
+
+  @override
+  String get showZad => 'Показывать Zad';
+
+  @override
+  String get zadHidden => 'Скрыто везде. Ваш прогресс сохраняется.';
+
+  @override
+  String get dhikrThird => 'Зикр как третий шаг';
+
+  @override
+  String stepsDoneToday(String done, String total) {
+    return 'Сегодня выполнено шагов: $done из $total';
+  }
+
+  @override
+  String surahState(String surah, String state, String verses) {
+    return '$surah, $state, $verses';
+  }
 }

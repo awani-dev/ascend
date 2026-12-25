@@ -25,6 +25,7 @@ import 'package:ascend/features/settings/presentation/settings_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:ascend/features/zad/presentation/hifz_screen.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
+import 'package:ascend/features/zad/presentation/zad_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -118,6 +119,7 @@ GoRouter createRouter({
         builder: (_, state) =>
             AthkarReaderScreen(categoryId: state.pathParameters['id']!),
       ),
+      GoRoute(path: '/zad', builder: (_, _) => const ZadScreen()),
       GoRoute(path: '/zad/hifz', builder: (_, _) => const HifzScreen()),
       GoRoute(
         path: '/zad/session',

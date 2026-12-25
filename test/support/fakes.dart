@@ -381,6 +381,8 @@ base class EmptyQuran implements QuranRepository {
   @override
   Future<Map<int, int>> readCounts() async => const {};
   @override
+  Future<int> versesRead() async => 0;
+  @override
   Future<ReadingProgress> progress(CivilDate day, Reading reading) async =>
       ReadingProgress();
   @override

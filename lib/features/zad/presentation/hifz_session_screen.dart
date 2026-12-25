@@ -17,6 +17,7 @@ import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
 import 'package:ascend/features/zad/presentation/hifz_controls.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

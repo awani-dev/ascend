@@ -129,7 +129,12 @@ final _custom = AppSettings(
     page: QuranPage.sepia,
     dailyGoal: 25,
   ),
-  zad: const ZadSettings(minutes: 25, longestGap: 60),
+  zad: const ZadSettings(
+    isShown: false,
+    withDhikr: true,
+    minutes: 25,
+    longestGap: 60,
+  ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   fasting: FastingSettings(
     askOnHome: true,

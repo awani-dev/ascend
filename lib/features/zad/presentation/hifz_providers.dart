@@ -1,7 +1,6 @@
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
@@ -9,12 +8,9 @@ import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/review_plan.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_repository.dart';
+import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// The day that is being filled. It begins at Fajr, as for the athkar, so that
-/// a session after midnight still belongs to the evening.
-final Provider<CivilDate> zadDayProvider = athkarDayProvider;
 
 final hifzProvider = AsyncNotifierProvider<HifzController, Hifz>(
   HifzController.new,
@@ -63,7 +59,7 @@ class HifzController extends AsyncNotifier<Hifz> {
 
   /// Everything for today was reviewed and learned.
   Future<void> finishDay() =>
-      _zad.finish(ZadStep.review, ref.read(zadDayProvider));
+      ref.read(zadDaysProvider.notifier).finish(ZadStep.review);
 }
 
 /// Read once, and only when something is memorized.
@@ -77,8 +73,13 @@ typedef HifzDay = ({
   ReviewPlan today,
   ReviewPlan tomorrow,
 
-  /// How many verses had an answer today.
+  /// How many answers there were today.
   int answered,
+
+  /// How many verses there are to review and to learn today, those that are
+  /// done included.
+  int toReview,
+  int toLearn,
 });
 
 final hifzDayProvider = FutureProvider.autoDispose<HifzDay>((ref) async {
@@ -103,11 +104,19 @@ final hifzDayProvider = FutureProvider.autoDispose<HifzDay>((ref) async {
     pace: pace,
     today: done,
   );
+  final left = plan(day, today);
+  final learned = {
+    for (final answer in today)
+      if (answer.recall == Recall.learned) answer.ref,
+  };
+  final reviewed = {for (final answer in today) answer.ref}..removeAll(learned);
   return (
     day: day,
-    today: plan(day, today),
+    today: left,
     tomorrow: plan(day.addDays(1), const []),
     answered: today.length,
+    toReview: {...reviewed, ...left.review}.length,
+    toLearn: {...learned, ...left.learn}.length,
   );
 });
 
@@ -130,12 +139,6 @@ String rangeName(
         : '$name ${range.first}–${range.last}',
   );
 }
-
-/// What is left of [plan], such as "Review 5 verses".
-List<String> hifzTasks(BuildContext context, ReviewPlan plan) => [
-  if (plan.review.isNotEmpty) context.l10n.reviewVerses(plan.review.length),
-  if (plan.learn.isNotEmpty) context.l10n.learnVerses(plan.learn.length),
-];
 
 extension HifzOfSurah on Hifz {
   SurahMemory memoryOf(Surah surah, ReviewLadder ladder, CivilDate day) =>
