@@ -808,7 +808,7 @@
   "remindAfterPrayer": "بعد صلاة",
   "remindAtTime": "في وقت محدد",
   "remindOnce": "مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك.",
-  "remindQuiet": "هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير.",
+  "remindQuiet": "هذا الوقت ضمن ساعات الهدوء، فلن يصلك التذكير.",
   "dueForReview": "حان موعد مراجعة {place}",
   "readyToLearn": "{place} جاهزة للحفظ",
   "narrated": "وارد في السنة",

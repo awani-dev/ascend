@@ -2932,7 +2932,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remindOnce => 'مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك.';
 
   @override
-  String get remindQuiet => 'هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير.';
+  String get remindQuiet => 'هذا الوقت ضمن ساعات الهدوء، فلن يصلك التذكير.';
 
   @override
   String dueForReview(String place) {

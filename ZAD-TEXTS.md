@@ -258,7 +258,7 @@ below it.
 | 104 | Notification, title | {place} is due for review | حان موعد مراجعة {place} |
 | 105 | Notification, title, new | {place} is ready to learn | {place} جاهزة للحفظ |
 | 106 | Notification, line | About {count} minutes | نحو {count} دقائق |
-| 130 | Setting, in quiet hours. Added in phase 4. English approved, **Arabic not yet** | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
+| 130 | Setting, in quiet hours. Added in phase 4. Approved | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلن يصلك التذكير. |
 
 ## 13. Exercises and reciting to someone
 

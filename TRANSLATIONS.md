@@ -277,7 +277,7 @@ run `flutter gen-l10n`.
 | remindAfterPrayer | After a prayer | بعد صلاة |
 | remindAtTime | At a time | في وقت محدد |
 | remindOnce | Once a day at most, and not when you are done. | مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلن يصلك التذكير. |
 | dueForReview | {place} is due for review | حان موعد مراجعة {place} |
 | readyToLearn | {place} is ready to learn | {place} جاهزة للحفظ |
 | narrated | Narrated | وارد في السنة |
