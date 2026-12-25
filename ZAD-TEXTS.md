@@ -1,7 +1,8 @@
 # Zad: sources and texts
 
 Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. The texts for memorizing are in
-the app since phase 2, those for Today and the Zad page since phase 3. Any can still be
+the app since phase 2, those for Today and the Zad page since phase 3, and those
+for the row on home, the pause and the reminder since phase 4. Any can still be
 changed. The others are not in the app yet.
 
 - **Part A** is the check of every source, and what it changes in the plan.
@@ -239,7 +240,8 @@ S1 is not placed next to a number, so that nobody is led to multiply.
 | 99 | Button | Continue | متابعة |
 | 100 | After a pause | Welcome back. Today starts with {count} verses. | مرحبًا بعودتك. نبدأ اليوم بـ{count} آيات. |
 
-The app does not ask for a reason. S7 can be opened beside it under "Source".
+The app does not ask for a reason. S7 stands on the same sheet, with its source
+below it.
 
 ## 12. Reminder
 
@@ -251,6 +253,7 @@ The app does not ask for a reason. S7 can be opened beside it under "Source".
 | 104 | Notification, title | {place} is due for review | حان موعد مراجعة {place} |
 | 105 | Notification, title, new | {place} is ready to learn | {place} جاهزة للحفظ |
 | 106 | Notification, line | About {count} minutes | نحو {count} دقائق |
+| 130 | Setting, in quiet hours. Added in phase 4 and **not yet approved** | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
 
 ## 13. Exercises and reciting to someone
 

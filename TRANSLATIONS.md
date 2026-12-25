@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 244 texts
+## Arabic (`ar`): 265 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -259,8 +259,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | الذكر خطوة ثالثة |
 | stepsDoneToday | {done} of {total} steps done today | أُنجزت {done} من {total} خطوات اليوم |
 | surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
+| reviewPlace | Review {place} | مراجعة {place} |
+| learnPlace | Learn {place} | حفظ {place} |
+| afterPrayerName | After {prayer} | بعد {prayer} |
+| whenItSuits | When it suits you | في الوقت الذي يناسبك |
+| showOnHome | Show on home | الإظهار في الشاشة الرئيسية |
+| showOnHomeHint | The row leaves when today is done. | يختفي السطر حين يتمّ ورد اليوم. |
+| pause | Pause | إيقاف مؤقت |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | تنتظر المراجعة ولا يصل تذكير، وتبقى أيامك. |
+| pauseOpen | Until I continue | حتى أتابع بنفسي |
+| pauseUntilDate | Until a date | حتى تاريخ |
+| paused | Paused. Your days stay as they are. | متوقف مؤقتًا. وتبقى أيامك كما هي. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{مرحبًا بعودتك. نبدأ اليوم بآية واحدة.} =2{مرحبًا بعودتك. نبدأ اليوم بآيتين.} few{مرحبًا بعودتك. نبدأ اليوم بـ{count} آيات.} many{مرحبًا بعودتك. نبدأ اليوم بـ{count} آية.} other{مرحبًا بعودتك. نبدأ اليوم بـ{count} آية.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | إذا مرض العبد أو سافر، كُتب له مثل ما كان يعمل مقيمًا صحيحًا. |
+| hadithAwaySource | al-Bukhari 2996 | البخاري، برقم 2996 |
+| remindMe | Remind me | ذكّرني |
+| remindAfterPrayer | After a prayer | بعد صلاة |
+| remindAtTime | At a time | في وقت محدد |
+| remindOnce | Once a day at most, and not when you are done. | مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
+| dueForReview | {place} is due for review | حان موعد مراجعة {place} |
+| readyToLearn | {place} is ready to learn | {place} جاهزة للحفظ |
 
-## French (`fr`): 244 texts
+## French (`fr`): 265 texts
 
 | Key | English | French |
 |---|---|---|
@@ -508,8 +529,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Le dhikr comme troisième étape |
 | stepsDoneToday | {done} of {total} steps done today | {done} étapes sur {total} faites aujourd’hui |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | Réviser {place} |
+| learnPlace | Learn {place} | Apprendre {place} |
+| afterPrayerName | After {prayer} | Après {prayer} |
+| whenItSuits | When it suits you | Quand cela vous convient |
+| showOnHome | Show on home | Afficher sur l’accueil |
+| showOnHomeHint | The row leaves when today is done. | La ligne disparaît quand la journée est faite. |
+| pause | Pause | Pause |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Les révisions attendent et aucun rappel n’arrive. Vos jours restent. |
+| pauseOpen | Until I continue | Jusqu’à ce que je reprenne |
+| pauseUntilDate | Until a date | Jusqu’à une date |
+| paused | Paused. Your days stay as they are. | En pause. Vos jours restent tels quels. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Bon retour. Aujourd’hui commence avec 1 verset.} other{Bon retour. Aujourd’hui commence avec {count} versets.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Quand le serviteur tombe malade ou voyage, il lui est inscrit ce qu’il faisait chez lui et en bonne santé. |
+| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
+| remindMe | Remind me | Me le rappeler |
+| remindAfterPrayer | After a prayer | Après une prière |
+| remindAtTime | At a time | À une heure précise |
+| remindOnce | Once a day at most, and not when you are done. | Une fois par jour au plus, et pas quand vous avez fini. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ce moment tombe dans vos heures calmes : aucun rappel n’arrive. |
+| dueForReview | {place} is due for review | {place} est à réviser |
+| readyToLearn | {place} is ready to learn | {place} est à apprendre |
 
-## Spanish (`es`): 245 texts
+## Spanish (`es`): 266 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -758,8 +800,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | El dhikr como tercer paso |
 | stepsDoneToday | {done} of {total} steps done today | {done} de {total} pasos hechos hoy |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | Repasar {place} |
+| learnPlace | Learn {place} | Aprender {place} |
+| afterPrayerName | After {prayer} | Después de {prayer} |
+| whenItSuits | When it suits you | Cuando te venga bien |
+| showOnHome | Show on home | Mostrar en el inicio |
+| showOnHomeHint | The row leaves when today is done. | La fila desaparece cuando el día está hecho. |
+| pause | Pause | Pausa |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Los repasos esperan y no llega ningún aviso. Tus días se mantienen. |
+| pauseOpen | Until I continue | Hasta que yo continúe |
+| pauseUntilDate | Until a date | Hasta una fecha |
+| paused | Paused. Your days stay as they are. | En pausa. Tus días se quedan como están. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Qué bueno verte de nuevo. Hoy empieza con 1 versículo.} other{Qué bueno verte de nuevo. Hoy empieza con {count} versículos.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Cuando el siervo enferma o viaja, se le anota lo que solía hacer en casa y con salud. |
+| hadithAwaySource | al-Bukhari 2996 | al-Bujari 2996 |
+| remindMe | Remind me | Recordármelo |
+| remindAfterPrayer | After a prayer | Después de una oración |
+| remindAtTime | At a time | A una hora fija |
+| remindOnce | Once a day at most, and not when you are done. | Una vez al día como mucho, y no cuando ya has terminado. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Cae en tus horas de silencio, así que no llega ningún aviso. |
+| dueForReview | {place} is due for review | Toca repasar {place} |
+| readyToLearn | {place} is ready to learn | {place} te espera para aprender |
 
-## Portuguese (`pt`): 244 texts
+## Portuguese (`pt`): 265 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1007,8 +1070,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | O dhikr como terceiro passo |
 | stepsDoneToday | {done} of {total} steps done today | {done} de {total} passos feitos hoje |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | Revisar {place} |
+| learnPlace | Learn {place} | Aprender {place} |
+| afterPrayerName | After {prayer} | Depois de {prayer} |
+| whenItSuits | When it suits you | Quando for melhor para você |
+| showOnHome | Show on home | Mostrar no início |
+| showOnHomeHint | The row leaves when today is done. | A linha some quando o dia está feito. |
+| pause | Pause | Pausa |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | As revisões esperam e nenhum lembrete chega. Seus dias ficam. |
+| pauseOpen | Until I continue | Até eu continuar |
+| pauseUntilDate | Until a date | Até uma data |
+| paused | Paused. Your days stay as they are. | Em pausa. Seus dias ficam como estão. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Que bom ter você de volta. Hoje começa com 1 versículo.} other{Que bom ter você de volta. Hoje começa com {count} versículos.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Quando o servo adoece ou viaja, é registrado para ele o que costumava fazer em casa e com saúde. |
+| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
+| remindMe | Remind me | Lembrar-me |
+| remindAfterPrayer | After a prayer | Depois de uma oração |
+| remindAtTime | At a time | A uma hora fixa |
+| remindOnce | Once a day at most, and not when you are done. | No máximo uma vez por dia, e não quando você já terminou. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Isso cai nas suas horas de silêncio, então nenhum lembrete chega. |
+| dueForReview | {place} is due for review | Está na hora de revisar {place} |
+| readyToLearn | {place} is ready to learn | {place} está pronto para aprender |
 
-## German (`de`): 243 texts
+## German (`de`): 264 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1255,8 +1339,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Dhikr als dritter Schritt |
 | stepsDoneToday | {done} of {total} steps done today | {done} von {total} Schritten heute geschafft |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | {place} wiederholen |
+| learnPlace | Learn {place} | {place} lernen |
+| afterPrayerName | After {prayer} | Nach {prayer} |
+| whenItSuits | When it suits you | Wann es dir passt |
+| showOnHome | Show on home | Auf der Startseite zeigen |
+| showOnHomeHint | The row leaves when today is done. | Die Zeile verschwindet, wenn der Tag geschafft ist. |
+| pause | Pause | Pause |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Wiederholungen warten, und keine Erinnerung kommt. Deine Tage bleiben. |
+| pauseOpen | Until I continue | Bis ich weitermache |
+| pauseUntilDate | Until a date | Bis zu einem Datum |
+| paused | Paused. Your days stay as they are. | Pausiert. Deine Tage bleiben, wie sie sind. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Willkommen zurück. Heute beginnt mit 1 Vers.} other{Willkommen zurück. Heute beginnt mit {count} Versen.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Wenn ein Diener krank wird oder reist, wird ihm aufgeschrieben, was er zu Hause und gesund zu tun pflegte. |
+| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
+| remindMe | Remind me | Erinnere mich |
+| remindAfterPrayer | After a prayer | Nach einem Gebet |
+| remindAtTime | At a time | Zu einer Uhrzeit |
+| remindOnce | Once a day at most, and not when you are done. | Höchstens einmal am Tag, und nicht, wenn du fertig bist. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Das liegt in deinen Ruhezeiten, deshalb kommt keine Erinnerung. |
+| dueForReview | {place} is due for review | {place} ist zum Wiederholen dran |
+| readyToLearn | {place} is ready to learn | {place} ist bereit zum Lernen |
 
-## Turkish (`tr`): 245 texts
+## Turkish (`tr`): 266 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1505,8 +1610,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Üçüncü adım olarak zikir |
 | stepsDoneToday | {done} of {total} steps done today | Bugün {total} adımdan {done} tamamlandı |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | {place} tekrarı |
+| learnPlace | Learn {place} | {place} ezberi |
+| afterPrayerName | After {prayer} | {prayer} sonrası |
+| whenItSuits | When it suits you | Size uygun olduğunda |
+| showOnHome | Show on home | Ana sayfada göster |
+| showOnHomeHint | The row leaves when today is done. | Bugünkü tamamlanınca satır kaybolur. |
+| pause | Pause | Ara ver |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Tekrarlar bekler ve hatırlatma gelmez. Günleriniz kalır. |
+| pauseOpen | Until I continue | Ben devam edene kadar |
+| pauseUntilDate | Until a date | Bir tarihe kadar |
+| paused | Paused. Your days stay as they are. | Ara verildi. Günleriniz olduğu gibi kalır. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{Tekrar hoş geldiniz. Bugün {count} ayetle başlıyor.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Kul hastalandığında veya yolculuğa çıktığında, evinde ve sağlıklıyken yaptıklarının benzeri ona yazılır. |
+| hadithAwaySource | al-Bukhari 2996 | Buhârî 2996 |
+| remindMe | Remind me | Bana hatırlat |
+| remindAfterPrayer | After a prayer | Bir namazdan sonra |
+| remindAtTime | At a time | Belirli bir saatte |
+| remindOnce | Once a day at most, and not when you are done. | Günde en fazla bir kez, bitirdiyseniz hiç gelmez. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Bu, sessiz saatlerinize denk geliyor, bu yüzden hatırlatma gelmez. |
+| dueForReview | {place} is due for review | {place} için tekrar zamanı |
+| readyToLearn | {place} is ready to learn | {place} ezberlenmeye hazır |
 
-## Indonesian (`id`): 245 texts
+## Indonesian (`id`): 266 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -1755,8 +1881,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Zikir sebagai langkah ketiga |
 | stepsDoneToday | {done} of {total} steps done today | {done} dari {total} langkah selesai hari ini |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | Ulangi {place} |
+| learnPlace | Learn {place} | Hafalkan {place} |
+| afterPrayerName | After {prayer} | Setelah {prayer} |
+| whenItSuits | When it suits you | Kapan pun Anda sempat |
+| showOnHome | Show on home | Tampilkan di beranda |
+| showOnHomeHint | The row leaves when today is done. | Baris ini hilang saat hari ini selesai. |
+| pause | Pause | Jeda |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Pengulangan menunggu dan tidak ada pengingat. Hari-hari Anda tetap ada. |
+| pauseOpen | Until I continue | Sampai saya melanjutkan |
+| pauseUntilDate | Until a date | Sampai tanggal tertentu |
+| paused | Paused. Your days stay as they are. | Dijeda. Hari-hari Anda tetap seperti semula. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{Selamat datang kembali. Hari ini dimulai dengan {count} ayat.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Apabila seorang hamba sakit atau bepergian, dicatat baginya apa yang biasa ia kerjakan saat di rumah dan sehat. |
+| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
+| remindMe | Remind me | Ingatkan saya |
+| remindAfterPrayer | After a prayer | Setelah salat |
+| remindAtTime | At a time | Pada jam tertentu |
+| remindOnce | Once a day at most, and not when you are done. | Paling banyak sekali sehari, dan tidak saat Anda sudah selesai. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ini jatuh pada jam tenang Anda, jadi tidak ada pengingat. |
+| dueForReview | {place} is due for review | Waktunya mengulang {place} |
+| readyToLearn | {place} is ready to learn | {place} siap dihafal |
 
-## Russian (`ru`): 243 texts
+## Russian (`ru`): 264 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2003,8 +2150,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Зикр как третий шаг |
 | stepsDoneToday | {done} of {total} steps done today | Сегодня выполнено шагов: {done} из {total} |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | Повторить: {place} |
+| learnPlace | Learn {place} | Выучить: {place} |
+| afterPrayerName | After {prayer} | После: {prayer} |
+| whenItSuits | When it suits you | Когда вам удобно |
+| showOnHome | Show on home | Показывать на главной |
+| showOnHomeHint | The row leaves when today is done. | Строка исчезает, когда на сегодня всё сделано. |
+| pause | Pause | Пауза |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Повторения ждут, напоминания не приходят. Ваши дни сохраняются. |
+| pauseOpen | Until I continue | Пока не продолжу сам(а) |
+| pauseUntilDate | Until a date | До даты |
+| paused | Paused. Your days stay as they are. | На паузе. Ваши дни остаются как есть. |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, one{С возвращением. Сегодня начинаем с {count} аята.} few{С возвращением. Сегодня начинаем с {count} аятов.} many{С возвращением. Сегодня начинаем с {count} аятов.} other{С возвращением. Сегодня начинаем с {count} аята.}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Когда раб болеет или находится в пути, ему записывается то, что он делал дома и будучи здоровым. |
+| hadithAwaySource | al-Bukhari 2996 | аль-Бухари 2996 |
+| remindMe | Remind me | Напоминать мне |
+| remindAfterPrayer | After a prayer | После намаза |
+| remindAtTime | At a time | В заданное время |
+| remindOnce | Once a day at most, and not when you are done. | Не чаще раза в день и не тогда, когда всё сделано. |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Это время попадает в тихие часы, поэтому напоминание не придёт. |
+| dueForReview | {place} is due for review | Пора повторить: {place} |
+| readyToLearn | {place} is ready to learn | Можно учить: {place} |
 
-## Chinese (`zh`): 243 texts
+## Chinese (`zh`): 264 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2251,8 +2419,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | 将记主作为第三步 |
 | stepsDoneToday | {done} of {total} steps done today | 今天已完成 {done}/{total} 步 |
 | surahState | {surah}, {state}, {verses} | {surah}，{state}，{verses} |
+| reviewPlace | Review {place} | 复习 {place} |
+| learnPlace | Learn {place} | 背诵 {place} |
+| afterPrayerName | After {prayer} | {prayer}之后 |
+| whenItSuits | When it suits you | 在您方便的时候 |
+| showOnHome | Show on home | 在首页显示 |
+| showOnHomeHint | The row leaves when today is done. | 今天完成后，这一行会消失。 |
+| pause | Pause | 暂停 |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | 复习会等待，也不会有提醒。您的天数会保留。 |
+| pauseOpen | Until I continue | 直到我继续 |
+| pauseUntilDate | Until a date | 直到某个日期 |
+| paused | Paused. Your days stay as they are. | 已暂停。您的天数保持不变。 |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{欢迎回来。今天从 {count} 节开始。}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | 当仆人生病或旅行时，会为他记录他居家健康时所做的善功。 |
+| hadithAwaySource | al-Bukhari 2996 | 布哈里圣训集 2996 |
+| remindMe | Remind me | 提醒我 |
+| remindAfterPrayer | After a prayer | 礼拜之后 |
+| remindAtTime | At a time | 在指定时间 |
+| remindOnce | Once a day at most, and not when you are done. | 每天最多一次，完成后就不再提醒。 |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | 这个时间在您的安静时段内，因此不会有提醒。 |
+| dueForReview | {place} is due for review | {place} 该复习了 |
+| readyToLearn | {place} is ready to learn | {place} 可以开始背诵 |
 
-## Hindi (`hi`): 244 texts
+## Hindi (`hi`): 265 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -2500,8 +2689,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | ज़िक्र तीसरा क़दम |
 | stepsDoneToday | {done} of {total} steps done today | आज {total} में से {done} क़दम पूरे |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | {place} दोहराएँ |
+| learnPlace | Learn {place} | {place} याद करें |
+| afterPrayerName | After {prayer} | {prayer} के बाद |
+| whenItSuits | When it suits you | जब आपको सुविधा हो |
+| showOnHome | Show on home | होम पर दिखाएँ |
+| showOnHomeHint | The row leaves when today is done. | आज का पूरा होने पर यह पंक्ति हट जाती है। |
+| pause | Pause | विराम |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | दोहराना रुका रहता है और कोई रिमाइंडर नहीं आता। आपके दिन बने रहते हैं। |
+| pauseOpen | Until I continue | जब तक मैं जारी न रखूँ |
+| pauseUntilDate | Until a date | किसी तारीख तक |
+| paused | Paused. Your days stay as they are. | विराम पर। आपके दिन जैसे हैं वैसे ही रहते हैं। |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{वापसी पर स्वागत है। आज 1 आयत से शुरुआत है।} other{वापसी पर स्वागत है। आज {count} आयतों से शुरुआत है।}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | जब बंदा बीमार होता है या सफ़र करता है, तो उसके लिए वही लिखा जाता है जो वह घर पर और सेहत में किया करता था। |
+| hadithAwaySource | al-Bukhari 2996 | बुख़ारी 2996 |
+| remindMe | Remind me | मुझे याद दिलाएँ |
+| remindAfterPrayer | After a prayer | किसी नमाज़ के बाद |
+| remindAtTime | At a time | किसी तय समय पर |
+| remindOnce | Once a day at most, and not when you are done. | दिन में ज़्यादा से ज़्यादा एक बार, और पूरा कर लेने पर नहीं। |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | यह आपके शांत समय में आता है, इसलिए कोई रिमाइंडर नहीं आएगा। |
+| dueForReview | {place} is due for review | {place} दोहराने का समय है |
+| readyToLearn | {place} is ready to learn | {place} याद करने के लिए तैयार है |
 
-## Bengali (`bn`): 244 texts
+## Bengali (`bn`): 265 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -2749,8 +2959,29 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | তৃতীয় ধাপ হিসেবে জিকির |
 | stepsDoneToday | {done} of {total} steps done today | আজ {total}টির মধ্যে {done}টি ধাপ সম্পন্ন |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
+| reviewPlace | Review {place} | {place} পুনরাবৃত্তি করুন |
+| learnPlace | Learn {place} | {place} মুখস্থ করুন |
+| afterPrayerName | After {prayer} | {prayer}-এর পর |
+| whenItSuits | When it suits you | যখন আপনার সুবিধা হয় |
+| showOnHome | Show on home | হোমে দেখান |
+| showOnHomeHint | The row leaves when today is done. | আজকের কাজ শেষ হলে সারিটি সরে যায়। |
+| pause | Pause | বিরতি |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | পুনরাবৃত্তি অপেক্ষা করে এবং কোনো রিমাইন্ডার আসে না। আপনার দিনগুলো থেকে যায়। |
+| pauseOpen | Until I continue | যতক্ষণ না আমি আবার শুরু করি |
+| pauseUntilDate | Until a date | একটি তারিখ পর্যন্ত |
+| paused | Paused. Your days stay as they are. | বিরতিতে আছে। আপনার দিনগুলো যেমন আছে তেমনই থাকে। |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{আবার স্বাগতম। আজ {count}টি আয়াত দিয়ে শুরু।}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | বান্দা যখন অসুস্থ হয় বা সফর করে, তখন সে ঘরে ও সুস্থ অবস্থায় যা করত তা-ই তার জন্য লেখা হয়। |
+| hadithAwaySource | al-Bukhari 2996 | বুখারী 2996 |
+| remindMe | Remind me | আমাকে মনে করিয়ে দিন |
+| remindAfterPrayer | After a prayer | কোনো নামাজের পর |
+| remindAtTime | At a time | নির্দিষ্ট সময়ে |
+| remindOnce | Once a day at most, and not when you are done. | দিনে সর্বোচ্চ একবার, আর শেষ করে ফেললে নয়। |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | এটি আপনার নীরব সময়ে পড়ে, তাই কোনো রিমাইন্ডার আসবে না। |
+| dueForReview | {place} is due for review | {place} পুনরাবৃত্তির সময় হয়েছে |
+| readyToLearn | {place} is ready to learn | {place} মুখস্থ করার জন্য প্রস্তুত |
 
-## Urdu (`ur`): 244 texts
+## Urdu (`ur`): 265 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -2998,3 +3229,24 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | ذکر بطور تیسرا قدم |
 | stepsDoneToday | {done} of {total} steps done today | آج {total} میں سے {done} قدم مکمل |
 | surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
+| reviewPlace | Review {place} | {place} کی دہرائی |
+| learnPlace | Learn {place} | {place} کا حفظ |
+| afterPrayerName | After {prayer} | {prayer} کے بعد |
+| whenItSuits | When it suits you | جب آپ کو سہولت ہو |
+| showOnHome | Show on home | ہوم پر دکھائیں |
+| showOnHomeHint | The row leaves when today is done. | آج کا کام پورا ہونے پر یہ سطر ہٹ جاتی ہے۔ |
+| pause | Pause | وقفہ |
+| pauseHint | Reviews wait and no reminder arrives. Your days stay. | دہرائی رکی رہتی ہے اور کوئی یاد دہانی نہیں آتی۔ آپ کے دن برقرار رہتے ہیں۔ |
+| pauseOpen | Until I continue | جب تک میں خود جاری نہ رکھوں |
+| pauseUntilDate | Until a date | کسی تاریخ تک |
+| paused | Paused. Your days stay as they are. | وقفہ جاری ہے۔ آپ کے دن جوں کے توں رہتے ہیں۔ |
+| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{واپسی پر خوش آمدید۔ آج 1 آیت سے آغاز ہے۔} other{واپسی پر خوش آمدید۔ آج {count} آیات سے آغاز ہے۔}} |
+| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | جب بندہ بیمار ہوتا ہے یا سفر کرتا ہے تو اس کے لیے وہی لکھا جاتا ہے جو وہ گھر پر اور صحت میں کیا کرتا تھا۔ |
+| hadithAwaySource | al-Bukhari 2996 | بخاری 2996 |
+| remindMe | Remind me | مجھے یاد دلائیں |
+| remindAfterPrayer | After a prayer | کسی نماز کے بعد |
+| remindAtTime | At a time | کسی مقررہ وقت پر |
+| remindOnce | Once a day at most, and not when you are done. | دن میں زیادہ سے زیادہ ایک بار، اور مکمل کر لینے پر نہیں۔ |
+| remindQuiet | This falls in your quiet hours, so no reminder arrives. | یہ آپ کے خاموش اوقات میں آتا ہے، اس لیے کوئی یاد دہانی نہیں آئے گی۔ |
+| dueForReview | {place} is due for review | {place} کی دہرائی کا وقت ہے |
+| readyToLearn | {place} is ready to learn | {place} حفظ کے لیے تیار ہے |

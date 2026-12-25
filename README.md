@@ -253,6 +253,8 @@ On both platforms:
 - [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Continue reading has not moved.
 - [ ] Turn on TalkBack or VoiceOver in a session. It does not read out covered words.
 - [ ] Switch on Dhikr as a third step and finish one round in the counter. The Today card ticks it off.
+- [ ] Turn on "Remind me" under Settings, Quran, after a prayer. With verses due it arrives 30 minutes after that prayer and names them, and a tap opens them. Finish the reviews before it the next day: it does not come. The alarms and other reminders are unchanged.
+- [ ] Pause Zad. The row on home and the reminder are gone. Go on after a day or two: the days in a row are as before, and Memorize says how today starts.
 - [ ] Use TalkBack or VoiceOver on the Zad page. Each star says its surah, how well it is known and how many verses.
 
 ## Known limitations
