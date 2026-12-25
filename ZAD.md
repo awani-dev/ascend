@@ -294,8 +294,8 @@ Arabic and Urdu mirror the page.
    differently: 321,180 and 323,015 are reported, and our text has 327,514 by my
    simple count.
 2. **In its place:** at the end of a session one line, such as "You read 12
-   verses. For every letter, ten good deeds are promised (at-Tirmidhi 2910)",
-   with the full narration one tap away.
+   verses. The Prophet ﷺ spoke of ten good deeds for every letter (at-Tirmidhi
+   2910)", with the full narration one tap away.
 3. **Every narrated virtue has its source and grading.** Without them it does not
    appear.
 4. **The text of the Quran is never changed.** Words are covered by painting over
