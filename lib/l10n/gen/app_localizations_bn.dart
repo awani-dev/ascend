@@ -313,7 +313,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get snoozeLimit => 'কতবার স্নুজ';
 
   @override
-  String get challenge => 'অ্যালার্ম বন্ধ করতে';
+  String get challenge => 'চ্যালেঞ্জ';
 
   @override
   String get challengeNone => 'বোতামে চাপুন';
@@ -2859,4 +2859,198 @@ class AppLocalizationsBn extends AppLocalizations {
   String readyToLearn(String place) {
     return '$place মুখস্থ করার জন্য প্রস্তুত';
   }
+
+  @override
+  String get narrated => 'বর্ণিত';
+
+  @override
+  String get yourOwnGoal => 'আপনার নিজের লক্ষ্য';
+
+  @override
+  String get challengeKahf => 'সূরা কাহফের দশ আয়াত';
+
+  @override
+  String get challengeKahfTask => 'প্রথম দশটি মুখস্থ করুন।';
+
+  @override
+  String get challengeBaqara => 'সূরা বাকারার শেষাংশ';
+
+  @override
+  String get challengeBaqaraTask => 'শেষ দুই আয়াত মুখস্থ করুন।';
+
+  @override
+  String get challengeMulk => 'সূরা মুলক';
+
+  @override
+  String get challengeMulkTask => 'এর ৩০টি আয়াত মুখস্থ করুন, প্রতিদিন একটি।';
+
+  @override
+  String get challengeJuzAmma => 'আম্মা পারা';
+
+  @override
+  String get challengeJuzAmmaTask => 'এর ৩৭টি সূরা ধীরেসুস্থে মুখস্থ করুন।';
+
+  @override
+  String get challengeMonth => 'এক মাসে কুরআন';
+
+  @override
+  String get challengeMonthTask => 'প্রতিদিন প্রায় ২০ পৃষ্ঠা।';
+
+  @override
+  String get challengeRamadan => 'রমজানে কুরআন';
+
+  @override
+  String get challengeRamadanTask => 'এই মাসে পুরোটা পড়ুন।';
+
+  @override
+  String get challengeSteady => 'অল্প কিন্তু নিয়মিত';
+
+  @override
+  String get challengeSteadyTask => '৩০ দিনে একটি করে ধাপ।';
+
+  @override
+  String get challengeFirm => 'আবার পাকা';
+
+  @override
+  String get challengeFirmTask => 'যা পুনরাবৃত্তি দরকার সব করুন।';
+
+  @override
+  String get challengeMornings => 'সকালের এক সপ্তাহ';
+
+  @override
+  String get challengeMorningsTask => '৭ দিন আপনার সকালের যিকির।';
+
+  @override
+  String get challengeLengthHint =>
+      'দিনের সংখ্যা একটি প্রস্তাব। আপনি এটি বদলাতে পারেন।';
+
+  @override
+  String get stopChallenge => 'চ্যালেঞ্জ বন্ধ করুন';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$totalটির মধ্যে $done';
+  }
+
+  @override
+  String get challengeOver =>
+      'দিনগুলো শেষ, আর আপনি যা করেছেন তা থেকে গেছে। চালিয়ে যাবেন?';
+
+  @override
+  String get carryOnButton => 'চালিয়ে যান';
+
+  @override
+  String get finishHere => 'এখানেই শেষ';
+
+  @override
+  String challengeComplete(String name) {
+    return 'চ্যালেঞ্জ সম্পন্ন: $name';
+  }
+
+  @override
+  String get inviteToChallenge => 'কাউকে এই চ্যালেঞ্জে আমন্ত্রণ জানান';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name, Ascend-এ: $link';
+  }
+
+  @override
+  String get inviteHint => 'লিংকে শুধু চ্যালেঞ্জের নাম থাকে।';
+
+  @override
+  String get unknownChallenge =>
+      'এই চ্যালেঞ্জ আপনার Ascend-এ নেই। আপডেট করলে কাজ হতে পারে।';
+
+  @override
+  String get milestones => 'মাইলফলক';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি সূরা মুখস্থ',
+      one: 'প্রথম সূরা মুখস্থ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => 'আম্মা পারা মুখস্থ';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count পারা মুখস্থ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => 'পুরো কুরআন মুখস্থ';
+
+  @override
+  String get milestoneTeacher =>
+      'এমন উস্তাদকে শোনান যিনি তা সত্যায়ন করতে পারেন।';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আপনি $count বার পুরো কুরআন পড়েছেন',
+      one: 'আপনি পুরো কুরআন পড়েছেন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => 'প্রথমটি আসবে আপনার প্রথম সূরার সঙ্গে।';
+
+  @override
+  String get hadithLastTwo =>
+      'যে ব্যক্তি রাতে সূরা বাকারার শেষ দুই আয়াত পাঠ করে, তা তার জন্য যথেষ্ট।';
+
+  @override
+  String get hadithLastTwoSource => 'বুখারী 5009, মুসলিম 807';
+
+  @override
+  String get hadithKahf =>
+      'যে ব্যক্তি সূরা কাহফের প্রথম দশ আয়াত মুখস্থ করে, সে দাজ্জাল থেকে রক্ষা পায়।';
+
+  @override
+  String get hadithKahfSource => 'মুসলিম 809';
+
+  @override
+  String get hadithMulk =>
+      'কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছে, যতক্ষণ না তাকে ক্ষমা করা হয়েছে। সেটি সূরা মুলক।';
+
+  @override
+  String get hadithMulkSource => 'তিরমিযী 2891, হাসান';
+
+  @override
+  String get hadithMonth =>
+      'নবী ﷺ আবদুল্লাহ ইবনে আমরকে এক মাসে কুরআন পড়তে বলেছিলেন। তিনি আরও বেশি পারবেন বললে, তিনি সাত দিনে পড়তে বলেন, এর কমে নয়।';
+
+  @override
+  String get hadithMonthSource => 'বুখারী 5054';
+
+  @override
+  String get hadithRamadan =>
+      'জিবরীল রমজানের প্রতি রাতে নবী ﷺ-এর সঙ্গে সাক্ষাৎ করে তাঁর সঙ্গে কুরআন চর্চা করতেন।';
+
+  @override
+  String get hadithRamadanSource => 'বুখারী 1902, মুসলিম 2308';
+
+  @override
+  String get challengeLength => 'মেয়াদ';
+
+  @override
+  String get challengeRamadanLater => 'রমজানে এটি শুরু করা যাবে।';
+
+  @override
+  String get challengeNothingToReview => 'এখন কিছু পুনরাবৃত্তির দরকার নেই।';
 }

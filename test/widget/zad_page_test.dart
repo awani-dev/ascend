@@ -15,6 +15,7 @@ import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
@@ -62,8 +63,9 @@ void main() {
     ZadSettings zad = const ZadSettings(),
     int goal = 2,
     int hour = 13,
+    int month = 3,
   }) => TestApp(
-    now: local('Africa/Algiers', 2026, 3, 10, hour),
+    now: local('Africa/Algiers', 2026, month, 10, hour),
     settings: AppSettings(
       onboarded: true,
       place: algiers,
@@ -380,6 +382,71 @@ void main() {
     await settle(tester);
     expect(isPlanned(), isFalse);
     expect(app.scheduler.plans.last.reminders, isNotEmpty);
+    await close(tester);
+  });
+
+  testWidgets('a challenge shows what it rests on, and starts', (tester) async {
+    final app = newApp();
+    await open(tester, app, '/zad');
+    final card = find.text('Challenge');
+    await tester.scrollUntilVisible(
+      card,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(card);
+    await settle(tester);
+    await tester.tap(card);
+    await settle(tester);
+    // 10 March 2026 is in Ramadan, so it is offered.
+    expect(find.text('The Quran in Ramadan'), findsOne);
+    await tester.tap(find.text('Ten verses of al-Kahf'));
+    await settle(tester);
+    expect(find.text('Narrated'), findsOne);
+    expect(find.text('Muslim 809'), findsOne);
+    expect(find.text('10 days'), findsOne);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    expect(find.text('0 of 10'), findsOne);
+    final run = (await app.services.zad.challenge())!;
+    expect((run.challenge, run.days, run.first), (Challenge.kahf, 10, today));
+    expect((await app.services.zad.hifz()).bySurah[18], hasLength(10));
+    await tester.tap(find.text('Stop challenge'));
+    await settle(tester);
+    expect(await app.services.zad.challenge(), isNull);
+    // The verses stay.
+    expect((await app.services.zad.hifz()).bySurah[18], hasLength(10));
+    await close(tester);
+  });
+
+  testWidgets('a shared link opens its challenge, or says it is unknown', (
+    tester,
+  ) async {
+    // Weeks after Ramadan.
+    final app = newApp(month: 6);
+    await open(tester, app, '/zad/challenge/ramadan');
+    expect(find.text('The Quran in Ramadan'), findsOne);
+    expect(find.text('Your own goal'), findsOne);
+    expect(find.text('It can be started in Ramadan.'), findsOne);
+    expect(await app.services.zad.challenge(), isNull);
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/zad/challenge/later');
+    await settle(tester);
+    expect(find.textContaining('not in your Ascend'), findsOne);
+    await close(tester);
+  });
+
+  testWidgets('milestones are written down with their day', (tester) async {
+    final app = newApp();
+    await open(tester, app, '/zad/milestones');
+    expect(find.text('The first one comes with your first surah.'), findsOne);
+    await close(tester);
+    final other = newApp();
+    await other.services.zad.save(verses(112, 4, step: 4, due: 7));
+    await open(tester, other, '/zad/milestones');
+    expect(find.text('First surah by heart'), findsOne);
+    expect(find.byIcon(Icons.share_outlined), findsOne);
+    expect(await other.services.zad.milestones(), {'surahs:1': today});
     await close(tester);
   });
 

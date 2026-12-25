@@ -7,6 +7,8 @@ import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/features/zad/presentation/challenge_card.dart';
+import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/pause_tile.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
@@ -14,6 +16,7 @@ import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,6 +97,8 @@ class ZadScreen extends ConsumerWidget {
             children: [
               HintText(l10n.hifzFirmMeaning),
               const SizedBox(height: 24),
+              const ChallengeCard(),
+              const SizedBox(height: 16),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
@@ -111,6 +116,22 @@ class ZadScreen extends ConsumerWidget {
                             label: label(count),
                           ),
                         ),
+                      Expanded(
+                        child: Semantics(
+                          button: true,
+                          child: InkWell(
+                            onTap: () =>
+                                unawaited(context.push('/zad/milestones')),
+                            child: _Number(
+                              number: format.digits(
+                                ref.watch(milestonesProvider).value?.length ??
+                                    0,
+                              ),
+                              label: l10n.milestones,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),

@@ -330,7 +330,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get snoozeLimit => 'عدد مرات الغفوة';
 
   @override
-  String get challenge => 'لإيقاف المنبّه';
+  String get challenge => 'تحدٍّ';
 
   @override
   String get challengeNone => 'الضغط على زر';
@@ -2943,4 +2943,204 @@ class AppLocalizationsAr extends AppLocalizations {
   String readyToLearn(String place) {
     return '$place جاهزة للحفظ';
   }
+
+  @override
+  String get narrated => 'وارد في السنة';
+
+  @override
+  String get yourOwnGoal => 'هدف من اختيارك';
+
+  @override
+  String get challengeKahf => 'عشر آيات من الكهف';
+
+  @override
+  String get challengeKahfTask => 'احفظ العشر الأولى.';
+
+  @override
+  String get challengeBaqara => 'خواتيم البقرة';
+
+  @override
+  String get challengeBaqaraTask => 'احفظ الآيتين الأخيرتين.';
+
+  @override
+  String get challengeMulk => 'الملك';
+
+  @override
+  String get challengeMulkTask => 'احفظ آياتها الثلاثين، آية كل يوم.';
+
+  @override
+  String get challengeJuzAmma => 'جزء عمّ';
+
+  @override
+  String get challengeJuzAmmaTask => 'احفظ سوره الـ37 على مهل.';
+
+  @override
+  String get challengeMonth => 'القرآن في شهر';
+
+  @override
+  String get challengeMonthTask => 'نحو 20 صفحة في اليوم.';
+
+  @override
+  String get challengeRamadan => 'القرآن في رمضان';
+
+  @override
+  String get challengeRamadanTask => 'اختمه في هذا الشهر.';
+
+  @override
+  String get challengeSteady => 'قليل دائم';
+
+  @override
+  String get challengeSteadyTask => 'خطوة واحدة في 30 يومًا.';
+
+  @override
+  String get challengeFirm => 'تثبيت';
+
+  @override
+  String get challengeFirmTask => 'راجع كل ما يحتاج إلى مراجعة.';
+
+  @override
+  String get challengeMornings => 'أسبوع أذكار الصباح';
+
+  @override
+  String get challengeMorningsTask => 'أذكار الصباح في 7 أيام.';
+
+  @override
+  String get challengeLengthHint => 'عدد الأيام اقتراح يمكنك تغييره.';
+
+  @override
+  String get stopChallenge => 'إنهاء التحدي';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get challengeOver => 'انتهت الأيام وبقي ما أنجزته. هل تتابع؟';
+
+  @override
+  String get carryOnButton => 'متابعة';
+
+  @override
+  String get finishHere => 'الاكتفاء بهذا';
+
+  @override
+  String challengeComplete(String name) {
+    return 'اكتمل التحدي: $name';
+  }
+
+  @override
+  String get inviteToChallenge => 'ادعُ أحدًا إلى هذا التحدي';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name، في Ascend: $link';
+  }
+
+  @override
+  String get inviteHint => 'لا يحمل الرابط إلا اسم التحدي.';
+
+  @override
+  String get unknownChallenge =>
+      'هذا التحدي غير موجود في نسختك من Ascend. قد يفيد التحديث.';
+
+  @override
+  String get milestones => 'محطات';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سورة محفوظة',
+      many: '$count سورة محفوظة',
+      few: '$count سور محفوظة',
+      two: 'سورتان محفوظتان',
+      one: 'أول سورة محفوظة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => 'حفظ جزء عمّ';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حفظ $count جزء',
+      many: 'حفظ $count جزءًا',
+      few: 'حفظ $count أجزاء',
+      two: 'حفظ جزأين',
+      one: 'حفظ جزء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => 'حفظ القرآن كاملًا';
+
+  @override
+  String get milestoneTeacher => 'اعرضه على شيخ يجيزك.';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ختمت القرآن $count مرة',
+      many: 'ختمت القرآن $count مرة',
+      few: 'ختمت القرآن $count مرات',
+      two: 'ختمت القرآن مرتين',
+      one: 'ختمت القرآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => 'تأتي المحطة الأولى مع أول سورة.';
+
+  @override
+  String get hadithLastTwo =>
+      'من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه.';
+
+  @override
+  String get hadithLastTwoSource => 'البخاري، برقم 5009، ومسلم، برقم 807';
+
+  @override
+  String get hadithKahf => 'من حفظ عشر آيات من أول سورة الكهف عُصم من الدجال.';
+
+  @override
+  String get hadithKahfSource => 'مسلم، برقم 809';
+
+  @override
+  String get hadithMulk =>
+      'إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك.';
+
+  @override
+  String get hadithMulkSource => 'الترمذي، برقم 2891، حسن';
+
+  @override
+  String get hadithMonth =>
+      'أمر النبي ﷺ عبد الله بن عمرو أن يقرأ القرآن في شهر، فلما قال إنه يجد قوة قال: في سبع، ولا تزد على ذلك.';
+
+  @override
+  String get hadithMonthSource => 'البخاري، برقم 5054';
+
+  @override
+  String get hadithRamadan =>
+      'كان جبريل يلقى النبي ﷺ في كل ليلة من رمضان فيدارسه القرآن.';
+
+  @override
+  String get hadithRamadanSource => 'البخاري، برقم 1902، ومسلم، برقم 2308';
+
+  @override
+  String get challengeLength => 'المدة';
+
+  @override
+  String get challengeRamadanLater => 'يمكن بدؤه في رمضان.';
+
+  @override
+  String get challengeNothingToReview => 'لا شيء يحتاج إلى مراجعة الآن.';
 }

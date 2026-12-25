@@ -311,7 +311,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get snoozeLimit => '可稍后提醒次数';
 
   @override
-  String get challenge => '停止闹钟的方式';
+  String get challenge => '挑战';
 
   @override
   String get challengeNone => '点按按钮';
@@ -2746,4 +2746,190 @@ class AppLocalizationsZh extends AppLocalizations {
   String readyToLearn(String place) {
     return '$place 可以开始背诵';
   }
+
+  @override
+  String get narrated => '圣训记载';
+
+  @override
+  String get yourOwnGoal => '您自己的目标';
+
+  @override
+  String get challengeKahf => '山洞章的十节经文';
+
+  @override
+  String get challengeKahfTask => '背诵开头十节。';
+
+  @override
+  String get challengeBaqara => '黄牛章结尾';
+
+  @override
+  String get challengeBaqaraTask => '背诵最后两节。';
+
+  @override
+  String get challengeMulk => '国权章';
+
+  @override
+  String get challengeMulkTask => '背诵它的30节，每天一节。';
+
+  @override
+  String get challengeJuzAmma => '阿玛卷';
+
+  @override
+  String get challengeJuzAmmaTask => '背诵其中的37章，不必着急。';
+
+  @override
+  String get challengeMonth => '一个月读完《古兰经》';
+
+  @override
+  String get challengeMonthTask => '每天约20页。';
+
+  @override
+  String get challengeRamadan => '斋月读《古兰经》';
+
+  @override
+  String get challengeRamadanTask => '在本月读完全经。';
+
+  @override
+  String get challengeSteady => '少而恒';
+
+  @override
+  String get challengeSteadyTask => '30天，每天完成一步。';
+
+  @override
+  String get challengeFirm => '重新巩固';
+
+  @override
+  String get challengeFirmTask => '复习所有需要复习的内容。';
+
+  @override
+  String get challengeMornings => '一周晨间记主词';
+
+  @override
+  String get challengeMorningsTask => '7天的晨间记主词。';
+
+  @override
+  String get challengeLengthHint => '天数只是建议，您可以修改。';
+
+  @override
+  String get stopChallenge => '结束挑战';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get challengeOver => '天数已到，您完成的部分仍然保留。继续吗？';
+
+  @override
+  String get carryOnButton => '继续';
+
+  @override
+  String get finishHere => '到此结束';
+
+  @override
+  String challengeComplete(String name) {
+    return '挑战完成：$name';
+  }
+
+  @override
+  String get inviteToChallenge => '邀请他人参加此挑战';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name，在 Ascend 中：$link';
+  }
+
+  @override
+  String get inviteHint => '链接只包含挑战的名称。';
+
+  @override
+  String get unknownChallenge => '您的 Ascend 中没有此挑战。更新应用可能有帮助。';
+
+  @override
+  String get milestones => '里程碑';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '背熟$count章',
+      one: '背熟第一章',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => '背熟阿玛卷';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '背熟$count卷',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => '背熟全部《古兰经》';
+
+  @override
+  String get milestoneTeacher => '请向能够确认的老师背诵。';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '您读完了全部《古兰经》$count遍',
+      one: '您读完了全部《古兰经》',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => '第一个里程碑随您的第一章而来。';
+
+  @override
+  String get hadithLastTwo => '谁在一夜中诵读黄牛章最后两节，这两节就足够他了。';
+
+  @override
+  String get hadithLastTwoSource => '布哈里圣训集 5009，穆斯林圣训集 807';
+
+  @override
+  String get hadithKahf => '谁背诵山洞章开头十节，就会受到保护免遭旦扎里之害。';
+
+  @override
+  String get hadithKahfSource => '穆斯林圣训集 809';
+
+  @override
+  String get hadithMulk => '《古兰经》中有一章三十节，为一个人求情，直到他获得饶恕，那就是国权章。';
+
+  @override
+  String get hadithMulkSource => '提尔密济圣训集 2891，哈桑';
+
+  @override
+  String get hadithMonth =>
+      '先知 ﷺ 让阿卜杜拉·本·阿慕尔一个月诵完《古兰经》。当他说自己能做得更多时，先知让他七天诵完，不要更短。';
+
+  @override
+  String get hadithMonthSource => '布哈里圣训集 5054';
+
+  @override
+  String get hadithRamadan => '吉卜利勒在斋月的每个夜晚与先知 ﷺ 相会，和他一起研习《古兰经》。';
+
+  @override
+  String get hadithRamadanSource => '布哈里圣训集 1902，穆斯林圣训集 2308';
+
+  @override
+  String get challengeLength => '期限';
+
+  @override
+  String get challengeRamadanLater => '可在斋月开始。';
+
+  @override
+  String get challengeNothingToReview => '目前没有需要复习的内容。';
 }

@@ -316,7 +316,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get snoozeLimit => 'Erteleme hakkı';
 
   @override
-  String get challenge => 'Alarmı durdurmak için';
+  String get challenge => 'Hedef görevi';
 
   @override
   String get challengeNone => 'Düğmeye dokun';
@@ -2873,4 +2873,197 @@ class AppLocalizationsTr extends AppLocalizations {
   String readyToLearn(String place) {
     return '$place ezberlenmeye hazır';
   }
+
+  @override
+  String get narrated => 'Rivayet edilmiş';
+
+  @override
+  String get yourOwnGoal => 'Kendi hedefiniz';
+
+  @override
+  String get challengeKahf => 'Kehf’ten on ayet';
+
+  @override
+  String get challengeKahfTask => 'İlk on ayeti ezberleyin.';
+
+  @override
+  String get challengeBaqara => 'Bakara’nın sonu';
+
+  @override
+  String get challengeBaqaraTask => 'Son iki ayeti ezberleyin.';
+
+  @override
+  String get challengeMulk => 'Mülk';
+
+  @override
+  String get challengeMulkTask => '30 ayetini, günde bir ayet ezberleyin.';
+
+  @override
+  String get challengeJuzAmma => 'Amme cüzü';
+
+  @override
+  String get challengeJuzAmmaTask =>
+      '37 suresini dilediğiniz kadar yavaş ezberleyin.';
+
+  @override
+  String get challengeMonth => 'Bir ayda Kur’an';
+
+  @override
+  String get challengeMonthTask => 'Günde yaklaşık 20 sayfa.';
+
+  @override
+  String get challengeRamadan => 'Ramazanda Kur’an';
+
+  @override
+  String get challengeRamadanTask => 'Bu ay baştan sona okuyun.';
+
+  @override
+  String get challengeSteady => 'Az ama devamlı';
+
+  @override
+  String get challengeSteadyTask => '30 gün boyunca bir adım.';
+
+  @override
+  String get challengeFirm => 'Yeniden sağlam';
+
+  @override
+  String get challengeFirmTask => 'Tekrar isteyen her şeyi tekrar edin.';
+
+  @override
+  String get challengeMornings => 'Bir haftalık sabah zikri';
+
+  @override
+  String get challengeMorningsTask => '7 gün sabah zikirleriniz.';
+
+  @override
+  String get challengeLengthHint =>
+      'Gün sayısı bir öneridir. Değiştirebilirsiniz.';
+
+  @override
+  String get stopChallenge => 'Hedef görevini bitir';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get challengeOver => 'Günler bitti, yaptıklarınız duruyor. Devam mı?';
+
+  @override
+  String get carryOnButton => 'Devam et';
+
+  @override
+  String get finishHere => 'Burada bitir';
+
+  @override
+  String challengeComplete(String name) {
+    return 'Hedef görevi tamamlandı: $name';
+  }
+
+  @override
+  String get inviteToChallenge => 'Birini bu hedef görevine davet edin';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name, Ascend’de: $link';
+  }
+
+  @override
+  String get inviteHint => 'Bağlantıda yalnızca hedef görevinin adı bulunur.';
+
+  @override
+  String get unknownChallenge =>
+      'Bu hedef görevi Ascend sürümünüzde yok. Güncelleme işe yarayabilir.';
+
+  @override
+  String get milestones => 'Kilometre taşları';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sure ezberde',
+      one: 'Ezberlenen ilk sure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => 'Amme cüzü ezberde';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cüz ezberde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => 'Kur’an’ın tamamı ezberde';
+
+  @override
+  String get milestoneTeacher => 'Bunu onaylayabilecek bir hocaya okuyun.';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kur’an’ı $count kez hatmettiniz',
+      one: 'Kur’an’ı hatmettiniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => 'İlki, ilk surenizle gelir.';
+
+  @override
+  String get hadithLastTwo =>
+      'Kim bir gecede Bakara sûresinin son iki âyetini okursa, bunlar ona yeter.';
+
+  @override
+  String get hadithLastTwoSource => 'Buhârî 5009, Müslim 807';
+
+  @override
+  String get hadithKahf =>
+      'Kim Kehf sûresinin başından on âyet ezberlerse Deccâl’den korunur.';
+
+  @override
+  String get hadithKahfSource => 'Müslim 809';
+
+  @override
+  String get hadithMulk =>
+      'Kur’an’da otuz âyetlik bir sûre, bir adama bağışlanıncaya kadar şefaat etti. O, Mülk sûresidir.';
+
+  @override
+  String get hadithMulkSource => 'Tirmizî 2891, hasen';
+
+  @override
+  String get hadithMonth =>
+      'Peygamber ﷺ Abdullah b. Amr’a Kur’an’ı bir ayda okumasını söyledi. O, daha fazlasına gücü yettiğini söyleyince, yedi günde okumasını, daha azına inmemesini söyledi.';
+
+  @override
+  String get hadithMonthSource => 'Buhârî 5054';
+
+  @override
+  String get hadithRamadan =>
+      'Cibrîl, Ramazanın her gecesinde Peygamber ﷺ ile buluşur, onunla Kur’an’ı karşılıklı okurdu.';
+
+  @override
+  String get hadithRamadanSource => 'Buhârî 1902, Müslim 2308';
+
+  @override
+  String get challengeLength => 'Süre';
+
+  @override
+  String get challengeRamadanLater => 'Ramazanda başlatılabilir.';
+
+  @override
+  String get challengeNothingToReview => 'Şu anda tekrar isteyen bir şey yok.';
 }

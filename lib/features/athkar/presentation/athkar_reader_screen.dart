@@ -18,6 +18,7 @@ import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
+import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +130,9 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     if (AthkarCategory.isDaily(widget.categoryId) &&
         items.every((d) => (counts[d.id] ?? 0) >= d.repeat)) {
       unawaited(ref.read(zadDaysProvider.notifier).finishDhikr());
+      if (widget.categoryId == AthkarCategory.morningId) {
+        unawaited(ref.read(challengeProvider.notifier).markMorning());
+      }
     }
     // The last dhikr of the session ends it, like a round.
     ref

@@ -636,7 +636,7 @@ abstract class AppLocalizations {
   /// No description provided for @challenge.
   ///
   /// In en, this message translates to:
-  /// **'To stop the alarm'**
+  /// **'Challenge'**
   String get challenge;
 
   /// No description provided for @challengeNone.
@@ -4940,6 +4940,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place} is ready to learn'**
   String readyToLearn(String place);
+
+  /// No description provided for @narrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrated'**
+  String get narrated;
+
+  /// No description provided for @yourOwnGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own goal'**
+  String get yourOwnGoal;
+
+  /// No description provided for @challengeKahf.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten verses of al-Kahf'**
+  String get challengeKahf;
+
+  /// No description provided for @challengeKahfTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the first ten.'**
+  String get challengeKahfTask;
+
+  /// No description provided for @challengeBaqara.
+  ///
+  /// In en, this message translates to:
+  /// **'The end of al-Baqara'**
+  String get challengeBaqara;
+
+  /// No description provided for @challengeBaqaraTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the last two verses.'**
+  String get challengeBaqaraTask;
+
+  /// No description provided for @challengeMulk.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Mulk'**
+  String get challengeMulk;
+
+  /// No description provided for @challengeMulkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn its 30 verses, one a day.'**
+  String get challengeMulkTask;
+
+  /// No description provided for @challengeJuzAmma.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz Amma'**
+  String get challengeJuzAmma;
+
+  /// No description provided for @challengeJuzAmmaTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn its 37 surahs, as slowly as you like.'**
+  String get challengeJuzAmmaTask;
+
+  /// No description provided for @challengeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'The Quran in a month'**
+  String get challengeMonth;
+
+  /// No description provided for @challengeMonthTask.
+  ///
+  /// In en, this message translates to:
+  /// **'About 20 pages a day.'**
+  String get challengeMonthTask;
+
+  /// No description provided for @challengeRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'The Quran in Ramadan'**
+  String get challengeRamadan;
+
+  /// No description provided for @challengeRamadanTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it all this month.'**
+  String get challengeRamadanTask;
+
+  /// No description provided for @challengeSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Small and steady'**
+  String get challengeSteady;
+
+  /// No description provided for @challengeSteadyTask.
+  ///
+  /// In en, this message translates to:
+  /// **'One step on 30 days.'**
+  String get challengeSteadyTask;
+
+  /// No description provided for @challengeFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm again'**
+  String get challengeFirm;
+
+  /// No description provided for @challengeFirmTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Review everything that needs it.'**
+  String get challengeFirmTask;
+
+  /// No description provided for @challengeMornings.
+  ///
+  /// In en, this message translates to:
+  /// **'A week of mornings'**
+  String get challengeMornings;
+
+  /// No description provided for @challengeMorningsTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Your morning athkar on 7 days.'**
+  String get challengeMorningsTask;
+
+  /// No description provided for @challengeLengthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of days is a suggestion. You can change it.'**
+  String get challengeLengthHint;
+
+  /// No description provided for @stopChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop challenge'**
+  String get stopChallenge;
+
+  /// No description provided for @challengeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String challengeProgress(int done, int total);
+
+  /// No description provided for @challengeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The days are over, and what you did stays. Carry on?'**
+  String get challengeOver;
+
+  /// No description provided for @carryOnButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get carryOnButton;
+
+  /// No description provided for @finishHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish here'**
+  String get finishHere;
+
+  /// No description provided for @challengeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge complete: {name}'**
+  String challengeComplete(String name);
+
+  /// No description provided for @inviteToChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone to this challenge'**
+  String get inviteToChallenge;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, in Ascend: {link}'**
+  String inviteMessage(String name, String link);
+
+  /// No description provided for @inviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The link holds only the name of the challenge.'**
+  String get inviteHint;
+
+  /// No description provided for @unknownChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is not in your Ascend. An update may help.'**
+  String get unknownChallenge;
+
+  /// No description provided for @milestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestones;
+
+  /// No description provided for @milestoneSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{First surah by heart} other{{count} surahs by heart}}'**
+  String milestoneSurahs(int count);
+
+  /// No description provided for @milestoneJuzAmma.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz Amma by heart'**
+  String get milestoneJuzAmma;
+
+  /// No description provided for @milestoneJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 juz by heart} other{{count} juz by heart}}'**
+  String milestoneJuz(int count);
+
+  /// No description provided for @milestoneWholeQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole Quran by heart'**
+  String get milestoneWholeQuran;
+
+  /// No description provided for @milestoneTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite it to a teacher who can confirm it.'**
+  String get milestoneTeacher;
+
+  /// No description provided for @milestoneReading.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}}'**
+  String milestoneReading(int count);
+
+  /// No description provided for @noMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'The first one comes with your first surah.'**
+  String get noMilestones;
+
+  /// No description provided for @hadithLastTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever recites the last two verses of al-Baqara in a night, they suffice them.'**
+  String get hadithLastTwo;
+
+  /// No description provided for @hadithLastTwoSource.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Bukhari 5009, Muslim 807'**
+  String get hadithLastTwoSource;
+
+  /// No description provided for @hadithKahf.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal.'**
+  String get hadithKahf;
+
+  /// No description provided for @hadithKahfSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim 809'**
+  String get hadithKahfSource;
+
+  /// No description provided for @hadithMulk.
+  ///
+  /// In en, this message translates to:
+  /// **'A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk.'**
+  String get hadithMulk;
+
+  /// No description provided for @hadithMulkSource.
+  ///
+  /// In en, this message translates to:
+  /// **'at-Tirmidhi 2891, hasan'**
+  String get hadithMulkSource;
+
+  /// No description provided for @hadithMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less.'**
+  String get hadithMonth;
+
+  /// No description provided for @hadithMonthSource.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Bukhari 5054'**
+  String get hadithMonthSource;
+
+  /// No description provided for @hadithRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him.'**
+  String get hadithRamadan;
+
+  /// No description provided for @hadithRamadanSource.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Bukhari 1902, Muslim 2308'**
+  String get hadithRamadanSource;
+
+  /// No description provided for @challengeLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get challengeLength;
+
+  /// No description provided for @challengeRamadanLater.
+  ///
+  /// In en, this message translates to:
+  /// **'It can be started in Ramadan.'**
+  String get challengeRamadanLater;
+
+  /// No description provided for @challengeNothingToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs review now.'**
+  String get challengeNothingToReview;
 }
 
 class _AppLocalizationsDelegate

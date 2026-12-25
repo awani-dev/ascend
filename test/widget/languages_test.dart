@@ -15,8 +15,11 @@ import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
+import 'package:ascend/features/zad/presentation/challenge_card.dart';
+import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
@@ -31,7 +34,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
 
-const _pages = [
+final _pages = [
   ...[
     '/',
     '/quran',
@@ -47,6 +50,9 @@ const _pages = [
   ...['/read-athkar/morning', '/read/2/255', '/read'],
   '/zad',
   '/zad/hifz',
+  '/zad/milestones',
+  '/zad/challenge/later',
+  for (final challenge in Challenge.values) '/zad/challenge/${challenge.name}',
 ];
 
 /// Every page in every language, on a small phone with larger text. Words
@@ -276,6 +282,46 @@ void main() {
         check('step ${i + 1} of a session');
       }
       expect(find.byType(HifzSessionEnd), findsOne);
+      // The challenges to choose from, one that runs, one whose days are over
+      // and one that is complete. The session left milestones behind.
+      router.go('/zad');
+      await settle();
+      final card = find.byType(ChallengeCard);
+      await tester.scrollUntilVisible(
+        card,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(card);
+      await settle();
+      await tester.tap(card);
+      await settle();
+      expect(find.byType(BottomSheet), findsOne);
+      check('the challenges to choose from');
+      await tester.binding.handlePopRoute();
+      await settle();
+      for (final run in [
+        ChallengeRun(challenge: Challenge.mulk, first: day, days: 30),
+        ChallengeRun(
+          challenge: Challenge.kahf,
+          first: day.addDays(-20),
+          days: 7,
+        ),
+        ChallengeRun(challenge: Challenge.firm, first: day, surahs: const [1]),
+      ]) {
+        await app.services.zad.saveChallenge(run);
+        scope.invalidate(challengeProvider);
+        await settle();
+        check('${run.challenge.name} on the Zad page');
+        router.go('/zad/challenge/${run.challenge.name}');
+        await settle();
+        check('${run.challenge.name}, running');
+        router.go('/zad');
+        await settle();
+      }
+      router.go('/zad/milestones');
+      await settle();
+      check('the milestones');
       // What only a tap brings up: a reminder's choices and a new alarm.
       router.go('/section/notifications');
       await settle();

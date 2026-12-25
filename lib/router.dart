@@ -23,8 +23,10 @@ import 'package:ascend/features/quran/presentation/quran_reader_screen.dart';
 import 'package:ascend/features/quran/presentation/quran_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/zad/presentation/challenge_screen.dart';
 import 'package:ascend/features/zad/presentation/hifz_screen.dart';
 import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
+import 'package:ascend/features/zad/presentation/milestones_screen.dart';
 import 'package:ascend/features/zad/presentation/zad_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -121,6 +123,15 @@ GoRouter createRouter({
       ),
       GoRoute(path: '/zad', builder: (_, _) => const ZadScreen()),
       GoRoute(path: '/zad/hifz', builder: (_, _) => const HifzScreen()),
+      GoRoute(
+        path: '/zad/milestones',
+        builder: (_, _) => const MilestonesScreen(),
+      ),
+      GoRoute(
+        path: '/zad/challenge/:name',
+        builder: (_, state) =>
+            ChallengeScreen(name: state.pathParameters['name']!),
+      ),
       GoRoute(
         path: '/zad/session',
         builder: (_, _) => const HifzSessionScreen(),

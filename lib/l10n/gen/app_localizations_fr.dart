@@ -323,7 +323,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get snoozeLimit => 'Rappels autorisés';
 
   @override
-  String get challenge => 'Pour arrêter l’alarme';
+  String get challenge => 'Défi';
 
   @override
   String get challengeNone => 'Toucher un bouton';
@@ -2914,4 +2914,201 @@ class AppLocalizationsFr extends AppLocalizations {
   String readyToLearn(String place) {
     return '$place est à apprendre';
   }
+
+  @override
+  String get narrated => 'Rapporté';
+
+  @override
+  String get yourOwnGoal => 'Votre propre objectif';
+
+  @override
+  String get challengeKahf => 'Dix versets d’al-Kahf';
+
+  @override
+  String get challengeKahfTask => 'Apprenez les dix premiers.';
+
+  @override
+  String get challengeBaqara => 'La fin d’al-Baqara';
+
+  @override
+  String get challengeBaqaraTask => 'Apprenez les deux derniers versets.';
+
+  @override
+  String get challengeMulk => 'Al-Mulk';
+
+  @override
+  String get challengeMulkTask => 'Apprenez ses 30 versets, un par jour.';
+
+  @override
+  String get challengeJuzAmma => 'Juz Amma';
+
+  @override
+  String get challengeJuzAmmaTask =>
+      'Apprenez ses 37 sourates, aussi lentement que vous voulez.';
+
+  @override
+  String get challengeMonth => 'Le Coran en un mois';
+
+  @override
+  String get challengeMonthTask => 'Environ 20 pages par jour.';
+
+  @override
+  String get challengeRamadan => 'Le Coran pendant le Ramadan';
+
+  @override
+  String get challengeRamadanTask => 'Lisez-le en entier ce mois-ci.';
+
+  @override
+  String get challengeSteady => 'Peu mais régulier';
+
+  @override
+  String get challengeSteadyTask => 'Une étape sur 30 jours.';
+
+  @override
+  String get challengeFirm => 'De nouveau solide';
+
+  @override
+  String get challengeFirmTask => 'Révisez tout ce qui en a besoin.';
+
+  @override
+  String get challengeMornings => 'Une semaine de matins';
+
+  @override
+  String get challengeMorningsTask => 'Vos adhkar du matin pendant 7 jours.';
+
+  @override
+  String get challengeLengthHint =>
+      'Le nombre de jours est une suggestion. Vous pouvez le changer.';
+
+  @override
+  String get stopChallenge => 'Arrêter le défi';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String get challengeOver =>
+      'Les jours sont passés, et ce que vous avez fait reste. Continuer ?';
+
+  @override
+  String get carryOnButton => 'Continuer';
+
+  @override
+  String get finishHere => 'Terminer ici';
+
+  @override
+  String challengeComplete(String name) {
+    return 'Défi accompli : $name';
+  }
+
+  @override
+  String get inviteToChallenge => 'Inviter quelqu’un à ce défi';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name, dans Ascend : $link';
+  }
+
+  @override
+  String get inviteHint => 'Le lien ne contient que le nom du défi.';
+
+  @override
+  String get unknownChallenge =>
+      'Ce défi n’existe pas dans votre Ascend. Une mise à jour pourrait aider.';
+
+  @override
+  String get milestones => 'Jalons';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sourates par cœur',
+      one: 'Première sourate par cœur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => 'Juz Amma par cœur';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juz par cœur',
+      one: '1 juz par cœur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => 'Tout le Coran par cœur';
+
+  @override
+  String get milestoneTeacher =>
+      'Récitez-le à un enseignant qui peut le confirmer.';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vous avez lu tout le Coran $count fois',
+      one: 'Vous avez lu tout le Coran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => 'Le premier arrive avec votre première sourate.';
+
+  @override
+  String get hadithLastTwo =>
+      'Celui qui récite les deux derniers versets d’al-Baqara dans une nuit, ils lui suffisent.';
+
+  @override
+  String get hadithLastTwoSource => 'al-Bukhari 5009, Muslim 807';
+
+  @override
+  String get hadithKahf =>
+      'Celui qui mémorise dix versets du début d’al-Kahf est protégé du Dajjal.';
+
+  @override
+  String get hadithKahfSource => 'Muslim 809';
+
+  @override
+  String get hadithMulk =>
+      'Une sourate de trente versets du Coran a intercédé pour un homme jusqu’à ce qu’il soit pardonné. C’est al-Mulk.';
+
+  @override
+  String get hadithMulkSource => 'at-Tirmidhi 2891, hasan';
+
+  @override
+  String get hadithMonth =>
+      'Le Prophète ﷺ demanda à Abdullah ibn Amr de réciter le Coran en un mois. Quand il dit pouvoir faire davantage, il lui dit : en sept jours, et pas moins.';
+
+  @override
+  String get hadithMonthSource => 'al-Bukhari 5054';
+
+  @override
+  String get hadithRamadan =>
+      'Jibril rencontrait le Prophète ﷺ chaque nuit de Ramadan et étudiait le Coran avec lui.';
+
+  @override
+  String get hadithRamadanSource => 'al-Bukhari 1902, Muslim 2308';
+
+  @override
+  String get challengeLength => 'Durée';
+
+  @override
+  String get challengeRamadanLater => 'Il peut commencer pendant le Ramadan.';
+
+  @override
+  String get challengeNothingToReview =>
+      'Rien n’a besoin d’être révisé pour l’instant.';
 }

@@ -324,7 +324,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get snoozeLimit => 'Сколько раз отложить';
 
   @override
-  String get challenge => 'Чтобы выключить будильник';
+  String get challenge => 'Испытание';
 
   @override
   String get challengeNone => 'Нажать кнопку';
@@ -2939,4 +2939,204 @@ class AppLocalizationsRu extends AppLocalizations {
   String readyToLearn(String place) {
     return 'Можно учить: $place';
   }
+
+  @override
+  String get narrated => 'Из преданий';
+
+  @override
+  String get yourOwnGoal => 'Ваша собственная цель';
+
+  @override
+  String get challengeKahf => 'Десять аятов «аль-Кахф»';
+
+  @override
+  String get challengeKahfTask => 'Выучите первые десять.';
+
+  @override
+  String get challengeBaqara => 'Конец «аль-Бакары»';
+
+  @override
+  String get challengeBaqaraTask => 'Выучите два последних аята.';
+
+  @override
+  String get challengeMulk => '«Аль-Мульк»';
+
+  @override
+  String get challengeMulkTask => 'Выучите её 30 аятов, по одному в день.';
+
+  @override
+  String get challengeJuzAmma => 'Джуз «Амма»';
+
+  @override
+  String get challengeJuzAmmaTask => 'Выучите его 37 сур, не торопясь.';
+
+  @override
+  String get challengeMonth => 'Коран за месяц';
+
+  @override
+  String get challengeMonthTask => 'Около 20 страниц в день.';
+
+  @override
+  String get challengeRamadan => 'Коран в Рамадан';
+
+  @override
+  String get challengeRamadanTask => 'Прочитайте его целиком в этом месяце.';
+
+  @override
+  String get challengeSteady => 'Понемногу, но постоянно';
+
+  @override
+  String get challengeSteadyTask => 'Один шаг в 30 дней.';
+
+  @override
+  String get challengeFirm => 'Снова твёрдо';
+
+  @override
+  String get challengeFirmTask => 'Повторите всё, что этого требует.';
+
+  @override
+  String get challengeMornings => 'Неделя по утрам';
+
+  @override
+  String get challengeMorningsTask => 'Ваши утренние азкары в течение 7 дней.';
+
+  @override
+  String get challengeLengthHint =>
+      'Число дней — предложение. Его можно изменить.';
+
+  @override
+  String get stopChallenge => 'Прекратить испытание';
+
+  @override
+  String challengeProgress(int done, int total) {
+    return '$done из $total';
+  }
+
+  @override
+  String get challengeOver => 'Дни прошли, а сделанное остаётся. Продолжить?';
+
+  @override
+  String get carryOnButton => 'Продолжить';
+
+  @override
+  String get finishHere => 'Закончить здесь';
+
+  @override
+  String challengeComplete(String name) {
+    return 'Испытание пройдено: $name';
+  }
+
+  @override
+  String get inviteToChallenge => 'Пригласить кого-то в это испытание';
+
+  @override
+  String inviteMessage(String name, String link) {
+    return '$name, в Ascend: $link';
+  }
+
+  @override
+  String get inviteHint => 'В ссылке есть только название испытания.';
+
+  @override
+  String get unknownChallenge =>
+      'Этого испытания нет в вашем Ascend. Возможно, поможет обновление.';
+
+  @override
+  String get milestones => 'Вехи';
+
+  @override
+  String milestoneSurahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count суры наизусть',
+      many: '$count сур наизусть',
+      few: '$count суры наизусть',
+      one: 'Первая сура наизусть',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneJuzAmma => 'Джуз «Амма» наизусть';
+
+  @override
+  String milestoneJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count джуза наизусть',
+      many: '$count джузов наизусть',
+      few: '$count джуза наизусть',
+      one: '$count джуз наизусть',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneWholeQuran => 'Весь Коран наизусть';
+
+  @override
+  String get milestoneTeacher =>
+      'Прочитайте его учителю, который может это подтвердить.';
+
+  @override
+  String milestoneReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Вы прочитали весь Коран $count раза',
+      many: 'Вы прочитали весь Коран $count раз',
+      few: 'Вы прочитали весь Коран $count раза',
+      one: 'Вы прочитали весь Коран $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noMilestones => 'Первая появится с вашей первой сурой.';
+
+  @override
+  String get hadithLastTwo =>
+      'Кто прочитает ночью два последних аята суры «аль-Бакара», тому этого достаточно.';
+
+  @override
+  String get hadithLastTwoSource => 'аль-Бухари 5009, Муслим 807';
+
+  @override
+  String get hadithKahf =>
+      'Кто выучит десять аятов из начала суры «аль-Кахф», будет защищён от Даджаля.';
+
+  @override
+  String get hadithKahfSource => 'Муслим 809';
+
+  @override
+  String get hadithMulk =>
+      'Одна сура Корана из тридцати аятов заступалась за человека, пока он не был прощён. Это «аль-Мульк».';
+
+  @override
+  String get hadithMulkSource => 'ат-Тирмизи 2891, хасан';
+
+  @override
+  String get hadithMonth =>
+      'Пророк ﷺ велел Абдуллаху ибн Амру читать весь Коран за месяц. Когда тот сказал, что может больше, он велел: за семь дней, и не меньше.';
+
+  @override
+  String get hadithMonthSource => 'аль-Бухари 5054';
+
+  @override
+  String get hadithRamadan =>
+      'Джибриль встречался с Пророком ﷺ каждую ночь Рамадана и изучал с ним Коран.';
+
+  @override
+  String get hadithRamadanSource => 'аль-Бухари 1902, Муслим 2308';
+
+  @override
+  String get challengeLength => 'Срок';
+
+  @override
+  String get challengeRamadanLater => 'Его можно начать в Рамадан.';
+
+  @override
+  String get challengeNothingToReview => 'Сейчас повторять нечего.';
 }
