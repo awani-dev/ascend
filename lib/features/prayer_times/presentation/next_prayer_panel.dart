@@ -1,4 +1,5 @@
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
@@ -139,7 +140,9 @@ class _Title extends StatelessWidget {
         width: double.infinity,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
+          alignment: isLowWindow(context)
+              ? AlignmentDirectional.center
+              : AlignmentDirectional.centerStart,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,

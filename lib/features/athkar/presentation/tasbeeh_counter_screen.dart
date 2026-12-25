@@ -74,44 +74,46 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
         ref.watch(tasbeehProvider).value ??
         TasbeehCounts(day: ref.watch(athkarDayProvider));
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 8,
-        title: Tooltip(
-          message: l10n.chooseDhikr,
-          child: InkWell(
-            borderRadius: Corners.field,
-            onTap: () => unawaited(_choose(counts)),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: Space.xs,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        tasbeehName(context, item),
-                        overflow: TextOverflow.ellipsis,
-                        style: context.titleFont(
-                          Theme.of(context).textTheme.titleLarge,
+      appBar: AlignedBar(
+        AppBar(
+          titleSpacing: 8,
+          title: Tooltip(
+            message: l10n.chooseDhikr,
+            child: InkWell(
+              borderRadius: Corners.field,
+              onTap: () => unawaited(_choose(counts)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: Space.xs,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          tasbeehName(context, item),
+                          overflow: TextOverflow.ellipsis,
+                          style: context.titleFont(
+                            Theme.of(context).textTheme.titleLarge,
+                          ),
                         ),
                       ),
-                    ),
-                    const Icon(Icons.expand_more_outlined),
-                  ],
+                      const Icon(Icons.expand_more_outlined),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
+          actions: [
+            IconButton(
+              tooltip: l10n.counterSettings,
+              onPressed: () => unawaited(_showSettings()),
+              icon: const Icon(Icons.tune_outlined),
+            ),
+          ],
         ),
-        actions: [
-          IconButton(
-            tooltip: l10n.counterSettings,
-            onPressed: () => unawaited(_showSettings()),
-            icon: const Icon(Icons.tune_outlined),
-          ),
-        ],
       ),
       body: SafeArea(
         child: ReadableWidth(

@@ -124,6 +124,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                   ),
                 ),
+                if (!canContinue)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(
+                        l10n.locationNeeded,
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
                   child: Row(
@@ -236,7 +247,7 @@ class _LocationStep extends ConsumerWidget {
             child: ListTile(
               leading: const Icon(Icons.check_outlined),
               title: Text(place.nameFor(language)),
-              subtitle: Text(place.zoneId),
+              subtitle: Text(zoneLabel(context.l10n, place.zoneId)),
             ),
           ),
         LocationPicker(

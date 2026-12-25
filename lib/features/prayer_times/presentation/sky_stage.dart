@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
@@ -27,6 +28,10 @@ class SkyStage extends StatefulWidget {
     required this.figure,
     super.key,
   });
+
+  /// How much of the bar each side has in a low window, where the title stands
+  /// between them.
+  static const lowBarSide = 0.3;
 
   final SkySpan? span;
   final DateTime now;
@@ -245,6 +250,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final rightToLeft = Directionality.of(context) == TextDirection.rtl;
+    final isLow = isLowWindow(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -274,14 +280,33 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
             ),
             Column(
               children: [
-                widget.bar,
+                if (isLow)
+                  // Between the place and the buttons, where nothing else is.
+                  Stack(
+                    children: [
+                      widget.bar,
+                      Positioned(
+                        bottom: 0,
+                        left: width * SkyStage.lowBarSide,
+                        right: width * SkyStage.lowBarSide,
+                        height: kToolbarHeight,
+                        child: ExcludeSemantics(
+                          child: IgnorePointer(
+                            child: Center(child: widget.title),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  widget.bar,
                 Semantics(
                   container: true,
                   excludeSemantics: true,
                   label: widget.spoken,
                   child: Column(
                     children: [
-                      widget.title,
+                      if (!isLow) widget.title,
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onHorizontalDragUpdate: span == null

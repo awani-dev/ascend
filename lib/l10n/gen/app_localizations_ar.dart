@@ -3176,4 +3176,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get on => 'مفعّل';
+
+  @override
+  String athkarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ذكر',
+      many: '$count ذكرًا',
+      few: '$count أذكار',
+      two: 'ذكران',
+      one: 'ذكر واحد',
+      zero: 'لا أذكار',
+    );
+    return '$_temp0';
+  }
 }

@@ -107,11 +107,21 @@ final class Formatter {
 
   String minutes(int count) => digits(l10n.minutes(count));
 
+  /// `45 minutes`, or `1 hour` where it is just that.
+  String span(int minutes) => minutes > 0 && minutes % 60 == 0
+      ? digits(l10n.hours(minutes ~/ 60))
+      : this.minutes(minutes);
+
   String fullDate(CivilDate date) =>
       digits(DateFormat.yMMMMEEEEd(_locale).format(date.asUtcMidnight));
 
   String shortDate(CivilDate date) =>
       digits(DateFormat.MMMEd(_locale).format(date.asUtcMidnight));
+
+  /// `Next fast: Today`
+  String nextFast(CivilDate? next, CivilDate today) => next == null
+      ? l10n.fastNone
+      : l10n.fastNext(next == today ? l10n.today : shortDate(next));
 
   String month(CivilDate date) =>
       digits(DateFormat.yMMMM(_locale).format(date.asUtcMidnight));
@@ -123,6 +133,12 @@ final class Formatter {
   /// Two or three letter weekday name. 1 = Monday.
   String weekdayShort(int weekday) =>
       DateFormat.E(_locale).format(CivilDate(2024, 1, weekday).asUtcMidnight);
+
+  /// One letter, where larger text has no room for more.
+  String weekdayNarrow(int weekday) => DateFormat(
+    'ccccc',
+    _locale,
+  ).format(CivilDate(2024, 1, weekday).asUtcMidnight);
 
   String weekdayLong(int weekday) =>
       DateFormat.EEEE(_locale)
@@ -185,9 +201,10 @@ final class Formatter {
     if (from is ClockAnchor) return minuteOfDay(MinuteOfDay(time));
     final name = anchor(from);
     return switch (time) {
-      0 => l10n.atTimeOf(name),
-      < 0 => l10n.beforeTime(minutes(-time), name),
-      _ => l10n.afterTime(minutes(time), name),
+      // The other moments of the day are names in themselves.
+      0 => from is PrayerAnchor ? l10n.atTimeOf(name) : name,
+      < 0 => l10n.beforeTime(span(-time), name),
+      _ => l10n.afterTime(span(time), name),
     };
   }
 

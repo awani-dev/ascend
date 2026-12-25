@@ -210,7 +210,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(settingsProvider);
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
     final status = ref.watch(deviceStatusProvider).value;
-    final fast = ref.watch(nextFastProvider);
     final version = ref.watch(versionProvider).value;
     String onOff({required bool isOn}) => isOn ? l10n.on : l10n.off;
     String page(SettingsSection section) => '/section/${section.name}';
@@ -247,9 +246,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? null
           : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??
                 l10n.noAlarmProblems),
-      page(.fasting): fast == null
-          ? l10n.fastNone
-          : l10n.fastNext(format.shortDate(fast)),
+      page(.fasting): format.nextFast(
+        ref.watch(nextFastProvider),
+        ref.watch(todayProvider),
+      ),
       page(.athkar): [
         l10n.reminders,
         onOff(
@@ -333,11 +333,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                 ),
-            if (entries.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(l10n.noResults, textAlign: TextAlign.center),
-              ),
+            if (entries.isEmpty) const EmptyState.search(),
           ],
         ),
       ],

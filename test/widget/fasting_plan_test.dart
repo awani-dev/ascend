@@ -67,7 +67,7 @@ void main() {
     await openPlan(tester);
     await tap(tester, find.text('Mondays and Thursdays'));
     await tap(tester, find.text('White Days'));
-    expect(find.textContaining('Next fast: Thu, May 7'), findsOneWidget);
+    expect(find.textContaining('Next fast: Today'), findsOneWidget);
     await tap(tester, find.bySemanticsLabel(RegExp('^Tuesday, May 12, 2026')));
     final plan = a.store.value.fasting.plan;
     expect(plan.weekdays, FastingPlan.mondayThursday);

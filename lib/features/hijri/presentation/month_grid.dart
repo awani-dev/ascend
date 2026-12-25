@@ -39,6 +39,7 @@ class MonthGrid extends ConsumerWidget {
       first.month + 1,
       1,
     ).differenceInDays(first);
+    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final leading = (first.weekday - firstWeekday) % 7;
     final hijriStart = ref.watch(hijriOfDayProvider(first));
     final hijriEnd = ref.watch(hijriOfDayProvider(first.addDays(length - 1)));
@@ -84,7 +85,12 @@ class MonthGrid extends ConsumerWidget {
             for (var i = 0; i < 7; i++)
               Expanded(
                 child: Text(
-                  format.weekdayShort((firstWeekday - 1 + i) % 7 + 1),
+                  isLarge
+                      ? format.weekdayNarrow((firstWeekday - 1 + i) % 7 + 1)
+                      : format.weekdayShort((firstWeekday - 1 + i) % 7 + 1),
+                  semanticsLabel: format.weekdayLong(
+                    (firstWeekday - 1 + i) % 7 + 1,
+                  ),
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: theme.textTheme.labelMedium,

@@ -8,6 +8,7 @@ import 'package:ascend/features/zad/domain/milestone.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,11 +44,22 @@ class MilestonesScreen extends ConsumerWidget {
               onRetry: () => ref.invalidate(milestonesProvider),
             ),
           )
+        else if (milestones.requireValue.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: EmptyState(
+              icon: Icons.flag_outlined,
+              text: l10n.noMilestones,
+              action: FilledButton(
+                onPressed: () => unawaited(context.push('/zad/hifz')),
+                child: Text(l10n.memorize),
+              ),
+            ),
+          )
         else
           pageList(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
             children: [
-              if (milestones.requireValue.isEmpty) Text(l10n.noMilestones),
               for (final (milestone, day) in milestones.requireValue)
                 ListTile(
                   contentPadding: EdgeInsets.zero,

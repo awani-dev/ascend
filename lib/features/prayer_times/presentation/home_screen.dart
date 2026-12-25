@@ -5,6 +5,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
@@ -15,6 +16,7 @@ import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:flutter/services.dart';
@@ -88,9 +90,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             style: TextButton.styleFrom(foregroundColor: Sky.foreground),
             onPressed: () => unawaited(context.push('/location')),
             icon: const Icon(Icons.place_outlined),
-            label: Text(
-              place?.nameFor(language) ?? l10n.chooseLocation,
-              overflow: TextOverflow.ellipsis,
+            label: ConstrainedBox(
+              constraints: BoxConstraints(
+                // The name of the prayer stands beside it.
+                maxWidth: isLowWindow(context)
+                    ? MediaQuery.sizeOf(context).width * SkyStage.lowBarSide -
+                          72
+                    : double.infinity,
+              ),
+              child: Text(
+                place?.nameFor(language) ?? l10n.chooseLocation,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
           actions: [
@@ -134,7 +145,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ReadableWidth(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      // The date stands close to the sky, a card does not.
+                      padding: EdgeInsets.fromLTRB(
+                        Space.lg,
+                        hasTimes ? 0 : Space.lg,
+                        Space.lg,
+                        Space.lg,
+                      ),
                       child: Column(
                         children: [
                           const DeliveryWarning(),

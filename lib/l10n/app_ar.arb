@@ -872,5 +872,6 @@
   "done": "تم",
   "showNames": "عرض الأسماء",
   "showStars": "عرض النجوم",
-  "on": "مفعّل"
+  "on": "مفعّل",
+  "athkarCount": "{count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}}"
 }

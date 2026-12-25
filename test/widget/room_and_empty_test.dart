@@ -1,0 +1,120 @@
+import 'package:ascend/app.dart';
+import 'package:ascend/core/page_layout.dart';
+import 'package:ascend/features/location/presentation/location_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../support/fakes.dart';
+
+/// Pages with nothing to show, and pages with little or much room.
+void main() {
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+  }
+
+  Future<void> open(
+    WidgetTester tester,
+    String path, {
+    Size size = const Size(412, 915),
+    double scale = 1,
+    AppSettings settings = const AppSettings(onboarded: true, place: algiers),
+  }) async {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = scale;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      settings: settings,
+    );
+    await tester.pumpWidget(app.wrap(const AscendApp()));
+    await settle(tester);
+    if (settings.onboarded) {
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
+      await settle(tester);
+    }
+  }
+
+  Future<void> stop(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('a page that needs a place leads to where it is chosen', (
+    tester,
+  ) async {
+    for (final path in ['/month', '/qibla']) {
+      await open(tester, path, settings: const AppSettings(onboarded: true));
+      await tester.tap(find.text('Choose location'));
+      await settle(tester);
+      expect(find.byType(LocationScreen), findsOneWidget, reason: path);
+      await stop(tester);
+    }
+  });
+
+  testWidgets('the setup says why it cannot go on', (tester) async {
+    await open(tester, '/', settings: const AppSettings());
+    await tester.tap(find.text('Continue'));
+    await settle(tester);
+    const missing = 'Choose your location to see prayer times.';
+    expect(find.text(missing), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'alg');
+    await settle(tester);
+    await tester.tap(find.text('Algiers'));
+    await settle(tester);
+    expect(find.text(missing), findsNothing);
+    expect(find.text('Algiers time'), findsOneWidget);
+    await stop(tester);
+  });
+
+  testWidgets('a long title goes on in a second line', (tester) async {
+    double height() => tester
+        .getSize(
+          find.descendant(
+            of: find.byType(PageTitleBar),
+            matching: find.text('Make sure alarms ring'),
+          ),
+        )
+        .height;
+    await open(tester, '/reliability');
+    final single = height();
+    await stop(tester);
+    await open(tester, '/reliability', scale: 2);
+    expect(height(), greaterThan(single * 2));
+    expect(tester.takeException(), isNull);
+    await stop(tester);
+  });
+
+  testWidgets('on its side the sky leaves half the height to the rest', (
+    tester,
+  ) async {
+    await open(tester, '/', size: const Size(800, 360));
+    expect(tester.getSize(find.byType(SkyStage)).height, lessThan(180));
+    // Between the place and the buttons.
+    expect(tester.getCenter(find.text('Asr').first).dy, lessThan(56));
+    await stop(tester);
+  });
+
+  testWidgets('in a wide window the buttons stay at the content', (
+    tester,
+  ) async {
+    await open(tester, '/alarms', size: const Size(1280, 800));
+    final button = tester.getRect(find.byType(FloatingActionButton));
+    final title = tester.getRect(
+      find.descendant(
+        of: find.byType(PageTitleBar),
+        matching: find.text('Alarms'),
+      ),
+    );
+    expect(button.left, greaterThan(title.left));
+    expect(button.right, lessThan(title.left + maxPageWidth));
+    await stop(tester);
+  });
+}

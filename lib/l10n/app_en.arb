@@ -971,5 +971,7 @@
   "done": "Done",
   "showNames": "Show names",
   "showStars": "Show stars",
-  "on": "On"
+  "on": "On",
+  "athkarCount": "{count, plural, =1{1 dhikr} other{{count} athkar}}",
+  "@athkarCount": {"placeholders": {"count": {"type": "int"}}}
 }

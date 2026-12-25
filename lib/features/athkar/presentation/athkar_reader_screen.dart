@@ -258,14 +258,15 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     final done = items.where((d) => (progress[d.id] ?? 0) >= d.repeat).length;
     final allDone = items.isNotEmpty && done == items.length;
     // On its side a phone has more room beside the text than below it.
-    final isLow = MediaQuery.sizeOf(context).height < 480;
+    final isLow = isLowWindow(context);
     final barHeight = 7 * ref.progressThickness;
     final isSaved =
         ref.watch(savedAthkarProvider).value?.contains(widget.categoryId) ??
         false;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(category?.title(context) ?? ''),
+      appBar: pageBar(
+        context,
+        title: category?.title(context) ?? '',
         actions: [
           IconButton(
             tooltip: isSaved ? l10n.unsaveAthkar : l10n.saveAthkar,

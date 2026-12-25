@@ -111,52 +111,56 @@ class _ReaderBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return SizedBox(
+    return Container(
       height: readerBarHeight(context),
-      child: AppBar(
-        toolbarHeight: _height - 3,
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: displayFont(theme.textTheme.titleLarge)
-                    ?.copyWith(color: theme.colorScheme.onSurface, height: 1.2),
-              ),
-              Text(
-                subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+      color: theme.appBarTheme.backgroundColor,
+      child: ReadableWidth(
+        child: AppBar(
+          toolbarHeight: _height - 3,
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: displayFont(
+                    theme.textTheme.titleLarge,
+                  )?.copyWith(color: theme.colorScheme.onSurface, height: 1.2),
                 ),
-              ),
-            ],
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        actions: [
-          IconButton(
-            tooltip: l10n.goToPageOrJuz,
-            onPressed: onGoTo,
-            icon: const Icon(Icons.find_in_page_outlined),
-          ),
-          IconButton(
-            tooltip: l10n.textAndPage,
-            onPressed: onSettings,
-            icon: const Icon(Icons.format_size_outlined),
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(3),
-          child: ExcludeSemantics(
-            // The Quran runs from right to left.
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 3,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
+          actions: [
+            IconButton(
+              tooltip: l10n.goToPageOrJuz,
+              onPressed: onGoTo,
+              icon: const Icon(Icons.find_in_page_outlined),
+            ),
+            IconButton(
+              tooltip: l10n.textAndPage,
+              onPressed: onSettings,
+              icon: const Icon(Icons.format_size_outlined),
+            ),
+          ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(3),
+            child: ExcludeSemantics(
+              // The Quran runs from right to left.
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 3,
+                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                ),
               ),
             ),
           ),

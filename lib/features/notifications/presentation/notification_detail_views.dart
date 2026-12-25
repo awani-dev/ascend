@@ -27,7 +27,7 @@ class OtherTimesView extends ConsumerWidget {
         for (final time in ExtraTime.values)
           ReminderRuleTile(
             title: format.extra(time),
-            atTime: l10n.atTimeOf(format.extra(time)),
+            atTime: format.extra(time),
             rule: settings.extraRule(time),
             hasAdhan: false,
             onChanged: (rule) => set(

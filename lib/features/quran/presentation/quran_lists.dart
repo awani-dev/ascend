@@ -348,10 +348,7 @@ class QuranSearchResults extends ConsumerWidget {
     final verses =
         found.value?.take(quranSearchLimit).toList() ?? const <Ayah>[];
     if (names.isEmpty && verses.isEmpty) {
-      return EmptyState(
-        icon: Icons.search_off_outlined,
-        text: context.l10n.noResults,
-      );
+      return const EmptyState.search();
     }
     return ListView.builder(
       padding: _listPadding,

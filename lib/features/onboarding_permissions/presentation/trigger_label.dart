@@ -36,7 +36,7 @@ String triggerLabel(
     final offset = int.tryParse(key.replaceAll(RegExp('[a-z]'), ''));
     if (offset == null) return name;
     return l10n.beforeTime(
-      format.minutes(offset),
+      format.span(offset),
       key.startsWith('suhoor') ? format.prayer(Prayer.fajr) : name,
     );
   }

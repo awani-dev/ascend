@@ -1,22 +1,44 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:ascend/core/back_to_top.dart';
+import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Small pieces shared by every page, so they look like one app.
 
 /// What a page shows when it has nothing to list yet.
 class EmptyState extends StatelessWidget {
-  const new({required this.text, this.icon, this.art, this.action, super.key});
+  const new({
+    required String this.text,
+    this.icon,
+    this.art,
+    this.action,
+    super.key,
+  });
+
+  /// After a search that found nothing. The field above has the way on.
+  const new search({super.key})
+    : icon = Icons.search_off_outlined,
+      art = null,
+      text = null,
+      action = null;
+
+  /// Where a place is needed first, with the way to choose one.
+  const new place({required String this.text, super.key})
+    : icon = Icons.add_location_alt_outlined,
+      art = null,
+      action = const _ChoosePlace();
 
   final IconData? icon;
 
   /// A picture in place of the icon.
   final Widget? art;
-  final String text;
+  final String? text;
 
   /// A button below the text.
   final Widget? action;
@@ -47,7 +69,7 @@ class EmptyState extends StatelessWidget {
                 ),
             const SizedBox(height: 20),
             Text(
-              text,
+              text ?? context.l10n.noResults,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -60,6 +82,16 @@ class EmptyState extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ChoosePlace extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    onPressed: () => unawaited(context.push('/location')),
+    child: Text(context.l10n.chooseLocation),
+  );
 }
 
 /// The name of a part of a page. Screen readers can jump from one to the next.
@@ -91,9 +123,125 @@ class PageTitleBar extends StatelessWidget {
   final List<Widget>? actions;
 
   @override
-  Widget build(BuildContext context) =>
-      // Its top padding is the room for the status bar.
-      SliverAppBar(title: Text(title), actions: actions);
+  Widget build(BuildContext context) => SliverLayoutBuilder(
+    builder: (context, constraints) =>
+        // Its top padding is the room for the status bar.
+        SliverAppBar(
+          title: _WrappingTitle(title),
+          toolbarHeight: _WrappingTitle.heightOf(
+            context,
+            title,
+            actions,
+            constraints.crossAxisExtent,
+          ),
+          actions: actions,
+        ),
+  );
+}
+
+/// The bar of a page that keeps it in place, as wide as the content below.
+PreferredSizeWidget pageBar(
+  BuildContext context, {
+  required String title,
+  List<Widget>? actions,
+  PreferredSizeWidget? bottom,
+  Color? backgroundColor,
+}) => AlignedBar(
+  AppBar(
+    title: _WrappingTitle(title),
+    toolbarHeight: _WrappingTitle.heightOf(
+      context,
+      title,
+      actions,
+      math.min(
+        maxPageWidth,
+        MediaQuery.sizeOf(context).width -
+            MediaQuery.paddingOf(context).horizontal,
+      ),
+    ),
+    actions: actions,
+    bottom: bottom,
+    backgroundColor: backgroundColor,
+  ),
+);
+
+/// Keeps the buttons of [bar] near the content in a wide window.
+class AlignedBar extends StatelessWidget implements PreferredSizeWidget {
+  const new(this.bar, {super.key});
+  final AppBar bar;
+
+  @override
+  Size get preferredSize => bar.preferredSize;
+
+  @override
+  Widget build(BuildContext context) => ReadableWidth(child: bar);
+}
+
+/// Goes on in a second line where the words are long or the text is large,
+/// instead of ending in dots.
+class _WrappingTitle extends StatelessWidget {
+  const new(this.text);
+  final String text;
+
+  static const _maxLines = 3;
+
+  /// How far an [AppBar] lets its title grow.
+  static const _maxScale = 1.34;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    softWrap: true,
+    maxLines: _maxLines,
+    overflow: TextOverflow.ellipsis,
+  );
+
+  /// The height of a bar of this [width], which must be known before it is
+  /// laid out.
+  static double heightOf(
+    BuildContext context,
+    String text,
+    List<Widget>? actions,
+    double width,
+  ) {
+    var room = width - 2 * NavigationToolbar.kMiddleSpacing;
+    if (ModalRoute.of(context)?.impliesAppBarDismissal ?? false) {
+      room -= kToolbarHeight;
+    }
+    for (final action in actions ?? const <Widget>[]) {
+      room -= action is TextButton ? 96 : kMinInteractiveDimension;
+    }
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: Theme.of(context).appBarTheme.titleTextStyle,
+      ),
+      textScaler: MediaQuery.textScalerOf(context)
+          .clamp(maxScaleFactor: _maxScale),
+      textDirection: Directionality.of(context),
+      locale: Localizations.maybeLocaleOf(context),
+      maxLines: _maxLines,
+    )..layout(maxWidth: math.max(room, 0));
+    final lines = painter.computeLineMetrics().length;
+    final height = lines < 2 ? 0.0 : painter.height + 12;
+    painter.dispose();
+    return math.max(kToolbarHeight, height);
+  }
+}
+
+/// A button at the end of the content, not of a wide window.
+class _AtContentEnd extends FloatingActionButtonLocation {
+  const new();
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry geometry) {
+    final at = FloatingActionButtonLocation.endFloat.getOffset(geometry);
+    final side = math.max(0, (geometry.scaffoldSize.width - maxPageWidth) / 2);
+    return switch (geometry.textDirection) {
+      TextDirection.ltr => at.translate(-side.toDouble(), 0),
+      TextDirection.rtl => at.translate(side.toDouble(), 0),
+    };
+  }
 }
 
 /// A page behind the status bar, which leaves while the page scrolls down. Its
@@ -117,6 +265,7 @@ class PageFrame extends StatelessWidget {
     value: Theme.of(context).appBarTheme.systemOverlayStyle!,
     child: Scaffold(
       floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: const _AtContentEnd(),
       body: SafeArea(
         top: false,
         bottom: false,
@@ -136,6 +285,11 @@ class PageFrame extends StatelessWidget {
 /// Widest that text and cards grow. Tablets and landscape get margins instead
 /// of long lines.
 const maxPageWidth = 720.0;
+
+/// Whether the window is as low as a phone on its side. There is more room
+/// beside things than below them.
+bool isLowWindow(BuildContext context) =>
+    MediaQuery.sizeOf(context).height < 480;
 
 /// Keeps [child] in the middle of a wide window.
 class ReadableWidth extends StatelessWidget {

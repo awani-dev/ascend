@@ -42,7 +42,7 @@ class SkyPath {
         width * 0.47,
         240.0,
         // Leaves room for the rest when the phone lies on its side.
-        MediaQuery.sizeOf(context).height * 0.4,
+        MediaQuery.sizeOf(context).height * 0.3,
       ].reduce(math.min) +
       26 -
       (margin - _above) +

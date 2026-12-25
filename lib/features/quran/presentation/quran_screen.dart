@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/quran_lists.dart';
@@ -46,19 +49,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                     child: SearchField(
                       hint: l10n.searchQuran,
-                      action: IconButton(
-                        tooltip: l10n.goToPageOrJuz,
-                        icon: const Icon(Icons.find_in_page_outlined),
-                        onPressed: () async {
-                          final to = await showGoToSheet(
-                            context,
-                            at: reading?.place,
-                          );
-                          if (to != null && context.mounted) {
-                            openAyah(context, to);
-                          }
-                        },
-                      ),
+                      action: _GoTo(at: reading?.place),
                       onChanged: (value) => setState(() => _query = value),
                     ),
                   ),
@@ -140,5 +131,36 @@ class _Tabs extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Opens a page or juz by its number. In words, because no icon says it, while
+/// large text still leaves room for them.
+class _GoTo extends StatelessWidget {
+  const new({required this.at});
+  final AyahRef? at;
+
+  Future<void> _open(BuildContext context) async {
+    final to = await showGoToSheet(context, at: at);
+    if (to != null && context.mounted) openAyah(context, to);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    return isLarge
+        ? IconButton(
+            tooltip: l10n.goToPageOrJuz,
+            onPressed: () => unawaited(_open(context)),
+            icon: const Icon(Icons.find_in_page_outlined),
+          )
+        : Tooltip(
+            message: l10n.goToPageOrJuz,
+            child: TextButton(
+              onPressed: () => unawaited(_open(context)),
+              child: Text(l10n.goTo),
+            ),
+          );
   }
 }

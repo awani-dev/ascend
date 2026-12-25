@@ -31,14 +31,11 @@ class _NextFast extends ConsumerWidget {
   const new();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final next = ref.watch(nextFastProvider);
-    return Text(
-      next == null
-          ? context.l10n.fastNone
-          : context.l10n.fastNext(ref.formatter(context).shortDate(next)),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => Text(
+    ref
+        .formatter(context)
+        .nextFast(ref.watch(nextFastProvider), ref.watch(todayProvider)),
+  );
 }
 
 /// Where a fast is narrated: the book and the number, in Arabic or English

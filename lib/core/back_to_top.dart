@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,31 +21,56 @@ class BackToTopButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return PositionedDirectional(
-      end: 12,
+    return Positioned(
+      left: 0,
+      right: 0,
       bottom: 16 + MediaQuery.paddingOf(context).bottom,
-      child: AnimatedSwitcher(
-        duration: Motion.of(context, Motion.short),
-        switchInCurve: Motion.curve,
-        transitionBuilder: (child, animation) => ScaleTransition(
-          scale: animation,
-          child: FadeTransition(opacity: animation, child: child),
+      child: _AtContentEnd(
+        child: AnimatedSwitcher(
+          duration: Motion.of(context, Motion.short),
+          switchInCurve: Motion.curve,
+          transitionBuilder: (child, animation) => ScaleTransition(
+            scale: animation,
+            child: FadeTransition(opacity: animation, child: child),
+          ),
+          child: !visible
+              ? const SizedBox.shrink()
+              : FloatingActionButton.small(
+                  // Several pages may show one at the same time.
+                  heroTag: null,
+                  tooltip: tooltip,
+                  elevation: 2,
+                  backgroundColor: colors.secondaryContainer,
+                  foregroundColor: colors.onSecondaryContainer,
+                  onPressed: onPressed,
+                  child: const Icon(Icons.arrow_upward_outlined),
+                ),
         ),
-        child: !visible
-            ? const SizedBox.shrink()
-            : FloatingActionButton.small(
-                // Several pages may show one at the same time.
-                heroTag: null,
-                tooltip: tooltip,
-                elevation: 2,
-                backgroundColor: colors.secondaryContainer,
-                foregroundColor: colors.onSecondaryContainer,
-                onPressed: onPressed,
-                child: const Icon(Icons.arrow_upward_outlined),
-              ),
       ),
     );
   }
+}
+
+/// At the end of the content, not of a wide window.
+class _AtContentEnd extends StatelessWidget {
+  const new({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    heightFactor: 1,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: maxPageWidth),
+      child: Align(
+        heightFactor: 1,
+        alignment: AlignmentDirectional.centerEnd,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(end: 12),
+          child: child,
+        ),
+      ),
+    ),
+  );
 }
 
 /// Lays a [BackToTopButton] over the scrolling [child] once it has moved

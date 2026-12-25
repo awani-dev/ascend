@@ -5312,6 +5312,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On'**
   String get on;
+
+  /// No description provided for @athkarCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dhikr} other{{count} athkar}}'**
+  String athkarCount(int count);
 }
 
 class _AppLocalizationsDelegate

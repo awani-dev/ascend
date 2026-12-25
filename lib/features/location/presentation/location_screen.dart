@@ -9,6 +9,7 @@ import 'package:ascend/core/services.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +19,10 @@ final citySearchProvider = FutureProvider.autoDispose
     .family<List<Place>, String>(
       (ref, query) => ref.watch(servicesProvider).cities.search(query),
     );
+
+/// `Algiers time` for `Africa/Algiers`.
+String zoneLabel(AppLocalizations l10n, String zoneId) =>
+    l10n.zoneOf(zoneId.split('/').last.replaceAll('_', ' '));
 
 class LocationScreen extends ConsumerWidget {
   const new({super.key});
@@ -47,10 +52,10 @@ class LocationScreen extends ConsumerWidget {
                   ),
                   title: Text(place.nameFor(settings.display.language.code)),
                   subtitle: Text(
-                    '${place.point.latitude.toStringAsFixed(3)}, '
-                    '${place.point.longitude.toStringAsFixed(3)} · '
-                    '${place.zoneId}',
-                    textDirection: TextDirection.ltr,
+                    '${zoneLabel(l10n, place.zoneId)}\n'
+                    // Latitude first, whichever way the language runs.
+                    '\u2066${place.point.latitude.toStringAsFixed(3)}, '
+                    '${place.point.longitude.toStringAsFixed(3)}\u2069',
                   ),
                 ),
               ),
@@ -163,15 +168,23 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
         ? const AsyncData(<Place>[])
         : ref.watch(citySearchProvider(query));
     final cities = found.value;
+    final hasPlace = ref.watch(settingsProvider.select((s) => s.place != null));
+    final onGps = _locating ? null : () => unawaited(_useGps());
+    const gpsIcon = Icon(Icons.my_location_outlined);
+    final gpsLabel = Text(_locating ? l10n.locating : l10n.useGps);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 8),
-        FilledButton.icon(
-          onPressed: _locating ? null : () => unawaited(_useGps()),
-          icon: const Icon(Icons.my_location_outlined),
-          label: Text(_locating ? l10n.locating : l10n.useGps),
-        ),
+        // The step to take only until there is a place.
+        if (hasPlace)
+          FilledButton.tonalIcon(
+            onPressed: onGps,
+            icon: gpsIcon,
+            label: gpsLabel,
+          )
+        else
+          FilledButton.icon(onPressed: onGps, icon: gpsIcon, label: gpsLabel),
         if (_failure case final failure?)
           Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -210,10 +223,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
               title: Text(city.nameFor(language)),
               subtitle: Text(
                 // Tells apart cities that share a name.
-                [
-                  ?city.countryCode,
-                  l10n.zoneOf(city.zoneId.split('/').last.replaceAll('_', ' ')),
-                ].join(' · '),
+                [?city.countryCode, zoneLabel(l10n, city.zoneId)].join(' · '),
               ),
               onTap: () async {
                 FocusScope.of(context).unfocus();
@@ -223,10 +233,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
               },
             ),
         if (query.length >= 2 && cities != null && cities.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(l10n.noResults, textAlign: TextAlign.center),
-          ),
+          const EmptyState.search(),
         const SizedBox(height: 8),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,

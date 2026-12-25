@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -14,7 +13,6 @@ import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_trust.dart';
 import 'package:ascend/features/prayer_times/presentation/satellite_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _samplesProvider = StreamProvider.autoDispose<CompassSample>(
@@ -159,8 +157,9 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     final isWaiting = state == QiblaState.waiting;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        title: Text(l10n.qibla),
+      appBar: pageBar(
+        context,
+        title: l10n.qibla,
         backgroundColor: Colors.transparent,
       ),
       body: CustomScrollView(
@@ -242,27 +241,8 @@ class _NoPlace extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.qibla)),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            spacing: 24,
-            children: [
-              const IconBadge(Icons.add_location_alt_outlined),
-              Text(
-                l10n.qiblaNeedsPlace,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              FilledButton(
-                onPressed: () => unawaited(context.push('/location')),
-                child: Text(l10n.chooseLocation),
-              ),
-            ],
-          ),
-        ),
-      ),
+      appBar: pageBar(context, title: l10n.qibla),
+      body: EmptyState.place(text: l10n.qiblaNeedsPlace),
     );
   }
 }

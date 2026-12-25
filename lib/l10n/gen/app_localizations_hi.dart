@@ -3109,4 +3109,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get on => 'On';
+
+  @override
+  String athkarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count athkar',
+      one: '1 dhikr',
+    );
+    return '$_temp0';
+  }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
@@ -269,7 +270,7 @@ class _SkyTile extends ConsumerWidget {
                   else if (isNow)
                     Text(context.l10n.timeForThis, style: text.bodyMedium)
                   else
-                    ValuePill(ref.formatter(context).digits(category.count)),
+                    ValuePill(_countOf(ref.formatter(context), category)),
                 ],
               ),
             ),
@@ -279,6 +280,10 @@ class _SkyTile extends ConsumerWidget {
     );
   }
 }
+
+/// `19 athkar`
+String _countOf(Formatter format, AthkarCategory category) =>
+    format.digits(format.l10n.athkarCount(category.count));
 
 class _FeaturedRow extends ConsumerWidget {
   const new({required this.category});
@@ -293,7 +298,7 @@ class _FeaturedRow extends ConsumerWidget {
       _ => const IconBadge.art(DrawnIcon(Glyph.hands)),
     },
     title: Text(category.title(context)),
-    trailing: ValuePill(ref.formatter(context).digits(category.count)),
+    subtitle: Text(_countOf(ref.formatter(context), category)),
     onTap: () => _open(context, category.id),
   );
 }
@@ -344,7 +349,7 @@ class _CategoryTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
     title: Text(category.title(context)),
-    trailing: ValuePill(ref.formatter(context).digits(category.count)),
+    subtitle: Text(_countOf(ref.formatter(context), category)),
     onTap: () => _open(context, category.id),
   );
 }
@@ -368,12 +373,7 @@ class _Results extends ConsumerWidget {
       );
     }
     if (hits.isEmpty) {
-      return SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(context.l10n.noResults, textAlign: TextAlign.center),
-        ),
-      );
+      return const SliverToBoxAdapter(child: EmptyState.search());
     }
     return SliverList.builder(
       itemCount: hits.length,

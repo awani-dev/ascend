@@ -79,10 +79,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
             _Header(span: span, isHijri: _isHijri, onTurn: turn),
             const SizedBox(height: 12),
             if (schedule == null)
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(l10n.locationNeeded, textAlign: TextAlign.center),
-              )
+              EmptyState.place(text: l10n.locationNeeded)
             else
               GestureDetector(
                 onHorizontalDragEnd: (details) {
@@ -129,7 +126,6 @@ class _Header extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final color = theme.colorScheme.onPrimaryContainer;
     final format = ref.formatter(context);
     final starts = ref.watch(hijriOfDayProvider(span.first));
     final ends = ref.watch(hijriOfDayProvider(span.last));
@@ -138,14 +134,12 @@ class _Header extends ConsumerWidget {
         : _range(format.hijriMonthYear(starts), format.hijriMonthYear(ends));
     final gregorian = _range(format.month(span.first), format.month(span.last));
     return Card(
-      color: theme.colorScheme.primaryContainer,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
         child: Row(
           children: [
             IconButton(
               tooltip: l10n.previousMonth,
-              color: color,
               onPressed: () => onTurn(-1),
               icon: const Icon(Icons.chevron_left_outlined),
             ),
@@ -158,14 +152,14 @@ class _Header extends ConsumerWidget {
                     Text(
                       isHijri ? hijri : gregorian,
                       textAlign: TextAlign.center,
-                      style: context
-                          .titleFont(theme.textTheme.headlineSmall)
-                          ?.copyWith(color: color),
+                      style: context.titleFont(theme.textTheme.headlineSmall),
                     ),
                     Text(
                       isHijri ? gregorian : hijri,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(color: color),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -173,7 +167,6 @@ class _Header extends ConsumerWidget {
             ),
             IconButton(
               tooltip: l10n.nextMonth,
-              color: color,
               onPressed: () => onTurn(1),
               icon: const Icon(Icons.chevron_right_outlined),
             ),
