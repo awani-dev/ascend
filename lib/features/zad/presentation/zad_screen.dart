@@ -84,7 +84,8 @@ class ZadScreen extends ConsumerWidget {
             ),
           ),
           pageList(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            // Leaves room for the arrow back to the top.
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
               HintText(l10n.hifzFirmMeaning),
               const SizedBox(height: 24),
