@@ -4,9 +4,8 @@ Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. The texts for memorizing are in
 the app since phase 2, those for Today and the Zad page since phase 3, those for
 the row on home, the pause and the reminder since phase 4, and those for
 challenges, milestones and sharing since phase 5. Any can still be changed. Text
-79, for look-alikes, waits for its exercise. Phase 5 needed three texts that are
-not below and that you have not approved yet: "Length", "It can be started in
-Ramadan." and "Nothing needs review now."
+79, for look-alikes, waits for its exercise. Phase 5 needed three more texts,
+131 to 133, which you approved.
 
 - **Part A** is the check of every source, and what it changes in the plan.
 - **Part B** is every English and Arabic text, numbered, so that you can write
@@ -218,6 +217,9 @@ S1 is not placed next to a number, so that nobody is led to multiply.
 | 84 | Time is over | The days are over, and what you did stays. Carry on? | انتهت الأيام وبقي ما أنجزته. هل تتابع؟ |
 | 85 | Buttons | Carry on · Finish here | متابعة · الاكتفاء بهذا |
 | 86 | Finished | Challenge complete: {name} | اكتمل التحدي: {name} |
+| 131 | Beside the number of days | Length | المدة |
+| 132 | The Ramadan challenge outside Ramadan | It can be started in Ramadan. | يمكن بدؤه في رمضان. |
+| 133 | Firm again, with nothing to review | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
 
 ## 10. Milestones
 
@@ -256,7 +258,7 @@ below it.
 | 104 | Notification, title | {place} is due for review | حان موعد مراجعة {place} |
 | 105 | Notification, title, new | {place} is ready to learn | {place} جاهزة للحفظ |
 | 106 | Notification, line | About {count} minutes | نحو {count} دقائق |
-| 130 | Setting, in quiet hours. Added in phase 4 and **not yet approved** | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
+| 130 | Setting, in quiet hours. Added in phase 4. English approved, **Arabic not yet** | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلا يصل تذكير. |
 
 ## 13. Exercises and reciting to someone
 
