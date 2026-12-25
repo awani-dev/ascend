@@ -193,6 +193,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 - In a wide window the buttons of a bar, the plus and the arrow to the top stay at the content (`pageBar`, `AlignedBar`). The sky alone fills the width.
 - In a window lower than 480px (`isLowWindow`) things stand beside each other, and the sky takes half the height at most.
 - A title that does not fit goes on in a second line.
+- A table that does not fit with large text becomes a list, where each entry names its own values (`MonthDays`).
 - Titles scroll away with the page. The status bar leaves on scrolling down and returns on scrolling up, but stays for screen readers.
 - List rows are at least 56px high.
 

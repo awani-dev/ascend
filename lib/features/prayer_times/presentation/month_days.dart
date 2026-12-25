@@ -12,7 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The days, on a new card where the other calendar begins a month. Each card
-/// names the columns again.
+/// names the columns again. With large text a table would hide half of its
+/// columns, so there each day names its own times, below its date.
 class MonthDays extends ConsumerWidget {
   const new({
     required this.days,
@@ -68,50 +69,58 @@ class MonthDays extends ConsumerWidget {
         ].reduce(math.max) +
         number +
         14;
-    return Column(
-      spacing: 12,
-      children: [
-        for (final part in parts)
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: SizedBox(
-                  width: math.max(
-                    constraints.maxWidth,
-                    date + column * Prayer.values.length + 16,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _CardTitle(
-                        text: isHijri
-                            ? format.month(part.first.date)
-                            : switch (hijri[part.first.date]) {
-                                final day? => format.hijriMonthYear(day),
-                                null => '',
-                              },
-                      ),
-                      _Names(dateWidth: date),
-                      for (final (index, day) in part.indexed)
-                        _DayRow(
-                          day: day,
-                          hijri: hijri[day.date],
-                          isHijri: isHijri,
-                          isStriped: index.isEven,
-                          dateWidth: date,
-                          numberWidth: number,
-                          time: (prayer) => _time(format, day[prayer]),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final needed = date + column * Prayer.values.length + 16;
+        // A table that hides less than a column is moved with a finger.
+        final perLine = needed - width < column
+            ? null
+            : [3, 2, 1].firstWhere(
+                (count) => (column + 8) * count + 16 <= width || count == 1,
+              );
+        return Column(
+          spacing: 12,
+          children: [
+            for (final part in parts)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(
+                    width: perLine != null ? width : math.max(width, needed),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _CardTitle(
+                          text: isHijri
+                              ? format.month(part.first.date)
+                              : switch (hijri[part.first.date]) {
+                                  final day? => format.hijriMonthYear(day),
+                                  null => '',
+                                },
                         ),
-                      const SizedBox(height: 8),
-                    ],
+                        if (perLine == null) _Names(dateWidth: date),
+                        for (final (index, day) in part.indexed)
+                          _DayRow(
+                            day: day,
+                            hijri: hijri[day.date],
+                            isHijri: isHijri,
+                            isStriped: index.isEven,
+                            dateWidth: date,
+                            numberWidth: number,
+                            perLine: perLine,
+                            time: (prayer) => _time(format, day[prayer]),
+                          ),
+                        const SizedBox(height: 8),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 
@@ -186,6 +195,7 @@ class _DayRow extends ConsumerWidget {
     required this.isStriped,
     required this.dateWidth,
     required this.numberWidth,
+    required this.perLine,
     required this.time,
   });
 
@@ -195,6 +205,10 @@ class _DayRow extends ConsumerWidget {
   final bool isStriped;
   final double dateWidth;
   final double numberWidth;
+
+  /// How many times stand side by side below the date. Null for a row of a
+  /// table.
+  final int? perLine;
   final String Function(Prayer) time;
 
   @override
@@ -215,6 +229,53 @@ class _DayRow extends ConsumerWidget {
     final ink = isToday ? colors.onPrimaryContainer : colors.onSurface;
     final soft = isToday ? colors.onPrimaryContainer : colors.onSurfaceVariant;
     final other = hijri?.day;
+    final dateCell = SizedBox(
+      width: dateWidth,
+      child: Row(
+        children: [
+          const SizedBox(width: 4),
+          SizedBox(
+            width: numberWidth,
+            child: Text(
+              format.digits((isHijri ? other : date.day) ?? date.day),
+              textAlign: TextAlign.center,
+              style: text.titleLarge?.copyWith(color: ink, height: 1.1),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  format.weekdayShort(date.weekday),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: text.labelMedium?.copyWith(
+                    color: isFriday && !isToday ? colors.primary : ink,
+                    fontWeight: isFriday ? FontWeight.w700 : null,
+                  ),
+                ),
+                if (other != null)
+                  Text(
+                    format.digits(isHijri ? date.day : other),
+                    style: text.labelMedium?.copyWith(color: soft),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    Widget timeOf(Prayer prayer) => Text(
+      time(prayer),
+      textAlign: TextAlign.center,
+      style: _timeStyle(text)?.copyWith(
+        // Sunrise ends Fajr and is no prayer.
+        color: prayer == Prayer.sunrise ? soft : ink,
+        fontWeight: isToday ? FontWeight.w700 : null,
+      ),
+    );
     return Semantics(
       container: true,
       excludeSemantics: true,
@@ -240,67 +301,16 @@ class _DayRow extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                SizedBox(
-                  width: dateWidth,
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 4),
-                      SizedBox(
-                        width: numberWidth,
-                        child: Text(
-                          format.digits(
-                            (isHijri ? other : date.day) ?? date.day,
-                          ),
-                          textAlign: TextAlign.center,
-                          style: text.titleLarge?.copyWith(
-                            color: ink,
-                            height: 1.1,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              format.weekdayShort(date.weekday),
-                              maxLines: 1,
-                              softWrap: false,
-                              style: text.labelMedium?.copyWith(
-                                color: isFriday && !isToday
-                                    ? colors.primary
-                                    : ink,
-                                fontWeight: isFriday ? FontWeight.w700 : null,
-                              ),
-                            ),
-                            if (other != null)
-                              Text(
-                                format.digits(isHijri ? date.day : other),
-                                style: text.labelMedium?.copyWith(color: soft),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                for (final prayer in Prayer.values)
-                  Expanded(
-                    child: Text(
-                      time(prayer),
-                      textAlign: TextAlign.center,
-                      style: _timeStyle(text)?.copyWith(
-                        // Sunrise ends Fajr and is no prayer.
-                        color: prayer == Prayer.sunrise ? soft : ink,
-                        fontWeight: isToday ? FontWeight.w700 : null,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            if (perLine == null)
+              Row(
+                children: [
+                  dateCell,
+                  for (final prayer in Prayer.values)
+                    Expanded(child: timeOf(prayer)),
+                ],
+              )
+            else
+              dateCell,
             if (named != null)
               Padding(
                 padding: const EdgeInsetsDirectional.only(start: 4, top: 4),
@@ -311,6 +321,47 @@ class _DayRow extends ConsumerWidget {
                   ),
                 ),
               ),
+            if (perLine == 1)
+              for (final prayer in Prayer.values)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, Space.xs, 4, 0),
+                  child: Row(
+                    spacing: Space.sm,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          format.prayer(prayer),
+                          style: text.labelSmall?.copyWith(color: soft),
+                        ),
+                      ),
+                      timeOf(prayer),
+                    ],
+                  ),
+                )
+            else if (perLine case final perLine?)
+              for (var i = 0; i < Prayer.values.length; i += perLine)
+                Padding(
+                  padding: const EdgeInsets.only(top: Space.sm),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final prayer in Prayer.values.skip(i).take(perLine))
+                        Expanded(
+                          child: Column(
+                            children: [
+                              Text(
+                                format.prayer(prayer),
+                                maxLines: 1,
+                                softWrap: false,
+                                style: text.labelSmall?.copyWith(color: soft),
+                              ),
+                              timeOf(prayer),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
           ],
         ),
       ),

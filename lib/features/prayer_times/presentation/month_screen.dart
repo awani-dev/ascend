@@ -64,8 +64,18 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
               child: SegmentedButton<bool>(
                 showSelectedIcon: false,
                 segments: [
-                  ButtonSegment(value: false, label: Text(l10n.gregorian)),
-                  ButtonSegment(value: true, label: Text(l10n.hijri)),
+                  // A long name gets smaller rather than break inside.
+                  for (final (value, name) in [
+                    (false, l10n.gregorian),
+                    (true, l10n.hijri),
+                  ])
+                    ButtonSegment(
+                      value: value,
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(name),
+                      ),
+                    ),
                 ],
                 selected: {_isHijri},
                 onSelectionChanged: (picked) => setState(() {
