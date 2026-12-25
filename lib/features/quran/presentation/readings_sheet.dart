@@ -7,6 +7,7 @@ import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/quran/presentation/surah_menu.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -206,23 +207,10 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
           style: theme.textTheme.titleSmall,
         ),
         const SizedBox(height: 12),
-        DropdownMenu<int>(
-          label: Text(l10n.surah),
-          expandedInsets: EdgeInsets.zero,
-          menuHeight: 320,
-          enableFilter: true,
-          requestFocusOnTap: true,
-          initialSelection: _at.surah,
-          dropdownMenuEntries: [
-            for (final surah in surahs)
-              DropdownMenuEntry(
-                value: surah.number,
-                label: format.digits('${surah.number}. ${surah.name(context)}'),
-              ),
-          ],
-          onSelected: (surah) {
-            if (surah != null) setState(() => _at = (surah: surah, ayah: 1));
-          },
+        SurahMenu(
+          surahs: surahs,
+          value: _at.surah,
+          onChanged: (surah) => setState(() => _at = (surah: surah, ayah: 1)),
         ),
         const SizedBox(height: 8),
         SliderTile(

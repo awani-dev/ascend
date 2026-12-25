@@ -14,6 +14,29 @@ const _height = 64.0;
 double readerBarHeight(BuildContext context) =>
     _height + MediaQuery.paddingOf(context).top;
 
+/// Font, size, layout and page colour, over the page that they change.
+Future<void> showTextAndPage(BuildContext context) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                context.l10n.textAndPage,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const QuranTextSettings(),
+            ],
+          ),
+        ),
+      ),
+    );
+
 /// Lies over the top of the page and slides away while [visible] is false.
 /// Belongs in a [Stack].
 class SlidingReaderBar extends StatelessWidget {
@@ -43,28 +66,6 @@ class SlidingReaderBar extends StatelessWidget {
     if (to != null && context.mounted) onGoTo(to);
   }
 
-  Future<void> _openSettings(BuildContext context) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (context) => SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  context.l10n.textAndPage,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const QuranTextSettings(),
-              ],
-            ),
-          ),
-        ),
-      );
-
   @override
   Widget build(BuildContext context) => Positioned(
     top: 0,
@@ -83,7 +84,7 @@ class SlidingReaderBar extends StatelessWidget {
             subtitle: subtitle,
             progress: progress,
             onGoTo: () => unawaited(_goTo(context)),
-            onSettings: () => unawaited(_openSettings(context)),
+            onSettings: () => unawaited(showTextAndPage(context)),
           ),
         ),
       ),
