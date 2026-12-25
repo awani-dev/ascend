@@ -5,6 +5,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
@@ -313,7 +314,7 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
               builder: (_, value, _) => LinearProgressIndicator(
                 value: value,
                 minHeight: 6,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: Corners.bar,
                 backgroundColor: theme.colorScheme.surfaceContainerHighest,
               ),
             ),

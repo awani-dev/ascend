@@ -1,6 +1,7 @@
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/domain/today_steps.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
@@ -68,7 +69,7 @@ class _Part extends ConsumerWidget {
       builder: (context, value, _) => LinearProgressIndicator(
         value: value,
         minHeight: 6 * ref.progressThickness,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: Corners.bar,
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       ),
     ),

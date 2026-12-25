@@ -1,6 +1,7 @@
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -72,7 +73,7 @@ class _CountButtonState extends State<CountButton>
             : isDone
             ? colors.primary
             : colors.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: Corners.inner,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           key: const ValueKey('tasbeeh-tap'),
@@ -161,7 +162,7 @@ class CountBar extends ConsumerWidget {
           for (final fraction in phraseFractions)
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(height / 2),
+                borderRadius: Corners.bar,
                 child: Container(
                   height: height,
                   color: colors.surfaceContainerHighest,
@@ -176,7 +177,7 @@ class CountBar extends ConsumerWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: colors.primary,
-                          borderRadius: BorderRadius.circular(height / 2),
+                          borderRadius: Corners.bar,
                         ),
                       ),
                     ),

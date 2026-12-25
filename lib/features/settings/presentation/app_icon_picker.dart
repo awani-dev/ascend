@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/presentation/app_symbol.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -120,7 +121,7 @@ class _ShapeChoice extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       selected: isChosen,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: Corners.field,
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 72),

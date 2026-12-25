@@ -367,9 +367,7 @@ class _MarkName extends StatelessWidget {
     );
     final side = isOnHorizon ? aside - 4 : 0;
     return AnimatedPositioned(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 200),
+      duration: Motion.of(context, Motion.short),
       left: isLeft ? at.dx + side : null,
       right: isLeft ? null : path.size.width - at.dx + side,
       top: isOnHorizon ? null : at.dy + 8 + aside,

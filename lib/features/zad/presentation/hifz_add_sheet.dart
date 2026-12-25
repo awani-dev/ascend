@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/format.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -173,7 +175,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.addVerses, style: theme.textTheme.titleLarge),
+        SectionHeading(l10n.addVerses),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
@@ -268,7 +270,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
         ),
         const SizedBox(height: 12),
         FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+          style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
           onPressed: added.isEmpty || _isSaving
               ? null
               : () => unawaited(_add(added, place)),

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,7 +46,7 @@ class AyahReaderFooter extends ConsumerWidget {
                   child: LinearProgressIndicator(
                     value: value,
                     minHeight: 6 * ref.progressThickness,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: Corners.bar,
                     backgroundColor: colors.surfaceContainerHighest,
                   ),
                 ),

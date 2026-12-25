@@ -4,6 +4,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -174,7 +175,7 @@ class _StepBar extends StatelessWidget {
                   color: i <= current
                       ? colors.primary
                       : colors.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: Corners.bar,
                 ),
               ),
             ),

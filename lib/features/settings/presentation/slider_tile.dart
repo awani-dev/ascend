@@ -95,6 +95,11 @@ class SliderTile extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  ResetButton(
+                    label: label,
+                    isDefault: value == defaultValue,
+                    onReset: () => onChanged(defaultValue),
+                  ),
                   Flexible(
                     // The slider reads the value out.
                     child: ExcludeSemantics(
@@ -105,11 +110,6 @@ class SliderTile extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-                  ResetButton(
-                    label: label,
-                    isDefault: value == defaultValue,
-                    onReset: () => onChanged(defaultValue),
                   ),
                 ],
               ),

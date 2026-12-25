@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
@@ -149,9 +150,7 @@ class HifzSessionEnd extends ConsumerWidget {
             ),
             const SizedBox(height: 28),
             FilledButton(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-              ),
+              style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
               onPressed: onClose,
               child: Text(l10n.close),
             ),

@@ -2,6 +2,7 @@ import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
@@ -116,16 +117,16 @@ class _Tabs extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: Corners.track,
       ),
       child: TabBar(
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
           color: colors.secondaryContainer,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: Corners.card,
         ),
-        splashBorderRadius: BorderRadius.circular(24),
+        splashBorderRadius: Corners.card,
         labelColor: colors.onSecondaryContainer,
         unselectedLabelColor: colors.onSurfaceVariant,
         labelPadding: const EdgeInsets.symmetric(horizontal: 8),

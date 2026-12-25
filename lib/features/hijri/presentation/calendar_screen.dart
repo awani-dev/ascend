@@ -5,6 +5,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
@@ -243,7 +244,7 @@ class _DayCell extends ConsumerWidget {
           animationDuration: Motion.of(context, Motion.short),
           color: isToday ? colors.primary : colors.primary.withValues(alpha: 0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: Corners.badge,
             side: isSelected
                 ? BorderSide(color: colors.primary, width: 2)
                 : BorderSide.none,
@@ -293,7 +294,7 @@ class _DayCell extends ConsumerWidget {
                     width: event == IslamicEvent.whiteDay ? 5 : 16,
                     margin: const EdgeInsets.only(top: 2),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(3),
+                      borderRadius: Corners.bar,
                       color: event == null
                           ? null
                           : (isToday ? foreground : colors.tertiary),
@@ -391,12 +392,9 @@ class _UpcomingEvents extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
+        SectionHeading(
+          l10n.nextHolidays,
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            l10n.nextHolidays,
-            style: context.titleFont(theme.textTheme.titleLarge),
-          ),
         ),
         const SizedBox(height: 8),
         SingleChildScrollView(
@@ -428,9 +426,10 @@ class _UpcomingEvents extends ConsumerWidget {
                                 const SizedBox(height: 4),
                                 Text(
                                   format.event(item.event),
-                                  style: const TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w600,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: index == 0
+                                        ? colors.onPrimaryContainer
+                                        : colors.onSurface,
                                   ),
                                 ),
                                 const SizedBox(height: 4),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,6 +61,7 @@ class SettingsColumn extends StatelessWidget {
   }
 }
 
+/// The name of a card of settings, smaller than a [SectionHeading].
 class SettingsHeading extends StatelessWidget {
   const new(this.text, {super.key});
   final String text;
@@ -67,11 +69,15 @@ class SettingsHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        color: Theme.of(context).colorScheme.primary,
-        fontWeight: FontWeight.w600,
+    child: Semantics(
+      container: true,
+      header: true,
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
   );

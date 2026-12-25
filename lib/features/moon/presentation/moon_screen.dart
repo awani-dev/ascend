@@ -5,6 +5,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -57,7 +58,7 @@ class MoonDate extends ConsumerWidget {
           '${format.moonPhase(moon.phase)}, '
           '${format.percent(moon.light.lit)}',
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: Corners.field,
         onTap: () => unawaited(context.push('/moon')),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
@@ -339,7 +340,7 @@ class _Night extends StatelessWidget {
         child: Material(
           type: MaterialType.transparency,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: Corners.badge,
             side: isSelected
                 ? BorderSide(color: colors.primary, width: 2)
                 : BorderSide.none,
@@ -390,12 +391,9 @@ class _NextPhases extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
+            SectionHeading(
+              l10n.nextPhases,
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                l10n.nextPhases,
-                style: context.titleFont(theme.textTheme.titleLarge),
-              ),
             ),
             for (final (:phase, :at) in moments)
               ListTile(

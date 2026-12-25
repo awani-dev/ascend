@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An icon on a soft tonal square, used at the start of rows.
@@ -23,7 +24,7 @@ class IconBadge extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         color: highlighted ? colors.primary : colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: Corners.badge,
       ),
       child: IconTheme.merge(
         data: IconThemeData(
@@ -167,7 +168,7 @@ class ValuePill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: Corners.badge,
       ),
       child: Text(
         text,

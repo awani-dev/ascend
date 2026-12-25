@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -43,10 +44,9 @@ class HomeWidgetPreview extends ConsumerWidget {
             colors: [Color(0xFF6D8FB3), Color(0xFFC99A7C)],
           ),
         ),
-        child: AnimatedSize(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 200),
+        child: EaseSize(
+          alignment: Alignment.center,
+          duration: Motion.short,
           child: Container(
             width: kind == HomeWidget.next ? 172 : double.infinity,
             constraints: const BoxConstraints(minHeight: 150),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -234,7 +235,7 @@ class _DayRow extends ConsumerWidget {
               : isStriped
               ? colors.surfaceContainerHigh
               : null,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: Corners.badge,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

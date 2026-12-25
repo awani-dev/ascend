@@ -7,6 +7,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
@@ -78,23 +79,28 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
         title: Tooltip(
           message: l10n.chooseDhikr,
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: Corners.field,
             onTap: () => unawaited(_choose(counts)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      tasbeehName(context, item),
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 22),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: Space.xs,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        tasbeehName(context, item),
+                        overflow: TextOverflow.ellipsis,
+                        style: context.titleFont(
+                          Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  const Icon(Icons.expand_more_outlined),
-                ],
+                    const Icon(Icons.expand_more_outlined),
+                  ],
+                ),
               ),
             ),
           ),
@@ -175,7 +181,7 @@ class _Dots extends StatelessWidget {
                 height: 6,
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: Corners.bar,
                   color: i == index ? colors.primary : colors.outlineVariant,
                 ),
               ),
@@ -207,8 +213,8 @@ class _DhikrList extends ConsumerWidget {
               ListTile(
                 selected: i == index,
                 selectedTileColor: colors.surfaceContainerHighest,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: Corners.inner,
                 ),
                 leading: switch (counts.roundOf(item)) {
                   final round? => StarBadge(

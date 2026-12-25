@@ -1,6 +1,7 @@
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
@@ -62,7 +63,7 @@ class QuranTextSettings extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
             decoration: BoxDecoration(
               color: page.colorScheme.surface,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: Corners.inner,
               border: Border.all(color: theme.colorScheme.outlineVariant),
             ),
             child: Text(

@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -136,7 +137,7 @@ class ContinueCard extends ConsumerWidget {
                           child: LinearProgressIndicator(
                             value: part,
                             minHeight: 6 * ref.progressThickness,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: Corners.bar,
                             color: color,
                             backgroundColor: color.withValues(alpha: 0.22),
                           ),

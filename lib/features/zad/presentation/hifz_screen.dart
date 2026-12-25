@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -81,7 +82,7 @@ class HifzScreen extends ConsumerWidget {
                     const SizedBox(height: 12),
                     FilledButton.tonalIcon(
                       style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                        minimumSize: ButtonSize.other,
                       ),
                       onPressed: () => unawaited(showAddVerses(context)),
                       icon: const Icon(Icons.add_outlined),
@@ -122,7 +123,7 @@ class _Welcome extends StatelessWidget {
         HintText(l10n.memorizeTeacher),
         const SizedBox(height: 24),
         FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+          style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
           onPressed: () => unawaited(showAddVerses(context)),
           child: Text(l10n.memorizeChoose),
         ),
@@ -197,9 +198,7 @@ class _Today extends ConsumerWidget {
                   Text(format.aboutMinutes(today.time), style: quiet),
                   const SizedBox(height: 8),
                   FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
+                    style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
                     onPressed: () => unawaited(context.push('/zad/session')),
                     child: Text(l10n.start),
                   ),
@@ -226,7 +225,7 @@ class _SurahRow extends ConsumerWidget {
     final memory = hifz.memoryOf(surah, ladder, ref.watch(zadDayProvider));
     return ListTile(
       contentPadding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 4),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: const RoundedRectangleBorder(borderRadius: Corners.inner),
       leading: StarBadge(
         format.digits(number),
         filled: memory == SurahMemory.firm,

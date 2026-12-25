@@ -1,3 +1,4 @@
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -47,7 +48,7 @@ class _GoToSheetState extends ConsumerState<_GoToSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.goTo, style: theme.textTheme.titleLarge),
+            SectionHeading(l10n.goTo),
             const SizedBox(height: 8),
             SliderTile(
               label: l10n.page,

@@ -6,6 +6,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
@@ -182,12 +183,9 @@ class _Suggestions extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
+          SectionHeading(
+            l10n.suggestions,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text(
-              l10n.suggestions,
-              style: context.titleFont(Theme.of(context).textTheme.titleLarge),
-            ),
           ),
           for (final alarm in suggestions)
             ListTile(
@@ -225,7 +223,7 @@ class _AlarmTile extends ConsumerWidget {
         ? theme.colorScheme.onSurfaceVariant
         : Sky.foreground;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: Corners.card,
       child: Dismissible(
         key: ValueKey(alarm.id.value),
         background: const _DeleteBackground(AlignmentDirectional.centerStart),

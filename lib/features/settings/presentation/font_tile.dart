@@ -1,5 +1,7 @@
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,10 +34,16 @@ class FontTile<T extends AppFont> extends StatelessWidget {
     contentPadding: EdgeInsets.zero,
     title: Text(label),
     subtitle: Text(value.label ?? context.l10n.phoneFont),
-    trailing: ResetButton(
-      label: label,
-      isDefault: value == fonts.first,
-      onReset: () => onChanged(fonts.first),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ResetButton(
+          label: label,
+          isDefault: value == fonts.first,
+          onReset: () => onChanged(fonts.first),
+        ),
+        choiceIcon,
+      ],
     ),
     onTap: () async {
       final picked = await showModalBottomSheet<T>(
@@ -84,9 +92,9 @@ class _FontSheet<T extends AppFont> extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            SectionHeading(
+              label,
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text(label, style: theme.textTheme.titleLarge),
             ),
             if (hint case final hint?)
               Padding(
@@ -150,7 +158,7 @@ class _FontOption extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: selected ? colors.primaryContainer : colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: Corners.inner,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

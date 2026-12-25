@@ -1,3 +1,4 @@
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart' show QuranPage;
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
@@ -117,6 +118,10 @@ abstract final class AscendTheme {
     outlineVariant: const Color(0xFF363D3A),
   );
 
+  static const _button = ButtonStyle(
+    minimumSize: WidgetStatePropertyAll(Size.square(48)),
+  );
+
   static ThemeData _build(
     ColorScheme scheme,
     AppearanceSettings settings, [
@@ -150,7 +155,7 @@ abstract final class AscendTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         color: scheme.surfaceContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: const RoundedRectangleBorder(borderRadius: Corners.card),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
@@ -164,14 +169,18 @@ abstract final class AscendTheme {
         elevation: const WidgetStatePropertyAll(0),
         backgroundColor: WidgetStatePropertyAll(scheme.surfaceContainerHigh),
       ),
-      inputDecorationTheme: InputDecorationThemeData(
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      inputDecorationTheme: const InputDecorationThemeData(
+        border: OutlineInputBorder(borderRadius: Corners.field),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant),
       listTileTheme: const ListTileThemeData(minTileHeight: 56),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
       ),
+      // As high as they are to the touch.
+      filledButtonTheme: const FilledButtonThemeData(style: _button),
+      outlinedButtonTheme: const OutlinedButtonThemeData(style: _button),
+      textButtonTheme: const TextButtonThemeData(style: _button),
     );
   }
 }

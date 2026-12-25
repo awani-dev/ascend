@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -53,7 +55,7 @@ class _ReadingList extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.readings, style: theme.textTheme.titleLarge),
+        SectionHeading(l10n.readings),
         const SizedBox(height: 4),
         Text(
           l10n.readingsHint,
@@ -67,9 +69,7 @@ class _ReadingList extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 6, 4, 6),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
+              shape: const RoundedRectangleBorder(borderRadius: Corners.inner),
               tileColor: colors.surfaceContainerHigh,
               selected: reading.id == readings.current.id,
               selectedTileColor: colors.secondaryContainer,
@@ -89,7 +89,7 @@ class _ReadingList extends ConsumerWidget {
                     child: LinearProgressIndicator(
                       value: (counts[reading.id] ?? 0) / order.total,
                       minHeight: 4 * ref.progressThickness,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: Corners.bar,
                       backgroundColor: colors.outlineVariant,
                     ),
                   ),
@@ -187,10 +187,7 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          edits == null ? l10n.newReading : l10n.editReading,
-          style: theme.textTheme.titleLarge,
-        ),
+        SectionHeading(edits == null ? l10n.newReading : l10n.editReading),
         const SizedBox(height: 16),
         TextField(
           controller: _name,

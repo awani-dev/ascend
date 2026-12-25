@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_card.dart';
@@ -45,7 +46,7 @@ class _Row extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: ListTile(
         contentPadding: const EdgeInsetsDirectional.fromSTEB(10, 4, 14, 4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: const RoundedRectangleBorder(borderRadius: Corners.inner),
         tileColor: isCurrent ? colors.surfaceContainerHigh : null,
         leading: leading,
         title: Text(
@@ -62,7 +63,7 @@ class _Row extends ConsumerWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 4 * ref.progressThickness,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: Corners.bar,
                   backgroundColor: colors.surfaceContainerHighest,
                   semanticsLabel: context.l10n.progress,
                 ),

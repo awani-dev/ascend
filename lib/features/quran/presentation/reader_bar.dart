@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -26,10 +27,7 @@ Future<void> showTextAndPage(BuildContext context) =>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                context.l10n.textAndPage,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              SectionHeading(context.l10n.textAndPage),
               const QuranTextSettings(),
             ],
           ),
@@ -77,8 +75,8 @@ class SlidingReaderBar extends StatelessWidget {
         ignoring: !visible,
         child: AnimatedSlide(
           offset: Offset(0, visible ? 0 : -1.1),
-          duration: Motion.of(context, const Duration(milliseconds: 220)),
-          curve: Curves.easeOutCubic,
+          duration: Motion.of(context, Motion.short),
+          curve: Motion.curve,
           child: _ReaderBar(
             title: title,
             subtitle: subtitle,

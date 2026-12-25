@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -104,7 +105,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
           ref.watch(settingsProvider.select((s) => s.zad)).ladder,
           ref.watch(zadDayProvider),
         ).isEmpty;
-    final wide = FilledButton.styleFrom(minimumSize: const Size.fromHeight(56));
+    final wide = FilledButton.styleFrom(minimumSize: ButtonSize.main);
     return ScrollPage(
       title: l10n.challengeName(challenge),
       slivers: [
@@ -132,9 +133,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
               ),
               const SizedBox(height: 12),
               OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+                style: OutlinedButton.styleFrom(minimumSize: ButtonSize.main),
                 onPressed: () =>
                     unawaited(ref.read(challengeProvider.notifier).stop()),
                 child: Text(l10n.stopChallenge),

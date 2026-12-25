@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/status_bar.dart';
+import 'package:ascend/core/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,6 +60,27 @@ class EmptyState extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The name of a part of a page. Screen readers can jump from one to the next.
+class SectionHeading extends StatelessWidget {
+  const new(this.text, {this.padding = EdgeInsets.zero, super.key});
+
+  final String text;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: padding,
+    child: Semantics(
+      container: true,
+      header: true,
+      child: Text(
+        text,
+        style: context.titleFont(Theme.of(context).textTheme.titleLarge),
+      ),
+    ),
+  );
 }
 
 /// The title of a page. It scrolls away with the page instead of staying.

@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,6 +70,14 @@ class StepperTile extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // At the start, so that the last button meets the edge while
+                // there is nothing to reset.
+                if (defaultValue case final normal?)
+                  ResetButton(
+                    label: label,
+                    isDefault: value == normal,
+                    onReset: () => onChanged(normal),
+                  ),
                 IconButton(
                   tooltip: context.l10n.decrease(label),
                   onPressed: value <= min ? null : () => _move(-1),
@@ -85,12 +94,6 @@ class StepperTile extends StatelessWidget {
                   onPressed: value >= max ? null : () => _move(1),
                   icon: const Icon(Icons.add_outlined),
                 ),
-                if (defaultValue case final normal?)
-                  ResetButton(
-                    label: label,
-                    isDefault: value == normal,
-                    onReset: () => onChanged(normal),
-                  ),
               ],
             ),
           ],
@@ -125,6 +128,7 @@ class ChoiceTile<T extends Object> extends StatelessWidget {
     contentPadding: EdgeInsets.zero,
     title: Text(label),
     subtitle: ChoiceSubtitle(options[value] ?? '', hint: hint),
+    trailing: choiceIcon,
     onTap: () async {
       final picked = await showChoices(
         context,
@@ -206,12 +210,9 @@ class _ChoicesState<T extends Object> extends State<_Choices<T>> {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Padding(
+      SectionHeading(
+        widget.title,
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-        child: Text(
-          widget.title,
-          style: context.titleFont(Theme.of(context).textTheme.titleLarge),
-        ),
       ),
       Flexible(
         child: SingleChildScrollView(
@@ -257,7 +258,11 @@ class TimeTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: EdgeInsets.zero,
     title: Text(label),
-    trailing: Text(ref.formatter(context).minuteOfDay(value)),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: Space.sm,
+      children: [Text(ref.formatter(context).minuteOfDay(value)), choiceIcon],
+    ),
     onTap: () async {
       final picked = await showTimePicker(
         context: context,

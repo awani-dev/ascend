@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/challenge_texts.dart';
@@ -75,7 +76,7 @@ class ChallengeCard extends ConsumerWidget {
                       ? 0
                       : progress.done / progress.total,
                   minHeight: 8,
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: Corners.bar,
                 ),
                 Text(
                   format.digits(

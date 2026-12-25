@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
@@ -122,7 +123,7 @@ class _Day extends ConsumerWidget {
                 )
               : colors.primaryContainer.withValues(alpha: 0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: Corners.badge,
             side: isToday
                 ? BorderSide(color: colors.primary, width: 2)
                 : BorderSide.none,

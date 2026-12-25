@@ -5,6 +5,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
@@ -12,10 +13,6 @@ import 'package:ascend/features/prayer_times/presentation/time_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// How long the whole day takes to open or close. The user found [Motion.long]
-/// too fast here.
-const _toggleTime = Duration(milliseconds: 900);
 
 /// The next two times. Opened, every time of one day with its bell, the way to
 /// other days, and the times when prayer is forbidden. It follows the next
@@ -53,7 +50,7 @@ class _DayTimesState extends ConsumerState<DayTimes> {
   @override
   Widget build(BuildContext context) => FadeSwitcher(
     alignment: Alignment.topCenter,
-    duration: _toggleTime,
+    duration: Motion.slow,
     child: _isOpen
         ? KeyedSubtree(key: const ValueKey(true), child: _wholeDay(context))
         : Card(
@@ -204,7 +201,7 @@ class _Toggle extends StatelessWidget {
     return Semantics(
       button: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: Corners.inner,
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
@@ -221,7 +218,7 @@ class _Toggle extends StatelessWidget {
                 ),
                 TweenAnimationBuilder<double>(
                   tween: Tween(begin: turns ? 0.5 : 0, end: 0),
-                  duration: Motion.of(context, _toggleTime),
+                  duration: Motion.of(context, Motion.slow),
                   curve: Motion.curve,
                   builder: (_, turned, child) => Transform.rotate(
                     angle: turned * 2 * math.pi,
@@ -277,7 +274,7 @@ class _DayHeader extends ConsumerWidget {
           ),
           Expanded(
             child: InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: Corners.badge,
               onTap: onReturn,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),

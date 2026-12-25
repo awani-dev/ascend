@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
@@ -147,7 +148,7 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
                 color: _isMarked(ayah.ref.ayah)
                     ? colors.primaryContainer
                     : colors.surface,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: Corners.field,
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => unawaited(_showActions(ayah)),
@@ -298,13 +299,13 @@ class _SurahHeading extends ConsumerWidget {
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: Corners.card,
         border: Border.all(color: colors.primary, width: 1.4),
       ),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: Corners.inner,
           border: Border.all(color: colors.outlineVariant),
         ),
         child: Row(

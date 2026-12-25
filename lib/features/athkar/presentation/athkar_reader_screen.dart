@@ -9,6 +9,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
@@ -221,7 +222,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
               builder: (_, value, _) => LinearProgressIndicator(
                 value: value,
                 minHeight: barHeight,
-                borderRadius: BorderRadius.circular(barHeight / 2),
+                borderRadius: Corners.bar,
                 semanticsLabel: l10n.progress,
               ),
             ),

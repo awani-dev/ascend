@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/presentation/narration.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -64,13 +65,11 @@ class _PauseSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final style = FilledButton.styleFrom(
-      minimumSize: const Size.fromHeight(48),
-    );
+    final style = FilledButton.styleFrom(minimumSize: ButtonSize.other);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.pause, style: context.titleFont(theme.textTheme.titleLarge)),
+        SectionHeading(l10n.pause),
         const SizedBox(height: 4),
         Text(l10n.pauseHint, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 20),

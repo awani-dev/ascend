@@ -3,7 +3,9 @@ import 'dart:math';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/confirm.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -102,7 +104,7 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
             format.digits(surah.number),
             filled: memory == SurahMemory.firm,
           ),
-          title: Text(surah.name(context), style: theme.textTheme.titleLarge),
+          title: SectionHeading(surah.name(context)),
           subtitle: Text(
             [
               memory.nameIn(context),
@@ -145,7 +147,7 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
         TextButton(
           style: TextButton.styleFrom(
             foregroundColor: theme.colorScheme.error,
-            minimumSize: const Size.fromHeight(48),
+            minimumSize: ButtonSize.other,
           ),
           onPressed: chosen.isEmpty
               ? null

@@ -1,11 +1,10 @@
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-const _tall = Size.fromHeight(56);
 
 /// What to do now, over the buttons for it.
 class _Panel extends StatelessWidget {
@@ -68,7 +67,7 @@ class LearnControls extends StatelessWidget {
       hint: hint,
       children: [
         FilledButton(
-          style: FilledButton.styleFrom(minimumSize: _tall),
+          style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
           onPressed: isCovered ? onShow : onNext,
           child: Text(isCovered ? l10n.showVerse : l10n.nextStep),
         ),
@@ -77,7 +76,7 @@ class LearnControls extends StatelessWidget {
           const SizedBox(height: 48)
         else
           TextButton(
-            style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            style: TextButton.styleFrom(minimumSize: ButtonSize.other),
             onPressed: isCovered ? onNext : onAgain,
             child: Text(isCovered ? l10n.skip : l10n.again),
           ),
@@ -118,15 +117,13 @@ class ReviewControls extends StatelessWidget {
         hint: l10n.sayThenUncover,
         children: [
           FilledButton(
-            style: FilledButton.styleFrom(minimumSize: _tall),
+            style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
             onPressed: onShow,
             child: Text(l10n.showVerse),
           ),
           if (onNextWord case final onNextWord?)
             FilledButton.tonal(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
+              style: FilledButton.styleFrom(minimumSize: ButtonSize.other),
               onPressed: onNextWord,
               child: Text(l10n.showNextWord),
             ),
@@ -192,7 +189,7 @@ class _Answer extends ConsumerWidget {
     final style = FilledButton.styleFrom(
       minimumSize: const Size(48, 72),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: const RoundedRectangleBorder(borderRadius: Corners.inner),
     );
     final child = Column(
       mainAxisSize: MainAxisSize.min,

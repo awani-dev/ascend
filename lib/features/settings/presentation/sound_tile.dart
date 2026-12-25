@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/platform/user_files.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +24,7 @@ class SoundTile extends ConsumerWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(context.l10n.sound),
       subtitle: Text(soundName(context, custom, soundId)),
+      trailing: choiceIcon,
       onTap: () async {
         final device = ref.read(servicesProvider).device;
         final picked = await showDialog<String>(

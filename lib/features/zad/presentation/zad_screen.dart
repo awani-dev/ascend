@@ -79,7 +79,7 @@ class ZadScreen extends ConsumerWidget {
                 const PausedCard(),
               ],
               const SizedBox(height: 20),
-              _Heading(format.digits(l10n.yourSurahs)),
+              SectionHeading(format.digits(l10n.yourSurahs)),
               const SizedBox(height: 12),
               const StarLegend(),
             ],
@@ -148,18 +148,6 @@ class ZadScreen extends ConsumerWidget {
   }
 }
 
-class _Heading extends StatelessWidget {
-  const new(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-  );
-}
-
 class _Number extends StatelessWidget {
   const new({required this.number, required this.label});
 
@@ -214,7 +202,7 @@ class _Weeks extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(format.digits(l10n.lastFiveWeeks)),
+        SectionHeading(format.digits(l10n.lastFiveWeeks)),
         const SizedBox(height: 4),
         const DaysInARow(),
         const SizedBox(height: 12),

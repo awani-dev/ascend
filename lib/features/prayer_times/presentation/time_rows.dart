@@ -2,6 +2,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
@@ -149,7 +150,7 @@ class _TimeRow extends ConsumerWidget {
         padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
         decoration: BoxDecoration(
           color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: Corners.inner,
         ),
         child: Row(
           children: [

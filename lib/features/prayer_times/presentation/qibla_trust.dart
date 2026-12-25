@@ -1,5 +1,6 @@
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/presentation/satellite_row.dart';
@@ -204,7 +205,7 @@ class SignalBars extends StatelessWidget {
               width: 4,
               height: 4.0 + 5 * i,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: Corners.bar,
                 color: i <= count ? color : empty.withValues(alpha: 0.25),
               ),
             ),

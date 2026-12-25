@@ -172,7 +172,8 @@ Sizes follow Material's type scale and grow with the system's text size.
 ### Hierarchy
 - **Display** (400, 57px, 1.12): the countdown on the sky. It says what it counts to, and shows minutes without seconds in the last hour (5 min), so it never looks like a time of day. It grows to 1.3 times with large text, and the sky grows with it.
 - **Page title** (Amiri 700, 28px, 1.35): the title of every page.
-- **Title large** (400, 22px, 1.27): sections and important values.
+- **Section heading** (Amiri 700, 22px, 1.35): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
+- **Title large** (400, 22px, 1.27): important values.
 - **Title medium** (500, 16px, 1.5): names in rows, cards and the main button.
 - **Body large** (400, 16px, 1.5): reading text and empty pages.
 - **Body medium** (400, 14px, 1.43): details and help lines.
@@ -185,6 +186,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 
 ## Layout
 
+- The steps are named in `Space` in `lib/core/tokens.dart`.
 - Cards sit 16px from the edges. Gaps are mostly 4, 8, 12, 16 and 24px, and padding inside cards is mostly 16 or 20px.
 - Content is at most 720px wide and centred (`ReadableWidth`, `ScrollPage`).
 - Below 600px wide, five destinations are in a bottom bar, with Prayers in the middle. From 600px they move to a rail at the side.
@@ -199,7 +201,8 @@ There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from
 
 - **Cards** 24px, **items inside or between cards** mostly 20px, **text fields** 16px, **badges and pills** 12px, **progress bars** 8px or less.
 - **The eight-pointed star** (`starPath`) carries surah numbers and progress. It fills when something is finished.
-- 14px (day cells) and 18px (the current prayer row, segments) are also in use. Prefer the steps above for new work.
+- Days of a calendar have the corners of a badge. A track around a card-shaped switch has 28px, 4 more than the card in it.
+- They are named in `Corners` in `lib/core/tokens.dart`. A number of its own is only for previews of things outside the app and for drawn pictures.
 
 ## Components
 
@@ -207,7 +210,10 @@ There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from
 Wide, calm and unmistakable. A primary card, at least 64px high, with an icon, a title, a detail line and an arrow. One on a page. It has a quieter form on the card colour.
 
 ### Buttons
-Material's own: `FilledButton` for the main choice, `FilledButton.tonal` for a softer one, `TextButton` for the rest. Shapes and states are Material's defaults.
+Material's own: `FilledButton` for the main choice, `FilledButton.tonal` for a softer one, `TextButton` for the rest. Shapes and states are Material's defaults. All are at least 48px high. Buttons that fill the width are 56px for the main action and 48px beside it (`ButtonSize`).
+
+### Rows that open a choice
+Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A row that opens another page has a chevron. A row with neither cannot be tapped.
 
 ### Cards
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
@@ -233,7 +239,7 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It glows black while voluntary prayer is forbidden, always together with words that say so. Clouds are decoration, not weather.
 
 ### Motion
-From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. The whole day on home opens in 900ms, at the user's wish. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
+From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. The whole day on home opens in 900ms (`Motion.slow`), at the user's wish. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
 
 ## Do's and Don'ts
 

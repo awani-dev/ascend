@@ -1,5 +1,5 @@
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,14 +35,9 @@ class _AlarmOrderSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            SectionHeading(
+              l10n.sortAlarms,
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-              child: Text(
-                l10n.sortAlarms,
-                style: context.titleFont(
-                  Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
             ),
             RadioGroup<AlarmSort>(
               groupValue: order.by,

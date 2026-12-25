@@ -1,3 +1,4 @@
+import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Buttons of the same size beside each other. Large words need the whole
@@ -78,7 +79,7 @@ class HomeTile extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(
               color: colors.secondaryContainer,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: Corners.bar,
             ),
             child: Text(' ' * 16, style: small, maxLines: 1),
           ),

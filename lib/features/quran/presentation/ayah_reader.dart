@@ -268,10 +268,7 @@ class _CelebrationState extends ConsumerState<_Celebration> {
                 children: [
                   TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
-                    duration: Motion.of(
-                      context,
-                      const Duration(milliseconds: 900),
-                    ),
+                    duration: Motion.of(context, Motion.slow),
                     curve: Curves.easeOutBack,
                     builder: (_, value, child) => Transform.rotate(
                       angle: (1 - value) * pi / 4,

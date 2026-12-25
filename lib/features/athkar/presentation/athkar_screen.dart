@@ -7,6 +7,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
@@ -137,7 +138,10 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
                   ),
                 ),
                 if (saved.isNotEmpty) ...[
-                  _Heading(l10n.saved),
+                  SectionHeading(
+                    l10n.saved,
+                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+                  ),
                   Card(
                     clipBehavior: Clip.antiAlias,
                     child: Column(
@@ -149,7 +153,10 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
                   ),
                 ],
                 if (!hasFailed) ...[
-                  _Heading(l10n.allAthkar),
+                  SectionHeading(
+                    l10n.allAthkar,
+                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+                  ),
                   Card(
                     clipBehavior: Clip.antiAlias,
                     child: Column(
@@ -234,7 +241,7 @@ class _SkyTile extends ConsumerWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: Corners.card,
         side: isNow
             ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 2)
             : BorderSide.none,
@@ -284,20 +291,6 @@ class _FeaturedRow extends ConsumerWidget {
     title: Text(category.title(context)),
     trailing: ValuePill(ref.formatter(context).digits(category.count)),
     onTap: () => _open(context, category.id),
-  );
-}
-
-class _Heading extends StatelessWidget {
-  const new(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-    child: Text(
-      text,
-      style: context.titleFont(Theme.of(context).textTheme.titleLarge),
-    ),
   );
 }
 

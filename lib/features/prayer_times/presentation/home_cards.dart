@@ -4,6 +4,7 @@ import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
@@ -120,9 +121,7 @@ class SkyMessage extends StatelessWidget {
                   ],
                   const SizedBox(height: 28),
                   FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 52),
-                    ),
+                    style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
                     onPressed: onPressed,
                     child: Text(button),
                   ),
