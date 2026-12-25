@@ -167,6 +167,8 @@ iOS, all of it: the build, notifications, AlarmKit, the Live Activity, widgets, 
 On both platforms:
 
 - [ ] Turn on airplane mode before the first launch. Everything works, using a city from the list.
+- [ ] In the setup, switch on the alarm for Fajr. It is on the alarms page afterwards, once, also after going back a step.
+- [ ] Android: take a permission for alarms away from Ascend. The alarms page names the problem, and a tap leads to the page that solves it.
 - [ ] Set an alarm for a few minutes ahead and lock the phone. It rings and shows its screen.
 - [ ] Close the app from recents and restart the phone. Without opening the app, reminders and alarms still arrive on time.
 - [ ] Android: set an alarm for a few minutes ahead, restart the phone and do not unlock it. The alarm rings and can be stopped.
@@ -196,6 +198,7 @@ On both platforms:
 - [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
 - [ ] Scroll down on the Quran and athkar pages and tap the arrow. The page returns to the top. In a surah it returns to the first verse, and "Return" goes back.
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
+- [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
 - [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.

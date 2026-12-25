@@ -100,6 +100,18 @@ void main() {
     // Between the place and the buttons.
     expect(tester.getCenter(find.text('Asr').first).dy, lessThan(56));
     await stop(tester);
+    // Neither large text nor another moment of the day breaks the line.
+    await open(tester, '/', size: const Size(800, 360), scale: 2);
+    final drag = await tester.startGesture(
+      tester.getCenter(find.byType(SkyStage)) + const Offset(0, 30),
+    );
+    await drag.moveBy(const Offset(60, 0));
+    await drag.moveBy(const Offset(60, 0));
+    await tester.pump();
+    await drag.up();
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    await stop(tester);
   });
 
   testWidgets('in a wide window the buttons stay at the content', (

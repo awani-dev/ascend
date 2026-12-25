@@ -57,8 +57,11 @@ class NextPrayerPanel extends ConsumerWidget {
               .where((time) => time.contains(preview))
               .firstOrNull;
     final figure = Center(
-      child: Column(
+      child: Flex(
+        // A low window is wide: side by side, the number keeps its size.
+        direction: isLowWindow(context) ? Axis.horizontal : Axis.vertical,
         mainAxisSize: MainAxisSize.min,
+        spacing: isLowWindow(context) ? 12 : 0,
         children: [
           Flexible(
             child: ConstrainedBox(
@@ -84,15 +87,18 @@ class NextPrayerPanel extends ConsumerWidget {
           ),
           // Says what the number counts to. Apart from it, so that a wide
           // number does not make these words smaller.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              forbidden != null
-                  ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
-                  : preview != null
-                  ? ''
-                  : l10n.untilNext(_name(l10n, next.prayer)),
-              style: text.bodyLarge?.copyWith(color: Sky.foreground),
+          Flexible(
+            flex: isLowWindow(context) ? 1 : 0,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                forbidden != null
+                    ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
+                    : preview != null
+                    ? ''
+                    : l10n.untilNext(_name(l10n, next.prayer)),
+                style: text.bodyLarge?.copyWith(color: Sky.foreground),
+              ),
             ),
           ),
         ],

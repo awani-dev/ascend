@@ -190,6 +190,9 @@ Sizes follow Material's type scale and grow with the system's text size.
 - Cards sit 16px from the edges. Gaps are mostly 4, 8, 12, 16 and 24px, and padding inside cards is mostly 16 or 20px.
 - Content is at most 720px wide and centred (`ReadableWidth`, `ScrollPage`).
 - Below 600px wide, five destinations are in a bottom bar, with Prayers in the middle. From 600px they move to a rail at the side.
+- In a wide window the buttons of a bar, the plus and the arrow to the top stay at the content (`pageBar`, `AlignedBar`). The sky alone fills the width.
+- In a window lower than 480px (`isLowWindow`) things stand beside each other, and the sky takes half the height at most.
+- A title that does not fit goes on in a second line.
 - Titles scroll away with the page. The status bar leaves on scrolling down and returns on scrolling up, but stays for screen readers.
 - List rows are at least 56px high.
 
@@ -213,7 +216,7 @@ Wide, calm and unmistakable. A primary card, at least 64px high, with an icon, a
 Material's own: `FilledButton` for the main choice, `FilledButton.tonal` for a softer one, `TextButton` for the rest. Shapes and states are Material's defaults. All are at least 48px high. Buttons that fill the width are 56px for the main action and 48px beside it (`ButtonSize`).
 
 ### Rows that open a choice
-Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A row that opens another page has a chevron. A row with neither cannot be tapped.
+Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A row that opens another page has a chevron. A row with neither cannot be tapped. Rows of settings say below their name what is chosen now, never examples of what is inside (`SettingsLink`).
 
 ### Cards
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
@@ -224,7 +227,7 @@ Under the sky: the Hijri date, at most one Now card in the primary container (at
 ### Badges
 - **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.
 - **StarBadge:** a 44px star with a number. Primary when finished.
-- **ValuePill:** a short value, such as a count.
+- **ValuePill:** a short value, such as a count. A number alone needs its word: "19 athkar".
 
 ### Text fields
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
@@ -233,7 +236,7 @@ Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 Outlined icons with labels. The marker behind the icon shows the open page. Icons never switch to filled ones.
 
 ### Empty pages
-`EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do.
+`EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
 A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It glows black while voluntary prayer is forbidden, always together with words that say so. Clouds are decoration, not weather.
@@ -249,7 +252,9 @@ From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. The whole day o
 - **Do** use start and end, not left and right, so layouts mirror.
 - **Do** make touch targets at least 48px on Android and 44pt on iPhone.
 - **Do** put one line of help under a control whose effect is not obvious.
-- **Do** offer Undo after deleting, rather than asking first, where it can be undone.
+- **Do** offer Undo after deleting, rather than asking first, where it can be undone. Counts can be taken back too.
+- **Do** show a problem where it matters, and the way to solve it. What keeps alarms from being heard stands above the alarms.
+- **Do** say what is missing beside a button that cannot be used yet.
 
 ### Don't:
 - **Don't** add shadows, blur or glass effects.
