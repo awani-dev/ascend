@@ -120,10 +120,11 @@ class SkyPainter extends CustomPainter {
     }
     void drawWay() {
       if (span == null) return;
-      _drawArc(canvas, path, now, [
-        for (final mark in span.marks) fraction(mark.at),
-      ]);
+      _drawArc(canvas, path, now);
       _drawSun(canvas, size, body, seconds, black);
+      for (final mark in span.marks) {
+        _drawMark(canvas, path, fraction(mark.at), now, black);
+      }
     }
 
     if (isDay) drawWay();
@@ -173,10 +174,11 @@ class SkyPainter extends CustomPainter {
 
   static const _ember = Color(0xFF9A4A12);
 
+  static const _sunRadius = 15.0;
   static const _gapRadius = 26.0;
 
   /// The way so far, brighter towards the sun, and the way to go.
-  void _drawArc(Canvas canvas, SkyPath path, double now, List<double> marks) {
+  void _drawArc(Canvas canvas, SkyPath path, double now) {
     final light = sunlight;
     void draw(double from, double to, Paint paint) {
       if (to <= from) return;
@@ -210,23 +212,42 @@ class SkyPainter extends CustomPainter {
         ..strokeWidth = 2
         ..color = Colors.white.withValues(alpha: 0.34),
     );
-    for (final mark in marks) {
-      if ((mark - now).abs() < gap) continue;
-      final at = path.at(mark);
-      final hasPassed = mark <= now;
+  }
+
+  /// The dot of a prayer. In front of the sun it turns dark, or stays light if
+  /// the sun is [black]. The way then shows across the sun too, as a dot alone
+  /// in the middle would make it look like an eye.
+  void _drawMark(
+    Canvas canvas,
+    SkyPath path,
+    double mark,
+    double now,
+    double black,
+  ) {
+    final at = path.at(mark);
+    final sun = path.at(now);
+    final color = mark <= now ? sunlight : Colors.white;
+    final onSun = 1 - _smooth(_sunRadius, _gapRadius, (at - sun).distance);
+    final ink = Color.lerp(_ground, color, black)!;
+    if (onSun > 0) {
       canvas
-        ..drawCircle(
-          at,
-          9,
-          Paint()
-            ..color = (hasPassed ? light : Colors.white).withValues(alpha: 0.2),
+        ..save()
+        ..clipPath(
+          Path()..addOval(Rect.fromCircle(center: sun, radius: _sunRadius)),
         )
-        ..drawCircle(
-          at,
-          4.5,
-          Paint()..color = hasPassed ? light : Colors.white,
-        );
+        ..drawPath(
+          path.between(math.max(0, now - 0.1), math.min(1, now + 0.1)),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2
+            ..color = ink.withValues(alpha: 0.7 * onSun),
+        )
+        ..restore();
     }
+    canvas
+      ..drawCircle(at, 9, Paint()..color = color.withValues(alpha: 0.2))
+      ..drawCircle(at, 4.5 + 1.5 * onSun, Paint()..color = color)
+      ..drawCircle(at, 4.5, Paint()..color = ink.withValues(alpha: onSun));
   }
 
   /// How black the sun should be at [at]. It turns slowly before a forbidden
@@ -258,7 +279,7 @@ class SkyPainter extends CustomPainter {
     double seconds,
     double black,
   ) {
-    const radius = 15.0;
+    const radius = _sunRadius;
     final breath =
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
     final bloom = radius * (3.1 + 0.22 * breath) + 13 * black;

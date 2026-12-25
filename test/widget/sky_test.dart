@@ -453,6 +453,7 @@ void main() {
       double t, {
       bool isDay = true,
       double black = 0,
+      bool onPrayer = false,
     }) async {
       final recorder = ui.PictureRecorder();
       SkyPainter(
@@ -463,7 +464,10 @@ void main() {
             start: start,
             end: end,
             isDay: isDay,
-            marks: const [],
+            marks: [
+              if (onPrayer)
+                (at: start.add(const Duration(hours: 12) * t), name: 'Asr'),
+            ],
             forbidden: const [],
           ),
           at: start.add(const Duration(hours: 12) * t),
@@ -513,6 +517,13 @@ void main() {
       for (final color in await disc(0.5, black: 1)) {
         expect(color.computeLuminance(), lessThan(0.01));
       }
+      // The dot of a prayer shows on the sun, also on a black one.
+      for (final isDay in [true, false]) {
+        final [dot, ...] = await disc(0.7, isDay: isDay, onPrayer: true);
+        expect(dot.computeLuminance(), lessThan(0.02));
+      }
+      final [dot, ...] = await disc(0.5, black: 1, onPrayer: true);
+      expect(dot.computeLuminance(), greaterThan(0.7));
     });
   });
 
