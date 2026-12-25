@@ -1735,9 +1735,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'سلسلہ شروع کرنے کے لیے آج کا ہدف پورا کریں';
-
-  @override
   String get goalReached => 'آج کا ہدف مکمل';
 
   @override
@@ -3102,4 +3099,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

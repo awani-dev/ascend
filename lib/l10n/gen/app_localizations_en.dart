@@ -1738,9 +1738,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'Reach today’s goal to start a streak';
-
-  @override
   String get goalReached => 'Today’s goal is complete';
 
   @override
@@ -3109,4 +3106,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

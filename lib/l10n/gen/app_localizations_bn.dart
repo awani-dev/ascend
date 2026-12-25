@@ -1728,9 +1728,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'ধারা শুরু করতে আজকের লক্ষ্য পূরণ করুন';
-
-  @override
   String get goalReached => 'আজকের লক্ষ্য পূরণ হয়েছে';
 
   @override
@@ -3080,4 +3077,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

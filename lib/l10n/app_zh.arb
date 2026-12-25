@@ -501,7 +501,6 @@
   "dailyGoalHint": "通过“继续阅读”读的经文会计入，每节每天一次。只有您能看到。",
   "versesToday": "今天 {count}/{goal} 节",
   "daysInARow": "{count, plural, other{连续 {count} 天}}",
-  "startStreak": "完成今天的目标，开始连续记录",
   "goalReached": "今天的目标已完成",
   "surahFinished": "{surah}已读完",
   "quranFinished": "您已读完整部古兰经",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

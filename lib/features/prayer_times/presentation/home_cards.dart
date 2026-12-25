@@ -24,15 +24,12 @@ class DhikrTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // The counter opens with the dhikr that was used last.
-    final last = ref.watch(tasbeehProvider).value?.current;
+    final counts = ref.watch(tasbeehProvider).value;
     return HomeTile(
       icon: const Icon(Icons.touch_app_outlined),
       title: context.l10n.tasbeeh,
-      detail: tasbeehName(context, last ?? tasbeehList.first),
-      onTap: () => unawaited(
-        context.push(last == null ? '/tasbeeh' : '/tasbeeh/${last.id}'),
-      ),
+      detail: tasbeehName(context, counts?.current ?? tasbeehList.first),
+      onTap: () => openCounter(context, counts),
     );
   }
 }

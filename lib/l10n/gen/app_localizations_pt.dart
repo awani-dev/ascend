@@ -1743,9 +1743,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'Alcance a meta de hoje para começar uma sequência';
-
-  @override
   String get goalReached => 'Meta de hoje concluída';
 
   @override
@@ -3116,4 +3113,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

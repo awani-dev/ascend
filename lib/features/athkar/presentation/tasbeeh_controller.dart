@@ -8,6 +8,7 @@ import 'package:ascend/features/athkar/presentation/athkar_day.dart';
 import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final tasbeehProvider =
@@ -74,6 +75,12 @@ final class TasbeehController extends AsyncNotifier<TasbeehCounts> {
 
   void setGoal(Tasbeeh item, int? goal) =>
       _change((counts) => counts.withGoal(item, goal));
+}
+
+/// The counter goes on with the dhikr that was used last.
+void openCounter(BuildContext context, TasbeehCounts? counts) {
+  final last = counts?.current;
+  unawaited(context.push(last == null ? '/tasbeeh' : '/tasbeeh/${last.id}'));
 }
 
 String? tasbeehHeading(BuildContext context, Tasbeeh item) =>

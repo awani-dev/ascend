@@ -544,7 +544,6 @@
   "dailyGoalHint": "Verses you read with Continue reading count, each once a day. Only you see this.",
   "versesToday": "{count} of {goal} verses today",
   "daysInARow": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
-  "startStreak": "Reach today’s goal to start a streak",
   "goalReached": "Today’s goal is complete",
   "surahFinished": "{surah} finished",
   "quranFinished": "You finished the whole Quran",
@@ -969,5 +968,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

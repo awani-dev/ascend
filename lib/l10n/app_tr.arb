@@ -501,7 +501,6 @@
   "dailyGoalHint": "“Okumaya devam et” ile okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz.",
   "versesToday": "Bugün {goal} ayetten {count}",
   "daysInARow": "{count, plural, =1{{count} gün} other{{count} gün üst üste}}",
-  "startStreak": "Seri başlatmak için bugünkü hedefe ulaşın",
   "goalReached": "Bugünkü hedef tamam",
   "surahFinished": "{surah} bitti",
   "quranFinished": "Kur’an’ı hatmettiniz",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

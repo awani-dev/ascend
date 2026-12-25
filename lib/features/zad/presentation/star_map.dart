@@ -12,12 +12,19 @@ import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A star for each surah, which fills as the surah is learned.
+/// A star for each surah, which fills as the surah is learned. With
+/// [showsNames] each stands in a row of its own.
 class StarMap extends ConsumerWidget {
-  const new({required this.surahs, required this.hifz, super.key});
+  const new({
+    required this.surahs,
+    required this.hifz,
+    required this.showsNames,
+    super.key,
+  });
 
   final List<Surah> surahs;
   final Hifz hifz;
+  final bool showsNames;
 
   /// Large enough for a finger.
   static const _cell = 52.0;
@@ -28,45 +35,64 @@ class StarMap extends ConsumerWidget {
     final format = ref.formatter(context);
     final ladder = ref.watch(settingsProvider.select((s) => s.zad)).ladder;
     final day = ref.watch(zadDayProvider);
-    return SliverGrid.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: _cell + 8,
-        mainAxisExtent: _cell,
-      ),
-      itemCount: surahs.length,
-      itemBuilder: (context, index) {
-        final surah = surahs[index];
-        final learned = hifz.learnedIn(surah);
-        final memory = hifz.memoryOf(surah, ladder, day);
-        return Semantics(
-          button: true,
-          label: l10n.surahState(
-            surah.name(context),
-            memory.nameIn(context),
-            format.digits(l10n.ofVerses('$learned', '${surah.ayahCount}')),
-          ),
-          excludeSemantics: true,
-          child: InkResponse(
-            radius: _cell / 2,
-            onTap: () => unawaited(
-              hifz.bySurah.containsKey(surah.number)
-                  ? showHifzSurah(context, surahs, surah.number)
-                  : showAddVerses(
-                      context,
-                      from: (surah: surah.number, ayah: 1),
-                    ),
-            ),
-            child: Center(
-              child: SurahStar(
-                memory: memory,
-                share: learned / surah.ayahCount,
-                text: format.digits(surah.number),
-              ),
-            ),
-          ),
+    // The numbers grow with the text, as far as some stars still fit in a row.
+    final growth = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8);
+    Widget surahAt(int index) {
+      final surah = surahs[index];
+      final learned = hifz.learnedIn(surah);
+      final memory = hifz.memoryOf(surah, ladder, day);
+      final known = format.digits(
+        l10n.ofVerses('$learned', '${surah.ayahCount}'),
+      );
+      void open() => unawaited(
+        hifz.bySurah.containsKey(surah.number)
+            ? showHifzSurah(context, surahs, surah.number)
+            : showAddVerses(context, from: (surah: surah.number, ayah: 1)),
+      );
+      final star = SurahStar(
+        memory: memory,
+        share: learned / surah.ayahCount,
+        text: format.digits(surah.number),
+        size: showsNames ? 44 : 44 * growth,
+      );
+      if (showsNames) {
+        return ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          leading: star,
+          title: Text(surah.name(context)),
+          subtitle: Text('${memory.nameIn(context)} · $known'),
+          onTap: open,
         );
-      },
-    );
+      }
+      return Semantics(
+        button: true,
+        label: l10n.surahState(
+          surah.name(context),
+          memory.nameIn(context),
+          known,
+        ),
+        excludeSemantics: true,
+        child: InkResponse(
+          radius: _cell * growth / 2,
+          onTap: open,
+          child: Center(child: star),
+        ),
+      );
+    }
+
+    return showsNames
+        ? SliverList.builder(
+            itemCount: surahs.length,
+            itemBuilder: (_, index) => surahAt(index),
+          )
+        : SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: _cell * growth + 8,
+              mainAxisExtent: _cell * growth,
+            ),
+            itemCount: surahs.length,
+            itemBuilder: (_, index) => surahAt(index),
+          );
   }
 }
 

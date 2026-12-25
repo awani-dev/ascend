@@ -1734,9 +1734,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'Capai target hari ini untuk memulai rangkaian';
-
-  @override
   String get goalReached => 'Target hari ini tercapai';
 
   @override
@@ -3100,4 +3097,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

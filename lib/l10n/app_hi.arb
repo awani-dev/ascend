@@ -501,7 +501,6 @@
   "dailyGoalHint": "“पढ़ना जारी रखें” से पढ़ी आयतें गिनी जाती हैं, हर एक दिन में एक बार। यह केवल आप देखते हैं।",
   "versesToday": "आज {goal} में से {count} आयतें",
   "daysInARow": "{count, plural, other{लगातार {count} दिन}}",
-  "startStreak": "सिलसिला शुरू करने के लिए आज का लक्ष्य पूरा करें",
   "goalReached": "आज का लक्ष्य पूरा हुआ",
   "surahFinished": "{surah} पूरी हुई",
   "quranFinished": "आपने पूरा क़ुरआन पढ़ लिया",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

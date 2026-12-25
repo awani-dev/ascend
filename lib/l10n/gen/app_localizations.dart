@@ -3123,12 +3123,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
   String daysInARow(int count);
 
-  /// No description provided for @startStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach today’s goal to start a streak'**
-  String get startStreak;
-
   /// No description provided for @goalReached.
   ///
   /// In en, this message translates to:
@@ -5300,6 +5294,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @showNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Show names'**
+  String get showNames;
+
+  /// No description provided for @showStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Show stars'**
+  String get showStars;
 }
 
 class _AppLocalizationsDelegate

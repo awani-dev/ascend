@@ -131,6 +131,7 @@ void main() {
     app.clock.now = app.clock.now.add(const Duration(days: 1));
     await open(tester, app, '/quran');
     expect(find.text('Review 4 verses'), findsOne);
+    await open(tester, app, '/zad/hifz');
     expect(find.textContaining('4 of 4 verses'), findsOne);
     await open(tester, app, '/zad/session');
     expect(find.text('Say the verse, then uncover it.'), findsOne);

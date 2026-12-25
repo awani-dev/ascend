@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -10,7 +11,6 @@ import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/zad/presentation/challenge_card.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/pause_tile.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
@@ -20,10 +20,18 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Everything that was gathered so far: the surahs known, the verses read and
-/// the days on which something was done.
-class ZadScreen extends ConsumerWidget {
+/// What there is to do today, and everything that was gathered so far: the
+/// verses read, the days on which something was done and the surahs known.
+class ZadScreen extends ConsumerStatefulWidget {
   const new({super.key});
+
+  @override
+  ConsumerState<ZadScreen> createState() => _ZadScreenState();
+}
+
+class _ZadScreenState extends ConsumerState<ZadScreen> {
+  /// Whether the surahs are a list. Null until the user has chosen.
+  bool? _showsNames;
 
   Future<void> _openSettings(BuildContext context) =>
       showModalBottomSheet<void>(
@@ -39,9 +47,12 @@ class ZadScreen extends ConsumerWidget {
       );
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
+    // Large text has more room beside a star than in it.
+    final showsNames =
+        _showsNames ?? MediaQuery.textScalerOf(context).scale(10) > 13;
     final surahs = ref.watch(surahsProvider);
     final hifz = ref.watch(hifzProvider);
     final read = ref.watch(versesReadProvider);
@@ -74,13 +85,35 @@ class ZadScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             children: [
               HintText(l10n.zadLine),
-              if (ref.watch(pauseProvider) != null) ...[
-                const SizedBox(height: 16),
-                const PausedCard(),
-              ],
-              const SizedBox(height: 20),
-              SectionHeading(format.digits(l10n.yourSurahs)),
+              const SizedBox(height: 16),
+              TodayCard(surahs: surahs.requireValue, opensZad: false),
               const SizedBox(height: 12),
+              const ChallengeCard(),
+              const SizedBox(height: 12),
+              _Gathered(
+                read: read.requireValue,
+                known: hifz.requireValue.learnedCount,
+              ),
+              const SizedBox(height: 24),
+              const _Weeks(),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: SectionHeading(format.digits(l10n.yourSurahs)),
+                  ),
+                  IconButton(
+                    tooltip: showsNames ? l10n.showStars : l10n.showNames,
+                    onPressed: () => setState(() => _showsNames = !showsNames),
+                    icon: Icon(
+                      showsNames
+                          ? Icons.apps_outlined
+                          : Icons.format_list_bulleted_outlined,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               const StarLegend(),
             ],
           ),
@@ -89,6 +122,7 @@ class ZadScreen extends ConsumerWidget {
             sliver: StarMap(
               surahs: surahs.requireValue,
               hifz: hifz.requireValue,
+              showsNames: showsNames,
             ),
           ),
           pageList(
@@ -96,54 +130,69 @@ class ZadScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
               HintText(l10n.hifzFirmMeaning),
-              const SizedBox(height: 24),
-              const ChallengeCard(),
               const SizedBox(height: 16),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 16,
-                    children: [
-                      for (final (count, label) in [
-                        (read.requireValue, l10n.versesReadLabel),
-                        (hifz.requireValue.learnedCount, l10n.versesKnownLabel),
-                      ])
-                        Expanded(
-                          child: _Number(
-                            number: format.digits(count),
-                            label: label(count),
-                          ),
-                        ),
-                      Expanded(
-                        child: Semantics(
-                          button: true,
-                          child: InkWell(
-                            onTap: () =>
-                                unawaited(context.push('/zad/milestones')),
-                            child: _Number(
-                              number: format.digits(
-                                ref.watch(milestonesProvider).value?.length ??
-                                    0,
-                              ),
-                              label: l10n.milestones,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              const _Weeks(),
-              const SizedBox(height: 24),
               HintText(format.digits(l10n.zadMeaning)),
             ],
           ),
         ],
       ],
+    );
+  }
+}
+
+/// The verses read and known, and the way to the milestones.
+class _Gathered extends ConsumerWidget {
+  const new({required this.read, required this.known});
+
+  final int read;
+  final int known;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final milestones = ref.watch(milestonesProvider).value?.length ?? 0;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16,
+              children: [
+                for (final (count, label) in [
+                  (read, l10n.versesReadLabel),
+                  (known, l10n.versesKnownLabel),
+                ])
+                  Expanded(
+                    child: _Number(
+                      number: format.digits(count),
+                      label: label(count),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          ListTile(
+            contentPadding: const EdgeInsetsDirectional.only(
+              start: 20,
+              end: 12,
+            ),
+            title: Text(l10n.milestones),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                ValuePill(format.digits(milestones)),
+                const Icon(Icons.chevron_right_outlined),
+              ],
+            ),
+            onTap: () => unawaited(context.push('/zad/milestones')),
+          ),
+        ],
+      ),
     );
   }
 }

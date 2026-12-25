@@ -9,10 +9,12 @@ import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
+import 'package:ascend/features/quran/presentation/quran_reader_screen.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
@@ -25,6 +27,7 @@ import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
 import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:ascend/features/zad/presentation/star_map.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
+import 'package:ascend/features/zad/presentation/zad_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -136,27 +139,33 @@ void main() {
     final app = newApp();
     seedGoalDays(app, [1, 2, 3, 10]);
     await open(tester, app, '/quran');
-    expect(find.text('0 of 2 verses today'), findsOne);
+    expect(find.text('Read 2 verses'), findsOne);
+    expect(find.text('0 of 2'), findsOne);
     expect(find.text('3 days in a row'), findsOne);
     await read(tester, 1, 1);
-    expect(find.text('1 of 2 verses today'), findsOne);
+    expect(find.text('1 of 2'), findsOne);
     expect(find.text('3 days in a row'), findsOne);
     await read(tester, 2, 2);
-    expect(find.text('2 of 2 verses today'), findsOne);
+    expect(find.text('2 of 2'), findsNothing);
+    expect(find.byIcon(Icons.check_circle_outlined), findsOne);
     expect(find.text('4 days in a row'), findsOne);
 
-    await tester.tap(find.byType(TodayCard));
+    await tester.tap(find.text('Done for today'));
     await settle(tester);
     expect(find.text('What you read, learn and say'), findsOne);
+    expect(find.text('verses read'), findsOne);
+    // Three old days, the one before them, and today.
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel('5 days'),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('4 days in a row'), findsOne);
     await tester.scrollUntilVisible(
       find.textContaining('Zad means provision'),
       300,
       scrollable: find.byType(Scrollable).last,
     );
-    expect(find.text('verses read'), findsOne);
-    expect(find.text('4 days in a row'), findsOne);
-    // Three old days, the one before them, and today.
-    expect(find.bySemanticsLabel('5 days'), findsOne);
     await close(tester);
   });
 
@@ -254,6 +263,25 @@ void main() {
       ...verses(4, 176, step: 5, due: 10),
     ]);
     await open(tester, app, '/zad');
+    await tester.scrollUntilVisible(
+      find.byType(StarLegend),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // It has one of each.
+    final legend = tester.widgetList<SurahStar>(
+      find.descendant(
+        of: find.byType(StarLegend),
+        matching: find.byType(SurahStar),
+      ),
+    );
+    expect(legend.map((s) => s.memory), SurahMemory.values);
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel(RegExp('^An-Nisaa')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
     for (final label in [
       'Al-Faatiha, Learning, 3 of 7 verses',
       'Al-Baqara, Needs review, 5 of 286 verses',
@@ -266,9 +294,6 @@ void main() {
       expect(size.shortestSide, greaterThanOrEqualTo(48));
     }
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    final stars = tester.widgetList<SurahStar>(find.byType(SurahStar));
-    // The legend has one of each.
-    expect(stars.take(4).map((s) => s.memory), SurahMemory.values);
 
     // A known surah opens its page, another one the way to begin it.
     await tester.tap(find.bySemanticsLabel(RegExp('^An-Nisaa')));
@@ -281,6 +306,55 @@ void main() {
     expect(find.text('Add verses'), findsWidgets);
     await close(tester);
     handle.dispose();
+  });
+
+  testWidgets('each row of today opens its own task', (tester) async {
+    for (final (row, page) in [
+      ('Read 2 verses', find.byType(QuranReaderScreen)),
+      ('Review 5 verses', find.byType(HifzScreen)),
+      ('One round of dhikr or your athkar', find.byType(TasbeehCounterScreen)),
+      ('Today', find.byType(ZadScreen)),
+    ]) {
+      final app = newApp(zad: const ZadSettings(withDhikr: true));
+      await app.services.zad.save(verses(67, 5));
+      await open(tester, app, '/quran');
+      final target = find.text(row);
+      expect(tester.getSize(target).height, greaterThan(0));
+      await tester.tap(target);
+      await settle(tester);
+      expect(page, findsOne, reason: row);
+      await close(tester);
+    }
+  });
+
+  testWidgets('surahs can be shown by name, as they are with large text', (
+    tester,
+  ) async {
+    for (final scale in [1.0, 2.0]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await open(tester, newApp(), '/zad');
+      final toggle = find.byTooltip(scale == 1 ? 'Show names' : 'Show stars');
+      await tester.scrollUntilVisible(
+        toggle,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(toggle);
+      await settle(tester);
+      if (scale == 1) {
+        await tester.tap(toggle);
+        await settle(tester);
+      }
+      await tester.scrollUntilVisible(
+        find.text('Al-Faatiha'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Not started · 0 of 7 verses'), findsOne);
+      expect(tester.takeException(), isNull);
+      await close(tester);
+    }
   });
 
   testWidgets('Zad can be hidden, and keeps what was done', (tester) async {

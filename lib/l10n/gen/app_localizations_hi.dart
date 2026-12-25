@@ -1734,9 +1734,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'सिलसिला शुरू करने के लिए आज का लक्ष्य पूरा करें';
-
-  @override
   String get goalReached => 'आज का लक्ष्य पूरा हुआ';
 
   @override
@@ -3103,4 +3100,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }

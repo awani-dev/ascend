@@ -1766,9 +1766,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get startStreak => 'أكمل هدف اليوم لتبدأ سلسلة أيام متتالية';
-
-  @override
   String get goalReached => 'اكتمل هدف اليوم';
 
   @override
@@ -3170,4 +3167,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get done => 'تم';
+
+  @override
+  String get showNames => 'عرض الأسماء';
+
+  @override
+  String get showStars => 'عرض النجوم';
 }

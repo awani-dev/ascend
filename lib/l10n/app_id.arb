@@ -501,7 +501,6 @@
   "dailyGoalHint": "Ayat yang Anda baca dengan “Lanjut membaca” dihitung, masing-masing sekali sehari. Hanya Anda yang melihatnya.",
   "versesToday": "{count} dari {goal} ayat hari ini",
   "daysInARow": "{count, plural, =1{{count} hari} other{{count} hari berturut-turut}}",
-  "startStreak": "Capai target hari ini untuk memulai rangkaian",
   "goalReached": "Target hari ini tercapai",
   "surahFinished": "{surah} selesai",
   "quranFinished": "Anda telah khatam Al-Qur’an",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

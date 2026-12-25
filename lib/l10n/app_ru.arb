@@ -501,7 +501,6 @@
   "dailyGoalHint": "Засчитываются аяты, прочитанные через «Продолжить чтение», каждый раз в день. Это видите только вы.",
   "versesToday": "Сегодня аятов: {count} из {goal}",
   "daysInARow": "{count, plural, one{{count} день подряд} few{{count} дня подряд} many{{count} дней подряд} other{{count} дня подряд}}",
-  "startStreak": "Выполните цель на сегодня, чтобы начать серию",
   "goalReached": "Цель на сегодня выполнена",
   "surahFinished": "{surah}: сура прочитана",
   "quranFinished": "Вы прочитали весь Коран",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

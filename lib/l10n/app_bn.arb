@@ -501,7 +501,6 @@
   "dailyGoalHint": "“পড়া চালিয়ে যান” দিয়ে পড়া আয়াত গোনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনি দেখেন।",
   "versesToday": "আজ {goal}-এর মধ্যে {count} আয়াত",
   "daysInARow": "{count, plural, other{টানা {count} দিন}}",
-  "startStreak": "ধারা শুরু করতে আজকের লক্ষ্য পূরণ করুন",
   "goalReached": "আজকের লক্ষ্য পূরণ হয়েছে",
   "surahFinished": "{surah} শেষ হয়েছে",
   "quranFinished": "আপনি পুরো কুরআন শেষ করেছেন",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

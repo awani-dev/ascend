@@ -501,7 +501,6 @@
   "dailyGoalHint": "Contam os versículos lidos com “Continuar a leitura”, cada um uma vez por dia. Só você vê isto.",
   "versesToday": "{count} de {goal} versículos hoje",
   "daysInARow": "{count, plural, =1{{count} dia seguido} other{{count} dias seguidos}}",
-  "startStreak": "Alcance a meta de hoje para começar uma sequência",
   "goalReached": "Meta de hoje concluída",
   "surahFinished": "{surah} concluída",
   "quranFinished": "Você concluiu todo o Alcorão",
@@ -863,5 +862,7 @@
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
   "wakeForFajrHint": "You can change it later under Alarms.",
   "countAnywhere": "Tap anywhere to count.",
-  "done": "Done"
+  "done": "Done",
+  "showNames": "Show names",
+  "showStars": "Show stars"
 }

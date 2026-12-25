@@ -9,7 +9,6 @@ import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/quran_lists.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
-import 'package:ascend/features/zad/presentation/hifz_card.dart';
 import 'package:ascend/features/zad/presentation/today_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,10 +68,13 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                     SliverToBoxAdapter(
                       child: ContinueCard(surahs: surahs, reading: reading),
                     ),
-                  if (hasZad && surahs.isNotEmpty) ...[
-                    const SliverToBoxAdapter(child: TodayCard()),
-                    SliverToBoxAdapter(child: HifzCard(surahs: surahs)),
-                  ],
+                  if (hasZad && surahs.isNotEmpty)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: TodayCard(surahs: surahs),
+                      ),
+                    ),
                   const SliverToBoxAdapter(child: _Tabs()),
                 ],
               ],

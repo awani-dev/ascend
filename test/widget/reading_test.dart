@@ -358,7 +358,7 @@ void main() {
       router.go('/quran');
       await settle(tester);
       expect(find.text('Start reading'), findsWidgets);
-      expect(find.text('0 of 10 verses today'), findsOneWidget);
+      expect(find.text('0 of 10'), findsOneWidget);
       await stop(tester);
     });
 

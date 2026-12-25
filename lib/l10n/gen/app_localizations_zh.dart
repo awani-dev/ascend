@@ -1668,9 +1668,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get startStreak => '完成今天的目标，开始连续记录';
-
-  @override
   String get goalReached => '今天的目标已完成';
 
   @override
@@ -2959,4 +2956,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get showNames => 'Show names';
+
+  @override
+  String get showStars => 'Show stars';
 }
