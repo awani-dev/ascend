@@ -79,6 +79,18 @@ class SkyPath {
           );
   }
 
+  /// How far the name of the prayer at [mark] steps aside while the sun, at
+  /// [now], shines on it: inwards on the horizon, and down under the land.
+  double makesWay(double mark, double now) {
+    final distance = (at(mark) - at(now)).distance;
+    double near(double from, double to) =>
+        1 -
+        Curves.easeInOut.transform(
+          ((distance - from) / (to - from)).clamp(0.0, 1.0),
+        );
+    return mark <= 0 || mark >= 1 ? 48 * near(40, 80) : 18 * near(20, 45);
+  }
+
   /// Where on the way, from 0 to 1, something at [x] is.
   double fractionAt(double x) {
     final across =
@@ -109,8 +121,8 @@ typedef SkyFrame = ({
   SkySpan? span,
   DateTime at,
 
-  /// How red the sun is, from 0 to 1.
-  double red,
+  /// How black the sun is, from 0 to 1.
+  double black,
 
   /// How far the page has scrolled.
   double scrolled,

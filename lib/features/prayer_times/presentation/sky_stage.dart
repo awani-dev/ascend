@@ -75,9 +75,9 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   ValueListenable<TickerModeData>? _tickerMode;
   (DateTime, Sky)? _lastSky;
 
-  /// How red the sun is now, and when it was that in [_seconds].
-  double? _red;
-  double _redAt = 0;
+  /// How black the sun is now, and when it was that in [_seconds].
+  double? _black;
+  double _blackAt = 0;
 
   @override
   void initState() {
@@ -194,18 +194,18 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       seconds: _seconds.value,
       span: widget.span,
       at: at,
-      red: _redden(SkyPainter.redness(widget.span, at)),
+      black: _blacken(SkyPainter.blackness(widget.span, at)),
       scrolled: _scrolled,
     );
   }
 
   /// Follows [target] in about a second, so that the colour never jumps, not
   /// even under a quick finger.
-  double _redden(double target) {
-    final passed = _seconds.value - _redAt;
-    _redAt = _seconds.value;
-    final before = _red;
-    return _red = before == null || _windTimer == null
+  double _blacken(double target) {
+    final passed = _seconds.value - _blackAt;
+    _blackAt = _seconds.value;
+    final before = _black;
+    return _black = before == null || _windTimer == null
         ? target
         : before + (target - before) * (1 - math.exp(-3.5 * passed / _speed));
   }
@@ -307,7 +307,12 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                               ),
                               if (path.isNight)
                                 for (final mark in span!.marks)
-                                  _MarkName(mark: mark, span: span, path: path),
+                                  _MarkName(
+                                    mark: mark,
+                                    now: widget.preview ?? widget.now,
+                                    span: span,
+                                    path: path,
+                                  ),
                             ],
                           ),
                         ),
@@ -328,18 +333,26 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
 /// over the horizon. Between them it stands under its dot, on the outer side,
 /// where two names can never meet.
 class _MarkName extends StatelessWidget {
-  const new({required this.mark, required this.span, required this.path});
+  const new({
+    required this.mark,
+    required this.now,
+    required this.span,
+    required this.path,
+  });
 
   final ({DateTime at, String name}) mark;
+  final DateTime now;
   final SkySpan span;
   final SkyPath path;
 
   @override
   Widget build(BuildContext context) {
-    final t =
-        mark.at.difference(span.start).inSeconds /
+    double fraction(DateTime time) =>
+        time.difference(span.start).inSeconds /
         span.end.difference(span.start).inSeconds;
+    final t = fraction(mark.at);
     final at = path.at(t);
+    final aside = path.makesWay(t, fraction(now).clamp(0, 1));
     final isOnHorizon = t <= 0 || t >= 1;
     // Names on the horizon run inwards, and the others outwards.
     final startsAtDot = (t < 0.5) == isOnHorizon;
@@ -352,10 +365,14 @@ class _MarkName extends StatelessWidget {
       style: Theme.of(context).textTheme.labelMedium
           ?.copyWith(color: Sky.foreground),
     );
-    return Positioned(
-      left: isLeft ? at.dx - (isOnHorizon ? 4 : 0) : null,
-      right: isLeft ? null : path.size.width - at.dx - (isOnHorizon ? 4 : 0),
-      top: isOnHorizon ? null : at.dy + 8,
+    final side = isOnHorizon ? aside - 4 : 0;
+    return AnimatedPositioned(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
+      left: isLeft ? at.dx + side : null,
+      right: isLeft ? null : path.size.width - at.dx + side,
+      top: isOnHorizon ? null : at.dy + 8 + aside,
       bottom: isOnHorizon ? path.size.height - at.dy + 8 : null,
       child: text,
     );

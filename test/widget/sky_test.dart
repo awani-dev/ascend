@@ -153,7 +153,7 @@ void main() {
               forbidden: const [],
             ),
             at: at,
-            red: 0,
+            black: 0,
             scrolled: 0,
           ),
           air: recorder,
@@ -233,8 +233,19 @@ void main() {
     await tester.runAsync(() async {
       final air = SkyAirRenderer();
       await air.load();
-      for (final minute in [0, 5, 15, 30, 60, 300, 640, 700]) {
+      const path = SkyPath(
+        size: size,
+        arcHeight: 200,
+        isNight: true,
+        rightToLeft: false,
+      );
+      final length = end.difference(start).inMinutes;
+      for (final minute in [
+        for (var minute = 0; minute < length; minute += 10) minute,
+        length,
+      ]) {
         final at = start.add(Duration(minutes: minute));
+        final now = minute / length;
         final recorder = ui.PictureRecorder();
         SkyPainter(
           frame: () => (
@@ -248,7 +259,7 @@ void main() {
               forbidden: const [],
             ),
             at: at,
-            red: 0,
+            black: 0,
             scrolled: 0,
           ),
           air: air,
@@ -259,11 +270,18 @@ void main() {
         ).paint(Canvas(recorder), size);
         final image = await recorder.endRecording().toImage(376, 330);
         final pixels = (await image.toByteData())!;
-        final horizon = 330 - SkyPath.landHeight(200, isNight: true).round();
-        for (final left in [38, 280]) {
+        final horizon = path.horizon.round();
+        // Isha stands under its dot, and the others over the horizon.
+        const isha = 0.12;
+        final under = path.at(isha) + Offset(0, 8 + path.makesWay(isha, now));
+        for (final (left, top, width) in [
+          (38 + path.makesWay(0, now).round(), horizon - 24, 58),
+          (280 - path.makesWay(1, now).round(), horizon - 24, 58),
+          (under.dx.round() - 26, under.dy.round(), 26),
+        ]) {
           var sum = 0.0;
-          for (var y = horizon - 24; y < horizon - 10; y++) {
-            for (var x = left; x < left + 58; x++) {
+          for (var y = top; y < top + 14; y++) {
+            for (var x = left; x < left + width; x++) {
               final i = (y * 376 + x) * 4;
               sum += Color.fromARGB(
                 255,
@@ -274,7 +292,7 @@ void main() {
             }
           }
           expect(
-            1.05 / (sum / (14 * 58) + 0.05),
+            1.05 / (sum / (14 * width) + 0.05),
             greaterThanOrEqualTo(4.5),
             reason: 'minute $minute, from $left',
           );
@@ -393,7 +411,7 @@ void main() {
     });
   });
 
-  test('the sun turns red step by step, and only around forbidden times', () {
+  test('the sun turns black step by step, and only around forbidden times', () {
     final start = DateTime.utc(2026, 3, 10, 6);
     DateTime at(num minute) =>
         start.add(Duration(seconds: (minute * 60).round()));
@@ -408,20 +426,94 @@ void main() {
         (start: at(685), end: at(700)),
       ],
     );
-    double red(num minute) => SkyPainter.redness(span, at(minute));
+    double black(num minute) => SkyPainter.blackness(span, at(minute));
     for (final minute in [5, 10, 340, 345, 350, 685, 695]) {
-      expect(red(minute), closeTo(1, 0.01), reason: 'minute $minute');
+      expect(black(minute), closeTo(1, 0.01), reason: 'minute $minute');
     }
     for (final minute in [0, 30, 200, 327, 357, 500, 672]) {
-      expect(red(minute), 0, reason: 'minute $minute');
+      expect(black(minute), 0, reason: 'minute $minute');
     }
     for (var minute = 0.0; minute < 700; minute += 0.25) {
       expect(
-        (red(minute + 0.25) - red(minute)).abs(),
+        (black(minute + 0.25) - black(minute)).abs(),
         lessThan(0.2),
         reason: 'minute $minute',
       );
     }
+  });
+
+  testWidgets('the sun looks the same day and night, and goes black', (
+    tester,
+  ) async {
+    const size = Size(376, 330);
+    final start = DateTime.utc(2026, 3, 10, 6);
+    final end = start.add(const Duration(hours: 12));
+    // The disc from its middle to its edge.
+    Future<List<Color>> disc(
+      double t, {
+      bool isDay = true,
+      double black = 0,
+    }) async {
+      final recorder = ui.PictureRecorder();
+      SkyPainter(
+        frame: () => (
+          sky: Sky.noon,
+          seconds: 0,
+          span: (
+            start: start,
+            end: end,
+            isDay: isDay,
+            marks: const [],
+            forbidden: const [],
+          ),
+          at: start.add(const Duration(hours: 12) * t),
+          black: black,
+          scrolled: 0,
+        ),
+        air: _Recorder(),
+        arcHeight: 200,
+        rightToLeft: false,
+        land: Colors.black,
+        repaint: null,
+      ).paint(Canvas(recorder), size);
+      final image = await recorder.endRecording().toImage(376, 330);
+      final pixels = (await image.toByteData())!;
+      image.dispose();
+      final center = SkyPath(
+        size: size,
+        arcHeight: 200,
+        isNight: !isDay,
+        rightToLeft: false,
+      ).at(t);
+      return [
+        for (final out in [0, 5, 10])
+          Color(
+            0xFF000000 |
+                pixels.getUint32(
+                      (center.dy.round() * 376 + center.dx.round() + out) * 4,
+                    ) >>
+                    8,
+          ),
+      ];
+    }
+
+    await tester.runAsync(() async {
+      final noon = await disc(0.5);
+      for (final other in [
+        await disc(0.2),
+        await disc(0.1, isDay: false),
+        await disc(0.5, isDay: false),
+      ]) {
+        for (final (index, color) in other.indexed) {
+          expect(color.r, closeTo(noon[index].r, 0.02));
+          expect(color.g, closeTo(noon[index].g, 0.02));
+          expect(color.b, closeTo(noon[index].b, 0.02));
+        }
+      }
+      for (final color in await disc(0.5, black: 1)) {
+        expect(color.computeLuminance(), lessThan(0.01));
+      }
+    });
   });
 
   testWidgets('the sun on a forbidden time says until when', (tester) async {

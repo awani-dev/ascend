@@ -39,7 +39,7 @@ class SkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final (:sky, :seconds, :span, :at, :red, :scrolled) = frame();
+    final (:sky, :seconds, :span, :at, :black, :scrolled) = frame();
     final isDay = span?.isDay ?? false;
     final isNight = span != null && !isDay;
     final path = SkyPath(
@@ -122,17 +122,8 @@ class SkyPainter extends CustomPainter {
       if (span == null) return;
       _drawArc(canvas, path, now, [
         for (final mark in span.marks) fraction(mark.at),
-      ], isDay ? light : nightSun);
-      _drawSun(
-        canvas,
-        size,
-        body,
-        light,
-        warmth,
-        seconds,
-        red: red,
-        isNight: isNight,
-      );
+      ]);
+      _drawSun(canvas, size, body, seconds, black);
     }
 
     if (isDay) drawWay();
@@ -144,30 +135,49 @@ class SkyPainter extends CustomPainter {
       light.withValues(alpha: sunPower * (0.25 + 0.75 * warmth)),
       scrolled,
     );
-    if (isNight) drawWay();
+    if (isNight) {
+      _shadeNames(canvas, path, now);
+      drawWay();
+    }
     canvas.restore();
   }
 
-  /// The sun under the horizon: seen in the mind, so it lights up nothing.
-  static const nightSun = Color(0xFFFFC76A);
+  /// The sun has this one colour all day and all night, also under the horizon.
+  /// Only the air around it changes.
+  static final sunlight = SkyAirRenderer.light(0);
 
   /// The land where it is cut open.
   static const _ground = Color(0xFF0B0F1F);
 
-  /// The sun while prayer is forbidden.
-  static const forbiddenSun = Color(0xFFFF0A0A);
-  static const _orange = Color(0xFFFF8A2B);
+  /// A soft shade behind the two names on the horizon, where the first and the
+  /// last light would make them hard to read.
+  void _shadeNames(Canvas canvas, SkyPath path, double now) {
+    for (final end in const [0.0, 1.0]) {
+      final from = path.at(end);
+      final inwards = from.dx < path.size.width / 2 ? 1 : -1;
+      final aside = path.makesWay(end, now);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromPoints(
+            from.translate(inwards * aside, -26),
+            from.translate(inwards * (aside + 56), -6),
+          ),
+          const Radius.circular(10),
+        ),
+        Paint()
+          ..color = _ground.withValues(alpha: 0.24)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
+      );
+    }
+  }
+
+  static const _ember = Color(0xFF9A4A12);
 
   static const _gapRadius = 26.0;
 
   /// The way so far, brighter towards the sun, and the way to go.
-  void _drawArc(
-    Canvas canvas,
-    SkyPath path,
-    double now,
-    List<double> marks,
-    Color light,
-  ) {
+  void _drawArc(Canvas canvas, SkyPath path, double now, List<double> marks) {
+    final light = sunlight;
     void draw(double from, double to, Paint paint) {
       if (to <= from) return;
       canvas.drawPath(
@@ -219,12 +229,12 @@ class SkyPainter extends CustomPainter {
     }
   }
 
-  /// How red the sun should be at [at]. It turns slowly before a forbidden time
-  /// and is red from its first minute to its last. At sunrise and sunset, where
-  /// the day begins and ends, it turns within that time.
-  static double redness(SkySpan? span, DateTime at) {
+  /// How black the sun should be at [at]. It turns slowly before a forbidden
+  /// time and is black from its first minute to its last. At sunrise and
+  /// sunset, where the day begins and ends, it turns within that time.
+  static double blackness(SkySpan? span, DateTime at) {
     if (span == null) return 0;
-    var red = 0.0;
+    var black = 0.0;
     for (final (:start, :end) in span.forbidden) {
       final since = at.difference(start).inMilliseconds / 60000;
       final until = end.difference(at).inMilliseconds / 60000;
@@ -234,42 +244,29 @@ class SkyPainter extends CustomPainter {
       final fall = end.isBefore(span.end)
           ? _smooth(-6, 0, until)
           : _smooth(0, 2, until);
-      red = math.max(red, math.min(rise, fall));
+      black = math.max(black, math.min(rise, fall));
     }
-    return red;
+    return black;
   }
 
-  /// White-hot in the middle. Near the horizon it grows, reddens and flattens,
-  /// as the thick air there does to it. It glows [red] while prayer is
-  /// forbidden.
+  /// White-hot in the middle, and the same by day and by night. While prayer is
+  /// forbidden it glows [black], with a thin edge of light to keep its shape.
   void _drawSun(
     Canvas canvas,
     Size size,
     Offset center,
-    Color light,
-    double warmth,
-    double seconds, {
-    required double red,
-    required bool isNight,
-  }) {
-    if (isNight) {
-      canvas
-        ..drawCircle(
-          center,
-          22,
-          Paint()..color = nightSun.withValues(alpha: 0.2),
-        )
-        ..drawCircle(center, 10, Paint()..color = nightSun);
-      return;
-    }
+    double seconds,
+    double black,
+  ) {
+    const radius = 15.0;
     final breath =
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
-    final radius = 13 + 6 * warmth;
-    final bloom = radius * (3.1 + 0.22 * breath) + 13 * red;
-    // By way of orange, as the sun itself does; straight on it would be pink.
-    final glow = red < 0.5
-        ? Color.lerp(light, _orange, red * 2)!
-        : Color.lerp(_orange, forbiddenSun, red * 2 - 1)!;
+    final bloom = radius * (3.1 + 0.22 * breath) + 13 * black;
+    // It goes out like an ember; straight to black it would turn grey.
+    Color dimmed(Color color) => black < 0.5
+        ? Color.lerp(color, _ember, black * 2)!
+        : Color.lerp(_ember, Colors.black, black * 2 - 1)!;
+    final glow = dimmed(sunlight);
     canvas
       ..save()
       // The land covers no more than this.
@@ -282,45 +279,36 @@ class SkyPainter extends CustomPainter {
             center,
             bloom,
             [
-              glow.withValues(alpha: 0.85 + 0.15 * red),
-              glow.withValues(alpha: 0.3 + 0.35 * red),
+              glow.withValues(alpha: 0.85 + 0.15 * black),
+              glow.withValues(alpha: 0.3 + 0.35 * black),
               glow.withValues(alpha: 0),
             ],
             const [0.25, 0.48, 1],
           ),
       )
       ..restore()
-      ..save()
-      ..translate(center.dx, center.dy)
-      ..scale(1, 1 - 0.09 * warmth)
       ..drawCircle(
-        Offset.zero,
+        center,
         radius,
         Paint()
           ..shader = ui.Gradient.radial(
-            Offset.zero,
+            center,
             radius,
             [
-              for (final (color, inRed) in [
-                (
-                  Color.lerp(Colors.white, const Color(0xFFFFF1D6), warmth),
-                  Color.lerp(glow, Colors.white, 0.93),
-                ),
-                (
-                  Color.lerp(Colors.white, light, 0.35 + 0.3 * warmth),
-                  Color.lerp(glow, Colors.white, 0.4),
-                ),
-                (
-                  Color.lerp(light, Colors.white, 0.12),
-                  Color.lerp(glow, Colors.white, 0.27),
-                ),
-              ])
-                Color.lerp(color, inRed, red)!,
+              for (final white in const [1.0, 0.65, 0.12])
+                dimmed(Color.lerp(sunlight, Colors.white, white)!),
             ],
             const [0, 0.6, 1],
           ),
       )
-      ..restore();
+      ..drawCircle(
+        center,
+        radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = sunlight.withValues(alpha: 0.7 * black),
+      );
   }
 
   /// Fixed stars around the pole: angle, distance as a share of the reach,

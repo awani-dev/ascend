@@ -46,7 +46,7 @@ class NextPrayerPanel extends ConsumerWidget {
                   .valueOrNull
                   ?.current ??
               next;
-    // Says why the sun is red when it is dragged to a forbidden time.
+    // Says why the sun is black when it is dragged to a forbidden time.
     final forbidden = preview == null
         ? null
         : schedule
