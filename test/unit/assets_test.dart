@@ -67,6 +67,13 @@ void main() {
       expect((await firstOf(9)).layoutParts.basmala, isNull);
     });
 
+    test('every verse has its number of letters', () async {
+      final letters = await quran.letterCounts();
+      expect(letters, hasLength(6236));
+      expect(letters.values.every((n) => n > 0), isTrue);
+      expect(letters[(surah: 112, ayah: 2)], 9);
+    });
+
     test('search ignores diacritics and spelling variants', () async {
       final plain = await quran.search('الحمد لله رب العالمين');
       expect(plain.map((a) => a.ref), contains((surah: 1, ayah: 2)));

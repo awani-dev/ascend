@@ -14,6 +14,7 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/domain/settings_migration.dart';
+import 'package:ascend/features/zad/domain/zad_settings.dart';
 
 enum AppLanguage {
   arabic('ar', 'العربية', isRightToLeft: true),
@@ -254,6 +255,7 @@ final class AppSettings {
     this.alarmOrder = const AlarmOrder(),
     this.athkar = const AthkarSettings(),
     this.quran = const QuranSettings(),
+    this.zad = const ZadSettings(),
     this.hijri = const HijriSettings(),
     this.fasting = const FastingSettings(),
     this.widget = const HomeWidgetSettings(),
@@ -328,6 +330,12 @@ final class AppSettings {
         const AthkarSettings(),
       ),
       quran: section('quran', QuranSettings.fromJson, const QuranSettings()),
+      zad: section(
+        'zad',
+        ZadSettings.fromJson,
+        const ZadSettings(),
+        isNew: true,
+      ),
       hijri: section('hijri', HijriSettings.fromJson, const HijriSettings()),
       alarmOrder: section(
         'alarmOrder',
@@ -418,6 +426,7 @@ final class AppSettings {
   final AlarmOrder alarmOrder;
   final AthkarSettings athkar;
   final QuranSettings quran;
+  final ZadSettings zad;
   final HijriSettings hijri;
   final FastingSettings fasting;
   final HomeWidgetSettings widget;
@@ -447,6 +456,7 @@ final class AppSettings {
     AlarmOrder? alarmOrder,
     AthkarSettings? athkar,
     QuranSettings? quran,
+    ZadSettings? zad,
     HijriSettings? hijri,
     FastingSettings? fasting,
     HomeWidgetSettings? widget,
@@ -464,6 +474,7 @@ final class AppSettings {
     alarmOrder: alarmOrder ?? this.alarmOrder,
     athkar: athkar ?? this.athkar,
     quran: quran ?? this.quran,
+    zad: zad ?? this.zad,
     hijri: hijri ?? this.hijri,
     fasting: fasting ?? this.fasting,
     widget: widget ?? this.widget,
@@ -484,6 +495,7 @@ final class AppSettings {
     'alarmOrder': alarmOrder.toJson(),
     'athkar': athkar.toJson(),
     'quran': quran.toJson(),
+    'zad': zad.toJson(),
     'hijri': hijri.toJson(),
     'fasting': fasting.toJson(),
     'widget': widget.toJson(),

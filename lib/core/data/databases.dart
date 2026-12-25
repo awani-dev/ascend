@@ -62,7 +62,8 @@ final class AssetDatabases {
   }
 }
 
-/// The user's own data: alarms, bookmarks, counters, reading and fasts.
+/// The user's own data: alarms, bookmarks, counters, reading, fasts and what
+/// is memorized.
 Database openUserDatabase(String path) {
   final db = sqlite3.open(path);
   return upgradeUserDatabase(db);
@@ -93,7 +94,7 @@ Database upgradeUserDatabase(Database db) {
   return db;
 }
 
-const _userVersion = 4;
+const _userVersion = 5;
 
 /// Runs in one transaction, so an interrupted upgrade begins again.
 void _upgrade(Database db) {
@@ -126,6 +127,23 @@ void _upgrade(Database db) {
       ..userVersion = 3;
   }
   if (db.userVersion < 4) _addReadings(db);
+  if (db.userVersion < 5) {
+    // Only new tables. Challenges and milestones have no page yet.
+    db
+      ..execute('''
+        CREATE TABLE hifz(surah INTEGER, ayah INTEGER, place INTEGER,
+          step INTEGER, due TEXT, last TEXT, slips TEXT,
+          PRIMARY KEY (surah, ayah));
+        CREATE TABLE hifz_answer(id INTEGER PRIMARY KEY, day TEXT,
+          surah INTEGER, ayah INTEGER, recall TEXT, seconds INTEGER);
+        CREATE INDEX hifz_answer_day ON hifz_answer(day);
+        CREATE TABLE zad_day(day TEXT, step TEXT, PRIMARY KEY (day, step));
+        CREATE TABLE zad_pause(first TEXT PRIMARY KEY, last TEXT);
+        CREATE TABLE challenge(id INTEGER PRIMARY KEY, json TEXT);
+        CREATE TABLE milestone(name TEXT PRIMARY KEY, day TEXT);
+      ''')
+      ..userVersion = 5;
+  }
 }
 
 /// There can be several readings of the Quran. What was read before belongs to

@@ -32,6 +32,7 @@ import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/user_files.dart';
 import 'package:flutter/widgets.dart';
@@ -362,6 +363,8 @@ base class EmptyQuran implements QuranRepository {
   @override
   Future<List<Ayah>> search(String query, {int limit = 100}) async => const [];
   @override
+  Future<Map<AyahRef, int>> letterCounts() async => const {};
+  @override
   Future<List<QuranBookmark>> bookmarks() async => const [];
   @override
   Future<void> addBookmark(QuranBookmark bookmark) async {}
@@ -449,6 +452,7 @@ final class TestApp {
       athkar: athkar ?? EmptyAthkar(),
       tasbeeh: SqliteTasbeehRepository(db),
       quran: quran ?? EmptyQuran(),
+      zad: SqliteZadRepository(db),
       fasting: SqliteFastingRepository(db),
       cities: cities ?? FakeCities(),
       locator: locator,

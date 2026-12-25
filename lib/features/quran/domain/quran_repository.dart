@@ -12,6 +12,9 @@ abstract interface class QuranRepository {
   Future<List<QuranDivision>> quarters();
   Future<List<Ayah>> search(String query, {int limit = 100});
 
+  /// How many letters each verse has, to tell how long it takes to recite.
+  Future<Map<AyahRef, int>> letterCounts();
+
   Future<List<QuranBookmark>> bookmarks();
   Future<void> addBookmark(QuranBookmark bookmark);
   Future<void> removeBookmark(AyahRef ref);

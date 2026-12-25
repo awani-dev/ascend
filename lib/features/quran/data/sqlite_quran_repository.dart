@@ -81,6 +81,14 @@ final class SqliteQuranRepository implements QuranRepository {
     ];
   }
 
+  @override
+  Future<Map<AyahRef, int>> letterCounts() async => {
+    for (final row in (await _quran).select(
+      "SELECT surah, ayah, length(replace(search, ' ', '')) AS n FROM ayah",
+    ))
+      (surah: row['surah'] as int, ayah: row['ayah'] as int): row['n'] as int,
+  };
+
   static Ayah _ayah(Row row) => Ayah(
     ref: (surah: row['surah'] as int, ayah: row['ayah'] as int),
     text: row['text'] as String,

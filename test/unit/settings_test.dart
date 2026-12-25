@@ -22,6 +22,7 @@ import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart';
@@ -128,6 +129,7 @@ final _custom = AppSettings(
     page: QuranPage.sepia,
     dailyGoal: 25,
   ),
+  zad: const ZadSettings(minutes: 25, longestGap: 60),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   fasting: FastingSettings(
     askOnHome: true,

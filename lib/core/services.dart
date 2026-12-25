@@ -25,6 +25,8 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
+import 'package:ascend/features/zad/domain/zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend/platform/user_files.dart';
@@ -48,6 +50,7 @@ final class AppServices {
     required this.athkar,
     required this.tasbeeh,
     required this.quran,
+    required this.zad,
     required this.fasting,
     required this.cities,
     required this.locator,
@@ -88,6 +91,7 @@ final class AppServices {
       athkar: SqliteAthkarRepository(assets, user),
       tasbeeh: SqliteTasbeehRepository(user),
       quran: SqliteQuranRepository(assets, user),
+      zad: SqliteZadRepository(user),
       fasting: SqliteFastingRepository(user),
       cities: SqliteCityRepository(assets),
       locator: GeolocatorDeviceLocator(zones),
@@ -111,6 +115,7 @@ final class AppServices {
   final AthkarRepository athkar;
   final TasbeehRepository tasbeeh;
   final QuranRepository quran;
+  final ZadRepository zad;
   final FastingRepository fasting;
   final CityRepository cities;
   final DeviceLocator locator;

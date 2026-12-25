@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:ascend/core/data/user_repositories.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/zad/data/zad_rows.dart';
 import 'package:ascend/platform/user_files.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -40,7 +41,7 @@ final class UserBackup {
   const new(this._db);
   final Database _db;
 
-  static const _version = 3;
+  static const _version = 4;
 
   /// The tables of the user database with their columns.
   static const _tables = {
@@ -51,6 +52,17 @@ final class UserBackup {
     'quran_reading': ['reading', 'json'],
     'quran_read': ['reading', 'round', 'day', 'surah', 'ayah'],
     'quran_goal_day': ['day'],
+    ..._zadTables,
+  };
+
+  /// Files before the fourth version do not have them.
+  static const _zadTables = {
+    'hifz': ['surah', 'ayah', 'place', 'step', 'due', 'last', 'slips'],
+    'hifz_answer': ['id', 'day', 'surah', 'ayah', 'recall', 'seconds'],
+    'zad_day': ['day', 'step'],
+    'zad_pause': ['first', 'last'],
+    'challenge': ['id', 'json'],
+    'milestone': ['name', 'day'],
   };
 
   /// [sounds] and [appIcon] are kept outside of the database, by the phone.
@@ -123,7 +135,13 @@ final class UserBackup {
       'data': final Map<String, Object?> data,
     }) {
       final parsed = AppSettings.tryParse(settings).valueOrNull;
-      final rows = version == 1 ? _withReadings(data) : data;
+      final read = version == 1 ? _withReadings(data) : data;
+      final rows = read == null || version >= 4
+          ? read
+          : {
+              ...read,
+              for (final table in _zadTables.keys) table: const <Object?>[],
+            };
       final sounds = _sounds(file['sounds']);
       if (parsed == null || rows == null || sounds == null || !_isValid(rows)) {
         return null;
@@ -250,6 +268,20 @@ final class UserBackup {
   /// Whether a row has the shape the app reads back later.
   static bool _isValidRow(String table, List<String> columns, Object? row) {
     if (row is! List<Object?> || row.length != columns.length) return false;
+    switch (table) {
+      case 'hifz':
+        return tryReadHifz(row) != null;
+      case 'hifz_answer':
+        return tryReadAnswer(row) != null;
+      case 'zad_day':
+        return tryReadStep(row) != null;
+      case 'zad_pause':
+        return tryReadPause(row) != null;
+      case 'challenge':
+        return row.first is int && _isJson(row.last);
+      case 'milestone':
+        return row.first is String && tryReadDate(row.last) != null;
+    }
     for (final (index, cell) in row.indexed) {
       final isText = const {
         ...{'id', 'json', 'session', 'key', 'text', 'day'},
@@ -281,6 +313,11 @@ final class UserBackup {
 
   static bool _isValue(String key, String text) {
     if (_shapes[key] case final shape?) return shape.hasMatch(text);
+    return _isJson(text);
+  }
+
+  static bool _isJson(Object? text) {
+    if (text is! String) return false;
     try {
       jsonDecode(text);
       return true;

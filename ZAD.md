@@ -1,9 +1,10 @@
 # Zad: the plan
 
-25 December 2026. **This is a plan. Nothing in it has been built.** It covers
-memorizing the Quran, daily steps, challenges and milestones, and where each of
-them goes in the app. The sources and all texts of phase 0 are in
-[ZAD-TEXTS.md](ZAD-TEXTS.md) and wait for approval.
+25 December 2026. **Phase 1 is built: storage and rules, without a page yet.**
+Everything after it is still a plan. It covers memorizing the Quran, daily steps,
+challenges and milestones, and where each of them goes in the app. The sources
+and all texts of phase 0 are in [ZAD-TEXTS.md](ZAD-TEXTS.md). Each text can still
+be changed.
 
 - **Effort:** S is one work step with its tests, M is several, L is many.
 - Numbers about the Quran text were measured in the app's own database.
@@ -325,13 +326,11 @@ published.
 Only new tables. Nothing that exists is changed or moved.
 
 ```sql
-CREATE TABLE hifz(surah INTEGER, ayah INTEGER, step INTEGER, due TEXT,
-  last TEXT, help INTEGER, PRIMARY KEY (surah, ayah));
-CREATE INDEX hifz_due ON hifz(due);
-CREATE TABLE hifz_word(surah INTEGER, ayah INTEGER, word INTEGER,
-  help INTEGER, PRIMARY KEY (surah, ayah, word));
-CREATE TABLE hifz_answer(at INTEGER PRIMARY KEY, day TEXT, surah INTEGER,
-  ayah INTEGER, answer TEXT, seconds INTEGER);
+CREATE TABLE hifz(surah INTEGER, ayah INTEGER, place INTEGER, step INTEGER,
+  due TEXT, last TEXT, slips TEXT, PRIMARY KEY (surah, ayah));
+CREATE TABLE hifz_answer(id INTEGER PRIMARY KEY, day TEXT, surah INTEGER,
+  ayah INTEGER, recall TEXT, seconds INTEGER);
+CREATE INDEX hifz_answer_day ON hifz_answer(day);
 CREATE TABLE zad_day(day TEXT, step TEXT, PRIMARY KEY (day, step));
 CREATE TABLE zad_pause(first TEXT PRIMARY KEY, last TEXT);
 CREATE TABLE challenge(id INTEGER PRIMARY KEY, json TEXT);
@@ -341,7 +340,9 @@ CREATE TABLE milestone(name TEXT PRIMARY KEY, day TEXT);
 - `quran_read` and `quran_goal_day` stay the truth for reading. Old goal days
   count as finished days.
 - Settings get one new part, `zad`. Older settings and backups still load.
-- The backup takes in all seven tables. Its test fails if one is missing.
+- The backup takes in all six tables. Its test fails if one is missing.
+- `step`, `due` and `last` are empty while a verse waits to be learned. `slips`
+  has the words that needed help.
 
 ### Which day it is
 
@@ -389,7 +390,7 @@ check, and an installation that leaves your alarms unchanged.
 | Phase | Content | Effort | Done when |
 |---|---|---|---|
 | **0. Sources and words** | Check every source. Write all English and Arabic texts for your approval. *Written, see [ZAD-TEXTS.md](ZAD-TEXTS.md)* | S | You approved the list |
-| **1. Foundation** | Tables, rules, review plan, days with rest and pause, backup | M | Old data and old backups load, and a simulated year of reviews stays within the minutes |
+| **1. Foundation** *(built)* | Tables, rules, review plan, days with rest and pause, backup | M | Old data and old backups load, and a simulated year of reviews stays within the minutes |
 | **2. Memorizing** | Adding, learning, reviewing, "I know this already" | L | You can learn Al-Ikhlas and meet it again tomorrow |
 | **3. Today and Zad page** | Today card, map of stars, numbers | M | The goal card is replaced and no old day is missing |
 | **4. Home and reminder** | The quiet row, the reminder, pause | M | Both leave when the day is done, and alarms and other reminders are unchanged |
