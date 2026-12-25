@@ -340,6 +340,9 @@ void main() {
       await start(tester);
       router.go('/quran');
       await settle(tester);
+      // The cards above the list leave little room for it.
+      await tester.drag(find.byType(NestedScrollView), const Offset(0, -300));
+      await settle(tester);
       await tester.tap(find.text('Al-Baqara'));
       await settle(tester);
       expect(page(tester), 7);

@@ -9,6 +9,7 @@ import 'package:ascend/features/quran/presentation/goal_card.dart';
 import 'package:ascend/features/quran/presentation/quran_lists.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/zad/presentation/hifz_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -68,23 +69,31 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                     ),
                   if (surahs.isNotEmpty)
                     SliverToBoxAdapter(child: GoalCard(surahs: surahs)),
+                  if (surahs.isNotEmpty)
+                    SliverToBoxAdapter(child: HifzCard(surahs: surahs)),
                   const SliverToBoxAdapter(child: _Tabs()),
                 ],
               ],
-              body: !loaded.hasValue
-                  ? Unread(
-                      hasFailed: loaded.hasError,
-                      onRetry: () => ref.invalidate(surahsProvider),
-                    )
-                  : query.isNotEmpty
-                  ? QuranSearchResults(query: query, surahs: surahs)
-                  : TabBarView(
-                      children: [
-                        SurahList(surahs: surahs),
-                        JuzList(surahs: surahs),
-                        BookmarkList(surahs: surahs),
-                      ],
-                    ),
+              // Rows paint their colour on the nearest material. On a small
+              // screen that of the page would show it behind the cards.
+              body: Material(
+                type: MaterialType.transparency,
+                clipBehavior: Clip.hardEdge,
+                child: !loaded.hasValue
+                    ? Unread(
+                        hasFailed: loaded.hasError,
+                        onRetry: () => ref.invalidate(surahsProvider),
+                      )
+                    : query.isNotEmpty
+                    ? QuranSearchResults(query: query, surahs: surahs)
+                    : TabBarView(
+                        children: [
+                          SurahList(surahs: surahs),
+                          JuzList(surahs: surahs),
+                          BookmarkList(surahs: surahs),
+                        ],
+                      ),
+              ),
             ),
           ),
         ),

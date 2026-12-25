@@ -4,6 +4,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,7 +44,7 @@ Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
   messenger.showSnackBar(SnackBar(content: Text(done)));
 }
 
-/// Bookmark, copy and share, beside each other.
+/// Bookmark, memorize, copy and share, beside each other.
 class AyahActions extends ConsumerWidget {
   const new({required this.ayah, required this.surah, super.key});
 
@@ -68,6 +69,12 @@ class AyahActions extends ConsumerWidget {
                 ? Icons.bookmark_added_outlined
                 : Icons.bookmark_add_outlined,
           ),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          tooltip: l10n.memorizeFromHere,
+          onPressed: () => unawaited(showAddVerses(context, from: ayah.ref)),
+          icon: const Icon(Icons.school_outlined),
         ),
         const SizedBox(width: 12),
         IconButton.filledTonal(

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
@@ -11,6 +12,11 @@ import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/zad/domain/hifz.dart';
+import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
+import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -32,6 +38,7 @@ const _pages = [
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
   ...['/location', '/reliability'],
   ...['/read-athkar/morning', '/read/2/255', '/read'],
+  '/zad/hifz',
 ];
 
 /// Every page in every language, on a small phone with larger text. Words
@@ -187,6 +194,36 @@ void main() {
         await settle();
         check('$path, further down');
       }
+      // A session with every step: a verse to review, one to learn, the end.
+      final day = CivilDate(2026, 3, 10);
+      await app.services.zad.save([
+        HifzAyah(
+          ref: (surah: 112, ayah: 1),
+          place: 0,
+          memory: Memory(step: 2, due: day, last: day.addDays(-4)),
+          slips: const {1: 2},
+        ),
+        const HifzAyah(ref: (surah: 112, ayah: 2), place: 1),
+      ]);
+      router.go('/');
+      await settle();
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(hifzProvider);
+      for (final path in ['/quran', '/zad/hifz', '/zad/session']) {
+        router.go(path);
+        await settle();
+        check('$path, with verses');
+      }
+      expect(find.byType(CoveredAyahs), findsOne);
+      for (var i = 0; i < 20; i++) {
+        final next = find.byType(FilledButton).hitTestable();
+        if (find.byType(CoveredAyahs).evaluate().isEmpty) break;
+        await tester.ensureVisible(next.first);
+        await tester.tap(next.first, warnIfMissed: false);
+        await settle();
+        check('step ${i + 1} of a session');
+      }
+      expect(find.byType(HifzSessionEnd), findsOne);
       // What only a tap brings up: a reminder's choices and a new alarm.
       router.go('/section/notifications');
       await settle();

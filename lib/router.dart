@@ -23,6 +23,8 @@ import 'package:ascend/features/quran/presentation/quran_reader_screen.dart';
 import 'package:ascend/features/quran/presentation/quran_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/zad/presentation/hifz_screen.dart';
+import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -115,6 +117,11 @@ GoRouter createRouter({
         path: '/read-athkar/:id',
         builder: (_, state) =>
             AthkarReaderScreen(categoryId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: '/zad/hifz', builder: (_, _) => const HifzScreen()),
+      GoRoute(
+        path: '/zad/session',
+        builder: (_, _) => const HifzSessionScreen(),
       ),
       GoRoute(path: '/read', builder: (_, _) => const QuranReaderScreen()),
       GoRoute(
