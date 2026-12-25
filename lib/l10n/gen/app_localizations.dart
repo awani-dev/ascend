@@ -5264,6 +5264,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing needs review now.'**
   String get challengeNothingToReview;
+
+  /// No description provided for @editAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit alarm'**
+  String get editAlarm;
+
+  /// No description provided for @wakeForFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up for Fajr?'**
+  String get wakeForFajr;
+
+  /// No description provided for @wakeForFajrReason.
+  ///
+  /// In en, this message translates to:
+  /// **'An alarm rings until you stop it. The bells on the home screen only send a notification.'**
+  String get wakeForFajrReason;
+
+  /// No description provided for @wakeForFajrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it later under Alarms.'**
+  String get wakeForFajrHint;
 }
 
 class _AppLocalizationsDelegate

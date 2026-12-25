@@ -857,5 +857,9 @@
   "hadithRamadanSource": "al-Bujari 1902, Muslim 2308",
   "challengeLength": "Duración",
   "challengeRamadanLater": "Se puede empezar en Ramadán.",
-  "challengeNothingToReview": "Ahora no hay nada que repasar."
+  "challengeNothingToReview": "Ahora no hay nada que repasar.",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

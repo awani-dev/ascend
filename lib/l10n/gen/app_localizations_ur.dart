@@ -3083,4 +3083,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get challengeNothingToReview => 'ابھی کسی چیز کی دہرائی درکار نہیں۔';
+
+  @override
+  String get editAlarm => 'Edit alarm';
+
+  @override
+  String get wakeForFajr => 'Wake up for Fajr?';
+
+  @override
+  String get wakeForFajrReason =>
+      'An alarm rings until you stop it. The bells on the home screen only send a notification.';
+
+  @override
+  String get wakeForFajrHint => 'You can change it later under Alarms.';
 }

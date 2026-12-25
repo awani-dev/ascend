@@ -823,6 +823,26 @@ void main() {
     expect(find.textContaining('Algerian Ministry'), findsWidgets);
     await tester.tap(find.text('Continue'));
     await tester.settle();
+    // Nothing rings that was not asked for.
+    expect(find.text('Wake up for Fajr?'), findsOneWidget);
+    expect(await a.services.alarms.all(), isEmpty);
+    await tester.tap(find.byType(Switch));
+    await tester.settle();
+    final alarm = (await a.services.alarms.all()).single;
+    expect(alarm.enabled, isTrue);
+    expect(alarm.anchor, const PrayerAnchor(Prayer.fajr));
+    expect(alarm.offset, const Minutes(30));
+    // Going back finds it again, and it can be switched off.
+    await tester.tap(find.text('Back'));
+    await tester.settle();
+    await tester.tap(find.text('Continue'));
+    await tester.settle();
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    await tester.tap(find.byType(Switch));
+    await tester.settle();
+    expect(await a.services.alarms.all(), isEmpty);
+    await tester.tap(find.text('Continue'));
+    await tester.settle();
     await tester.tap(find.text('Start'));
     await tester.settle();
     expect(a.store.value.onboarded, isTrue);

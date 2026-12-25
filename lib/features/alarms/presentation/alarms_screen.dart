@@ -5,17 +5,15 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_order_sheet.dart';
+import 'package:ascend/features/alarms/presentation/alarm_suggestions.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -163,21 +161,9 @@ class _Suggestions extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final draft = ref.read(alarmsProvider.notifier).draft();
-    const daily = WeeklyRepeat(WeeklyRepeat.allDays);
-    final suggestions = [
-      draft.copyWith(offset: const Minutes(30), repeat: daily),
-      draft.copyWith(
-        anchor: const LastThirdAnchor(),
-        offset: const Minutes(0),
-        repeat: daily,
-      ),
-      draft.copyWith(
-        anchor: const PrayerAnchor(Prayer.dhuhr),
-        offset: const Minutes(60),
-        repeat: const WeeklyRepeat({DateTime.friday}),
-      ),
-    ];
+    final suggestions = alarmSuggestions(
+      ref.read(alarmsProvider.notifier).draft(),
+    );
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -214,7 +200,9 @@ class _AlarmTile extends ConsumerWidget {
     // Watched so the shown time follows settings and the date.
     final schedule = ref.watch(prayerScheduleProvider);
     ref.watch(todayProvider);
-    final next = alarm.enabled ? controller.nextTrigger(alarm) : null;
+    // Switched off, it shows when it would ring.
+    final at = controller.nextTrigger(alarm.copyWith(enabled: true));
+    final next = alarm.enabled ? at : null;
     // An alarm wears the sky it will ring under.
     final sky = next == null || schedule == null
         ? null
@@ -257,15 +245,19 @@ class _AlarmTile extends ConsumerWidget {
                                   style: theme.textTheme.titleSmall?.copyWith(
                                     color: color,
                                   ),
+                                )
+                              else if (!alarm.enabled)
+                                Text(
+                                  context.l10n.off,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    color: color,
+                                  ),
                                 ),
                               FadeSwitcher(
-                                child: next != null && schedule != null
+                                child: at != null && schedule != null
                                     ? Text(
-                                        format.time(
-                                          next,
-                                          schedule.place.zoneId,
-                                        ),
-                                        key: ValueKey(next),
+                                        format.time(at, schedule.place.zoneId),
+                                        key: ValueKey(at),
                                         style: theme.textTheme.displayMedium
                                             ?.copyWith(
                                               color: color,
@@ -276,7 +268,7 @@ class _AlarmTile extends ConsumerWidget {
                                     : const SizedBox.shrink(),
                               ),
                               // A clock alarm's rule is the time above.
-                              if (sky == null || alarm.anchor is! ClockAnchor)
+                              if (at == null || alarm.anchor is! ClockAnchor)
                                 Text(
                                   format.alarmRule(alarm),
                                   style: theme.textTheme.titleMedium?.copyWith(

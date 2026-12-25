@@ -18,7 +18,10 @@ void main() {
     }
 
     Future<void> tapText(String text) async {
-      final target = find.text(text).last;
+      // The text of a chosen chip lies beside its checkmark and does not take
+      // the tap itself, the chip does.
+      final chip = find.widgetWithText(RawChip, text);
+      final target = chip.evaluate().isEmpty ? find.text(text).last : chip.last;
       await tester.ensureVisible(target);
       await settle();
       await tester.tap(target);

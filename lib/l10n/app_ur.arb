@@ -857,5 +857,9 @@
   "hadithRamadanSource": "بخاری 1902، مسلم 2308",
   "challengeLength": "مدت",
   "challengeRamadanLater": "اسے رمضان میں شروع کیا جا سکتا ہے۔",
-  "challengeNothingToReview": "ابھی کسی چیز کی دہرائی درکار نہیں۔"
+  "challengeNothingToReview": "ابھی کسی چیز کی دہرائی درکار نہیں۔",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

@@ -97,6 +97,43 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('the alarms page names what keeps an alarm from being heard', (
+    tester,
+  ) async {
+    final app = await open(
+      tester,
+      phone: (device) => device
+        ..alarmVolumeLow = true
+        ..fullScreen = true,
+    );
+    GoRouter.of(tester.element(find.text('Start test'))).go('/alarms');
+    await settle(tester);
+    expect(find.text('Alarm volume is at its lowest'), findsOneWidget);
+    expect(find.textContaining('You may not hear an alarm'), findsOneWidget);
+
+    // After saving, it stands beside the time that is left.
+    await tester.tap(find.text('30 minutes before Fajr'));
+    await settle(tester);
+    expect(find.text('Edit alarm'), findsOneWidget);
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+    expect(
+      find.textContaining(
+        RegExp(r'^Rings in .*\nAlarm volume is at its lowest'),
+      ),
+      findsOneWidget,
+    );
+
+    // Nothing is said about alarms that are off.
+    await tester.tap(find.byType(Switch));
+    await settle(tester);
+    expect(find.text('Alarm volume is at its lowest'), findsNothing);
+    expect(find.text('Off'), findsOneWidget);
+    expect(find.text('04:30'), findsOneWidget);
+    expect((await app.services.alarms.all()).single.enabled, isFalse);
+    await close(tester);
+  });
+
   testWidgets('it says so when nothing is in the way', (tester) async {
     await open(tester, phone: (device) => device.fullScreen = true);
     expect(

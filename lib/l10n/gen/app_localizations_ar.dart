@@ -3151,4 +3151,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get challengeNothingToReview => 'لا شيء يحتاج إلى مراجعة الآن.';
+
+  @override
+  String get editAlarm => 'تعديل المنبّه';
+
+  @override
+  String get wakeForFajr => 'أتريد الاستيقاظ للفجر؟';
+
+  @override
+  String get wakeForFajrReason =>
+      'يرنّ المنبّه حتى توقفه. أما الأجراس في الشاشة الرئيسية فترسل إشعارًا فقط.';
+
+  @override
+  String get wakeForFajrHint => 'يمكنك تغييره لاحقًا في «المنبّهات».';
 }

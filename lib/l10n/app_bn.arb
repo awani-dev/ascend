@@ -857,5 +857,9 @@
   "hadithRamadanSource": "বুখারী 1902, মুসলিম 2308",
   "challengeLength": "মেয়াদ",
   "challengeRamadanLater": "রমজানে এটি শুরু করা যাবে।",
-  "challengeNothingToReview": "এখন কিছু পুনরাবৃত্তির দরকার নেই।"
+  "challengeNothingToReview": "এখন কিছু পুনরাবৃত্তির দরকার নেই।",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

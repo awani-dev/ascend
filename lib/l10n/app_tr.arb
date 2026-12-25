@@ -857,5 +857,9 @@
   "hadithRamadanSource": "Buhârî 1902, Müslim 2308",
   "challengeLength": "Süre",
   "challengeRamadanLater": "Ramazanda başlatılabilir.",
-  "challengeNothingToReview": "Şu anda tekrar isteyen bir şey yok."
+  "challengeNothingToReview": "Şu anda tekrar isteyen bir şey yok.",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

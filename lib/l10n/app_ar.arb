@@ -864,5 +864,9 @@
   "hadithRamadanSource": "البخاري، برقم 1902، ومسلم، برقم 2308",
   "challengeLength": "المدة",
   "challengeRamadanLater": "يمكن بدؤه في رمضان.",
-  "challengeNothingToReview": "لا شيء يحتاج إلى مراجعة الآن."
+  "challengeNothingToReview": "لا شيء يحتاج إلى مراجعة الآن.",
+  "editAlarm": "تعديل المنبّه",
+  "wakeForFajr": "أتريد الاستيقاظ للفجر؟",
+  "wakeForFajrReason": "يرنّ المنبّه حتى توقفه. أما الأجراس في الشاشة الرئيسية فترسل إشعارًا فقط.",
+  "wakeForFajrHint": "يمكنك تغييره لاحقًا في «المنبّهات»."
 }

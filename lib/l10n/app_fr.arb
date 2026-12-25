@@ -864,5 +864,9 @@
   "hadithRamadanSource": "al-Bukhari 1902, Muslim 2308",
   "challengeLength": "Durée",
   "challengeRamadanLater": "Il peut commencer pendant le Ramadan.",
-  "challengeNothingToReview": "Rien n’a besoin d’être révisé pour l’instant."
+  "challengeNothingToReview": "Rien n’a besoin d’être révisé pour l’instant.",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

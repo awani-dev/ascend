@@ -454,7 +454,6 @@ class _Offsets extends ConsumerWidget {
             for (final minutes in {..._choices, ...values}.toList()..sort())
               FilterChip(
                 label: Text(format.minutes(minutes)),
-                showCheckmark: false,
                 selected: values.contains(minutes),
                 onSelected: (on) => onChanged(
                   on ? {...values, minutes} : values.difference({minutes}),

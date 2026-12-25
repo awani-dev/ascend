@@ -5,6 +5,8 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
+import 'package:ascend/features/alarms/presentation/alarm_suggestions.dart';
+import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -16,9 +18,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Step { language, location, method, permissions }
+enum _Step { language, location, method, alarm, permissions }
 
-/// First launch: language, location, method, permissions. Works offline.
+/// First launch: language, location, method, an alarm for Fajr, permissions.
+/// Works offline.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -91,6 +94,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               _Step.language => l10n.welcome,
                               _Step.location => l10n.whereAreYou,
                               _Step.method => l10n.howCalculated,
+                              _Step.alarm => l10n.wakeForFajr,
                               _Step.permissions => l10n.stayOnTime,
                             },
                             style: context.titleFont(
@@ -102,6 +106,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             _Step.language => l10n.offlinePromise,
                             _Step.location => l10n.locationReason,
                             _Step.method => l10n.methodReason,
+                            _Step.alarm => l10n.wakeForFajrReason,
                             _Step.permissions => l10n.permissionsReason,
                           }, style: theme.textTheme.bodyLarge),
                           const SizedBox(height: 20),
@@ -111,6 +116,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ),
                             _Step.location => const _LocationStep(),
                             _Step.method => const _MethodStep(),
+                            _Step.alarm => const _AlarmStep(),
                             _Step.permissions => const PermissionList(),
                           },
                         ],
@@ -238,6 +244,60 @@ class _LocationStep extends ConsumerWidget {
               .read(settingsProvider.notifier)
               .setPlace(place, suggestMethod: true),
         ),
+      ],
+    );
+  }
+}
+
+/// The first of the ready-made alarms. It is off, so nothing rings that was
+/// not asked for.
+class _AlarmStep extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    final saved = ref.watch(alarmsProvider);
+    final controller = ref.read(alarmsProvider.notifier);
+    final offer = fajrSuggestion(controller.draft());
+    // Found again after going back, or after leaving the setup half done.
+    final set = saved.value
+        ?.where(
+          (alarm) =>
+              alarm.enabled &&
+              alarm.anchor == offer.anchor &&
+              alarm.offset == offer.offset,
+        )
+        .firstOrNull;
+    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
+    final next = controller.nextTrigger(offer);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: SwitchListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: Space.lg,
+              vertical: Space.xs,
+            ),
+            title: Text(format.alarmRule(offer)),
+            subtitle: Text(
+              [
+                format.repeat(offer.repeat),
+                if (next != null && zone != null) format.time(next, zone),
+              ].join(' · '),
+            ),
+            value: set != null,
+            onChanged: !saved.hasValue
+                ? null
+                : (on) => unawaited(
+                    on ? controller.save(offer) : controller.delete(set!.id),
+                  ),
+          ),
+        ),
+        const SizedBox(height: Space.md),
+        HintText(context.l10n.wakeForFajrHint),
       ],
     );
   }

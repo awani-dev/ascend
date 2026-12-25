@@ -157,7 +157,6 @@ class _Weekly extends ConsumerWidget {
             for (final day in ordered)
               FilterChip(
                 label: Text(format.weekdayShort(day)),
-                showCheckmark: false,
                 selected: repeat.weekdays.contains(day),
                 onSelected: (on) => onRepeat(
                   WeeklyRepeat(
@@ -387,7 +386,6 @@ class _DayChips extends ConsumerWidget {
         for (var day = 1; day <= length; day++)
           FilterChip(
             label: Text(format.digits(day)),
-            showCheckmark: false,
             selected: days.contains(day),
             onSelected: (on) =>
                 onChanged(on ? {...days, day} : days.difference({day})),

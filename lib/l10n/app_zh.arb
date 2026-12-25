@@ -857,5 +857,9 @@
   "hadithRamadanSource": "布哈里圣训集 1902，穆斯林圣训集 2308",
   "challengeLength": "期限",
   "challengeRamadanLater": "可在斋月开始。",
-  "challengeNothingToReview": "目前没有需要复习的内容。"
+  "challengeNothingToReview": "目前没有需要复习的内容。",
+  "editAlarm": "Edit alarm",
+  "wakeForFajr": "Wake up for Fajr?",
+  "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
+  "wakeForFajrHint": "You can change it later under Alarms."
 }

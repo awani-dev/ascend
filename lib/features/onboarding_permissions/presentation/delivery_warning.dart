@@ -1,5 +1,6 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,22 +47,20 @@ class _DeliveryWarningState extends ConsumerState<DeliveryWarning> {
         ref.watch(alarmsProvider).value?.any((alarm) => alarm.enabled) ?? false;
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
     final hasFailed = ref.watch(planFailedProvider);
-    final (icon, text) = switch (status) {
-      _ when hasFailed => (Icons.sync_problem_outlined, l10n.planFailed),
-      final s? when !s.notifications => (
-        Icons.notifications_off_outlined,
-        l10n.notificationsBlocked,
-      ),
-      final s? when isAndroid && !s.exactAlarms => (
-        Icons.alarm_off_outlined,
-        l10n.permissionExactWhy,
-      ),
-      _ => (null, ''),
-    };
-    final isAwaited = hasAlarms || (hasReminders && !widget.onlyAlarms);
-    if (icon == null || !(hasFailed || isAwaited)) {
-      return const SizedBox.shrink();
-    }
+    final problem = hasFailed
+        ? (
+            icon: Icons.sync_problem_outlined,
+            title: l10n.planFailed,
+            why: l10n.planFailedHint,
+          )
+        : status == null
+        ? null
+        : widget.onlyAlarms
+        ? (hasAlarms ? alarmProblem(l10n, status, isAndroid: isAndroid) : null)
+        : !hasAlarms && !hasReminders
+        ? null
+        : reminderProblem(l10n, status, isAndroid: isAndroid);
+    if (problem == null) return const SizedBox.shrink();
     final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -71,9 +70,12 @@ class _DeliveryWarningState extends ConsumerState<DeliveryWarning> {
         child: ListTile(
           textColor: colors.onErrorContainer,
           iconColor: colors.onErrorContainer,
-          leading: Icon(icon),
-          title: Text(text, style: Theme.of(context).textTheme.bodyLarge),
-          subtitle: hasFailed ? Text(l10n.planFailedHint) : null,
+          leading: Icon(problem.icon),
+          title: Text(
+            problem.title,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          subtitle: problem.why == null ? null : Text(problem.why!),
           trailing: Icon(
             hasFailed ? Icons.refresh_outlined : Icons.chevron_right_outlined,
           ),

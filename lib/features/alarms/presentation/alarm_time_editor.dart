@@ -37,8 +37,9 @@ class AlarmTimeEditor extends ConsumerWidget {
           runSpacing: 4,
           children: [
             ChoiceChip(
-              avatar: const Icon(Icons.schedule_outlined),
-              showCheckmark: false,
+              avatar: anchor is ClockAnchor
+                  ? null
+                  : const Icon(Icons.schedule_outlined),
               label: Text(l10n.clockTime),
               selected: anchor is ClockAnchor,
               onSelected: (_) {
