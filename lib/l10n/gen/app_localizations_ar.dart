@@ -3164,4 +3164,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wakeForFajrHint => 'يمكنك تغييره لاحقًا في «المنبّهات».';
+
+  @override
+  String get countAnywhere => 'اضغط في أي مكان للعدّ.';
+
+  @override
+  String get done => 'تم';
 }

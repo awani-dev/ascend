@@ -5,6 +5,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
+import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
@@ -195,8 +196,8 @@ class _DateLine extends ConsumerWidget {
               FastingNote(
                 color: colors.onSurfaceVariant,
                 activeColor: colors.primary,
-                // The athkar have the card while their time lasts.
-                hasCard: ref.watch(activeAthkarProvider) == null,
+                // The athkar have the card until they are said.
+                hasCard: ref.watch(dueAthkarProvider) == null,
               ),
             ],
           ),

@@ -11,6 +11,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
+import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -238,11 +239,12 @@ class _SkyTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
+    final isSaid = ref.watch(isAthkarSaidProvider(category.id));
     return Card(
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: Corners.card,
-        side: isNow
+        side: isNow && !isSaid
             ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 2)
             : BorderSide.none,
       ),
@@ -262,7 +264,9 @@ class _SkyTile extends ConsumerWidget {
                     style: context.titleFont(text.titleLarge),
                   ),
                   const SizedBox(height: 4),
-                  if (isNow)
+                  if (isSaid)
+                    Text(context.l10n.doneToday, style: text.bodyMedium)
+                  else if (isNow)
                     Text(context.l10n.timeForThis, style: text.bodyMedium)
                   else
                     ValuePill(ref.formatter(context).digits(category.count)),

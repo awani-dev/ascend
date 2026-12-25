@@ -7,6 +7,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
+import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -36,14 +37,14 @@ class DhikrTile extends ConsumerWidget {
   }
 }
 
-/// What matters now: the athkar while their time lasts, or else the time left
-/// of the fast. Nothing stands here on other days.
+/// What matters now: the athkar while their time lasts and until they are said,
+/// or else the time left of the fast. Nothing stands here on other days.
 class NowOnHome extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final due = ref.watch(activeAthkarProvider);
+    final due = ref.watch(dueAthkarProvider);
     if (due == null) return const IftarCard();
     final l10n = context.l10n;
     final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;

@@ -967,5 +967,7 @@
   "editAlarm": "Edit alarm",
   "wakeForFajr": "Wake up for Fajr?",
   "wakeForFajrReason": "An alarm rings until you stop it. The bells on the home screen only send a notification.",
-  "wakeForFajrHint": "You can change it later under Alarms."
+  "wakeForFajrHint": "You can change it later under Alarms.",
+  "countAnywhere": "Tap anywhere to count.",
+  "done": "Done"
 }

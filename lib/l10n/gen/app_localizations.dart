@@ -5288,6 +5288,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change it later under Alarms.'**
   String get wakeForFajrHint;
+
+  /// No description provided for @countAnywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to count.'**
+  String get countAnywhere;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
 }
 
 class _AppLocalizationsDelegate

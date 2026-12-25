@@ -1,6 +1,9 @@
 import 'package:ascend/app.dart';
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -107,5 +110,137 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
+  Future<TestApp> open(
+    WidgetTester tester, {
+    AthkarSettings athkar = const AthkarSettings(),
+  }) async {
+    tester.view
+      ..physicalSize = const Size(599, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final app = TestApp(
+      now: local(zone, 2026, 3, 10, 17),
+      athkar: _TwoAthkar(),
+      settings: AppSettings(onboarded: true, place: algiers, athkar: athkar),
+    );
+    await tester.pumpWidget(app.wrap(const AscendApp()));
+    await settle(tester);
+    return app;
+  }
+
+  Future<void> close(WidgetTester tester) async {
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  String position(WidgetTester tester) =>
+      tester.widget<ValuePill>(find.byType(ValuePill)).text;
+
+  testWidgets('a tap too many can be taken back, also on the page before', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(find.text('Evening athkar'));
+    await settle(tester);
+    final undo = find.byTooltip('Undo one');
+    expect(find.text('Tap anywhere to count.'), findsOneWidget);
+    // While there is nothing to undo, a tap on the button counts nothing.
+    await tester.tap(undo);
+    await tester.tap(find.byTooltip('Previous page'));
+    await settle(tester);
+    expect(position(tester), '1 / 2');
+    expect(find.text('Tap anywhere to count.'), findsOneWidget);
+
+    await tester.tap(find.byType(CircularProgressIndicator));
+    await settle(tester);
+    expect(position(tester), '2 / 2');
+    expect(find.text('Tap anywhere to count.'), findsNothing);
+    await tester.tap(undo);
+    await settle(tester);
+    expect(position(tester), '1 / 2');
+    expect(find.text('Tap anywhere to count.'), findsOneWidget);
+
+    // Turning the page counts nothing, and leaves nothing to undo.
+    await tester.tap(find.byTooltip('Next page'));
+    await settle(tester);
+    expect(position(tester), '2 / 2');
+    await tester.tap(undo);
+    await settle(tester);
+    expect(position(tester), '2 / 2');
+    await close(tester);
+  });
+
+  testWidgets('athkar can be counted with a keyboard', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Evening athkar'));
+    await settle(tester);
+    final ring = find.ancestor(
+      of: find.byType(CircularProgressIndicator),
+      matching: find.byType(InkWell),
+    );
+    bool isFocused() =>
+        Focus.of(tester.element(find.byType(CircularProgressIndicator)))
+            .hasPrimaryFocus;
+    for (var i = 0; i < 20 && !isFocused(); i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+    expect(ring, findsOneWidget);
+    expect(isFocused(), isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(position(tester), '2 / 2');
+    // The next one can be counted at once.
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(find.text('Done'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('athkar that were said leave the card on home', (tester) async {
+    for (final resets in [true, false]) {
+      await open(tester, athkar: AthkarSettings(dailyReset: resets));
+      expect(find.byType(NowCard), findsOneWidget);
+      await tester.tap(find.text('Evening athkar'));
+      await settle(tester);
+      for (var i = 0; i < 2; i++) {
+        expect(find.text('Done'), findsNothing);
+        await tester.tap(find.byType(CircularProgressIndicator));
+        await settle(tester);
+      }
+      expect(find.text('All done. May Allah accept it.'), findsOneWidget);
+      // One tap more changes nothing and does not leave the page.
+      await tester.tap(find.byType(CircularProgressIndicator));
+      await settle(tester);
+      expect(position(tester), '2 / 2');
+      await tester.tap(find.text('Done'));
+      await settle(tester);
+      expect(find.byType(ValuePill), findsNothing);
+      // This day is in Ramadan, so the time left of the fast takes its place.
+      // Counts that are kept would hide the athkar for good.
+      Finder onCard(String text) => find.descendant(
+        of: find.byType(NowCard),
+        matching: find.textContaining(text),
+      );
+      expect(onCard('Evening athkar'), resets ? findsNothing : findsOneWidget);
+      expect(onCard('Iftar in'), resets ? findsOneWidget : findsNothing);
+      GoRouter.of(tester.element(find.byType(NavigationBar))).go('/athkar');
+      await settle(tester);
+      expect(find.text('Done today'), resets ? findsOneWidget : findsNothing);
+      expect(
+        find.text('Now is the time for these'),
+        resets ? findsNothing : findsOneWidget,
+      );
+      await close(tester);
+    }
   });
 }

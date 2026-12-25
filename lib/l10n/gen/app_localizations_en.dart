@@ -3103,4 +3103,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wakeForFajrHint => 'You can change it later under Alarms.';
+
+  @override
+  String get countAnywhere => 'Tap anywhere to count.';
+
+  @override
+  String get done => 'Done';
 }
