@@ -252,6 +252,8 @@ On both platforms:
 - [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
 - [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Continue reading has not moved.
 - [ ] Turn on TalkBack or VoiceOver in a session. It does not read out covered words.
+- [ ] Switch on Dhikr as a third step and finish one round in the counter. The Today card ticks it off.
+- [ ] Use TalkBack or VoiceOver on the Zad page. Each star says its surah, how well it is known and how many verses.
 
 ## Known limitations
 

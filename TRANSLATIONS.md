@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 227 texts
+## Arabic (`ar`): 244 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -242,8 +242,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | البخاري، برقم 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | تعاهدوا القرآن، فوالذي نفسي بيده لهو أشدّ تفصّيًا من الإبل في عُقُلها. |
 | hadithKeepGoingSource | al-Bukhari 5033 | البخاري، برقم 5033 |
+| zad | Zad | زاد |
+| zadLine | What you read, learn and say | ما تقرؤه وتحفظه وتذكر الله به |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | الزاد ما يتزوّد به المسافر. وفي سورة البقرة (197) أن خير الزاد التقوى. |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{قراءة آية واحدة} =2{قراءة آيتين} few{قراءة {count} آيات} many{قراءة {count} آية} other{قراءة {count} آية}} |
+| dhikrStep | One round of dhikr or your athkar | جولة ذكر أو أذكارك |
+| carryOn | Carry on where you stopped. | تابع من حيث توقفت. |
+| progressOf | {count} of {total} | {count} من {total} |
+| yourSurahs | Your 114 surahs | سورك الـ114 |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{آية مقروءة} =2{آيتان مقروءتان} other{آيات مقروءة}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{آية محفوظة} =2{آيتان محفوظتان} other{آيات محفوظة}} |
+| lastFiveWeeks | Last 5 weeks | آخر 5 أسابيع |
+| restDayHint | One missed day a week does not end your days in a row. | يوم فائت واحد في الأسبوع لا يقطع أيامك المتتالية. |
+| showZad | Show Zad | إظهار زاد |
+| zadHidden | Hidden everywhere. Your progress is kept. | مخفي في كل مكان، ويبقى تقدّمك محفوظًا. |
+| dhikrThird | Dhikr as a third step | الذكر خطوة ثالثة |
+| stepsDoneToday | {done} of {total} steps done today | أُنجزت {done} من {total} خطوات اليوم |
+| surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
 
-## French (`fr`): 227 texts
+## French (`fr`): 244 texts
 
 | Key | English | French |
 |---|---|---|
@@ -474,8 +491,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Révisez régulièrement le Coran. Par Celui qui tient mon âme dans Sa main, il s’échappe plus vite que les chameaux de leurs entraves. |
 | hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Ce que vous lisez, apprenez et dites |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad signifie les provisions d’un voyage. Le Coran dit que la meilleure provision est la taqwa (al-Baqara 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Lire {count} verset} other{Lire {count} versets}} |
+| dhikrStep | One round of dhikr or your athkar | Une série de dhikr ou vos athkar |
+| carryOn | Carry on where you stopped. | Reprenez là où vous vous êtes arrêté. |
+| progressOf | {count} of {total} | {count} sur {total} |
+| yourSurahs | Your 114 surahs | Vos 114 sourates |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{verset lu} other{versets lus}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{verset su} other{versets sus}} |
+| lastFiveWeeks | Last 5 weeks | 5 dernières semaines |
+| restDayHint | One missed day a week does not end your days in a row. | Un jour manqué par semaine n’interrompt pas vos jours d’affilée. |
+| showZad | Show Zad | Afficher Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | Masqué partout. Votre progression est conservée. |
+| dhikrThird | Dhikr as a third step | Le dhikr comme troisième étape |
+| stepsDoneToday | {done} of {total} steps done today | {done} étapes sur {total} faites aujourd’hui |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Spanish (`es`): 228 texts
+## Spanish (`es`): 245 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -707,8 +741,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | al-Bujari 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Repasad el Corán con constancia. Por Aquel en cuya mano está mi alma, se escapa más rápido que los camellos de sus cuerdas. |
 | hadithKeepGoingSource | al-Bukhari 5033 | al-Bujari 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Lo que lees, aprendes y dices |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad significa las provisiones para un viaje. El Corán dice que la mejor provisión es la taqwa (al-Baqara 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Leer {count} versículo} other{Leer {count} versículos}} |
+| dhikrStep | One round of dhikr or your athkar | Una ronda de dhikr o tus adhkar |
+| carryOn | Carry on where you stopped. | Sigue donde lo dejaste. |
+| progressOf | {count} of {total} | {count} de {total} |
+| yourSurahs | Your 114 surahs | Tus 114 suras |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{versículo leído} other{versículos leídos}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{versículo sabido} other{versículos sabidos}} |
+| lastFiveWeeks | Last 5 weeks | Últimas 5 semanas |
+| restDayHint | One missed day a week does not end your days in a row. | Un día perdido a la semana no corta tus días seguidos. |
+| showZad | Show Zad | Mostrar Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | Oculto en todas partes. Tu progreso se conserva. |
+| dhikrThird | Dhikr as a third step | El dhikr como tercer paso |
+| stepsDoneToday | {done} of {total} steps done today | {done} de {total} pasos hechos hoy |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Portuguese (`pt`): 227 texts
+## Portuguese (`pt`): 244 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -939,8 +990,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Revisai sempre o Alcorão. Por Aquele em cuja mão está a minha alma, ele escapa mais depressa do que os camelos das suas cordas. |
 | hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | O que você lê, aprende e diz |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad significa provisões para uma viagem. O Alcorão diz que a melhor provisão é a taqwa (al-Baqara 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Ler {count} versículo} other{Ler {count} versículos}} |
+| dhikrStep | One round of dhikr or your athkar | Uma rodada de dhikr ou seus adhkar |
+| carryOn | Carry on where you stopped. | Continue de onde parou. |
+| progressOf | {count} of {total} | {count} de {total} |
+| yourSurahs | Your 114 surahs | Suas 114 suras |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{versículo lido} other{versículos lidos}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{versículo sabido} other{versículos sabidos}} |
+| lastFiveWeeks | Last 5 weeks | Últimas 5 semanas |
+| restDayHint | One missed day a week does not end your days in a row. | Um dia perdido por semana não interrompe seus dias seguidos. |
+| showZad | Show Zad | Mostrar Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | Oculto em todos os lugares. Seu progresso é mantido. |
+| dhikrThird | Dhikr as a third step | O dhikr como terceiro passo |
+| stepsDoneToday | {done} of {total} steps done today | {done} de {total} passos feitos hoje |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## German (`de`): 226 texts
+## German (`de`): 243 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1170,8 +1238,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Wiederholt den Quran beständig. Bei Dem, in Dessen Hand meine Seele ist, er entgleitet schneller als Kamele ihren Stricken. |
 | hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Was du liest, lernst und sprichst |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad heißt Wegzehrung. Im Quran steht, dass die beste Wegzehrung Taqwa ist (al-Baqara 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} Vers lesen} other{{count} Verse lesen}} |
+| dhikrStep | One round of dhikr or your athkar | Eine Runde Dhikr oder deine Adhkar |
+| carryOn | Carry on where you stopped. | Mach weiter, wo du aufgehört hast. |
+| progressOf | {count} of {total} | {count} von {total} |
+| yourSurahs | Your 114 surahs | Deine 114 Suren |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{Vers gelesen} other{Verse gelesen}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{Vers gekonnt} other{Verse gekonnt}} |
+| lastFiveWeeks | Last 5 weeks | Letzte 5 Wochen |
+| restDayHint | One missed day a week does not end your days in a row. | Ein verpasster Tag in der Woche beendet deine Tage in Folge nicht. |
+| showZad | Show Zad | Zad anzeigen |
+| zadHidden | Hidden everywhere. Your progress is kept. | Überall ausgeblendet. Dein Fortschritt bleibt erhalten. |
+| dhikrThird | Dhikr as a third step | Dhikr als dritter Schritt |
+| stepsDoneToday | {done} of {total} steps done today | {done} von {total} Schritten heute geschafft |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Turkish (`tr`): 228 texts
+## Turkish (`tr`): 245 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1403,8 +1488,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | Buhârî 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Kur’an’ı sürekli tekrar edin. Canım elinde olana yemin ederim ki o, develerin bağlarından kurtulmasından daha hızlı kaçar. |
 | hadithKeepGoingSource | al-Bukhari 5033 | Buhârî 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Okuduklarınız, ezberledikleriniz ve zikirleriniz |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad, yolculuk azığı demektir. Kur’an, azığın en hayırlısının takva olduğunu söyler (Bakara 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{{count} ayet oku}} |
+| dhikrStep | One round of dhikr or your athkar | Bir tur zikir veya günlük zikirleriniz |
+| carryOn | Carry on where you stopped. | Kaldığınız yerden devam edin. |
+| progressOf | {count} of {total} | {count} / {total} |
+| yourSurahs | Your 114 surahs | 114 sureniz |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{okunan ayet}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{bilinen ayet}} |
+| lastFiveWeeks | Last 5 weeks | Son 5 hafta |
+| restDayHint | One missed day a week does not end your days in a row. | Haftada bir kaçırılan gün, art arda günlerinizi bozmaz. |
+| showZad | Show Zad | Zad’ı göster |
+| zadHidden | Hidden everywhere. Your progress is kept. | Her yerde gizli. İlerlemeniz korunur. |
+| dhikrThird | Dhikr as a third step | Üçüncü adım olarak zikir |
+| stepsDoneToday | {done} of {total} steps done today | Bugün {total} adımdan {done} tamamlandı |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Indonesian (`id`): 228 texts
+## Indonesian (`id`): 245 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -1636,8 +1738,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Jagalah Al-Qur’an dengan terus mengulangnya. Demi Dia yang jiwaku di tangan-Nya, ia lebih cepat lepas daripada unta dari ikatannya. |
 | hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Yang Anda baca, hafalkan, dan ucapkan |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad berarti bekal perjalanan. Al-Qur’an menyebutkan bahwa sebaik-baik bekal adalah takwa (al-Baqarah 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{Baca {count} ayat}} |
+| dhikrStep | One round of dhikr or your athkar | Satu putaran zikir atau zikir harian Anda |
+| carryOn | Carry on where you stopped. | Lanjutkan dari tempat Anda berhenti. |
+| progressOf | {count} of {total} | {count} dari {total} |
+| yourSurahs | Your 114 surahs | 114 surah Anda |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{ayat dibaca}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{ayat dihafal}} |
+| lastFiveWeeks | Last 5 weeks | 5 minggu terakhir |
+| restDayHint | One missed day a week does not end your days in a row. | Satu hari terlewat dalam seminggu tidak memutus hari berturut-turut Anda. |
+| showZad | Show Zad | Tampilkan Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | Disembunyikan di mana-mana. Kemajuan Anda tetap tersimpan. |
+| dhikrThird | Dhikr as a third step | Zikir sebagai langkah ketiga |
+| stepsDoneToday | {done} of {total} steps done today | {done} dari {total} langkah selesai hari ini |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Russian (`ru`): 226 texts
+## Russian (`ru`): 243 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -1867,8 +1986,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | аль-Бухари 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Постоянно повторяйте Коран. Клянусь Тем, в Чьей руке моя душа, он ускользает быстрее, чем верблюды из своих пут. |
 | hadithKeepGoingSource | al-Bukhari 5033 | аль-Бухари 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | Что вы читаете, учите и произносите |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad — это припасы в дорогу. В Коране сказано, что лучший припас — таква (аль-Бакара, 197). |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, one{Прочитать {count} аят} few{Прочитать {count} аята} many{Прочитать {count} аятов} other{Прочитать {count} аята}} |
+| dhikrStep | One round of dhikr or your athkar | Один круг зикра или ваши азкары |
+| carryOn | Carry on where you stopped. | Продолжайте с того места, где остановились. |
+| progressOf | {count} of {total} | {count} из {total} |
+| yourSurahs | Your 114 surahs | Ваши 114 сур |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, one{аят прочитан} few{аята прочитано} many{аятов прочитано} other{аята прочитано}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, one{аят выучен} few{аята выучено} many{аятов выучено} other{аята выучено}} |
+| lastFiveWeeks | Last 5 weeks | Последние 5 недель |
+| restDayHint | One missed day a week does not end your days in a row. | Один пропущенный день в неделю не прерывает ваши дни подряд. |
+| showZad | Show Zad | Показывать Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | Скрыто везде. Ваш прогресс сохраняется. |
+| dhikrThird | Dhikr as a third step | Зикр как третий шаг |
+| stepsDoneToday | {done} of {total} steps done today | Сегодня выполнено шагов: {done} из {total} |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Chinese (`zh`): 226 texts
+## Chinese (`zh`): 243 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2098,8 +2234,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | 布哈里圣训集 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | 你们要经常温习《古兰经》。以掌握我生命的主发誓，它比骆驼挣脱绳索溜走得更快。 |
 | hadithKeepGoingSource | al-Bukhari 5033 | 布哈里圣训集 5033 |
+| zad | Zad | Zad |
+| zadLine | What you read, learn and say | 您所读、所背、所念的 |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad 意为旅途的干粮。《古兰经》说，最好的干粮是敬畏（黄牛章 197）。 |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{读 {count} 节}} |
+| dhikrStep | One round of dhikr or your athkar | 一轮记主，或您的记主词 |
+| carryOn | Carry on where you stopped. | 从您停下的地方继续。 |
+| progressOf | {count} of {total} | {count}/{total} |
+| yourSurahs | Your 114 surahs | 您的 114 章 |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{节已读}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{节已背会}} |
+| lastFiveWeeks | Last 5 weeks | 最近 5 周 |
+| restDayHint | One missed day a week does not end your days in a row. | 每周漏掉一天不会中断您的连续天数。 |
+| showZad | Show Zad | 显示 Zad |
+| zadHidden | Hidden everywhere. Your progress is kept. | 已在各处隐藏。您的进度会保留。 |
+| dhikrThird | Dhikr as a third step | 将记主作为第三步 |
+| stepsDoneToday | {done} of {total} steps done today | 今天已完成 {done}/{total} 步 |
+| surahState | {surah}, {state}, {verses} | {surah}，{state}，{verses} |
 
-## Hindi (`hi`): 227 texts
+## Hindi (`hi`): 244 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -2330,8 +2483,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | बुख़ारी 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | क़ुरआन को बराबर दोहराते रहो। उसकी क़सम जिसके हाथ में मेरी जान है, यह ऊँटों के अपनी रस्सियों से छूटने से भी तेज़ निकल जाता है। |
 | hadithKeepGoingSource | al-Bukhari 5033 | बुख़ारी 5033 |
+| zad | Zad | ज़ाद |
+| zadLine | What you read, learn and say | जो आप पढ़ते, याद करते और कहते हैं |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | ज़ाद का अर्थ है सफ़र का सामान। क़ुरआन में है कि सबसे अच्छा सामान तक़वा है (अल-बक़रह 197)। |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} आयत पढ़ें} other{{count} आयतें पढ़ें}} |
+| dhikrStep | One round of dhikr or your athkar | ज़िक्र का एक दौर या आपके अज़कार |
+| carryOn | Carry on where you stopped. | जहाँ रुके थे, वहीं से आगे बढ़ें। |
+| progressOf | {count} of {total} | {total} में से {count} |
+| yourSurahs | Your 114 surahs | आपकी 114 सूरतें |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{आयत पढ़ी} other{आयतें पढ़ीं}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{आयत याद} other{आयतें याद}} |
+| lastFiveWeeks | Last 5 weeks | पिछले 5 हफ़्ते |
+| restDayHint | One missed day a week does not end your days in a row. | हफ़्ते में एक दिन छूटने से आपके लगातार दिन नहीं टूटते। |
+| showZad | Show Zad | ज़ाद दिखाएँ |
+| zadHidden | Hidden everywhere. Your progress is kept. | हर जगह छिपा है। आपकी प्रगति बनी रहती है। |
+| dhikrThird | Dhikr as a third step | ज़िक्र तीसरा क़दम |
+| stepsDoneToday | {done} of {total} steps done today | आज {total} में से {done} क़दम पूरे |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Bengali (`bn`): 227 texts
+## Bengali (`bn`): 244 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -2562,8 +2732,25 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | বুখারী 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | কুরআন নিয়মিত পুনরাবৃত্তি করতে থাকো। যাঁর হাতে আমার প্রাণ তাঁর শপথ, এটি দড়ি থেকে উটের ছুটে যাওয়ার চেয়েও দ্রুত চলে যায়। |
 | hadithKeepGoingSource | al-Bukhari 5033 | বুখারী 5033 |
+| zad | Zad | যাদ |
+| zadLine | What you read, learn and say | আপনি যা পড়েন, মুখস্থ করেন ও বলেন |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | যাদ অর্থ সফরের পাথেয়। কুরআনে আছে, সর্বোত্তম পাথেয় হলো তাকওয়া (আল-বাকারা 197)। |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{{count} আয়াত পড়ুন}} |
+| dhikrStep | One round of dhikr or your athkar | এক দফা জিকির বা আপনার সকাল-সন্ধ্যার জিকির |
+| carryOn | Carry on where you stopped. | যেখানে থেমেছিলেন, সেখান থেকে চালিয়ে যান। |
+| progressOf | {count} of {total} | {total}-এর মধ্যে {count} |
+| yourSurahs | Your 114 surahs | আপনার 114টি সূরা |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{আয়াত পড়া হয়েছে}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{আয়াত মুখস্থ}} |
+| lastFiveWeeks | Last 5 weeks | গত 5 সপ্তাহ |
+| restDayHint | One missed day a week does not end your days in a row. | সপ্তাহে একদিন বাদ গেলে আপনার টানা দিনগুলো ভাঙে না। |
+| showZad | Show Zad | যাদ দেখান |
+| zadHidden | Hidden everywhere. Your progress is kept. | সব জায়গায় লুকানো। আপনার অগ্রগতি থেকে যায়। |
+| dhikrThird | Dhikr as a third step | তৃতীয় ধাপ হিসেবে জিকির |
+| stepsDoneToday | {done} of {total} steps done today | আজ {total}টির মধ্যে {done}টি ধাপ সম্পন্ন |
+| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
 
-## Urdu (`ur`): 227 texts
+## Urdu (`ur`): 244 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -2794,3 +2981,20 @@ run `flutter gen-l10n`.
 | hadithConstantSource | al-Bukhari 6464 | بخاری 6464 |
 | hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | قرآن کو برابر دہراتے رہو۔ اس کی قسم جس کے ہاتھ میں میری جان ہے، یہ اونٹوں کے اپنی رسیوں سے نکل بھاگنے سے بھی تیز نکل جاتا ہے۔ |
 | hadithKeepGoingSource | al-Bukhari 5033 | بخاری 5033 |
+| zad | Zad | زاد |
+| zadLine | What you read, learn and say | جو آپ پڑھتے، یاد کرتے اور کہتے ہیں |
+| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | زاد کا مطلب سفر کا توشہ ہے۔ قرآن میں ہے کہ بہترین توشہ تقویٰ ہے (البقرہ 197)۔ |
+| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} آیت پڑھیں} other{{count} آیات پڑھیں}} |
+| dhikrStep | One round of dhikr or your athkar | ذکر کا ایک دور یا آپ کے اذکار |
+| carryOn | Carry on where you stopped. | جہاں رکے تھے، وہیں سے جاری رکھیں۔ |
+| progressOf | {count} of {total} | {total} میں سے {count} |
+| yourSurahs | Your 114 surahs | آپ کی 114 سورتیں |
+| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{آیت پڑھی} other{آیات پڑھیں}} |
+| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{آیت یاد} other{آیات یاد}} |
+| lastFiveWeeks | Last 5 weeks | پچھلے 5 ہفتے |
+| restDayHint | One missed day a week does not end your days in a row. | ہفتے میں ایک دن چھوٹنے سے آپ کے لگاتار دن نہیں ٹوٹتے۔ |
+| showZad | Show Zad | زاد دکھائیں |
+| zadHidden | Hidden everywhere. Your progress is kept. | ہر جگہ چھپا ہوا۔ آپ کی پیش رفت محفوظ رہتی ہے۔ |
+| dhikrThird | Dhikr as a third step | ذکر بطور تیسرا قدم |
+| stepsDoneToday | {done} of {total} steps done today | آج {total} میں سے {done} قدم مکمل |
+| surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |

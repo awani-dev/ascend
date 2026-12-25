@@ -1,7 +1,7 @@
 # Zad: sources and texts
 
 Phase 0 of [ZAD.md](ZAD.md), 25 December 2026. The texts for memorizing are in
-the app since phase 2. You asked for no change to them, and any can still be
+the app since phase 2, those for Today and the Zad page since phase 3. Any can still be
 changed. The others are not in the app yet.
 
 - **Part A** is the check of every source, and what it changes in the plan.
