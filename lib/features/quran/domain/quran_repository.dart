@@ -37,6 +37,9 @@ abstract interface class QuranRepository {
   /// counts once in each reading of the whole Quran.
   Future<int> versesRead();
 
+  /// Different verses read from [day] on.
+  Future<int> versesReadSince(CivilDate day);
+
   /// What was read in the current round of [reading], and on [day] in all.
   Future<ReadingProgress> progress(CivilDate day, Reading reading);
 

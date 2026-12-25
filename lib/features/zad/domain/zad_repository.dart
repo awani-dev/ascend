@@ -1,6 +1,8 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
+import 'package:ascend/features/zad/domain/milestone.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 
 abstract interface class ZadRepository {
@@ -27,4 +29,16 @@ abstract interface class ZadRepository {
 
   /// Ends the pause that [day] is in, so that [day] counts again.
   Future<void> resume(CivilDate day);
+
+  /// The challenge the user has, if any.
+  Future<ChallengeRun?> challenge();
+
+  /// Takes the place of the one before, and ends it with null.
+  Future<void> saveChallenge(ChallengeRun? run);
+
+  /// When each was reached, by [Milestone.name].
+  Future<Map<String, CivilDate>> milestones();
+
+  /// Keeps the day that is already stored.
+  Future<void> addMilestone(String name, CivilDate day);
 }

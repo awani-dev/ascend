@@ -365,6 +365,8 @@ base class EmptyQuran implements QuranRepository {
   @override
   Future<Map<AyahRef, int>> letterCounts() async => const {};
   @override
+  Future<int> versesReadSince(CivilDate day) async => 0;
+  @override
   Future<List<QuranBookmark>> bookmarks() async => const [];
   @override
   Future<void> addBookmark(QuranBookmark bookmark) async {}

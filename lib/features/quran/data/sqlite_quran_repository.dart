@@ -193,6 +193,15 @@ final class SqliteQuranRepository implements QuranRepository {
           as int;
 
   @override
+  Future<int> versesReadSince(CivilDate day) async =>
+      _user.select(
+            'SELECT COUNT(*) AS n FROM (SELECT DISTINCT surah, ayah '
+            'FROM quran_read WHERE day >= ?)',
+            ['$day'],
+          ).first['n']
+          as int;
+
+  @override
   Future<ReadingProgress> progress(CivilDate day, Reading reading) async {
     Set<AyahRef> refs(String where, List<Object> values) => {
       for (final row in _user.select(

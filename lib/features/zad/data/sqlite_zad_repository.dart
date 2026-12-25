@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/zad/data/zad_rows.dart';
+import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_repository.dart';
@@ -116,6 +119,41 @@ final class SqliteZadRepository implements ZadRepository {
         'WHERE first < ? AND (last IS NULL OR last >= ?)',
         ['${day.addDays(-1)}', '$day', '$day'],
       ),
+  );
+
+  @override
+  Future<ChallengeRun?> challenge() async {
+    for (final row in _db.select('SELECT json FROM challenge ORDER BY id')) {
+      try {
+        final run = ChallengeRun.tryFromJson(jsonDecode(row['json'] as String));
+        if (run != null) return run;
+      } on FormatException {
+        // A damaged row costs only itself.
+      }
+    }
+    return null;
+  }
+
+  @override
+  Future<void> saveChallenge(ChallengeRun? run) async => _transaction(() {
+    _db.execute('DELETE FROM challenge');
+    if (run != null) {
+      _db.execute('INSERT INTO challenge VALUES (1, ?)', [
+        jsonEncode(run.toJson()),
+      ]);
+    }
+  });
+
+  @override
+  Future<Map<String, CivilDate>> milestones() async => {
+    for (final row in _db.select('SELECT name, day FROM milestone'))
+      row['name'] as String: ?tryReadDate(row['day']),
+  };
+
+  @override
+  Future<void> addMilestone(String name, CivilDate day) async => _db.execute(
+    'INSERT OR IGNORE INTO milestone(name, day) VALUES (?, ?)',
+    [name, '$day'],
   );
 
   /// Runs all of [action], or none of it.
