@@ -1,12 +1,16 @@
 import 'dart:async';
 
+import 'package:ascend/core/format.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
+import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _height = 64.0;
@@ -16,24 +20,46 @@ double readerBarHeight(BuildContext context) =>
     _height + MediaQuery.paddingOf(context).top;
 
 /// Font, size, layout and page colour, over the page that they change.
-Future<void> showTextAndPage(BuildContext context) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SectionHeading(context.l10n.textAndPage),
-              const QuranTextSettings(),
-            ],
-          ),
-        ),
-      ),
-    );
+Future<void> showTextAndPage(BuildContext context) => showSheet<void>(
+  context,
+  (context) => SheetBody(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeading(context.l10n.textAndPage),
+        const QuranTextSettings(),
+      ],
+    ),
+  ),
+);
+
+/// The bar over the page, which comes and goes together with the phone's
+/// status bar.
+mixin HidingReaderBar<T extends ConsumerStatefulWidget> on ConsumerState<T> {
+  bool wantsBar = true;
+
+  /// A screen reader needs the bar to stay.
+  bool get showsBar => wantsBar || MediaQuery.accessibleNavigationOf(context);
+
+  void showBar({required bool shown}) {
+    if (shown != wantsBar) setState(() => wantsBar = shown);
+    ref.read(statusBarProvider.notifier).set(visible: showsBar);
+  }
+}
+
+/// The page of the printed Quran and its juz, once [quarters] are read.
+String pageAndJuz(
+  BuildContext context,
+  Formatter format,
+  List<QuranDivision> quarters, {
+  required int page,
+  required AyahRef at,
+}) => format.digits(
+  [
+    context.l10n.pageNumber(page),
+    if (quarters.isNotEmpty) context.l10n.juzNumber(quarters.juzOf(at)),
+  ].join(' · '),
+);
 
 /// Lies over the top of the page and slides away while [visible] is false.
 /// Belongs in a [Stack].

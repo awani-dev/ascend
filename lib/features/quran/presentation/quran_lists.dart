@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
@@ -257,21 +258,16 @@ class _BookmarkCard extends ConsumerWidget {
       final quran = ref.read(servicesProvider).quran;
       await quran.removeBookmark(bookmark.ref);
       container.invalidate(bookmarksProvider);
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(l10n.bookmarkRemoved),
-            persist: false,
-            action: SnackBarAction(
-              label: l10n.undo,
-              onPressed: () async {
-                await quran.addBookmark(bookmark);
-                container.invalidate(bookmarksProvider);
-              },
-            ),
-          ),
-        );
+      messenger.say(
+        l10n.bookmarkRemoved,
+        action: (
+          label: l10n.undo,
+          onTap: () async {
+            await quran.addBookmark(bookmark);
+            container.invalidate(bookmarksProvider);
+          },
+        ),
+      );
     }
 
     return Card(

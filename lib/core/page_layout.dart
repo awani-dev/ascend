@@ -365,3 +365,8 @@ Widget pageList({
   padding: padding,
   sliver: SliverList.list(children: children),
 );
+
+extension LargeText on BuildContext {
+  /// Whether the phone's text size leaves too little room side by side.
+  bool get hasLargeText => MediaQuery.textScalerOf(this).scale(1) > 1.3;
+}

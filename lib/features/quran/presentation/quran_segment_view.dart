@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,9 +94,7 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
       TextSpan(
         text: ' ${ayahMarker(ayah.ref.ayah)} ',
         recognizer: tappable ? _tap(ayah) : null,
-        style: TextStyle(
-          // Other fonts may put the number beside the sign.
-          fontFamily: QuranFont.amiriQuran.family,
+        style: ayahMarkerStyle.copyWith(
           color: bookmarked.contains(ayah.ref.ayah)
               ? colors.onTertiaryContainer
               : !tappable && _isMarked(ayah.ref.ayah)
@@ -187,69 +185,64 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
     final isMarked = bookmarks.any((b) => b.ref == ayah.ref);
     if (!mounted) return;
     setState(() => _selected = ayah.ref.ayah);
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (sheet) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: StarBadge(format.digits(ayah.ref.ayah)),
-                title: Text(
-                  format.digits(
-                    '${widget.surah.name(context)} ${ayah.ref.ayah}',
-                  ),
-                ),
-                subtitle: Text(
-                  format.digits(
-                    '${l10n.juzNumber(ayah.juz)} · '
-                    '${l10n.pageNumber(ayah.page)}',
-                  ),
+    await showSheet<void>(
+      context,
+      (sheet) => SheetBody(
+        padding: EdgeInsets.zero,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: StarBadge(format.digits(ayah.ref.ayah)),
+              title: Text(
+                format.digits('${widget.surah.name(context)} ${ayah.ref.ayah}'),
+              ),
+              subtitle: Text(
+                format.digits(
+                  '${l10n.juzNumber(ayah.juz)} · '
+                  '${l10n.pageNumber(ayah.page)}',
                 ),
               ),
+            ),
+            ListTile(
+              leading: Icon(
+                isMarked
+                    ? Icons.bookmark_remove_outlined
+                    : Icons.bookmark_add_outlined,
+              ),
+              title: Text(isMarked ? l10n.removeBookmark : l10n.addBookmark),
+              onTap: () async {
+                Navigator.of(sheet).pop();
+                await toggleBookmark(ref, ayah.ref, isMarked: isMarked);
+              },
+            ),
+            if (ref.read(settingsProvider).zad.isShown)
               ListTile(
-                leading: Icon(
-                  isMarked
-                      ? Icons.bookmark_remove_outlined
-                      : Icons.bookmark_add_outlined,
-                ),
-                title: Text(isMarked ? l10n.removeBookmark : l10n.addBookmark),
+                leading: const Icon(Icons.school_outlined),
+                title: Text(l10n.memorizeFromHere),
                 onTap: () async {
                   Navigator.of(sheet).pop();
-                  await toggleBookmark(ref, ayah.ref, isMarked: isMarked);
+                  await showAddVerses(context, from: ayah.ref);
                 },
               ),
-              if (ref.read(settingsProvider).zad.isShown)
-                ListTile(
-                  leading: const Icon(Icons.school_outlined),
-                  title: Text(l10n.memorizeFromHere),
-                  onTap: () async {
-                    Navigator.of(sheet).pop();
-                    await showAddVerses(context, from: ayah.ref);
-                  },
-                ),
-              ListTile(
-                leading: const Icon(Icons.copy_outlined),
-                title: Text(l10n.copyVerse),
-                onTap: () async {
-                  Navigator.of(sheet).pop();
-                  await copyAyah(context, ayah, widget.surah);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.share_outlined),
-                title: Text(l10n.share),
-                onTap: () async {
-                  Navigator.of(sheet).pop();
-                  await shareAyah(ayah, widget.surah);
-                },
-              ),
-              const SizedBox(height: 12),
-            ],
-          ),
+            ListTile(
+              leading: const Icon(Icons.copy_outlined),
+              title: Text(l10n.copyVerse),
+              onTap: () async {
+                Navigator.of(sheet).pop();
+                await copyAyah(context, ayah, widget.surah);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.share_outlined),
+              title: Text(l10n.share),
+              onTap: () async {
+                Navigator.of(sheet).pop();
+                await shareAyah(ayah, widget.surah);
+              },
+            ),
+            const SizedBox(height: 12),
+          ],
         ),
       ),
     );

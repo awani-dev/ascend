@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -83,10 +84,8 @@ class FastingPlanScreen extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final isArabic = context.languageCode == 'ar';
 
-    void edit(FastingPlan Function(FastingPlan plan) change) => ref.change(
-      (s) =>
-          s.copyWith(fasting: s.fasting.copyWith(plan: change(s.fasting.plan))),
-    );
+    void edit(FastingPlan Function(FastingPlan plan) change) =>
+        ref.read(settingsProvider.notifier).changePlan(change);
     String about(_Source source, [String? hint]) => [
       if (hint != null) format.digits(hint),
       format.digits(isArabic ? source.ar : source.en),
@@ -250,33 +249,31 @@ class FastingPlanScreen extends ConsumerWidget {
   }
 }
 
+extension on SettingsController {
+  void changePlan(FastingPlan Function(FastingPlan plan) edit) => unawaited(
+    change(
+      (s) =>
+          s.copyWith(fasting: s.fasting.copyWith(plan: edit(s.fasting.plan))),
+    ),
+  );
+}
+
 /// Clears all single days at once, which can be a year of them.
 void _clearDays(BuildContext context, WidgetRef ref) {
   final l10n = context.l10n;
   final notifier = ref.read(settingsProvider.notifier);
   final days = ref.read(settingsProvider).fasting.plan.changes;
-  void change(FastingPlan Function(FastingPlan plan) edit) => unawaited(
-    notifier.change(
-      (s) =>
-          s.copyWith(fasting: s.fasting.copyWith(plan: edit(s.fasting.plan))),
+  notifier.changePlan((plan) => plan.copyWith(changes: {}));
+  ScaffoldMessenger.of(context).say(
+    l10n.fastDaysUndone,
+    action: (
+      label: l10n.undo,
+      onTap: () => notifier.changePlan(
+        // Days chosen since then stay.
+        (plan) => plan.copyWith(changes: {...days, ...plan.changes}),
+      ),
     ),
   );
-  change((plan) => plan.copyWith(changes: {}));
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(l10n.fastDaysUndone),
-        persist: false,
-        action: SnackBarAction(
-          label: l10n.undo,
-          onPressed: () => change(
-            // Days chosen since then stay.
-            (plan) => plan.copyWith(changes: {...days, ...plan.changes}),
-          ),
-        ),
-      ),
-    );
 }
 
 /// Rebuilds with one piece of the plan, and leaves the rest of the page alone.
@@ -298,11 +295,7 @@ class _Hint extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.bodyMedium
-          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-    ),
+    child: HintText(text),
   );
 }
 

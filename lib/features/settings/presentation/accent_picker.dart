@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
@@ -132,11 +133,9 @@ class AccentPicker extends StatelessWidget {
           label: l10n.ownColor,
           child: InkResponse(
             onTap: () async {
-              final picked = await showModalBottomSheet<int>(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                builder: (_) => _AccentSheet(appearance),
+              final picked = await showSheet<int>(
+                context,
+                (_) => _AccentSheet(appearance),
               );
               if (picked != null) onPicked(picked);
             },

@@ -165,7 +165,7 @@ class _Periods extends StatelessWidget {
           isNow: active == AthkarPeriod.evening,
         ),
     ];
-    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+    if (context.hasLargeText) {
       return Column(spacing: 12, children: tiles);
     }
     return IntrinsicHeight(

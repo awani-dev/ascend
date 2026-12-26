@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -25,18 +26,10 @@ class CalculationSettingsView extends ConsumerWidget {
     void set(CalculationSettings value) =>
         unawaited(notifier.change((s) => s.copyWith(calculation: value)));
     set(suggested);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('${l10n.method}: ${suggested.method.label}'),
-          persist: false,
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => set(calculation),
-          ),
-        ),
-      );
+    ScaffoldMessenger.of(context).say(
+      '${l10n.method}: ${suggested.method.label}',
+      action: (label: l10n.undo, onTap: () => set(calculation)),
+    );
   }
 
   @override

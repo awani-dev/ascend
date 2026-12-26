@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -112,12 +113,7 @@ class _NoSteps extends StatelessWidget {
       spacing: 2,
       children: [
         Text(context.l10n.zad, style: theme.textTheme.titleMedium),
-        Text(
-          context.l10n.zadLine,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
+        HintText(context.l10n.zadLine),
       ],
     );
   }

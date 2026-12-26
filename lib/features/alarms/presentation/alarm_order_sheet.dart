@@ -1,17 +1,14 @@
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Changes how the alarms are sorted. The list behind it follows at once.
-Future<void> showAlarmOrderSheet(BuildContext context) => showModalBottomSheet(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  builder: (_) => const _AlarmOrderSheet(),
-);
+Future<void> showAlarmOrderSheet(BuildContext context) =>
+    showSheet(context, (_) => const _AlarmOrderSheet());
 
 class _AlarmOrderSheet extends ConsumerWidget {
   const new();
@@ -28,61 +25,55 @@ class _AlarmOrderSheet extends ConsumerWidget {
       AlarmSort.name => (l10n.nameUp, l10n.nameDown),
       AlarmSort.added => (l10n.oldestFirst, l10n.newestFirst),
     };
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHeading(
-              l10n.sortAlarms,
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+    return SheetBody(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHeading(
+            l10n.sortAlarms,
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+          ),
+          RadioGroup<AlarmSort>(
+            groupValue: order.by,
+            onChanged: (by) => set(order.copyWith(by: by)),
+            child: Column(
+              children: [
+                for (final (by, text) in [
+                  (AlarmSort.nextRing, l10n.sortNextRing),
+                  (AlarmSort.timeOfDay, l10n.sortTimeOfDay),
+                  (AlarmSort.name, l10n.sortName),
+                  (AlarmSort.added, l10n.sortAdded),
+                ])
+                  RadioListTile<AlarmSort>(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                    value: by,
+                    title: Text(text),
+                  ),
+              ],
             ),
-            RadioGroup<AlarmSort>(
-              groupValue: order.by,
-              onChanged: (by) => set(order.copyWith(by: by)),
-              child: Column(
-                children: [
-                  for (final (by, text) in [
-                    (AlarmSort.nextRing, l10n.sortNextRing),
-                    (AlarmSort.timeOfDay, l10n.sortTimeOfDay),
-                    (AlarmSort.name, l10n.sortName),
-                    (AlarmSort.added, l10n.sortAdded),
-                  ])
-                    RadioListTile<AlarmSort>(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                      ),
-                      value: by,
-                      title: Text(text),
-                    ),
-                ],
-              ),
+          ),
+          const Divider(indent: 24, endIndent: 24),
+          RadioGroup<bool>(
+            groupValue: order.descending,
+            onChanged: (down) => set(order.copyWith(descending: down)),
+            child: Column(
+              children: [
+                for (final (value, icon, text) in [
+                  (false, Icons.arrow_upward_outlined, up),
+                  (true, Icons.arrow_downward_outlined, down),
+                ])
+                  RadioListTile<bool>(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                    value: value,
+                    title: Text(text),
+                    secondary: Icon(icon),
+                  ),
+              ],
             ),
-            const Divider(indent: 24, endIndent: 24),
-            RadioGroup<bool>(
-              groupValue: order.descending,
-              onChanged: (down) => set(order.copyWith(descending: down)),
-              child: Column(
-                children: [
-                  for (final (value, icon, text) in [
-                    (false, Icons.arrow_upward_outlined, up),
-                    (true, Icons.arrow_downward_outlined, down),
-                  ])
-                    RadioListTile<bool>(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                      ),
-                      value: value,
-                      title: Text(text),
-                      secondary: Icon(icon),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -146,41 +147,30 @@ class _Header extends ConsumerWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
-        child: Row(
-          children: [
-            IconButton(
-              tooltip: l10n.previousMonth,
-              onPressed: () => onTurn(-1),
-              icon: const Icon(Icons.chevron_left_outlined),
-            ),
-            Expanded(
-              child: FadeSwitcher(
-                alignment: Alignment.center,
-                child: Column(
-                  key: ValueKey((span.first, isHijri)),
-                  children: [
-                    Text(
-                      isHijri ? hijri : gregorian,
-                      textAlign: TextAlign.center,
-                      style: titleStyle(theme.textTheme.headlineSmall),
-                    ),
-                    Text(
-                      isHijri ? gregorian : hijri,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+        child: TurnRow(
+          previous: l10n.previousMonth,
+          next: l10n.nextMonth,
+          onTurn: onTurn,
+          child: FadeSwitcher(
+            alignment: Alignment.center,
+            child: Column(
+              key: ValueKey((span.first, isHijri)),
+              children: [
+                Text(
+                  isHijri ? hijri : gregorian,
+                  textAlign: TextAlign.center,
+                  style: titleStyle(theme.textTheme.headlineSmall),
                 ),
-              ),
+                Text(
+                  isHijri ? gregorian : hijri,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
-            IconButton(
-              tooltip: l10n.nextMonth,
-              onPressed: () => onTurn(1),
-              icon: const Icon(Icons.chevron_right_outlined),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -197,7 +198,7 @@ class _Weekly extends ConsumerWidget {
     final format = ref.formatter(context);
     final ordered = format.display.weekdays;
     final chosen = ordered.where(repeat.weekdays.contains).toList();
-    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final isLarge = context.hasLargeText;
     void setDayTime(int day, int time) =>
         onChanged(alarm.copyWith(dayTimes: {...alarm.dayTimes, day: time}));
 

@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -25,17 +26,7 @@ class HifzScreen extends ConsumerWidget {
   const new({super.key});
 
   Future<void> _openSettings(BuildContext context) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (_) => const SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: HifzSettings(),
-          ),
-        ),
-      );
+      showSheet<void>(context, (_) => const SheetBody(child: HifzSettings()));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -154,63 +155,52 @@ class _DayHeader extends ConsumerWidget {
     final accent = Theme.of(context).colorScheme.primary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: l10n.previousDay,
-            onPressed: () => onShow(date.addDays(-1)),
-            icon: const Icon(Icons.chevron_left_outlined),
-          ),
-          Expanded(
-            child: InkWell(
-              borderRadius: Corners.badge,
-              onTap: onReturn,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Column(
-                  children: [
-                    Text(
-                      isNear ? l10n.inDays(daysAway) : format.fullDate(date),
-                      style: text.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    Text(
-                      isNear
-                          ? format.fullDate(date)
-                          : hijri == null
-                          ? ''
-                          : format.hijri(hijri),
-                      style: text.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                    if (onReturn != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: 6,
-                          children: [
-                            Icon(Icons.today_outlined, size: 18, color: accent),
-                            Flexible(
-                              child: Text(
-                                l10n.inDays(own.differenceInDays(today)),
-                                style: text.labelLarge?.copyWith(color: accent),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
+      child: TurnRow(
+        previous: l10n.previousDay,
+        next: l10n.nextDay,
+        onTurn: (by) => onShow(date.addDays(by)),
+        child: InkWell(
+          borderRadius: Corners.badge,
+          onTap: onReturn,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(
+              children: [
+                Text(
+                  isNear ? l10n.inDays(daysAway) : format.fullDate(date),
+                  style: text.titleMedium,
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                Text(
+                  isNear
+                      ? format.fullDate(date)
+                      : hijri == null
+                      ? ''
+                      : format.hijri(hijri),
+                  style: text.bodySmall,
+                  textAlign: TextAlign.center,
+                ),
+                if (onReturn != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 6,
+                      children: [
+                        Icon(Icons.today_outlined, size: 18, color: accent),
+                        Flexible(
+                          child: Text(
+                            l10n.inDays(own.differenceInDays(today)),
+                            style: text.labelLarge?.copyWith(color: accent),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
-          IconButton(
-            tooltip: l10n.nextDay,
-            onPressed: () => onShow(date.addDays(1)),
-            icon: const Icon(Icons.chevron_right_outlined),
-          ),
-        ],
+        ),
       ),
     );
   }

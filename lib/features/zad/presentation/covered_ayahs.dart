@@ -5,7 +5,6 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -146,11 +145,7 @@ class _CoveredAyahsState extends ConsumerState<CoveredAyahs>
       if (at < body.length) add(body.substring(at));
       add(
         ' ${ayahMarker(ayah.ref.ayah)}',
-        TextStyle(
-          // Other fonts may put the number beside the sign.
-          fontFamily: QuranFont.amiriQuran.family,
-          color: colors.primary,
-        ),
+        ayahMarkerStyle.copyWith(color: colors.primary),
       );
       if (ayah != widget.ayahs.last) add(' ');
     }

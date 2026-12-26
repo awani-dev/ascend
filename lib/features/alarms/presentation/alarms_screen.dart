@@ -230,87 +230,74 @@ class _AlarmTile extends ConsumerWidget {
               onTap: () => unawaited(showAlarmEditor(context, alarm)),
               child: Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 12, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (next != null)
-                                RingsIn(
-                                  next,
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    color: color,
-                                  ),
-                                )
-                              else if (!alarm.enabled)
-                                Text(
-                                  context.l10n.off,
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    color: color,
-                                  ),
-                                ),
-                              FadeSwitcher(
-                                // As wide as the card, so that only the height
-                                // ever eases and no letter is cut off.
-                                child: at != null && schedule != null
-                                    ? SizedBox(
-                                        key: ValueKey(at),
-                                        width: double.infinity,
-                                        child: Text(
-                                          format.time(
-                                            at,
-                                            schedule.place.zoneId,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (next != null)
+                            RingsIn(
+                              next,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: color,
+                              ),
+                            )
+                          else if (!alarm.enabled)
+                            Text(
+                              context.l10n.off,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: color,
+                              ),
+                            ),
+                          FadeSwitcher(
+                            // As wide as the card, so that only the height
+                            // ever eases and no letter is cut off.
+                            child: at != null && schedule != null
+                                ? SizedBox(
+                                    key: ValueKey(at),
+                                    width: double.infinity,
+                                    child: Text(
+                                      format.time(at, schedule.place.zoneId),
+                                      style: theme.textTheme.displayMedium
+                                          ?.copyWith(
+                                            color: color,
+                                            fontWeight: FontWeight.w300,
+                                            fontFeatures: tabularFigures,
                                           ),
-                                          style: theme.textTheme.displayMedium
-                                              ?.copyWith(
-                                                color: color,
-                                                fontWeight: FontWeight.w300,
-                                                fontFeatures: tabularFigures,
-                                              ),
-                                        ),
-                                      )
-                                    : const SizedBox.shrink(),
-                              ),
-                              // A clock alarm's rule is the time above.
-                              if (at == null || alarm.anchor is! ClockAnchor)
-                                Text(
-                                  format.alarmRule(alarm),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: color,
-                                  ),
-                                ),
-                              if (alarm.label.isNotEmpty)
-                                Text(
-                                  alarm.label,
-                                  style: TextStyle(color: color),
-                                ),
-                              Text(
-                                format.repeat(alarm.repeat),
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: color,
-                                ),
-                              ),
-                            ],
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
                           ),
-                        ),
-                        Semantics(
-                          label: format.alarmRule(alarm),
-                          child: Switch(
-                            value: alarm.enabled,
-                            activeThumbColor: sky?.top,
-                            activeTrackColor: sky == null
-                                ? null
-                                : Sky.foreground,
-                            onChanged: (value) => unawaited(
-                              controller.save(alarm.copyWith(enabled: value)),
+                          // A clock alarm's rule is the time above.
+                          if (at == null || alarm.anchor is! ClockAnchor)
+                            Text(
+                              format.alarmRule(alarm),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: color,
+                              ),
+                            ),
+                          if (alarm.label.isNotEmpty)
+                            Text(alarm.label, style: TextStyle(color: color)),
+                          Text(
+                            format.repeat(alarm.repeat),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: color,
                             ),
                           ),
+                        ],
+                      ),
+                    ),
+                    Semantics(
+                      label: format.alarmRule(alarm),
+                      child: Switch(
+                        value: alarm.enabled,
+                        activeThumbColor: sky?.top,
+                        activeTrackColor: sky == null ? null : Sky.foreground,
+                        onChanged: (value) => unawaited(
+                          controller.save(alarm.copyWith(enabled: value)),
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),

@@ -9,7 +9,6 @@ import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -191,9 +190,7 @@ class _AyahPageState extends ConsumerState<AyahPage> {
                           TextSpan(text: body),
                           TextSpan(
                             text: ' ${ayahMarker(widget.at.ayah)}',
-                            style: TextStyle(
-                              // Other fonts may put the number beside the sign.
-                              fontFamily: QuranFont.amiriQuran.family,
+                            style: ayahMarkerStyle.copyWith(
                               color: colors.primary,
                             ),
                           ),

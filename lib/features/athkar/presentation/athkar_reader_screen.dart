@@ -9,6 +9,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
@@ -267,11 +268,9 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   Future<void> _showTextSize(BuildContext context) => showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    builder: (_) => const SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
-        child: AthkarTextSettings(),
-      ),
+    builder: (_) => const SheetBody(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+      child: AthkarTextSettings(),
     ),
   );
 }

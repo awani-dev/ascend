@@ -60,12 +60,7 @@ class HapticSettingsView extends ConsumerWidget {
             ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              l10n.hapticHint,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
+            child: HintText(l10n.hapticHint),
           ),
         ],
       ],

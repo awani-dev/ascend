@@ -1,17 +1,18 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/verse_range.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,15 +22,10 @@ Future<void> showHifzSurah(
   BuildContext context,
   List<Surah> surahs,
   int number,
-) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  builder: (_) => SafeArea(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-      child: _HifzSurah(surahs: surahs, surah: surahs[number - 1]),
-    ),
+) => showSheet<void>(
+  context,
+  (_) => SheetBody(
+    child: _HifzSurah(surahs: surahs, surah: surahs[number - 1]),
   ),
 );
 
@@ -61,18 +57,10 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
     if (!confirmed) return;
     await hifz.remove(ayahs.map((ayah) => ayah.ref));
     navigator.pop();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.stoppedReviewing(place)),
-          persist: false,
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => unawaited(hifz.save(ayahs)),
-          ),
-        ),
-      );
+    messenger.say(
+      l10n.stoppedReviewing(place),
+      action: (label: l10n.undo, onTap: () => unawaited(hifz.save(ayahs))),
+    );
   }
 
   @override
@@ -94,7 +82,6 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
       first: _first,
       last: _last,
     ));
-    final count = surah.ayahCount.toDouble();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -118,28 +105,13 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
         const SizedBox(height: 12),
         const Divider(height: 32),
         if (surah.ayahCount > 1) ...[
-          SliderTile(
-            label: l10n.fromVerse,
-            value: _first.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
-            max: count,
-            defaultValue: 1,
-            onChanged: (v) => setState(() {
-              _first = v.round();
-              _last = max(_last, _first);
-            }),
-          ),
-          SliderTile(
-            label: l10n.toVerse,
-            value: _last.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
-            max: count,
-            defaultValue: count,
-            onChanged: (v) => setState(() {
-              _last = v.round();
-              _first = min(_first, _last);
+          VerseRange(
+            count: surah.ayahCount,
+            first: _first,
+            last: _last,
+            onChanged: (first, last) => setState(() {
+              _first = first;
+              _last = last;
             }),
           ),
           const SizedBox(height: 4),

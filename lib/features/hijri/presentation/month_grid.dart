@@ -1,4 +1,6 @@
+import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
@@ -30,51 +32,34 @@ class MonthGrid extends ConsumerWidget {
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final today = ref.watch(todayProvider);
-    final first = CivilDate(today.year, today.month + offset, 1);
-    final length = CivilDate(
-      first.year,
-      first.month + 1,
-      1,
-    ).differenceInDays(first);
-    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final MonthSpan(:first, :length) = MonthSpan.gregorian(
+      CivilDate(today.year, today.month + offset, 1),
+    );
+    final isLarge = context.hasLargeText;
     final leading = (first.weekday - format.display.firstWeekday) % 7;
     final hijriStart = ref.watch(hijriOfDayProvider(first));
     final hijriEnd = ref.watch(hijriOfDayProvider(first.addDays(length - 1)));
 
     return Column(
       children: [
-        Row(
-          children: [
-            IconButton(
-              tooltip: l10n.previousMonth,
-              onPressed: () => onShow(offset - 1),
-              icon: const Icon(Icons.chevron_left_outlined),
+        TurnRow(
+          previous: l10n.previousMonth,
+          next: l10n.nextMonth,
+          onTurn: (by) => onShow(offset + by),
+          child: FadeSwitcher(
+            alignment: Alignment.topCenter,
+            child: Column(
+              key: ValueKey(first),
+              children: [
+                Text(format.month(first), style: theme.textTheme.titleLarge),
+                if (hijriStart != null && hijriEnd != null)
+                  Text(
+                    _hijriRange(format.hijriMonth, hijriStart, hijriEnd),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+              ],
             ),
-            Expanded(
-              child: FadeSwitcher(
-                alignment: Alignment.topCenter,
-                child: Column(
-                  key: ValueKey(first),
-                  children: [
-                    Text(
-                      format.month(first),
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    if (hijriStart != null && hijriEnd != null)
-                      Text(
-                        _hijriRange(format.hijriMonth, hijriStart, hijriEnd),
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: l10n.nextMonth,
-              onPressed: () => onShow(offset + 1),
-              icon: const Icon(Icons.chevron_right_outlined),
-            ),
-          ],
+          ),
         ),
         const SizedBox(height: 8),
         Row(

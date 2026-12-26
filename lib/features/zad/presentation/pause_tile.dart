@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/presentation/narration.dart';
@@ -27,16 +29,9 @@ class PauseTile extends ConsumerWidget {
       title: Text(context.l10n.pause),
       subtitle: Text(context.l10n.pauseHint),
       trailing: const Icon(Icons.pause_outlined),
-      onTap: () => showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (_) => const SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: _PauseSheet(),
-          ),
-        ),
+      onTap: () => showSheet<void>(
+        context,
+        (_) => const SheetBody(child: _PauseSheet()),
       ),
     );
   }
@@ -122,12 +117,7 @@ class PausedNotice extends ConsumerWidget {
       children: [
         Text(l10n.paused, style: theme.textTheme.titleMedium),
         if (last != null)
-          Text(
-            '${l10n.pauseUntilDate} · ${format.shortDate(last)}',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+          HintText('${l10n.pauseUntilDate} · ${format.shortDate(last)}'),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(

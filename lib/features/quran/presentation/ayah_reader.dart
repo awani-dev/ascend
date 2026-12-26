@@ -6,7 +6,6 @@ import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -48,11 +47,10 @@ class AyahReader extends ConsumerStatefulWidget {
   ConsumerState<AyahReader> createState() => _AyahReaderState();
 }
 
-class _AyahReaderState extends ConsumerState<AyahReader> {
+class _AyahReaderState extends ConsumerState<AyahReader> with HidingReaderBar {
   late final AyahOrder _order = widget.order;
   late int _index = _order.indexOf(widget.start);
   late final _pages = PageController(initialPage: _index);
-  bool _showsBar = true;
   Timer? _dwell;
 
   /// The verse [_dwell] is waiting for.
@@ -66,20 +64,12 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
     super.dispose();
   }
 
-  /// The status bar comes and goes with the page's own bar.
-  void _showBar({required bool shown}) {
-    if (shown != _showsBar) setState(() => _showsBar = shown);
-    ref
-        .read(statusBarProvider.notifier)
-        .set(visible: shown || MediaQuery.accessibleNavigationOf(context));
-  }
-
   void _onPage(int index) {
     final goesOn = index > _index;
     _dwell?.cancel();
     _waiting = null;
     setState(() => _index = index);
-    _showBar(shown: !goesOn);
+    showBar(shown: !goesOn);
     widget.onMoved(_order.ayahAt(index));
   }
 
@@ -119,11 +109,9 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final format = ref.formatter(context);
     final at = _order.ayahAt(_index);
     final page = widget.segments.pageOf(at);
-    final showsBar = _showsBar || MediaQuery.accessibleNavigationOf(context);
     return PageFrame(
       hasOwnBar: true,
       body: ClipRect(
@@ -132,7 +120,7 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
             GestureDetector(
               behavior: HitTestBehavior.translucent,
               excludeFromSemantics: true,
-              onTap: () => _showBar(shown: !_showsBar),
+              onTap: () => showBar(shown: !wantsBar),
               child: PageView.builder(
                 scrollDirection: Axis.vertical,
                 controller: _pages,
@@ -160,12 +148,12 @@ class _AyahReaderState extends ConsumerState<AyahReader> {
             SlidingReaderBar(
               visible: showsBar,
               title: _order.surahs[at.surah - 1].name(context),
-              subtitle: format.digits(
-                [
-                  l10n.pageNumber(page),
-                  if (widget.quarters.isNotEmpty)
-                    l10n.juzNumber(widget.quarters.juzOf(at)),
-                ].join(' · '),
+              subtitle: pageAndJuz(
+                context,
+                format,
+                widget.quarters,
+                page: page,
+                at: at,
               ),
               progress: (_index + 1) / _order.total,
               at: () => _order.ayahAt(_index),

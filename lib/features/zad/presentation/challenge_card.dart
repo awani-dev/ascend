@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
@@ -15,11 +17,9 @@ class ChallengeCard extends ConsumerWidget {
   const new({super.key});
 
   Future<void> _choose(BuildContext context) async {
-    final chosen = await showModalBottomSheet<Challenge>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => const SafeArea(child: _Challenges()),
+    final chosen = await showSheet<Challenge>(
+      context,
+      (_) => const SafeArea(child: _Challenges()),
     );
     if (chosen != null && context.mounted) {
       unawaited(context.push('/zad/challenge/${chosen.name}'));
@@ -78,12 +78,9 @@ class ChallengeCard extends ConsumerWidget {
                   minHeight: 8,
                   borderRadius: Corners.bar,
                 ),
-                Text(
+                HintText(
                   format.digits(
                     l10n.challengeProgress(progress.done, progress.total),
-                  ),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],

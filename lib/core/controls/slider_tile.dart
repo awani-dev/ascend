@@ -159,6 +159,38 @@ class SliderTile extends StatelessWidget {
   }
 }
 
+/// Chooses a whole number from 1 to [max], such as a page or a verse.
+class NumberSlider extends ConsumerWidget {
+  const new({
+    required this.label,
+    required this.value,
+    required this.max,
+    required this.defaultValue,
+    required this.onChanged,
+    super.key,
+  });
+
+  final String label;
+  final int value;
+  final int max;
+  final int defaultValue;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    return SliderTile(
+      label: label,
+      value: value.toDouble(),
+      format: (v) => format.digits(v.round()),
+      min: 1,
+      max: max.toDouble(),
+      defaultValue: defaultValue.toDouble(),
+      onChanged: (v) => onChanged(v.round()),
+    );
+  }
+}
+
 /// A volume, with a button to hear it.
 class VolumeTile extends ConsumerStatefulWidget {
   const new({

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/data/user_backup.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/settings/presentation/backup_controller.dart';
@@ -178,18 +179,10 @@ class DataSettingsView extends ConsumerWidget {
     BuildContext context,
     String message, {
     Future<void> Function()? onUndo,
-  }) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(message),
-        persist: false,
-        action: onUndo == null
-            ? null
-            : SnackBarAction(
-                label: context.l10n.undo,
-                onPressed: () => unawaited(onUndo()),
-              ),
-      ),
-    );
+  }) => ScaffoldMessenger.of(context).say(
+    message,
+    action: onUndo == null
+        ? null
+        : (label: context.l10n.undo, onTap: () => unawaited(onUndo())),
+  );
 }

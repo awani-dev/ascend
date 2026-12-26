@@ -6,6 +6,7 @@ import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
@@ -137,25 +138,19 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
   }
 
   Future<void> _choose(TasbeehCounts counts) async {
-    final index = await showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _DhikrList(index: _index, counts: counts),
+    final index = await showSheet<int>(
+      context,
+      (_) => _DhikrList(index: _index, counts: counts),
     );
     if (index != null && mounted) _show(index);
   }
 
-  Future<void> _showSettings() => showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (_) => const SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
-        child: Column(
-          children: [HapticSettingsView(), Divider(), AthkarTextSettings()],
-        ),
+  Future<void> _showSettings() => showSheet(
+    context,
+    (_) => const SheetBody(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+      child: Column(
+        children: [HapticSettingsView(), Divider(), AthkarTextSettings()],
       ),
     ),
   );
@@ -206,36 +201,32 @@ class _DhikrList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final colors = Theme.of(context).colorScheme;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
-        child: Column(
-          children: [
-            for (final (i, item) in tasbeehList.indexed)
-              ListTile(
-                selected: i == index,
-                selectedTileColor: colors.surfaceContainerHighest,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: Corners.inner,
+    return SheetBody(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+      child: Column(
+        children: [
+          for (final (i, item) in tasbeehList.indexed)
+            ListTile(
+              selected: i == index,
+              selectedTileColor: colors.surfaceContainerHighest,
+              shape: const RoundedRectangleBorder(borderRadius: Corners.inner),
+              leading: switch (counts.roundOf(item)) {
+                final round? => StarBadge(
+                  format.digits(round),
+                  filled: counts.of(item) >= round,
                 ),
-                leading: switch (counts.roundOf(item)) {
-                  final round? => StarBadge(
-                    format.digits(round),
-                    filled: counts.of(item) >= round,
-                  ),
-                  null => const StarBadge.icon(
-                    Icons.all_inclusive_outlined,
-                    size: 44,
-                  ),
-                },
-                title: Text(tasbeehName(context, item)),
-                trailing: counts.of(item) == 0
-                    ? null
-                    : ValuePill(format.digits(counts.of(item))),
-                onTap: () => Navigator.of(context).pop(i),
-              ),
-          ],
-        ),
+                null => const StarBadge.icon(
+                  Icons.all_inclusive_outlined,
+                  size: 44,
+                ),
+              },
+              title: Text(tasbeehName(context, item)),
+              trailing: counts.of(item) == 0
+                  ? null
+                  : ValuePill(format.digits(counts.of(item))),
+              onTap: () => Navigator.of(context).pop(i),
+            ),
+        ],
       ),
     );
   }

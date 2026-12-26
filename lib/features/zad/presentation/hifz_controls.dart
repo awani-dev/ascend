@@ -1,4 +1,5 @@
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
@@ -144,7 +145,7 @@ class ReviewControls extends StatelessWidget {
           onPressed: () => onAnswer(recall),
         ),
     ];
-    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final isLarge = context.hasLargeText;
     return _Panel(
       key: const ValueKey('open'),
       hint: l10n.howDidItGo,

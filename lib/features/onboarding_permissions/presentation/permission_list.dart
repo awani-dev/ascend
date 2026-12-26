@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
@@ -262,7 +263,7 @@ class _FixTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Beside a long button or large text, the words have too little room.
-    final isBelow = isWide || MediaQuery.textScalerOf(context).scale(10) > 13;
+    final isBelow = isWide || context.hasLargeText;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: leading,

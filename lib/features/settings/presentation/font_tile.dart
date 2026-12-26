@@ -1,7 +1,9 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,11 +48,9 @@ class FontTile<T extends AppFont> extends StatelessWidget {
       ],
     ),
     onTap: () async {
-      final picked = await showModalBottomSheet<T>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (_) => _FontSheet(
+      final picked = await showSheet<T>(
+        context,
+        (_) => _FontSheet(
           label: label,
           value: value,
           fonts: fonts,
@@ -85,48 +85,40 @@ class _FontSheet<T extends AppFont> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHeading(
-              label,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+    return SheetBody(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHeading(
+            label,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          if (hint case final hint?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+              child: HintText(hint),
             ),
-            if (hint case final hint?)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-                child: Text(
-                  hint,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
+          const SizedBox(height: 12),
+          for (final font in fonts) ...[
+            _FontOption(
+              name: [
+                font.label ?? l10n.phoneFont,
+                if (font == fonts.first) l10n.defaultLabel,
+              ].join(' · '),
+              sample: Text(
+                sample,
+                textDirection: isArabic ? TextDirection.rtl : null,
+                style: isArabic
+                    ? fontStyle(font, 26, height: 1.8)
+                    : TextStyle(fontFamily: font.family, fontSize: 18),
               ),
-            const SizedBox(height: 12),
-            for (final font in fonts) ...[
-              _FontOption(
-                name: [
-                  font.label ?? l10n.phoneFont,
-                  if (font == fonts.first) l10n.defaultLabel,
-                ].join(' · '),
-                sample: Text(
-                  sample,
-                  textDirection: isArabic ? TextDirection.rtl : null,
-                  style: isArabic
-                      ? fontStyle(font, 26, height: 1.8)
-                      : TextStyle(fontFamily: font.family, fontSize: 18),
-                ),
-                selected: font == value,
-                onTap: () => Navigator.of(context).pop(font),
-              ),
-              const SizedBox(height: 8),
-            ],
+              selected: font == value,
+              onTap: () => Navigator.of(context).pop(font),
+            ),
+            const SizedBox(height: 8),
           ],
-        ),
+        ],
       ),
     );
   }

@@ -148,7 +148,7 @@ class _GoTo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final isLarge = context.hasLargeText;
     return isLarge
         ? IconButton(
             tooltip: l10n.goToPageOrJuz,

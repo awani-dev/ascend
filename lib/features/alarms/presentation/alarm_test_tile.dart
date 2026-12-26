@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,7 +68,6 @@ class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final theme = Theme.of(context);
     ref.listen(currentMinute, (_, _) => ref.invalidate(testAlarmProvider));
     final at = ref.watch(testAlarmProvider).value;
     final left = at == null
@@ -79,12 +79,7 @@ class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            l10n.testAlarmHint,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+          child: HintText(l10n.testAlarmHint),
         ),
         if (isWaiting)
           ListTile(

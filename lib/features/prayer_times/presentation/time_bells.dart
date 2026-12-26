@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/haptic_player.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -109,11 +110,9 @@ class _BellButton extends ConsumerWidget {
     if (!ref.watch(settingsProvider.select((s) => s.notifications.enabled))) {
       return IconButton(
         tooltip: '$name · ${l10n.remindersAreOff}',
-        onPressed: () => _show(
-          context,
+        onPressed: () => ScaffoldMessenger.of(context).say(
           l10n.remindersAreOff,
-          action: l10n.turnOn,
-          onAction: ref.turnOnReminders,
+          action: (label: l10n.turnOn, onTap: ref.turnOnReminders),
         ),
         icon: _BellIcon(mode: BellMode.silent, color: color),
       );
@@ -150,16 +149,17 @@ class _BellButton extends ConsumerWidget {
         if (next == BellMode.vibrate) {
           unawaited(device.previewVibration(vibration(settings).orNormal));
         }
-        _show(
-          context,
+        ScaffoldMessenger.of(context).say(
           [describe(next), ?note?.call(change(settings, next))].join('\n'),
-          action: l10n.undo,
-          onAction: () => unawaited(
-            notifier.change(
-              (s) => s.copyWith(
-                notifications: s.notifications.copyWith(
-                  bells: settings.bells,
-                  extras: settings.extras,
+          action: (
+            label: l10n.undo,
+            onTap: () => unawaited(
+              notifier.change(
+                (s) => s.copyWith(
+                  notifications: s.notifications.copyWith(
+                    bells: settings.bells,
+                    extras: settings.extras,
+                  ),
                 ),
               ),
             ),
@@ -172,21 +172,6 @@ class _BellButton extends ConsumerWidget {
       child: Semantics(hint: l10n.changeTo(nameOf(next)), child: button),
     );
   }
-
-  static void _show(
-    BuildContext context,
-    String text, {
-    required String action,
-    required VoidCallback onAction,
-  }) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(text),
-        persist: false,
-        action: SnackBarAction(label: action, onPressed: onAction),
-      ),
-    );
 }
 
 class _BellIcon extends StatelessWidget {

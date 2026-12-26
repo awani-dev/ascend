@@ -4,6 +4,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,9 @@ import 'package:material_ui/material_ui.dart';
 /// Quran font draws as one ornament.
 String ayahMarker(int ayah) =>
     '\u06DD${String.fromCharCodes('$ayah'.codeUnits.map((c) => c + 0x0630))}';
+
+/// Other fonts may put the number beside the sign.
+final ayahMarkerStyle = TextStyle(fontFamily: QuranFont.amiriQuran.family);
 
 Future<void> toggleBookmark(
   WidgetRef ref,

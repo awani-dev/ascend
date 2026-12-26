@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:ascend/core/confirm.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
@@ -21,23 +23,7 @@ Future<void> showReadingsSheet(BuildContext context) async {
 }
 
 Future<T?> _show<T>(BuildContext context, Widget child) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        // The keyboard must not cover the name.
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: child,
-          ),
-        ),
-      ),
-    );
+    showSheet<T>(context, (_) => SheetBody(hasTextField: true, child: child));
 
 class _ReadingList extends ConsumerWidget {
   const new();
@@ -57,12 +43,7 @@ class _ReadingList extends ConsumerWidget {
       children: [
         SectionHeading(l10n.readings),
         const SizedBox(height: 4),
-        Text(
-          l10n.readingsHint,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
-        ),
+        HintText(l10n.readingsHint),
         const SizedBox(height: 12),
         for (final reading in readings.all)
           Padding(
@@ -180,7 +161,6 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final format = ref.formatter(context);
     final surahs = widget.order.surahs;
     final edits = widget.edits;
     final isOnly = ref.watch(readingsProvider).value?.all.length == 1;
@@ -210,15 +190,13 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
           onChanged: (surah) => setState(() => _at = (surah: surah, ayah: 1)),
         ),
         const SizedBox(height: 8),
-        SliderTile(
+        NumberSlider(
           label: l10n.verse,
-          value: _at.ayah.toDouble(),
-          format: (v) => format.digits(v.round()),
-          min: 1,
-          max: surahs[_at.surah - 1].ayahCount.toDouble(),
+          value: _at.ayah,
+          max: surahs[_at.surah - 1].ayahCount,
           defaultValue: 1,
-          onChanged: (v) =>
-              setState(() => _at = (surah: _at.surah, ayah: v.round())),
+          onChanged: (ayah) =>
+              setState(() => _at = (surah: _at.surah, ayah: ayah)),
         ),
         const SizedBox(height: 12),
         FilledButton(

@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -33,26 +34,17 @@ class _ZadScreenState extends ConsumerState<ZadScreen> {
   /// Whether the surahs are a list. Null until the user has chosen.
   bool? _showsNames;
 
-  Future<void> _openSettings(BuildContext context) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (_) => const SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: ZadSettingsView(),
-          ),
-        ),
-      );
+  Future<void> _openSettings(BuildContext context) => showSheet<void>(
+    context,
+    (_) => const SheetBody(child: ZadSettingsView()),
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     // Large text has more room beside a star than in it.
-    final showsNames =
-        _showsNames ?? MediaQuery.textScalerOf(context).scale(10) > 13;
+    final showsNames = _showsNames ?? context.hasLargeText;
     final surahs = ref.watch(surahsProvider);
     final hifz = ref.watch(hifzProvider);
     final read = ref.watch(versesReadProvider);
@@ -217,12 +209,7 @@ class _Number extends StatelessWidget {
               style: titleStyle(theme.textTheme.headlineMedium),
             ),
           ),
-          Text(
-            label,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+          HintText(label),
         ],
       ),
     );

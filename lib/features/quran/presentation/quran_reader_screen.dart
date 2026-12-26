@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
@@ -141,7 +140,7 @@ class _PageReader extends ConsumerStatefulWidget {
   ConsumerState<_PageReader> createState() => _PageReaderState();
 }
 
-class _PageReaderState extends ConsumerState<_PageReader> {
+class _PageReaderState extends ConsumerState<_PageReader> with HidingReaderBar {
   final GlobalKey<State<StatefulWidget>> _center = GlobalKey();
   final GlobalKey<State<StatefulWidget>> _viewport = GlobalKey();
 
@@ -156,7 +155,6 @@ class _PageReaderState extends ConsumerState<_PageReader> {
 
   /// How long the top segment has been there.
   final _onTop = Stopwatch()..start();
-  bool _showsBar = true;
 
   /// The verse at the scroll origin, and the one the user asked for.
   late AyahRef _origin = widget.start;
@@ -181,18 +179,10 @@ class _PageReaderState extends ConsumerState<_PageReader> {
       _here = at;
       _top = null;
     });
-    _showBar(shown: true);
+    showBar(shown: true);
     widget.onMoved(at);
     _onTop.reset();
     if (_scroll.hasClients) _scroll.jumpTo(-readerBarHeight(context));
-  }
-
-  /// The status bar comes and goes with the page's own bar.
-  void _showBar({required bool shown}) {
-    if (shown != _showsBar) setState(() => _showsBar = shown);
-    ref
-        .read(statusBarProvider.notifier)
-        .set(visible: shown || MediaQuery.accessibleNavigationOf(context));
   }
 
   /// The shortest time in which [segment] can be read.
@@ -230,9 +220,9 @@ class _PageReaderState extends ConsumerState<_PageReader> {
       final shows = switch (direction) {
         ScrollDirection.reverse => false,
         ScrollDirection.forward => true,
-        ScrollDirection.idle => _showsBar,
+        ScrollDirection.idle => wantsBar,
       };
-      _showBar(shown: shows);
+      showBar(shown: shows);
     }
     final viewport = _viewport.currentContext?.findRenderObject();
     if (viewport is! RenderBox) return false;
@@ -269,7 +259,6 @@ class _PageReaderState extends ConsumerState<_PageReader> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final _PageReader(:segments, :order, :quarters) = widget;
     final surahs = order.surahs;
     // Text of another size would move the page away from where the user was.
@@ -284,8 +273,6 @@ class _PageReaderState extends ConsumerState<_PageReader> {
     final top = segments[_top ?? start];
     final at = (surah: top.surah, ayah: top.firstAyah);
     final format = ref.formatter(context);
-    // A screen reader needs the bar to stay.
-    final showsBar = _showsBar || MediaQuery.accessibleNavigationOf(context);
     Widget segment(int index) => QuranSegmentView(
       key: ValueKey(index),
       segment: segments[index],
@@ -306,7 +293,7 @@ class _PageReaderState extends ConsumerState<_PageReader> {
             GestureDetector(
               behavior: HitTestBehavior.translucent,
               excludeFromSemantics: true,
-              onTap: () => _showBar(shown: !_showsBar),
+              onTap: () => showBar(shown: !wantsBar),
               child: NotificationListener<ScrollNotification>(
                 onNotification: (n) => _onScroll(n, segments),
                 child: Scrollbar(
@@ -342,11 +329,12 @@ class _PageReaderState extends ConsumerState<_PageReader> {
             SlidingReaderBar(
               visible: showsBar,
               title: surahs[top.surah - 1].name(context),
-              subtitle: format.digits(
-                [
-                  l10n.pageNumber(top.page),
-                  if (quarters.isNotEmpty) l10n.juzNumber(quarters.juzOf(at)),
-                ].join(' · '),
+              subtitle: pageAndJuz(
+                context,
+                format,
+                quarters,
+                page: top.page,
+                at: at,
               ),
               progress: top.page / segments.last.page,
               at: () => _here,

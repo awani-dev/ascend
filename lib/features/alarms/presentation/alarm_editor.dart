@@ -4,9 +4,11 @@ import 'dart:convert';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/format.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -33,40 +35,31 @@ Future<void> showAlarmEditor(
   Alarm? edited,
 }) async {
   var draft = edited ?? alarm;
-  final finished = await showModalBottomSheet<_Finished>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    // Over the bar at the bottom, whose tabs only distract from it here.
-    useRootNavigator: true,
-    builder: (_) =>
+  final finished = await showSheet<_Finished>(
+    context,
+    (_) =>
         _AlarmEditor(alarm, edited: draft, onChanged: (value) => draft = value),
+    // The tabs only distract from it here.
+    isOverTabs: true,
   );
   if (!context.mounted) return;
-  final l10n = context.l10n;
-  final SnackBar message;
+  final messenger = ScaffoldMessenger.of(context);
   if (finished != null) {
-    final text = finished.message;
-    if (text == null) return;
-    message = SnackBar(content: Text(text));
-  } else {
-    if (jsonEncode(draft.toJson()) == jsonEncode(alarm.toJson())) return;
-    message = SnackBar(
-      content: Text(l10n.notSaved),
-      persist: false,
-      action: SnackBarAction(
-        label: l10n.keepEditing,
-        onPressed: () {
-          // The alarm may be gone from the page by then.
-          if (!context.mounted) return;
-          unawaited(showAlarmEditor(context, alarm, edited: draft));
-        },
-      ),
-    );
+    if (finished.message case final message?) messenger.say(message);
+    return;
   }
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(message);
+  if (jsonEncode(draft.toJson()) == jsonEncode(alarm.toJson())) return;
+  messenger.say(
+    context.l10n.notSaved,
+    action: (
+      label: context.l10n.keepEditing,
+      onTap: () {
+        // The alarm may be gone from the page by then.
+        if (!context.mounted) return;
+        unawaited(showAlarmEditor(context, alarm, edited: draft));
+      },
+    ),
+  );
 }
 
 class _AlarmEditor extends ConsumerStatefulWidget {

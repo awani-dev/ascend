@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -168,26 +169,16 @@ class _MonthOfMoons extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
         child: Column(
           children: [
-            Row(
-              children: [
-                IconButton(
-                  tooltip: l10n.previousMonth,
-                  onPressed: () => onSelect(first.addDays(-1)),
-                  icon: const Icon(Icons.chevron_left_outlined),
-                ),
-                Expanded(
-                  child: Text(
-                    format.hijriMonth(hijri.month),
-                    textAlign: TextAlign.center,
-                    style: titleStyle(theme.textTheme.titleLarge),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.nextMonth,
-                  onPressed: () => onSelect(first.addDays(nights.length)),
-                  icon: const Icon(Icons.chevron_right_outlined),
-                ),
-              ],
+            TurnRow(
+              previous: l10n.previousMonth,
+              next: l10n.nextMonth,
+              onTurn: (by) =>
+                  onSelect(first.addDays(by < 0 ? -1 : nights.length)),
+              child: Text(
+                format.hijriMonth(hijri.month),
+                textAlign: TextAlign.center,
+                style: titleStyle(theme.textTheme.titleLarge),
+              ),
             ),
             for (var row = 0; row < nights.length; row += 6)
               Row(

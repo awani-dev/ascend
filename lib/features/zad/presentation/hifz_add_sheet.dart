@@ -4,8 +4,10 @@ import 'dart:math';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/format.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
@@ -14,6 +16,7 @@ import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/quran/presentation/surah_menu.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
+import 'package:ascend/features/zad/presentation/verse_range.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_reminder_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,22 +24,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Lets the user choose verses to memorize. [from] is where they are reading.
 Future<void> showAddVerses(BuildContext context, {AyahRef? from}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        // The keyboard must not cover the list of surahs.
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: _AddVerses(from: from),
-          ),
-        ),
-      ),
+    showSheet<void>(
+      context,
+      (_) => SheetBody(hasTextField: true, child: _AddVerses(from: from)),
     );
 
 enum _Way { surah, verses, page, juz }
@@ -90,9 +80,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
       if (mounted) setState(() => _isSaving = false);
     }
     navigator.pop();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(added)));
+    messenger.say(added);
   }
 
   /// The chosen verses, and what to call them.
@@ -206,50 +194,31 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
           ),
         if (_way == _Way.verses && surah.ayahCount > 1) ...[
           const SizedBox(height: 8),
-          SliderTile(
-            label: l10n.fromVerse,
-            value: _first.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
-            max: surah.ayahCount.toDouble(),
-            defaultValue: 1,
-            onChanged: (v) => setState(() {
-              _first = v.round();
-              _last = max(last, _first);
-            }),
-          ),
-          SliderTile(
-            label: l10n.toVerse,
-            value: last.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
-            max: surah.ayahCount.toDouble(),
-            defaultValue: surah.ayahCount.toDouble(),
-            onChanged: (v) => setState(() {
-              _last = v.round();
-              _first = min(_first, _last!);
+          VerseRange(
+            count: surah.ayahCount,
+            first: _first,
+            last: last,
+            onChanged: (first, last) => setState(() {
+              _first = first;
+              _last = last;
             }),
           ),
         ],
         if (_way == _Way.page)
-          SliderTile(
+          NumberSlider(
             label: l10n.page,
-            value: _page.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
-            max: segments.last.page.toDouble(),
-            defaultValue: segments.last.page.toDouble(),
-            onChanged: (v) => setState(() => _page = v.round()),
+            value: _page,
+            max: segments.last.page,
+            defaultValue: segments.last.page,
+            onChanged: (page) => setState(() => _page = page),
           ),
         if (_way == _Way.juz)
-          SliderTile(
+          NumberSlider(
             label: l10n.juz,
-            value: _juz.toDouble(),
-            format: (v) => format.digits(v.round()),
-            min: 1,
+            value: _juz,
             max: 30,
             defaultValue: 30,
-            onChanged: (v) => setState(() => _juz = v.round()),
+            onChanged: (juz) => setState(() => _juz = juz),
           ),
         const SizedBox(height: 4),
         SettingSwitch(
