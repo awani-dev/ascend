@@ -72,7 +72,9 @@ class SkyPath {
           MediaQuery.sizeOf(context).height * 0.3,
         ].reduce(math.min) +
         (isLowWindow(context) ? 14 : 52);
-    return (figure: all * 0.41 + _extraHeight(context), way: all * 0.59);
+    // Half of it above the countdown and half below.
+    final air = isLowWindow(context) ? 0 : 24;
+    return (figure: all * 0.41 + air + _extraHeight(context), way: all * 0.59);
   }
 
   /// The countdown is the largest text of the app already, so it grows less
