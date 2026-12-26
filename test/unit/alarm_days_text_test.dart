@@ -1,6 +1,6 @@
 import 'package:ascend/core/format.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';

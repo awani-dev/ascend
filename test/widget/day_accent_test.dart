@@ -3,6 +3,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

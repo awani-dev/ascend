@@ -1,5 +1,5 @@
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 
 /// The accent while the day sets it, by the time that began last. Each has the
 /// hue of the sky then, and is easy to tell from the ones beside it.

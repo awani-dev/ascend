@@ -1,7 +1,7 @@
 import 'package:ascend/core/data/tz_zone_service.dart';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/trigger_label.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations_en.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_test/flutter_test.dart';

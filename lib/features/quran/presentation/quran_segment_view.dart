@@ -143,28 +143,11 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
             )
           else
             for (final ayah in ayahs) ...[
-              Material(
-                color: _isMarked(ayah.ref.ayah)
-                    ? colors.primaryContainer
-                    : colors.surface,
-                borderRadius: Corners.field,
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => unawaited(_showActions(ayah)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 6,
-                    ),
-                    child: Text.rich(
-                      TextSpan(children: spans(ayah, tappable: false)),
-                      style: _isMarked(ayah.ref.ayah)
-                          ? style.copyWith(color: colors.onPrimaryContainer)
-                          : style,
-                      textDirection: TextDirection.rtl,
-                    ),
-                  ),
-                ),
+              _AyahTile(
+                spans(ayah, tappable: false),
+                style: style,
+                isMarked: _isMarked(ayah.ref.ayah),
+                onTap: () => unawaited(_showActions(ayah)),
               ),
               if (ayah != ayahs.last) const Divider(height: 9),
             ],
@@ -179,74 +162,132 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
   );
 
   Future<void> _showActions(Ayah ayah) async {
-    final l10n = context.l10n;
-    final format = ref.formatter(context);
     final bookmarks = await ref.read(bookmarksProvider.future);
     final isMarked = bookmarks.any((b) => b.ref == ayah.ref);
     if (!mounted) return;
     setState(() => _selected = ayah.ref.ayah);
     await showSheet<void>(
       context,
-      (sheet) => SheetBody(
-        padding: EdgeInsets.zero,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: StarBadge(format.digits(ayah.ref.ayah)),
-              title: Text(
-                format.digits('${widget.surah.name(context)} ${ayah.ref.ayah}'),
-              ),
-              subtitle: Text(
-                format.digits(
-                  '${l10n.juzNumber(ayah.juz)} · '
-                  '${l10n.pageNumber(ayah.page)}',
-                ),
-              ),
-            ),
-            ListTile(
-              leading: Icon(
-                isMarked
-                    ? Icons.bookmark_remove_outlined
-                    : Icons.bookmark_add_outlined,
-              ),
-              title: Text(isMarked ? l10n.removeBookmark : l10n.addBookmark),
-              onTap: () async {
-                Navigator.of(sheet).pop();
-                await toggleBookmark(ref, ayah.ref, isMarked: isMarked);
-              },
-            ),
-            if (ref.read(settingsProvider).zad.isShown)
-              ListTile(
-                leading: const Icon(Icons.school_outlined),
-                title: Text(l10n.memorizeFromHere),
-                onTap: () async {
-                  Navigator.of(sheet).pop();
-                  await showAddVerses(context, from: ayah.ref);
-                },
-              ),
-            ListTile(
-              leading: const Icon(Icons.copy_outlined),
-              title: Text(l10n.copyVerse),
-              onTap: () async {
-                Navigator.of(sheet).pop();
-                await copyAyah(context, ayah, widget.surah);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.share_outlined),
-              title: Text(l10n.share),
-              onTap: () async {
-                Navigator.of(sheet).pop();
-                await shareAyah(ayah, widget.surah);
-              },
-            ),
-            const SizedBox(height: 12),
-          ],
-        ),
+      (_) => _AyahMenu(
+        ayah: ayah,
+        surah: widget.surah,
+        isMarked: isMarked,
+        onBookmark: () => toggleBookmark(ref, ayah.ref, isMarked: isMarked),
+        onMemorize: ref.read(settingsProvider).zad.isShown
+            ? () => showAddVerses(context, from: ayah.ref)
+            : null,
+        onCopy: () => copyAyah(context, ayah, widget.surah),
+        onShare: () => shareAyah(ayah, widget.surah),
       ),
     );
     if (mounted) setState(() => _selected = null);
+  }
+}
+
+/// A verse in a row of its own.
+class _AyahTile extends StatelessWidget {
+  const new(
+    this.spans, {
+    required this.style,
+    required this.isMarked,
+    required this.onTap,
+  });
+
+  final List<InlineSpan> spans;
+  final TextStyle style;
+  final bool isMarked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: isMarked ? colors.primaryContainer : colors.surface,
+      borderRadius: Corners.field,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Text.rich(
+            TextSpan(children: spans),
+            style: isMarked
+                ? style.copyWith(color: colors.onPrimaryContainer)
+                : style,
+            textDirection: TextDirection.rtl,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What can be done with the verse that was tapped.
+class _AyahMenu extends ConsumerWidget {
+  const new({
+    required this.ayah,
+    required this.surah,
+    required this.isMarked,
+    required this.onBookmark,
+    required this.onMemorize,
+    required this.onCopy,
+    required this.onShare,
+  });
+
+  final Ayah ayah;
+  final Surah surah;
+  final bool isMarked;
+  final Future<void> Function() onBookmark;
+
+  /// Null while the memorizing pages are hidden.
+  final Future<void> Function()? onMemorize;
+  final Future<void> Function() onCopy;
+  final Future<void> Function() onShare;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    Widget action(IconData icon, String title, Future<void> Function() onTap) =>
+        ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          onTap: () async {
+            Navigator.of(context).pop();
+            await onTap();
+          },
+        );
+    return SheetBody(
+      padding: EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: StarBadge(format.digits(ayah.ref.ayah)),
+            title: Text(
+              format.digits('${surah.name(context)} ${ayah.ref.ayah}'),
+            ),
+            subtitle: Text(
+              format.digits(
+                '${l10n.juzNumber(ayah.juz)} · ${l10n.pageNumber(ayah.page)}',
+              ),
+            ),
+          ),
+          action(
+            isMarked
+                ? Icons.bookmark_remove_outlined
+                : Icons.bookmark_add_outlined,
+            isMarked ? l10n.removeBookmark : l10n.addBookmark,
+            onBookmark,
+          ),
+          if (onMemorize case final onMemorize?)
+            action(Icons.school_outlined, l10n.memorizeFromHere, onMemorize),
+          action(Icons.copy_outlined, l10n.copyVerse, onCopy),
+          action(Icons.share_outlined, l10n.share, onShare),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
   }
 }
 

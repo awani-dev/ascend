@@ -4,6 +4,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
+import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,9 +75,6 @@ class _PermissionListState extends ConsumerState<PermissionList> {
         onRetry: () => ref.invalidate(deviceStatusProvider),
       );
     }
-    Future<void> open(SystemSettingsTarget target) =>
-        device.openSettings(target);
-    final maker = status.manufacturer;
     final usesDnd = ref.watch(
       settingsProvider.select((s) => s.doNotDisturb.enabled),
     );
@@ -84,7 +82,7 @@ class _PermissionListState extends ConsumerState<PermissionList> {
       title: l10n.permissionDnd,
       reason: l10n.permissionDndWhy,
       granted: status.doNotDisturb,
-      onFix: () => open(SystemSettingsTarget.doNotDisturb),
+      onFix: () => device.openSettings(.doNotDisturb),
     );
     if (widget.onlyDoNotDisturb) return doNotDisturb;
     final tiles = [
@@ -94,79 +92,18 @@ class _PermissionListState extends ConsumerState<PermissionList> {
         granted: status.notifications,
         onFix: () async {
           if (!await device.requestNotifications()) {
-            await open(SystemSettingsTarget.notifications);
+            await device.openSettings(.notifications);
           }
           _refresh();
         },
       ),
       if (device.isAndroid) ...[
-        _PermissionTile(
-          title: l10n.permissionExact,
-          reason: l10n.permissionExactWhy,
-          granted: status.exactAlarms,
-          onFix: () => open(SystemSettingsTarget.exactAlarms),
-        ),
-        _PermissionTile(
-          title: l10n.permissionFullScreen,
-          reason: l10n.permissionFullScreenWhy,
-          granted: status.fullScreen,
-          onFix: () => open(SystemSettingsTarget.fullScreen),
-        ),
-        _PermissionTile(
-          title: l10n.battery,
-          reason: l10n.batteryWhy,
-          granted: status.background,
-          onFix: () => open(SystemSettingsTarget.battery),
-        ),
+        ..._phoneTiles(l10n, device, status),
         // Only asked for once it is needed.
         if (usesDnd && !widget.onlyProblems) doNotDisturb,
-        // These are the phone's own, and named only while they are in the way.
-        for (final (isWrong, title, reason, screen) in [
-          (
-            status.alarmVolumeLow,
-            l10n.alarmVolumeLow,
-            l10n.alarmVolumeLowWhy,
-            SystemSettingsTarget.alarmVolume,
-          ),
-          (
-            status.alarmsSilenced,
-            l10n.alarmsSilenced,
-            l10n.alarmsSilencedWhy,
-            SystemSettingsTarget.alarmSilence,
-          ),
-          (
-            status.alarmScreenBlocked,
-            l10n.alarmScreenBlocked,
-            l10n.alarmScreenBlockedWhy,
-            SystemSettingsTarget.alarmChannel,
-          ),
-        ])
-          if (isWrong)
-            _PermissionTile(
-              title: title,
-              reason: reason,
-              granted: false,
-              action: l10n.openSettings,
-              onFix: () => open(screen),
-            ),
+        ..._phoneProblems(l10n, device, status),
       ] else ...[
-        _PermissionTile(
-          title: l10n.permissionSystemAlarms,
-          reason: l10n.permissionSystemAlarmsWhy,
-          granted: status.systemAlarms,
-          onFix: () async {
-            if (!await device.requestAlarms()) {
-              await open(SystemSettingsTarget.app);
-            }
-            _refresh();
-          },
-        ),
-        _PermissionTile(
-          title: l10n.backgroundRefresh,
-          reason: l10n.backgroundRefreshWhy,
-          granted: status.background,
-          onFix: () => open(SystemSettingsTarget.app),
-        ),
+        ..._iPhoneTiles(l10n, device, status),
       ],
     ];
     final shown = widget.onlyProblems
@@ -185,21 +122,120 @@ class _PermissionListState extends ConsumerState<PermissionList> {
           ),
         ...shown,
         // Whether the phone lets the app start by itself cannot be read.
-        if (device.isAndroid && _restrictiveMakers.contains(maker))
-          _FixTile(
-            leading: const Icon(Icons.phone_android_outlined),
-            title: l10n.makerSettings(
-              maker[0].toUpperCase() + maker.substring(1),
-            ),
-            reason: l10n.makerSettingsWhy,
-            fix: TextButton(
-              onPressed: () =>
-                  unawaited(open(SystemSettingsTarget.manufacturer)),
-              child: Text(l10n.openSettings),
-            ),
-            isWide: true,
-          ),
+        if (device.isAndroid &&
+            _restrictiveMakers.contains(status.manufacturer))
+          _MakerTile(status.manufacturer),
       ],
+    );
+  }
+
+  /// What Android asks the user to allow for alarms.
+  List<_PermissionTile> _phoneTiles(
+    AppLocalizations l10n,
+    DevicePlatform device,
+    DeviceStatus status,
+  ) => [
+    _PermissionTile(
+      title: l10n.permissionExact,
+      reason: l10n.permissionExactWhy,
+      granted: status.exactAlarms,
+      onFix: () => device.openSettings(.exactAlarms),
+    ),
+    _PermissionTile(
+      title: l10n.permissionFullScreen,
+      reason: l10n.permissionFullScreenWhy,
+      granted: status.fullScreen,
+      onFix: () => device.openSettings(.fullScreen),
+    ),
+    _PermissionTile(
+      title: l10n.battery,
+      reason: l10n.batteryWhy,
+      granted: status.background,
+      onFix: () => device.openSettings(.battery),
+    ),
+  ];
+
+  /// The phone's own settings, named only while they are in the way.
+  List<_PermissionTile> _phoneProblems(
+    AppLocalizations l10n,
+    DevicePlatform device,
+    DeviceStatus status,
+  ) => [
+    for (final (isWrong, title, reason, screen) in [
+      (
+        status.alarmVolumeLow,
+        l10n.alarmVolumeLow,
+        l10n.alarmVolumeLowWhy,
+        SystemSettingsTarget.alarmVolume,
+      ),
+      (
+        status.alarmsSilenced,
+        l10n.alarmsSilenced,
+        l10n.alarmsSilencedWhy,
+        SystemSettingsTarget.alarmSilence,
+      ),
+      (
+        status.alarmScreenBlocked,
+        l10n.alarmScreenBlocked,
+        l10n.alarmScreenBlockedWhy,
+        SystemSettingsTarget.alarmChannel,
+      ),
+    ])
+      if (isWrong)
+        _PermissionTile(
+          title: title,
+          reason: reason,
+          granted: false,
+          action: l10n.openSettings,
+          onFix: () => device.openSettings(screen),
+        ),
+  ];
+
+  /// What an iPhone asks the user to allow.
+  List<_PermissionTile> _iPhoneTiles(
+    AppLocalizations l10n,
+    DevicePlatform device,
+    DeviceStatus status,
+  ) => [
+    _PermissionTile(
+      title: l10n.permissionSystemAlarms,
+      reason: l10n.permissionSystemAlarmsWhy,
+      granted: status.systemAlarms,
+      onFix: () async {
+        if (!await device.requestAlarms()) {
+          await device.openSettings(.app);
+        }
+        _refresh();
+      },
+    ),
+    _PermissionTile(
+      title: l10n.backgroundRefresh,
+      reason: l10n.backgroundRefreshWhy,
+      granted: status.background,
+      onFix: () => device.openSettings(.app),
+    ),
+  ];
+}
+
+/// The way to the settings that only some phone makers have.
+class _MakerTile extends ConsumerWidget {
+  const new(this.maker);
+  final String maker;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return _FixTile(
+      leading: const Icon(Icons.phone_android_outlined),
+      title: l10n.makerSettings(maker[0].toUpperCase() + maker.substring(1)),
+      reason: l10n.makerSettingsWhy,
+      fix: TextButton(
+        onPressed: () => unawaited(
+          ref.read(servicesProvider).device.openSettings(.manufacturer),
+        ),
+        child: Text(l10n.openSettings),
+      ),
+      isWide: true,
     );
   }
 }

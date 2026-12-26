@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/format.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -82,37 +83,8 @@ class FastingPlanScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
-    final isArabic = context.languageCode == 'ar';
-
-    void edit(FastingPlan Function(FastingPlan plan) change) =>
-        ref.read(settingsProvider.notifier).changePlan(change);
-    String about(_Source source, [String? hint]) => [
-      if (hint != null) format.digits(hint),
-      format.digits(isArabic ? source.ar : source.en),
-    ].join('\n');
-    Widget option(
-      String title,
-      String? about, {
-      required bool Function(FastingPlan plan) isOn,
-      required FastingPlan Function(FastingPlan plan, bool on) change,
-    }) => _PlanPart(
-      of: isOn,
-      builder: (isOn) => SettingSwitch(
-        title: title,
-        subtitle: about,
-        value: isOn,
-        onChanged: (on) => edit((plan) => change(plan, on)),
-      ),
-    );
-    Widget day(FastDay day, String title, [String? about]) => option(
-      title,
-      about,
-      isOn: (plan) => plan.days.contains(day),
-      change: (plan, on) => plan.copyWith(
-        days: on ? {...plan.days, day} : plan.days.difference({day}),
-      ),
-    );
-
+    String about(_Source source, [String? hint]) =>
+        _about(context, format, source, hint);
     const pair = FastingPlan.mondayThursday;
     return ScrollPage(
       title: l10n.fastingDays,
@@ -133,7 +105,7 @@ class FastingPlanScreen extends ConsumerWidget {
                 SettingsColumn(
                   children: [
                     SettingsHeading(l10n.repeatWeekly),
-                    option(
+                    _PlanSwitch(
                       l10n.fastMondayThursday,
                       about(_mondayThursday),
                       isOn: (plan) => plan.weekdays.containsAll(pair),
@@ -143,33 +115,7 @@ class FastingPlanScreen extends ConsumerWidget {
                             : plan.weekdays.difference(pair),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        children: [
-                          for (final weekday in format.display.weekdays)
-                            _PlanPart(
-                              of: (plan) => plan.weekdays.contains(weekday),
-                              builder: (isOn) => FilterChip(
-                                label: Text(
-                                  format.weekdayShort(weekday),
-                                  semanticsLabel: format.weekdayLong(weekday),
-                                ),
-                                selected: isOn,
-                                onSelected: (on) => edit(
-                                  (plan) => plan.copyWith(
-                                    weekdays: on
-                                        ? {...plan.weekdays, weekday}
-                                        : plan.weekdays.difference({weekday}),
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                    const _Weekdays(),
                     _PlanPart(
                       of: (plan) => plan.isEveryDay
                           ? about(_endless, l10n.fastEveryDayHint)
@@ -179,7 +125,7 @@ class FastingPlanScreen extends ConsumerWidget {
                       builder: (hint) =>
                           hint == null ? const SizedBox.shrink() : _Hint(hint),
                     ),
-                    option(
+                    _PlanSwitch(
                       l10n.fastDawud,
                       about(_dawud, l10n.fastDawudHint),
                       isOn: (plan) => plan.everyOtherDay != null,
@@ -187,56 +133,31 @@ class FastingPlanScreen extends ConsumerWidget {
                         everyOtherDay: () => on ? today.addDays(1) : null,
                       ),
                     ),
-                    _PlanPart(
-                      of: (plan) => plan.everyOtherDay,
-                      builder: (first) => first == null
-                          ? const SizedBox.shrink()
-                          : _EveryOtherDay(
-                              startsToday: today.differenceInDays(first).isEven,
-                              onChanged: ({required startsToday}) => edit(
-                                (plan) => plan.copyWith(
-                                  everyOtherDay: () =>
-                                      startsToday ? today : today.addDays(1),
-                                ),
-                              ),
-                            ),
-                    ),
+                    const _EveryOtherDay(),
                     SettingsHeading(l10n.repeatMonthly),
-                    day(
+                    _DaySwitch(
                       FastDay.whiteDays,
                       l10n.fastWhiteDays,
                       about(_white, l10n.fastWhiteDaysHint),
                     ),
                     SettingsHeading(l10n.repeatYearly),
-                    day(FastDay.ramadan, l10n.hijriMonth9),
-                    day(
+                    _DaySwitch(FastDay.ramadan, l10n.hijriMonth9),
+                    _DaySwitch(
                       FastDay.shawwal,
                       l10n.fastShawwal,
                       about(_shawwal, l10n.fastShawwalHint),
                     ),
-                    day(
+                    _DaySwitch(
                       FastDay.arafah,
                       l10n.eventArafah,
                       about(_arafah, l10n.fastArafahHint),
                     ),
-                    day(FastDay.ashura, l10n.fastAshura, about(_ashura)),
+                    _DaySwitch(FastDay.ashura, l10n.fastAshura, about(_ashura)),
                     SettingsHeading(l10n.fastDayByDay),
                     Text(l10n.fastDayByDayHint),
-                    FastingDayByDay(edit: edit),
-                    _Cautions(about: about),
-                    _PlanPart(
-                      of: (plan) => plan.changes.isNotEmpty,
-                      builder: (hasChanges) => !hasChanges
-                          ? const SizedBox.shrink()
-                          : Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: TextButton.icon(
-                                onPressed: () => _clearDays(context, ref),
-                                icon: const Icon(Icons.undo_outlined),
-                                label: Text(l10n.fastUndoDays),
-                              ),
-                            ),
-                    ),
+                    const FastingDayByDay(),
+                    const _Cautions(),
+                    const _ClearDays(),
                     Text(about(_forbidden, l10n.fastingDaysHint)),
                   ],
                 ),
@@ -249,32 +170,16 @@ class FastingPlanScreen extends ConsumerWidget {
   }
 }
 
-extension on SettingsController {
-  void changePlan(FastingPlan Function(FastingPlan plan) edit) => unawaited(
-    change(
-      (s) =>
-          s.copyWith(fasting: s.fasting.copyWith(plan: edit(s.fasting.plan))),
-    ),
-  );
-}
-
-/// Clears all single days at once, which can be a year of them.
-void _clearDays(BuildContext context, WidgetRef ref) {
-  final l10n = context.l10n;
-  final notifier = ref.read(settingsProvider.notifier);
-  final days = ref.read(settingsProvider).fasting.plan.changes;
-  notifier.changePlan((plan) => plan.copyWith(changes: {}));
-  ScaffoldMessenger.of(context).say(
-    l10n.fastDaysUndone,
-    action: (
-      label: l10n.undo,
-      onTap: () => notifier.changePlan(
-        // Days chosen since then stay.
-        (plan) => plan.copyWith(changes: {...days, ...plan.changes}),
-      ),
-    ),
-  );
-}
+/// What a fast is about, above where it is narrated.
+String _about(
+  BuildContext context,
+  Formatter format,
+  _Source source, [
+  String? hint,
+]) => [
+  if (hint != null) format.digits(hint),
+  format.digits(context.languageCode == 'ar' ? source.ar : source.en),
+].join('\n');
 
 /// Rebuilds with one piece of the plan, and leaves the rest of the page alone.
 class _PlanPart<T> extends ConsumerWidget {
@@ -288,6 +193,85 @@ class _PlanPart<T> extends ConsumerWidget {
       builder(ref.watch(settingsProvider.select((s) => of(s.fasting.plan))));
 }
 
+/// Adds something to the plan or takes it out.
+class _PlanSwitch extends ConsumerWidget {
+  const new(this.title, this.about, {required this.isOn, required this.change});
+
+  final String title;
+  final String? about;
+  final bool Function(FastingPlan plan) isOn;
+  final FastingPlan Function(FastingPlan plan, bool on) change;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _PlanPart(
+    of: isOn,
+    builder: (isOn) => SettingSwitch(
+      title: title,
+      subtitle: about,
+      value: isOn,
+      onChanged: (on) => ref
+          .read(settingsProvider.notifier)
+          .changePlan((plan) => change(plan, on)),
+    ),
+  );
+}
+
+class _DaySwitch extends StatelessWidget {
+  const new(this.day, this.title, [this.about]);
+
+  final FastDay day;
+  final String title;
+  final String? about;
+
+  @override
+  Widget build(BuildContext context) => _PlanSwitch(
+    title,
+    about,
+    isOn: (plan) => plan.days.contains(day),
+    change: (plan, on) => plan.copyWith(
+      days: on ? {...plan.days, day} : plan.days.difference({day}),
+    ),
+  );
+}
+
+class _Weekdays extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final weekday in format.display.weekdays)
+            _PlanPart(
+              of: (plan) => plan.weekdays.contains(weekday),
+              builder: (isOn) => FilterChip(
+                label: Text(
+                  format.weekdayShort(weekday),
+                  semanticsLabel: format.weekdayLong(weekday),
+                ),
+                selected: isOn,
+                onSelected: (on) => ref
+                    .read(settingsProvider.notifier)
+                    .changePlan(
+                      (plan) => plan.copyWith(
+                        weekdays: on
+                            ? {...plan.weekdays, weekday}
+                            : plan.weekdays.difference({weekday}),
+                      ),
+                    ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Hint extends StatelessWidget {
   const new(this.text);
   final String text;
@@ -299,14 +283,51 @@ class _Hint extends StatelessWidget {
   );
 }
 
+/// Takes back all single days at once, which can be a year of them.
+class _ClearDays extends ConsumerWidget {
+  const new();
+
+  void _clear(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final notifier = ref.read(settingsProvider.notifier);
+    final days = ref.read(settingsProvider).fasting.plan.changes;
+    notifier.changePlan((plan) => plan.copyWith(changes: {}));
+    ScaffoldMessenger.of(context).say(
+      l10n.fastDaysUndone,
+      action: (
+        label: l10n.undo,
+        onTap: () => notifier.changePlan(
+          // Days chosen since then stay.
+          (plan) => plan.copyWith(changes: {...days, ...plan.changes}),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _PlanPart(
+    of: (plan) => plan.changes.isNotEmpty,
+    builder: (hasChanges) => !hasChanges
+        ? const SizedBox.shrink()
+        : Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => _clear(context, ref),
+              icon: const Icon(Icons.undo_outlined),
+              label: Text(context.l10n.fastUndoDays),
+            ),
+          ),
+  );
+}
+
 /// What speaks against the single days that were added.
 class _Cautions extends ConsumerWidget {
-  const new({required this.about});
-  final String Function(_Source source, [String? hint]) about;
+  const new();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final format = ref.formatter(context);
     final plan = ref.watch(settingsProvider.select((s) => s.fasting.plan));
     final cautions = plan.cautions(
       ref.watch(todayProvider),
@@ -317,8 +338,15 @@ class _Cautions extends ConsumerWidget {
       children: [
         for (final caution in cautions)
           _Hint(switch (caution) {
-            FastCaution.loneFriday => about(_friday, l10n.fastFridayHint),
-            FastCaution.beforeRamadan => about(
+            FastCaution.loneFriday => _about(
+              context,
+              format,
+              _friday,
+              l10n.fastFridayHint,
+            ),
+            FastCaution.beforeRamadan => _about(
+              context,
+              format,
               _beforeRamadan,
               l10n.fastBeforeRamadanHint,
             ),
@@ -329,14 +357,16 @@ class _Cautions extends ConsumerWidget {
 }
 
 /// Which of the next two days is one of fasting. The rest follows from it.
-class _EveryOtherDay extends StatelessWidget {
-  const new({required this.startsToday, required this.onChanged});
-
-  final bool startsToday;
-  final void Function({required bool startsToday}) onChanged;
+class _EveryOtherDay extends ConsumerWidget {
+  const new();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final first = ref.watch(
+      settingsProvider.select((s) => s.fasting.plan.everyOtherDay),
+    );
+    if (first == null) return const SizedBox.shrink();
+    final today = ref.watch(todayProvider);
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -355,9 +385,15 @@ class _EveryOtherDay extends StatelessWidget {
                 ButtonSegment(value: true, label: Text(l10n.inDays(0))),
                 ButtonSegment(value: false, label: Text(l10n.inDays(1))),
               ],
-              selected: {startsToday},
-              onSelectionChanged: (picked) =>
-                  onChanged(startsToday: picked.single),
+              selected: {today.differenceInDays(first).isEven},
+              onSelectionChanged: (picked) => ref
+                  .read(settingsProvider.notifier)
+                  .changePlan(
+                    (plan) => plan.copyWith(
+                      everyOtherDay: () =>
+                          picked.single ? today : today.addDays(1),
+                    ),
+                  ),
             ),
           ],
         ),

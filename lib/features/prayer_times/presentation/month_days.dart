@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -219,7 +220,6 @@ class _DayRow extends ConsumerWidget {
     final format = ref.formatter(context);
     final date = day.date;
     final isToday = date == ref.watch(todayProvider);
-    final isFriday = date.weekday == DateTime.friday;
     final event = switch (hijri) {
       final day? => IslamicEvent.on(day),
       null => null,
@@ -228,45 +228,15 @@ class _DayRow extends ConsumerWidget {
     final named = event == IslamicEvent.whiteDay ? null : event;
     final ink = isToday ? colors.onPrimaryContainer : colors.onSurface;
     final soft = isToday ? colors.onPrimaryContainer : colors.onSurfaceVariant;
-    final other = hijri?.day;
-    final dateCell = SizedBox(
+    final dateCell = _DateCell(
+      date: date,
+      hijriDay: hijri?.day,
+      isHijri: isHijri,
+      isToday: isToday,
       width: dateWidth,
-      child: Row(
-        children: [
-          const SizedBox(width: 4),
-          SizedBox(
-            width: numberWidth,
-            child: Text(
-              format.digits((isHijri ? other : date.day) ?? date.day),
-              textAlign: TextAlign.center,
-              style: text.titleLarge?.copyWith(color: ink, height: 1.1),
-            ),
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  format.weekdayShort(date.weekday),
-                  maxLines: 1,
-                  softWrap: false,
-                  style: text.labelMedium?.copyWith(
-                    color: isFriday && !isToday ? colors.primary : ink,
-                    fontWeight: isFriday ? FontWeight.w700 : null,
-                  ),
-                ),
-                if (other != null)
-                  Text(
-                    format.digits(isHijri ? date.day : other),
-                    style: text.labelMedium?.copyWith(color: soft),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      numberWidth: numberWidth,
     );
+    final name = text.labelSmall?.copyWith(color: soft);
     Widget timeOf(Prayer prayer) => Text(
       time(prayer),
       textAlign: TextAlign.center,
@@ -321,49 +291,124 @@ class _DayRow extends ConsumerWidget {
                   ),
                 ),
               ),
-            if (perLine == 1)
-              for (final prayer in Prayer.values)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, Space.xs, 4, 0),
-                  child: Row(
-                    spacing: Space.sm,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          format.prayer(prayer),
-                          style: text.labelSmall?.copyWith(color: soft),
-                        ),
-                      ),
-                      timeOf(prayer),
-                    ],
-                  ),
-                )
-            else if (perLine case final perLine?)
-              for (var i = 0; i < Prayer.values.length; i += perLine)
-                Padding(
-                  padding: const EdgeInsets.only(top: Space.sm),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final prayer in Prayer.values.skip(i).take(perLine))
-                        Expanded(
-                          child: Column(
-                            children: [
-                              Text(
-                                format.prayer(prayer),
-                                maxLines: 1,
-                                softWrap: false,
-                                style: text.labelSmall?.copyWith(color: soft),
-                              ),
-                              timeOf(prayer),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+            if (perLine case final perLine?)
+              ..._timesBelow(perLine, format, name, timeOf),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Each time below or beside the name of its prayer.
+  static List<Widget> _timesBelow(
+    int perLine,
+    Formatter format,
+    TextStyle? name,
+    Widget Function(Prayer) timeOf,
+  ) => perLine == 1
+      ? [
+          for (final prayer in Prayer.values)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, Space.xs, 4, 0),
+              child: Row(
+                spacing: Space.sm,
+                children: [
+                  Expanded(child: Text(format.prayer(prayer), style: name)),
+                  timeOf(prayer),
+                ],
+              ),
+            ),
+        ]
+      : [
+          for (var i = 0; i < Prayer.values.length; i += perLine)
+            Padding(
+              padding: const EdgeInsets.only(top: Space.sm),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final prayer in Prayer.values.skip(i).take(perLine))
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            format.prayer(prayer),
+                            maxLines: 1,
+                            softWrap: false,
+                            style: name,
+                          ),
+                          timeOf(prayer),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ];
+}
+
+/// The day of the month in both calendars, and of the week.
+class _DateCell extends ConsumerWidget {
+  const new({
+    required this.date,
+    required this.hijriDay,
+    required this.isHijri,
+    required this.isToday,
+    required this.width,
+    required this.numberWidth,
+  });
+
+  final CivilDate date;
+  final int? hijriDay;
+  final bool isHijri;
+  final bool isToday;
+  final double width;
+  final double numberWidth;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    final ink = isToday ? colors.onPrimaryContainer : colors.onSurface;
+    final soft = isToday ? colors.onPrimaryContainer : colors.onSurfaceVariant;
+    final format = ref.formatter(context);
+    final isFriday = date.weekday == DateTime.friday;
+    final other = hijriDay;
+    return SizedBox(
+      width: width,
+      child: Row(
+        children: [
+          const SizedBox(width: 4),
+          SizedBox(
+            width: numberWidth,
+            child: Text(
+              format.digits((isHijri ? other : date.day) ?? date.day),
+              textAlign: TextAlign.center,
+              style: text.titleLarge?.copyWith(color: ink, height: 1.1),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  format.weekdayShort(date.weekday),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: text.labelMedium?.copyWith(
+                    color: isFriday && !isToday ? colors.primary : ink,
+                    fontWeight: isFriday ? FontWeight.w700 : null,
+                  ),
+                ),
+                if (other != null)
+                  Text(
+                    format.digits(isHijri ? date.day : other),
+                    style: text.labelMedium?.copyWith(color: soft),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

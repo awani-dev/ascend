@@ -2,7 +2,7 @@ import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -74,22 +74,7 @@ class HifzSessionEnd extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: ExcludeSemantics(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: Motion.of(context, Motion.long * 2),
-                  curve: Curves.easeOutBack,
-                  builder: (_, value, child) =>
-                      Transform.scale(scale: value, child: child),
-                  child: const StarBadge.icon(
-                    Icons.check_outlined,
-                    size: 112,
-                    filled: true,
-                  ),
-                ),
-              ),
-            ),
+            const _Star(),
             const SizedBox(height: 24),
             Semantics(
               liveRegion: true,
@@ -114,21 +99,7 @@ class HifzSessionEnd extends ConsumerWidget {
             ),
             for (final surah in firm) ...[
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 12,
-                children: [
-                  ExcludeSemantics(
-                    child: StarBadge(format.digits(surah), filled: true),
-                  ),
-                  Flexible(
-                    child: Text(
-                      l10n.surahFirm(surahs[surah - 1].name(context)),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                ],
-              ),
+              _FirmSurah(surahs[surah - 1]),
             ],
             if (next case (final range, final days)) ...[
               const SizedBox(height: 16),
@@ -159,4 +130,53 @@ class HifzSessionEnd extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The star that grows when the work is done.
+class _Star extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: Motion.of(context, Motion.long * 2),
+        curve: Curves.easeOutBack,
+        builder: (_, value, child) =>
+            Transform.scale(scale: value, child: child),
+        child: const StarBadge.icon(
+          Icons.check_outlined,
+          size: 112,
+          filled: true,
+        ),
+      ),
+    ),
+  );
+}
+
+/// A surah that became firm.
+class _FirmSurah extends ConsumerWidget {
+  const new(this.surah);
+  final Surah surah;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: 12,
+    children: [
+      ExcludeSemantics(
+        child: StarBadge(
+          ref.formatter(context).digits(surah.number),
+          filled: true,
+        ),
+      ),
+      Flexible(
+        child: Text(
+          context.l10n.surahFirm(surah.name(context)),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
+    ],
+  );
 }

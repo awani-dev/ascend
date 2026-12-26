@@ -8,6 +8,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/quran/presentation/readings_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,15 +24,12 @@ class ContinueCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final at = reading.place;
     final isNew = reading.last == null;
     final progress = ref.watch(readingProgressProvider).value;
-    final total = surahs.ayahTotal;
-    final part = (progress?.read.length ?? 0) / total;
     final surah = surahs[at.surah - 1];
     final segments = ref.watch(segmentsProvider).value ?? const [];
     final quarters = ref.watch(quartersProvider).value ?? const [];
@@ -50,30 +48,7 @@ class ContinueCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                OverflowBar(
-                  alignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      isNew ? l10n.startReading : l10n.continueReading,
-                      style: theme.textTheme.labelLarge?.copyWith(color: color),
-                    ),
-                    TextButton.icon(
-                      style: TextButton.styleFrom(
-                        foregroundColor: color,
-                        minimumSize: const Size(48, 48),
-                        padding: EdgeInsets.zero,
-                      ),
-                      onPressed: () => unawaited(showReadingsSheet(context)),
-                      iconAlignment: IconAlignment.end,
-                      icon: const Icon(Icons.unfold_more_outlined),
-                      label: Text(
-                        reading.nameIn(context),
-                        semanticsLabel:
-                            '${l10n.readings}, ${reading.nameIn(context)}',
-                      ),
-                    ),
-                  ],
-                ),
+                _ReadingName(reading: reading, color: color),
                 Row(
                   children: [
                     Expanded(
@@ -89,12 +64,12 @@ class ContinueCard extends ConsumerWidget {
                           ),
                           if (page != null)
                             Text(
-                              format.digits(
-                                [
-                                  l10n.pageNumber(page),
-                                  if (quarters.isNotEmpty)
-                                    l10n.juzNumber(quarters.juzOf(at)),
-                                ].join(' · '),
+                              pageAndJuz(
+                                context,
+                                format,
+                                quarters,
+                                page: page,
+                                at: at,
                               ),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: color,
@@ -129,27 +104,10 @@ class ContinueCard extends ConsumerWidget {
                 ),
                 if (!isNew) ...[
                   const SizedBox(height: 14),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      Expanded(
-                        child: ExcludeSemantics(
-                          child: LinearProgressIndicator(
-                            value: part,
-                            minHeight: 6 * ref.progressThickness,
-                            borderRadius: Corners.bar,
-                            color: color,
-                            backgroundColor: color.withValues(alpha: 0.22),
-                          ),
-                        ),
-                      ),
-                      Text(
-                        format.percent(part),
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: color,
-                        ),
-                      ),
-                    ],
+                  _Progress(
+                    read: progress?.read.length ?? 0,
+                    of: surahs.ayahTotal,
+                    color: color,
                   ),
                 ],
               ],
@@ -157,6 +115,78 @@ class ContinueCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Which reading goes on, and the way to the others.
+class _ReadingName extends StatelessWidget {
+  const new({required this.reading, required this.color});
+
+  final Reading reading;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return OverflowBar(
+      alignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          reading.last == null ? l10n.startReading : l10n.continueReading,
+          style: theme.textTheme.labelLarge?.copyWith(color: color),
+        ),
+        TextButton.icon(
+          style: TextButton.styleFrom(
+            foregroundColor: color,
+            minimumSize: const Size(48, 48),
+            padding: EdgeInsets.zero,
+          ),
+          onPressed: () => unawaited(showReadingsSheet(context)),
+          iconAlignment: IconAlignment.end,
+          icon: const Icon(Icons.unfold_more_outlined),
+          label: Text(
+            reading.nameIn(context),
+            semanticsLabel: '${l10n.readings}, ${reading.nameIn(context)}',
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// How many verses of the Quran are read.
+class _Progress extends ConsumerWidget {
+  const new({required this.read, required this.of, required this.color});
+
+  final int read;
+  final int of;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final part = read / of;
+    return Row(
+      spacing: 12,
+      children: [
+        Expanded(
+          child: ExcludeSemantics(
+            child: LinearProgressIndicator(
+              value: part,
+              minHeight: 6 * ref.progressThickness,
+              borderRadius: Corners.bar,
+              color: color,
+              backgroundColor: color.withValues(alpha: 0.22),
+            ),
+          ),
+        ),
+        Text(
+          ref.formatter(context).percent(part),
+          style: theme.textTheme.labelLarge?.copyWith(color: color),
+        ),
+      ],
     );
   }
 }

@@ -13,9 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FastingDayByDay extends ConsumerStatefulWidget {
-  const new({required this.edit, super.key});
-
-  final void Function(FastingPlan Function(FastingPlan plan) change) edit;
+  const new({super.key});
 
   @override
   ConsumerState<FastingDayByDay> createState() => _FastingDayByDayState();
@@ -48,9 +46,11 @@ class _FastingDayByDayState extends ConsumerState<FastingDayByDay> {
                   ? null
                   : () {
                       unawaited(HapticFeedback.selectionClick());
-                      widget.edit(
-                        (plan) => plan.toggled(date, hijri, today: today),
-                      );
+                      ref
+                          .read(settingsProvider.notifier)
+                          .changePlan(
+                            (plan) => plan.toggled(date, hijri, today: today),
+                          );
                     },
             );
           },

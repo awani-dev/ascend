@@ -10,6 +10,7 @@ import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart';

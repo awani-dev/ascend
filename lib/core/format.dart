@@ -5,7 +5,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/zad/domain/hifz_due.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';

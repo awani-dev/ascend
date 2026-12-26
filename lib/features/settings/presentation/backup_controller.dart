@@ -9,6 +9,7 @@ import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';

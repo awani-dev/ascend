@@ -3,6 +3,7 @@ import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

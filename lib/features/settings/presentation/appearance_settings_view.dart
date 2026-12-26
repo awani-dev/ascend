@@ -4,7 +4,7 @@ import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';

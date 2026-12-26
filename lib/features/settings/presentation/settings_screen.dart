@@ -11,7 +11,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:ascend/features/settings/presentation/sound_tile.dart';
@@ -220,22 +220,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final status = ref.watch(deviceStatusProvider).value;
     final version = ref.watch(versionProvider).value;
     String onOff({required bool isOn}) => isOn ? l10n.on : l10n.off;
-    String page(SettingsSection section) => '/section/${section.name}';
     return {
       '/location': ?settings.place?.nameFor(settings.display.language.code),
-      page(.calculation): settings.calculation.method.label,
-      page(.display): settings.display.language.nativeName,
-      page(.appearance): switch (settings.appearance.themeMode) {
+      SettingsSection.calculation.path: settings.calculation.method.label,
+      SettingsSection.display.path: settings.display.language.nativeName,
+      SettingsSection.appearance.path: switch (settings.appearance.themeMode) {
         AppThemeMode.system => l10n.themeSystem,
         AppThemeMode.light => l10n.themeLight,
         AppThemeMode.dark => l10n.themeDark,
       },
-      page(.hijri): switch (settings.hijri.system) {
+      SettingsSection.hijri.path: switch (settings.hijri.system) {
         HijriSystem.ummAlQura => l10n.ummAlQura,
         HijriSystem.tabular => l10n.tabular,
       },
-      page(.notifications): onOff(isOn: settings.notifications.enabled),
-      page(.alarms): [
+      SettingsSection.notifications.path: onOff(
+        isOn: settings.notifications.enabled,
+      ),
+      SettingsSection.alarms.path: [
         l10n.sound,
         soundName(
           context,
@@ -243,8 +244,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           settings.alarmDefaults.soundId,
         ),
       ].join(' · '),
-      page(.doNotDisturb): onOff(isOn: settings.doNotDisturb.enabled),
-      page(.widget): switch (settings.widget.theme) {
+      SettingsSection.doNotDisturb.path: onOff(
+        isOn: settings.doNotDisturb.enabled,
+      ),
+      SettingsSection.widget.path: switch (settings.widget.theme) {
         HomeWidgetTheme.system => l10n.themeSystem,
         HomeWidgetTheme.dark => l10n.themeDark,
         HomeWidgetTheme.light => l10n.themeLight,
@@ -254,11 +257,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? null
           : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??
                 l10n.noAlarmProblems),
-      page(.fasting): format.nextFast(
+      SettingsSection.fasting.path: format.nextFast(
         ref.watch(nextFastProvider),
         ref.watch(todayProvider),
       ),
-      page(.athkar): [
+      SettingsSection.athkar.path: [
         l10n.reminders,
         onOff(
           isOn:
@@ -266,13 +269,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               settings.athkar.eveningReminder != null,
         ),
       ].join(' · '),
-      page(.quran): settings.zad.isShown && settings.quran.dailyGoal > 0
+      SettingsSection.quran.path:
+          settings.zad.isShown && settings.quran.dailyGoal > 0
           ? format.digits(l10n.readVerses(settings.quran.dailyGoal))
           : [
               l10n.textSize,
               format.digits(settings.quran.fontSize.round()),
             ].join(' · '),
-      page(.about): ?(version == null ? null : '${l10n.version} $version'),
+      SettingsSection.about.path: ?(version == null
+          ? null
+          : '${l10n.version} $version'),
     };
   }
 

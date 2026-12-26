@@ -82,6 +82,21 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     if (aligned) ref.read(hapticsProvider).play(HapticCue.milestone);
   }
 
+  QiblaState _state(CompassQuality? quality, {required bool hasNoCompass}) {
+    final isLow = quality?.accuracy == Accuracy.low;
+    return hasNoCompass
+        ? QiblaState.still
+        : quality == null || _heading.value == null || (isLow && !_isAwake)
+        ? QiblaState.waiting
+        : quality.isApproximate
+        ? QiblaState.approximate
+        : isLow
+        ? QiblaState.unreliable
+        : _aligned
+        ? QiblaState.facing
+        : QiblaState.turning;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -111,18 +126,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         quality == null &&
         (_gaveUp ||
             ref.watch(compassSamplesProvider.select((s) => s.hasError)));
-    final isLow = quality?.accuracy == Accuracy.low;
-    final state = hasNoCompass
-        ? QiblaState.still
-        : quality == null || _heading.value == null || (isLow && !_isAwake)
-        ? QiblaState.waiting
-        : quality.isApproximate
-        ? QiblaState.approximate
-        : isLow
-        ? QiblaState.unreliable
-        : _aligned
-        ? QiblaState.facing
-        : QiblaState.turning;
+    final state = _state(quality, hasNoCompass: hasNoCompass);
     final top = MediaQuery.paddingOf(context).top + kToolbarHeight;
     // The words over the view have a fixed room, so the horizon stays put.
     final readoutHeight = MediaQuery.textScalerOf(context)

@@ -13,6 +13,7 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';

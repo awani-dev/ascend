@@ -65,6 +65,73 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     }
   }
 
+  /// How far the challenge is, and the way to end it.
+  List<Widget> _whileRunning(({int done, int total}) progress) {
+    final l10n = context.l10n;
+    return [
+      Text(
+        ref
+            .formatter(context)
+            .digits(l10n.challengeProgress(progress.done, progress.total)),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: 12),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(minimumSize: ButtonSize.main),
+        onPressed: () => unawaited(ref.read(challengeProvider.notifier).stop()),
+        child: Text(l10n.stopChallenge),
+      ),
+    ];
+  }
+
+  /// How long it will take, why it cannot begin now, and the button.
+  List<Widget> _beforeStart(Challenge challenge, ChallengeRun? running) {
+    final l10n = context.l10n;
+    final surahs = ref.watch(surahsProvider).value;
+    final hifz = ref.watch(hifzProvider).value;
+    final isOutOfSeason =
+        challenge == Challenge.ramadan &&
+        ref.watch(hijriTodayProvider)?.month != 9;
+    final hasNothingLate =
+        challenge.kind == ChallengeKind.firm &&
+        surahs != null &&
+        hifz != null &&
+        ChallengeRun.needingReview(
+          hifz,
+          surahs,
+          ref.watch(settingsProvider.select((s) => s.zad)).ladder,
+          ref.watch(zadDayProvider),
+        ).isEmpty;
+    return [
+      if (challenge.hasOwnLength) ...[
+        StepperTile(
+          label: l10n.challengeLength,
+          value: _days ?? challenge.days!,
+          text: ref
+              .formatter(context)
+              .digits(l10n.days(_days ?? challenge.days!)),
+          min: 1,
+          max: _maxDays,
+          defaultValue: challenge.days,
+          hint: l10n.challengeLengthHint,
+          onChanged: (v) => setState(() => _days = v),
+        ),
+        const SizedBox(height: 16),
+      ],
+      if (isOutOfSeason) HintText(l10n.challengeRamadanLater),
+      if (hasNothingLate) HintText(l10n.challengeNothingToReview),
+      const SizedBox(height: 8),
+      FilledButton(
+        style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
+        onPressed: isOutOfSeason || hasNothingLate || _isStarting
+            ? null
+            : () => unawaited(_start(challenge, running)),
+        child: Text(l10n.start),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -90,22 +157,9 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
         ? ref.watch(challengeProgressProvider).value
         : null;
     // Read now, so that starting finds them.
-    final surahs = ref.watch(surahsProvider).value;
-    final hifz = ref.watch(hifzProvider).value;
-    final isOutOfSeason =
-        challenge == Challenge.ramadan &&
-        ref.watch(hijriTodayProvider)?.month != 9;
-    final hasNothingLate =
-        challenge.kind == ChallengeKind.firm &&
-        surahs != null &&
-        hifz != null &&
-        ChallengeRun.needingReview(
-          hifz,
-          surahs,
-          ref.watch(settingsProvider.select((s) => s.zad)).ladder,
-          ref.watch(zadDayProvider),
-        ).isEmpty;
-    final wide = FilledButton.styleFrom(minimumSize: ButtonSize.main);
+    ref
+      ..watch(surahsProvider)
+      ..watch(hifzProvider);
     return ScrollPage(
       title: l10n.challengeName(challenge),
       slivers: [
@@ -123,46 +177,10 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
               Narration(text: narration.text, source: narration.source),
             ],
             const SizedBox(height: 24),
-            if (progress != null) ...[
-              Text(
-                format.digits(
-                  l10n.challengeProgress(progress.done, progress.total),
-                ),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(minimumSize: ButtonSize.main),
-                onPressed: () =>
-                    unawaited(ref.read(challengeProvider.notifier).stop()),
-                child: Text(l10n.stopChallenge),
-              ),
-            ] else if (!isRunning && loaded.hasValue) ...[
-              if (challenge.hasOwnLength) ...[
-                StepperTile(
-                  label: l10n.challengeLength,
-                  value: _days ?? challenge.days!,
-                  text: format.digits(l10n.days(_days ?? challenge.days!)),
-                  min: 1,
-                  max: _maxDays,
-                  defaultValue: challenge.days,
-                  hint: l10n.challengeLengthHint,
-                  onChanged: (v) => setState(() => _days = v),
-                ),
-                const SizedBox(height: 16),
-              ],
-              if (isOutOfSeason) HintText(l10n.challengeRamadanLater),
-              if (hasNothingLate) HintText(l10n.challengeNothingToReview),
-              const SizedBox(height: 8),
-              FilledButton(
-                style: wide,
-                onPressed: isOutOfSeason || hasNothingLate || _isStarting
-                    ? null
-                    : () => unawaited(_start(challenge, running)),
-                child: Text(l10n.start),
-              ),
-            ],
+            if (progress != null)
+              ..._whileRunning(progress)
+            else if (!isRunning && loaded.hasValue)
+              ..._beforeStart(challenge, running),
             const SizedBox(height: 24),
             TextButton.icon(
               onPressed: () => unawaited(

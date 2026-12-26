@@ -1,25 +1,20 @@
 import 'package:ascend/core/format.dart';
-import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
-import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
-import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:ascend/platform/native_style.dart';
 import 'package:ascend/platform/native_vibration.dart';
-import 'package:ascend/platform/surface_palette.dart';
+import 'package:ascend/platform/reminder_texts.dart';
 import 'package:ascend_native/ascend_native.dart';
-import 'package:flutter/widgets.dart' show Brightness, Locale;
+import 'package:flutter/widgets.dart' show Locale;
 
 /// Translates a domain plan into localized native messages.
 final class NativePlanScheduler implements PlanScheduler {
@@ -115,54 +110,22 @@ final class NativePlanScheduler implements PlanScheduler {
     );
     final zone = settings.place?.zoneId ?? 'UTC';
     final look = settings.notifications.look;
-    String? customPath(String id) =>
-        settings.customSounds.containsKey(id) ? _customSoundPath(id) : null;
-
-    String rule(Alarm alarm, DateTime at) =>
-        format.alarmRuleOn(alarm, _zones.dateAt(at, zone).weekday);
-
     return NativePlan(
       reminders: [
         for (final reminder in plan.reminders)
-          _reminder(
-            reminder,
-            format,
-            zone,
-            customPath,
-            settings.notifications.adhanVolume,
-            [
-              if (look.showHijri)
-                if (plan.hijriChanges
-                        .where((c) => !c.from.isAfter(reminder.at))
-                        .lastOrNull
-                    case final change?)
-                  format.hijri(change.date),
-              if (look.showPlace) ?settings.place?.nameFor(language.code),
-            ],
-          ),
+          _reminder(reminder, format, zone, settings, [
+            if (look.showHijri)
+              if (plan.hijriChanges
+                      .where((c) => !c.from.isAfter(reminder.at))
+                      .lastOrNull
+                  case final change?)
+                format.hijri(change.date),
+            if (look.showPlace) ?settings.place?.nameFor(language.code),
+          ]),
       ],
       alarms: [
         for (final (:alarm, :at) in plan.alarms)
-          NativeAlarm(
-            id: '${alarm.id.value}|${at.millisecondsSinceEpoch}',
-            atMs: at.millisecondsSinceEpoch,
-            title: alarm.label.isEmpty ? rule(alarm, at) : alarm.label,
-            body: alarm.label.isEmpty ? format.time(at, zone) : rule(alarm, at),
-            label: alarm.label,
-            moment: _moment(alarm, at, format, zone),
-            soundId: alarm.soundId,
-            customSoundPath: customPath(alarm.soundId),
-            vibrate: alarm.vibrate,
-            rampSeconds: settings.alarmDefaults.rampSeconds,
-            volume: settings.alarmDefaults.volume,
-            snoozeMinutes: alarm.snooze.value,
-            maxSnoozes: alarm.maxSnoozes,
-            challenge: switch (alarm.challenge) {
-              DismissChallenge.none => NativeChallenge.none,
-              DismissChallenge.shake => NativeChallenge.shake,
-              DismissChallenge.math => NativeChallenge.math,
-            },
-          ),
+          _alarm(alarm, at, settings, format, zone),
       ],
       timeline: [
         for (final item in plan.timeline)
@@ -198,25 +161,7 @@ final class NativePlanScheduler implements PlanScheduler {
             text: format.hijri(change.date),
           ),
       ],
-      strings: NativeStrings(
-        next: l10n.nextLabel,
-        snooze: l10n.snooze,
-        dismiss: l10n.dismiss,
-        stop: l10n.stop,
-        shake: l10n.shakeToDismiss,
-        solve: l10n.solveToDismiss,
-        wrongAnswer: l10n.wrongAnswer,
-        missedAlarm: l10n.missedAlarm,
-        chooseCity: l10n.chooseCity,
-        needsUpdate: l10n.timesNeedUpdate,
-        tapToOpen: l10n.tapToOpen,
-        iftar: l10n.iftar,
-        channelReminders: l10n.channelReminders,
-        channelSilent: l10n.channelSilent,
-        channelAdhan: l10n.channelAdhan,
-        channelAlarms: l10n.navAlarms,
-        channelPersistent: l10n.persistentNotification,
-      ),
+      strings: _strings(l10n),
       placeName: settings.place?.nameFor(language.code) ?? '',
       persistentEnabled:
           settings.notifications.persistent.enabled && settings.place != null,
@@ -224,9 +169,64 @@ final class NativePlanScheduler implements PlanScheduler {
       persistentOnLockScreen:
           settings.notifications.persistent.showOnLockScreen,
       rightToLeft: language.isRightToLeft,
-      style: _style(settings),
+      style: nativeStyle(settings),
     );
   }
+
+  NativeAlarm _alarm(
+    Alarm alarm,
+    DateTime at,
+    AppSettings settings,
+    Formatter format,
+    String zone,
+  ) {
+    final rule = format.alarmRuleOn(alarm, _zones.dateAt(at, zone).weekday);
+    return NativeAlarm(
+      id: '${alarm.id.value}|${at.millisecondsSinceEpoch}',
+      atMs: at.millisecondsSinceEpoch,
+      title: alarm.label.isEmpty ? rule : alarm.label,
+      body: alarm.label.isEmpty ? format.time(at, zone) : rule,
+      label: alarm.label,
+      moment: _moment(alarm, at, format, zone),
+      soundId: alarm.soundId,
+      customSoundPath: _customPath(settings, alarm.soundId),
+      vibrate: alarm.vibrate,
+      rampSeconds: settings.alarmDefaults.rampSeconds,
+      volume: settings.alarmDefaults.volume,
+      snoozeMinutes: alarm.snooze.value,
+      maxSnoozes: alarm.maxSnoozes,
+      challenge: switch (alarm.challenge) {
+        DismissChallenge.none => NativeChallenge.none,
+        DismissChallenge.shake => NativeChallenge.shake,
+        DismissChallenge.math => NativeChallenge.math,
+      },
+    );
+  }
+
+  /// Where the user's own sound [id] lies, or null for one of the app's.
+  String? _customPath(AppSettings settings, String id) =>
+      settings.customSounds.containsKey(id) ? _customSoundPath(id) : null;
+
+  /// What the phone shows without the app.
+  static NativeStrings _strings(AppLocalizations l10n) => NativeStrings(
+    next: l10n.nextLabel,
+    snooze: l10n.snooze,
+    dismiss: l10n.dismiss,
+    stop: l10n.stop,
+    shake: l10n.shakeToDismiss,
+    solve: l10n.solveToDismiss,
+    wrongAnswer: l10n.wrongAnswer,
+    missedAlarm: l10n.missedAlarm,
+    chooseCity: l10n.chooseCity,
+    needsUpdate: l10n.timesNeedUpdate,
+    tapToOpen: l10n.tapToOpen,
+    iftar: l10n.iftar,
+    channelReminders: l10n.channelReminders,
+    channelSilent: l10n.channelSilent,
+    channelAdhan: l10n.channelAdhan,
+    channelAlarms: l10n.navAlarms,
+    channelPersistent: l10n.persistentNotification,
+  );
 
   /// The time [alarm] is measured from when it rings [at].
   NativeMoment? _moment(
@@ -250,172 +250,14 @@ final class NativePlanScheduler implements PlanScheduler {
     );
   }
 
-  static NativeStyle _style(AppSettings settings) {
-    final notifications = settings.notifications;
-    final widget = settings.widget;
-    final appearance = settings.appearance;
-    NativePalette palette(AppearanceSettings look, Brightness phone) {
-      final colors = SurfacePalette.of(widget.theme, look, phone: phone);
-      return NativePalette(
-        background: colors.background.toARGB32(),
-        text: colors.text.toARGB32(),
-        accent: colors.accent.toARGB32(),
-        muted: colors.muted.toARGB32(),
-      );
-    }
-
-    int accent(AppearanceSettings look, Brightness brightness) =>
-        notificationAccent(
-          notifications.color,
-          brightness,
-          AscendTheme.accent(look.seedColor, brightness).primary,
-        ).toARGB32();
-    int? color(AppearanceSettings look) => switch (notifications.color) {
-      NotificationColor.amber => 0xFFB86A00,
-      NotificationColor.accent => look.seedColor,
-      NotificationColor.neutral => null,
-    };
-    const times = Prayer.values;
-    return NativeStyle(
-      color: color(appearance),
-      dayColors: [
-        if (appearance.followsDay && !appearance.dynamicColor)
-          for (final (i, time) in times.indexed)
-            if (appearance.at(time) case final look)
-              NativeDayColors(
-                untilPrayerId: times[(i + 1) % times.length].name,
-                color: color(look),
-                accentLight: accent(look, Brightness.light),
-                accentDark: accent(look, Brightness.dark),
-                widgetInLight: palette(look, Brightness.light),
-                widgetInDark: palette(look, Brightness.dark),
-              ),
-      ],
-      colorFromWallpaper:
-          notifications.color == NotificationColor.accent &&
-          appearance.dynamicColor,
-      usesWallpaper: appearance.dynamicColor,
-      showCountdown: notifications.persistent.showCountdown,
-      showFasting: notifications.persistent.showFasting,
-      showMoon: notifications.persistent.showMoon,
-      icon: switch (notifications.icon) {
-        NotificationIcon.moon => NativeNotificationIcon.moon,
-        NotificationIcon.prayer => NativeNotificationIcon.prayer,
-        NotificationIcon.app => NativeNotificationIcon.app,
-      },
-      accentLight: accent(appearance, Brightness.light),
-      accentDark: accent(appearance, Brightness.dark),
-      isSouthern: (settings.place?.point.latitude ?? 0) < 0,
-      showHijri: notifications.persistent.showHijri,
-      showPlace: notifications.persistent.showPlace,
-      showSunrise: notifications.persistent.showSunrise,
-      widgetTheme: switch (widget.theme) {
-        HomeWidgetTheme.system => NativeWidgetTheme.system,
-        HomeWidgetTheme.dark => NativeWidgetTheme.dark,
-        HomeWidgetTheme.light => NativeWidgetTheme.light,
-        HomeWidgetTheme.accent => NativeWidgetTheme.accent,
-      },
-      widgetInLight: palette(appearance, Brightness.light),
-      widgetInDark: palette(appearance, Brightness.dark),
-      widgetOpacity: widget.opacity,
-      widgetTextSize: widget.textSize,
-      widgetShowCountdown: widget.showCountdown,
-      widgetShowHijri: widget.showHijri,
-      widgetShowPlace: widget.showPlace,
-      widgetShowPrayers: widget.showPrayers,
-      reminderCountdown: notifications.look.countdown,
-      reminderPopUp: notifications.look.popUp,
-      reminderOnLockScreen: notifications.look.onLockScreen,
-      reminderMinutes: notifications.look.minutes,
-    );
-  }
-
   NativeReminder _reminder(
     PlannedReminder reminder,
     Formatter format,
     String zone,
-    String? Function(String) customPath,
-    int volume,
+    AppSettings settings,
     List<String> details,
   ) {
-    final l10n = format.l10n;
-    final (title, body) = switch (reminder.subject) {
-      PrayerSubject(
-        :final prayer,
-        trigger: BeforePrayer(:final offset),
-        :final prayerAt,
-      ) =>
-        (
-          l10n.beforeTime(format.timeLeft(offset.value), format.prayer(prayer)),
-          format.time(prayerAt, zone),
-        ),
-      PrayerSubject(
-        :final prayer,
-        trigger: AtPrayer(),
-        :final prayerAt,
-        :final breaksFast,
-      ) =>
-        (
-          l10n.prayerNow(format.prayer(prayer)),
-          [
-            if (breaksFast) l10n.breakFast,
-            format.time(prayerAt, zone),
-          ].join(' · '),
-        ),
-      FastingSubject(:final prayer, :final prayerAt, :final offset) => (
-        switch (offset) {
-          null => l10n.breakFast,
-          final m when prayer == Prayer.fajr => l10n.suhoorEndsIn(
-            format.timeLeft(m.value),
-          ),
-          final m => l10n.iftarIn(format.timeLeft(m.value)),
-        },
-        '${format.prayer(prayer)} · ${format.time(prayerAt, zone)}',
-      ),
-      PrayerSubject(
-        :final prayer,
-        trigger: AfterPrayer(:final offset),
-        :final prayerAt,
-      ) =>
-        (
-          l10n.afterTime(format.timeLeft(offset.value), format.prayer(prayer)),
-          format.time(prayerAt, zone),
-        ),
-      ExtraTimeSubject(:final time, :final trigger, :final timeAt) => (
-        switch (trigger) {
-          BeforePrayer(:final offset) => l10n.beforeTime(
-            format.timeLeft(offset.value),
-            format.extra(time),
-          ),
-          AtPrayer() => format.extra(time),
-          AfterPrayer(:final offset) => l10n.afterTime(
-            format.timeLeft(offset.value),
-            format.extra(time),
-          ),
-        },
-        [
-          if (trigger is AtPrayer && time == ExtraTime.sunrise) l10n.fajrEnded,
-          format.time(timeAt, zone),
-        ].join(' · '),
-      ),
-      AthkarSubject(period: AthkarPeriod.morning) => (
-        l10n.morningAthkar,
-        l10n.athkarReminderBody,
-      ),
-      AthkarSubject(period: AthkarPeriod.evening) => (
-        l10n.eveningAthkar,
-        l10n.athkarReminderBody,
-      ),
-      HifzSubject(:final due) => (
-        switch (format.places(due)) {
-          final place? when due.isReview => l10n.dueForReview(place),
-          final place? => l10n.readyToLearn(place),
-          null when due.isReview => format.digits(l10n.reviewVerses(due.count)),
-          null => format.digits(l10n.learnVerses(due.count)),
-        },
-        format.aboutMinutes(due.time),
-      ),
-    };
+    final (title, body) = reminderTexts(reminder.subject, format, zone);
     return NativeReminder(
       id: reminder.id,
       atMs: reminder.at.millisecondsSinceEpoch,
@@ -429,8 +271,8 @@ final class NativePlanScheduler implements PlanScheduler {
       },
       vibration: reminder.vibration.native,
       soundId: reminder.soundId,
-      volume: volume,
-      customSoundPath: customPath(reminder.soundId),
+      volume: settings.notifications.adhanVolume,
+      customSoundPath: _customPath(settings, reminder.soundId),
       page: switch (reminder.subject) {
         AthkarSubject(:final period) => '/athkar/${period.categoryId}',
         HifzSubject() => '/zad/hifz',

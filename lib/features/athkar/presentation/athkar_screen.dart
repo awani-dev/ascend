@@ -91,36 +91,16 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
                     ],
                   ),
                 ),
-                if (saved.isNotEmpty) ...[
-                  SectionHeading(
-                    l10n.saved,
-                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-                  ),
-                  Card(
-                    clipBehavior: Clip.antiAlias,
-                    child: Column(
-                      children: [
-                        for (final category in saved)
-                          _CategoryTile(category: category),
-                      ],
-                    ),
-                  ),
-                ],
-                if (!hasFailed) ...[
-                  SectionHeading(
-                    l10n.allAthkar,
-                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-                  ),
-                  Card(
-                    clipBehavior: Clip.antiAlias,
-                    child: Column(
-                      children: [
-                        for (final topic in AthkarTopic.values)
-                          _Topic(topic: topic, categories: categories),
-                      ],
-                    ),
-                  ),
-                ],
+                if (saved.isNotEmpty)
+                  ..._group(l10n.saved, [
+                    for (final category in saved)
+                      _CategoryTile(category: category),
+                  ]),
+                if (!hasFailed)
+                  ..._group(l10n.allAthkar, [
+                    for (final topic in AthkarTopic.values)
+                      _Topic(topic: topic, categories: categories),
+                  ]),
               ],
             ),
           ),
@@ -130,6 +110,15 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
     );
   }
 }
+
+/// [rows] in a card, under a heading.
+List<Widget> _group(String title, List<Widget> rows) => [
+  SectionHeading(title, padding: const EdgeInsets.fromLTRB(4, 20, 4, 8)),
+  Card(
+    clipBehavior: Clip.antiAlias,
+    child: Column(children: rows),
+  ),
+];
 
 void _open(BuildContext context, String id) =>
     unawaited(context.push('/read-athkar/$id'));

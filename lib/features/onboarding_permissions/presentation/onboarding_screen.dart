@@ -13,7 +13,7 @@ import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,8 +65,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
     final hasPlace = ref.watch(settingsProvider.select((s) => s.place != null));
     final canContinue = _step != _Step.location || hasPlace;
     return PopScope(
@@ -89,21 +87,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(switch (_step) {
-                            _Step.language => l10n.welcome,
-                            _Step.location => l10n.whereAreYou,
-                            _Step.method => l10n.howCalculated,
-                            _Step.alarm => l10n.wakeForFajr,
-                            _Step.permissions => l10n.stayOnTime,
-                          }, style: titleStyle(theme.textTheme.headlineLarge)),
-                          const SizedBox(height: 8),
-                          Text(switch (_step) {
-                            _Step.language => l10n.offlinePromise,
-                            _Step.location => l10n.locationReason,
-                            _Step.method => l10n.methodReason,
-                            _Step.alarm => l10n.wakeForFajrReason,
-                            _Step.permissions => l10n.permissionsReason,
-                          }, style: theme.textTheme.bodyLarge),
+                          _Heading(_step),
                           const SizedBox(height: 20),
                           switch (_step) {
                             _Step.language => _Languages(
@@ -125,45 +109,96 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: Text(
-                        l10n.locationNeeded,
+                        context.l10n.locationNeeded,
                         textAlign: TextAlign.end,
                       ),
                     ),
                   ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
-                  // One below the other where large text needs it.
-                  child: OverflowBar(
-                    alignment: _step == _Step.language
-                        ? MainAxisAlignment.end
-                        : MainAxisAlignment.spaceBetween,
-                    overflowAlignment: OverflowBarAlignment.end,
-                    overflowDirection: VerticalDirection.up,
-                    children: [
-                      if (_step != _Step.language)
-                        TextButton(
-                          onPressed: () => _go(-1),
-                          child: Text(l10n.back),
-                        ),
-                      FilledButton(
-                        onPressed: !canContinue
-                            ? null
-                            : _step == _Step.permissions
-                            ? () => unawaited(_finish())
-                            : () => _go(1),
-                        child: Text(
-                          _step == _Step.permissions
-                              ? l10n.start
-                              : l10n.continueLabel,
-                        ),
-                      ),
-                    ],
-                  ),
+                _Buttons(
+                  step: _step,
+                  onBack: () => _go(-1),
+                  onContinue: canContinue
+                      ? () => _step == _Step.permissions
+                            ? unawaited(_finish())
+                            : _go(1)
+                      : null,
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What a page asks for, and why.
+class _Heading extends StatelessWidget {
+  const new(this.step);
+  final _Step step;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(switch (step) {
+          _Step.language => l10n.welcome,
+          _Step.location => l10n.whereAreYou,
+          _Step.method => l10n.howCalculated,
+          _Step.alarm => l10n.wakeForFajr,
+          _Step.permissions => l10n.stayOnTime,
+        }, style: titleStyle(theme.textTheme.headlineLarge)),
+        const SizedBox(height: 8),
+        Text(switch (step) {
+          _Step.language => l10n.offlinePromise,
+          _Step.location => l10n.locationReason,
+          _Step.method => l10n.methodReason,
+          _Step.alarm => l10n.wakeForFajrReason,
+          _Step.permissions => l10n.permissionsReason,
+        }, style: theme.textTheme.bodyLarge),
+      ],
+    );
+  }
+}
+
+class _Buttons extends StatelessWidget {
+  const new({
+    required this.step,
+    required this.onBack,
+    required this.onContinue,
+  });
+
+  final _Step step;
+  final VoidCallback onBack;
+
+  /// Null while the page still needs an answer.
+  final VoidCallback? onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+      // One below the other where large text needs it.
+      child: OverflowBar(
+        alignment: step == _Step.language
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.spaceBetween,
+        overflowAlignment: OverflowBarAlignment.end,
+        overflowDirection: VerticalDirection.up,
+        children: [
+          if (step != _Step.language)
+            TextButton(onPressed: onBack, child: Text(l10n.back)),
+          FilledButton(
+            onPressed: onContinue,
+            child: Text(
+              step == _Step.permissions ? l10n.start : l10n.continueLabel,
+            ),
+          ),
+        ],
       ),
     );
   }

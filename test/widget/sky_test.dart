@@ -13,6 +13,7 @@ import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

@@ -106,8 +106,6 @@ class _AyahPageState extends ConsumerState<AyahPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final format = ref.formatter(context);
-    final size = ref.watch(settingsProvider.select((s) => s.quran.fontSize));
     final loaded = ref.watch(segmentAyahsProvider(widget.segment));
     final ayah = loaded.value?.where((a) => a.ref == widget.at).firstOrNull;
     if (ayah == null) {
@@ -126,8 +124,6 @@ class _AyahPageState extends ConsumerState<AyahPage> {
         (p) => p.value?.read.contains(widget.at) ?? false,
       ),
     );
-    final style = ref.quranStyle(size, height: 2.1, color: colors.onSurface);
-    final (:basmala, :body) = ayah.layoutParts;
     return Stack(
       children: [
         LayoutBuilder(
@@ -152,54 +148,13 @@ class _AyahPageState extends ConsumerState<AyahPage> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Semantics(
-                      label: format.digits(
-                        '${widget.surah.name(context)} ${widget.at.ayah}',
-                      ),
-                      excludeSemantics: true,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          StarBadge(
-                            format.digits(widget.at.ayah),
-                            filled: isRead,
-                          ),
-                          const SizedBox(width: 10),
-                          Flexible(
-                            child: Text(
-                              widget.surah.name(context),
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    _Heading(
+                      surah: widget.surah,
+                      ayah: widget.at.ayah,
+                      isRead: isRead,
                     ),
                     const SizedBox(height: 16),
-                    if (basmala != null)
-                      Text(
-                        basmala,
-                        textAlign: TextAlign.center,
-                        textDirection: TextDirection.rtl,
-                        style: style.copyWith(color: colors.primary),
-                      ),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: body),
-                          TextSpan(
-                            text: ' ${ayahMarker(widget.at.ayah)}',
-                            style: ayahMarkerStyle.copyWith(
-                              color: colors.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      style: style,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.rtl,
-                    ),
+                    _AyahText(ayah),
                     const SizedBox(height: 20),
                     AyahActions(ayah: ayah, surah: widget.surah),
                   ],
@@ -228,6 +183,79 @@ class _AyahPageState extends ConsumerState<AyahPage> {
               ),
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// Which verse it is, in a star that is filled once it was read.
+class _Heading extends ConsumerWidget {
+  const new({required this.surah, required this.ayah, required this.isRead});
+
+  final Surah surah;
+  final int ayah;
+  final bool isRead;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final format = ref.formatter(context);
+    return Semantics(
+      label: format.digits('${surah.name(context)} $ayah'),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StarBadge(format.digits(ayah), filled: isRead),
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              surah.name(context),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The words of one verse, with its number at the end.
+class _AyahText extends ConsumerWidget {
+  const new(this.ayah);
+  final Ayah ayah;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).colorScheme;
+    final size = ref.watch(settingsProvider.select((s) => s.quran.fontSize));
+    final style = ref.quranStyle(size, height: 2.1, color: colors.onSurface);
+    final (:basmala, :body) = ayah.layoutParts;
+    return Column(
+      children: [
+        if (basmala != null)
+          Text(
+            basmala,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.rtl,
+            style: style.copyWith(color: colors.primary),
+          ),
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: body),
+              TextSpan(
+                text: ' ${ayahMarker(ayah.ref.ayah)}',
+                style: ayahMarkerStyle.copyWith(color: colors.primary),
+              ),
+            ],
+          ),
+          style: style,
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
+        ),
       ],
     );
   }

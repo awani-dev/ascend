@@ -22,6 +22,7 @@ import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:flutter_test/flutter_test.dart';

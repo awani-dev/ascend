@@ -168,22 +168,10 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
       children: [
         SectionHeading(l10n.addVerses),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final (way, label) in [
-              (_Way.surah, l10n.surah),
-              (_Way.verses, l10n.someVerses),
-              (_Way.page, l10n.page),
-              if (juzStarts.isNotEmpty) (_Way.juz, l10n.juz),
-            ])
-              ChoiceChip(
-                label: Text(label),
-                selected: way == _way,
-                onSelected: (_) => setState(() => _way = way),
-              ),
-          ],
+        _Ways(
+          way: _way,
+          hasJuz: juzStarts.isNotEmpty,
+          onChanged: (way) => setState(() => _way = way),
         ),
         const SizedBox(height: 16),
         if (_way == _Way.surah || _way == _Way.verses)
@@ -248,6 +236,37 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
               : () => unawaited(_add(added, place)),
           child: Text(l10n.addVerses),
         ),
+      ],
+    );
+  }
+}
+
+/// By what the verses are chosen.
+class _Ways extends StatelessWidget {
+  const new({required this.way, required this.hasJuz, required this.onChanged});
+
+  final _Way way;
+  final bool hasJuz;
+  final ValueChanged<_Way> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      children: [
+        for (final (way, label) in [
+          (_Way.surah, l10n.surah),
+          (_Way.verses, l10n.someVerses),
+          (_Way.page, l10n.page),
+          if (hasJuz) (_Way.juz, l10n.juz),
+        ])
+          ChoiceChip(
+            label: Text(label),
+            selected: way == this.way,
+            onSelected: (_) => onChanged(way),
+          ),
       ],
     );
   }

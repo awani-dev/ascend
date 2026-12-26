@@ -8,6 +8,8 @@ import 'package:ascend/features/notifications/domain/notification_settings.dart'
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter_test/flutter_test.dart';
 

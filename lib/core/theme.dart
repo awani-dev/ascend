@@ -1,6 +1,7 @@
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart' show QuranPage;
-import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 

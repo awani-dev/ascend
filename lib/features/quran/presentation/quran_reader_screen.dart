@@ -257,6 +257,45 @@ class _PageReaderState extends ConsumerState<_PageReader> with HidingReaderBar {
     return false;
   }
 
+  Widget _segment(int index) {
+    final _PageReader(:segments, :order) = widget;
+    final marked = segments.indexOfAyah(_target);
+    return QuranSegmentView(
+      key: ValueKey(index),
+      segment: segments[index],
+      surah: order.surahs[segments[index].surah - 1],
+      startsPage: index > 0 && segments[index - 1].page != segments[index].page,
+      highlighted: index == marked && _target.ayah > 1 ? _target.ayah : null,
+      onBuilt: (context) => _built[index] = context,
+      // Another copy may already have taken its place.
+      onGone: (context) {
+        if (identical(_built[index], context)) _built.remove(index);
+      },
+    );
+  }
+
+  /// All verses, in both directions from the part at [start], so the ones
+  /// before it can come in without moving the page.
+  Widget _verses(int start) => CustomScrollView(
+    key: _viewport,
+    controller: _scroll,
+    center: _center,
+    scrollCacheExtent: const ScrollCacheExtent.pixels(1200),
+    slivers: [
+      SliverToBoxAdapter(child: SizedBox(height: readerBarHeight(context))),
+      SliverList.builder(
+        itemCount: start,
+        itemBuilder: (_, i) => _segment(start - 1 - i),
+      ),
+      SliverList.builder(
+        key: _center,
+        itemCount: widget.segments.length - start,
+        itemBuilder: (_, i) => _segment(start + i),
+      ),
+      const SliverPadding(padding: EdgeInsets.only(bottom: 48)),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final _PageReader(:segments, :order, :quarters) = widget;
@@ -269,22 +308,9 @@ class _PageReaderState extends ConsumerState<_PageReader> with HidingReaderBar {
       (_, _) => _moveTo(_here),
     );
     final start = segments.indexOfAyah(_origin);
-    final marked = segments.indexOfAyah(_target);
     final top = segments[_top ?? start];
     final at = (surah: top.surah, ayah: top.firstAyah);
     final format = ref.formatter(context);
-    Widget segment(int index) => QuranSegmentView(
-      key: ValueKey(index),
-      segment: segments[index],
-      surah: surahs[segments[index].surah - 1],
-      startsPage: index > 0 && segments[index - 1].page != segments[index].page,
-      highlighted: index == marked && _target.ayah > 1 ? _target.ayah : null,
-      onBuilt: (context) => _built[index] = context,
-      // Another copy may already have taken its place.
-      onGone: (context) {
-        if (identical(_built[index], context)) _built.remove(index);
-      },
-    );
     return PageFrame(
       hasOwnBar: true,
       body: ClipRect(
@@ -298,31 +324,7 @@ class _PageReaderState extends ConsumerState<_PageReader> with HidingReaderBar {
                 onNotification: (n) => _onScroll(n, segments),
                 child: Scrollbar(
                   controller: _scroll,
-                  child: ReadableWidth(
-                    child: CustomScrollView(
-                      key: _viewport,
-                      controller: _scroll,
-                      center: _center,
-                      scrollCacheExtent: const ScrollCacheExtent.pixels(1200),
-                      slivers: [
-                        SliverToBoxAdapter(
-                          child: SizedBox(height: readerBarHeight(context)),
-                        ),
-                        SliverList.builder(
-                          itemCount: start,
-                          itemBuilder: (_, i) => segment(start - 1 - i),
-                        ),
-                        SliverList.builder(
-                          key: _center,
-                          itemCount: segments.length - start,
-                          itemBuilder: (_, i) => segment(start + i),
-                        ),
-                        const SliverPadding(
-                          padding: EdgeInsets.only(bottom: 48),
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: ReadableWidth(child: _verses(start)),
                 ),
               ),
             ),

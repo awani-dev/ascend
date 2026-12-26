@@ -7,6 +7,7 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/hifz_due.dart';

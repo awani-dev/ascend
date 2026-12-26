@@ -44,7 +44,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _land = 24.0;
 
   /// As low as a button may be, so that everything is in view.
-  static const _barHeight = 48.0;
 
   @override
   void initState() {
@@ -69,49 +68,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final schedule = ref.watch(prayerScheduleProvider);
-    final place = ref.watch(settingsProvider.select((s) => s.place));
-    final language = context.languageCode;
-    final top = MediaQuery.paddingOf(context).top;
-    // Part of the sky, so it scrolls away with it.
-    final bar = Padding(
-      padding: EdgeInsets.only(top: top),
-      child: SizedBox(
-        height: _barHeight,
-        child: AppBar(
-          primary: false,
-          toolbarHeight: _barHeight,
-          backgroundColor: Colors.transparent,
-          foregroundColor: Sky.foreground,
-          systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
-            statusBarColor: Colors.transparent,
-            systemNavigationBarColor: Colors.transparent,
-          ),
-          titleSpacing: 12,
-          title: TextButton.icon(
-            style: TextButton.styleFrom(foregroundColor: Sky.foreground),
-            onPressed: () => unawaited(context.push('/location')),
-            icon: const Icon(Icons.place_outlined),
-            label: Text(
-              place?.nameFor(language) ?? l10n.chooseLocation,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          actions: [
-            Listener(
-              onPointerDown: (_) => warmUpCompass(context),
-              child: IconButton(
-                tooltip: l10n.qibla,
-                onPressed: () => unawaited(context.push('/qibla')),
-                icon: const Icon(Icons.explore_outlined),
-              ),
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-      ),
-    );
+    const bar = _Bar();
     final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     return Scaffold(
       body: Stack(
@@ -129,8 +87,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     KeyedSubtree(
                       key: _skyKey,
                       child: schedule == null
-                          ? NoLocationMessage(bar: bar)
-                          : NoTimesMessage(bar: bar),
+                          ? const NoLocationMessage(bar: bar)
+                          : const NoTimesMessage(bar: bar),
                     ),
                   ReadableWidth(
                     child: Padding(
@@ -198,6 +156,56 @@ class _StatusStrip extends StatelessWidget {
               )
             : theme.appBarTheme.systemOverlayStyle!,
         child: span.to < 1 ? const SizedBox.expand() : const StatusBarFade(),
+      ),
+    );
+  }
+}
+
+/// The place and the compass. Part of the sky, so it scrolls away with it.
+class _Bar extends ConsumerWidget {
+  const new();
+
+  static const _height = 48.0;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final place = ref.watch(settingsProvider.select((s) => s.place));
+    return Padding(
+      padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+      child: SizedBox(
+        height: _height,
+        child: AppBar(
+          primary: false,
+          toolbarHeight: _height,
+          backgroundColor: Colors.transparent,
+          foregroundColor: Sky.foreground,
+          systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+          ),
+          titleSpacing: 12,
+          title: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Sky.foreground),
+            onPressed: () => unawaited(context.push('/location')),
+            icon: const Icon(Icons.place_outlined),
+            label: Text(
+              place?.nameFor(context.languageCode) ?? l10n.chooseLocation,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          actions: [
+            Listener(
+              onPointerDown: (_) => warmUpCompass(context),
+              child: IconButton(
+                tooltip: l10n.qibla,
+                onPressed: () => unawaited(context.push('/qibla')),
+                icon: const Icon(Icons.explore_outlined),
+              ),
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
       ),
     );
   }

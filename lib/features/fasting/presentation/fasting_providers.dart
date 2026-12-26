@@ -27,6 +27,15 @@ final class FastingController extends AsyncNotifier<FastingAnswer?> {
   }
 }
 
+extension EditFastingPlan on SettingsController {
+  void changePlan(FastingPlan Function(FastingPlan plan) edit) => unawaited(
+    change(
+      (s) =>
+          s.copyWith(fasting: s.fasting.copyWith(plan: edit(s.fasting.plan))),
+    ),
+  );
+}
+
 /// Today's times, or null where they cannot be calculated.
 final todayTimesProvider = Provider.autoDispose<PrayerDay?>((ref) {
   final today = ref.watch(todayProvider);

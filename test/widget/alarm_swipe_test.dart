@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:ascend/app.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

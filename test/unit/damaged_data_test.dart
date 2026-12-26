@@ -9,6 +9,8 @@ import 'package:ascend/features/fasting/data/sqlite_fasting_repository.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/settings/data/preferences_settings_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';

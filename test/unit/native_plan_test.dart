@@ -1,5 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/alarms/domain/alarm_defaults.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
@@ -8,7 +9,9 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/day_accent.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend_native/ascend_native.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -233,60 +233,7 @@ class _AlarmTile extends ConsumerWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (next != null)
-                            RingsIn(
-                              next,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                color: color,
-                              ),
-                            )
-                          else if (!alarm.enabled)
-                            Text(
-                              context.l10n.off,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                color: color,
-                              ),
-                            ),
-                          FadeSwitcher(
-                            // As wide as the card, so that only the height
-                            // ever eases and no letter is cut off.
-                            child: at != null && schedule != null
-                                ? SizedBox(
-                                    key: ValueKey(at),
-                                    width: double.infinity,
-                                    child: Text(
-                                      format.time(at, schedule.place.zoneId),
-                                      style: theme.textTheme.displayMedium
-                                          ?.copyWith(
-                                            color: color,
-                                            fontWeight: FontWeight.w300,
-                                            fontFeatures: tabularFigures,
-                                          ),
-                                    ),
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                          // A clock alarm's rule is the time above.
-                          if (at == null || alarm.anchor is! ClockAnchor)
-                            Text(
-                              format.alarmRule(alarm),
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: color,
-                              ),
-                            ),
-                          if (alarm.label.isNotEmpty)
-                            Text(alarm.label, style: TextStyle(color: color)),
-                          Text(
-                            format.repeat(alarm.repeat),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: color,
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: _AlarmTexts(alarm, at: at, color: color),
                     ),
                     Semantics(
                       label: format.alarmRule(alarm),
@@ -306,6 +253,71 @@ class _AlarmTile extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// When an alarm rings, by what rule, and on which days.
+class _AlarmTexts extends ConsumerWidget {
+  const new(this.alarm, {required this.at, required this.color});
+
+  final Alarm alarm;
+
+  /// When it rings, or would ring if it were switched on.
+  final DateTime? at;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    final theme = Theme.of(context);
+    final schedule = ref.watch(prayerScheduleProvider);
+    final at = this.at;
+    final next = alarm.enabled ? at : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (next != null)
+          RingsIn(
+            next,
+            style: theme.textTheme.titleSmall?.copyWith(color: color),
+          )
+        else if (!alarm.enabled)
+          Text(
+            context.l10n.off,
+            style: theme.textTheme.titleSmall?.copyWith(color: color),
+          ),
+        FadeSwitcher(
+          // As wide as the card, so that only the height
+          // ever eases and no letter is cut off.
+          child: at != null && schedule != null
+              ? SizedBox(
+                  key: ValueKey(at),
+                  width: double.infinity,
+                  child: Text(
+                    format.time(at, schedule.place.zoneId),
+                    style: theme.textTheme.displayMedium?.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w300,
+                      fontFeatures: tabularFigures,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
+        // A clock alarm's rule is the time above.
+        if (at == null || alarm.anchor is! ClockAnchor)
+          Text(
+            format.alarmRule(alarm),
+            style: theme.textTheme.titleMedium?.copyWith(color: color),
+          ),
+        if (alarm.label.isNotEmpty)
+          Text(alarm.label, style: TextStyle(color: color)),
+        Text(
+          format.repeat(alarm.repeat),
+          style: theme.textTheme.bodyMedium?.copyWith(color: color),
+        ),
+      ],
     );
   }
 }

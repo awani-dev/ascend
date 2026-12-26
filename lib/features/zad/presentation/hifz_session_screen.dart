@@ -228,9 +228,11 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
     );
   }
 
+  /// The verse at hand, with the buttons that belong to it.
   Widget _verse(BuildContext context, List<Surah> surahs) {
-    final l10n = context.l10n;
+    // That of the app, as this context lies above the colours of the page.
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final format = ref.formatter(context);
     final verses = _verses!;
     final at = verses[_index];
@@ -266,85 +268,28 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
     final part = _isNew ? _step / stages.length : 0;
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          child: Row(
-            children: [
-              IconButton(
-                tooltip: l10n.close,
-                onPressed: _close,
-                icon: const Icon(Icons.close_outlined),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      placeName(context, format, surahs, at),
-                      textAlign: TextAlign.center,
-                      style: titleStyle(theme.textTheme.titleLarge)
-                          ?.copyWith(height: 1.2),
-                    ),
-                    Text(
-                      format.digits(
-                        l10n.verseOf('${_index + 1}', '${verses.length}'),
-                      ),
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                tooltip: l10n.textAndPage,
-                onPressed: () => unawaited(showTextAndPage(context)),
-                icon: const Icon(Icons.format_size_outlined),
-              ),
-            ],
+        _SessionBar(
+          place: placeName(context, format, surahs, at),
+          verse: format.digits(
+            l10n.verseOf('${_index + 1}', '${verses.length}'),
           ),
+          theme: theme,
+          onClose: _close,
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: ExcludeSemantics(
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(end: (_index + part) / verses.length),
-              duration: Motion.of(context, Motion.long),
-              curve: Motion.curve,
-              builder: (_, value, _) => LinearProgressIndicator(
-                value: value,
-                minHeight: 6,
-                borderRadius: Corners.bar,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-              ),
-            ),
-          ),
-        ),
+        _Progress((_index + part) / verses.length, theme: theme),
         Expanded(
           child: ayah == null
               ? Unread(
                   hasFailed: loaded.hasError,
                   onRetry: () => ref.invalidate(ayahProvider(at)),
                 )
-              : LayoutBuilder(
-                  builder: (_, constraints) => SingleChildScrollView(
-                    // Another verse begins at its top.
-                    key: ValueKey((at, isJoined)),
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: max(0, constraints.maxHeight - 24),
-                      ),
-                      child: Center(
-                        child: CoveredAyahs(
-                          ayahs: [if (isJoined) before!, ayah],
-                          covered: covered,
-                          underlined: underlined,
-                          onTap: () => _showNextWord(covered),
-                        ),
-                      ),
-                    ),
-                  ),
+              : _VerseText(
+                  // Another verse begins at its top.
+                  key: ValueKey((at, isJoined)),
+                  ayahs: [if (isJoined) before!, ayah],
+                  covered: covered,
+                  underlined: underlined,
+                  onTap: () => _showNextWord(covered),
                 ),
         ),
         if (ayah != null)
@@ -390,4 +335,124 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
     return (recall) =>
         ladder.after(memory, recall, day).due.differenceInDays(day);
   }
+}
+
+/// The way out, where the user is, and how the text looks.
+class _SessionBar extends StatelessWidget {
+  const new({
+    required this.place,
+    required this.verse,
+    required this.theme,
+    required this.onClose,
+  });
+
+  final String place;
+
+  /// Which one of today's verses it is.
+  final String verse;
+  final ThemeData theme;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: l10n.close,
+            onPressed: onClose,
+            icon: const Icon(Icons.close_outlined),
+          ),
+          Expanded(
+            child: Column(
+              children: [
+                Text(
+                  place,
+                  textAlign: TextAlign.center,
+                  style: titleStyle(theme.textTheme.titleLarge)
+                      ?.copyWith(height: 1.2),
+                ),
+                Text(
+                  verse,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.textAndPage,
+            onPressed: () => unawaited(showTextAndPage(context)),
+            icon: const Icon(Icons.format_size_outlined),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// How much of the session is done, from 0 to 1.
+class _Progress extends StatelessWidget {
+  const new(this.value, {required this.theme});
+
+  final double value;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: value),
+        duration: Motion.of(context, Motion.long),
+        curve: Motion.curve,
+        builder: (_, value, _) => LinearProgressIndicator(
+          value: value,
+          minHeight: 6,
+          borderRadius: Corners.bar,
+          backgroundColor: theme.colorScheme.surfaceContainerHighest,
+        ),
+      ),
+    ),
+  );
+}
+
+/// The verse, in the middle of the page while it is short.
+class _VerseText extends StatelessWidget {
+  const new({
+    required this.ayahs,
+    required this.covered,
+    required this.underlined,
+    required this.onTap,
+    super.key,
+  });
+
+  final List<Ayah> ayahs;
+  final Set<int> covered;
+  final Set<int> underlined;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (_, constraints) => SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: max(0, constraints.maxHeight - 24),
+        ),
+        child: Center(
+          child: CoveredAyahs(
+            ayahs: ayahs,
+            covered: covered,
+            underlined: underlined,
+            onTap: onTap,
+          ),
+        ),
+      ),
+    ),
+  );
 }

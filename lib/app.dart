@@ -7,6 +7,7 @@ import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/router.dart';
 import 'package:dynamic_color/dynamic_color.dart';
