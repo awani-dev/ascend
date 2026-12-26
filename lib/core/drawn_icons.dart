@@ -112,12 +112,12 @@ class _GlyphPainter extends CustomPainter {
   final double progress;
   final Color color;
 
-  /// The left hand in one line: fingers, wrist, then the thumb.
+  /// The left hand in one line: thumb, palm, then the fingers. The thumbs are
+  /// on the outside, as in dua.
   static final Path _hand = Path()
-    ..moveTo(3, 5.5)
-    ..cubicTo(3, 14.5, 5.4, 19.6, 10.6, 20.4)
-    ..lineTo(10.6, 14.6)
-    ..cubicTo(10.6, 12.4, 9.2, 10.8, 7.4, 9.6);
+    ..moveTo(3, 9.8)
+    ..cubicTo(3.2, 16.4, 5.6, 20.2, 10.2, 20.6)
+    ..cubicTo(10.4, 14.4, 9.6, 8.8, 7.2, 3.8);
 
   /// Outline, rim, knob and clapper.
   static final Path _bell = Path()
@@ -162,12 +162,12 @@ class _GlyphPainter extends CustomPainter {
             ..drawPath(_page, line);
         });
       case Glyph.hands:
-        // Rise and open.
+        // Rise and open, from side by side.
         canvas.translate(0, 3 * (1 - eased));
         _mirrored(canvas, () {
           canvas
             ..translate(12, 20)
-            ..rotate(0.3 * (1 - eased))
+            ..rotate(0.12 * (1 - eased))
             ..translate(-12, -20)
             ..drawPath(_hand, line);
         });
