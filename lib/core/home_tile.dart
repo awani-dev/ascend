@@ -96,15 +96,15 @@ class HomeTile extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(Space.xl),
+            padding: const EdgeInsets.all(Space.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 IconTheme.merge(
-                  data: IconThemeData(size: 36, color: colors.primary),
+                  data: IconThemeData(size: 32, color: colors.primary),
                   child: icon,
                 ),
-                const SizedBox(height: Space.xl),
+                const SizedBox(height: Space.md),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -193,9 +193,9 @@ class _Row extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 68),
+            constraints: const BoxConstraints(minHeight: 64),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: IconTheme.merge(
                 data: IconThemeData(color: ink),
                 child: Row(

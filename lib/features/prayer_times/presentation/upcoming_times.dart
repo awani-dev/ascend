@@ -27,7 +27,7 @@ class UpcomingTimes extends ConsumerWidget {
     ];
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Column(children: [...rows.take(2), const _WholeDayLink()]),
       ),
     );

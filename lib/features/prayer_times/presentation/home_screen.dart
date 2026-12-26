@@ -42,6 +42,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// The land at the foot of the sky already has the page's colour.
   static const _land = 24.0;
 
+  /// As low as a button may be, so that everything is in view.
+  static const _barHeight = 48.0;
+
   @override
   void initState() {
     super.initState();
@@ -73,9 +76,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final bar = Padding(
       padding: EdgeInsets.only(top: top),
       child: SizedBox(
-        height: kToolbarHeight,
+        height: _barHeight,
         child: AppBar(
           primary: false,
+          toolbarHeight: _barHeight,
           backgroundColor: Colors.transparent,
           foregroundColor: Sky.foreground,
           systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(

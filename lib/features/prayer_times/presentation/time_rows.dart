@@ -58,6 +58,7 @@ class PrayerRow extends ConsumerWidget {
             ),
       isCurrent: isCurrent,
       isNext: isNext && isOnLine,
+      isLow: !isOnLine,
       isMain: prayer.isObligatory,
       isFirst: prayer == Prayer.fajr || !isOnLine,
       isLast: !isOnLine,
@@ -81,6 +82,7 @@ class _TimeRow extends ConsumerWidget {
     this.isCurrent = false,
     this.isNext = false,
     this.isMain = false,
+    this.isLow = false,
     this.isFirst = false,
     this.isLast = false,
   });
@@ -101,6 +103,9 @@ class _TimeRow extends ConsumerWidget {
 
   /// Whether this is one of the five prayers.
   final bool isMain;
+
+  /// Lower on home, where everything has to be in view.
+  final bool isLow;
   final bool isFirst;
   final bool isLast;
 
@@ -146,7 +151,13 @@ class _TimeRow extends ConsumerWidget {
       child: AnimatedContainer(
         duration: Motion.of(context, Motion.long),
         curve: Motion.curve,
-        constraints: BoxConstraints(minHeight: isMain ? 60 : 54),
+        constraints: BoxConstraints(
+          minHeight: isLow
+              ? 48
+              : isMain
+              ? 60
+              : 54,
+        ),
         padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
         decoration: BoxDecoration(
           color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),

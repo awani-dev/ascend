@@ -1,5 +1,6 @@
 import 'package:ascend/app.dart';
 import 'package:ascend/core/page_layout.dart';
+import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -31,6 +32,7 @@ void main() {
     String path, {
     Size size = const Size(412, 915),
     double scale = 1,
+    int hour = 13,
     AppSettings settings = const AppSettings(onboarded: true, place: algiers),
   }) async {
     tester.view
@@ -40,7 +42,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp(
-      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      now: local('Africa/Algiers', 2026, 3, 10, hour),
       settings: settings,
     );
     await tester.pumpWidget(app.wrap(const AscendApp()));
@@ -111,6 +113,35 @@ void main() {
     );
     expect(height(), greaterThan(single * 2));
     expect(tester.takeException(), isNull);
+    await stop(tester);
+  });
+
+  testWidgets('the fullest home is in view on a common phone', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 37);
+    // A fast and athkar that are due at the same time.
+    await open(
+      tester,
+      '/',
+      size: const Size(376, 830),
+      hour: 17,
+      settings: const AppSettings(
+        onboarded: true,
+        place: algiers,
+        appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
+        fasting: FastingSettings(
+          plan: FastingPlan(weekdays: {DateTime.tuesday}),
+        ),
+      ),
+    );
+    expect(find.text('Iftar in 1 h 10 min'), findsOneWidget);
+    final last = find.ancestor(
+      of: find.text('Evening athkar'),
+      matching: find.byType(Card),
+    );
+    expect(
+      tester.getRect(last).bottom,
+      lessThan(tester.getRect(find.byType(NavigationBar)).top),
+    );
     await stop(tester);
   });
 
