@@ -213,7 +213,7 @@ class _ScenePainter extends CustomPainter {
         canvas.saveLayer(all, Paint()..color = Color.fromRGBO(0, 0, 0, reveal));
       }
       _drawBearings(canvas, middle, focus);
-      _drawPath(canvas, size, project);
+      _drawPath(canvas, size, middle, focus);
       final at = middle + focus * tan(_rad(turn.clamp(-80, 80)));
       if (at < 20 || at > size.width - 20) {
         _drawAside(canvas, size, isRight: turn > 0);
@@ -349,35 +349,37 @@ class _ScenePainter extends CustomPainter {
     }
   }
 
-  /// It leaves the feet straight ahead and bends towards the Kaaba.
-  void _drawPath(
-    Canvas canvas,
-    Size size,
-    Offset? Function(double, double, double) project,
-  ) {
-    const bendsFrom = 2.0;
-    const steps = 96;
+  /// It leaves the feet straight ahead and sweeps to the Kaaba in one bend.
+  ///
+  /// The bend is even as seen on the screen. A path that is even on the ground
+  /// gets a kink far away, where the view squeezes it.
+  void _drawPath(Canvas canvas, Size size, double middle, double focus) {
+    const steps = 48;
     const halfWidth = 0.17;
-    final goal = _rad(turn.clamp(-78, 78).toDouble());
-    Offset at(double distance) {
-      final t = ((distance - bendsFrom) / 6).clamp(0.0, 1.0);
-      final angle = goal * t * t * (3 - 2 * t);
-      return Offset(sin(angle), cos(angle)) * distance;
-    }
+    double below(double distance) => horizon + focus * _eye / distance;
+    final (near, far) = (below(_nearest), below(_distance));
+    // Far to the side it only has to leave the view.
+    final reach = size.width * 1.2;
+    final goal = (focus * tan(_rad(turn.clamp(-80, 80)))).clamp(-reach, reach);
+    final from = Offset(middle, near);
+    final bend = Offset(middle, far + (near - far) * 0.36);
+    final to = Offset(middle + goal, far);
 
     final left = <Offset>[];
     final right = <Offset>[];
     for (var i = 0; i <= steps; i++) {
-      // Shorter steps up close, where they are seen larger.
-      final distance = _nearest * pow(_distance / _nearest, i / steps);
-      final here = at(distance);
-      final way = at(distance + 0.02) - at(distance - 0.02);
-      final side = Offset(-way.dy, way.dx) / way.distance * halfWidth;
-      final a = project(here.dx + side.dx, here.dy + side.dy, 0);
-      final b = project(here.dx - side.dx, here.dy - side.dy, 0);
-      if (a == null || b == null) break;
-      left.add(a);
-      right.add(b);
+      final t = i / steps;
+      final here = Offset.lerp(
+        Offset.lerp(from, bend, t),
+        Offset.lerp(bend, to, t),
+        t,
+      )!;
+      final way = (bend - from) * (1 - t) + (to - bend) * t;
+      // As wide as the ground makes it there.
+      final width = halfWidth * (here.dy - horizon) / _eye;
+      final side = Offset(-way.dy, way.dx) / way.distance * width;
+      left.add(here + side);
+      right.add(here - side);
     }
     canvas.drawPath(
       Path()..addPolygon([...left, ...right.reversed], true),
