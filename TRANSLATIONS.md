@@ -363,7 +363,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | القبلة أمامك تقريبًا. |
 | dayColor | Colors of the day | ألوان اليوم |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم أدر الهاتف دورة كاملة. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم حرّك الهاتف على شكل الرقم 8. |
 
 ## French (`fr`): 349 texts
 
@@ -717,7 +717,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla est à peu près devant vous. |
 | dayColor | Colors of the day | Couleurs du jour |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | La couleur d’accent change à chaque prière et au lever du soleil, de l’aube à la nuit. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite un tour complet avec le téléphone. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite des huit avec le téléphone. |
 
 ## Spanish (`es`): 350 texts
 
@@ -1072,7 +1072,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla está más o menos delante de ti. |
 | dayColor | Colors of the day | Colores del día |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | El color de acento cambia con cada oración y al salir el sol, del alba a la noche. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego gira el teléfono una vuelta completa. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego mueve el teléfono en forma de ocho. |
 
 ## Portuguese (`pt`): 349 texts
 
@@ -1426,7 +1426,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | A Qibla está mais ou menos à sua frente. |
 | dayColor | Colors of the day | Cores do dia |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | A cor de destaque muda a cada oração e ao nascer do sol, da alvorada à noite. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois gire o telefone uma volta completa. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito. |
 
 ## German (`de`): 348 texts
 
@@ -1779,7 +1779,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | Die Qibla liegt ungefähr vor dir. |
 | dayColor | Colors of the day | Farben des Tages |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Drehe das Handy danach einmal im Kreis. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Bewege das Handy danach in einer Acht. |
 
 ## Turkish (`tr`): 350 texts
 
@@ -2134,7 +2134,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | Kıble aşağı yukarı önünüzde. |
 | dayColor | Colors of the day | Günün renkleri |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu bir tam tur çevirin. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin. |
 
 ## Indonesian (`id`): 350 texts
 
@@ -2489,7 +2489,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | Kiblat kira-kira di depan Anda. |
 | dayColor | Colors of the day | Warna sepanjang hari |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu putar ponsel satu putaran penuh. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan. |
 
 ## Russian (`ru`): 348 texts
 
@@ -2842,7 +2842,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | Кибла примерно перед вами. |
 | dayColor | Colors of the day | Цвета дня |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи. |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем поверните телефон на полный круг. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем проведите телефоном «восьмёрку». |
 
 ## Chinese (`zh`): 348 texts
 
@@ -3195,7 +3195,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | 克尔白大致在您前方。 |
 | dayColor | Colors of the day | 一日色彩 |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | 强调色随每次礼拜时间和日出而变化，从黎明到夜晚。 |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后将手机转一整圈。 |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后拿着手机画“8”字。 |
 
 ## Hindi (`hi`): 349 texts
 
@@ -3549,7 +3549,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | क़िबला लगभग आपके सामने है। |
 | dayColor | Colors of the day | दिन के रंग |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | मुख्य रंग हर नमाज़ के समय और सूर्योदय पर बदलता है, भोर से रात तक। |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को एक पूरा चक्कर घुमाएँ। |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को आठ के आकार में घुमाएँ। |
 
 ## Bengali (`bn`): 349 texts
 
@@ -3903,7 +3903,7 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | কিবলা মোটামুটি আপনার সামনে। |
 | dayColor | Colors of the day | দিনের রং |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত। |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি পুরো একবার ঘোরান। |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি ইংরেজি আটের মতো ঘোরান। |
 
 ## Urdu (`ur`): 349 texts
 
@@ -4257,4 +4257,4 @@ run `flutter gen-l10n`.
 | qiblaAhead | The Qibla is roughly ahead. | قبلہ تقریباً آپ کے سامنے ہے۔ |
 | dayColor | Colors of the day | دن کے رنگ |
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | نمایاں رنگ ہر نماز کے وقت اور طلوعِ آفتاب پر بدلتا ہے، فجر سے رات تک۔ |
-| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو ایک پورا چکر گھمائیں۔ |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو انگریزی آٹھ کی شکل میں گھمائیں۔ |

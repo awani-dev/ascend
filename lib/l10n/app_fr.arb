@@ -493,7 +493,7 @@
   "accuracyWithin": "À environ {degrees}° près",
   "@accuracyWithin": {"placeholders": {"degrees": {"type": "String"}}},
   "calibrateHint": "Faites des huit avec le téléphone jusqu’à ce que la précision s’améliore.",
-  "magnetNearby": "Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite un tour complet avec le téléphone.",
+  "magnetNearby": "Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite des huit avec le téléphone.",
   "compassUnreliable": "Ne vous fiez pas encore à la boussole.",
   "days": "{count, plural, =1{{count} jour} other{{count} jours}}",
   "ringsIn": "Sonne dans {duration}",

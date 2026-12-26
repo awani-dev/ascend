@@ -1620,7 +1620,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calibrateHint => '请拿着手机画几次“8”字，直到精度提高。';
 
   @override
-  String get magnetNearby => '附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后将手机转一整圈。';
+  String get magnetNearby => '附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后拿着手机画“8”字。';
 
   @override
   String get compassUnreliable => '暂时不要依赖指南针。';

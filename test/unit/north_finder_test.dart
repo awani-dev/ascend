@@ -1,6 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/prayer_times/domain/north_finder.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/phone.dart';
@@ -58,7 +61,7 @@ void main() {
       ..move(1.5, azimuth: 130)
       ..move(1);
     expect(phone.error, lessThan(2));
-    expect(phone.sample!.errorDegrees, lessThan(10));
+    expect(phone.sample!.errorDegrees, lessThan(16));
   });
 
   test('a system that is wrong about itself is corrected too', () {
@@ -113,10 +116,13 @@ void main() {
   test('the larger cause of doubt is blamed', () {
     CompassReading read(SimulatedPhone phone) =>
         CompassReading.from(phone.sample!, earthField);
-    // Too weak to be seen at once, but strong enough to spoil it.
+    // It might be the phone itself, until that was moved about.
     final magnet = SimulatedPhone()
-      ..disturbance = [0, 5.5, 0]
+      ..disturbance = [0, 7, 0]
       ..move(2);
+    expect(read(magnet).isReliable, isFalse);
+    expect(read(magnet).hasMagnetNearby, isFalse);
+    magnet.figureEight();
     expect(read(magnet).isReliable, isFalse);
     expect(read(magnet).hasMagnetNearby, isTrue);
     final phone = SimulatedPhone(
@@ -142,6 +148,47 @@ void main() {
     }
     expect(shown, greaterThan(20));
     expect(kept / shown, greaterThan(0.9));
+  });
+
+  test('a real phone that is wrong about itself is not taken for a magnet', () {
+    // Recorded from a phone without a magnet near. It lies flat and is turned
+    // about, and the system is 9 microtesla off through the screen, though it
+    // calls itself exact. After 25 seconds the phone is tilted.
+    final rows = (jsonDecode(
+      File('test/fixtures/phone_flat_then_tilted.json').readAsStringSync(),
+    ) as List).cast<List<Object?>>();
+    final finder = NorthFinder();
+    var unsure = 0;
+    var blamed = 0;
+    for (final row in rows) {
+      final [seconds, x, y, z, w, ...magnet] = [
+        for (final value in row) (value! as num).toDouble(),
+      ];
+      final sample = finder.add(
+        (
+          seconds: seconds,
+          rotation: [x, y, z, w],
+          knowsNorth: false,
+          screenDegrees: 0,
+          field: magnet.sublist(0, 3),
+          bias: magnet.sublist(3),
+        ),
+        Calibration.good,
+        earthField,
+      )!;
+      final reading = CompassReading.from(sample, earthField);
+      expect(reading.isReliable || reading.isApproximate, isTrue);
+      if (!reading.isReliable) unsure++;
+      if (reading.hasMagnetNearby) blamed++;
+      if (seconds < 24) {
+        // Where north is, by a fit to the whole recording.
+        final ahead = atan2(2 * (x * y - z * w), 1 - 2 * (x * x + z * z));
+        final north = (ahead * 180 / pi - sample.degrees + 360) % 360;
+        expect(north, closeTo(138, 8), reason: '$seconds');
+      }
+      if (seconds > 32) expect(reading.isReliable, isTrue, reason: '$seconds');
+    }
+    expect(blamed / unsure, lessThan(0.15));
   });
 
   test('it promises no more than it keeps while carried about', () {

@@ -491,7 +491,7 @@
   "accuracyUnknown": "Este celular não informa a precisão",
   "accuracyWithin": "Margem de cerca de {degrees}°",
   "calibrateHint": "Mova o celular em forma de oito algumas vezes até melhorar.",
-  "magnetNearby": "Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois gire o telefone uma volta completa.",
+  "magnetNearby": "Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito.",
   "compassUnreliable": "Ainda não confie na bússola.",
   "days": "{count, plural, =1{{count} dia} other{{count} dias}}",
   "ringsIn": "Toca em {duration}",

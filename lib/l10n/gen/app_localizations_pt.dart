@@ -1691,7 +1691,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois gire o telefone uma volta completa.';
+      'Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito.';
 
   @override
   String get compassUnreliable => 'Ainda não confie na bússola.';

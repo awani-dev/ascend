@@ -491,7 +491,7 @@
   "accuracyUnknown": "Ponsel ini tidak melaporkan akurasinya",
   "accuracyWithin": "Dalam kisaran {degrees}°",
   "calibrateHint": "Gerakkan ponsel membentuk angka delapan beberapa kali sampai membaik.",
-  "magnetNearby": "Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu putar ponsel satu putaran penuh.",
+  "magnetNearby": "Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan.",
   "compassUnreliable": "Jangan andalkan kompas dulu.",
   "days": "{count, plural, other{{count} hari}}",
   "ringsIn": "Berbunyi dalam {duration}",

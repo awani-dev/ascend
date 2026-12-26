@@ -532,7 +532,7 @@
   "accuracyWithin": "Within about {degrees}°",
   "@accuracyWithin": {"placeholders": {"degrees": {"type": "String"}}},
   "calibrateHint": "Move the phone in a figure of eight a few times until this improves.",
-  "magnetNearby": "Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once.",
+  "magnetNearby": "Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight.",
   "compassUnreliable": "Do not rely on the compass yet.",
   "days": "{count, plural, =1{1 day} other{{count} days}}",
   "ringsIn": "Rings in {duration}",

@@ -491,7 +491,7 @@
   "accuracyUnknown": "Este teléfono no indica su precisión",
   "accuracyWithin": "Con un margen de unos {degrees}°",
   "calibrateHint": "Mueve el teléfono en forma de ocho varias veces hasta que mejore.",
-  "magnetNearby": "Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego gira el teléfono una vuelta completa.",
+  "magnetNearby": "Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego mueve el teléfono en forma de ocho.",
   "compassUnreliable": "Aún no te fíes de la brújula.",
   "days": "{count, plural, =1{{count} día} other{{count} días}}",
   "ringsIn": "Suena en {duration}",

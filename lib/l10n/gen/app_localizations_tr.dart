@@ -1684,7 +1684,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu bir tam tur çevirin.';
+      'Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin.';
 
   @override
   String get compassUnreliable => 'Henüz pusulaya güvenmeyin.';

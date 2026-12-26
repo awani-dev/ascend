@@ -1686,7 +1686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once.';
+      'Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight.';
 
   @override
   String get compassUnreliable => 'Do not rely on the compass yet.';

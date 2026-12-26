@@ -491,7 +491,7 @@
   "accuracyUnknown": "Dieses Handy meldet keine Genauigkeit",
   "accuracyWithin": "Auf etwa {degrees}° genau",
   "calibrateHint": "Bewege das Handy ein paar Mal in einer Acht, bis es besser wird.",
-  "magnetNearby": "Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Drehe das Handy danach einmal im Kreis.",
+  "magnetNearby": "Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Bewege das Handy danach in einer Acht.",
   "compassUnreliable": "Verlass dich noch nicht auf den Kompass.",
   "days": "{count, plural, =1{{count} Tag} other{{count} Tage}}",
   "ringsIn": "Klingelt: noch {duration}",

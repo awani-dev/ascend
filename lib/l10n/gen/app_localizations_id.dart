@@ -1683,7 +1683,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu putar ponsel satu putaran penuh.';
+      'Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan.';
 
   @override
   String get compassUnreliable => 'Jangan andalkan kompas dulu.';

@@ -1678,7 +1678,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি পুরো একবার ঘোরান।';
+      'কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি ইংরেজি আটের মতো ঘোরান।';
 
   @override
   String get compassUnreliable => 'এখনো কম্পাসের ওপর ভরসা করবেন না।';

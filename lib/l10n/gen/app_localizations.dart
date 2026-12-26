@@ -3066,7 +3066,7 @@ abstract class AppLocalizations {
   /// No description provided for @magnetNearby.
   ///
   /// In en, this message translates to:
-  /// **'Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once.'**
+  /// **'Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight.'**
   String get magnetNearby;
 
   /// No description provided for @compassUnreliable.

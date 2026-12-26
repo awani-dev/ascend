@@ -67,9 +67,15 @@ final class NorthFinder {
   /// Noise of the sensor and small unevenness of any field, in microtesla.
   static const _noise = 0.8;
 
-  /// Further from the Earth's field than this, something else is near. From
-  /// about here on it can make the direction untrustworthy by itself.
+  /// Further from the Earth's field than this, something else may be near.
+  /// From about here on it can make the direction untrustworthy by itself.
   static const _foreign = 4.0;
+
+  /// How much any field varies as the phone is moved about, as a variance.
+  static const _uneven = 4.0;
+
+  /// How much of what the phone may explain is still held against the field.
+  static const _suspicion = 0.25;
 
   /// The distance taken where the Earth's field is not known.
   static const _unknown = 5.0;
@@ -157,18 +163,31 @@ final class NorthFinder {
         phone.varianceAlong(room.inPhone([x, y, z]));
     var expected = level;
     var mismatch = _unknown * _unknown;
+    var isForeign = false;
     if (earth != null) {
       final dip = earth.inclination * _radians;
       expected = earth.strength * cos(dip);
       final ahead = level - expected;
       final down = z + earth.strength * sin(dip);
-      // What the phone's own magnetism may account for is no mismatch, as
-      // long as it is not known well.
-      double unexplained(double off, double doubt) =>
-          max(0, off * off - max(0, doubt - _PhoneMagnetism.wellKnown));
-      mismatch =
-          unexplained(ahead, doubtAlong(x / level, y / level, 0)) +
-          unexplained(down, doubtAlong(0, 0, 1));
+      final aheadDoubt = doubtAlong(x / level, y / level, 0);
+      final downDoubt = doubtAlong(0, 0, 1);
+      // What the phone's own magnetism may account for mostly is that, as
+      // long as it is not known well. Up and down, it turns no direction.
+      double unexplained(double off, double doubt) {
+        final all = off * off;
+        final open = max(0, doubt - _PhoneMagnetism.wellKnown);
+        final own = min(all, _sure * _sure * open);
+        return all - own * (1 - _suspicion);
+      }
+
+      mismatch = unexplained(ahead, aheadDoubt) + unexplained(down, downDoubt);
+      // The phone itself is the usual cause, and moving it about is the cure.
+      // Something near is blamed only for what the phone can hardly explain.
+      isForeign =
+          ahead * ahead + down * down > _foreign * _foreign &&
+          ahead * ahead / (aheadDoubt + _uneven) +
+                  down * down / (downDoubt + _uneven) >
+              5;
     }
     // Only an error to the side turns the direction, and that cannot be
     // seen. It is taken to be as large as what can be seen.
@@ -199,11 +218,7 @@ final class NorthFinder {
       final before? => before + (variance - before) * 0.1,
       null => variance,
     };
-    // The page blames whichever is the larger: a magnet, to move away from, or
-    // the phone itself, to be turned. Only a known field can tell.
-    final isForeign =
-        earth != null && mismatch > max(_foreign * _foreign, phoneDoubt);
-    _disturbance += ((isForeign ? 1 : 0) - _disturbance) * 0.1;
+    _disturbance += ((isForeign ? 1 : 0) - _disturbance) * 0.02;
   }
 }
 
@@ -225,7 +240,7 @@ final class _PhoneMagnetism {
               else if (i < 3)
                 _anyField * _anyField
               else
-                _doubt(calibration),
+                _doubt(calibration, i - 3),
           ],
       ];
 
@@ -237,23 +252,34 @@ final class _PhoneMagnetism {
   /// More than any field a compass can work in.
   static const double _anyField = 200;
 
-  /// How far a sample may be off, with its neighbours off in the same way.
+  /// How far a sample may be off.
   static const _sampleVariance = 4.0;
+
+  /// For so many seconds its neighbours are off in the same way. All of them
+  /// together say no more than one, or a phone lying still would soon seem
+  /// to be known through and through.
+  static const _sameFor = 0.25;
 
   /// The field of the place changes as the phone is moved about.
   static const _placeChange = 2.0;
   static const _phoneChange = 0.0004;
 
-  /// The variance of what a system says that calls itself exact.
+  /// The variance along an axis that is known well.
   static const wellKnown = 6.25;
 
-  /// How far the word of the system can be trusted, as a variance.
-  static double _doubt(Calibration calibration) => switch (calibration) {
-    Calibration.good => wellKnown,
-    Calibration.fair => 5.0 * 5.0,
-    Calibration.unknown => 8.0 * 8.0,
-    Calibration.poor => 15.0 * 15.0,
-  };
+  /// How far the word of the system can be trusted, as a variance along the
+  /// [axis] of the phone. Through the screen it knows less, as a phone is
+  /// mostly turned lying flat, which says nothing about that axis. A phone was
+  /// seen to be 9 off there while it called itself exact.
+  static double _doubt(Calibration calibration, int axis) {
+    final off = switch (calibration) {
+      Calibration.good => axis == 2 ? 8.0 : 2.5,
+      Calibration.fair => axis == 2 ? 8.0 : 5.0,
+      Calibration.unknown => 8.0,
+      Calibration.poor => 15.0,
+    };
+    return off * off;
+  }
 
   List<double> without(List<double> field) => [
     for (var i = 0; i < 3; i++) field[i] - _state[3 + i],
@@ -286,19 +312,21 @@ final class _PhoneMagnetism {
           .any((change) => change > 0.3);
       if (isNews) {
         _known = [...bias];
-        final doubt = _doubt(calibration);
         for (var i = 0; i < 3; i++) {
+          final doubt = _doubt(calibration, i);
           // Nothing new to someone who knows better.
           if (_errors[3 + i][3 + i] < doubt / 2) continue;
           _correct(_unit(6, 3 + i), bias[i], doubt);
         }
       }
     }
+    final variance =
+        _sampleVariance * (seconds > 0 ? max(1, _sameFor / seconds) : 1);
     for (var i = 0; i < 3; i++) {
       _correct(
         [for (var j = 0; j < 3; j++) room.at(j, i), ..._unit(3, i)],
         field[i],
-        _sampleVariance,
+        variance,
       );
     }
   }

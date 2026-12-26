@@ -491,7 +491,7 @@
   "accuracyUnknown": "Bu telefon doğruluğunu bildirmiyor",
   "accuracyWithin": "Yaklaşık {degrees}° sapmayla",
   "calibrateHint": "İyileşene kadar telefonu birkaç kez sekiz çizerek hareket ettirin.",
-  "magnetNearby": "Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu bir tam tur çevirin.",
+  "magnetNearby": "Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin.",
   "compassUnreliable": "Henüz pusulaya güvenmeyin.",
   "days": "{count, plural, other{{count} gün}}",
   "ringsIn": "Çalmasına {duration} var",
