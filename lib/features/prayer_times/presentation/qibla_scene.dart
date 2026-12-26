@@ -178,6 +178,9 @@ class _ScenePainter extends CustomPainter {
   static const _distance = 11.0;
   static const _kaabaHeight = 2.15;
 
+  /// How far the light around the Kaaba reaches on the screen.
+  static const _glow = 88.0;
+
   /// Where the ground leaves the view at the bottom, under the card.
   static const _nearest = 1.1;
 
@@ -214,11 +217,21 @@ class _ScenePainter extends CustomPainter {
       }
       _drawBearings(canvas, middle, focus);
       _drawPath(canvas, size, middle, focus);
-      final at = middle + focus * tan(_rad(turn.clamp(-80, 80)));
-      if (at < 20 || at > size.width - 20) {
+      // How far the Kaaba is past the edge of the view. It slides out as a
+      // whole, and the end of the path with it, before the icon comes.
+      final past = focus * tan(_rad(turn.abs().clamp(0, 80))) - middle;
+      const gone = 64.0;
+      if (past < gone + _glow) _drawKaaba(canvas, project);
+      if (past > gone) {
+        final shown = min(1, (past - gone) / 32).toDouble();
+        if (shown < 1) {
+          canvas.saveLayer(
+            all,
+            Paint()..color = Color.fromRGBO(0, 0, 0, shown),
+          );
+        }
         _drawAside(canvas, size, isRight: turn > 0);
-      } else {
-        _drawKaaba(canvas, project);
+        if (shown < 1) canvas.restore();
       }
       _drawMark(canvas, middle);
       if (reveal < 1) canvas.restore();
@@ -402,7 +415,7 @@ class _ScenePainter extends CustomPainter {
     final angle = _rad(turn);
     final (x, y) = (sin(angle) * _distance, cos(angle) * _distance);
     final heart = project(x, y, 1)!;
-    final reach = 88 + 40 * confirmed;
+    final reach = _glow + 40 * confirmed;
     canvas.drawCircle(
       heart,
       reach,
