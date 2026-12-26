@@ -79,13 +79,13 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    for (final use24Hour in [true, false]) {
+    for (final clock in ClockFormat.values) {
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
         settings: AppSettings(
           onboarded: true,
           place: algiers,
-          display: DisplaySettings(language: .german, use24Hour: use24Hour),
+          display: DisplaySettings(language: .german, clock: clock),
         ),
       );
       Future<void> settle() async {

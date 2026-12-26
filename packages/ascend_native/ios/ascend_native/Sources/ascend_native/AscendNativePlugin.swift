@@ -123,6 +123,12 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
 
     func canVibrate() throws -> Bool { Haptics.supported }
 
+    /// The pattern for the hour has an "a" where AM and PM are written.
+    func uses24Hours() throws -> Bool {
+        DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?
+            .contains("a") == false
+    }
+
     /// iOS calls the default nil, and the others as in the asset catalog.
     private static let defaultIcon = "dome_black"
 

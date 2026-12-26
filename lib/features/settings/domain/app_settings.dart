@@ -42,41 +42,44 @@ enum AppLanguage {
 
 enum AppThemeMode { system, light, dark }
 
+/// How times of day are written: as on the phone, 3:30 PM or 15:30.
+enum ClockFormat { system, twelveHours, twentyFourHours }
+
 final class DisplaySettings {
   const new({
     this.language = AppLanguage.english,
-    this.use24Hour = true,
+    this.clock = ClockFormat.system,
     this.arabicDigits = false,
     this.firstWeekday = DateTime.saturday,
   });
 
   factory fromJson(Map<String, Object?> json) => DisplaySettings(
     language: AppLanguage.values.byName(json['language']! as String),
-    use24Hour: json['use24Hour']! as bool,
+    clock: ClockFormat.values.byName(json['clock']! as String),
     arabicDigits: json['arabicDigits']! as bool,
     firstWeekday: (json['firstWeekday']! as int).clamp(1, 7),
   );
 
   final AppLanguage language;
-  final bool use24Hour;
+  final ClockFormat clock;
   final bool arabicDigits;
   final int firstWeekday;
 
   DisplaySettings copyWith({
     AppLanguage? language,
-    bool? use24Hour,
+    ClockFormat? clock,
     bool? arabicDigits,
     int? firstWeekday,
   }) => DisplaySettings(
     language: language ?? this.language,
-    use24Hour: use24Hour ?? this.use24Hour,
+    clock: clock ?? this.clock,
     arabicDigits: arabicDigits ?? this.arabicDigits,
     firstWeekday: firstWeekday ?? this.firstWeekday,
   );
 
   Map<String, Object?> toJson() => {
     'language': language.name,
-    'use24Hour': use24Hour,
+    'clock': clock.name,
     'arabicDigits': arabicDigits,
     'firstWeekday': firstWeekday,
   };
@@ -364,7 +367,7 @@ final class AppSettings {
     );
   }
 
-  static const schemaVersion = 4;
+  static const schemaVersion = 5;
 
   /// The place in the saved settings. Without it nothing can be planned.
   static const placePart = 'place';

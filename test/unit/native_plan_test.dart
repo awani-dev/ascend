@@ -46,7 +46,30 @@ void main() {
       silences: const [],
     ),
     const AppSettings(),
+    phoneUses24Hours: true,
   );
+
+  test('times follow the clock of the phone until one is chosen', () {
+    String written(ClockFormat clock, {required bool phoneUses24Hours}) =>
+        scheduler
+            .testAlarm(
+              at,
+              AppSettings(
+                place: algiers,
+                display: DisplaySettings(clock: clock),
+              ),
+              phoneUses24Hours: phoneUses24Hours,
+            )
+            .body;
+    for (final (clock, has24Hours, text) in [
+      (ClockFormat.system, true, '18:35'),
+      (ClockFormat.system, false, '6:35 PM'),
+      (ClockFormat.twelveHours, true, '6:35 PM'),
+      (ClockFormat.twentyFourHours, false, '18:35'),
+    ]) {
+      expect(written(clock, phoneUses24Hours: has24Hours), text);
+    }
+  });
 
   test('a test alarm is an ordinary alarm with the defaults of new ones', () {
     const settings = AppSettings(
@@ -59,7 +82,7 @@ void main() {
         rampSeconds: 5,
       ),
     );
-    final test = scheduler.testAlarm(at, settings);
+    final test = scheduler.testAlarm(at, settings, phoneUses24Hours: true);
     expect(test.id, 'test|${at.millisecondsSinceEpoch}');
     expect(test.atMs, at.millisecondsSinceEpoch);
     expect(test.title, 'Test alarm');
@@ -126,6 +149,7 @@ void main() {
         silences: const [],
       ),
       AppSettings(place: algiers, notifications: notifications),
+      phoneUses24Hours: true,
     );
 
     final plain = plan(const NotificationSettings());
@@ -201,6 +225,7 @@ void main() {
         fasts: [(start: fajr, end: prayerAt)],
       ),
       const AppSettings(place: algiers),
+      phoneUses24Hours: true,
     );
     expect(plan.fasts.single.startMs, fajr.millisecondsSinceEpoch);
     expect(plan.fasts.single.endMs, prayerAt.millisecondsSinceEpoch);

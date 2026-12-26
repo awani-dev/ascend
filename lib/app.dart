@@ -53,6 +53,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
   /// Every app open refills the notification window and checks for travel.
   void _onOpen() {
     _showStatusBar();
+    unawaited(ref.read(phoneClockProvider.notifier).refresh());
     ref.read(replanProvider.notifier).request();
     unawaited(_checkTravel());
   }

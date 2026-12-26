@@ -168,6 +168,8 @@
   "off": "बंद",
   "display": "भाषा और डिस्प्ले",
   "language": "भाषा",
+  "clockFormat": "समय का फ़ॉर्मैट",
+  "use12Hour": "12 घंटे की घड़ी (AM/PM)",
   "use24Hour": "24 घंटे की घड़ी",
   "arabicDigits": "अरबी-भारतीय अंक",
   "firstWeekday": "सप्ताह का पहला दिन",

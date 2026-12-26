@@ -589,6 +589,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get language => 'زبان';
 
   @override
+  String get clockFormat => 'وقت کا فارمیٹ';
+
+  @override
+  String get use12Hour => '12 گھنٹے کی گھڑی (AM/PM)';
+
+  @override
   String get use24Hour => '24 گھنٹے کی گھڑی';
 
   @override

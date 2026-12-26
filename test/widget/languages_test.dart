@@ -168,7 +168,7 @@ void main() {
         settings: AppSettings(
           onboarded: true,
           place: algiers,
-          display: DisplaySettings(language: language, use24Hour: false),
+          display: DisplaySettings(language: language, clock: .twelveHours),
           // Shows everything about the full adhan.
           customSounds: const {'mine.mp3': 'Adhan'},
         ),

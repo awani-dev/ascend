@@ -601,6 +601,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language => 'Язык';
 
   @override
+  String get clockFormat => 'Формат времени';
+
+  @override
+  String get use12Hour => '12-часовой формат (AM/PM)';
+
+  @override
   String get use24Hour => '24-часовой формат';
 
   @override

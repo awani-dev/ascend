@@ -168,6 +168,8 @@
   "off": "关闭",
   "display": "语言与显示",
   "language": "语言",
+  "clockFormat": "时间格式",
+  "use12Hour": "12 小时制 (上午/下午)",
   "use24Hour": "24 小时制",
   "arabicDigits": "阿拉伯-印度数字",
   "firstWeekday": "每周第一天",

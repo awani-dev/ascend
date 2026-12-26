@@ -598,6 +598,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get language => 'Langue';
 
   @override
+  String get clockFormat => 'Format de l’heure';
+
+  @override
+  String get use12Hour => 'Format 12 heures (AM/PM)';
+
+  @override
   String get use24Hour => 'Format 24 heures';
 
   @override

@@ -17,6 +17,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.text.format.DateFormat
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -159,6 +160,8 @@ class AscendNativePlugin :
 
     override fun requestAlarmPermission(callback: (Result<Boolean>) -> Unit) =
         callback(Result.success(true))
+
+    override fun uses24Hours(): Boolean = DateFormat.is24HourFormat(context)
 
     override fun openSettings(target: NativeSettingsTarget) {
         val app = Uri.parse("package:${context.packageName}")

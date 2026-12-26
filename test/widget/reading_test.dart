@@ -475,7 +475,7 @@ void main() {
       expect((await current()).last, (surah: 67, ayah: 1));
       router.go('/');
       await settle(tester);
-      expect(find.text('Memorizing · Al-Mulk 1'), findsOneWidget);
+      expect(find.text('Al-Mulk 1 · Memorizing'), findsOneWidget);
 
       // The first is where it was.
       router.go('/quran');

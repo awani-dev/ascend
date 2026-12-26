@@ -24,6 +24,23 @@ final initialSettingsProvider = Provider<AppSettings>(
   (ref) => const AppSettings(),
 );
 
+/// Whether the phone writes times with 24 hours. Read before the first frame
+/// too, so no time changes its look.
+final initialPhoneClockProvider = Provider<bool>((ref) => true);
+
+final phoneClockProvider = NotifierProvider<PhoneClock, bool>(PhoneClock.new);
+
+final class PhoneClock extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(initialPhoneClockProvider);
+
+  /// The user may have changed it while the app was away.
+  Future<void> refresh() async {
+    final uses24Hours = await ref.read(servicesProvider).device.uses24Hours();
+    if (ref.mounted) state = uses24Hours;
+  }
+}
+
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
   SettingsController.new,
 );
@@ -216,6 +233,7 @@ extension FormatterContext on WidgetRef {
     AppLocalizations.of(context),
     watch(settingsProvider.select((s) => s.display)),
     watch(servicesProvider).zones,
+    phoneUses24Hours: watch(phoneClockProvider),
   );
 }
 

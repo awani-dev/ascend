@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 331 texts
+## Arabic (`ar`): 333 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -334,6 +334,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
 | untilNext | until {prayer} | حتى {prayer} |
 | wholeDay | See the whole day | عرض اليوم كاملًا |
+| clockFormat | Time format | تنسيق الوقت |
+| use12Hour | 12-hour clock (AM/PM) | نظام 12 ساعة (ص/م) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | للقوائم والعناوين والترجمات. تُعرض العربية بخط الهاتف إن لم يدعمها الخط المختار. |
 | doneToday | Done today | أُنجز اليوم |
 | editAlarm | Edit alarm | تعديل المنبّه |
@@ -347,7 +349,7 @@ run `flutter gen-l10n`.
 | on | On | مفعّل |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}} |
 
-## French (`fr`): 331 texts
+## French (`fr`): 333 texts
 
 | Key | English | French |
 |---|---|---|
@@ -670,6 +672,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Rien n’a besoin d’être révisé pour l’instant. |
 | untilNext | until {prayer} | avant {prayer} |
 | wholeDay | See the whole day | Voir toute la journée |
+| clockFormat | Time format | Format de l’heure |
+| use12Hour | 12-hour clock (AM/PM) | Format 12 heures (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Pour les menus, les titres et les traductions. L’arabe utilise celle du téléphone si la police choisie ne le contient pas. |
 | doneToday | Done today | Terminé aujourd’hui |
 | editAlarm | Edit alarm | Modifier l’alarme |
@@ -683,7 +687,7 @@ run `flutter gen-l10n`.
 | on | On | Activé |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} athkar}} |
 
-## Spanish (`es`): 332 texts
+## Spanish (`es`): 334 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -1007,6 +1011,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Ahora no hay nada que repasar. |
 | untilNext | until {prayer} | hasta {prayer} |
 | wholeDay | See the whole day | Ver todo el día |
+| clockFormat | Time format | Formato de hora |
+| use12Hour | 12-hour clock (AM/PM) | Reloj de 12 horas (a. m./p. m.) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menús, títulos y traducciones. Las fuentes sin letras árabes usan la del teléfono para el árabe. |
 | doneToday | Done today | Hecho por hoy |
 | editAlarm | Edit alarm | Editar alarma |
@@ -1020,7 +1026,7 @@ run `flutter gen-l10n`.
 | on | On | Activado |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 
-## Portuguese (`pt`): 331 texts
+## Portuguese (`pt`): 333 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1343,6 +1349,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Nada precisa de revisão agora. |
 | untilNext | until {prayer} | até {prayer} |
 | wholeDay | See the whole day | Ver o dia inteiro |
+| clockFormat | Time format | Formato da hora |
+| use12Hour | 12-hour clock (AM/PM) | Relógio de 12 horas (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menus, títulos e traduções. Fontes sem letras árabes usam a do celular para o árabe. |
 | doneToday | Done today | Concluído hoje |
 | editAlarm | Edit alarm | Editar alarme |
@@ -1356,7 +1364,7 @@ run `flutter gen-l10n`.
 | on | On | Ligado |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 
-## German (`de`): 330 texts
+## German (`de`): 332 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1678,6 +1686,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Zurzeit braucht nichts eine Wiederholung. |
 | untilNext | until {prayer} | bis {prayer} |
 | wholeDay | See the whole day | Ganzen Tag ansehen |
+| clockFormat | Time format | Uhrzeitformat |
+| use12Hour | 12-hour clock (AM/PM) | 12-Stunden-Format (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Für Menüs, Titel und Übersetzungen. Schriften ohne arabische Buchstaben nutzen dafür die des Handys. |
 | doneToday | Done today | Heute erledigt |
 | editAlarm | Edit alarm | Wecker bearbeiten |
@@ -1691,7 +1701,7 @@ run `flutter gen-l10n`.
 | on | On | An |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} Dhikr} other{{count} Adhkar}} |
 
-## Turkish (`tr`): 332 texts
+## Turkish (`tr`): 334 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -2015,6 +2025,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Şu anda tekrar isteyen bir şey yok. |
 | untilNext | until {prayer} | {prayer} vaktine kadar |
 | wholeDay | See the whole day | Tüm günü gör |
+| clockFormat | Time format | Saat biçimi |
+| use12Hour | 12-hour clock (AM/PM) | 12 saat biçimi (ÖÖ/ÖS) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Menüler, başlıklar ve çeviriler için. Arap harfi içermeyenler Arapça için telefonunkini kullanır. |
 | doneToday | Done today | Bugün tamamlandı |
 | editAlarm | Edit alarm | Alarmı düzenle |
@@ -2028,7 +2040,7 @@ run `flutter gen-l10n`.
 | on | On | Açık |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 
-## Indonesian (`id`): 332 texts
+## Indonesian (`id`): 334 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2352,6 +2364,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Saat ini tidak ada yang perlu diulang. |
 | untilNext | until {prayer} | menuju {prayer} |
 | wholeDay | See the whole day | Lihat sehari penuh |
+| clockFormat | Time format | Format waktu |
+| use12Hour | 12-hour clock (AM/PM) | Format 12 jam (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Untuk menu, judul, dan terjemahan. Font tanpa huruf Arab memakai font ponsel untuk teks Arab. |
 | doneToday | Done today | Selesai hari ini |
 | editAlarm | Edit alarm | Ubah alarm |
@@ -2365,7 +2379,7 @@ run `flutter gen-l10n`.
 | on | On | Aktif |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 
-## Russian (`ru`): 330 texts
+## Russian (`ru`): 332 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2687,6 +2701,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Сейчас повторять нечего. |
 | untilNext | until {prayer} | до: {prayer} |
 | wholeDay | See the whole day | Весь день |
+| clockFormat | Time format | Формат времени |
+| use12Hour | 12-hour clock (AM/PM) | 12-часовой формат (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Для меню, заголовков и переводов. Если букв нет в шрифте, используется шрифт телефона. |
 | doneToday | Done today | На сегодня всё |
 | editAlarm | Edit alarm | Изменить будильник |
@@ -2700,7 +2716,7 @@ run `flutter gen-l10n`.
 | on | On | Вкл. |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}} |
 
-## Chinese (`zh`): 330 texts
+## Chinese (`zh`): 332 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -3022,6 +3038,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | 目前没有需要复习的内容。 |
 | untilNext | until {prayer} | 距{prayer} |
 | wholeDay | See the whole day | 查看全天 |
+| clockFormat | Time format | 时间格式 |
+| use12Hour | 12-hour clock (AM/PM) | 12 小时制 (上午/下午) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | 用于菜单、标题和译文。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。 |
 | doneToday | Done today | 今日已完成 |
 | editAlarm | Edit alarm | 编辑闹钟 |
@@ -3035,7 +3053,7 @@ run `flutter gen-l10n`.
 | on | On | 开启 |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} 条记主词}} |
 
-## Hindi (`hi`): 331 texts
+## Hindi (`hi`): 333 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3358,6 +3376,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | अभी किसी चीज़ को दोहराने की ज़रूरत नहीं। |
 | untilNext | until {prayer} | {prayer} तक |
 | wholeDay | See the whole day | पूरा दिन देखें |
+| clockFormat | Time format | समय का फ़ॉर्मैट |
+| use12Hour | 12-hour clock (AM/PM) | 12 घंटे की घड़ी (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | मेन्यू, शीर्षक और अनुवाद के लिए। जिन फ़ॉन्ट में ये अक्षर नहीं हैं, वे फ़ोन का फ़ॉन्ट इस्तेमाल करते हैं। |
 | doneToday | Done today | आज का पूरा हुआ |
 | editAlarm | Edit alarm | अलार्म बदलें |
@@ -3371,7 +3391,7 @@ run `flutter gen-l10n`.
 | on | On | चालू |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}} |
 
-## Bengali (`bn`): 331 texts
+## Bengali (`bn`): 333 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3694,6 +3714,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | এখন কিছু পুনরাবৃত্তির দরকার নেই। |
 | untilNext | until {prayer} | {prayer} পর্যন্ত |
 | wholeDay | See the whole day | পুরো দিন দেখুন |
+| clockFormat | Time format | সময়ের ফরম্যাট |
+| use12Hour | 12-hour clock (AM/PM) | 12 ঘণ্টার ঘড়ি (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | মেনু, শিরোনাম ও অনুবাদের জন্য। যে ফন্টে অক্ষর নেই, সেখানে ফোনের ফন্ট ব্যবহৃত হয়। |
 | doneToday | Done today | আজকের পড়া শেষ |
 | editAlarm | Edit alarm | অ্যালার্ম সম্পাদনা |
@@ -3707,7 +3729,7 @@ run `flutter gen-l10n`.
 | on | On | চালু |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count}টি জিকির}} |
 
-## Urdu (`ur`): 331 texts
+## Urdu (`ur`): 333 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -4030,6 +4052,8 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | ابھی کسی چیز کی دہرائی درکار نہیں۔ |
 | untilNext | until {prayer} | {prayer} تک |
 | wholeDay | See the whole day | پورا دن دیکھیں |
+| clockFormat | Time format | وقت کا فارمیٹ |
+| use12Hour | 12-hour clock (AM/PM) | 12 گھنٹے کی گھڑی (AM/PM) |
 | interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | مینو، عنوانات اور ترجمے کے لیے۔ جن فونٹس میں یہ حروف نہیں، وہ فون کا فونٹ استعمال کرتے ہیں۔ |
 | doneToday | Done today | آج کا مکمل ہوا |
 | editAlarm | Edit alarm | الارم میں ترمیم |

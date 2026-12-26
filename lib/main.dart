@@ -23,6 +23,7 @@ Future<void> _start(ErrorLog log) async {
   try {
     final services = await AppServices.create(log);
     final settings = await services.settings.load();
+    final uses24Hours = await services.device.uses24Hours();
     if (backgroundReplanHandle() case final handle?) {
       await services.device.registerBackground(handle);
     }
@@ -31,6 +32,7 @@ Future<void> _start(ErrorLog log) async {
         overrides: [
           servicesProvider.overrideWithValue(services),
           initialSettingsProvider.overrideWithValue(settings),
+          initialPhoneClockProvider.overrideWithValue(uses24Hours),
         ],
         child: const AscendApp(),
       ),

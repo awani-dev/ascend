@@ -212,7 +212,8 @@ On both platforms:
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
 - [ ] On home, tap **See the whole day**. Each time has its bell, the arrows show other days, and after Isha it shows tomorrow. Back leads home.
-- [ ] On home, tap the city. The compass opens, and its first row leads to choosing another city. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
+- [ ] On home, tap the city to choose another one, and the compass for the Qibla. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
+- [ ] With **Time format** on "Same as phone", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
 - [ ] Choose another **App font** in the settings. Every page and title changes, the text of the Quran does not.
 - [ ] On home, the last button is the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter.
 - [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. The sun glows black meanwhile.

@@ -46,6 +46,9 @@ abstract interface class DevicePlatform {
   Future<DeviceStatus> status();
   Future<bool> requestNotifications();
   Future<bool> requestAlarms();
+
+  /// Whether the phone writes times of day with 24 hours.
+  Future<bool> uses24Hours();
   Future<void> openSettings(SystemSettingsTarget target);
   Future<List<PendingTrigger>> pending();
 
@@ -117,6 +120,9 @@ final class NativeDevicePlatform implements DevicePlatform {
 
   @override
   Future<bool> requestAlarms() => _host.requestAlarmPermission();
+
+  @override
+  Future<bool> uses24Hours() => _host.uses24Hours();
 
   @override
   Future<void> openSettings(

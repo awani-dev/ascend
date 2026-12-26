@@ -145,6 +145,34 @@ void main() {
     await stop(tester);
   });
 
+  testWidgets('cards of home are equally high, and large text gets room', (
+    tester,
+  ) async {
+    Size card(String text) => tester.getSize(
+      find
+          .ancestor(of: find.textContaining(text), matching: find.byType(Card))
+          .first,
+    );
+    const settings = AppSettings(
+      onboarded: true,
+      place: algiers,
+      appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
+      fasting: FastingSettings(plan: FastingPlan(weekdays: {DateTime.tuesday})),
+    );
+    const size = Size(376, 830);
+    await open(tester, '/', size: size, settings: settings);
+    for (final text in [
+      ...['21 Ramadan', 'Iftar in', 'Quran', 'Memorize', 'Dhikr counter'],
+    ]) {
+      expect(card(text).height, 64, reason: text);
+    }
+    expect(card('Quran').width, card('Memorize').width);
+    await stop(tester);
+    await open(tester, '/', size: size, settings: settings, scale: 1.5);
+    expect(card('Quran').width, card('Dhikr counter').width);
+    await stop(tester);
+  });
+
   testWidgets('on its side the sky leaves half the height to the rest', (
     tester,
   ) async {

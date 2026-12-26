@@ -41,7 +41,7 @@ final _custom = AppSettings(
   ),
   display: const DisplaySettings(
     language: AppLanguage.arabic,
-    use24Hour: false,
+    clock: ClockFormat.twelveHours,
     arabicDigits: true,
     firstWeekday: DateTime.monday,
   ),

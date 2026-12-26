@@ -2,11 +2,24 @@
 /// every choice the user made is kept. Throws on malformed input.
 Map<String, Object?> migrateSettings(Map<String, Object?> json) =>
     switch (json['schema']) {
-      1 => _toVersion4(_toVersion3(_toVersion2(json))),
-      2 => _toVersion4(_toVersion3(json)),
-      3 => _toVersion4(json),
+      1 => _toVersion5(_toVersion4(_toVersion3(_toVersion2(json)))),
+      2 => _toVersion5(_toVersion4(_toVersion3(json))),
+      3 => _toVersion5(_toVersion4(json)),
+      4 => _toVersion5(json),
       _ => json,
     };
+
+/// Version 5 follows the clock of the phone. Before, 24 hours were the default,
+/// so only whoever had turned them off had made a choice.
+Map<String, Object?> _toVersion5(Map<String, Object?> json) {
+  final display = {...json['display']! as Map<String, Object?>};
+  final had12Hours = display.remove('use24Hour') == false;
+  return {
+    ...json,
+    'schema': 5,
+    'display': {...display, 'clock': had12Hours ? 'twelveHours' : 'system'},
+  };
+}
 
 /// Version 4 puts the city beside the date in the countdown notification. It
 /// was off unless the user had found the option.

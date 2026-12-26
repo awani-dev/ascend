@@ -168,6 +168,8 @@
   "off": "Kapalı",
   "display": "Dil ve görünüm",
   "language": "Dil",
+  "clockFormat": "Saat biçimi",
+  "use12Hour": "12 saat biçimi (ÖÖ/ÖS)",
   "use24Hour": "24 saat biçimi",
   "arabicDigits": "Arap-Hint rakamları",
   "firstWeekday": "Haftanın ilk günü",

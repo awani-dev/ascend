@@ -2019,6 +2019,25 @@ class AscendHostApi {
     return pigeonVar_replyValue! as bool;
   }
 
+  /// Whether the phone writes times of day with 24 hours.
+  Future<bool> uses24Hours() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ascend_native.AscendHostApi.uses24Hours$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
+  }
+
   Future<void> openSettings(NativeSettingsTarget target) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.ascend_native.AscendHostApi.openSettings$pigeonVar_messageChannelSuffix';

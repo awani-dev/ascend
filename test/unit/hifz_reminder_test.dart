@@ -242,7 +242,7 @@ void main() {
         display: DisplaySettings(language: language),
       );
       return scheduler
-          .toNative(app.scheduler.plans.last, settings)
+          .toNative(app.scheduler.plans.last, settings, phoneUses24Hours: true)
           .reminders
           .firstWhere((r) => r.id.endsWith('|hifz'));
     }

@@ -255,28 +255,30 @@ class TimeTile extends ConsumerWidget {
   final ValueChanged<MinuteOfDay> onChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(label),
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: Space.sm,
-      children: [Text(ref.formatter(context).minuteOfDay(value)), choiceIcon],
-    ),
-    onTap: () async {
-      final picked = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay(hour: value.hour, minute: value.minute),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            alwaysUse24HourFormat: ref.read(settingsProvider).display.use24Hour,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(label),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: Space.sm,
+        children: [Text(format.minuteOfDay(value)), choiceIcon],
+      ),
+      onTap: () async {
+        final picked = await showTimePicker(
+          context: context,
+          initialTime: TimeOfDay(hour: value.hour, minute: value.minute),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(alwaysUse24HourFormat: format.uses24Hours),
+            child: child!,
           ),
-          child: child!,
-        ),
-      );
-      if (picked != null) {
-        onChanged(MinuteOfDay(picked.hour * 60 + picked.minute));
-      }
-    },
-  );
+        );
+        if (picked != null) {
+          onChanged(MinuteOfDay(picked.hour * 60 + picked.minute));
+        }
+      },
+    );
+  }
 }

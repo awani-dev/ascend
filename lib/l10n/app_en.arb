@@ -188,6 +188,8 @@
   "off": "Off",
   "display": "Language and display",
   "language": "Language",
+  "clockFormat": "Time format",
+  "use12Hour": "12-hour clock (AM/PM)",
   "use24Hour": "24-hour clock",
   "arabicDigits": "Arabic-Indic numerals",
   "firstWeekday": "First day of the week",

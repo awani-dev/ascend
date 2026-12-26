@@ -168,6 +168,8 @@
   "off": "Désactivé",
   "display": "Langue et affichage",
   "language": "Langue",
+  "clockFormat": "Format de l’heure",
+  "use12Hour": "Format 12 heures (AM/PM)",
   "use24Hour": "Format 24 heures",
   "arabicDigits": "Chiffres arabes orientaux",
   "firstWeekday": "Premier jour de la semaine",

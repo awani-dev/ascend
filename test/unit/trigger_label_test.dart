@@ -12,6 +12,7 @@ void main() {
       AppLocalizationsEn(),
       const DisplaySettings(),
       TzZoneService(),
+      phoneUses24Hours: true,
     );
     String label(PendingKind kind, String id) =>
         triggerLabel((id: id, at: DateTime.utc(2026), kind: kind), format, []);

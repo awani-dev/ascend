@@ -25,13 +25,18 @@ class DisplaySettingsView extends ConsumerWidget {
           options: {for (final l in AppLanguage.values) l: l.nativeName},
           onChanged: (v) => set(display.copyWith(language: v)),
         ),
-        SettingSwitch(
-          title: l10n.use24Hour,
-          subtitle: l10n.showsTime(
+        ChoiceTile<ClockFormat>(
+          label: l10n.clockFormat,
+          hint: l10n.showsTime(
             format.minuteOfDay(const MinuteOfDay(15 * 60 + 30)),
           ),
-          value: display.use24Hour,
-          onChanged: (v) => set(display.copyWith(use24Hour: v)),
+          value: display.clock,
+          options: {
+            ClockFormat.system: l10n.themeSystem,
+            ClockFormat.twelveHours: l10n.use12Hour,
+            ClockFormat.twentyFourHours: l10n.use24Hour,
+          },
+          onChanged: (v) => set(display.copyWith(clock: v)),
         ),
         SettingSwitch(
           title: l10n.arabicDigits,

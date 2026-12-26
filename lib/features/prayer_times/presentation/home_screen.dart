@@ -7,7 +7,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_button.dart';
+import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
@@ -68,6 +68,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final schedule = ref.watch(prayerScheduleProvider);
     final place = ref.watch(settingsProvider.select((s) => s.place));
     final language = context.languageCode;
@@ -87,7 +88,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             systemNavigationBarColor: Colors.transparent,
           ),
           titleSpacing: 12,
-          title: _PlaceButton(place?.nameFor(language)),
+          title: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Sky.foreground),
+            onPressed: () => unawaited(context.push('/location')),
+            icon: const Icon(Icons.place_outlined),
+            label: Text(
+              place?.nameFor(language) ?? l10n.chooseLocation,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          actions: [
+            Listener(
+              onPointerDown: (_) => warmUpCompass(context),
+              child: IconButton(
+                tooltip: l10n.qibla,
+                onPressed: () => unawaited(context.push('/qibla')),
+                icon: const Icon(Icons.explore_outlined),
+              ),
+            ),
+            const SizedBox(width: 8),
+          ],
         ),
       ),
     );
@@ -115,7 +135,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(
                         Space.lg,
-                        0,
+                        Space.md,
                         Space.lg,
                         Space.lg,
                       ),
@@ -123,8 +143,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
-                          const Entrance(order: 1, child: _DateLine()),
-                          const SizedBox(height: Space.xs),
+                          const Entrance(order: 1, child: HijriDateCard()),
+                          const SizedBox(height: Space.sm),
                           const Entrance(order: 1, child: IftarCard()),
                           if (hasTimes) ...[
                             const Entrance(order: 1, child: UpcomingTimes()),
@@ -155,72 +175,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The compass and the city: the way to the Qibla, where the city can be
-/// changed too. Without a city it leads to choosing one.
-class _PlaceButton extends StatelessWidget {
-  const new(this.name);
-
-  /// Null before there is a city.
-  final String? name;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final style = TextButton.styleFrom(foregroundColor: Sky.foreground);
-    final name = this.name;
-    if (name == null) {
-      return TextButton.icon(
-        style: style,
-        onPressed: () => unawaited(context.push('/location')),
-        icon: const Icon(Icons.place_outlined),
-        label: Text(l10n.chooseLocation, overflow: TextOverflow.ellipsis),
-      );
-    }
-    return Listener(
-      onPointerDown: (_) => warmUpCompass(context),
-      child: Tooltip(
-        message: l10n.qibla,
-        child: TextButton.icon(
-          style: style,
-          onPressed: () => unawaited(context.push('/qibla')),
-          icon: const Icon(Icons.explore_outlined),
-          label: Text(name, overflow: TextOverflow.ellipsis),
-        ),
-      ),
-    );
-  }
-}
-
-/// The Hijri date, with the fast of today beside it, or the question about it
-/// below.
-class _DateLine extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Column(
-      children: [
-        SizedBox(
-          width: double.infinity,
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const HijriDateButton(),
-              FastingNote(
-                color: colors.onSurfaceVariant,
-                activeColor: colors.primary,
-              ),
-            ],
-          ),
-        ),
-        const FastingQuestion(),
-      ],
     );
   }
 }

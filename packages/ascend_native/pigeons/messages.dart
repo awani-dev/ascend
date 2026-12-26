@@ -442,6 +442,9 @@ abstract class AscendHostApi {
   @asyncCallback
   bool requestAlarmPermission();
 
+  /// Whether the phone writes times of day with 24 hours.
+  bool uses24Hours();
+
   void openSettings(NativeSettingsTarget target);
   void previewSound(String soundId, String? customSoundPath, int volume);
   void stopPreview();

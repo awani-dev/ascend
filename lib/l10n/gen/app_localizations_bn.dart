@@ -585,6 +585,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get language => 'ভাষা';
 
   @override
+  String get clockFormat => 'সময়ের ফরম্যাট';
+
+  @override
+  String get use12Hour => '12 ঘণ্টার ঘড়ি (AM/PM)';
+
+  @override
   String get use24Hour => '24 ঘণ্টার ঘড়ি';
 
   @override

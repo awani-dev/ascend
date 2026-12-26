@@ -214,4 +214,21 @@ void main() {
       isTrue,
     );
   });
+
+  test('version 4 settings follow the phone unless AM and PM were chosen', () {
+    for (final (had24Hours, clock) in [
+      (true, ClockFormat.system),
+      (false, ClockFormat.twelveHours),
+    ]) {
+      final json = jsonDecode(
+        jsonEncode(const AppSettings().toJson()),
+      ) as Map<String, Object?>;
+      json['schema'] = 4;
+      (json['display']! as Map)
+        ..remove('clock')
+        ..['use24Hour'] = had24Hours;
+      expect(AppSettings.tryParse(json).valueOrNull!.display.clock, clock);
+    }
+    expect(const DisplaySettings().clock, ClockFormat.system);
+  });
 }

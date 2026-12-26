@@ -126,7 +126,7 @@ and prayer are not touched. Names under which data is stored stay as they are.
 | # | Control | Now | Proposed |
 |---|---|---|---|
 | 60 | Language | – | For the app, notifications and widgets. |
-| 61 | 24-hour clock | – | *on:* "Shows 15:30." *off:* "Shows 3:30 PM." |
+| 61 | 24-hour clock, now **Time format** (Same as phone, 12-hour clock (AM/PM), 24-hour clock) | – | "Shows 15:30." or "Shows 3:30 PM." |
 | 62 | First day of the week | – | For calendars and lists of days. |
 | 63 | Pure black | **Name:** Pure black (OLED). Turns pixels off in dark mode. | **Name:** Pure black. **Line:** "For dark mode. Can save battery on OLED screens." |
 | 64 | Wallpaper colors | On Android 12 and later. (It is hidden on older phones) | Takes the colors of your wallpaper instead of the accent color below. |

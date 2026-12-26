@@ -2005,6 +2005,8 @@ interface AscendHostApi {
   fun requestNotificationPermission(callback: (Result<Boolean>) -> Unit)
   /** iOS 26+: asks for AlarmKit access. Android: always true. */
   fun requestAlarmPermission(callback: (Result<Boolean>) -> Unit)
+  /** Whether the phone writes times of day with 24 hours. */
+  fun uses24Hours(): Boolean
   fun openSettings(target: NativeSettingsTarget)
   fun previewSound(soundId: String, customSoundPath: String?, volume: Long)
   fun stopPreview()
@@ -2203,6 +2205,21 @@ interface AscendHostApi {
                 reply.reply(MessagesPigeonUtils.wrapResult(data))
               }
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.uses24Hours$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.uses24Hours())
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

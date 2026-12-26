@@ -52,7 +52,14 @@ List<_Entry> _entries(
     group: 1,
     icon: const Icon(Icons.translate_outlined),
     title: l.display,
-    contents: [l.language, l.use24Hour, l.arabicDigits, l.firstWeekday],
+    contents: [
+      l.language,
+      l.clockFormat,
+      l.use12Hour,
+      l.use24Hour,
+      l.arabicDigits,
+      l.firstWeekday,
+    ],
     path: '/section/${SettingsSection.display.name}',
   ),
   (

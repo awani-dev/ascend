@@ -12,13 +12,27 @@ import 'package:intl/intl.dart';
 
 /// Formats values according to the user's language, clock and numerals.
 final class Formatter {
-  const new(this.l10n, this.display, this._zones);
+  const new(
+    this.l10n,
+    this.display,
+    this._zones, {
+    required this.phoneUses24Hours,
+  });
 
   final AppLocalizations l10n;
   final DisplaySettings display;
+
+  /// How the phone writes times, for whoever left the choice to it.
+  final bool phoneUses24Hours;
   final ZoneService _zones;
 
   String get _locale => display.language.code;
+
+  bool get uses24Hours => switch (display.clock) {
+    ClockFormat.system => phoneUses24Hours,
+    ClockFormat.twelveHours => false,
+    ClockFormat.twentyFourHours => true,
+  };
 
   static const _arabicZero = 0x0660;
 
@@ -47,7 +61,7 @@ final class Formatter {
 
   String minuteOfDay(MinuteOfDay value) {
     final minute = value.minute.toString().padLeft(2, '0');
-    if (display.use24Hour) {
+    if (uses24Hours) {
       return digits('${value.hour.toString().padLeft(2, '0')}:$minute');
     }
     final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;

@@ -1955,6 +1955,8 @@ protocol AscendHostApi {
   func requestNotificationPermission(completion: @escaping (Result<Bool, Error>) -> Void)
   /// iOS 26+: asks for AlarmKit access. Android: always true.
   func requestAlarmPermission(completion: @escaping (Result<Bool, Error>) -> Void)
+  /// Whether the phone writes times of day with 24 hours.
+  func uses24Hours() throws -> Bool
   func openSettings(target: NativeSettingsTarget) throws
   func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws
   func stopPreview() throws
@@ -2129,6 +2131,20 @@ class AscendHostApiSetup {
       }
     } else {
       requestAlarmPermissionChannel.setMessageHandler(nil)
+    }
+    /// Whether the phone writes times of day with 24 hours.
+    let uses24HoursChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.uses24Hours\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      uses24HoursChannel.setMessageHandler { _, reply in
+        do {
+          let result = try api.uses24Hours()
+          reply(wrapResult(result))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      uses24HoursChannel.setMessageHandler(nil)
     }
     let openSettingsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.openSettings\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

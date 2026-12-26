@@ -168,6 +168,8 @@
   "off": "Nonaktif",
   "display": "Bahasa dan tampilan",
   "language": "Bahasa",
+  "clockFormat": "Format waktu",
+  "use12Hour": "Format 12 jam (AM/PM)",
   "use24Hour": "Format 24 jam",
   "arabicDigits": "Angka Arab-India",
   "firstWeekday": "Hari pertama dalam pekan",

@@ -41,7 +41,8 @@ class ContinueReadingButton extends ConsumerWidget {
       detail: isNew
           ? l10n.startReading
           : readings.requireValue.all.length > 1
-          ? '${reading.nameIn(context)} · $place'
+          // The end is what a narrow button cuts off.
+          ? '$place · ${reading.nameIn(context)}'
           : place,
       onTap: () => continueReading(context),
     );

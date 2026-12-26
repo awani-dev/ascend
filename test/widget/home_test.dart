@@ -9,7 +9,7 @@ import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart'
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_button.dart';
+import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
@@ -49,6 +49,7 @@ void main() {
     int minute = 0,
     bool hasPlace = true,
     bool blocked = false,
+    bool has24Hours = true,
     double scale = 1,
     PrayerTimesCalculator calculator = const FixedTimesCalculator(
       'Africa/Algiers',
@@ -81,7 +82,9 @@ void main() {
         ),
       ),
     );
-    app.device.blocked = blocked;
+    app.device
+      ..blocked = blocked
+      ..has24Hours = has24Hours;
     await tester.pumpWidget(app.wrap(const AscendApp()));
     await settle(tester);
     return app;
@@ -244,21 +247,15 @@ void main() {
     await stop(tester);
   });
 
-  testWidgets('the city opens the compass, where it can be changed', (
-    tester,
-  ) async {
+  testWidgets('the city and the compass are two buttons', (tester) async {
     await start(tester);
-    final city = find.descendant(
-      of: find.byType(SkyStage),
-      matching: find.byType(TextButton),
-    );
-    expect(city, findsOneWidget);
-    expect(find.byType(IconButton).hitTestable(), findsNWidgets(2));
-    await tester.tap(city);
+    await tester.tap(find.text('Algiers'));
+    await settle(tester);
+    expect(find.byType(LocationScreen), findsOneWidget);
+    await goBack(tester);
+    await tester.tap(find.byTooltip('Qibla'));
     await settle(tester);
     expect(find.byType(QiblaScreen), findsOneWidget);
-    await tapOn(tester, find.text('Algiers'));
-    expect(find.byType(LocationScreen), findsOneWidget);
     await stop(tester);
   });
 
@@ -266,7 +263,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await start(tester);
     expect(find.text('21 Ramadan 1447 AH'), findsOneWidget);
-    await tapOn(tester, find.byType(HijriDateButton));
+    await tapOn(tester, find.byType(HijriDateCard));
     expect(find.byType(CalendarScreen), findsOneWidget);
     semantics.dispose();
     await stop(tester);
@@ -336,20 +333,22 @@ void main() {
     }
   });
 
-  testWidgets('the Quran and Memorize are the largest buttons', (tester) async {
-    await start(tester, size: const Size(412, 915));
-    Size tile(String text) => tester.getSize(
-      find.ancestor(of: find.text(text), matching: find.byType(Card)).first,
-    );
-    expect(tile('Quran'), tile('Memorize'));
-    expect(
-      tile('Quran').height,
-      greaterThan(tile('Dhikr counter').height * 1.5),
-    );
+  testWidgets('times are written as on the phone', (tester) async {
+    await start(tester);
+    expect(onHome('18:10'), findsOneWidget);
     await stop(tester);
-    // Large words need the whole width.
-    await start(tester, size: const Size(412, 915), scale: 1.5);
-    expect(tile('Quran').width, tile('Dhikr counter').width);
+    final app = await start(tester, has24Hours: false);
+    expect(onHome('6:10 PM'), findsOneWidget);
+    // Changed in the settings of the phone meanwhile.
+    app.device.has24Hours = true;
+    [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ].forEach(tester.binding.handleAppLifecycleStateChanged);
+    await settle(tester);
+    expect(onHome('18:10'), findsOneWidget);
     await stop(tester);
   });
 

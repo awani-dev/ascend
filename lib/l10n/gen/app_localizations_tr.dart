@@ -588,6 +588,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language => 'Dil';
 
   @override
+  String get clockFormat => 'Saat biçimi';
+
+  @override
+  String get use12Hour => '12 saat biçimi (ÖÖ/ÖS)';
+
+  @override
   String get use24Hour => '24 saat biçimi';
 
   @override

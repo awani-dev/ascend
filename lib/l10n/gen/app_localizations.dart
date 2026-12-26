@@ -1125,6 +1125,18 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
+  /// No description provided for @clockFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Time format'**
+  String get clockFormat;
+
+  /// No description provided for @use12Hour.
+  ///
+  /// In en, this message translates to:
+  /// **'12-hour clock (AM/PM)'**
+  String get use12Hour;
+
   /// No description provided for @use24Hour.
   ///
   /// In en, this message translates to:

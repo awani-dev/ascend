@@ -33,15 +33,17 @@ final class NativePlanScheduler implements PlanScheduler {
   final String Function(String soundId) _customSoundPath;
 
   @override
-  Future<void> apply(SchedulePlan plan, AppSettings settings) =>
-      _host.applyPlan(toNative(plan, settings));
+  Future<void> apply(SchedulePlan plan, AppSettings settings) async =>
+      await _host.applyPlan(
+        toNative(plan, settings, phoneUses24Hours: await _host.uses24Hours()),
+      );
 
   @override
   Future<void> showNow(
     PlannedReminder reminder,
     HijriDate? today,
     AppSettings settings,
-  ) {
+  ) async {
     final plan = SchedulePlan(
       reminders: [reminder],
       alarms: const [],
@@ -49,18 +51,27 @@ final class NativePlanScheduler implements PlanScheduler {
       hijriChanges: [if (today != null) (from: reminder.at, date: today)],
       silences: const [],
     );
-    return _host.showReminder(toNative(plan, settings).reminders.single);
+    final uses24Hours = await _host.uses24Hours();
+    await _host.showReminder(
+      toNative(plan, settings, phoneUses24Hours: uses24Hours).reminders.single,
+    );
   }
 
   @override
-  Future<void> startAlarmTest(DateTime at, AppSettings settings) =>
-      _host.startAlarmTest(testAlarm(at, settings));
+  Future<void> startAlarmTest(DateTime at, AppSettings settings) async =>
+      await _host.startAlarmTest(
+        testAlarm(at, settings, phoneUses24Hours: await _host.uses24Hours()),
+      );
 
   @override
   Future<void> cancelAlarmTest() => _host.cancelAlarmTest();
 
   /// Goes through [toNative], so it cannot differ from a planned alarm.
-  NativeAlarm testAlarm(DateTime at, AppSettings settings) {
+  NativeAlarm testAlarm(
+    DateTime at,
+    AppSettings settings, {
+    required bool phoneUses24Hours,
+  }) {
     final defaults = settings.alarmDefaults;
     final clock = _zones.wallClock(at, settings.place?.zoneId ?? 'UTC');
     final alarm = Alarm(
@@ -79,15 +90,28 @@ final class NativePlanScheduler implements PlanScheduler {
       hijriChanges: const [],
       silences: const [],
     );
-    final native = toNative(plan, settings).alarms.single;
+    final native = toNative(
+      plan,
+      settings,
+      phoneUses24Hours: phoneUses24Hours,
+    ).alarms.single;
     // Without a city, the app does not know which clock the phone shows.
     return settings.place == null ? (native..body = '') : native;
   }
 
-  NativePlan toNative(SchedulePlan plan, AppSettings settings) {
+  NativePlan toNative(
+    SchedulePlan plan,
+    AppSettings settings, {
+    required bool phoneUses24Hours,
+  }) {
     final language = settings.display.language;
     final l10n = lookupAppLocalizations(Locale(language.code));
-    final format = Formatter(l10n, settings.display, _zones);
+    final format = Formatter(
+      l10n,
+      settings.display,
+      _zones,
+      phoneUses24Hours: phoneUses24Hours,
+    );
     final zone = settings.place?.zoneId ?? 'UTC';
     final look = settings.notifications.look;
     String? customPath(String id) =>

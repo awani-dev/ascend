@@ -52,6 +52,7 @@ void main() {
         l10n,
         DisplaySettings(language: language),
         zones,
+        phoneUses24Hours: true,
       );
       for (final count in [0, 1, 2, 3, 5, 11, 21, 22, 100]) {
         for (final text in [
@@ -95,6 +96,7 @@ void main() {
           lookupAppLocalizations(Locale(language.code)),
           DisplaySettings(language: language, arabicDigits: arabic),
           zones,
+          phoneUses24Hours: true,
         );
         final date = CivilDate(2026, 3, 10);
         for (final text in [

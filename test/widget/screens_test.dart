@@ -14,11 +14,13 @@ import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
+import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -873,7 +875,7 @@ void main() {
           place: algiers,
           display: DisplaySettings(
             language: AppLanguage.french,
-            use24Hour: false,
+            clock: ClockFormat.twelveHours,
           ),
         ),
         2,
@@ -928,10 +930,18 @@ void main() {
         await tapIn(card, 'changing the answer');
         await tapIn(answer(0), 'not fasting');
         expect(note, findsOneWidget);
-        await tapIn(find.byIcon(Icons.chevron_right_outlined).first, 'day');
+        final day = find.descendant(
+          of: find.byType(UpcomingTimes),
+          matching: find.byIcon(Icons.chevron_right_outlined),
+        );
+        await tapIn(day, 'day');
         expect(find.byType(DayScreen), findsOneWidget);
         await goBack(tester);
-        await tapIn(find.byIcon(Icons.calendar_month_outlined), 'calendar');
+        final date = find.descendant(
+          of: find.byType(HijriDateCard),
+          matching: find.byIcon(Icons.chevron_right_outlined),
+        );
+        await tapIn(date, 'calendar');
         expect(find.byType(CalendarScreen), findsOneWidget);
 
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));

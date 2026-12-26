@@ -574,6 +574,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
+  String get clockFormat => '时间格式';
+
+  @override
+  String get use12Hour => '12 小时制 (上午/下午)';
+
+  @override
   String get use24Hour => '24 小时制';
 
   @override

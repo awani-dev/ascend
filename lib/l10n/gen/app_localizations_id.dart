@@ -587,6 +587,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get language => 'Bahasa';
 
   @override
+  String get clockFormat => 'Format waktu';
+
+  @override
+  String get use12Hour => 'Format 12 jam (AM/PM)';
+
+  @override
   String get use24Hour => 'Format 24 jam';
 
   @override

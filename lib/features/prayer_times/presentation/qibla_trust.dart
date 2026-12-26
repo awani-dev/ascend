@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
@@ -8,7 +6,6 @@ import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/presentation/satellite_row.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the page says about a reading. It changes far less often than the
@@ -51,14 +48,6 @@ class QiblaTrust extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Home names the city beside its compass, so it is changed from here.
-        TrustRow(
-          leading: const Icon(Icons.place_outlined),
-          title: context.l10n.location,
-          text: place.nameFor(context.languageCode),
-          onTap: () => unawaited(context.push('/location')),
-        ),
-        const _Line(),
         // Its room is kept while waiting, so nothing jumps.
         AnimatedOpacity(
           opacity: isWaiting ? 0 : 1,
@@ -66,19 +55,11 @@ class QiblaTrust extends StatelessWidget {
           curve: Motion.curve,
           child: _CompassRow(compass: compass, hasNoCompass: hasNoCompass),
         ),
-        const _Line(),
+        Divider(height: 1, color: Theme.of(context).colorScheme.outlineVariant),
         SatelliteRow(place: place),
       ],
     ),
   );
-}
-
-class _Line extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) =>
-      Divider(height: 1, color: Theme.of(context).colorScheme.outlineVariant);
 }
 
 class _CompassRow extends ConsumerWidget {

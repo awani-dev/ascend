@@ -222,12 +222,12 @@ Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A ro
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-On the sky: one button with a compass and the city, which opens the Qibla. Under it, in this order:
+On the sky: the city, which can be changed there, and at the other end the compass, which opens the Qibla. Under it, cards that are all 64 high as long as their words fit (`HomeRow`), in this order:
 
-- the Hijri date with the moon and a calendar sign, one button to the calendar
+- the Hijri date with the moon, which opens the calendar. What there is to say or ask about the fast of the day is on the same card
 - the time left until iftar, from Fajr to Maghrib on a day of fasting (`NowCard`)
 - the next two times and "See the whole day", which opens `/day`
-- Quran and Memorize, two large buttons side by side, or rows above 1.15 times the text size
+- Quran and Memorize side by side, or below each other above 1.15 times the text size
 - one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
 
 A button never says the same as another one beside it.

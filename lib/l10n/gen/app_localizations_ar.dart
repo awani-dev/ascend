@@ -605,6 +605,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
+  String get clockFormat => 'تنسيق الوقت';
+
+  @override
+  String get use12Hour => 'نظام 12 ساعة (ص/م)';
+
+  @override
   String get use24Hour => 'نظام 24 ساعة';
 
   @override

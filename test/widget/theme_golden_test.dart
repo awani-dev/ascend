@@ -156,7 +156,7 @@ void main() {
       find.byType(AscendApp),
       matchesGoldenFile('goldens/fasting.png'),
     );
-    await tester.tap(find.byIcon(Icons.calendar_month_outlined));
+    await tester.tap(find.byTooltip('Calendar'));
     await settle();
     await expectLater(
       find.byType(AscendApp),

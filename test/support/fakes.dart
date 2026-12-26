@@ -257,6 +257,11 @@ final class FakeDevice implements DevicePlatform {
   Future<bool> requestNotifications() async => !blocked;
   @override
   Future<bool> requestAlarms() async => true;
+
+  /// How the phone writes times of day.
+  bool has24Hours = true;
+  @override
+  Future<bool> uses24Hours() async => has24Hours;
   @override
   Future<void> openSettings(SystemSettingsTarget target) async =>
       opened.add(target);
@@ -481,6 +486,7 @@ final class TestApp {
     overrides: [
       servicesProvider.overrideWithValue(services),
       initialSettingsProvider.overrideWithValue(initial),
+      initialPhoneClockProvider.overrideWithValue(device.has24Hours),
     ],
     child: child,
   );

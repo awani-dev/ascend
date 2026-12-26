@@ -54,7 +54,7 @@ class _Question extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 16, 8),
       child: OverflowBar(
         alignment: MainAxisAlignment.spaceBetween,
         overflowAlignment: OverflowBarAlignment.end,
@@ -101,7 +101,7 @@ class _Answer extends ConsumerWidget {
   );
 }
 
-/// The fast in a few words, beside the date. A tap changes the answer. From
+/// The fast in a few words, with the date. A tap changes the answer. From
 /// Fajr to Maghrib an [IftarCard] says more.
 class FastingNote extends ConsumerWidget {
   const new({required this.color, required this.activeColor, super.key});
@@ -122,35 +122,27 @@ class FastingNote extends ConsumerWidget {
           FastingStatus.hidden:
         return const SizedBox.shrink();
       case FastingStatus.forbidden:
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-          child: Text(
-            l10n.noFastingDay,
-            style: theme.textTheme.labelLarge?.copyWith(color: color),
-          ),
+        return Text(
+          l10n.noFastingDay,
+          style: theme.textTheme.labelLarge?.copyWith(color: color),
         );
       case FastingStatus.notFasting:
         return _ChangeButton(l10n.notFasting, color: color);
       case FastingStatus.beforeFajr:
         return _ChangeButton(l10n.fasting, color: color);
       case FastingStatus.completed:
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 6,
-            children: [
-              Icon(Icons.check_circle_outlined, size: 20, color: activeColor),
-              Flexible(
-                child: Text(
-                  l10n.fastCompleted,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: activeColor,
-                  ),
-                ),
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: [
+            Icon(Icons.check_circle_outlined, size: 20, color: activeColor),
+            Flexible(
+              child: Text(
+                l10n.fastCompleted,
+                style: theme.textTheme.labelLarge?.copyWith(color: activeColor),
               ),
-            ],
-          ),
+            ),
+          ],
         );
     }
   }
@@ -211,7 +203,7 @@ class _ChangeButton extends ConsumerWidget {
         foregroundColor: color,
         iconColor: color,
         minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsetsDirectional.only(end: 4),
       ),
       onPressed: ref.read(_changingAnswerProvider.notifier).start,
       label: Text(text),

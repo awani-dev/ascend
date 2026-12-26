@@ -1,8 +1,8 @@
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Large buttons of the same size beside each other. Large words need the whole
-/// width, and so does a button alone, so then they are rows.
+/// Buttons of the same size beside each other. Large words need the whole
+/// width, and so does a button alone, so then they are below each other.
 class HomeTiles extends StatelessWidget {
   const new({required this.children, super.key});
   final List<Widget> children;
@@ -56,9 +56,10 @@ class HomeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final small = theme.textTheme.bodyMedium?.copyWith(
-      color: colors.onSurfaceVariant,
-    );
+    final isNarrow = _SideBySide.of(context);
+    final small =
+        (isNarrow ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium)
+            ?.copyWith(color: colors.onSurfaceVariant);
     final detail = switch (this.detail) {
       final detail? => Text(
         detail,
@@ -74,52 +75,23 @@ class HomeTile extends StatelessWidget {
         child: Text(' ' * 16, style: small, maxLines: 1),
       ),
     };
-    if (!_SideBySide.of(context)) {
-      return _Row(
-        icon: IconTheme.merge(
-          data: IconThemeData(color: colors.primary),
-          child: icon,
-        ),
-        title: Text(title),
-        detail: detail,
-        trailing: Icon(
-          Icons.chevron_right_outlined,
-          color: colors.onSurfaceVariant,
-        ),
-        onTap: onTap,
-      );
-    }
-    return Semantics(
-      button: true,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconTheme.merge(
-                  data: IconThemeData(size: 32, color: colors.primary),
-                  child: icon,
-                ),
-                const SizedBox(height: Space.md),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                ),
-                detail,
-              ],
-            ),
-          ),
-        ),
+    return HomeRow(
+      icon: IconTheme.merge(
+        data: IconThemeData(color: colors.primary),
+        child: icon,
       ),
+      title: isNarrow
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(title, maxLines: 1, softWrap: false),
+            )
+          : Text(title),
+      detail: detail,
+      trailing: isNarrow
+          ? null
+          : Icon(Icons.chevron_right_outlined, color: colors.onSurfaceVariant),
+      isNarrow: isNarrow,
+      onTap: onTap,
     );
   }
 }
@@ -148,7 +120,7 @@ class NowCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => _Row(
+  Widget build(BuildContext context) => HomeRow(
     isNow: true,
     icon: icon,
     title: Text(title, semanticsLabel: titleSpoken),
@@ -159,79 +131,104 @@ class NowCard extends StatelessWidget {
   );
 }
 
-/// A button over the whole width.
-class _Row extends StatelessWidget {
+/// The cards of home. All of them have the same height as long as their words
+/// fit.
+class HomeRow extends StatelessWidget {
   const new({
     required this.icon,
     required this.title,
-    required this.detail,
-    required this.trailing,
     required this.onTap,
+    this.detail,
+    this.trailing,
+    this.below,
     this.hint,
+    this.tooltip,
     this.isNow = false,
+    this.isNarrow = false,
+    super.key,
   });
 
   final Widget icon;
   final Widget title;
   final Widget? detail;
-  final Widget trailing;
+  final Widget? trailing;
+
+  /// Part of the card, but not of the button.
+  final Widget? below;
   final String? hint;
+
+  /// Where the button leads, if its words do not say so.
+  final String? tooltip;
   final VoidCallback? onTap;
+
+  /// Whether this matters now, in the accent colour.
   final bool isNow;
+
+  /// Whether this has only a part of the width.
+  final bool isNarrow;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     final ink = isNow ? colors.onPrimaryContainer : colors.onSurface;
-    return Semantics(
+    Widget button = Semantics(
       button: true,
       hint: hint,
-      child: Card(
-        color: isNow ? colors.primaryContainer : null,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 64),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: IconTheme.merge(
-                data: IconThemeData(color: ink),
-                child: Row(
-                  spacing: 16,
-                  children: [
-                    IconTheme.merge(
-                      data: const IconThemeData(size: 28),
-                      child: icon,
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isNarrow ? Space.lg : Space.xl,
+              vertical: Space.sm,
+            ),
+            child: IconTheme.merge(
+              data: IconThemeData(color: ink),
+              child: Row(
+                spacing: isNarrow ? Space.md : Space.lg,
+                children: [
+                  IconTheme.merge(
+                    data: const IconThemeData(size: 28),
+                    child: icon,
+                  ),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DefaultTextStyle.merge(
+                          style: text.titleMedium?.copyWith(color: ink),
+                          child: title,
+                        ),
+                        if (detail case final detail?)
                           DefaultTextStyle.merge(
-                            style: text.titleMedium?.copyWith(color: ink),
-                            child: title,
+                            style: text.bodyMedium?.copyWith(color: ink),
+                            child: detail,
                           ),
-                          if (detail case final detail?)
-                            DefaultTextStyle.merge(
-                              style: text.bodyMedium?.copyWith(color: ink),
-                              child: detail,
-                            ),
-                        ],
-                      ),
+                      ],
                     ),
+                  ),
+                  if (trailing case final trailing?)
                     DefaultTextStyle.merge(
                       style: text.titleMedium?.copyWith(color: ink),
                       child: trailing,
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),
         ),
       ),
+    );
+    if (tooltip case final tooltip?) {
+      button = Tooltip(message: tooltip, child: button);
+    }
+    return Card(
+      color: isNow ? colors.primaryContainer : null,
+      clipBehavior: Clip.antiAlias,
+      child: below == null ? button : Column(children: [button, below!]),
     );
   }
 }
