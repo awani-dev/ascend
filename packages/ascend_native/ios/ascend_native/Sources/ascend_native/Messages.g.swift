@@ -719,8 +719,15 @@ struct NativeReminder: Hashable, CustomStringConvertible {
 struct NativeAlarm: Hashable, CustomStringConvertible {
   var id: String
   var atMs: Int64
+  /// What the alarm is, for a list of alarms.
   var title: String
   var body: String
+  /// What the user calls it. Empty without a name.
+  var label: String
+  /// What the alarm is measured from. While it rings, this stands in place of
+  /// "30 minutes before Fajr", which is no longer true once it was snoozed.
+  /// Null for a time on the clock.
+  var moment: NativeMoment? = nil
   var soundId: String
   var customSoundPath: String? = nil
   var vibrate: Bool
@@ -738,20 +745,24 @@ struct NativeAlarm: Hashable, CustomStringConvertible {
     let atMs = pigeonVar_list[1] as! Int64
     let title = pigeonVar_list[2] as! String
     let body = pigeonVar_list[3] as! String
-    let soundId = pigeonVar_list[4] as! String
-    let customSoundPath: String? = nilOrValue(pigeonVar_list[5])
-    let vibrate = pigeonVar_list[6] as! Bool
-    let rampSeconds = pigeonVar_list[7] as! Int64
-    let volume = pigeonVar_list[8] as! Int64
-    let snoozeMinutes = pigeonVar_list[9] as! Int64
-    let maxSnoozes = pigeonVar_list[10] as! Int64
-    let challenge = pigeonVar_list[11] as! NativeChallenge
+    let label = pigeonVar_list[4] as! String
+    let moment: NativeMoment? = nilOrValue(pigeonVar_list[5])
+    let soundId = pigeonVar_list[6] as! String
+    let customSoundPath: String? = nilOrValue(pigeonVar_list[7])
+    let vibrate = pigeonVar_list[8] as! Bool
+    let rampSeconds = pigeonVar_list[9] as! Int64
+    let volume = pigeonVar_list[10] as! Int64
+    let snoozeMinutes = pigeonVar_list[11] as! Int64
+    let maxSnoozes = pigeonVar_list[12] as! Int64
+    let challenge = pigeonVar_list[13] as! NativeChallenge
 
     return NativeAlarm(
       id: id,
       atMs: atMs,
       title: title,
       body: body,
+      label: label,
+      moment: moment,
       soundId: soundId,
       customSoundPath: customSoundPath,
       vibrate: vibrate,
@@ -768,6 +779,8 @@ struct NativeAlarm: Hashable, CustomStringConvertible {
       atMs,
       title,
       body,
+      label,
+      moment,
       soundId,
       customSoundPath,
       vibrate,
@@ -782,7 +795,7 @@ struct NativeAlarm: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath) && MessagesPigeonInternal.deepEquals(lhs.vibrate, rhs.vibrate) && MessagesPigeonInternal.deepEquals(lhs.rampSeconds, rhs.rampSeconds) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.snoozeMinutes, rhs.snoozeMinutes) && MessagesPigeonInternal.deepEquals(lhs.maxSnoozes, rhs.maxSnoozes) && MessagesPigeonInternal.deepEquals(lhs.challenge, rhs.challenge)
+    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.label, rhs.label) && MessagesPigeonInternal.deepEquals(lhs.moment, rhs.moment) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath) && MessagesPigeonInternal.deepEquals(lhs.vibrate, rhs.vibrate) && MessagesPigeonInternal.deepEquals(lhs.rampSeconds, rhs.rampSeconds) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.snoozeMinutes, rhs.snoozeMinutes) && MessagesPigeonInternal.deepEquals(lhs.maxSnoozes, rhs.maxSnoozes) && MessagesPigeonInternal.deepEquals(lhs.challenge, rhs.challenge)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -791,6 +804,8 @@ struct NativeAlarm: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: atMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: title, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: body, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: label, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: moment, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: soundId, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: customSoundPath, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: vibrate, hasher: &hasher)
@@ -802,7 +817,54 @@ struct NativeAlarm: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeAlarm(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), soundId: \(String(describing: soundId)), customSoundPath: \(String(describing: customSoundPath)), vibrate: \(String(describing: vibrate)), rampSeconds: \(String(describing: rampSeconds)), volume: \(String(describing: volume)), snoozeMinutes: \(String(describing: snoozeMinutes)), maxSnoozes: \(String(describing: maxSnoozes)), challenge: \(String(describing: challenge)))"
+    return "NativeAlarm(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), label: \(String(describing: label)), moment: \(String(describing: moment)), soundId: \(String(describing: soundId)), customSoundPath: \(String(describing: customSoundPath)), vibrate: \(String(describing: vibrate)), rampSeconds: \(String(describing: rampSeconds)), volume: \(String(describing: volume)), snoozeMinutes: \(String(describing: snoozeMinutes)), maxSnoozes: \(String(describing: maxSnoozes)), challenge: \(String(describing: challenge)))"
+  }
+}
+
+/// Generated class from Pigeon that represents data sent in messages.
+struct NativeMoment: Hashable, CustomStringConvertible {
+  var atMs: Int64
+  /// Such as "Fajr · 5:40".
+  var text: String
+  /// Such as "until Fajr · 5:40", under the time left.
+  var untilText: String
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> NativeMoment? {
+    let atMs = pigeonVar_list[0] as! Int64
+    let text = pigeonVar_list[1] as! String
+    let untilText = pigeonVar_list[2] as! String
+
+    return NativeMoment(
+      atMs: atMs,
+      text: text,
+      untilText: untilText
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      atMs,
+      text,
+      untilText,
+    ]
+  }
+  static func == (lhs: NativeMoment, rhs: NativeMoment) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.text, rhs.text) && MessagesPigeonInternal.deepEquals(lhs.untilText, rhs.untilText)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("NativeMoment")
+    MessagesPigeonInternal.deepHash(value: atMs, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: text, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: untilText, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "NativeMoment(atMs: \(String(describing: atMs)), text: \(String(describing: text)), untilText: \(String(describing: untilText)))"
   }
 }
 
@@ -1568,29 +1630,30 @@ struct NativePending: Hashable, CustomStringConvertible {
 
 /// Generated class from Pigeon that represents data sent in messages.
 struct NativeHeading: Hashable, CustomStringConvertible {
-  /// Clockwise from true or magnetic north.
-  var degrees: Double
+  /// Clockwise from true or magnetic north. Null where Dart works it out from
+  /// [motion].
+  var degrees: Double? = nil
   var isTrueNorth: Bool
   var calibration: NativeCalibration
   var errorDegrees: Double? = nil
-  /// Strength of the field around the phone.
-  var fieldMicrotesla: Double? = nil
+  /// Android only: iOS does this work itself.
+  var motion: NativeMotion? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> NativeHeading? {
-    let degrees = pigeonVar_list[0] as! Double
+    let degrees: Double? = nilOrValue(pigeonVar_list[0])
     let isTrueNorth = pigeonVar_list[1] as! Bool
     let calibration = pigeonVar_list[2] as! NativeCalibration
     let errorDegrees: Double? = nilOrValue(pigeonVar_list[3])
-    let fieldMicrotesla: Double? = nilOrValue(pigeonVar_list[4])
+    let motion: NativeMotion? = nilOrValue(pigeonVar_list[4])
 
     return NativeHeading(
       degrees: degrees,
       isTrueNorth: isTrueNorth,
       calibration: calibration,
       errorDegrees: errorDegrees,
-      fieldMicrotesla: fieldMicrotesla
+      motion: motion
     )
   }
   func toList() -> [Any?] {
@@ -1599,14 +1662,14 @@ struct NativeHeading: Hashable, CustomStringConvertible {
       isTrueNorth,
       calibration,
       errorDegrees,
-      fieldMicrotesla,
+      motion,
     ]
   }
   static func == (lhs: NativeHeading, rhs: NativeHeading) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.degrees, rhs.degrees) && MessagesPigeonInternal.deepEquals(lhs.isTrueNorth, rhs.isTrueNorth) && MessagesPigeonInternal.deepEquals(lhs.calibration, rhs.calibration) && MessagesPigeonInternal.deepEquals(lhs.errorDegrees, rhs.errorDegrees) && MessagesPigeonInternal.deepEquals(lhs.fieldMicrotesla, rhs.fieldMicrotesla)
+    return MessagesPigeonInternal.deepEquals(lhs.degrees, rhs.degrees) && MessagesPigeonInternal.deepEquals(lhs.isTrueNorth, rhs.isTrueNorth) && MessagesPigeonInternal.deepEquals(lhs.calibration, rhs.calibration) && MessagesPigeonInternal.deepEquals(lhs.errorDegrees, rhs.errorDegrees) && MessagesPigeonInternal.deepEquals(lhs.motion, rhs.motion)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1615,11 +1678,82 @@ struct NativeHeading: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: isTrueNorth, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: calibration, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: errorDegrees, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: fieldMicrotesla, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: motion, hasher: &hasher)
   }
 
   public var description: String {
-    return "NativeHeading(degrees: \(String(describing: degrees)), isTrueNorth: \(String(describing: isTrueNorth)), calibration: \(String(describing: calibration)), errorDegrees: \(String(describing: errorDegrees)), fieldMicrotesla: \(String(describing: fieldMicrotesla)))"
+    return "NativeHeading(degrees: \(String(describing: degrees)), isTrueNorth: \(String(describing: isTrueNorth)), calibration: \(String(describing: calibration)), errorDegrees: \(String(describing: errorDegrees)), motion: \(String(describing: motion)))"
+  }
+}
+
+/// How the phone lies and the magnetic field around it, as measured.
+///
+/// Generated class from Pigeon that represents data sent in messages.
+struct NativeMotion: Hashable, CustomStringConvertible {
+  /// When, on a clock of its own.
+  var seconds: Double
+  /// The quaternion x, y, z, w that turns the axes of the phone into those of
+  /// a room whose z axis points up.
+  var rotation: [Double]
+  /// Whether the y axis of the room is magnetic north. Otherwise it is where
+  /// the gyroscope happened to start, and drifts slowly.
+  var knowsNorth: Bool
+  /// How far the picture is turned on the screen: 0, 90, 180 or 270.
+  var screenDegrees: Int64
+  /// The field along the axes of the phone in microtesla, with the magnetism
+  /// of the phone itself in it. Null if there is no news since the last time.
+  var field: [Double]? = nil
+  /// What the system takes for the magnetism of the phone itself.
+  var bias: [Double]? = nil
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> NativeMotion? {
+    let seconds = pigeonVar_list[0] as! Double
+    let rotation = pigeonVar_list[1] as! [Double]
+    let knowsNorth = pigeonVar_list[2] as! Bool
+    let screenDegrees = pigeonVar_list[3] as! Int64
+    let field: [Double]? = nilOrValue(pigeonVar_list[4])
+    let bias: [Double]? = nilOrValue(pigeonVar_list[5])
+
+    return NativeMotion(
+      seconds: seconds,
+      rotation: rotation,
+      knowsNorth: knowsNorth,
+      screenDegrees: screenDegrees,
+      field: field,
+      bias: bias
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      seconds,
+      rotation,
+      knowsNorth,
+      screenDegrees,
+      field,
+      bias,
+    ]
+  }
+  static func == (lhs: NativeMotion, rhs: NativeMotion) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.seconds, rhs.seconds) && MessagesPigeonInternal.deepEquals(lhs.rotation, rhs.rotation) && MessagesPigeonInternal.deepEquals(lhs.knowsNorth, rhs.knowsNorth) && MessagesPigeonInternal.deepEquals(lhs.screenDegrees, rhs.screenDegrees) && MessagesPigeonInternal.deepEquals(lhs.field, rhs.field) && MessagesPigeonInternal.deepEquals(lhs.bias, rhs.bias)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("NativeMotion")
+    MessagesPigeonInternal.deepHash(value: seconds, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: rotation, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: knowsNorth, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: screenDegrees, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: field, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: bias, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "NativeMotion(seconds: \(String(describing: seconds)), rotation: \(String(describing: rotation)), knowsNorth: \(String(describing: knowsNorth)), screenDegrees: \(String(describing: screenDegrees)), field: \(String(describing: field)), bias: \(String(describing: bias)))"
   }
 }
 
@@ -1695,22 +1829,27 @@ struct NativeSatellites: Hashable, CustomStringConvertible {
 struct NativeMagneticField: Hashable, CustomStringConvertible {
   /// Degrees from true north to magnetic north, positive to the east.
   var declination: Double
+  /// Degrees below the horizon, negative above it.
+  var inclination: Double
   var strengthMicrotesla: Double
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> NativeMagneticField? {
     let declination = pigeonVar_list[0] as! Double
-    let strengthMicrotesla = pigeonVar_list[1] as! Double
+    let inclination = pigeonVar_list[1] as! Double
+    let strengthMicrotesla = pigeonVar_list[2] as! Double
 
     return NativeMagneticField(
       declination: declination,
+      inclination: inclination,
       strengthMicrotesla: strengthMicrotesla
     )
   }
   func toList() -> [Any?] {
     return [
       declination,
+      inclination,
       strengthMicrotesla,
     ]
   }
@@ -1718,17 +1857,18 @@ struct NativeMagneticField: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.declination, rhs.declination) && MessagesPigeonInternal.deepEquals(lhs.strengthMicrotesla, rhs.strengthMicrotesla)
+    return MessagesPigeonInternal.deepEquals(lhs.declination, rhs.declination) && MessagesPigeonInternal.deepEquals(lhs.inclination, rhs.inclination) && MessagesPigeonInternal.deepEquals(lhs.strengthMicrotesla, rhs.strengthMicrotesla)
   }
 
   func hash(into hasher: inout Hasher) {
     hasher.combine("NativeMagneticField")
     MessagesPigeonInternal.deepHash(value: declination, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: inclination, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: strengthMicrotesla, hasher: &hasher)
   }
 
   public var description: String {
-    return "NativeMagneticField(declination: \(String(describing: declination)), strengthMicrotesla: \(String(describing: strengthMicrotesla)))"
+    return "NativeMagneticField(declination: \(String(describing: declination)), inclination: \(String(describing: inclination)), strengthMicrotesla: \(String(describing: strengthMicrotesla)))"
   }
 }
 
@@ -1806,30 +1946,34 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
     case 141:
       return NativeAlarm.fromList(self.readValue() as! [Any?])
     case 142:
-      return NativeTimelineEntry.fromList(self.readValue() as! [Any?])
+      return NativeMoment.fromList(self.readValue() as! [Any?])
     case 143:
-      return NativeHijriLabel.fromList(self.readValue() as! [Any?])
+      return NativeTimelineEntry.fromList(self.readValue() as! [Any?])
     case 144:
-      return NativeStrings.fromList(self.readValue() as! [Any?])
+      return NativeHijriLabel.fromList(self.readValue() as! [Any?])
     case 145:
-      return NativePalette.fromList(self.readValue() as! [Any?])
+      return NativeStrings.fromList(self.readValue() as! [Any?])
     case 146:
-      return NativeStyle.fromList(self.readValue() as! [Any?])
+      return NativePalette.fromList(self.readValue() as! [Any?])
     case 147:
-      return NativeFast.fromList(self.readValue() as! [Any?])
+      return NativeStyle.fromList(self.readValue() as! [Any?])
     case 148:
-      return NativeSilence.fromList(self.readValue() as! [Any?])
+      return NativeFast.fromList(self.readValue() as! [Any?])
     case 149:
-      return NativePlan.fromList(self.readValue() as! [Any?])
+      return NativeSilence.fromList(self.readValue() as! [Any?])
     case 150:
-      return NativeStatus.fromList(self.readValue() as! [Any?])
+      return NativePlan.fromList(self.readValue() as! [Any?])
     case 151:
-      return NativePending.fromList(self.readValue() as! [Any?])
+      return NativeStatus.fromList(self.readValue() as! [Any?])
     case 152:
-      return NativeHeading.fromList(self.readValue() as! [Any?])
+      return NativePending.fromList(self.readValue() as! [Any?])
     case 153:
-      return NativeSatellites.fromList(self.readValue() as! [Any?])
+      return NativeHeading.fromList(self.readValue() as! [Any?])
     case 154:
+      return NativeMotion.fromList(self.readValue() as! [Any?])
+    case 155:
+      return NativeSatellites.fromList(self.readValue() as! [Any?])
+    case 156:
       return NativeMagneticField.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -1878,44 +2022,50 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? NativeAlarm {
       super.writeByte(141)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeTimelineEntry {
+    } else if let value = value as? NativeMoment {
       super.writeByte(142)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHijriLabel {
+    } else if let value = value as? NativeTimelineEntry {
       super.writeByte(143)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStrings {
+    } else if let value = value as? NativeHijriLabel {
       super.writeByte(144)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePalette {
+    } else if let value = value as? NativeStrings {
       super.writeByte(145)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStyle {
+    } else if let value = value as? NativePalette {
       super.writeByte(146)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeFast {
+    } else if let value = value as? NativeStyle {
       super.writeByte(147)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSilence {
+    } else if let value = value as? NativeFast {
       super.writeByte(148)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePlan {
+    } else if let value = value as? NativeSilence {
       super.writeByte(149)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStatus {
+    } else if let value = value as? NativePlan {
       super.writeByte(150)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePending {
+    } else if let value = value as? NativeStatus {
       super.writeByte(151)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHeading {
+    } else if let value = value as? NativePending {
       super.writeByte(152)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSatellites {
+    } else if let value = value as? NativeHeading {
       super.writeByte(153)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeMagneticField {
+    } else if let value = value as? NativeMotion {
       super.writeByte(154)
+      super.writeValue(value.toList())
+    } else if let value = value as? NativeSatellites {
+      super.writeByte(155)
+      super.writeValue(value.toList())
+    } else if let value = value as? NativeMagneticField {
+      super.writeByte(156)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)

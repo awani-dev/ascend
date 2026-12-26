@@ -3189,4 +3189,32 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'В это время';
+
+  @override
+  String get more => 'Ещё';
+
+  @override
+  String get chooseDays => 'Выбрать дни';
+
+  @override
+  String get wholeMonth => 'Весь месяц';
+
+  @override
+  String get firstTenDays => 'Первые 10 дней';
+
+  @override
+  String get lastTenDays => 'Последние 10 дней';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return 'Первые 10 дней месяца $month';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return 'Последние 10 дней месяца $month';
+  }
 }

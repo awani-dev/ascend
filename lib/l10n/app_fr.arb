@@ -874,5 +874,13 @@
   "showNames": "Afficher les noms",
   "showStars": "Afficher les étoiles",
   "on": "Activé",
-  "athkarCount": "{count, plural, =1{{count} dhikr} other{{count} athkar}}"
+  "athkarCount": "{count, plural, =1{{count} dhikr} other{{count} athkar}}",
+  "onTime": "À l’heure",
+  "more": "Plus",
+  "chooseDays": "Choisir les jours",
+  "wholeMonth": "Tout le mois",
+  "firstTenDays": "10 premiers jours",
+  "lastTenDays": "10 derniers jours",
+  "firstTenDaysOf": "10 premiers jours de {month}",
+  "lastTenDaysOf": "10 derniers jours de {month}"
 }

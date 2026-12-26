@@ -867,5 +867,13 @@
   "showNames": "Mostrar nomes",
   "showStars": "Mostrar estrelas",
   "on": "Ligado",
-  "athkarCount": "{count, plural, =1{{count} dhikr} other{{count} adhkar}}"
+  "athkarCount": "{count, plural, =1{{count} dhikr} other{{count} adhkar}}",
+  "onTime": "Na hora",
+  "more": "Mais",
+  "chooseDays": "Escolher dias",
+  "wholeMonth": "O mês todo",
+  "firstTenDays": "Primeiros 10 dias",
+  "lastTenDays": "Últimos 10 dias",
+  "firstTenDaysOf": "Primeiros 10 dias de {month}",
+  "lastTenDaysOf": "Últimos 10 dias de {month}"
 }

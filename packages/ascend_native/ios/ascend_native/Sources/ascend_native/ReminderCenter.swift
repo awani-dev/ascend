@@ -88,6 +88,10 @@ final class ReminderCenter: NSObject {
         content.categoryIdentifier = Self.alarmCategory
         content.threadIdentifier = "alarm|\(alarm.id)"
         content.userInfo = ["alarm": alarm.id, "snooze": alarm.snoozeMinutes]
+        if let moment = alarm.moment {
+            content.userInfo["label"] = alarm.label
+            content.userInfo["moment"] = moment.text
+        }
         return content
     }
 
@@ -113,6 +117,12 @@ final class ReminderCenter: NSObject {
             let minutes = original.userInfo["snooze"] as? Int64,
             let copy = original.mutableCopy() as? UNMutableNotificationContent
         {
+            // "30 minutes before Fajr" is wrong by then, "Fajr · 5:40" is not.
+            if let moment = original.userInfo["moment"] as? String {
+                let label = original.userInfo["label"] as? String ?? ""
+                copy.title = label.isEmpty ? moment : label
+                copy.body = label.isEmpty ? "" : moment
+            }
             let trigger = UNTimeIntervalNotificationTrigger(
                 timeInterval: Double(minutes) * 60, repeats: false)
             center.add(

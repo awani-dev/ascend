@@ -176,9 +176,16 @@ void main() {
     await tester.settle();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.settle();
+    await tester.ensureVisible(find.text('More').last);
+    await tester.settle();
+    await tester.tap(find.text('More').last);
+    await tester.settle();
+    expect(find.text('Snooze length'), findsOneWidget);
     expect(find.text('Snoozes allowed'), findsNothing);
     final snooze = find.widgetWithText(SwitchListTile, 'Snooze');
     expect(tester.widget<SwitchListTile>(snooze).value, isTrue);
+    await tester.ensureVisible(snooze);
+    await tester.settle();
     await tester.tap(snooze);
     await tester.settle();
     expect(tester.widget<SwitchListTile>(snooze).value, isFalse);

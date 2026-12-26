@@ -867,5 +867,13 @@
   "showNames": "نام دکھائیں",
   "showStars": "ستارے دکھائیں",
   "on": "آن",
-  "athkarCount": "{count, plural, =1{{count} ذکر} other{{count} اذکار}}"
+  "athkarCount": "{count, plural, =1{{count} ذکر} other{{count} اذکار}}",
+  "onTime": "عین وقت پر",
+  "more": "مزید",
+  "chooseDays": "دن منتخب کریں",
+  "wholeMonth": "پورا مہینہ",
+  "firstTenDays": "پہلے 10 دن",
+  "lastTenDays": "آخری 10 دن",
+  "firstTenDaysOf": "{month} کے پہلے 10 دن",
+  "lastTenDaysOf": "{month} کے آخری 10 دن"
 }

@@ -867,5 +867,13 @@
   "showNames": "Tampilkan nama",
   "showStars": "Tampilkan bintang",
   "on": "Aktif",
-  "athkarCount": "{count, plural, other{{count} zikir}}"
+  "athkarCount": "{count, plural, other{{count} zikir}}",
+  "onTime": "Tepat waktu",
+  "more": "Lainnya",
+  "chooseDays": "Pilih hari",
+  "wholeMonth": "Sebulan penuh",
+  "firstTenDays": "10 hari pertama",
+  "lastTenDays": "10 hari terakhir",
+  "firstTenDaysOf": "10 hari pertama {month}",
+  "lastTenDaysOf": "10 hari terakhir {month}"
 }

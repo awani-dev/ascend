@@ -147,6 +147,8 @@ final class NativePlanScheduler implements PlanScheduler {
             atMs: at.millisecondsSinceEpoch,
             title: alarm.label.isEmpty ? rule(alarm, at) : alarm.label,
             body: alarm.label.isEmpty ? format.time(at, zone) : rule(alarm, at),
+            label: alarm.label,
+            moment: _moment(alarm, at, format, zone),
             soundId: alarm.soundId,
             customSoundPath: customPath(alarm.soundId),
             vibrate: alarm.vibrate,
@@ -222,6 +224,28 @@ final class NativePlanScheduler implements PlanScheduler {
           settings.notifications.persistent.showOnLockScreen,
       rightToLeft: language.isRightToLeft,
       style: _style(settings),
+    );
+  }
+
+  /// The time [alarm] is measured from when it rings [at].
+  NativeMoment? _moment(
+    Alarm alarm,
+    DateTime at,
+    Formatter format,
+    String zone,
+  ) {
+    if (alarm.anchor is ClockAnchor) return null;
+    final time = alarm.timeOn(_zones.dateAt(at, zone).weekday);
+    final moment = at.subtract(Duration(minutes: time));
+    final name = format.anchor(alarm.anchor);
+    final clock = format.time(moment, zone);
+    final text = '$name \u00B7 $clock';
+    return NativeMoment(
+      atMs: moment.millisecondsSinceEpoch,
+      text: text,
+      untilText: alarm.anchor is PrayerAnchor
+          ? '${format.l10n.untilNext(name)} \u00B7 $clock'
+          : text,
     );
   }
 

@@ -867,5 +867,13 @@
   "showNames": "Adları göster",
   "showStars": "Yıldızları göster",
   "on": "Açık",
-  "athkarCount": "{count, plural, other{{count} zikir}}"
+  "athkarCount": "{count, plural, other{{count} zikir}}",
+  "onTime": "Tam vaktinde",
+  "more": "Daha fazla",
+  "chooseDays": "Gün seç",
+  "wholeMonth": "Bütün ay",
+  "firstTenDays": "İlk 10 gün",
+  "lastTenDays": "Son 10 gün",
+  "firstTenDaysOf": "{month} ayının ilk 10 günü",
+  "lastTenDaysOf": "{month} ayının son 10 günü"
 }

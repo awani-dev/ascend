@@ -974,5 +974,15 @@
   "showStars": "Show stars",
   "on": "On",
   "athkarCount": "{count, plural, =1{1 dhikr} other{{count} athkar}}",
-  "@athkarCount": {"placeholders": {"count": {"type": "int"}}}
+  "@athkarCount": {"placeholders": {"count": {"type": "int"}}},
+  "onTime": "On time",
+  "more": "More",
+  "chooseDays": "Choose days",
+  "wholeMonth": "Whole month",
+  "firstTenDays": "First 10 days",
+  "lastTenDays": "Last 10 days",
+  "firstTenDaysOf": "First 10 days of {month}",
+  "@firstTenDaysOf": {"placeholders": {"month": {"type": "String"}}},
+  "lastTenDaysOf": "Last 10 days of {month}",
+  "@lastTenDaysOf": {"placeholders": {"month": {"type": "String"}}}
 }

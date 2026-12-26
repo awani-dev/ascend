@@ -6,16 +6,16 @@ CompassSample _sample({
   bool isTrueNorth = false,
   double? error,
   Calibration calibration = Calibration.good,
-  double? field,
+  bool isDisturbed = false,
 }) => (
   degrees: degrees,
   isTrueNorth: isTrueNorth,
   errorDegrees: error,
   calibration: calibration,
-  field: field,
+  isDisturbed: isDisturbed,
 );
 
-const MagneticField _earth = (declination: 3, strength: 44);
+const MagneticField _earth = (declination: 3, inclination: 51, strength: 44);
 
 void main() {
   test('magnetic north is corrected to true north', () {
@@ -24,6 +24,7 @@ void main() {
     expect(
       CompassReading.from(_sample(degrees: 1), (
         declination: -14,
+        inclination: 60,
         strength: 50,
       )).heading,
       347,
@@ -55,11 +56,14 @@ void main() {
     );
   });
 
-  test('a magnet nearby makes it unreliable', () {
-    for (final (field, isNear) in [(44.0, false), (90.0, true), (15.0, true)]) {
-      final reading = CompassReading.from(_sample(field: field), _earth);
-      expect(reading.hasMagnetNearby, isNear, reason: '$field');
-      expect(reading.isReliable, !isNear, reason: '$field');
+  test('a magnet is named only while it spoils the direction', () {
+    for (final (error, isNamed) in [(5.0, false), (30.0, true)]) {
+      final reading = CompassReading.from(
+        _sample(error: error, isDisturbed: true),
+        _earth,
+      );
+      expect(reading.hasMagnetNearby, isNamed, reason: '$error');
+      expect(reading.isReliable, !isNamed, reason: '$error');
     }
   });
 

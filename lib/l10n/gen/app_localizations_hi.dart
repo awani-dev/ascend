@@ -3123,4 +3123,32 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'ठीक समय पर';
+
+  @override
+  String get more => 'और';
+
+  @override
+  String get chooseDays => 'दिन चुनें';
+
+  @override
+  String get wholeMonth => 'पूरा महीना';
+
+  @override
+  String get firstTenDays => 'पहले 10 दिन';
+
+  @override
+  String get lastTenDays => 'आख़िरी 10 दिन';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month के पहले 10 दिन';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month के आख़िरी 10 दिन';
+  }
 }

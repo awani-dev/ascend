@@ -38,14 +38,21 @@ void main() {
     await tapText('Alarms');
     await tester.tap(find.byType(FloatingActionButton));
     await settle();
+    await tapText('More');
     await tapText('Yearly');
     // It begins with today, 21 Ramadan.
-    await tapText('Ramadan');
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Ramadan'),
+      ),
+    );
+    await settle();
     await tapText('Muharram');
     for (final day in ['21', '9', '10']) {
       await tapText(day);
     }
-    expect(find.textContaining('Next rings: Wed, Jun 24'), findsOneWidget);
+    expect(find.text('Wed, Jun 24'), findsOneWidget);
     await tapText('30');
     expect(find.textContaining('has no such day'), findsOneWidget);
     await tapText('30');

@@ -55,6 +55,17 @@ class Notifications(private val context: Context) {
         setCustomContentView(views.card(message))
     }
 
+    /** The time left until Fajr, say, runs on while the alarm rings and after a snooze. */
+    private fun NotificationCompat.Builder.setMessage(alarm: NativeAlarm) =
+        when (val moment = alarm.moment) {
+            null -> setMessage(alarm.title, alarm.body)
+            else -> setMessage(
+                title = alarm.label.ifEmpty { moment.text },
+                body = if (alarm.label.isEmpty()) "" else moment.text,
+                countTo = moment.atMs.takeIf { it > System.currentTimeMillis() },
+            )
+        }
+
     /** Every notification starts here, so they look like one family. */
     private fun builder(channel: String) = NotificationCompat.Builder(context, channel)
         .setSmallIcon(views.icon())
@@ -150,7 +161,8 @@ class Notifications(private val context: Context) {
             .build()
     }
 
-    fun alarm(alarm: NativeAlarm, snoozeCount: Int): Notification {
+    /** [isUpdate] when it is up already and only its words change. */
+    fun alarm(alarm: NativeAlarm, snoozeCount: Int, isUpdate: Boolean = false): Notification {
         val channel = channel(
             ALARM_CHANNEL,
             strings?.channelAlarms ?: "Alarms",
@@ -169,7 +181,8 @@ class Notifications(private val context: Context) {
             screen
         }
         val builder = builder(channel)
-            .setMessage(alarm.title, alarm.body)
+            .setMessage(alarm)
+            .setOnlyAlertOnce(isUpdate)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

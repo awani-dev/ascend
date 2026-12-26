@@ -71,6 +71,43 @@ void main() {
     }
   });
 
+  test('an alarm carries the moment it counts down to', () {
+    NativeAlarm alarm(Alarm alarm, DateTime at) => scheduler
+        .toNative(
+          SchedulePlan(
+            reminders: const [],
+            alarms: [(alarm: alarm, at: at)],
+            timeline: const [],
+            hijriChanges: const [],
+            silences: const [],
+          ),
+          const AppSettings(place: algiers),
+          phoneUses24Hours: true,
+        )
+        .alarms
+        .single;
+    // Tuesday.
+    final fajr = local('Africa/Algiers', 2026, 3, 10, 5, 40);
+    const before = Alarm(id: AlarmId('a'), offset: Minutes(40), label: 'Up');
+    for (final (rule, minutes) in [
+      (before, -40),
+      (before.copyWith(direction: AlarmDirection.after), 40),
+      (before.copyWith(dayTimes: {DateTime.tuesday: -10}), -10),
+    ]) {
+      final native = alarm(rule, fajr.add(Duration(minutes: minutes)));
+      expect(native.label, 'Up');
+      expect(native.moment!.atMs, fajr.millisecondsSinceEpoch);
+      expect(native.moment!.text, 'Fajr · 05:40');
+      expect(native.moment!.untilText, 'until Fajr · 05:40');
+    }
+    // A time on the clock leads up to nothing.
+    const clock = Alarm(
+      id: AlarmId('a'),
+      anchor: ClockAnchor(MinuteOfDay(340)),
+    );
+    expect(alarm(clock, fajr).moment, isNull);
+  });
+
   test('a test alarm is an ordinary alarm with the defaults of new ones', () {
     const settings = AppSettings(
       place: algiers,

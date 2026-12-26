@@ -867,5 +867,13 @@
   "showNames": "नाम दिखाएँ",
   "showStars": "तारे दिखाएँ",
   "on": "चालू",
-  "athkarCount": "{count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}}"
+  "athkarCount": "{count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}}",
+  "onTime": "ठीक समय पर",
+  "more": "और",
+  "chooseDays": "दिन चुनें",
+  "wholeMonth": "पूरा महीना",
+  "firstTenDays": "पहले 10 दिन",
+  "lastTenDays": "आख़िरी 10 दिन",
+  "firstTenDaysOf": "{month} के पहले 10 दिन",
+  "lastTenDaysOf": "{month} के आख़िरी 10 दिन"
 }

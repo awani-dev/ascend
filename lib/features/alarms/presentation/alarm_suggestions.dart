@@ -16,6 +16,11 @@ List<Alarm> alarmSuggestions(Alarm draft) => [
     offset: const Minutes(60),
     repeat: const WeeklyRepeat({DateTime.friday}),
   ),
+  draft.copyWith(
+    anchor: const LastThirdAnchor(),
+    offset: const Minutes(0),
+    repeat: const YearlyRepeat(9, YearlyRepeat.lastTenDays, isHijri: true),
+  ),
 ];
 
 /// The first of them, which the setup offers too.

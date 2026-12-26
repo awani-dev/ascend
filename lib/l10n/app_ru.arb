@@ -867,5 +867,13 @@
   "showNames": "Показать названия",
   "showStars": "Показать звёзды",
   "on": "Вкл.",
-  "athkarCount": "{count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}}"
+  "athkarCount": "{count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}}",
+  "onTime": "В это время",
+  "more": "Ещё",
+  "chooseDays": "Выбрать дни",
+  "wholeMonth": "Весь месяц",
+  "firstTenDays": "Первые 10 дней",
+  "lastTenDays": "Последние 10 дней",
+  "firstTenDaysOf": "Первые 10 дней месяца {month}",
+  "lastTenDaysOf": "Последние 10 дней месяца {month}"
 }

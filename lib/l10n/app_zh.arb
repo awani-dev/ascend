@@ -867,5 +867,13 @@
   "showNames": "显示名称",
   "showStars": "显示星形",
   "on": "开启",
-  "athkarCount": "{count, plural, other{{count} 条记主词}}"
+  "athkarCount": "{count, plural, other{{count} 条记主词}}",
+  "onTime": "准时",
+  "more": "更多",
+  "chooseDays": "选择日期",
+  "wholeMonth": "整月",
+  "firstTenDays": "前10天",
+  "lastTenDays": "最后10天",
+  "firstTenDaysOf": "{month}前10天",
+  "lastTenDaysOf": "{month}最后10天"
 }

@@ -874,5 +874,13 @@
   "showNames": "عرض الأسماء",
   "showStars": "عرض النجوم",
   "on": "مفعّل",
-  "athkarCount": "{count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}}"
+  "athkarCount": "{count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}}",
+  "onTime": "عند الوقت",
+  "more": "المزيد",
+  "chooseDays": "اختر الأيام",
+  "wholeMonth": "الشهر كله",
+  "firstTenDays": "العشر الأوائل",
+  "lastTenDays": "العشر الأواخر",
+  "firstTenDaysOf": "{month}: العشر الأوائل",
+  "lastTenDaysOf": "{month}: العشر الأواخر"
 }

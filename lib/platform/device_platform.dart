@@ -3,6 +3,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/prayer_times/domain/north_finder.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/platform/native_vibration.dart';
@@ -77,7 +78,10 @@ abstract interface class DevicePlatform {
   Future<AppIcon?> appIcon();
   Future<void> setAppIcon(AppIcon icon);
   Future<void> showStatusBar({required bool visible});
-  Stream<CompassSample> headings();
+
+  /// Where the phone points. [earth] is asked for the Earth's field at this
+  /// place, which tells a good reading from one beside a magnet.
+  Stream<CompassSample> headings({required MagneticField? Function() earth});
 
   /// The receiver is on while something listens. Asks for no permission.
   Stream<SatelliteReading> satellites();
@@ -214,20 +218,50 @@ final class NativeDevicePlatform implements DevicePlatform {
         );
 
   @override
-  Stream<CompassSample> headings() => _host.headings().map(
-    (heading) => (
-      degrees: heading.degrees,
-      isTrueNorth: heading.isTrueNorth,
-      errorDegrees: heading.errorDegrees,
-      calibration: switch (heading.calibration) {
-        native.NativeCalibration.unknown => Calibration.unknown,
-        native.NativeCalibration.poor => Calibration.poor,
-        native.NativeCalibration.fair => Calibration.fair,
-        native.NativeCalibration.good => Calibration.good,
-      },
-      field: heading.fieldMicrotesla,
-    ),
-  );
+  Stream<CompassSample> headings({required MagneticField? Function() earth}) {
+    final finder = NorthFinder();
+    return _host.headings().expand(
+      (heading) => [?_sample(heading, finder, earth())],
+    );
+  }
+
+  static CompassSample? _sample(
+    native.NativeHeading heading,
+    NorthFinder finder,
+    MagneticField? earth,
+  ) {
+    final calibration = switch (heading.calibration) {
+      native.NativeCalibration.unknown => Calibration.unknown,
+      native.NativeCalibration.poor => Calibration.poor,
+      native.NativeCalibration.fair => Calibration.fair,
+      native.NativeCalibration.good => Calibration.good,
+    };
+    if (heading.motion case final motion?) {
+      return finder.add(
+        (
+          seconds: motion.seconds,
+          rotation: motion.rotation,
+          knowsNorth: motion.knowsNorth,
+          screenDegrees: motion.screenDegrees,
+          field: motion.field,
+          bias: motion.bias,
+        ),
+        calibration,
+        earth,
+        phoneError: heading.errorDegrees,
+      );
+    }
+    return switch (heading.degrees) {
+      final degrees? => (
+        degrees: degrees,
+        isTrueNorth: heading.isTrueNorth,
+        errorDegrees: heading.errorDegrees,
+        calibration: calibration,
+        isDisturbed: false,
+      ),
+      null => null,
+    };
+  }
 
   @override
   Stream<SatelliteReading> satellites() => _host.satellites().map(
@@ -256,7 +290,11 @@ final class NativeDevicePlatform implements DevicePlatform {
     final field = await _host.magneticField(at.latitude, at.longitude);
     return field == null
         ? null
-        : (declination: field.declination, strength: field.strengthMicrotesla);
+        : (
+            declination: field.declination,
+            inclination: field.inclination,
+            strength: field.strengthMicrotesla,
+          );
   }
 
   @override

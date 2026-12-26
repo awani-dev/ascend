@@ -363,6 +363,7 @@ class AscendNativePlugin :
         )
         return NativeMagneticField(
             declination = field.declination.toDouble(),
+            inclination = field.inclination.toDouble(),
             strengthMicrotesla = field.fieldStrength / 1000.0,
         )
     }

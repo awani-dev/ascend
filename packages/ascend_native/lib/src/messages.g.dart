@@ -459,6 +459,8 @@ class NativeAlarm {
     required this.atMs,
     required this.title,
     required this.body,
+    required this.label,
+    this.moment,
     required this.soundId,
     this.customSoundPath,
     required this.vibrate,
@@ -473,9 +475,18 @@ class NativeAlarm {
 
   int atMs;
 
+  /// What the alarm is, for a list of alarms.
   String title;
 
   String body;
+
+  /// What the user calls it. Empty without a name.
+  String label;
+
+  /// What the alarm is measured from. While it rings, this stands in place of
+  /// "30 minutes before Fajr", which is no longer true once it was snoozed.
+  /// Null for a time on the clock.
+  NativeMoment? moment;
 
   String soundId;
 
@@ -500,6 +511,8 @@ class NativeAlarm {
       atMs,
       title,
       body,
+      label,
+      moment,
       soundId,
       customSoundPath,
       vibrate,
@@ -522,14 +535,16 @@ class NativeAlarm {
       atMs: result[1]! as int,
       title: result[2]! as String,
       body: result[3]! as String,
-      soundId: result[4]! as String,
-      customSoundPath: result[5] as String?,
-      vibrate: result[6]! as bool,
-      rampSeconds: result[7]! as int,
-      volume: result[8]! as int,
-      snoozeMinutes: result[9]! as int,
-      maxSnoozes: result[10]! as int,
-      challenge: result[11]! as NativeChallenge,
+      label: result[4]! as String,
+      moment: result[5] as NativeMoment?,
+      soundId: result[6]! as String,
+      customSoundPath: result[7] as String?,
+      vibrate: result[8]! as bool,
+      rampSeconds: result[9]! as int,
+      volume: result[10]! as int,
+      snoozeMinutes: result[11]! as int,
+      maxSnoozes: result[12]! as int,
+      challenge: result[13]! as NativeChallenge,
     );
   }
 
@@ -546,6 +561,8 @@ class NativeAlarm {
         _deepEquals(atMs, other.atMs) &&
         _deepEquals(title, other.title) &&
         _deepEquals(body, other.body) &&
+        _deepEquals(label, other.label) &&
+        _deepEquals(moment, other.moment) &&
         _deepEquals(soundId, other.soundId) &&
         _deepEquals(customSoundPath, other.customSoundPath) &&
         _deepEquals(vibrate, other.vibrate) &&
@@ -562,7 +579,63 @@ class NativeAlarm {
 
   @override
   String toString() {
-    return 'NativeAlarm(id: $id, atMs: $atMs, title: $title, body: $body, soundId: $soundId, customSoundPath: $customSoundPath, vibrate: $vibrate, rampSeconds: $rampSeconds, volume: $volume, snoozeMinutes: $snoozeMinutes, maxSnoozes: $maxSnoozes, challenge: $challenge)';
+    return 'NativeAlarm(id: $id, atMs: $atMs, title: $title, body: $body, label: $label, moment: $moment, soundId: $soundId, customSoundPath: $customSoundPath, vibrate: $vibrate, rampSeconds: $rampSeconds, volume: $volume, snoozeMinutes: $snoozeMinutes, maxSnoozes: $maxSnoozes, challenge: $challenge)';
+  }
+}
+
+class NativeMoment {
+  NativeMoment({
+    required this.atMs,
+    required this.text,
+    required this.untilText,
+  });
+
+  int atMs;
+
+  /// Such as "Fajr · 5:40".
+  String text;
+
+  /// Such as "until Fajr · 5:40", under the time left.
+  String untilText;
+
+  List<Object?> _toList() {
+    return <Object?>[atMs, text, untilText];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static NativeMoment decode(Object result) {
+    result as List<Object?>;
+    return NativeMoment(
+      atMs: result[0]! as int,
+      text: result[1]! as String,
+      untilText: result[2]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! NativeMoment || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(atMs, other.atMs) &&
+        _deepEquals(text, other.text) &&
+        _deepEquals(untilText, other.untilText);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'NativeMoment(atMs: $atMs, text: $text, untilText: $untilText)';
   }
 }
 
@@ -1464,15 +1537,16 @@ class NativePending {
 
 class NativeHeading {
   NativeHeading({
-    required this.degrees,
+    this.degrees,
     required this.isTrueNorth,
     required this.calibration,
     this.errorDegrees,
-    this.fieldMicrotesla,
+    this.motion,
   });
 
-  /// Clockwise from true or magnetic north.
-  double degrees;
+  /// Clockwise from true or magnetic north. Null where Dart works it out from
+  /// [motion].
+  double? degrees;
 
   bool isTrueNorth;
 
@@ -1480,17 +1554,11 @@ class NativeHeading {
 
   double? errorDegrees;
 
-  /// Strength of the field around the phone.
-  double? fieldMicrotesla;
+  /// Android only: iOS does this work itself.
+  NativeMotion? motion;
 
   List<Object?> _toList() {
-    return <Object?>[
-      degrees,
-      isTrueNorth,
-      calibration,
-      errorDegrees,
-      fieldMicrotesla,
-    ];
+    return <Object?>[degrees, isTrueNorth, calibration, errorDegrees, motion];
   }
 
   Object encode() {
@@ -1500,11 +1568,11 @@ class NativeHeading {
   static NativeHeading decode(Object result) {
     result as List<Object?>;
     return NativeHeading(
-      degrees: result[0]! as double,
+      degrees: result[0] as double?,
       isTrueNorth: result[1]! as bool,
       calibration: result[2]! as NativeCalibration,
       errorDegrees: result[3] as double?,
-      fieldMicrotesla: result[4] as double?,
+      motion: result[4] as NativeMotion?,
     );
   }
 
@@ -1521,7 +1589,7 @@ class NativeHeading {
         _deepEquals(isTrueNorth, other.isTrueNorth) &&
         _deepEquals(calibration, other.calibration) &&
         _deepEquals(errorDegrees, other.errorDegrees) &&
-        _deepEquals(fieldMicrotesla, other.fieldMicrotesla);
+        _deepEquals(motion, other.motion);
   }
 
   @override
@@ -1530,7 +1598,86 @@ class NativeHeading {
 
   @override
   String toString() {
-    return 'NativeHeading(degrees: $degrees, isTrueNorth: $isTrueNorth, calibration: $calibration, errorDegrees: $errorDegrees, fieldMicrotesla: $fieldMicrotesla)';
+    return 'NativeHeading(degrees: $degrees, isTrueNorth: $isTrueNorth, calibration: $calibration, errorDegrees: $errorDegrees, motion: $motion)';
+  }
+}
+
+/// How the phone lies and the magnetic field around it, as measured.
+class NativeMotion {
+  NativeMotion({
+    required this.seconds,
+    required this.rotation,
+    required this.knowsNorth,
+    required this.screenDegrees,
+    this.field,
+    this.bias,
+  });
+
+  /// When, on a clock of its own.
+  double seconds;
+
+  /// The quaternion x, y, z, w that turns the axes of the phone into those of
+  /// a room whose z axis points up.
+  List<double> rotation;
+
+  /// Whether the y axis of the room is magnetic north. Otherwise it is where
+  /// the gyroscope happened to start, and drifts slowly.
+  bool knowsNorth;
+
+  /// How far the picture is turned on the screen: 0, 90, 180 or 270.
+  int screenDegrees;
+
+  /// The field along the axes of the phone in microtesla, with the magnetism
+  /// of the phone itself in it. Null if there is no news since the last time.
+  List<double>? field;
+
+  /// What the system takes for the magnetism of the phone itself.
+  List<double>? bias;
+
+  List<Object?> _toList() {
+    return <Object?>[seconds, rotation, knowsNorth, screenDegrees, field, bias];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static NativeMotion decode(Object result) {
+    result as List<Object?>;
+    return NativeMotion(
+      seconds: result[0]! as double,
+      rotation: (result[1]! as List<Object?>).cast<double>(),
+      knowsNorth: result[2]! as bool,
+      screenDegrees: result[3]! as int,
+      field: (result[4] as List<Object?>?)?.cast<double>(),
+      bias: (result[5] as List<Object?>?)?.cast<double>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! NativeMotion || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(seconds, other.seconds) &&
+        _deepEquals(rotation, other.rotation) &&
+        _deepEquals(knowsNorth, other.knowsNorth) &&
+        _deepEquals(screenDegrees, other.screenDegrees) &&
+        _deepEquals(field, other.field) &&
+        _deepEquals(bias, other.bias);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'NativeMotion(seconds: $seconds, rotation: $rotation, knowsNorth: $knowsNorth, screenDegrees: $screenDegrees, field: $field, bias: $bias)';
   }
 }
 
@@ -1622,16 +1769,20 @@ class NativeSatellites {
 class NativeMagneticField {
   NativeMagneticField({
     required this.declination,
+    required this.inclination,
     required this.strengthMicrotesla,
   });
 
   /// Degrees from true north to magnetic north, positive to the east.
   double declination;
 
+  /// Degrees below the horizon, negative above it.
+  double inclination;
+
   double strengthMicrotesla;
 
   List<Object?> _toList() {
-    return <Object?>[declination, strengthMicrotesla];
+    return <Object?>[declination, inclination, strengthMicrotesla];
   }
 
   Object encode() {
@@ -1642,7 +1793,8 @@ class NativeMagneticField {
     result as List<Object?>;
     return NativeMagneticField(
       declination: result[0]! as double,
-      strengthMicrotesla: result[1]! as double,
+      inclination: result[1]! as double,
+      strengthMicrotesla: result[2]! as double,
     );
   }
 
@@ -1656,6 +1808,7 @@ class NativeMagneticField {
       return true;
     }
     return _deepEquals(declination, other.declination) &&
+        _deepEquals(inclination, other.inclination) &&
         _deepEquals(strengthMicrotesla, other.strengthMicrotesla);
   }
 
@@ -1665,7 +1818,7 @@ class NativeMagneticField {
 
   @override
   String toString() {
-    return 'NativeMagneticField(declination: $declination, strengthMicrotesla: $strengthMicrotesla)';
+    return 'NativeMagneticField(declination: $declination, inclination: $inclination, strengthMicrotesla: $strengthMicrotesla)';
   }
 }
 
@@ -1715,44 +1868,50 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is NativeAlarm) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is NativeTimelineEntry) {
+    } else if (value is NativeMoment) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is NativeHijriLabel) {
+    } else if (value is NativeTimelineEntry) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStrings) {
+    } else if (value is NativeHijriLabel) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is NativePalette) {
+    } else if (value is NativeStrings) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStyle) {
+    } else if (value is NativePalette) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is NativeFast) {
+    } else if (value is NativeStyle) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is NativeSilence) {
+    } else if (value is NativeFast) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is NativePlan) {
+    } else if (value is NativeSilence) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStatus) {
+    } else if (value is NativePlan) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is NativePending) {
+    } else if (value is NativeStatus) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is NativeHeading) {
+    } else if (value is NativePending) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    } else if (value is NativeSatellites) {
+    } else if (value is NativeHeading) {
       buffer.putUint8(153);
       writeValue(buffer, value.encode());
-    } else if (value is NativeMagneticField) {
+    } else if (value is NativeMotion) {
       buffer.putUint8(154);
+      writeValue(buffer, value.encode());
+    } else if (value is NativeSatellites) {
+      buffer.putUint8(155);
+      writeValue(buffer, value.encode());
+    } else if (value is NativeMagneticField) {
+      buffer.putUint8(156);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1800,30 +1959,34 @@ class _PigeonCodec extends StandardMessageCodec {
       case 141:
         return NativeAlarm.decode(readValue(buffer)!);
       case 142:
-        return NativeTimelineEntry.decode(readValue(buffer)!);
+        return NativeMoment.decode(readValue(buffer)!);
       case 143:
-        return NativeHijriLabel.decode(readValue(buffer)!);
+        return NativeTimelineEntry.decode(readValue(buffer)!);
       case 144:
-        return NativeStrings.decode(readValue(buffer)!);
+        return NativeHijriLabel.decode(readValue(buffer)!);
       case 145:
-        return NativePalette.decode(readValue(buffer)!);
+        return NativeStrings.decode(readValue(buffer)!);
       case 146:
-        return NativeStyle.decode(readValue(buffer)!);
+        return NativePalette.decode(readValue(buffer)!);
       case 147:
-        return NativeFast.decode(readValue(buffer)!);
+        return NativeStyle.decode(readValue(buffer)!);
       case 148:
-        return NativeSilence.decode(readValue(buffer)!);
+        return NativeFast.decode(readValue(buffer)!);
       case 149:
-        return NativePlan.decode(readValue(buffer)!);
+        return NativeSilence.decode(readValue(buffer)!);
       case 150:
-        return NativeStatus.decode(readValue(buffer)!);
+        return NativePlan.decode(readValue(buffer)!);
       case 151:
-        return NativePending.decode(readValue(buffer)!);
+        return NativeStatus.decode(readValue(buffer)!);
       case 152:
-        return NativeHeading.decode(readValue(buffer)!);
+        return NativePending.decode(readValue(buffer)!);
       case 153:
-        return NativeSatellites.decode(readValue(buffer)!);
+        return NativeHeading.decode(readValue(buffer)!);
       case 154:
+        return NativeMotion.decode(readValue(buffer)!);
+      case 155:
+        return NativeSatellites.decode(readValue(buffer)!);
+      case 156:
         return NativeMagneticField.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

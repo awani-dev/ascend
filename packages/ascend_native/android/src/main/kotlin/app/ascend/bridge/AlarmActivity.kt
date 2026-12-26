@@ -13,12 +13,14 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.Chronometer
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -38,8 +40,11 @@ class AlarmActivity : Activity(), SensorEventListener {
     private var lastShakeAt = 0L
     private val strings by lazy { PlanStore(this).load()?.strings }
 
-    private val ended = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = finishAndRemoveTask()
+    private val ringing = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = when (intent.action) {
+            RingService.ACTION_REPLACED -> show(intent)
+            else -> finishAndRemoveTask()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,8 +52,8 @@ class AlarmActivity : Activity(), SensorEventListener {
         showOverLockScreen()
         ContextCompat.registerReceiver(
             this,
-            ended,
-            IntentFilter(RingService.ACTION_ENDED),
+            ringing,
+            IntentFilter(RingService.ACTION_ENDED).apply { addAction(RingService.ACTION_REPLACED) },
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         bind(intent)
@@ -56,6 +61,10 @@ class AlarmActivity : Activity(), SensorEventListener {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        show(intent)
+    }
+
+    private fun show(intent: Intent) {
         setIntent(intent)
         bind(intent)
     }
@@ -97,8 +106,7 @@ class AlarmActivity : Activity(), SensorEventListener {
                 gravity = Gravity.CENTER
             },
         )
-        column.addView(label(alarm.title, 26f, Color.WHITE))
-        column.addView(label(alarm.body, 17f, SECONDARY))
+        addSubject(column)
         column.addView(View(this), LinearLayout.LayoutParams(0, dp(40)))
         if (snoozeCount < alarm.maxSnoozes) {
             column.addView(
@@ -121,6 +129,46 @@ class AlarmActivity : Activity(), SensorEventListener {
             setBackgroundColor(Color.BLACK)
             addView(column)
         }
+    }
+
+    /**
+     * What the alarm is for. The time left until Fajr, say, runs on, so it is
+     * right however often the alarm was snoozed.
+     */
+    private fun addSubject(column: LinearLayout) {
+        val moment = alarm.moment
+        if (moment == null) {
+            column.addView(label(alarm.title, 26f, Color.WHITE))
+            column.addView(label(alarm.body, 17f, SECONDARY))
+            return
+        }
+        if (alarm.label.isNotEmpty()) column.addView(label(alarm.label, 26f, Color.WHITE))
+        val left = moment.atMs - System.currentTimeMillis()
+        if (left <= 0) {
+            column.addView(label(moment.text, 20f, SECONDARY))
+            return
+        }
+        val name = label(moment.untilText, 20f, SECONDARY)
+        column.addView(
+            Chronometer(this).apply {
+                isCountDown = true
+                base = SystemClock.elapsedRealtime() + left
+                // Large already, like the clock, but it may grow a little.
+                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 44 * fontScale.coerceIn(1f, 1.4f))
+                maxLines = 1
+                setTextColor(ACCENT)
+                gravity = Gravity.CENTER
+                setPadding(0, dp(16), 0, 0)
+                setOnChronometerTickListener {
+                    if (it.base > SystemClock.elapsedRealtime()) return@setOnChronometerTickListener
+                    it.stop()
+                    it.visibility = View.GONE
+                    name.text = moment.text
+                }
+                start()
+            },
+        )
+        column.addView(name)
     }
 
     private fun addShake(column: LinearLayout) {
@@ -213,7 +261,7 @@ class AlarmActivity : Activity(), SensorEventListener {
     }
 
     override fun onDestroy() {
-        unregisterReceiver(ended)
+        unregisterReceiver(ringing)
         super.onDestroy()
     }
 

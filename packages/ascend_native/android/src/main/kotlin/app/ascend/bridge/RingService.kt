@@ -96,6 +96,15 @@ class RingService : Service() {
     }
 
     private fun ringAlarm(alarm: NativeAlarm, count: Int) {
+        // The system does not open a screen that is open already.
+        if (ringing != null) {
+            sendBroadcast(
+                AlarmActivity.intent(this, alarm, count)
+                    .setComponent(null)
+                    .setPackage(packageName)
+                    .setAction(ACTION_REPLACED),
+            )
+        }
         silence()
         foreground(Notifications(this).alarm(alarm, count))
         ringing = Snooze(alarm, alarm.atMs, count)
@@ -111,6 +120,14 @@ class RingService : Service() {
         ramp(alarm.rampSeconds * 1000, alarm.volume / 100f)
         if (alarm.vibrate) vibrate()
         handler.postDelayed(::onUnanswered, RING_LIMIT_MS)
+        // Once Fajr is there, nothing is left to count down.
+        val left = alarm.moment?.let { it.atMs - System.currentTimeMillis() } ?: return
+        if (left in 1..RING_LIMIT_MS) {
+            handler.postDelayed(
+                { foreground(Notifications(this).alarm(alarm, count, isUpdate = true)) },
+                left,
+            )
+        }
     }
 
     private fun playAdhan(reminder: NativeReminder) {
@@ -263,6 +280,9 @@ class RingService : Service() {
 
         /** Broadcast inside the app when ringing ends for any reason. */
         const val ACTION_ENDED = "app.ascend.RING_ENDED"
+
+        /** Another alarm began while one was ringing. */
+        const val ACTION_REPLACED = "app.ascend.RING_REPLACED"
         const val EXTRA_ITEM = "item"
         const val EXTRA_COUNT = "count"
         const val RING_LIMIT_MS = 10 * 60 * 1000L

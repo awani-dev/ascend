@@ -232,6 +232,14 @@ On the sky: the city, which can be changed there, and at the other end the compa
 
 A button never says the same as another one beside it.
 
+### Calendar
+A fasted day is filled with the primary container. Today keeps its own colour, with a ring of that container around it when it is fasted. Holidays and the White Days are small marks below the number. Below the grid is a legend with only the marks that occur in the month on show. A colour never speaks alone: screen readers hear "Fasting" with the date, and the details of the day say it too.
+
+### Alarm editor
+On top, and always in view unless the text is very large, is what comes out of it: the time in large digits, the date and how long until then. Below are three cards: when, on which days, and name and sound. What most alarms leave as it is lies folded under "More", which says in one line what is set there.
+
+The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
+
 ### Badges
 - **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.
 - **StarBadge:** a 44px star with a number. Primary when finished.

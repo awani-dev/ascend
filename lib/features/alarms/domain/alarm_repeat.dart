@@ -136,6 +136,11 @@ final class MonthlyRepeat extends AlarmRepeat {
 final class YearlyRepeat extends AlarmRepeat {
   const new(this.month, this.days, {required this.isHijri});
 
+  static const firstTenDays = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+  /// From the 21st on. A month of 29 days ends a day earlier.
+  static const lastTenDays = {21, 22, 23, 24, 25, 26, 27, 28, 29, 30};
+
   final int month;
   final Set<int> days;
   final bool isHijri;

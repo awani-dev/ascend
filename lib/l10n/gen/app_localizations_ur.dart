@@ -3122,4 +3122,32 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'عین وقت پر';
+
+  @override
+  String get more => 'مزید';
+
+  @override
+  String get chooseDays => 'دن منتخب کریں';
+
+  @override
+  String get wholeMonth => 'پورا مہینہ';
+
+  @override
+  String get firstTenDays => 'پہلے 10 دن';
+
+  @override
+  String get lastTenDays => 'آخری 10 دن';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month کے پہلے 10 دن';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month کے آخری 10 دن';
+  }
 }

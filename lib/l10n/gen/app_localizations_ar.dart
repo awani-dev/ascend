@@ -3194,4 +3194,32 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'عند الوقت';
+
+  @override
+  String get more => 'المزيد';
+
+  @override
+  String get chooseDays => 'اختر الأيام';
+
+  @override
+  String get wholeMonth => 'الشهر كله';
+
+  @override
+  String get firstTenDays => 'العشر الأوائل';
+
+  @override
+  String get lastTenDays => 'العشر الأواخر';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month: العشر الأوائل';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month: العشر الأواخر';
+  }
 }

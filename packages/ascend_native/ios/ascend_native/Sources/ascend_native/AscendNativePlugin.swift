@@ -312,8 +312,7 @@ private final class HeadingSource: NSObject, CLLocationManagerDelegate {
                 degrees: isTrue ? newHeading.trueHeading : newHeading.magneticHeading,
                 isTrueNorth: isTrue,
                 calibration: isValid ? .unknown : .poor,
-                errorDegrees: isValid ? newHeading.headingAccuracy : nil,
-                fieldMicrotesla: nil))
+                errorDegrees: isValid ? newHeading.headingAccuracy : nil))
     }
 
     func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool {

@@ -40,6 +40,15 @@ final plannedFastProvider = Provider.autoDispose.family<bool, CivilDate>(
       .includes(date, ref.watch(hijriOfDayProvider(date))),
 );
 
+/// Whether a day counts as fasted: the plan, and for today the answer.
+final fastedDayProvider = Provider.autoDispose.family<bool, CivilDate>(
+  (ref, date) => FastingDays(
+    plan: ref.watch(settingsProvider.select((s) => s.fasting.plan)),
+    hijriOf: (date) => ref.watch(hijriOfDayProvider(date)),
+    answer: ref.watch(fastingProvider).value,
+  ).isFasted(date),
+);
+
 /// The first fast of the plan from today on.
 final nextFastProvider = Provider.autoDispose<CivilDate?>(
   (ref) => ref

@@ -3113,4 +3113,32 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'Tam vaktinde';
+
+  @override
+  String get more => 'Daha fazla';
+
+  @override
+  String get chooseDays => 'Gün seç';
+
+  @override
+  String get wholeMonth => 'Bütün ay';
+
+  @override
+  String get firstTenDays => 'İlk 10 gün';
+
+  @override
+  String get lastTenDays => 'Son 10 gün';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month ayının ilk 10 günü';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month ayının son 10 günü';
+  }
 }

@@ -189,6 +189,61 @@ void main() {
     await tester.stop();
   });
 
+  testWidgets('the calendar marks the days that are fasted', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final a = app(
+      plan: FastingPlan(
+        days: const {FastDay.arafah},
+        weekdays: const {DateTime.thursday},
+        changes: {CivilDate(2026, 5, 21): false},
+      ),
+    );
+    await tester.start(a);
+    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/calendar');
+    await tester.settle();
+    // Thursdays are, except the one left out. So is the day of Arafah.
+    for (final (date, isFasted) in [
+      ('Thursday, May 14, 2026', true),
+      ('Thursday, May 21, 2026', false),
+      ('Friday, May 15, 2026', false),
+      ('Tuesday, May 26, 2026', true),
+      ('Wednesday, May 27, 2026', false),
+    ]) {
+      expect(
+        find.bySemanticsLabel(RegExp('^$date.*, Fasting')),
+        isFasted ? findsOneWidget : findsNothing,
+        reason: date,
+      );
+    }
+    // The marks of the month are explained below it.
+    expect(find.text('Fasting'), findsOneWidget);
+    expect(find.text('White Days'), findsOneWidget);
+    await tester.stop();
+    semantics.dispose();
+  });
+
+  testWidgets('an answer changes the mark of today', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final a = app(plan: const FastingPlan(weekdays: {DateTime.thursday}));
+    await tester.start(a);
+    await tester.tap(find.textContaining('Iftar in'));
+    await tester.settle();
+    await tester.tap(find.text('No'));
+    await tester.settle();
+    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/calendar');
+    await tester.settle();
+    expect(
+      find.bySemanticsLabel(RegExp('^Thursday, May 7, 2026.*, Fasting')),
+      findsNothing,
+    );
+    expect(
+      find.bySemanticsLabel(RegExp('^Thursday, May 14, 2026.*, Fasting')),
+      findsOneWidget,
+    );
+    await tester.stop();
+    semantics.dispose();
+  });
+
   testWidgets('on Eid home says so and asks nothing', (tester) async {
     // 10 Dhu al-Hijjah 1447.
     final a = TestApp(now: local(_zone, 2026, 5, 27, 13));

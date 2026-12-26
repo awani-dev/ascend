@@ -2977,4 +2977,32 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => '准时';
+
+  @override
+  String get more => '更多';
+
+  @override
+  String get chooseDays => '选择日期';
+
+  @override
+  String get wholeMonth => '整月';
+
+  @override
+  String get firstTenDays => '前10天';
+
+  @override
+  String get lastTenDays => '最后10天';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month前10天';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month最后10天';
+  }
 }

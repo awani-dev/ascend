@@ -3099,4 +3099,32 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'ঠিক সময়ে';
+
+  @override
+  String get more => 'আরও';
+
+  @override
+  String get chooseDays => 'দিন বাছুন';
+
+  @override
+  String get wholeMonth => 'পুরো মাস';
+
+  @override
+  String get firstTenDays => 'প্রথম 10 দিন';
+
+  @override
+  String get lastTenDays => 'শেষ 10 দিন';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '$month মাসের প্রথম 10 দিন';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '$month মাসের শেষ 10 দিন';
+  }
 }

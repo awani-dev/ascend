@@ -106,6 +106,31 @@ void main() {
     expect(dates(const YearlyRepeat(3, {}, isHijri: false)), isEmpty);
   });
 
+  test('the last ten days of Ramadan ring before each of their Fajrs', () {
+    // Asked long before, and the year after.
+    for (final from in [noon, local(_zone, 2027, 1, 1, 12)]) {
+      final found = compute.upcoming(
+        alarm: alarm(
+          const YearlyRepeat(9, YearlyRepeat.lastTenDays, isHijri: true),
+          anchor: const LastThirdAnchor(),
+        ),
+        schedule: fixed,
+        now: from,
+        horizonDays: 390,
+        limit: 40,
+      );
+      final days = [for (final at in found) hijriOf(fixed.dateAt(at))!];
+      expect({for (final day in days) day.month}, {9});
+      expect(days.last.day, 30);
+      for (final at in found) {
+        expect(
+          at.isBefore(fixed.day(fixed.dateAt(at)).valueOrNull![Prayer.fajr]),
+          isTrue,
+        );
+      }
+    }
+  });
+
   test('a day that some years do not have waits for one that does', () {
     const leap = YearlyRepeat(2, {29}, isHijri: false);
     expect(leap.canSkip, isTrue);

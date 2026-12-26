@@ -209,6 +209,7 @@ On both platforms:
 - [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
 - [ ] Compare the moon page with the sky.
 - [ ] Turn slowly on the Qibla page. The ground, the path and the Kaaba follow without trailing or stuttering, and the phone buzzes once when the Kaaba is under the mark. The view is there as the page opens, and the direction and accuracy fade in together.
+- [ ] On the Qibla page, away from metal, turn once around with the phone. The direction agrees with a map or a landmark, and the degrees of accuracy get smaller. Hold a magnet or a speaker close: the direction stays for a while, then the page warns instead of pointing wrong. It recovers soon after the magnet is gone.
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
 - [ ] On home, tap **See the whole day**. Each time has its bell, the arrows show other days, and after Isha it shows tomorrow. Back leads home.
@@ -225,6 +226,10 @@ On both platforms:
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
 - [ ] Make a yearly alarm for a Hijri date. It says when it rings next, and the date matches the calendar page.
+- [ ] Make an alarm for the last 10 days of Ramadan. The list names it so, and the date of its next ring matches the calendar page.
+- [ ] Make a fasting plan and open the calendar. The days of the plan are filled, the legend names the colour, and Eid is never filled.
+- [ ] Let an alarm before Fajr ring and snooze it. When it rings again, the time until Fajr is shorter by as much, and it runs down each second.
+- [ ] Android: let two alarms ring one minute apart without touching the first. The page changes to the second.
 - [ ] Back up with a sound of your own and another app icon, install Ascend on a second phone and restore. The sound plays, the icon changes once the app is out of sight, and the alarms are registered.
 - [ ] Android: a reminder in advance counts down, and disappears at the prayer time.
 - [ ] Android: check the icon in the launcher, also with themed icons on, and in the status bar.

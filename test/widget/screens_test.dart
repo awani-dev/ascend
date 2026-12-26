@@ -703,7 +703,8 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.settle();
       // The default is 30 minutes before a 05:00 Fajr.
-      expect(find.textContaining('Mar 11, 04:30'), findsWidgets);
+      expect(find.text('04:30'), findsOneWidget);
+      expect(find.text('Wed, Mar 11'), findsOneWidget);
       await tester.ensureVisible(find.text('Save'));
       await tester.tap(find.text('Save'));
       await tester.settle();
@@ -972,8 +973,16 @@ void main() {
           of: find.byType(BottomSheet),
           matching: find.byType(ChoiceChip),
         );
-        for (final index in [0, 3, 10, 11, 12, 13, 14, 11]) {
+        for (final index in [0, 3, 9, 11, 12]) {
           await tapIn(chips.at(index), 'alarm option $index');
+        }
+        await tapIn(find.byType(ActionChip), 'more days');
+        final days = find.descendant(
+          of: find.byType(AlarmRepeatEditor),
+          matching: find.byType(ChoiceChip),
+        );
+        for (final index in [4, 5, 6, 7, 3, 1]) {
+          await tapIn(days.at(index), 'days $index');
         }
         await tapIn(
           find.descendant(
@@ -1052,14 +1061,15 @@ void main() {
     }
 
     await tapText('Clock time');
-    expect(find.textContaining('Mar 11, 06:00'), findsOneWidget);
+    expect(find.text('Wed, Mar 11'), findsOneWidget);
+    expect(find.text('06:00'), findsNWidgets(2));
+    await tapText('Weekly');
     await tester.tap(find.byTooltip('Increase How often'));
     await tester.settle();
     expect(find.text('Every 2 weeks'), findsOneWidget);
-    // With no day chosen it could never ring, so it cannot be saved.
-    for (final day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) {
-      await tapText(day);
-    }
+    // It begins with the day of today. With no day chosen it could never ring,
+    // so it cannot be saved.
+    await tapText('Tue');
     expect(
       tester
           .widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'))

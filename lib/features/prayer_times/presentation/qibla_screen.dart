@@ -16,7 +16,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _samplesProvider = StreamProvider.autoDispose<CompassSample>(
-  (ref) => ref.watch(servicesProvider).device.headings(),
+  (ref) => ref
+      .watch(servicesProvider)
+      .device
+      .headings(earth: () => ref.read(_earthFieldProvider).value),
 );
 
 /// Kept once known: it depends only on where the user is.
@@ -57,8 +60,8 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     with SingleTickerProviderStateMixin {
   /// Close enough to count as facing the Qibla, and far enough to stop. The
   /// gap keeps a trembling hand from switching between the two.
-  static const _enter = 4;
-  static const _leave = 7;
+  static const _enter = 3;
+  static const _leave = 5;
 
   late final _heading = SmoothHeading(this);
   bool _aligned = false;

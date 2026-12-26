@@ -127,7 +127,7 @@ void main() {
                   isTrueNorth: true,
                   errorDegrees: null,
                   calibration: calibration,
-                  field: null,
+                  isDisturbed: false,
                 );
         await tester.pumpWidget(app.wrap(const AscendApp()));
         await tester.pump(const Duration(milliseconds: 300));

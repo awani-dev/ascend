@@ -296,7 +296,7 @@ final class FakeDevice implements DevicePlatform {
   Future<void> showStatusBar({required bool visible}) async =>
       statusBarVisible = visible;
   @override
-  Stream<CompassSample> headings() {
+  Stream<CompassSample> headings({required MagneticField? Function() earth}) {
     compassStarts++;
     return switch (compass) {
       final sample? => Stream.value(sample),
@@ -324,7 +324,7 @@ final class FakeDevice implements DevicePlatform {
   CompassSample? compass;
   @override
   Future<MagneticField?> magneticField(GeoPoint at) async =>
-      (declination: 2.0, strength: 44.0);
+      (declination: 2.0, inclination: 51.0, strength: 44.0);
   @override
   Future<bool> addWidget(HomeWidget widget) async => false;
   @override

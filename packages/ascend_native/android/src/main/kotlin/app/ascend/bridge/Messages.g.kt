@@ -782,8 +782,17 @@ data class NativeReminder (
 data class NativeAlarm (
   val id: String,
   val atMs: Long,
+  /** What the alarm is, for a list of alarms. */
   val title: String,
   val body: String,
+  /** What the user calls it. Empty without a name. */
+  val label: String,
+  /**
+   * What the alarm is measured from. While it rings, this stands in place of
+   * "30 minutes before Fajr", which is no longer true once it was snoozed.
+   * Null for a time on the clock.
+   */
+  val moment: NativeMoment? = null,
   val soundId: String,
   val customSoundPath: String? = null,
   val vibrate: Boolean,
@@ -801,15 +810,17 @@ data class NativeAlarm (
       val atMs = pigeonVar_list[1] as Long
       val title = pigeonVar_list[2] as String
       val body = pigeonVar_list[3] as String
-      val soundId = pigeonVar_list[4] as String
-      val customSoundPath = pigeonVar_list[5] as String?
-      val vibrate = pigeonVar_list[6] as Boolean
-      val rampSeconds = pigeonVar_list[7] as Long
-      val volume = pigeonVar_list[8] as Long
-      val snoozeMinutes = pigeonVar_list[9] as Long
-      val maxSnoozes = pigeonVar_list[10] as Long
-      val challenge = pigeonVar_list[11] as NativeChallenge
-      return NativeAlarm(id, atMs, title, body, soundId, customSoundPath, vibrate, rampSeconds, volume, snoozeMinutes, maxSnoozes, challenge)
+      val label = pigeonVar_list[4] as String
+      val moment = pigeonVar_list[5] as NativeMoment?
+      val soundId = pigeonVar_list[6] as String
+      val customSoundPath = pigeonVar_list[7] as String?
+      val vibrate = pigeonVar_list[8] as Boolean
+      val rampSeconds = pigeonVar_list[9] as Long
+      val volume = pigeonVar_list[10] as Long
+      val snoozeMinutes = pigeonVar_list[11] as Long
+      val maxSnoozes = pigeonVar_list[12] as Long
+      val challenge = pigeonVar_list[13] as NativeChallenge
+      return NativeAlarm(id, atMs, title, body, label, moment, soundId, customSoundPath, vibrate, rampSeconds, volume, snoozeMinutes, maxSnoozes, challenge)
     }
   }
   fun toList(): List<Any?> {
@@ -818,6 +829,8 @@ data class NativeAlarm (
       atMs,
       title,
       body,
+      label,
+      moment,
       soundId,
       customSoundPath,
       vibrate,
@@ -836,7 +849,7 @@ data class NativeAlarm (
       return true
     }
     val other = other as NativeAlarm
-    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath) && MessagesPigeonUtils.deepEquals(this.vibrate, other.vibrate) && MessagesPigeonUtils.deepEquals(this.rampSeconds, other.rampSeconds) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.snoozeMinutes, other.snoozeMinutes) && MessagesPigeonUtils.deepEquals(this.maxSnoozes, other.maxSnoozes) && MessagesPigeonUtils.deepEquals(this.challenge, other.challenge)
+    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.label, other.label) && MessagesPigeonUtils.deepEquals(this.moment, other.moment) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath) && MessagesPigeonUtils.deepEquals(this.vibrate, other.vibrate) && MessagesPigeonUtils.deepEquals(this.rampSeconds, other.rampSeconds) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.snoozeMinutes, other.snoozeMinutes) && MessagesPigeonUtils.deepEquals(this.maxSnoozes, other.maxSnoozes) && MessagesPigeonUtils.deepEquals(this.challenge, other.challenge)
   }
 
   override fun hashCode(): Int {
@@ -845,6 +858,8 @@ data class NativeAlarm (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.atMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.title)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.body)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.label)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.moment)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.soundId)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.customSoundPath)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.vibrate)
@@ -856,7 +871,54 @@ data class NativeAlarm (
     return result
   }
   override fun toString(): String {
-    return "NativeAlarm(id=$id, atMs=$atMs, title=$title, body=$body, soundId=$soundId, customSoundPath=$customSoundPath, vibrate=$vibrate, rampSeconds=$rampSeconds, volume=$volume, snoozeMinutes=$snoozeMinutes, maxSnoozes=$maxSnoozes, challenge=$challenge)"
+    return "NativeAlarm(id=$id, atMs=$atMs, title=$title, body=$body, label=$label, moment=$moment, soundId=$soundId, customSoundPath=$customSoundPath, vibrate=$vibrate, rampSeconds=$rampSeconds, volume=$volume, snoozeMinutes=$snoozeMinutes, maxSnoozes=$maxSnoozes, challenge=$challenge)"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
+data class NativeMoment (
+  val atMs: Long,
+  /** Such as "Fajr · 5:40". */
+  val text: String,
+  /** Such as "until Fajr · 5:40", under the time left. */
+  val untilText: String
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): NativeMoment {
+      val atMs = pigeonVar_list[0] as Long
+      val text = pigeonVar_list[1] as String
+      val untilText = pigeonVar_list[2] as String
+      return NativeMoment(atMs, text, untilText)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      atMs,
+      text,
+      untilText,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as NativeMoment
+    return MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.text, other.text) && MessagesPigeonUtils.deepEquals(this.untilText, other.untilText)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.atMs)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.text)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.untilText)
+    return result
+  }
+  override fun toString(): String {
+    return "NativeMoment(atMs=$atMs, text=$text, untilText=$untilText)"
   }
 }
 
@@ -1578,23 +1640,26 @@ data class NativePending (
 
 /** Generated class from Pigeon that represents data sent in messages. */
 data class NativeHeading (
-  /** Clockwise from true or magnetic north. */
-  val degrees: Double,
+  /**
+   * Clockwise from true or magnetic north. Null where Dart works it out from
+   * [motion].
+   */
+  val degrees: Double? = null,
   val isTrueNorth: Boolean,
   val calibration: NativeCalibration,
   val errorDegrees: Double? = null,
-  /** Strength of the field around the phone. */
-  val fieldMicrotesla: Double? = null
+  /** Android only: iOS does this work itself. */
+  val motion: NativeMotion? = null
 )
  {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): NativeHeading {
-      val degrees = pigeonVar_list[0] as Double
+      val degrees = pigeonVar_list[0] as Double?
       val isTrueNorth = pigeonVar_list[1] as Boolean
       val calibration = pigeonVar_list[2] as NativeCalibration
       val errorDegrees = pigeonVar_list[3] as Double?
-      val fieldMicrotesla = pigeonVar_list[4] as Double?
-      return NativeHeading(degrees, isTrueNorth, calibration, errorDegrees, fieldMicrotesla)
+      val motion = pigeonVar_list[4] as NativeMotion?
+      return NativeHeading(degrees, isTrueNorth, calibration, errorDegrees, motion)
     }
   }
   fun toList(): List<Any?> {
@@ -1603,7 +1668,7 @@ data class NativeHeading (
       isTrueNorth,
       calibration,
       errorDegrees,
-      fieldMicrotesla,
+      motion,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1614,7 +1679,7 @@ data class NativeHeading (
       return true
     }
     val other = other as NativeHeading
-    return MessagesPigeonUtils.deepEquals(this.degrees, other.degrees) && MessagesPigeonUtils.deepEquals(this.isTrueNorth, other.isTrueNorth) && MessagesPigeonUtils.deepEquals(this.calibration, other.calibration) && MessagesPigeonUtils.deepEquals(this.errorDegrees, other.errorDegrees) && MessagesPigeonUtils.deepEquals(this.fieldMicrotesla, other.fieldMicrotesla)
+    return MessagesPigeonUtils.deepEquals(this.degrees, other.degrees) && MessagesPigeonUtils.deepEquals(this.isTrueNorth, other.isTrueNorth) && MessagesPigeonUtils.deepEquals(this.calibration, other.calibration) && MessagesPigeonUtils.deepEquals(this.errorDegrees, other.errorDegrees) && MessagesPigeonUtils.deepEquals(this.motion, other.motion)
   }
 
   override fun hashCode(): Int {
@@ -1623,11 +1688,87 @@ data class NativeHeading (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.isTrueNorth)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.calibration)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.errorDegrees)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.fieldMicrotesla)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.motion)
     return result
   }
   override fun toString(): String {
-    return "NativeHeading(degrees=$degrees, isTrueNorth=$isTrueNorth, calibration=$calibration, errorDegrees=$errorDegrees, fieldMicrotesla=$fieldMicrotesla)"
+    return "NativeHeading(degrees=$degrees, isTrueNorth=$isTrueNorth, calibration=$calibration, errorDegrees=$errorDegrees, motion=$motion)"
+  }
+}
+
+/**
+ * How the phone lies and the magnetic field around it, as measured.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class NativeMotion (
+  /** When, on a clock of its own. */
+  val seconds: Double,
+  /**
+   * The quaternion x, y, z, w that turns the axes of the phone into those of
+   * a room whose z axis points up.
+   */
+  val rotation: List<Double>,
+  /**
+   * Whether the y axis of the room is magnetic north. Otherwise it is where
+   * the gyroscope happened to start, and drifts slowly.
+   */
+  val knowsNorth: Boolean,
+  /** How far the picture is turned on the screen: 0, 90, 180 or 270. */
+  val screenDegrees: Long,
+  /**
+   * The field along the axes of the phone in microtesla, with the magnetism
+   * of the phone itself in it. Null if there is no news since the last time.
+   */
+  val field: List<Double>? = null,
+  /** What the system takes for the magnetism of the phone itself. */
+  val bias: List<Double>? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): NativeMotion {
+      val seconds = pigeonVar_list[0] as Double
+      val rotation = pigeonVar_list[1] as List<Double>
+      val knowsNorth = pigeonVar_list[2] as Boolean
+      val screenDegrees = pigeonVar_list[3] as Long
+      val field = pigeonVar_list[4] as List<Double>?
+      val bias = pigeonVar_list[5] as List<Double>?
+      return NativeMotion(seconds, rotation, knowsNorth, screenDegrees, field, bias)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      seconds,
+      rotation,
+      knowsNorth,
+      screenDegrees,
+      field,
+      bias,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as NativeMotion
+    return MessagesPigeonUtils.deepEquals(this.seconds, other.seconds) && MessagesPigeonUtils.deepEquals(this.rotation, other.rotation) && MessagesPigeonUtils.deepEquals(this.knowsNorth, other.knowsNorth) && MessagesPigeonUtils.deepEquals(this.screenDegrees, other.screenDegrees) && MessagesPigeonUtils.deepEquals(this.field, other.field) && MessagesPigeonUtils.deepEquals(this.bias, other.bias)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.seconds)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.rotation)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.knowsNorth)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.screenDegrees)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.field)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.bias)
+    return result
+  }
+  override fun toString(): String {
+    return "NativeMotion(seconds=$seconds, rotation=$rotation, knowsNorth=$knowsNorth, screenDegrees=$screenDegrees, field=$field, bias=$bias)"
   }
 }
 
@@ -1701,19 +1842,23 @@ data class NativeSatellites (
 data class NativeMagneticField (
   /** Degrees from true north to magnetic north, positive to the east. */
   val declination: Double,
+  /** Degrees below the horizon, negative above it. */
+  val inclination: Double,
   val strengthMicrotesla: Double
 )
  {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): NativeMagneticField {
       val declination = pigeonVar_list[0] as Double
-      val strengthMicrotesla = pigeonVar_list[1] as Double
-      return NativeMagneticField(declination, strengthMicrotesla)
+      val inclination = pigeonVar_list[1] as Double
+      val strengthMicrotesla = pigeonVar_list[2] as Double
+      return NativeMagneticField(declination, inclination, strengthMicrotesla)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       declination,
+      inclination,
       strengthMicrotesla,
     )
   }
@@ -1725,17 +1870,18 @@ data class NativeMagneticField (
       return true
     }
     val other = other as NativeMagneticField
-    return MessagesPigeonUtils.deepEquals(this.declination, other.declination) && MessagesPigeonUtils.deepEquals(this.strengthMicrotesla, other.strengthMicrotesla)
+    return MessagesPigeonUtils.deepEquals(this.declination, other.declination) && MessagesPigeonUtils.deepEquals(this.inclination, other.inclination) && MessagesPigeonUtils.deepEquals(this.strengthMicrotesla, other.strengthMicrotesla)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
     result = 31 * result + MessagesPigeonUtils.deepHash(this.declination)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.inclination)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.strengthMicrotesla)
     return result
   }
   override fun toString(): String {
-    return "NativeMagneticField(declination=$declination, strengthMicrotesla=$strengthMicrotesla)"
+    return "NativeMagneticField(declination=$declination, inclination=$inclination, strengthMicrotesla=$strengthMicrotesla)"
   }
 }
 private open class MessagesPigeonCodec : StandardMessageCodec() {
@@ -1808,65 +1954,75 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
       }
       142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeTimelineEntry.fromList(it)
+          NativeMoment.fromList(it)
         }
       }
       143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHijriLabel.fromList(it)
+          NativeTimelineEntry.fromList(it)
         }
       }
       144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStrings.fromList(it)
+          NativeHijriLabel.fromList(it)
         }
       }
       145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePalette.fromList(it)
+          NativeStrings.fromList(it)
         }
       }
       146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStyle.fromList(it)
+          NativePalette.fromList(it)
         }
       }
       147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeFast.fromList(it)
+          NativeStyle.fromList(it)
         }
       }
       148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSilence.fromList(it)
+          NativeFast.fromList(it)
         }
       }
       149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePlan.fromList(it)
+          NativeSilence.fromList(it)
         }
       }
       150.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStatus.fromList(it)
+          NativePlan.fromList(it)
         }
       }
       151.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePending.fromList(it)
+          NativeStatus.fromList(it)
         }
       }
       152.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHeading.fromList(it)
+          NativePending.fromList(it)
         }
       }
       153.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSatellites.fromList(it)
+          NativeHeading.fromList(it)
         }
       }
       154.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeMotion.fromList(it)
+        }
+      }
+      155.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeSatellites.fromList(it)
+        }
+      }
+      156.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMagneticField.fromList(it)
         }
@@ -1928,56 +2084,64 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is NativeTimelineEntry -> {
+      is NativeMoment -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is NativeHijriLabel -> {
+      is NativeTimelineEntry -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is NativeStrings -> {
+      is NativeHijriLabel -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is NativePalette -> {
+      is NativeStrings -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is NativeStyle -> {
+      is NativePalette -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is NativeFast -> {
+      is NativeStyle -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is NativeSilence -> {
+      is NativeFast -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is NativePlan -> {
+      is NativeSilence -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is NativeStatus -> {
+      is NativePlan -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is NativePending -> {
+      is NativeStatus -> {
         stream.write(151)
         writeValue(stream, value.toList())
       }
-      is NativeHeading -> {
+      is NativePending -> {
         stream.write(152)
         writeValue(stream, value.toList())
       }
-      is NativeSatellites -> {
+      is NativeHeading -> {
         stream.write(153)
         writeValue(stream, value.toList())
       }
-      is NativeMagneticField -> {
+      is NativeMotion -> {
         stream.write(154)
+        writeValue(stream, value.toList())
+      }
+      is NativeSatellites -> {
+        stream.write(155)
+        writeValue(stream, value.toList())
+      }
+      is NativeMagneticField -> {
+        stream.write(156)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)

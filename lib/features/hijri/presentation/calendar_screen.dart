@@ -102,16 +102,23 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: MonthGrid(
-                  offset: _offset,
-                  forward: _forward,
-                  onShow: _showMonth,
-                  day: (date) => _DayCell(
-                    date: date,
-                    isToday: date == today,
-                    isSelected: date == selected,
-                    onTap: () => setState(() => _selected = date),
-                  ),
+                child: Column(
+                  children: [
+                    MonthGrid(
+                      offset: _offset,
+                      forward: _forward,
+                      onShow: _showMonth,
+                      day: (date) => _DayCell(
+                        date: date,
+                        isToday: date == today,
+                        isSelected: date == selected,
+                        onTap: () => setState(() => _selected = date),
+                      ),
+                    ),
+                    _Legend(
+                      month: CivilDate(today.year, today.month + _offset, 1),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -225,7 +232,12 @@ class _DayCell extends ConsumerWidget {
     final format = ref.formatter(context);
     final hijri = ref.watch(hijriOfDayProvider(date));
     final event = hijri == null ? null : IslamicEvent.on(hijri);
-    final foreground = isToday ? colors.onPrimary : colors.onSurface;
+    final isFasted = ref.watch(fastedDayProvider(date));
+    final foreground = isToday
+        ? colors.onPrimary
+        : isFasted
+        ? colors.onPrimaryContainer
+        : colors.onSurface;
     final moon = ref.watch(moonOfDayProvider(date)).phase;
     return Semantics(
       button: true,
@@ -234,6 +246,7 @@ class _DayCell extends ConsumerWidget {
       label: [
         format.fullDate(date),
         if (hijri != null) format.hijri(hijri),
+        if (isFasted) context.l10n.fasting,
         if (event != null) format.event(event),
         if (moon.isInstant) format.moonPhase(moon),
       ].join(', '),
@@ -241,7 +254,7 @@ class _DayCell extends ConsumerWidget {
         padding: const EdgeInsets.all(2),
         child: Material(
           animationDuration: Motion.of(context, Motion.short),
-          color: isToday ? colors.primary : colors.primary.withValues(alpha: 0),
+          color: colors.primaryContainer.withValues(alpha: isFasted ? 1 : 0),
           shape: RoundedRectangleBorder(
             borderRadius: Corners.badge,
             side: isSelected
@@ -251,8 +264,17 @@ class _DayCell extends ConsumerWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 60),
+            // Today keeps the colour of a fasted day around its own.
+            child: Container(
+              margin: EdgeInsets.all(isToday && isFasted ? 5 : 0),
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              constraints: BoxConstraints(
+                minHeight: isToday && isFasted ? 50 : 60,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: isFasted ? Corners.bar : Corners.badge,
+                color: isToday ? colors.primary : null,
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -269,7 +291,7 @@ class _DayCell extends ConsumerWidget {
                         Text(
                           hijri == null ? '' : format.digits(hijri.day),
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: isToday
+                            color: isToday || isFasted
                                 ? foreground
                                 : colors.onSurfaceVariant,
                           ),
@@ -288,21 +310,103 @@ class _DayCell extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  Container(
-                    height: 5,
-                    width: event == IslamicEvent.whiteDay ? 5 : 16,
-                    margin: const EdgeInsets.only(top: 2),
-                    decoration: BoxDecoration(
-                      borderRadius: Corners.bar,
-                      color: event == null
-                          ? null
-                          : (isToday ? foreground : colors.tertiary),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: _EventMark(
+                      event,
+                      color: isToday ? foreground : colors.tertiary,
                     ),
                   ),
                 ],
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A dot for White Days, a bar for the days that come once a year.
+class _EventMark extends StatelessWidget {
+  const new(this.event, {required this.color});
+
+  /// Null keeps the room free.
+  final IslamicEvent? event;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 5,
+    width: event == IslamicEvent.whiteDay ? 5 : 16,
+    decoration: BoxDecoration(
+      borderRadius: Corners.bar,
+      color: event == null ? null : color,
+    ),
+  );
+}
+
+/// What the marks of a [month] mean, as far as it has any.
+class _Legend extends ConsumerWidget {
+  const new({required this.month});
+
+  /// Its first day.
+  final CivilDate month;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final format = ref.formatter(context);
+    final events = <IslamicEvent>{};
+    var hasFast = false;
+    for (var date = month; date.month == month.month; date = date.addDays(1)) {
+      hasFast |= ref.watch(fastedDayProvider(date));
+      final hijri = ref.watch(hijriOfDayProvider(date));
+      final event = hijri == null ? null : IslamicEvent.on(hijri);
+      if (event != null) events.add(event);
+    }
+    return EaseSize(
+      alignment: Alignment.topCenter,
+      child: Padding(
+        padding: hasFast || events.isNotEmpty
+            ? const EdgeInsets.fromLTRB(8, 12, 8, 8)
+            : EdgeInsets.zero,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 16,
+          runSpacing: 8,
+          children: [
+            for (final (mark, name) in [
+              if (hasFast)
+                (
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  context.l10n.fasting,
+                ),
+              for (final event in events)
+                (
+                  _EventMark(event, color: colors.tertiary),
+                  event == IslamicEvent.whiteDay
+                      ? context.l10n.fastWhiteDays
+                      : format.event(event),
+                ),
+            ])
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  mark,
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(name, style: theme.textTheme.bodySmall)),
+                ],
+              ),
+          ],
         ),
       ),
     );
@@ -333,7 +437,7 @@ class _DayDetails extends ConsumerWidget {
               if (hijri != null) Text(format.hijri(hijri)),
               if (FastingPlan.isForbidden(hijri))
                 Text(context.l10n.noFastingDay)
-              else if (ref.watch(plannedFastProvider(date)))
+              else if (ref.watch(fastedDayProvider(date)))
                 Text(context.l10n.fasting),
               if (event != null)
                 Padding(

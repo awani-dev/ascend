@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 333 texts
+## Arabic (`ar`): 341 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -348,8 +348,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | عرض النجوم |
 | on | On | مفعّل |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}} |
+| onTime | On time | عند الوقت |
+| more | More | المزيد |
+| chooseDays | Choose days | اختر الأيام |
+| wholeMonth | Whole month | الشهر كله |
+| firstTenDays | First 10 days | العشر الأوائل |
+| lastTenDays | Last 10 days | العشر الأواخر |
+| firstTenDaysOf | First 10 days of {month} | {month}: العشر الأوائل |
+| lastTenDaysOf | Last 10 days of {month} | {month}: العشر الأواخر |
 
-## French (`fr`): 333 texts
+## French (`fr`): 341 texts
 
 | Key | English | French |
 |---|---|---|
@@ -686,8 +694,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Afficher les étoiles |
 | on | On | Activé |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} athkar}} |
+| onTime | On time | À l’heure |
+| more | More | Plus |
+| chooseDays | Choose days | Choisir les jours |
+| wholeMonth | Whole month | Tout le mois |
+| firstTenDays | First 10 days | 10 premiers jours |
+| lastTenDays | Last 10 days | 10 derniers jours |
+| firstTenDaysOf | First 10 days of {month} | 10 premiers jours de {month} |
+| lastTenDaysOf | Last 10 days of {month} | 10 derniers jours de {month} |
 
-## Spanish (`es`): 334 texts
+## Spanish (`es`): 342 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -1025,8 +1041,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Mostrar estrellas |
 | on | On | Activado |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
+| onTime | On time | A la hora |
+| more | More | Más |
+| chooseDays | Choose days | Elegir días |
+| wholeMonth | Whole month | Todo el mes |
+| firstTenDays | First 10 days | Primeros 10 días |
+| lastTenDays | Last 10 days | Últimos 10 días |
+| firstTenDaysOf | First 10 days of {month} | Primeros 10 días de {month} |
+| lastTenDaysOf | Last 10 days of {month} | Últimos 10 días de {month} |
 
-## Portuguese (`pt`): 333 texts
+## Portuguese (`pt`): 341 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1363,8 +1387,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Mostrar estrelas |
 | on | On | Ligado |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
+| onTime | On time | Na hora |
+| more | More | Mais |
+| chooseDays | Choose days | Escolher dias |
+| wholeMonth | Whole month | O mês todo |
+| firstTenDays | First 10 days | Primeiros 10 dias |
+| lastTenDays | Last 10 days | Últimos 10 dias |
+| firstTenDaysOf | First 10 days of {month} | Primeiros 10 dias de {month} |
+| lastTenDaysOf | Last 10 days of {month} | Últimos 10 dias de {month} |
 
-## German (`de`): 332 texts
+## German (`de`): 340 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1700,8 +1732,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Sterne zeigen |
 | on | On | An |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} Dhikr} other{{count} Adhkar}} |
+| onTime | On time | Pünktlich |
+| more | More | Mehr |
+| chooseDays | Choose days | Tage wählen |
+| wholeMonth | Whole month | Ganzer Monat |
+| firstTenDays | First 10 days | Erste 10 Tage |
+| lastTenDays | Last 10 days | Letzte 10 Tage |
+| firstTenDaysOf | First 10 days of {month} | Erste 10 Tage im {month} |
+| lastTenDaysOf | Last 10 days of {month} | Letzte 10 Tage im {month} |
 
-## Turkish (`tr`): 334 texts
+## Turkish (`tr`): 342 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -2039,8 +2079,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Yıldızları göster |
 | on | On | Açık |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
+| onTime | On time | Tam vaktinde |
+| more | More | Daha fazla |
+| chooseDays | Choose days | Gün seç |
+| wholeMonth | Whole month | Bütün ay |
+| firstTenDays | First 10 days | İlk 10 gün |
+| lastTenDays | Last 10 days | Son 10 gün |
+| firstTenDaysOf | First 10 days of {month} | {month} ayının ilk 10 günü |
+| lastTenDaysOf | Last 10 days of {month} | {month} ayının son 10 günü |
 
-## Indonesian (`id`): 334 texts
+## Indonesian (`id`): 342 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2378,8 +2426,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Tampilkan bintang |
 | on | On | Aktif |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
+| onTime | On time | Tepat waktu |
+| more | More | Lainnya |
+| chooseDays | Choose days | Pilih hari |
+| wholeMonth | Whole month | Sebulan penuh |
+| firstTenDays | First 10 days | 10 hari pertama |
+| lastTenDays | Last 10 days | 10 hari terakhir |
+| firstTenDaysOf | First 10 days of {month} | 10 hari pertama {month} |
+| lastTenDaysOf | Last 10 days of {month} | 10 hari terakhir {month} |
 
-## Russian (`ru`): 332 texts
+## Russian (`ru`): 340 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2715,8 +2771,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | Показать звёзды |
 | on | On | Вкл. |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}} |
+| onTime | On time | В это время |
+| more | More | Ещё |
+| chooseDays | Choose days | Выбрать дни |
+| wholeMonth | Whole month | Весь месяц |
+| firstTenDays | First 10 days | Первые 10 дней |
+| lastTenDays | Last 10 days | Последние 10 дней |
+| firstTenDaysOf | First 10 days of {month} | Первые 10 дней месяца {month} |
+| lastTenDaysOf | Last 10 days of {month} | Последние 10 дней месяца {month} |
 
-## Chinese (`zh`): 332 texts
+## Chinese (`zh`): 340 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -3052,8 +3116,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | 显示星形 |
 | on | On | 开启 |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} 条记主词}} |
+| onTime | On time | 准时 |
+| more | More | 更多 |
+| chooseDays | Choose days | 选择日期 |
+| wholeMonth | Whole month | 整月 |
+| firstTenDays | First 10 days | 前10天 |
+| lastTenDays | Last 10 days | 最后10天 |
+| firstTenDaysOf | First 10 days of {month} | {month}前10天 |
+| lastTenDaysOf | Last 10 days of {month} | {month}最后10天 |
 
-## Hindi (`hi`): 333 texts
+## Hindi (`hi`): 341 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3390,8 +3462,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | तारे दिखाएँ |
 | on | On | चालू |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}} |
+| onTime | On time | ठीक समय पर |
+| more | More | और |
+| chooseDays | Choose days | दिन चुनें |
+| wholeMonth | Whole month | पूरा महीना |
+| firstTenDays | First 10 days | पहले 10 दिन |
+| lastTenDays | Last 10 days | आख़िरी 10 दिन |
+| firstTenDaysOf | First 10 days of {month} | {month} के पहले 10 दिन |
+| lastTenDaysOf | Last 10 days of {month} | {month} के आख़िरी 10 दिन |
 
-## Bengali (`bn`): 333 texts
+## Bengali (`bn`): 341 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3728,8 +3808,16 @@ run `flutter gen-l10n`.
 | showStars | Show stars | তারকা দেখান |
 | on | On | চালু |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count}টি জিকির}} |
+| onTime | On time | ঠিক সময়ে |
+| more | More | আরও |
+| chooseDays | Choose days | দিন বাছুন |
+| wholeMonth | Whole month | পুরো মাস |
+| firstTenDays | First 10 days | প্রথম 10 দিন |
+| lastTenDays | Last 10 days | শেষ 10 দিন |
+| firstTenDaysOf | First 10 days of {month} | {month} মাসের প্রথম 10 দিন |
+| lastTenDaysOf | Last 10 days of {month} | {month} মাসের শেষ 10 দিন |
 
-## Urdu (`ur`): 333 texts
+## Urdu (`ur`): 341 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -4066,3 +4154,11 @@ run `flutter gen-l10n`.
 | showStars | Show stars | ستارے دکھائیں |
 | on | On | آن |
 | athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ذکر} other{{count} اذکار}} |
+| onTime | On time | عین وقت پر |
+| more | More | مزید |
+| chooseDays | Choose days | دن منتخب کریں |
+| wholeMonth | Whole month | پورا مہینہ |
+| firstTenDays | First 10 days | پہلے 10 دن |
+| lastTenDays | Last 10 days | آخری 10 دن |
+| firstTenDaysOf | First 10 days of {month} | {month} کے پہلے 10 دن |
+| lastTenDaysOf | Last 10 days of {month} | {month} کے آخری 10 دن |

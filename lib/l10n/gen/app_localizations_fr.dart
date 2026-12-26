@@ -3158,4 +3158,32 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'À l’heure';
+
+  @override
+  String get more => 'Plus';
+
+  @override
+  String get chooseDays => 'Choisir les jours';
+
+  @override
+  String get wholeMonth => 'Tout le mois';
+
+  @override
+  String get firstTenDays => '10 premiers jours';
+
+  @override
+  String get lastTenDays => '10 derniers jours';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '10 premiers jours de $month';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '10 derniers jours de $month';
+  }
 }

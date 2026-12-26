@@ -72,7 +72,7 @@ void main() {
     isTrueNorth: false,
     errorDegrees: error,
     calibration: calibration,
-    field: 44,
+    isDisturbed: false,
   );
 
   testWidgets('a good compass confirms the Qibla', (tester) async {
@@ -98,7 +98,7 @@ void main() {
           isTrueNorth: false,
           errorDegrees: 6,
           calibration: Calibration.good,
-          field: 44,
+          isDisturbed: false,
         ),
       );
       expect(find.text('${turned.abs().round()}\u00B0'), findsOneWidget);

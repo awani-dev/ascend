@@ -867,5 +867,13 @@
   "showNames": "নাম দেখান",
   "showStars": "তারকা দেখান",
   "on": "চালু",
-  "athkarCount": "{count, plural, other{{count}টি জিকির}}"
+  "athkarCount": "{count, plural, other{{count}টি জিকির}}",
+  "onTime": "ঠিক সময়ে",
+  "more": "আরও",
+  "chooseDays": "দিন বাছুন",
+  "wholeMonth": "পুরো মাস",
+  "firstTenDays": "প্রথম 10 দিন",
+  "lastTenDays": "শেষ 10 দিন",
+  "firstTenDaysOf": "{month} মাসের প্রথম 10 দিন",
+  "lastTenDaysOf": "{month} মাসের শেষ 10 দিন"
 }

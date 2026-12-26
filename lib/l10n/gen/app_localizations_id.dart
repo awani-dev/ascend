@@ -3119,4 +3119,32 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onTime => 'Tepat waktu';
+
+  @override
+  String get more => 'Lainnya';
+
+  @override
+  String get chooseDays => 'Pilih hari';
+
+  @override
+  String get wholeMonth => 'Sebulan penuh';
+
+  @override
+  String get firstTenDays => '10 hari pertama';
+
+  @override
+  String get lastTenDays => '10 hari terakhir';
+
+  @override
+  String firstTenDaysOf(String month) {
+    return '10 hari pertama $month';
+  }
+
+  @override
+  String lastTenDaysOf(String month) {
+    return '10 hari terakhir $month';
+  }
 }

@@ -230,9 +230,44 @@ final class Formatter {
         weekdayShort(day),
   ].join(' · ');
 
+  /// `1, 3, 13–15`: three or more in a row become a span.
+  String dayNumbers(Set<int> days) {
+    final spans = <(int, int)>[];
+    for (final day in days.toList()..sort()) {
+      if (spans.lastOrNull case (final first, final last)
+          when last == day - 1) {
+        spans.last = (first, day);
+      } else {
+        spans.add((day, day));
+      }
+    }
+    return digits(
+      [
+        for (final (first, last) in spans)
+          if (last - first >= 2)
+            '$first–$last'
+          else
+            for (var day = first; day <= last; day++) '$day',
+      ].join(listSeparator),
+    );
+  }
+
+  /// Days of a Hijri month every year, by name where they have one.
+  String _hijriDaysOf(int month, Set<int> days) {
+    final name = hijriMonth(month);
+    bool isAll(Set<int> range) =>
+        days.length == range.length && days.containsAll(range);
+    if (days.length == 30) return name;
+    if (isAll(YearlyRepeat.firstTenDays)) {
+      return digits(l10n.firstTenDaysOf(name));
+    }
+    if (isAll(YearlyRepeat.lastTenDays)) {
+      return digits(l10n.lastTenDaysOf(name));
+    }
+    return '${l10n.repeatYearly} · ${l10n.hijriDays(dayNumbers(days), name)}';
+  }
+
   String repeat(AlarmRepeat repeat) {
-    String numbers(Set<int> days) =>
-        digits((days.toList()..sort()).join(listSeparator));
     return switch (repeat) {
       OnceRepeat() => l10n.once,
       WeeklyRepeat(:final weekdays, :final every) => [
@@ -241,22 +276,23 @@ final class Formatter {
       ].join(': '),
       IntervalRepeat(:final every) => digits(l10n.everyNDays(every)),
       MonthlyRepeat(:final days, isHijri: false) => l10n.monthlyOn(
-        numbers(days),
+        dayNumbers(days),
       ),
-      MonthlyRepeat(:final days) => l10n.hijriMonthlyOn(numbers(days)),
-      YearlyRepeat(:final month, :final days, :final isHijri) => [
+      MonthlyRepeat(:final days) => l10n.hijriMonthlyOn(dayNumbers(days)),
+      YearlyRepeat(:final month, :final days, isHijri: true) => _hijriDaysOf(
+        month,
+        days,
+      ),
+      YearlyRepeat(:final month, :final days) => [
         l10n.repeatYearly,
-        if (isHijri)
-          l10n.hijriDays(numbers(days), hijriMonth(month))
-        else
-          digits(
-            [
-              for (final day in days.toList()..sort())
-                // A leap year has every day.
-                DateFormat.MMMd(_locale)
-                    .format(CivilDate(2024, month, day).asUtcMidnight),
-            ].join(listSeparator),
-          ),
+        digits(
+          [
+            for (final day in days.toList()..sort())
+              // A leap year has every day.
+              DateFormat.MMMd(_locale)
+                  .format(CivilDate(2024, month, day).asUtcMidnight),
+          ].join(listSeparator),
+        ),
       ].join(' · '),
       DatesRepeat(:final dates) =>
         dates.length <= 2

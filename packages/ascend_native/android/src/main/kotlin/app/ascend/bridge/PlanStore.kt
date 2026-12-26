@@ -90,6 +90,13 @@ class PlanStore(context: Context) {
             .put("volume", a.volume)
             .put("snooze", a.snoozeMinutes).put("maxSnoozes", a.maxSnoozes)
             .put("challenge", a.challenge.name)
+            .put("label", a.label)
+            .putOpt(
+                "moment",
+                a.moment?.let {
+                    JSONObject().put("at", it.atMs).put("text", it.text).put("until", it.untilText)
+                },
+            )
 
         fun decodeAlarm(o: JSONObject) = NativeAlarm(
             id = o.getString("id"),
@@ -105,6 +112,15 @@ class PlanStore(context: Context) {
             snoozeMinutes = o.getLong("snooze"),
             maxSnoozes = o.getLong("maxSnoozes"),
             challenge = NativeChallenge.valueOf(o.getString("challenge")),
+            // Both are missing in plans stored before an update.
+            label = o.optString("label"),
+            moment = o.optJSONObject("moment")?.let {
+                NativeMoment(
+                    atMs = it.getLong("at"),
+                    text = it.getString("text"),
+                    untilText = it.getString("until"),
+                )
+            },
         )
 
         fun encodeReminder(r: NativeReminder): JSONObject = JSONObject()

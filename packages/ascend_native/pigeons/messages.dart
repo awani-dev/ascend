@@ -83,12 +83,24 @@ class NativeAlarm {
     required this.snoozeMinutes,
     required this.maxSnoozes,
     required this.challenge,
+    required this.label,
     this.customSoundPath,
+    this.moment,
   });
   String id;
   int atMs;
+
+  /// What the alarm is, for a list of alarms.
   String title;
   String body;
+
+  /// What the user calls it. Empty without a name.
+  String label;
+
+  /// What the alarm is measured from. While it rings, this stands in place of
+  /// "30 minutes before Fajr", which is no longer true once it was snoozed.
+  /// Null for a time on the clock.
+  NativeMoment? moment;
   String soundId;
   String? customSoundPath;
   bool vibrate;
@@ -99,6 +111,17 @@ class NativeAlarm {
   int snoozeMinutes;
   int maxSnoozes;
   NativeChallenge challenge;
+}
+
+class NativeMoment {
+  new({required this.atMs, required this.text, required this.untilText});
+  int atMs;
+
+  /// Such as "Fajr · 5:40".
+  String text;
+
+  /// Such as "until Fajr · 5:40", under the time left.
+  String untilText;
 }
 
 class NativeTimelineEntry {
@@ -363,21 +386,55 @@ enum NativeCalibration { unknown, poor, fair, good }
 
 class NativeHeading {
   new({
-    required this.degrees,
     required this.isTrueNorth,
     required this.calibration,
+    this.degrees,
     this.errorDegrees,
-    this.fieldMicrotesla,
+    this.motion,
   });
 
-  /// Clockwise from true or magnetic north.
-  double degrees;
+  /// Clockwise from true or magnetic north. Null where Dart works it out from
+  /// [motion].
+  double? degrees;
   bool isTrueNorth;
   NativeCalibration calibration;
   double? errorDegrees;
 
-  /// Strength of the field around the phone.
-  double? fieldMicrotesla;
+  /// Android only: iOS does this work itself.
+  NativeMotion? motion;
+}
+
+/// How the phone lies and the magnetic field around it, as measured.
+class NativeMotion {
+  new({
+    required this.seconds,
+    required this.rotation,
+    required this.knowsNorth,
+    required this.screenDegrees,
+    this.field,
+    this.bias,
+  });
+
+  /// When, on a clock of its own.
+  double seconds;
+
+  /// The quaternion x, y, z, w that turns the axes of the phone into those of
+  /// a room whose z axis points up.
+  List<double> rotation;
+
+  /// Whether the y axis of the room is magnetic north. Otherwise it is where
+  /// the gyroscope happened to start, and drifts slowly.
+  bool knowsNorth;
+
+  /// How far the picture is turned on the screen: 0, 90, 180 or 270.
+  int screenDegrees;
+
+  /// The field along the axes of the phone in microtesla, with the magnetism
+  /// of the phone itself in it. Null if there is no news since the last time.
+  List<double>? field;
+
+  /// What the system takes for the magnetism of the phone itself.
+  List<double>? bias;
 }
 
 enum NativeSatelliteState { on, notAllowed, turnedOff, unavailable }
@@ -407,10 +464,17 @@ class NativeSatellites {
 }
 
 class NativeMagneticField {
-  new({required this.declination, required this.strengthMicrotesla});
+  new({
+    required this.declination,
+    required this.inclination,
+    required this.strengthMicrotesla,
+  });
 
   /// Degrees from true north to magnetic north, positive to the east.
   double declination;
+
+  /// Degrees below the horizon, negative above it.
+  double inclination;
   double strengthMicrotesla;
 }
 

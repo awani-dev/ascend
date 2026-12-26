@@ -12,14 +12,17 @@ typedef CompassSample = ({
   double? errorDegrees,
   Calibration calibration,
 
-  /// Strength of the magnetic field around the phone, in microtesla.
-  double? field,
+  /// Whether the field around the phone is clearly not only the Earth's.
+  bool isDisturbed,
 });
 
 /// The Earth's own field at a place, from the World Magnetic Model.
 typedef MagneticField = ({
   /// Degrees from true north to magnetic north, positive to the east.
   double declination,
+
+  /// Degrees below the horizon, negative above it.
+  double inclination,
 
   /// In microtesla.
   double strength,
@@ -39,19 +42,12 @@ final class CompassReading {
 
   /// [earth] is null where the phone has no model of the Earth's field.
   factory from(CompassSample sample, MagneticField? earth) {
-    final field = sample.field;
-    final share = field == null || earth == null
-        ? null
-        : field / earth.strength;
-    final hasMagnet =
-        share != null && (share < _weakestShare || share > _strongestShare);
     final error = switch (sample.errorDegrees) {
       final degrees? when degrees > 0 => degrees,
       _ => null,
     };
     final isCorrected = sample.isTrueNorth || earth != null;
     final grades = [
-      if (hasMagnet) Accuracy.low,
       if (error != null)
         switch (error) {
           <= 10 => Accuracy.high,
@@ -67,25 +63,22 @@ final class CompassReading {
     ];
     // Magnetic north can be many degrees from true north.
     if (grades.isNotEmpty && !isCorrected) grades.add(Accuracy.medium);
+    // As good as the worst sign says.
+    final accuracy = grades.isEmpty
+        ? null
+        : grades.reduce((a, b) => a.index < b.index ? a : b);
     return CompassReading(
       heading:
           (sample.degrees +
               (sample.isTrueNorth ? 0 : earth?.declination ?? 0) +
               360) %
           360,
-      // As good as the worst sign says.
-      accuracy: grades.isEmpty
-          ? null
-          : grades.reduce((a, b) => a.index < b.index ? a : b),
+      accuracy: accuracy,
       errorDegrees: error,
-      hasMagnetNearby: hasMagnet,
+      // A magnet does no harm while the direction from before still holds.
+      hasMagnetNearby: sample.isDisturbed && accuracy == Accuracy.low,
     );
   }
-
-  /// Metal and magnets make the field clearly weaker or stronger than the
-  /// Earth's.
-  static const _weakestShare = 0.6;
-  static const _strongestShare = 1.5;
 
   final double heading;
 

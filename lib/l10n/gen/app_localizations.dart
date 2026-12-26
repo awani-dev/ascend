@@ -5324,6 +5324,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 dhikr} other{{count} athkar}}'**
   String athkarCount(int count);
+
+  /// No description provided for @onTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get onTime;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @chooseDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose days'**
+  String get chooseDays;
+
+  /// No description provided for @wholeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole month'**
+  String get wholeMonth;
+
+  /// No description provided for @firstTenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'First 10 days'**
+  String get firstTenDays;
+
+  /// No description provided for @lastTenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 10 days'**
+  String get lastTenDays;
+
+  /// No description provided for @firstTenDaysOf.
+  ///
+  /// In en, this message translates to:
+  /// **'First 10 days of {month}'**
+  String firstTenDaysOf(String month);
+
+  /// No description provided for @lastTenDaysOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 10 days of {month}'**
+  String lastTenDaysOf(String month);
 }
 
 class _AppLocalizationsDelegate
