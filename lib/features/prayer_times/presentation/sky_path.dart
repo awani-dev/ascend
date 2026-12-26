@@ -135,6 +135,7 @@ class SkyPath {
   }
 }
 
+/// One instant of the scene.
 typedef SkyFrame = ({
   Sky sky,
 

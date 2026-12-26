@@ -177,7 +177,6 @@ final class FakeCities implements CityRepository {
   Future<Place?> nearest(GeoPoint point) async => algiers;
 
   @override
-  @override
   Future<List<Place>> search(String query, {int limit = 40}) async => [
     for (final place in [algiers, newYork])
       if (place.name.toLowerCase().contains(query.toLowerCase())) place,

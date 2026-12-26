@@ -8,8 +8,6 @@ import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One instant of the scene.
-
 /// The living sky on home. From back to front: the air, stars that turn with
 /// the night, the way of the sun with the prayers on it, the sun, and hills
 /// that end in the colour of the page. By night the way is in front of the

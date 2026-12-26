@@ -94,5 +94,3 @@ class AthkarSettingsView extends ConsumerWidget {
     );
   }
 }
-
-/// Al-Fatihah 2, from the Tanzil text.

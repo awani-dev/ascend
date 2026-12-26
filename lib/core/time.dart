@@ -64,7 +64,7 @@ extension type const Minutes(int value) {
   Duration get duration => Duration(minutes: value);
 }
 
-/// Minutes since local midnight, used for quiet hours.
+/// Minutes since local midnight.
 extension type const MinuteOfDay(int value) {
   int get hour => value ~/ 60;
   int get minute => value % 60;

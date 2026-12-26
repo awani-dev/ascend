@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Pictures of golden tests that failed
+/test/**/failures/
+
 # Symbolication related
 app.*.symbols
 

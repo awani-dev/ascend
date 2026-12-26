@@ -36,7 +36,7 @@ class SkyAirRenderer {
   ui.Image? _picture;
   SkyAirState? _painted;
 
-  /// Null-safe before this is done: [paint] then draws the plain colours.
+  /// Until this is done, [paint] draws the plain colours.
   Future<void> load() async {
     _shader ??= (await ui.FragmentProgram.fromAsset(_asset)).fragmentShader();
   }

@@ -1,4 +1,5 @@
-/// The same words in the app's three languages.
+/// The same words in Arabic, English and French. Other languages show the
+/// English ones.
 typedef LocalizedWords = ({String ar, String en, String fr});
 
 extension LocalizedWordsOf on LocalizedWords {

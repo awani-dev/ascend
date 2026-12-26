@@ -128,7 +128,7 @@ void _upgrade(Database db) {
   }
   if (db.userVersion < 4) _addReadings(db);
   if (db.userVersion < 5) {
-    // Only new tables. Challenges and milestones have no page yet.
+    // Only new tables.
     db
       ..execute('''
         CREATE TABLE hifz(surah INTEGER, ayah INTEGER, place INTEGER,
