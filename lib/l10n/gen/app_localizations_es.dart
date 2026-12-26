@@ -2850,24 +2850,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return 'Repasar $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return 'Aprender $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return 'Después de $prayer';
-  }
-
-  @override
-  String get whenItSuits => 'Cuando te venga bien';
-
-  @override
   String get showOnHome => 'Mostrar en el inicio';
 
   @override

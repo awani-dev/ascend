@@ -2828,24 +2828,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return 'Ulangi $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return 'Hafalkan $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return 'Setelah $prayer';
-  }
-
-  @override
-  String get whenItSuits => 'Kapan pun Anda sempat';
-
-  @override
   String get showOnHome => 'Tampilkan di beranda';
 
   @override

@@ -2893,24 +2893,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return 'مراجعة $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return 'حفظ $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return 'بعد $prayer';
-  }
-
-  @override
-  String get whenItSuits => 'في الوقت الذي يناسبك';
-
-  @override
   String get showOnHome => 'الإظهار في الشاشة الرئيسية';
 
   @override

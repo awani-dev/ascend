@@ -12,11 +12,6 @@ sealed class Result<T> {
     Ok() => null,
     Err(:final failure) => failure,
   };
-
-  Result<R> map<R>(R Function(T value) transform) => switch (this) {
-    Ok(:final value) => Ok(transform(value)),
-    Err(:final failure) => Err(failure),
-  };
 }
 
 final class Ok<T> extends Result<T> {

@@ -2811,24 +2811,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return '$place পুনরাবৃত্তি করুন';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return '$place মুখস্থ করুন';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return '$prayer-এর পর';
-  }
-
-  @override
-  String get whenItSuits => 'যখন আপনার সুবিধা হয়';
-
-  @override
   String get showOnHome => 'হোমে দেখান';
 
   @override

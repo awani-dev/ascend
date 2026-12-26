@@ -4869,30 +4869,6 @@ abstract class AppLocalizations {
   /// **'{surah}, {state}, {verses}'**
   String surahState(String surah, String state, String verses);
 
-  /// No description provided for @reviewPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Review {place}'**
-  String reviewPlace(String place);
-
-  /// No description provided for @learnPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn {place}'**
-  String learnPlace(String place);
-
-  /// No description provided for @afterPrayerName.
-  ///
-  /// In en, this message translates to:
-  /// **'After {prayer}'**
-  String afterPrayerName(String prayer);
-
-  /// No description provided for @whenItSuits.
-  ///
-  /// In en, this message translates to:
-  /// **'When it suits you'**
-  String get whenItSuits;
-
   /// No description provided for @showOnHome.
   ///
   /// In en, this message translates to:

@@ -1,4 +1,3 @@
-import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -126,11 +125,6 @@ class Sky {
     stops: const [0, 0.55, 1],
   );
 
-  /// The colour [down] of the way from overhead (0) to the horizon (1).
-  Color colorAt(double down) => down < 0.55
-      ? Color.lerp(top, middle, down / 0.55)!
-      : Color.lerp(middle, horizon, (down - 0.55) / 0.45)!;
-
   /// The same sky laid on its side, for wide and low shapes.
   LinearGradient get sideways => LinearGradient(
     begin: AlignmentDirectional.centerStart,
@@ -161,15 +155,5 @@ final class SkyPreview extends Notifier<DateTime?> {
   DateTime? get moment => state;
   set moment(DateTime? at) => state = at;
 }
-
-/// The sky as it is now, refreshed each minute.
-final skyProvider = Provider.autoDispose<Sky>((ref) {
-  final schedule = ref.watch(prayerScheduleProvider);
-  final preview = ref.watch(skyPreviewProvider);
-  ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
-  return schedule == null
-      ? Sky.night
-      : Sky.at(schedule, preview ?? ref.read(nowProvider));
-});
 
 const sunColor = Color(0xFFFFD27A);

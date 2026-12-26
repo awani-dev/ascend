@@ -2830,24 +2830,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return '$place کی دہرائی';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return '$place کا حفظ';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return '$prayer کے بعد';
-  }
-
-  @override
-  String get whenItSuits => 'جب آپ کو سہولت ہو';
-
-  @override
   String get showOnHome => 'ہوم پر دکھائیں';
 
   @override

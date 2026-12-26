@@ -2825,24 +2825,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return '$place tekrarı';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return '$place ezberi';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return '$prayer sonrası';
-  }
-
-  @override
-  String get whenItSuits => 'Size uygun olduğunda';
-
-  @override
   String get showOnHome => 'Ana sayfada göster';
 
   @override

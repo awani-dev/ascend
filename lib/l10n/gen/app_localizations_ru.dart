@@ -2888,24 +2888,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return 'Повторить: $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return 'Выучить: $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return 'После: $prayer';
-  }
-
-  @override
-  String get whenItSuits => 'Когда вам удобно';
-
-  @override
   String get showOnHome => 'Показывать на главной';
 
   @override

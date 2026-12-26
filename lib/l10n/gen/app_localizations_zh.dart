@@ -2699,24 +2699,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return '复习 $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return '背诵 $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return '$prayer之后';
-  }
-
-  @override
-  String get whenItSuits => '在您方便的时候';
-
-  @override
   String get showOnHome => '在首页显示';
 
   @override

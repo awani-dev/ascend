@@ -2863,24 +2863,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return 'Réviser $place';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return 'Apprendre $place';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return 'Après $prayer';
-  }
-
-  @override
-  String get whenItSuits => 'Quand cela vous convient';
-
-  @override
   String get showOnHome => 'Afficher sur l’accueil';
 
   @override

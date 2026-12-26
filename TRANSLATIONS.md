@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 349 texts
+## Arabic (`ar`): 345 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -258,10 +258,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | الذكر خطوة ثالثة |
 | stepsDoneToday | {done} of {total} steps done today | أُنجزت {done} من {total} خطوات اليوم |
 | surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
-| reviewPlace | Review {place} | مراجعة {place} |
-| learnPlace | Learn {place} | حفظ {place} |
-| afterPrayerName | After {prayer} | بعد {prayer} |
-| whenItSuits | When it suits you | في الوقت الذي يناسبك |
 | showOnHome | Show on home | الإظهار في الشاشة الرئيسية |
 | showOnHomeHint | The row leaves when today is done. | يختفي السطر حين يتمّ ورد اليوم. |
 | pause | Pause | إيقاف مؤقت |
@@ -365,7 +361,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم حرّك الهاتف على شكل الرقم 8. |
 
-## French (`fr`): 349 texts
+## French (`fr`): 345 texts
 
 | Key | English | French |
 |---|---|---|
@@ -612,10 +608,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Le dhikr comme troisième étape |
 | stepsDoneToday | {done} of {total} steps done today | {done} étapes sur {total} faites aujourd’hui |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | Réviser {place} |
-| learnPlace | Learn {place} | Apprendre {place} |
-| afterPrayerName | After {prayer} | Après {prayer} |
-| whenItSuits | When it suits you | Quand cela vous convient |
 | showOnHome | Show on home | Afficher sur l’accueil |
 | showOnHomeHint | The row leaves when today is done. | La ligne disparaît quand la journée est faite. |
 | pause | Pause | Pause |
@@ -719,7 +711,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | La couleur d’accent change à chaque prière et au lever du soleil, de l’aube à la nuit. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite des huit avec le téléphone. |
 
-## Spanish (`es`): 350 texts
+## Spanish (`es`): 346 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -967,10 +959,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | El dhikr como tercer paso |
 | stepsDoneToday | {done} of {total} steps done today | {done} de {total} pasos hechos hoy |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | Repasar {place} |
-| learnPlace | Learn {place} | Aprender {place} |
-| afterPrayerName | After {prayer} | Después de {prayer} |
-| whenItSuits | When it suits you | Cuando te venga bien |
 | showOnHome | Show on home | Mostrar en el inicio |
 | showOnHomeHint | The row leaves when today is done. | La fila desaparece cuando el día está hecho. |
 | pause | Pause | Pausa |
@@ -1074,7 +1062,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | El color de acento cambia con cada oración y al salir el sol, del alba a la noche. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego mueve el teléfono en forma de ocho. |
 
-## Portuguese (`pt`): 349 texts
+## Portuguese (`pt`): 345 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1321,10 +1309,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | O dhikr como terceiro passo |
 | stepsDoneToday | {done} of {total} steps done today | {done} de {total} passos feitos hoje |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | Revisar {place} |
-| learnPlace | Learn {place} | Aprender {place} |
-| afterPrayerName | After {prayer} | Depois de {prayer} |
-| whenItSuits | When it suits you | Quando for melhor para você |
 | showOnHome | Show on home | Mostrar no início |
 | showOnHomeHint | The row leaves when today is done. | A linha some quando o dia está feito. |
 | pause | Pause | Pausa |
@@ -1428,7 +1412,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | A cor de destaque muda a cada oração e ao nascer do sol, da alvorada à noite. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito. |
 
-## German (`de`): 348 texts
+## German (`de`): 344 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1674,10 +1658,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Dhikr als dritter Schritt |
 | stepsDoneToday | {done} of {total} steps done today | {done} von {total} Schritten heute geschafft |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | {place} wiederholen |
-| learnPlace | Learn {place} | {place} lernen |
-| afterPrayerName | After {prayer} | Nach {prayer} |
-| whenItSuits | When it suits you | Wann es dir passt |
 | showOnHome | Show on home | Auf der Startseite zeigen |
 | showOnHomeHint | The row leaves when today is done. | Die Zeile verschwindet, wenn der Tag geschafft ist. |
 | pause | Pause | Pause |
@@ -1781,7 +1761,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Bewege das Handy danach in einer Acht. |
 
-## Turkish (`tr`): 350 texts
+## Turkish (`tr`): 346 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -2029,10 +2009,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Üçüncü adım olarak zikir |
 | stepsDoneToday | {done} of {total} steps done today | Bugün {total} adımdan {done} tamamlandı |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | {place} tekrarı |
-| learnPlace | Learn {place} | {place} ezberi |
-| afterPrayerName | After {prayer} | {prayer} sonrası |
-| whenItSuits | When it suits you | Size uygun olduğunda |
 | showOnHome | Show on home | Ana sayfada göster |
 | showOnHomeHint | The row leaves when today is done. | Bugünkü tamamlanınca satır kaybolur. |
 | pause | Pause | Ara ver |
@@ -2136,7 +2112,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin. |
 
-## Indonesian (`id`): 350 texts
+## Indonesian (`id`): 346 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2384,10 +2360,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Zikir sebagai langkah ketiga |
 | stepsDoneToday | {done} of {total} steps done today | {done} dari {total} langkah selesai hari ini |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | Ulangi {place} |
-| learnPlace | Learn {place} | Hafalkan {place} |
-| afterPrayerName | After {prayer} | Setelah {prayer} |
-| whenItSuits | When it suits you | Kapan pun Anda sempat |
 | showOnHome | Show on home | Tampilkan di beranda |
 | showOnHomeHint | The row leaves when today is done. | Baris ini hilang saat hari ini selesai. |
 | pause | Pause | Jeda |
@@ -2491,7 +2463,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan. |
 
-## Russian (`ru`): 348 texts
+## Russian (`ru`): 344 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2737,10 +2709,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | Зикр как третий шаг |
 | stepsDoneToday | {done} of {total} steps done today | Сегодня выполнено шагов: {done} из {total} |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | Повторить: {place} |
-| learnPlace | Learn {place} | Выучить: {place} |
-| afterPrayerName | After {prayer} | После: {prayer} |
-| whenItSuits | When it suits you | Когда вам удобно |
 | showOnHome | Show on home | Показывать на главной |
 | showOnHomeHint | The row leaves when today is done. | Строка исчезает, когда на сегодня всё сделано. |
 | pause | Pause | Пауза |
@@ -2844,7 +2812,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем проведите телефоном «восьмёрку». |
 
-## Chinese (`zh`): 348 texts
+## Chinese (`zh`): 344 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -3090,10 +3058,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | 将记主作为第三步 |
 | stepsDoneToday | {done} of {total} steps done today | 今天已完成 {done}/{total} 步 |
 | surahState | {surah}, {state}, {verses} | {surah}，{state}，{verses} |
-| reviewPlace | Review {place} | 复习 {place} |
-| learnPlace | Learn {place} | 背诵 {place} |
-| afterPrayerName | After {prayer} | {prayer}之后 |
-| whenItSuits | When it suits you | 在您方便的时候 |
 | showOnHome | Show on home | 在首页显示 |
 | showOnHomeHint | The row leaves when today is done. | 今天完成后，这一行会消失。 |
 | pause | Pause | 暂停 |
@@ -3197,7 +3161,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | 强调色随每次礼拜时间和日出而变化，从黎明到夜晚。 |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后拿着手机画“8”字。 |
 
-## Hindi (`hi`): 349 texts
+## Hindi (`hi`): 345 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3444,10 +3408,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | ज़िक्र तीसरा क़दम |
 | stepsDoneToday | {done} of {total} steps done today | आज {total} में से {done} क़दम पूरे |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | {place} दोहराएँ |
-| learnPlace | Learn {place} | {place} याद करें |
-| afterPrayerName | After {prayer} | {prayer} के बाद |
-| whenItSuits | When it suits you | जब आपको सुविधा हो |
 | showOnHome | Show on home | होम पर दिखाएँ |
 | showOnHomeHint | The row leaves when today is done. | आज का पूरा होने पर यह पंक्ति हट जाती है। |
 | pause | Pause | विराम |
@@ -3551,7 +3511,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | मुख्य रंग हर नमाज़ के समय और सूर्योदय पर बदलता है, भोर से रात तक। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को आठ के आकार में घुमाएँ। |
 
-## Bengali (`bn`): 349 texts
+## Bengali (`bn`): 345 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3798,10 +3758,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | তৃতীয় ধাপ হিসেবে জিকির |
 | stepsDoneToday | {done} of {total} steps done today | আজ {total}টির মধ্যে {done}টি ধাপ সম্পন্ন |
 | surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| reviewPlace | Review {place} | {place} পুনরাবৃত্তি করুন |
-| learnPlace | Learn {place} | {place} মুখস্থ করুন |
-| afterPrayerName | After {prayer} | {prayer}-এর পর |
-| whenItSuits | When it suits you | যখন আপনার সুবিধা হয় |
 | showOnHome | Show on home | হোমে দেখান |
 | showOnHomeHint | The row leaves when today is done. | আজকের কাজ শেষ হলে সারিটি সরে যায়। |
 | pause | Pause | বিরতি |
@@ -3905,7 +3861,7 @@ run `flutter gen-l10n`.
 | dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি ইংরেজি আটের মতো ঘোরান। |
 
-## Urdu (`ur`): 349 texts
+## Urdu (`ur`): 345 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -4152,10 +4108,6 @@ run `flutter gen-l10n`.
 | dhikrThird | Dhikr as a third step | ذکر بطور تیسرا قدم |
 | stepsDoneToday | {done} of {total} steps done today | آج {total} میں سے {done} قدم مکمل |
 | surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
-| reviewPlace | Review {place} | {place} کی دہرائی |
-| learnPlace | Learn {place} | {place} کا حفظ |
-| afterPrayerName | After {prayer} | {prayer} کے بعد |
-| whenItSuits | When it suits you | جب آپ کو سہولت ہو |
 | showOnHome | Show on home | ہوم پر دکھائیں |
 | showOnHomeHint | The row leaves when today is done. | آج کا کام پورا ہونے پر یہ سطر ہٹ جاتی ہے۔ |
 | pause | Pause | وقفہ |

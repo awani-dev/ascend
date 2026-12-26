@@ -2830,24 +2830,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String reviewPlace(String place) {
-    return '$place दोहराएँ';
-  }
-
-  @override
-  String learnPlace(String place) {
-    return '$place याद करें';
-  }
-
-  @override
-  String afterPrayerName(String prayer) {
-    return '$prayer के बाद';
-  }
-
-  @override
-  String get whenItSuits => 'जब आपको सुविधा हो';
-
-  @override
   String get showOnHome => 'होम पर दिखाएँ';
 
   @override
