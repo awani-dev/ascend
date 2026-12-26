@@ -2191,6 +2191,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get colorGray => 'Gri';
 
   @override
+  String get ownColor => 'Özel renk';
+
+  @override
+  String get accentShades =>
+      'Uygulama açık ve koyu tonlarını bu renkten üretir, böylece metin kolay okunur.';
+
+  @override
+  String get colorTeal => 'Turkuaz';
+
+  @override
+  String get colorPink => 'Pembe';
+
+  @override
   String searchLimited(String count) {
     return 'Yalnızca ilk $count ayet gösteriliyor. Daraltmak için bir kelime ekle.';
   }

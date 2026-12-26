@@ -136,7 +136,7 @@ Everything below it stays calm. Pages are flat, standard Material components on 
 
 A deep green-teal by default, on surfaces tinted faintly towards it.
 
-The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, purple, red, orange, olive, gray or black and white, use the wallpaper's colour, or pure black (`#000000`) backgrounds.
+The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, purple, red, orange, olive, gray or black and white, any other hue from a line of 72 (`AccentWheel`), use the wallpaper's colour, or pure black (`#000000`) backgrounds.
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item and progress.

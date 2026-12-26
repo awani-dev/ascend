@@ -2216,6 +2216,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colorGray => 'Gris';
 
   @override
+  String get ownColor => 'Couleur personnalisée';
+
+  @override
+  String get accentShades =>
+      'L’app en tire ses teintes claires et foncées, pour que le texte reste facile à lire.';
+
+  @override
+  String get colorTeal => 'Turquoise';
+
+  @override
+  String get colorPink => 'Rose';
+
+  @override
   String searchLimited(String count) {
     return 'Seuls les $count premiers versets sont affichés. Ajoutez un mot pour préciser.';
   }

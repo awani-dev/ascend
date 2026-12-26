@@ -119,12 +119,9 @@ final class Formatter {
     ].join(' '),
   );
 
-  String minutes(int count) => digits(l10n.minutes(count));
-
-  /// `45 minutes`, or `1 hour` where it is just that.
-  String span(int minutes) => minutes > 0 && minutes % 60 == 0
-      ? digits(l10n.hours(minutes ~/ 60))
-      : this.minutes(minutes);
+  /// `45 minutes`, or `1 hour 30 minutes`: nobody counts 90 minutes.
+  String minutes(int count) =>
+      count < 60 ? digits(l10n.minutes(count)) : timeLeft(count);
 
   String fullDate(CivilDate date) =>
       digits(DateFormat.yMMMMEEEEd(_locale).format(date.asUtcMidnight));
@@ -217,8 +214,8 @@ final class Formatter {
     return switch (time) {
       // The other moments of the day are names in themselves.
       0 => from is PrayerAnchor ? l10n.atTimeOf(name) : name,
-      < 0 => l10n.beforeTime(span(-time), name),
-      _ => l10n.afterTime(span(time), name),
+      < 0 => l10n.beforeTime(minutes(-time), name),
+      _ => l10n.afterTime(minutes(time), name),
     };
   }
 

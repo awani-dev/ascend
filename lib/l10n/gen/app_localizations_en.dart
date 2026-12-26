@@ -2198,6 +2198,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colorGray => 'Gray';
 
   @override
+  String get ownColor => 'Your own color';
+
+  @override
+  String get accentShades =>
+      'Ascend takes its light and dark shades from it, so that text stays easy to read.';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
   String searchLimited(String count) {
     return 'Only the first $count verses are shown. Add a word to find fewer.';
   }

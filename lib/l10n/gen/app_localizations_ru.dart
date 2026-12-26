@@ -2223,6 +2223,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get colorGray => 'Серый';
 
   @override
+  String get ownColor => 'Свой цвет';
+
+  @override
+  String get accentShades =>
+      'Приложение само подбирает к нему светлые и тёмные оттенки, чтобы текст легко читался.';
+
+  @override
+  String get colorTeal => 'Бирюзовый';
+
+  @override
+  String get colorPink => 'Розовый';
+
+  @override
   String searchLimited(String count) {
     return 'Показаны только первые аяты ($count). Добавьте слово, чтобы уточнить поиск.';
   }

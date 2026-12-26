@@ -187,6 +187,7 @@ On both platforms:
 - [ ] Make a fasting plan of Mondays, Thursdays and one more day. On those days home counts down to iftar without asking, but only from Fajr on, and the reminders arrive. Eid cannot be chosen.
 - [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
+- [ ] Android, with a 12-hour clock: "Today's prayers" over the whole width and one row high shows all five prayers with their times.
 - [ ] Settings, Alarms, Test alarm: start one, lock the phone, and check the sound, vibration and lock screen. Snooze it, then cancel it.
 - [ ] iOS: the same, with and without permission for system alarms.
 - [ ] Android: turn the alarm volume all the way down, or Do Not Disturb on without alarms. The Alarms settings name it, and the button opens the right page.
@@ -200,6 +201,7 @@ On both platforms:
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
 - [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
+- [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
 - [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
 - [ ] Turn off touch vibration in the system settings. Counting still vibrates, unless it is set to follow the phone. In silent mode it never does.

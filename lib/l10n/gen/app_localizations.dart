@@ -3945,6 +3945,30 @@ abstract class AppLocalizations {
   /// **'Gray'**
   String get colorGray;
 
+  /// No description provided for @ownColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own color'**
+  String get ownColor;
+
+  /// No description provided for @accentShades.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend takes its light and dark shades from it, so that text stays easy to read.'**
+  String get accentShades;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get colorPink;
+
   /// No description provided for @searchLimited.
   ///
   /// In en, this message translates to:

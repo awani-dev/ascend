@@ -2183,6 +2183,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get colorGray => 'ধূসর';
 
   @override
+  String get ownColor => 'নিজের পছন্দের রং';
+
+  @override
+  String get accentShades =>
+      'অ্যাপ এ থেকেই হালকা ও গাঢ় রং তৈরি করে, তাই লেখা পড়া সহজ থাকে।';
+
+  @override
+  String get colorTeal => 'ফিরোজা';
+
+  @override
+  String get colorPink => 'গোলাপি';
+
+  @override
   String searchLimited(String count) {
     return 'শুধু প্রথম $countটি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন।';
   }

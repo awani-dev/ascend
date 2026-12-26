@@ -2218,6 +2218,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get colorGray => 'رمادي';
 
   @override
+  String get ownColor => 'لون من اختيارك';
+
+  @override
+  String get accentShades =>
+      'يشتقّ التطبيق منه درجاته الفاتحة والداكنة، فيبقى النص سهل القراءة.';
+
+  @override
+  String get colorTeal => 'فيروزي';
+
+  @override
+  String get colorPink => 'وردي';
+
+  @override
   String searchLimited(String count) {
     return 'تظهر أول $count آية فقط. أضف كلمة لتضييق البحث.';
   }

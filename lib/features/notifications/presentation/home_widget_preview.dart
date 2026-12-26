@@ -241,12 +241,11 @@ class _Prayers extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         // As on the home screen: a list, once a name would be cut off.
-        double widthOf(String text, double size) {
+        double widthOf(TextSpan text) {
           final painter = TextPainter(
             text: TextSpan(
-              text: text,
-              style: DefaultTextStyle.of(context).style
-                  .merge(_style(size, palette.text)),
+              style: DefaultTextStyle.of(context).style,
+              children: [text],
             ),
             textDirection: Directionality.of(context),
             textScaler: MediaQuery.textScalerOf(context),
@@ -260,7 +259,12 @@ class _Prayers extends ConsumerWidget {
           0,
           (most, p) => math.max(
             most,
-            math.max(widthOf(p.name, size - 4), widthOf(p.time, size - 2)),
+            math.max(
+              widthOf(
+                TextSpan(text: p.name, style: _style(size - 4, palette.text)),
+              ),
+              widthOf(timeBesideOthers(p.time, _style(size - 2, palette.text))),
+            ),
           ),
         );
         final isStrip = (widest + 4) * prayers.length <= constraints.maxWidth;
@@ -336,13 +340,12 @@ class _Cell extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  time,
-                  maxLines: 1,
-                  style: _style(
-                    size - 2,
-                    isNext ? palette.accent : palette.text,
+                Text.rich(
+                  timeBesideOthers(
+                    time,
+                    _style(size - 2, isNext ? palette.accent : palette.text),
                   ),
+                  maxLines: 1,
                 ),
               ],
             )

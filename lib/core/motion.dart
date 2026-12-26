@@ -32,7 +32,11 @@ abstract final class Motion {
 
 /// Eases to the new size of [child]. [AnimatedSize] fails with a zero duration,
 /// so it is left out when motion is reduced.
-class EaseSize extends StatelessWidget {
+///
+/// What changes its size out of sight, such as another tab after the choice of
+/// a font, has the new one as soon as it is seen again. [AnimatedSize] would
+/// still have the old one then, and cut the child off.
+class EaseSize extends StatefulWidget {
   const new({
     required this.child,
     required this.alignment,
@@ -45,14 +49,36 @@ class EaseSize extends StatelessWidget {
   final Duration duration;
 
   @override
-  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
-      ? child
-      : AnimatedSize(
-          duration: Motion.of(context, duration),
-          curve: Motion.curve,
-          alignment: alignment,
-          child: child,
-        );
+  State<EaseSize> createState() => _EaseSizeState();
+}
+
+class _EaseSizeState extends State<EaseSize> {
+  /// Keeps the state of the child when what is around it begins anew.
+  final _child = GlobalKey();
+
+  var _isSeen = true;
+  var _timesSeen = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isSeen = TickerMode.valuesOf(context).enabled;
+    if (isSeen && !_isSeen) _timesSeen++;
+    _isSeen = isSeen;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final child = KeyedSubtree(key: _child, child: widget.child);
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return AnimatedSize(
+      key: ValueKey(_timesSeen),
+      duration: Motion.of(context, widget.duration),
+      curve: Motion.curve,
+      alignment: widget.alignment,
+      child: child,
+    );
+  }
 }
 
 /// Cross-fades when the key of [child] changes, and eases to its new size.

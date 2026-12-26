@@ -18,6 +18,22 @@ import 'package:material_ui/material_ui.dart';
   );
 }
 
+/// [time] with AM or PM in small letters, as the widgets and notifications
+/// write the times of a day side by side.
+TextSpan timeBesideOthers(String time, TextStyle style) {
+  final clock = RegExp(r'\p{Nd}+\P{Nd}\p{Nd}+', unicode: true).firstMatch(time);
+  if (clock == null) return TextSpan(text: time, style: style);
+  final marker = TextStyle(fontSize: style.fontSize! * 0.7);
+  return TextSpan(
+    style: style,
+    children: [
+      TextSpan(text: time.substring(0, clock.start), style: marker),
+      TextSpan(text: clock[0]),
+      TextSpan(text: time.substring(clock.end), style: marker),
+    ],
+  );
+}
+
 /// The date and the city, as far as they are shown.
 List<String> surfaceDetails(
   WidgetRef ref,

@@ -24,7 +24,7 @@ class AlarmTimeEditor extends ConsumerStatefulWidget {
 
 class _AlarmTimeEditorState extends ConsumerState<AlarmTimeEditor> {
   /// Minutes that are one tap away. The others take the buttons.
-  static const _offsets = [5, 10, 15, 30, 45, 60, 90];
+  static const _offsets = [5, 10, 15, 30, 45, 60, 120];
 
   // What each kind of time was last, for whoever only wanted to look at the
   // other.
@@ -159,7 +159,9 @@ class _AlarmTimeEditorState extends ConsumerState<AlarmTimeEditor> {
                     ChoiceGrid(
                       values: _offsets,
                       chosen: {offset},
-                      label: format.digits,
+                      label: (minutes) => minutes < 60
+                          ? format.digits(minutes)
+                          : format.shortDuration(minutes),
                       name: format.minutes,
                       onTap: _setOffset,
                     ),

@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 341 texts
+## Arabic (`ar`): 345 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -356,8 +356,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | العشر الأواخر |
 | firstTenDaysOf | First 10 days of {month} | {month}: العشر الأوائل |
 | lastTenDaysOf | Last 10 days of {month} | {month}: العشر الأواخر |
+| ownColor | Your own color | لون من اختيارك |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | يشتقّ التطبيق منه درجاته الفاتحة والداكنة، فيبقى النص سهل القراءة. |
+| colorTeal | Teal | فيروزي |
+| colorPink | Pink | وردي |
 
-## French (`fr`): 341 texts
+## French (`fr`): 345 texts
 
 | Key | English | French |
 |---|---|---|
@@ -702,8 +706,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | 10 derniers jours |
 | firstTenDaysOf | First 10 days of {month} | 10 premiers jours de {month} |
 | lastTenDaysOf | Last 10 days of {month} | 10 derniers jours de {month} |
+| ownColor | Your own color | Couleur personnalisée |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | L’app en tire ses teintes claires et foncées, pour que le texte reste facile à lire. |
+| colorTeal | Teal | Turquoise |
+| colorPink | Pink | Rose |
 
-## Spanish (`es`): 342 texts
+## Spanish (`es`): 346 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -1049,8 +1057,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | Últimos 10 días |
 | firstTenDaysOf | First 10 days of {month} | Primeros 10 días de {month} |
 | lastTenDaysOf | Last 10 days of {month} | Últimos 10 días de {month} |
+| ownColor | Your own color | Color personalizado |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | La app saca de él sus tonos claros y oscuros, para que el texto se lea bien. |
+| colorTeal | Teal | Turquesa |
+| colorPink | Pink | Rosa |
 
-## Portuguese (`pt`): 341 texts
+## Portuguese (`pt`): 345 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1395,8 +1407,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | Últimos 10 dias |
 | firstTenDaysOf | First 10 days of {month} | Primeiros 10 dias de {month} |
 | lastTenDaysOf | Last 10 days of {month} | Últimos 10 dias de {month} |
+| ownColor | Your own color | Cor personalizada |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | O app cria a partir dela os tons claros e escuros, para que o texto continue fácil de ler. |
+| colorTeal | Teal | Turquesa |
+| colorPink | Pink | Rosa |
 
-## German (`de`): 340 texts
+## German (`de`): 344 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1740,8 +1756,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | Letzte 10 Tage |
 | firstTenDaysOf | First 10 days of {month} | Erste 10 Tage im {month} |
 | lastTenDaysOf | Last 10 days of {month} | Letzte 10 Tage im {month} |
+| ownColor | Your own color | Eigene Farbe |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Die App leitet daraus helle und dunkle Töne ab, damit Text gut lesbar bleibt. |
+| colorTeal | Teal | Türkis |
+| colorPink | Pink | Rosa |
 
-## Turkish (`tr`): 342 texts
+## Turkish (`tr`): 346 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -2087,8 +2107,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | Son 10 gün |
 | firstTenDaysOf | First 10 days of {month} | {month} ayının ilk 10 günü |
 | lastTenDaysOf | Last 10 days of {month} | {month} ayının son 10 günü |
+| ownColor | Your own color | Özel renk |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Uygulama açık ve koyu tonlarını bu renkten üretir, böylece metin kolay okunur. |
+| colorTeal | Teal | Turkuaz |
+| colorPink | Pink | Pembe |
 
-## Indonesian (`id`): 342 texts
+## Indonesian (`id`): 346 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2434,8 +2458,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | 10 hari terakhir |
 | firstTenDaysOf | First 10 days of {month} | 10 hari pertama {month} |
 | lastTenDaysOf | Last 10 days of {month} | 10 hari terakhir {month} |
+| ownColor | Your own color | Warna pilihan sendiri |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Aplikasi membuat nuansa terang dan gelap dari warna ini, sehingga teks tetap mudah dibaca. |
+| colorTeal | Teal | Toska |
+| colorPink | Pink | Merah muda |
 
-## Russian (`ru`): 340 texts
+## Russian (`ru`): 344 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2779,8 +2807,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | Последние 10 дней |
 | firstTenDaysOf | First 10 days of {month} | Первые 10 дней месяца {month} |
 | lastTenDaysOf | Last 10 days of {month} | Последние 10 дней месяца {month} |
+| ownColor | Your own color | Свой цвет |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Приложение само подбирает к нему светлые и тёмные оттенки, чтобы текст легко читался. |
+| colorTeal | Teal | Бирюзовый |
+| colorPink | Pink | Розовый |
 
-## Chinese (`zh`): 340 texts
+## Chinese (`zh`): 344 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -3124,8 +3156,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | 最后10天 |
 | firstTenDaysOf | First 10 days of {month} | {month}前10天 |
 | lastTenDaysOf | Last 10 days of {month} | {month}最后10天 |
+| ownColor | Your own color | 自选颜色 |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | 应用会据此生成浅色和深色，让文字始终清晰易读。 |
+| colorTeal | Teal | 青色 |
+| colorPink | Pink | 粉色 |
 
-## Hindi (`hi`): 341 texts
+## Hindi (`hi`): 345 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3470,8 +3506,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | आख़िरी 10 दिन |
 | firstTenDaysOf | First 10 days of {month} | {month} के पहले 10 दिन |
 | lastTenDaysOf | Last 10 days of {month} | {month} के आख़िरी 10 दिन |
+| ownColor | Your own color | अपना रंग |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | ऐप इसी से अपने हल्के और गहरे रंग बनाता है, ताकि टेक्स्ट पढ़ना आसान रहे। |
+| colorTeal | Teal | फ़िरोज़ी |
+| colorPink | Pink | गुलाबी |
 
-## Bengali (`bn`): 341 texts
+## Bengali (`bn`): 345 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3816,8 +3856,12 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | শেষ 10 দিন |
 | firstTenDaysOf | First 10 days of {month} | {month} মাসের প্রথম 10 দিন |
 | lastTenDaysOf | Last 10 days of {month} | {month} মাসের শেষ 10 দিন |
+| ownColor | Your own color | নিজের পছন্দের রং |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | অ্যাপ এ থেকেই হালকা ও গাঢ় রং তৈরি করে, তাই লেখা পড়া সহজ থাকে। |
+| colorTeal | Teal | ফিরোজা |
+| colorPink | Pink | গোলাপি |
 
-## Urdu (`ur`): 341 texts
+## Urdu (`ur`): 345 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -4162,3 +4206,7 @@ run `flutter gen-l10n`.
 | lastTenDays | Last 10 days | آخری 10 دن |
 | firstTenDaysOf | First 10 days of {month} | {month} کے پہلے 10 دن |
 | lastTenDaysOf | Last 10 days of {month} | {month} کے آخری 10 دن |
+| ownColor | Your own color | اپنی پسند کا رنگ |
+| accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | ایپ اسی سے اپنے ہلکے اور گہرے رنگ بناتی ہے، تاکہ متن پڑھنا آسان رہے۔ |
+| colorTeal | Teal | فیروزی |
+| colorPink | Pink | گلابی |

@@ -2106,6 +2106,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get colorGray => '灰色';
 
   @override
+  String get ownColor => '自选颜色';
+
+  @override
+  String get accentShades => '应用会据此生成浅色和深色，让文字始终清晰易读。';
+
+  @override
+  String get colorTeal => '青色';
+
+  @override
+  String get colorPink => '粉色';
+
+  @override
   String searchLimited(String count) {
     return '仅显示前 $count 节经文。再加一个词可缩小范围。';
   }

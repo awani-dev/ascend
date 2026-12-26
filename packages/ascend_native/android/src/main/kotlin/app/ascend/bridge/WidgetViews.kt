@@ -116,19 +116,26 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 pieces.only(Day.PLAIN),
                 pieces.compact(),
                 plain.compact(),
-            ) + if (size > USUAL_SIZE) {
-                // Smaller letters are better than leaving out the prayers.
-                val usual = Pieces(plan, now, next, USUAL_SIZE)
-                listOf(
-                    usual.header(day = Day.STRIP),
-                    usual.only(Day.NAMES),
-                    usual.only(Day.LIST),
-                    usual.only(Day.PLAIN),
-                )
-            } else {
-                emptyList()
-            }
+            ) + smaller(plan, next)
         }.distinctBy { it.size }.take(MOST_CHOICES - 1) + line("${next.name} \u00B7 ${next.timeText}")
+    }
+
+    /**
+     * Smaller letters are better than leaving out the prayers, and in the
+     * end so is a time without AM or PM: the name of the prayer tells which.
+     */
+    private fun smaller(plan: NativePlan, next: NativeTimelineEntry): List<Choice> {
+        fun sized(size: Float) = Pieces(plan, now!!, next, size)
+        val usual = sized(USUAL_SIZE).takeIf { size > USUAL_SIZE }
+        val least = sized(minOf(size, LEAST_SIZE))
+        return listOfNotNull(
+            usual?.only(Day.NAMES),
+            least.only(Day.NAMES),
+            least.only(Day.NAMES, hasMarker = false),
+            usual?.header(day = Day.STRIP),
+            usual?.only(Day.LIST),
+            usual?.only(Day.PLAIN),
+        )
     }
 
     /** How the prayers of the day are arranged. */
@@ -219,9 +226,15 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             )
         }
 
-        fun only(day: Day): Choice = frame(prayers(day))
+        /** [hasMarker] says whether times have their AM or PM. */
+        fun only(day: Day, hasMarker: Boolean = true): Choice =
+            frame(prayers(day, hasMarker = hasMarker))
 
-        private fun prayers(day: Day, isBelow: Boolean = false): Part {
+        private fun prayers(
+            day: Day,
+            isBelow: Boolean = false,
+            hasMarker: Boolean = true,
+        ): Part {
             val isPlain = day == Day.PLAIN
             val isList = day == Day.LIST || isPlain
             // Between the prayers and a headline.
@@ -249,7 +262,11 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 )
                 val time = cell.write(
                     R.id.ascend_cell_time,
-                    entry.timeText,
+                    when {
+                        !hasMarker -> clockOf(entry.timeText)
+                        isList -> entry.timeText
+                        else -> withSmallMarker(entry.timeText)
+                    },
                     if (isPlain) size - 3 else if (isList) size else size - 2,
                     if (isNext) colors.accent else colors.text,
                 )
@@ -257,6 +274,9 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                     cell.show(R.id.ascend_cell_icon, day != Day.NAMES)
                     cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
                     colors.paint(cell, R.id.ascend_cell_icon, "setColorFilter", if (isNext) colors.accent else colors.muted)
+                }
+                if (!hasMarker) {
+                    cell.setContentDescription(R.id.ascend_cell, "${entry.name} ${entry.timeText}")
                 }
                 if (isNext) {
                     cell.show(R.id.ascend_highlight, true)
@@ -385,7 +405,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
     /** Shows [value], or nothing if it is empty, and returns the space it takes. */
     private fun RemoteViews.write(
         view: Int,
-        value: String,
+        value: CharSequence,
         sp: Float,
         ink: Ink,
         isBold: Boolean = false,
@@ -439,6 +459,9 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         const val HIGHLIGHT_ALPHA = 41
         const val MESSAGE_WIDTH = 96f
         const val USUAL_SIZE = 16f
+
+        /** Names beside each other are 4 smaller than this, and still read. */
+        const val LEAST_SIZE = 14f
 
         /** Android accepts no more in one RemoteViews. */
         const val MOST_CHOICES = 16

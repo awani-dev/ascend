@@ -379,7 +379,9 @@ class _DayItem extends ConsumerWidget {
       maxLines: 1,
       style: style,
     );
-    final timeText = Text(time, maxLines: 1, style: style);
+    final timeText = sideBySide
+        ? Text.rich(timeBesideOthers(time, style), maxLines: 1)
+        : Text(time, maxLines: 1, style: style);
     return Container(
       padding: sideBySide
           ? const EdgeInsets.symmetric(vertical: 8, horizontal: 2)

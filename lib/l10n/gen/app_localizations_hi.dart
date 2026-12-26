@@ -2191,6 +2191,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get colorGray => 'स्लेटी';
 
   @override
+  String get ownColor => 'अपना रंग';
+
+  @override
+  String get accentShades =>
+      'ऐप इसी से अपने हल्के और गहरे रंग बनाता है, ताकि टेक्स्ट पढ़ना आसान रहे।';
+
+  @override
+  String get colorTeal => 'फ़िरोज़ी';
+
+  @override
+  String get colorPink => 'गुलाबी';
+
+  @override
   String searchLimited(String count) {
     return 'सिर्फ़ पहली $count आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें।';
   }

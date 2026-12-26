@@ -2192,6 +2192,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get colorGray => 'Abu-abu';
 
   @override
+  String get ownColor => 'Warna pilihan sendiri';
+
+  @override
+  String get accentShades =>
+      'Aplikasi membuat nuansa terang dan gelap dari warna ini, sehingga teks tetap mudah dibaca.';
+
+  @override
+  String get colorTeal => 'Toska';
+
+  @override
+  String get colorPink => 'Merah muda';
+
+  @override
   String searchLimited(String count) {
     return 'Hanya $count ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.';
   }

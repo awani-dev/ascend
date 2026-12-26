@@ -254,16 +254,24 @@ class _AlarmTile extends ConsumerWidget {
                                   ),
                                 ),
                               FadeSwitcher(
+                                // As wide as the card, so that only the height
+                                // ever eases and no letter is cut off.
                                 child: at != null && schedule != null
-                                    ? Text(
-                                        format.time(at, schedule.place.zoneId),
+                                    ? SizedBox(
                                         key: ValueKey(at),
-                                        style: theme.textTheme.displayMedium
-                                            ?.copyWith(
-                                              color: color,
-                                              fontWeight: FontWeight.w300,
-                                              fontFeatures: tabularFigures,
-                                            ),
+                                        width: double.infinity,
+                                        child: Text(
+                                          format.time(
+                                            at,
+                                            schedule.place.zoneId,
+                                          ),
+                                          style: theme.textTheme.displayMedium
+                                              ?.copyWith(
+                                                color: color,
+                                                fontWeight: FontWeight.w300,
+                                                fontFeatures: tabularFigures,
+                                              ),
+                                        ),
                                       )
                                     : const SizedBox.shrink(),
                               ),

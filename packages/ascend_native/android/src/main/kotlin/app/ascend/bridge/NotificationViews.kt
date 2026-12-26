@@ -128,7 +128,10 @@ class NotificationViews(private val context: Context, private val plan: NativePl
             )
             cell.setImageViewResource(R.id.ascend_cell_icon, momentIcon(entry.prayerId))
             cell.setTextViewText(R.id.ascend_cell_name, entry.name)
-            cell.setTextViewText(R.id.ascend_cell_time, entry.timeText)
+            cell.setTextViewText(
+                R.id.ascend_cell_time,
+                if (sideBySide) withSmallMarker(entry.timeText) else entry.timeText,
+            )
             if (entry === next) {
                 cell.setInt(
                     R.id.ascend_cell,

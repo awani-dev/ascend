@@ -2,13 +2,13 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/slider_tile.dart';
-import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,18 +24,6 @@ final _hasWallpaperColorsProvider = FutureProvider<bool>((ref) async {
 
 class AppearanceSettingsView extends ConsumerWidget {
   const new({super.key});
-
-  /// The accents, with the name that a screen reader says.
-  static Map<int, String> _seeds(AppLocalizations l10n) => {
-    AppearanceSettings.defaultSeed: l10n.colorGreen,
-    0xFF1F5FA8: l10n.colorBlue,
-    0xFF7A4B9E: l10n.colorPurple,
-    0xFFA63D57: l10n.colorRed,
-    0xFFB3681E: l10n.colorOrange,
-    0xFF5B6B2F: l10n.colorOlive,
-    0xFF5C6470: l10n.colorGray,
-    AppearanceSettings.monochromeSeed: l10n.monochrome,
-  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,26 +63,11 @@ class AppearanceSettingsView extends ConsumerWidget {
           ),
         SettingsHeading(l10n.accentColor),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: [
-            for (final MapEntry(key: seed, value: name) in _seeds(l10n).entries)
-              Semantics(
-                button: true,
-                selected: showsAccent && appearance.seedColor == seed,
-                label: name,
-                child: InkResponse(
-                  onTap: () => set(
-                    appearance.copyWith(seedColor: seed, dynamicColor: false),
-                  ),
-                  child: _AccentDot(
-                    seed: seed,
-                    isChosen: showsAccent && appearance.seedColor == seed,
-                  ),
-                ),
-              ),
-          ],
+        AccentPicker(
+          appearance: appearance,
+          shown: showsAccent ? appearance.seedColor : null,
+          onPicked: (seed) =>
+              set(appearance.copyWith(seedColor: seed, dynamicColor: false)),
         ),
         const AppIconPicker(),
         SettingsHeading(l10n.font),
@@ -138,54 +111,6 @@ class AppearanceSettingsView extends ConsumerWidget {
           onChanged: (v) => set(appearance.copyWith(animationSpeed: v.round())),
         ),
       ],
-    );
-  }
-}
-
-/// One accent to pick. Monochrome is half black and half white, since it is
-/// black on light pages and white on dark ones.
-class _AccentDot extends StatelessWidget {
-  const new({required this.seed, required this.isChosen});
-
-  final int seed;
-  final bool isChosen;
-
-  @override
-  Widget build(BuildContext context) {
-    final isMonochrome = seed == AppearanceSettings.monochromeSeed;
-    return Container(
-      width: 48,
-      height: 48,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: isMonochrome ? null : Color(seed),
-        gradient: isMonochrome
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.black,
-                  Colors.black,
-                  Colors.white,
-                  Colors.white,
-                ],
-                stops: [0, 0.5, 0.5, 1],
-              )
-            : null,
-        border: isMonochrome
-            ? Border.all(color: Theme.of(context).colorScheme.outline)
-            : null,
-      ),
-      child: !isChosen
-          ? null
-          : isMonochrome
-          ? const CircleAvatar(
-              radius: 13,
-              backgroundColor: Colors.black,
-              child: Icon(Icons.check_outlined, size: 20, color: Colors.white),
-            )
-          : const Icon(Icons.check_outlined, color: Colors.white),
     );
   }
 }

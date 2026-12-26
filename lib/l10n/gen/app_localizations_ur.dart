@@ -2192,6 +2192,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get colorGray => 'سرمئی';
 
   @override
+  String get ownColor => 'اپنی پسند کا رنگ';
+
+  @override
+  String get accentShades =>
+      'ایپ اسی سے اپنے ہلکے اور گہرے رنگ بناتی ہے، تاکہ متن پڑھنا آسان رہے۔';
+
+  @override
+  String get colorTeal => 'فیروزی';
+
+  @override
+  String get colorPink => 'گلابی';
+
+  @override
   String searchLimited(String count) {
     return 'صرف پہلی $count آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔';
   }
