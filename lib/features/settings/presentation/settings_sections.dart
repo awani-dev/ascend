@@ -36,6 +36,9 @@ enum SettingsSection {
   data,
   about;
 
+  /// Where the page of this section is.
+  String get path => '/section/$name';
+
   String title(AppLocalizations l) => switch (this) {
     calculation => l.calculation,
     display => l.display,

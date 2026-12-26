@@ -54,15 +54,12 @@ final class AlarmsController extends AsyncNotifier<List<Alarm>> {
     if (schedule == null) return null;
     final settings = ref.read(settingsProvider);
     final hijri = ref.read(servicesProvider).hijriFor(settings);
-    return AlarmTriggerCalculator(
-      (date) => hijri
-          .forDaytimeOf(date, adjustment: settings.hijri.dayAdjustment)
-          .valueOrNull,
-    ).next(
-      alarm: alarm,
-      schedule: schedule,
-      now: ref.read(servicesProvider).clock.nowUtc(),
-    );
+    return AlarmTriggerCalculator(hijri.lookup(settings.hijri.dayAdjustment))
+        .next(
+          alarm: alarm,
+          schedule: schedule,
+          now: ref.read(servicesProvider).clock.nowUtc(),
+        );
   }
 
   Alarm draft() {

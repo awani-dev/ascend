@@ -30,9 +30,6 @@ class MonthGrid extends ConsumerWidget {
     final format = ref.formatter(context);
     final theme = Theme.of(context);
     final today = ref.watch(todayProvider);
-    final firstWeekday = ref.watch(
-      settingsProvider.select((s) => s.display.firstWeekday),
-    );
     final first = CivilDate(today.year, today.month + offset, 1);
     final length = CivilDate(
       first.year,
@@ -40,7 +37,7 @@ class MonthGrid extends ConsumerWidget {
       1,
     ).differenceInDays(first);
     final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final leading = (first.weekday - firstWeekday) % 7;
+    final leading = (first.weekday - format.display.firstWeekday) % 7;
     final hijriStart = ref.watch(hijriOfDayProvider(first));
     final hijriEnd = ref.watch(hijriOfDayProvider(first.addDays(length - 1)));
 
@@ -82,15 +79,13 @@ class MonthGrid extends ConsumerWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            for (var i = 0; i < 7; i++)
+            for (final weekday in format.display.weekdays)
               Expanded(
                 child: Text(
                   isLarge
-                      ? format.weekdayNarrow((firstWeekday - 1 + i) % 7 + 1)
-                      : format.weekdayShort((firstWeekday - 1 + i) % 7 + 1),
-                  semanticsLabel: format.weekdayLong(
-                    (firstWeekday - 1 + i) % 7 + 1,
-                  ),
+                      ? format.weekdayNarrow(weekday)
+                      : format.weekdayShort(weekday),
+                  semanticsLabel: format.weekdayLong(weekday),
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: theme.textTheme.labelMedium,

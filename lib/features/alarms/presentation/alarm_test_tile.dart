@@ -68,10 +68,7 @@ class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
-    ref.listen(
-      nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000),
-      (_, _) => ref.invalidate(testAlarmProvider),
-    );
+    ref.listen(currentMinute, (_, _) => ref.invalidate(testAlarmProvider));
     final at = ref.watch(testAlarmProvider).value;
     final left = at == null
         ? null

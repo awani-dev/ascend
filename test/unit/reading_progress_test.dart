@@ -8,18 +8,11 @@ import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Surah _surah(int number, int ayahs) => Surah(
-  number: number,
-  nameArabic: '$number',
-  nameLatin: '$number',
-  meaning: '',
-  ayahCount: ayahs,
-  isMeccan: true,
-);
+import '../support/fakes.dart';
 
 void main() {
   final day = CivilDate(2026, 3, 10);
-  final surahs = [_surah(1, 3), _surah(2, 2)];
+  final surahs = [surah(1, 3), surah(2, 2)];
   AyahRef at(int surah, int ayah) => (surah: surah, ayah: ayah);
 
   test('the goal is reached once a day, and repeats do not count', () {

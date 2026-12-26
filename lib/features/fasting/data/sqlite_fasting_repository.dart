@@ -1,3 +1,4 @@
+import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -11,12 +12,10 @@ final class SqliteFastingRepository implements FastingRepository {
 
   @override
   Future<FastingAnswer?> latest() async {
-    final row = _db.select('SELECT text FROM value WHERE key = ?', [
-      _key,
-    ]).firstOrNull;
-    if (row == null) return null;
+    final text = _db.value(_key);
+    if (text == null) return null;
     try {
-      final [day, answer] = (row['text'] as String).split('|');
+      final [day, answer] = text.split('|');
       return (day: CivilDate.parse(day), fasting: answer == 'yes');
     } on Object {
       // Alarms are planned with this. An answer for one day is not worth them.
@@ -25,8 +24,6 @@ final class SqliteFastingRepository implements FastingRepository {
   }
 
   @override
-  Future<void> save(FastingAnswer answer) async => _db.execute(
-    'INSERT OR REPLACE INTO value VALUES (?, ?)',
-    [_key, '${answer.day}|${answer.fasting ? 'yes' : 'no'}'],
-  );
+  Future<void> save(FastingAnswer answer) async =>
+      _db.setValue(_key, '${answer.day}|${answer.fasting ? 'yes' : 'no'}');
 }

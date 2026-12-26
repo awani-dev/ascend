@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/angles.dart';
+
 /// The eight phases, in the order the moon passes through them.
 enum MoonPhase {
   newMoon,
@@ -34,8 +36,8 @@ abstract final class Moon {
   /// in the years the app covers.
   static const _clockLag = Duration(seconds: 70);
 
-  static double _sin(double degrees) => math.sin(degrees * math.pi / 180);
-  static double _cos(double degrees) => math.cos(degrees * math.pi / 180);
+  static double _sin(double degrees) => math.sin(radians(degrees));
+  static double _cos(double degrees) => math.cos(radians(degrees));
 
   static double _julian(DateTime at) =>
       at.millisecondsSinceEpoch / Duration.millisecondsPerDay + 2440587.5;

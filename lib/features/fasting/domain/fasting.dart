@@ -70,7 +70,7 @@ enum FastDay {
   ashura;
 
   bool includes(HijriDate date) => switch (this) {
-    ramadan => date.month == 9,
+    ramadan => date.isRamadan,
     whiteDays => date.day >= 13 && date.day <= 15,
     shawwal => date.month == 10 && date.day >= 2 && date.day <= 7,
     arafah => date.month == 12 && date.day == 9,
@@ -150,7 +150,7 @@ final class FastingPlan {
 
   bool _follows(CivilDate date, HijriDate? hijri) {
     // Its days belong to its own fast, and to no other.
-    if (hijri?.month == 9) return days.contains(FastDay.ramadan);
+    if (hijri?.isRamadan ?? false) return days.contains(FastDay.ramadan);
     return weekdays.contains(date.weekday) ||
         (everyOtherDay != null &&
             date.differenceInDays(everyOtherDay!).isEven) ||
@@ -170,10 +170,7 @@ final class FastingPlan {
   /// What speaks against the single days that were added. A weekly habit is
   /// the exception the narrations make, so its days are not among them. The
   /// days stay possible: someone may be making up a missed fast.
-  Set<FastCaution> cautions(
-    CivilDate today,
-    HijriDate? Function(CivilDate date) hijriOf,
-  ) {
+  Set<FastCaution> cautions(CivilDate today, HijriLookup hijriOf) {
     bool isFasted(CivilDate date) => includes(date, hijriOf(date));
     return {
       for (final MapEntry(key: date, value: isAdded) in changes.entries)
@@ -182,7 +179,8 @@ final class FastingPlan {
               !isFasted(date.addDays(-1)) &&
               !isFasted(date.addDays(1)))
             FastCaution.loneFriday,
-          if (hijriOf(date)?.month == 8 && hijriOf(date.addDays(2))?.month == 9)
+          if (hijriOf(date)?.month == 8 &&
+              (hijriOf(date.addDays(2))?.isRamadan ?? false))
             FastCaution.beforeRamadan,
         ],
     };
@@ -207,7 +205,7 @@ final class FastingPlan {
   }
 
   /// The first day of the plan from [from] on, or null within a year.
-  CivilDate? next(CivilDate from, HijriDate? Function(CivilDate date) hijriOf) {
+  CivilDate? next(CivilDate from, HijriLookup hijriOf) {
     for (var i = 0; i <= 366; i++) {
       final date = from.addDays(i);
       if (includes(date, hijriOf(date))) return date;
@@ -337,7 +335,7 @@ final class FastingDays {
   });
 
   final FastingPlan _plan;
-  final HijriDate? Function(CivilDate date) _hijriOf;
+  final HijriLookup _hijriOf;
   final FastingAnswer? _answer;
 
   bool isFasted(CivilDate date) {

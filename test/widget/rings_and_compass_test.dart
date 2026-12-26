@@ -18,6 +18,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -33,12 +34,7 @@ void main() {
     bool noCompass = false,
     SatelliteReading? heard,
   }) async {
-    tester.view
-      ..physicalSize = const Size(380, 800)
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = scale;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.useWindow(const Size(380, 800), textScale: scale);
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: AppSettings(onboarded: true, place: hasPlace ? place : null),
@@ -61,11 +57,6 @@ void main() {
     return app;
   }
 
-  Future<void> close(WidgetTester tester) async {
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
-  }
-
   CompassSample facing(Calibration calibration, {double? error}) => (
     // The fake field turns magnetic north two degrees to the east.
     degrees: qiblaBearing(algiers.point) - 2,
@@ -80,7 +71,7 @@ void main() {
     expect(find.text('You are facing the Qibla.'), findsOneWidget);
     expect(find.text('Compass · High accuracy'), findsOneWidget);
     expect(find.text('Within about 6°'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('it says how far to turn, and to which side', (tester) async {
@@ -104,7 +95,7 @@ void main() {
       expect(find.text('${turned.abs().round()}\u00B0'), findsOneWidget);
       expect(find.text(says), findsOneWidget);
       expect(find.text('You are facing the Qibla.'), findsNothing);
-      await close(tester);
+      await tester.leave();
     }
   });
 
@@ -119,14 +110,14 @@ void main() {
     expect(find.textContaining('has no compass'), findsOneWidget);
     expect(find.textContaining('° from north'), findsOneWidget);
     expect(find.textContaining('accuracy'), findsNothing);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('an unreliable compass does not', (tester) async {
     await open(tester, '/qibla', compass: facing(Calibration.poor), scale: 2);
     expect(find.text('You are facing the Qibla.'), findsNothing);
     expect(find.text('Compass · Low accuracy'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('an unsure one gives a rough direction and never confirms it', (
@@ -145,7 +136,7 @@ void main() {
     expect(find.text('to your right'), findsOneWidget);
     expect(find.text('Compass · Low accuracy'), findsOneWidget);
     expect(find.textContaining('off by 34°. Move the phone'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
     await open(tester, '/qibla', compass: turned(0, isDisturbed: true));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('The Qibla is roughly ahead.'), findsOneWidget);
@@ -154,7 +145,7 @@ void main() {
       find.textContaining('off by 34°. Something magnetic may be'),
       findsOneWidget,
     );
-    await close(tester);
+    await tester.leave();
   });
 
   group('satellites', () {
@@ -228,7 +219,7 @@ void main() {
         expect(find.text(title), findsOneWidget, reason: text);
         expect(find.textContaining(text), findsOneWidget);
         expect(find.textContaining('City center'), findsNothing);
-        await close(tester);
+        await tester.leave();
       }
     });
 
@@ -238,13 +229,13 @@ void main() {
       const word = 'the Qibla can be off by up to 13°';
       await open(tester, '/qibla', heard: none(.on), place: city(jeddah));
       expect(find.textContaining(word), findsOneWidget);
-      await close(tester);
+      await tester.leave();
       await open(tester, '/qibla', heard: found(jeddah), place: city(jeddah));
       expect(find.textContaining(word), findsNothing);
-      await close(tester);
+      await tester.leave();
       await open(tester, '/qibla', heard: none(.on));
       expect(find.textContaining('off by'), findsNothing);
-      await close(tester);
+      await tester.leave();
     });
 
     testWidgets('correct the Qibla, and leave the place alone', (tester) async {
@@ -259,7 +250,7 @@ void main() {
       );
       expect(find.text(angle(newYork.point)), findsOneWidget);
       expect(app.store.value.place, algiers);
-      await close(tester);
+      await tester.leave();
       // A rough or an old position is not better than the place.
       for (final reading in [
         found(newYork.point, meters: 900),
@@ -267,7 +258,7 @@ void main() {
       ]) {
         await open(tester, '/qibla', heard: reading, noCompass: true);
         expect(find.text(angle(algiers.point)), findsOneWidget);
-        await close(tester);
+        await tester.leave();
       }
     });
 
@@ -291,13 +282,13 @@ void main() {
       await tester.tap(find.text('Satellites'));
       await tester.pumpAndSettle();
       expect(find.text('Satellites · High accuracy'), findsOneWidget);
-      await close(tester);
+      await tester.leave();
 
       final off = await open(tester, '/qibla', heard: none(.turnedOff));
       await tester.tap(find.text('Satellites'));
       await tester.pumpAndSettle();
       expect(off.locator.openedSwitch, 1);
-      await close(tester);
+      await tester.leave();
     });
 
     testWidgets('rest while the app or the page is left', (tester) async {
@@ -325,7 +316,7 @@ void main() {
       router.go('/');
       await tester.pumpAndSettle();
       expect((device.satelliteStarts, device.satelliteStops), (2, 2));
-      await close(tester);
+      await tester.leave();
     });
   });
 
@@ -337,16 +328,13 @@ void main() {
     await tester.tap(find.text('Choose location'));
     await tester.pumpAndSettle();
     expect(find.text('Use my location'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('the Kaaba shows only where the compass can be trusted', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(380, 800)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(380, 800));
     final heading = SmoothHeading(tester)..moveTo(90);
 
     /// The middle of the gold band, or null without one.
@@ -424,7 +412,7 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(app.device.compassStarts, 1);
     expect(find.text('You are facing the Qibla.'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('each alarm says how long until it rings', (tester) async {
@@ -446,7 +434,7 @@ void main() {
     expect(find.text('Rings in 1 hour 5 minutes'), findsOneWidget);
     expect(find.text('Rings in 20 hours'), findsOneWidget);
     expect(find.text('Rings in 3 days 2 hours'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('tabs move their icon, and back returns home', (tester) async {
@@ -475,6 +463,6 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(seconds: 1));
     expect(current(), 2);
-    await close(tester);
+    await tester.leave();
   });
 }

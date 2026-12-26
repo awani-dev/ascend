@@ -46,7 +46,7 @@ List<_Entry> _entries(
     icon: const Icon(Icons.calculate_outlined),
     title: l.calculation,
     contents: [l.method, l.madhab, l.highLatitude, l.adjustments, l.iqama],
-    path: '/section/${SettingsSection.calculation.name}',
+    path: SettingsSection.calculation.path,
   ),
   (
     group: 1,
@@ -60,7 +60,7 @@ List<_Entry> _entries(
       l.arabicDigits,
       l.firstWeekday,
     ],
-    path: '/section/${SettingsSection.display.name}',
+    path: SettingsSection.display.path,
   ),
   (
     group: 1,
@@ -78,7 +78,7 @@ List<_Entry> _entries(
       l.progressThickness,
       l.animationSpeed,
     ],
-    path: '/section/${SettingsSection.appearance.name}',
+    path: SettingsSection.appearance.path,
   ),
   (
     group: 2,
@@ -98,7 +98,7 @@ List<_Entry> _entries(
         if (offersAdhan) l.adhanVolume,
       ],
     ],
-    path: '/section/${SettingsSection.notifications.name}',
+    path: SettingsSection.notifications.path,
   ),
   (
     group: 2,
@@ -111,7 +111,7 @@ List<_Entry> _entries(
       if (isAndroid) ...[l.alarmVolume, l.volumeRamp],
       l.testAlarm,
     ],
-    path: '/section/${SettingsSection.alarms.name}',
+    path: SettingsSection.alarms.path,
   ),
   if (isAndroid)
     (
@@ -119,7 +119,7 @@ List<_Entry> _entries(
       icon: const Icon(Icons.do_not_disturb_on_outlined),
       title: l.dnd,
       contents: [l.dndSwitch, l.dndPrayers, l.dndTimes, l.dndAllows],
-      path: '/section/${SettingsSection.doNotDisturb.name}',
+      path: SettingsSection.doNotDisturb.path,
     ),
   // iOS draws its widgets in its own style.
   if (isAndroid)
@@ -128,14 +128,14 @@ List<_Entry> _entries(
       icon: const Icon(Icons.widgets_outlined),
       title: l.homeWidget,
       contents: [l.background, l.opacity, l.textSize, l.addWidget],
-      path: '/section/${SettingsSection.widget.name}',
+      path: SettingsSection.widget.path,
     ),
   (
     group: 3,
     icon: const Icon(Icons.dark_mode_outlined),
     title: l.fasting,
     contents: [l.suhoorReminder, l.iftarReminder, l.fastingDays, l.askOnHome],
-    path: '/section/${SettingsSection.fasting.name}',
+    path: SettingsSection.fasting.path,
   ),
   (
     group: 3,
@@ -151,7 +151,7 @@ List<_Entry> _entries(
       l.hapticMilestones,
       l.dailyReset,
     ],
-    path: '/section/${SettingsSection.athkar.name}',
+    path: SettingsSection.athkar.path,
   ),
   (
     group: 3,
@@ -169,14 +169,14 @@ List<_Entry> _entries(
       l.keepAwake,
       l.resumeReading,
     ],
-    path: '/section/${SettingsSection.quran.name}',
+    path: SettingsSection.quran.path,
   ),
   (
     group: 1,
     icon: const Icon(Icons.calendar_month_outlined),
     title: l.hijriCalendar,
     contents: [l.calendarSystem, l.dayAdjustment],
-    path: '/section/${SettingsSection.hijri.name}',
+    path: SettingsSection.hijri.path,
   ),
   (
     group: 2,
@@ -190,14 +190,14 @@ List<_Entry> _entries(
     icon: const Icon(Icons.import_export_outlined),
     title: l.data,
     contents: [l.exportSettings, l.importSettings, l.resetSettings],
-    path: '/section/${SettingsSection.data.name}',
+    path: SettingsSection.data.path,
   ),
   (
     group: 4,
     icon: const Icon(Icons.info_outlined),
     title: l.about,
     contents: [l.version, l.licenses, l.credits],
-    path: '/section/${SettingsSection.about.name}',
+    path: SettingsSection.about.path,
   ),
 ];
 

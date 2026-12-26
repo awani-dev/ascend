@@ -1,5 +1,6 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
@@ -48,7 +49,8 @@ class ChallengeController extends AsyncNotifier<ChallengeRun?> {
   int _daysOfRamadan(CivilDate first) {
     var days = 1;
     while (days < 30 &&
-        ref.read(hijriOfDayProvider(first.addDays(days)))?.month == 9) {
+        (ref.read(hijriOfDayProvider(first.addDays(days)))?.isRamadan ??
+            false)) {
       days++;
     }
     return days;
@@ -104,9 +106,7 @@ final milestonesProvider =
       final reached = Milestone.reached(
         surahs: await ref.watch(surahsProvider.future),
         hifz: await ref.watch(hifzProvider.future),
-        juz: quarters.length == 240
-            ? [for (var i = 0; i < 30; i++) quarters[i * 8].start]
-            : const [],
+        juz: quarters.juzStarts,
         readings: (await ref.watch(readingsProvider.future)).all
             .fold(0, (sum, reading) => sum + reading.round - 1),
         days: await ref.watch(zadDaysProvider.future),

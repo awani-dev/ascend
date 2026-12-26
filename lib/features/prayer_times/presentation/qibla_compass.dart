@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:ascend/core/angles.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -46,9 +47,6 @@ class SmoothHeading extends ValueNotifier<double?> {
     super.dispose();
   }
 }
-
-/// Degrees from [from] to [to] the short way, positive to the right.
-double turnBetween(double from, double to) => ((to - from + 540) % 360) - 180;
 
 /// What the compass can say at the moment.
 enum QiblaState {

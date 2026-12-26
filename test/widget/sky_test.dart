@@ -19,6 +19,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 const _tromso = Place(
   point: GeoPoint(69.6496, 18.956),
@@ -327,15 +328,11 @@ void main() {
       ),
       findsNothing,
     );
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 
   testWidgets('the wind rests when the sky is out of sight', (tester) async {
-    tester.view
-      ..physicalSize = const Size(412, 340)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(412, 340));
     final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 14));
     await tester.pumpWidget(app.wrap(const AscendApp()));
     double seconds() => tester
@@ -373,8 +370,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pump();
     expect(await passed(), 0);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 
   test('the sky follows the prayer times, without jumps', () {
@@ -544,8 +540,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('No voluntary prayers until 18:50'), findsOneWidget);
     await gesture.up();
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 
   for (final language in [AppLanguage.english, AppLanguage.arabic]) {
@@ -562,13 +557,8 @@ void main() {
         ),
       );
       await tester.pumpWidget(app.wrap(const AscendApp()));
-      Future<void> settle() async {
-        for (var i = 0; i < 16; i++) {
-          await tester.pump(const Duration(milliseconds: 120));
-        }
-      }
 
-      await settle();
+      await tester.settle(16);
       expect(find.text('1:58:00'), findsOneWidget);
       final box = tester.getRect(find.byType(SkyStage));
       // To the end of the day: right, or left when reading from the right.
@@ -590,10 +580,9 @@ void main() {
         findsOneWidget,
       );
       await gesture.up();
-      await settle();
+      await tester.settle(16);
       expect(find.text('1:58:00'), findsOneWidget);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     });
   }
 }

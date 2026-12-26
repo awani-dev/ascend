@@ -94,7 +94,7 @@ class AlarmsScreen extends ConsumerWidget {
     final order = ref.watch(settingsProvider.select((s) => s.alarmOrder));
     final schedule = ref.watch(prayerScheduleProvider);
     // The next one to ring changes as time passes.
-    ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
+    ref.watch(currentMinute);
     final zones = ref.watch(servicesProvider).zones;
     final format = ref.formatter(context);
     return order.sort(

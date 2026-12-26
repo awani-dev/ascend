@@ -118,7 +118,7 @@ class _Challenges extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final isRamadan = ref.watch(hijriTodayProvider)?.month == 9;
+    final isRamadan = ref.watch(hijriTodayProvider)?.isRamadan ?? false;
     return ListView(
       shrinkWrap: true,
       padding: const EdgeInsets.only(bottom: 12),

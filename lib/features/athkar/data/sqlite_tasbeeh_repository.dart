@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -13,12 +14,10 @@ final class SqliteTasbeehRepository implements TasbeehRepository {
 
   @override
   Future<TasbeehCounts?> load() async {
-    final row = _db.select('SELECT text FROM value WHERE key = ?', [
-      _key,
-    ]).firstOrNull;
-    if (row == null) return null;
+    final text = _db.value(_key);
+    if (text == null) return null;
     try {
-      final json = jsonDecode(row['text'] as String) as Map<String, Object?>;
+      final json = jsonDecode(text) as Map<String, Object?>;
       return TasbeehCounts(
         day: CivilDate.parse(json['day']! as String),
         counts: Map<String, int>.from(json['counts']! as Map<String, Object?>),
@@ -32,14 +31,13 @@ final class SqliteTasbeehRepository implements TasbeehRepository {
   }
 
   @override
-  Future<void> save(TasbeehCounts counts) async =>
-      _db.execute('INSERT OR REPLACE INTO value VALUES (?, ?)', [
-        _key,
-        jsonEncode({
-          'day': '${counts.day}',
-          'counts': counts.counts,
-          'goals': counts.goals,
-          'last': counts.last,
-        }),
-      ]);
+  Future<void> save(TasbeehCounts counts) async => _db.setValue(
+    _key,
+    jsonEncode({
+      'day': '${counts.day}',
+      'counts': counts.counts,
+      'goals': counts.goals,
+      'last': counts.last,
+    }),
+  );
 }

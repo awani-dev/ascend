@@ -342,12 +342,18 @@ final class NotificationSettings {
     return on.triggers.isEmpty ? on.copyWith(atTime: true) : on;
   }
 
-  BellMode _bellModeOf(ReminderRule rule) => switch (rule.delivery) {
-    ReminderDelivery.silent => BellMode.silent,
-    ReminderDelivery.adhan when silenceAdhan => BellMode.silent,
-    _ when vibrateOnly => BellMode.vibrate,
-    final delivery => BellMode.of(delivery),
-  };
+  BellMode _bellModeOf(ReminderRule rule) =>
+      BellMode.of(applied(rule.delivery));
+
+  /// How [wanted] arrives once the switches for all reminders are applied. A
+  /// bell that was [isChosen] for one day goes before the one for vibrating.
+  ReminderDelivery applied(ReminderDelivery wanted, {bool isChosen = false}) =>
+      switch (wanted) {
+        ReminderDelivery.silent => wanted,
+        ReminderDelivery.adhan when silenceAdhan => ReminderDelivery.silent,
+        _ when vibrateOnly && !isChosen => ReminderDelivery.vibrate,
+        _ => wanted,
+      };
 
   /// The adhan stays the adhan while the bell is set to sound.
   ReminderDelivery _deliveryFor(BellMode mode, ReminderDelivery usual) =>

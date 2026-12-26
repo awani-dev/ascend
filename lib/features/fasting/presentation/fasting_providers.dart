@@ -57,17 +57,13 @@ final nextFastProvider = Provider.autoDispose<CivilDate?>(
 );
 
 /// Finds the Hijri date of any day, for looking through many of them.
-final hijriLookupProvider =
-    Provider.autoDispose<HijriDate? Function(CivilDate)>((ref) {
-      final adjustment = ref
-          .watch(settingsProvider.select((s) => s.hijri))
-          .dayAdjustment;
-      final hijri = ref
-          .watch(servicesProvider)
-          .hijriFor(ref.read(settingsProvider));
-      return (date) =>
-          hijri.forDaytimeOf(date, adjustment: adjustment).valueOrNull;
-    });
+final hijriLookupProvider = Provider.autoDispose<HijriLookup>((ref) {
+  final hijri = ref.watch(settingsProvider.select((s) => s.hijri));
+  return ref
+      .watch(servicesProvider)
+      .hijriFor(ref.read(settingsProvider))
+      .lookup(hijri.dayAdjustment);
+});
 
 final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
   final day = ref.watch(todayTimesProvider);

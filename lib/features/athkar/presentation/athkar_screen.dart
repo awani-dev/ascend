@@ -245,8 +245,8 @@ class _FeaturedRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: _rowPadding,
     leading: switch (category.id) {
-      'ch29' => const IconBadge(Icons.bedtime_outlined),
-      'ch1' => const IconBadge(Icons.light_mode_outlined),
+      AthkarCategory.beforeSleepId => const IconBadge(Icons.bedtime_outlined),
+      AthkarCategory.wakingUpId => const IconBadge(Icons.light_mode_outlined),
       _ => const IconBadge.art(DrawnIcon(Glyph.hands)),
     },
     title: Text(category.title(context)),

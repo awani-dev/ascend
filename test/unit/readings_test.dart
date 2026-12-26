@@ -3,23 +3,15 @@ import 'dart:io';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
-Surah _surah(int number, int ayahs) => Surah(
-  number: number,
-  nameArabic: '$number',
-  nameLatin: '$number',
-  meaning: '',
-  ayahCount: ayahs,
-  isMeccan: true,
-);
+import '../support/fakes.dart';
 
 void main() {
-  final order = AyahOrder([_surah(1, 7), _surah(2, 20), _surah(3, 5)]);
+  final order = AyahOrder([surah(1, 7), surah(2, 20), surah(3, 5)]);
 
   test('verses keep their order across surahs', () {
     expect(order.total, 32);

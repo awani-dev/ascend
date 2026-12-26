@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 void main() {
   setUpAll(() async {
@@ -60,23 +61,15 @@ void main() {
   testWidgets('another font does not cut off the time of an alarm', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(377, 831)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(377, 831));
     final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
     app.device.has24Hours = false;
     await app.services.alarms.save(
       const Alarm(id: AlarmId('a'), offset: Minutes(222)),
     );
     await tester.pumpWidget(app.wrap(const AscendApp()));
-    Future<void> settle() async {
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
 
-    await settle();
+    await tester.settle();
     final bar = tester.element(find.byType(NavigationBar));
     final router = GoRouter.of(bar);
     final settings = ProviderScope.containerOf(bar)
@@ -86,12 +79,12 @@ void main() {
     );
     await choose(InterfaceFont.lexend);
     router.go('/alarms');
-    await settle();
+    await tester.settle();
     expect(find.text('3 hours 42 minutes before Fajr'), findsOneWidget);
     router.go('/settings');
-    await settle();
+    await tester.settle();
     await choose(InterfaceFont.inter);
-    await settle();
+    await tester.settle();
     router.go('/alarms');
     await tester.pump();
     final time = find.textContaining('1:18');
@@ -101,8 +94,7 @@ void main() {
       greaterThanOrEqualTo(tester.getRect(time).right),
     );
     expect(tester.getSize(sizer).height, tester.getSize(time).height);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 }
 

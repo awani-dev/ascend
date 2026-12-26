@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -148,10 +149,9 @@ class FastingNote extends ConsumerWidget {
   }
 }
 
-/// Started minutes count, so it never says 0 before Maghrib. Only the countdown
-/// in the sky has seconds.
+/// Only the countdown in the sky has seconds.
 int _minutesUntil(WidgetRef ref, DateTime maghrib) => ref.watch(
-  nowProvider.select((now) => (maghrib.difference(now).inSeconds / 60).ceil()),
+  nowProvider.select((now) => maghrib.difference(now).startedMinutes),
 );
 
 /// The time left of the fast from Fajr on, as the one thing that matters now. A

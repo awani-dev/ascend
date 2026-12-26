@@ -56,7 +56,7 @@ final class Formatter {
 
   String time(DateTime instant, String zoneId) {
     final wall = _zones.wallClock(instant, zoneId);
-    return minuteOfDay(MinuteOfDay(wall.hour * 60 + wall.minute));
+    return minuteOfDay(.of(wall));
   }
 
   String minuteOfDay(MinuteOfDay value) {
@@ -86,7 +86,7 @@ final class Formatter {
   /// of day. Started minutes count, so it never says 0 too early.
   String untilNext(Duration remaining) => remaining.inHours > 0
       ? countdown(remaining)
-      : shortDuration((remaining.inSeconds / 60).ceil().clamp(0, 60));
+      : shortDuration(remaining.startedMinutes.clamp(0, 60));
 
   /// Spoken form of a countdown, to the minute.
   String spokenDuration(Duration remaining) {
@@ -110,6 +110,9 @@ final class Formatter {
       parts.join(display.language == AppLanguage.arabic ? ' و' : ' '),
     );
   }
+
+  /// `+2`, `0` or `-2`: how far something is moved.
+  String shift(int count) => digits('${count > 0 ? '+' : ''}$count');
 
   /// `6 h 20 min`, for places with little room.
   String shortDuration(int minutes) => digits(
@@ -221,10 +224,8 @@ final class Formatter {
 
   /// `Mon · Thu`, starting from the first day of the week.
   String weekdays(Set<int> days) => [
-    for (var i = 0; i < 7; i++)
-      if ((display.firstWeekday - 1 + i) % 7 + 1 case final day
-          when days.contains(day))
-        weekdayShort(day),
+    for (final day in display.weekdays)
+      if (days.contains(day)) weekdayShort(day),
   ].join(' · ');
 
   /// `1, 3, 13–15`: three or more in a row become a span.
@@ -317,7 +318,7 @@ final class Formatter {
 
   /// Rounded up, as a session that ends early is no disappointment.
   String aboutMinutes(Duration time) =>
-      digits(l10n.aboutMinutes((time.inSeconds / 60).ceil()));
+      digits(l10n.aboutMinutes(time.startedMinutes));
 
   /// Some scripts have a comma of their own.
   String get listSeparator => switch (display.language) {

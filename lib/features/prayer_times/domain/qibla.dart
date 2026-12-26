@@ -1,15 +1,15 @@
 import 'dart:math';
 
+import 'package:ascend/core/angles.dart';
 import 'package:ascend/features/location/domain/location.dart';
 
 const kaaba = GeoPoint(21.4224779, 39.8251832);
 
 /// Initial great-circle bearing to the Kaaba, clockwise from true north.
 double qiblaBearing(GeoPoint from) {
-  double rad(double degrees) => degrees * pi / 180;
-  final delta = rad(kaaba.longitude - from.longitude);
-  final a = rad(from.latitude);
-  final b = rad(kaaba.latitude);
+  final delta = radians(kaaba.longitude - from.longitude);
+  final a = radians(from.latitude);
+  final b = radians(kaaba.latitude);
   final bearing = atan2(sin(delta), cos(a) * tan(b) - sin(a) * cos(delta));
   return (bearing * 180 / pi + 360) % 360;
 }
@@ -29,10 +29,9 @@ double qiblaError(GeoPoint from, double meters) {
       from.longitude +
           meters *
               sin(angle) /
-              (metersPerDegree * max(0.01, cos(from.latitude * pi / 180))),
+              (metersPerDegree * max(0.01, cos(radians(from.latitude)))),
     );
-    final off = (qiblaBearing(other) - bearing + 540) % 360 - 180;
-    worst = max(worst, off.abs());
+    worst = max(worst, turnBetween(bearing, qiblaBearing(other)).abs());
   }
   return worst;
 }

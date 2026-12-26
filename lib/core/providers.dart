@@ -144,6 +144,11 @@ final nowProvider = NotifierProvider.autoDispose<NowTicker, DateTime>(
   NowTicker.new,
 );
 
+/// Changes once a minute, for what needs no seconds.
+final currentMinute = nowProvider.select(
+  (now) => now.millisecondsSinceEpoch ~/ 60000,
+);
+
 final class NowTicker extends Notifier<DateTime> {
   Timer? _timer;
 

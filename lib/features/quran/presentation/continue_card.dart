@@ -30,7 +30,7 @@ class ContinueCard extends ConsumerWidget {
     final at = reading.place;
     final isNew = reading.last == null;
     final progress = ref.watch(readingProgressProvider).value;
-    final total = surahs.fold(0, (sum, surah) => sum + surah.ayahCount);
+    final total = surahs.ayahTotal;
     final part = (progress?.read.length ?? 0) / total;
     final surah = surahs[at.surah - 1];
     final segments = ref.watch(segmentsProvider).value ?? const [];

@@ -65,6 +65,11 @@ final class DisplaySettings {
   final bool arabicDigits;
   final int firstWeekday;
 
+  /// The seven days in the order of the user's week.
+  List<int> get weekdays => [
+    for (var i = 0; i < 7; i++) (firstWeekday - 1 + i) % 7 + 1,
+  ];
+
   DisplaySettings copyWith({
     AppLanguage? language,
     ClockFormat? clock,

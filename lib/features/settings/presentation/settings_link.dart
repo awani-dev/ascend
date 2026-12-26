@@ -23,6 +23,6 @@ class SettingsLink extends StatelessWidget {
     title: Text(title),
     subtitle: value == null ? null : Text(value!),
     trailing: const Icon(Icons.chevron_right_outlined),
-    onTap: () => unawaited(context.push('/section/${section.name}')),
+    onTap: () => unawaited(context.push(section.path)),
   );
 }

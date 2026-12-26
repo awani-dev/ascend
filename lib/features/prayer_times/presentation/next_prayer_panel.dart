@@ -51,9 +51,7 @@ class NextPrayerPanel extends ConsumerWidget {
         : schedule
               .day(schedule.dateAt(preview))
               .valueOrNull
-              ?.forbidden
-              .where((time) => time.contains(preview))
-              .firstOrNull;
+              ?.forbiddenAt(preview);
     final figure = Center(
       child: Flex(
         // A low window is wide: side by side, the number keeps its size.

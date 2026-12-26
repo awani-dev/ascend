@@ -15,7 +15,7 @@ final currentForbiddenTimeProvider = Provider.autoDispose<ForbiddenWindow?>((
       .valueOrNull;
   if (day == null) return null;
   final now = ref.watch(nowProvider);
-  return day.forbidden.where((time) => time.contains(now)).firstOrNull;
+  return day.forbiddenAt(now);
 });
 
 /// Says so while a forbidden time lasts, and when it ends.
@@ -73,7 +73,7 @@ class ForbiddenTimesCard extends ConsumerWidget {
     final now = ref.watch(currentForbiddenTimeProvider);
     final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     String time(DateTime at) => format.time(at, zone);
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final isArabic = context.languageCode == 'ar';
 
     return Card(
       child: Padding(

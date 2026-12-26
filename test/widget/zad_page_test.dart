@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:ascend/app.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -34,36 +32,17 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/assets.dart';
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 /// The Today card and the Zad page.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late Directory directory;
-  late AssetDatabases assets;
+  final assets = shippedDatabases();
   final today = CivilDate(2026, 3, 10);
 
-  setUpAll(() async {
-    await initializeDateFormatting();
-    directory = Directory.systemTemp.createTempSync('ascend_zad_page');
-    assets = AssetDatabases(directory);
-    await assets.open('quran.db');
-    await assets.open('athkar.db');
-  });
-  tearDownAll(() async {
-    (await assets.open('quran.db')).close();
-    (await assets.open('athkar.db')).close();
-    directory.deleteSync(recursive: true);
-  });
-
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 6; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 15)),
-      );
-      await tester.pump(const Duration(milliseconds: 150));
-    }
-  }
+  setUpAll(initializeDateFormatting);
 
   TestApp newApp({
     ZadSettings zad = const ZadSettings(),
@@ -82,23 +61,6 @@ void main() {
     athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
   );
 
-  Future<void> open(WidgetTester tester, TestApp app, String path) async {
-    tester.view
-      ..physicalSize = const Size(400, 860)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(app.wrap(const AscendApp()));
-    await settle(tester);
-    GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
-    await settle(tester);
-  }
-
-  /// As if the app was closed.
-  Future<void> close(WidgetTester tester) async {
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 10));
-  }
-
   ProviderContainer container(WidgetTester tester) => ProviderScope.containerOf(
     tester.element(find.byType(Navigator).first),
     listen: false,
@@ -110,7 +72,7 @@ void main() {
           .read(readingProgressProvider.notifier)
           .recordRead((surah: 1, ayah: from), (surah: 1, ayah: to)),
     );
-    await settle(tester);
+    await tester.load();
   }
 
   /// Days on which only the reading goal was kept, as before Zad.
@@ -138,7 +100,7 @@ void main() {
   testWidgets('old days go on, and the goal still counts once', (tester) async {
     final app = newApp();
     seedGoalDays(app, [1, 2, 3, 10]);
-    await open(tester, app, '/quran');
+    await tester.open(app, '/quran');
     expect(find.text('Read 2 verses'), findsOne);
     expect(find.text('0 of 2'), findsOne);
     expect(find.text('3 days in a row'), findsOne);
@@ -151,7 +113,7 @@ void main() {
     expect(find.text('4 days in a row'), findsOne);
 
     await tester.tap(find.text('Done for today'));
-    await settle(tester);
+    await tester.load();
     expect(find.text('What you read, learn and say'), findsOne);
     expect(find.text('verses read'), findsOne);
     // Three old days, the one before them, and today.
@@ -166,27 +128,27 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).last,
     );
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('a row that ended is not mentioned', (tester) async {
     final app = newApp();
     seedGoalDays(app, [6, 7, 8]);
-    await open(tester, app, '/quran');
+    await tester.open(app, '/quran');
     expect(find.text('Carry on where you stopped.'), findsOne);
     expect(find.textContaining('in a row'), findsNothing);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('reading after midnight belongs to the evening', (tester) async {
     final app = newApp(hour: 2);
-    await open(tester, app, '/quran');
+    await tester.open(app, '/quran');
     await read(tester, 1, 2);
     final days = await app.services.zad.days();
     expect(days.on(today.addDays(-1)), {ZadStep.read});
     expect(days.on(today), isEmpty);
     expect(find.text('1 day in a row'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('steps appear once they are used, and tick themselves off', (
@@ -194,30 +156,30 @@ void main() {
   ) async {
     final app = newApp(zad: const ZadSettings(withDhikr: true));
     await app.services.zad.save(verses(67, 5));
-    await open(tester, app, '/quran');
+    await tester.open(app, '/quran');
     expect(find.text('Read 2 verses'), findsOne);
     expect(find.text('Review 5 verses'), findsOne);
     expect(find.text('One round of dhikr or your athkar'), findsOne);
     expect(find.bySemanticsLabel(RegExp('0 of 3 steps done today')), findsOne);
 
     final counter = container(tester).listen(tasbeehProvider, (_, _) {});
-    await settle(tester);
+    await tester.load();
     final item = tasbeehList.firstWhere((t) => t.narratedTotal != null);
     final tasbeeh = container(tester).read(tasbeehProvider.notifier);
     for (var i = 1; i < item.narratedTotal!; i++) {
       tasbeeh.tap(item);
     }
-    await settle(tester);
+    await tester.load();
     expect((await app.services.zad.days()).steps, isEmpty);
     tasbeeh.tap(item);
-    await settle(tester);
+    await tester.load();
     counter.close();
     expect(find.bySemanticsLabel(RegExp('1 of 3 steps done today')), findsOne);
     expect(find.text('1 day in a row'), findsOne);
     await read(tester, 1, 2);
     expect(find.bySemanticsLabel(RegExp('2 of 3 steps done today')), findsOne);
     expect(find.text('Today'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('the evening athkar are a step, once all are said', (
@@ -225,7 +187,7 @@ void main() {
   ) async {
     for (final withDhikr in [false, true]) {
       final app = newApp(zad: ZadSettings(withDhikr: withDhikr));
-      await open(tester, app, '/athkar/evening');
+      await tester.open(app, '/athkar/evening');
       final scope = container(tester);
       final session = scope.read(athkarSessionKeyProvider('evening'));
       final items = scope.read(athkarItemsProvider('evening')).requireValue;
@@ -237,18 +199,18 @@ void main() {
           progress.count(dhikr);
         }
       }
-      await close(tester);
-      await open(tester, app, '/athkar/evening');
+      await tester.leave(10);
+      await tester.open(app, '/athkar/evening');
       expect((await app.services.zad.days()).steps, isEmpty);
       await tester.tap(
         find.bySemanticsLabel(RegExp('Count one repetition')).last,
       );
-      await settle(tester);
+      await tester.load();
       expect(
         (await app.services.zad.days()).on(today),
         withDhikr ? {ZadStep.dhikr} : isEmpty,
       );
-      await close(tester);
+      await tester.leave(10);
     }
   });
 
@@ -262,7 +224,7 @@ void main() {
       ...verses(2, 5, due: -60),
       ...verses(4, 176, step: 5, due: 10),
     ]);
-    await open(tester, app, '/zad');
+    await tester.open(app, '/zad');
     await tester.scrollUntilVisible(
       find.byType(StarLegend),
       300,
@@ -281,7 +243,7 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await settle(tester);
+    await tester.load();
     for (final label in [
       'Al-Faatiha, Learning, 3 of 7 verses',
       'Al-Baqara, Needs review, 5 of 286 verses',
@@ -297,14 +259,14 @@ void main() {
 
     // A known surah opens its page, another one the way to begin it.
     await tester.tap(find.bySemanticsLabel(RegExp('^An-Nisaa')));
-    await settle(tester);
+    await tester.load();
     expect(find.textContaining('Stop reviewing'), findsOne);
     await tester.binding.handlePopRoute();
-    await settle(tester);
+    await tester.load();
     await tester.tap(find.bySemanticsLabel(RegExp('^Aal-i-Imraan')));
-    await settle(tester);
+    await tester.load();
     expect(find.text('Add verses'), findsWidgets);
-    await close(tester);
+    await tester.leave(10);
     handle.dispose();
   });
 
@@ -317,13 +279,13 @@ void main() {
     ]) {
       final app = newApp(zad: const ZadSettings(withDhikr: true));
       await app.services.zad.save(verses(67, 5));
-      await open(tester, app, '/quran');
+      await tester.open(app, '/quran');
       final target = find.text(row);
       expect(tester.getSize(target).height, greaterThan(0));
       await tester.tap(target);
-      await settle(tester);
+      await tester.load();
       expect(page, findsOne, reason: row);
-      await close(tester);
+      await tester.leave(10);
     }
   });
 
@@ -331,9 +293,7 @@ void main() {
     tester,
   ) async {
     for (final scale in [1.0, 2.0]) {
-      tester.platformDispatcher.textScaleFactorTestValue = scale;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await open(tester, newApp(), '/zad');
+      await tester.open(newApp(), '/zad', textScale: scale);
       final toggle = find.byTooltip(scale == 1 ? 'Show names' : 'Show stars');
       await tester.scrollUntilVisible(
         toggle,
@@ -341,10 +301,10 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.ensureVisible(toggle);
-      await settle(tester);
+      await tester.load();
       if (scale == 1) {
         await tester.tap(toggle);
-        await settle(tester);
+        await tester.load();
       }
       await tester.scrollUntilVisible(
         find.text('Al-Faatiha'),
@@ -353,7 +313,7 @@ void main() {
       );
       expect(find.text('Not started · 0 of 7 verses'), findsOne);
       expect(tester.takeException(), isNull);
-      await close(tester);
+      await tester.leave(10);
     }
   });
 
@@ -361,13 +321,11 @@ void main() {
     final app = newApp(zad: const ZadSettings(isShown: false));
     seedGoalDays(app, [1, 2]);
     await app.services.zad.save(verses(67, 5));
-    await open(tester, app, '/quran');
+    await tester.open(app, '/quran');
     expect(find.byType(TodayCard), findsNothing);
     expect(find.text('Memorize'), findsNothing);
     await read(tester, 1, 2);
-    GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .go('/section/quran');
-    await settle(tester);
+    await tester.go('/section/quran');
     final show = find.text('Show Zad');
     await tester.scrollUntilVisible(
       show,
@@ -377,18 +335,17 @@ void main() {
     expect(find.text('Hidden everywhere. Your progress is kept.'), findsOne);
     expect(find.text('Daily goal'), findsNothing);
     await tester.tap(show);
-    await settle(tester);
+    await tester.load();
     expect(find.text('Daily goal'), findsWidgets);
-    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/quran');
-    await settle(tester);
+    await tester.go('/quran');
     expect(find.text('3 days in a row'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('without a goal the way to Zad stays', (tester) async {
-    await open(tester, newApp(goal: 0), '/quran');
+    await tester.open(newApp(goal: 0), '/quran');
     expect(find.text('Zad'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   /// Everything that was ticked off, as the session leaves it.
@@ -398,10 +355,10 @@ void main() {
       tester,
     ).read(hifzProvider).requireValue.byRef.keys) {
       unawaited(hifz.answer(ayah, Recall.known, seconds: 5));
-      await settle(tester);
+      await tester.load();
     }
     unawaited(hifz.finishDay());
-    await settle(tester);
+    await tester.load();
   }
 
   testWidgets('home names what is due, and says when it is done', (
@@ -409,23 +366,23 @@ void main() {
   ) async {
     final app = newApp();
     await app.services.zad.save(verses(67, 5));
-    await open(tester, app, '/');
+    await tester.open(app, '/');
     Finder tile(String text) => find.descendant(
       of: find.byType(MemorizeTile),
       matching: find.text(text),
     );
     expect(tile('Al-Mulk 1–5'), findsOne);
     await tester.ensureVisible(find.byType(MemorizeTile));
-    await settle(tester);
+    await tester.load();
     await tester.tap(find.byType(MemorizeTile));
-    await settle(tester);
+    await tester.load();
     expect(find.byType(HifzSessionScreen), findsOne);
     await tester.binding.handlePopRoute();
-    await settle(tester);
+    await tester.load();
     await finishReviews(tester);
     expect(tile('Al-Mulk 1–5'), findsNothing);
     expect(tile('Done today'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('without verses home leads to choosing some, unless off', (
@@ -438,19 +395,19 @@ void main() {
     ]) {
       final app = newApp(zad: zad);
       await app.services.zad.save(verses(67, count));
-      await open(tester, app, '/');
+      await tester.open(app, '/');
       expect(find.byType(ContinueReadingButton), findsOne);
       final tile = find.byType(MemorizeTile);
       expect(tile, count == 0 ? findsOne : findsNothing);
       if (count == 0) {
         expect(find.text('Start'), findsOne);
         await tester.ensureVisible(tile);
-        await settle(tester);
+        await tester.load();
         await tester.tap(tile);
-        await settle(tester);
+        await tester.load();
         expect(find.byType(HifzScreen), findsOne);
       }
-      await close(tester);
+      await tester.leave(10);
     }
   });
 
@@ -459,23 +416,23 @@ void main() {
       zad: const ZadSettings(reminder: PrayerAnchor(Prayer.isha)),
     );
     await app.services.zad.save(verses(67, 2));
-    await open(tester, app, '/');
+    await tester.open(app, '/');
     bool isPlanned() =>
         app.scheduler.plans.last.reminders.any((r) => r.id == '$today|hifz');
     await tester.pump(const Duration(seconds: 1));
-    await settle(tester);
+    await tester.load();
     expect(isPlanned(), isTrue);
     await finishReviews(tester);
     await tester.pump(const Duration(seconds: 1));
-    await settle(tester);
+    await tester.load();
     expect(isPlanned(), isFalse);
     expect(app.scheduler.plans.last.reminders, isNotEmpty);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('a challenge shows what it rests on, and starts', (tester) async {
     final app = newApp();
-    await open(tester, app, '/zad');
+    await tester.open(app, '/zad');
     final card = find.text('Challenge');
     await tester.scrollUntilVisible(
       card,
@@ -483,28 +440,28 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.ensureVisible(card);
-    await settle(tester);
+    await tester.load();
     await tester.tap(card);
-    await settle(tester);
+    await tester.load();
     // 10 March 2026 is in Ramadan, so it is offered.
     expect(find.text('The Quran in Ramadan'), findsOne);
     await tester.tap(find.text('Ten verses of al-Kahf'));
-    await settle(tester);
+    await tester.load();
     expect(find.text('Narrated'), findsOne);
     expect(find.text('Muslim 809'), findsOne);
     expect(find.text('10 days'), findsOne);
     await tester.tap(find.text('Start'));
-    await settle(tester);
+    await tester.load();
     expect(find.text('0 of 10'), findsOne);
     final run = (await app.services.zad.challenge())!;
     expect((run.challenge, run.days, run.first), (Challenge.kahf, 10, today));
     expect((await app.services.zad.hifz()).bySurah[18], hasLength(10));
     await tester.tap(find.text('Stop challenge'));
-    await settle(tester);
+    await tester.load();
     expect(await app.services.zad.challenge(), isNull);
     // The verses stay.
     expect((await app.services.zad.hifz()).bySurah[18], hasLength(10));
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('a shared link opens its challenge, or says it is unknown', (
@@ -512,39 +469,37 @@ void main() {
   ) async {
     // Weeks after Ramadan.
     final app = newApp(month: 6);
-    await open(tester, app, '/zad/challenge/ramadan');
+    await tester.open(app, '/zad/challenge/ramadan');
     expect(find.text('The Quran in Ramadan'), findsOne);
     expect(find.text('Your own goal'), findsOne);
     expect(find.text('It can be started in Ramadan.'), findsOne);
     expect(await app.services.zad.challenge(), isNull);
-    GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .go('/zad/challenge/later');
-    await settle(tester);
+    await tester.go('/zad/challenge/later');
     expect(find.textContaining('not in your Ascend'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('milestones are written down with their day', (tester) async {
     final app = newApp();
-    await open(tester, app, '/zad/milestones');
+    await tester.open(app, '/zad/milestones');
     expect(find.text('The first one comes with your first surah.'), findsOne);
-    await close(tester);
+    await tester.leave(10);
     final other = newApp();
     await other.services.zad.save(verses(112, 4, step: 4, due: 7));
-    await open(tester, other, '/zad/milestones');
+    await tester.open(other, '/zad/milestones');
     expect(find.text('First surah by heart'), findsOne);
     expect(find.byIcon(Icons.share_outlined), findsOne);
     expect(await other.services.zad.milestones(), {'surahs:1': today});
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('a pause asks for nothing and keeps the days', (tester) async {
     final app = newApp();
     seedGoalDays(app, [1, 2, 3]);
     await app.services.zad.save(verses(67, 5));
-    await open(tester, app, '/zad');
+    await tester.open(app, '/zad');
     await tester.tap(find.byTooltip('Settings'));
-    await settle(tester);
+    await tester.load();
     final pause = find.text('Pause');
     await tester.scrollUntilVisible(
       pause,
@@ -552,32 +507,32 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     await tester.ensureVisible(pause);
-    await settle(tester);
+    await tester.load();
     await tester.tap(pause);
-    await settle(tester);
+    await tester.load();
     expect(find.text('al-Bukhari 2996'), findsOne);
     await tester.tap(find.text('Until I continue'));
-    await settle(tester);
+    await tester.load();
     expect((await app.services.zad.days()).isPaused(today), isTrue);
     await tester.binding.handlePopRoute();
-    await settle(tester);
+    await tester.load();
     expect(find.text('Paused. Your days stay as they are.'), findsOne);
 
     void go(String path) =>
         GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
     go('/');
-    await settle(tester);
+    await tester.load();
     expect(find.text('Review Al-Mulk 1–5'), findsNothing);
     go('/zad/hifz');
-    await settle(tester);
+    await tester.load();
     expect(find.text('Start'), findsNothing);
     go('/quran');
-    await settle(tester);
+    await tester.load();
     await tester.tap(find.text('Continue'));
-    await settle(tester);
+    await tester.load();
     expect(find.text('Review 5 verses'), findsOne);
     expect(find.text('3 days in a row'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('the first day after a pause says how it starts', (tester) async {
@@ -586,37 +541,37 @@ void main() {
     await app.services.zad.pause(
       ZadPause(first: today.addDays(-9), last: today.addDays(-1)),
     );
-    await open(tester, app, '/zad/hifz');
+    await tester.open(app, '/zad/hifz');
     expect(find.text('Welcome back. Today starts with 5 verses.'), findsOne);
-    await close(tester);
+    await tester.leave(10);
   });
 
   testWidgets('a reminder is offered with the first verses only', (
     tester,
   ) async {
     final app = newApp();
-    await open(tester, app, '/zad/hifz');
+    await tester.open(app, '/zad/hifz');
     await tester.tap(find.text('Choose what to learn'));
-    await settle(tester);
+    await tester.load();
     final remind = find.text('Remind me');
     expect(remind, findsOne);
     expect(find.text('Off'), findsOne);
     await tester.ensureVisible(remind);
-    await settle(tester);
+    await tester.load();
     await tester.tap(remind);
-    await settle(tester);
+    await tester.load();
     await tester.tap(find.text('After a prayer'));
-    await settle(tester);
+    await tester.load();
     expect(app.store.value.zad.reminder, const PrayerAnchor(Prayer.isha));
-    await close(tester);
+    await tester.leave(10);
 
     final later = newApp();
     await later.services.zad.save(verses(67, 5));
-    await open(tester, later, '/zad/hifz');
+    await tester.open(later, '/zad/hifz');
     await tester.ensureVisible(find.text('Add verses'));
     await tester.tap(find.text('Add verses'));
-    await settle(tester);
+    await tester.load();
     expect(find.text('Remind me'), findsNothing);
-    await close(tester);
+    await tester.leave(10);
   });
 }

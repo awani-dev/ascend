@@ -11,6 +11,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -56,10 +57,7 @@ void main() {
   group('on the page', () {
     late ProviderContainer container;
     Future<void> open(WidgetTester tester, AppearanceSettings look) async {
-      tester.view
-        ..physicalSize = const Size(599, 1600)
-        ..devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+      tester.useWindow(const Size(599, 1600));
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
         settings: AppSettings(

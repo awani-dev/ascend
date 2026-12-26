@@ -11,6 +11,8 @@ final class SqliteAthkarRepository implements AthkarRepository {
   final AssetDatabases _databases;
   final Database _user;
 
+  static const _savedKey = 'athkar.saved';
+
   Future<Database> get _athkar => _databases.open('athkar.db');
 
   static const _categoryColumns =
@@ -99,19 +101,13 @@ final class SqliteAthkarRepository implements AthkarRepository {
 
   @override
   Future<List<String>> savedCategories() async {
-    final row = _user
-        .select("SELECT text FROM value WHERE key = 'athkar.saved'")
-        .firstOrNull;
-    return row == null
-        ? const []
-        : (jsonDecode(row['text'] as String) as List<Object?>).cast();
+    final ids = _user.value(_savedKey);
+    return ids == null ? const [] : (jsonDecode(ids) as List<Object?>).cast();
   }
 
   @override
-  Future<void> saveCategories(List<String> ids) async => _user.execute(
-    "INSERT OR REPLACE INTO value VALUES ('athkar.saved', ?)",
-    [jsonEncode(ids)],
-  );
+  Future<void> saveCategories(List<String> ids) async =>
+      _user.setValue(_savedKey, jsonEncode(ids));
 
   @override
   Future<void> clearProgress(String sessionKey) async => _user.execute(

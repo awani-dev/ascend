@@ -1,5 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 

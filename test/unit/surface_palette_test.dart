@@ -4,10 +4,7 @@ import 'package:ascend/platform/surface_palette.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-double _contrast(Color a, Color b) {
-  final [light, dark] = [a.computeLuminance(), b.computeLuminance()]..sort();
-  return (dark + 0.05) / (light + 0.05);
-}
+import '../support/contrast.dart';
 
 void main() {
   SurfacePalette palette(
@@ -58,7 +55,7 @@ void main() {
             ('accent on the highlight', colors.accent, highlight),
           ]) {
             expect(
-              _contrast(front, back),
+              contrast(front, back),
               greaterThanOrEqualTo(4.5),
               reason: '$name, ${theme.name}, ${phone.name}, $seed',
             );

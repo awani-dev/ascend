@@ -5,11 +5,11 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -19,10 +19,7 @@ void main() {
     (AppThemeMode.light, 1),
   ]) {
     testWidgets('no gap beside a swiped alarm, ${theme.name}', (tester) async {
-      tester.view
-        ..physicalSize = const Size(360, 700)
-        ..devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+      tester.useWindow(const Size(360, 700));
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
         settings: AppSettings(
@@ -32,19 +29,13 @@ void main() {
         ),
       );
       await app.services.alarms.save(const Alarm(id: AlarmId('one')));
-      Future<void> settle() async {
-        for (var i = 0; i < 8; i++) {
-          await tester.pump(const Duration(milliseconds: 200));
-        }
-      }
 
       final page = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(key: page, child: app.wrap(const AscendApp())),
       );
-      await settle();
-      GoRouter.of(tester.element(find.byType(NavigationBar))).go('/alarms');
-      await settle();
+      await tester.settle(13);
+      await tester.go('/alarms');
 
       final swipe = find.byType(Dismissible);
       final area = tester.getRect(swipe);
@@ -78,9 +69,8 @@ void main() {
       expect(row, contains(red));
       expect(row, isNot(contains(surface)));
       await finger.up();
-      await settle();
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.settle(13);
+      await tester.leave();
     });
   }
 }

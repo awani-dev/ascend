@@ -232,6 +232,7 @@ final class ReminderPlanner {
     required Map<CivilDate, HifzDue> hifzDue,
   }) {
     final anchor = settings.zad.reminder;
+    final quiet = settings.notifications.quietHours;
     if (!settings.notifications.enabled || anchor is! ClockAnchor) {
       return const [];
     }
@@ -244,8 +245,7 @@ final class ReminderPlanner {
         anchor.minute.hour,
         anchor.minute.minute,
       ).toUtc();
-      if (_isQuiet(anchor.minute.value, settings.notifications) ||
-          !at.isAfter(now)) {
+      if ((quiet?.contains(anchor.minute.value) ?? false) || !at.isAfter(now)) {
         continue;
       }
       reminders.add(_hifzReminder(day, at, due, settings.notifications));
@@ -273,8 +273,7 @@ final class ReminderPlanner {
     AppSettings settings,
     String zoneId,
   ) {
-    final wall = _zones.wallClock(at, zoneId);
-    return _isQuiet(wall.hour * 60 + wall.minute, settings.notifications)
+    return _isQuiet(at, zoneId, settings.notifications)
         ? null
         : _hifzReminder(day, at, due, settings.notifications);
   }
@@ -291,10 +290,7 @@ final class ReminderPlanner {
       id: '$day|hifz',
       at: at,
       subject: HifzSubject(due),
-      delivery:
-          settings.vibrateOnly && alert.delivery != ReminderDelivery.silent
-          ? ReminderDelivery.vibrate
-          : _withoutAdhan(alert.delivery),
+      delivery: settings.applied(_withoutAdhan(alert.delivery)),
       vibration: alert.vibration,
       // A recording belongs to the prayer.
       soundId: alert.delivery == ReminderDelivery.adhan
@@ -303,8 +299,11 @@ final class ReminderPlanner {
     );
   }
 
-  static bool _isQuiet(int minuteOfDay, NotificationSettings settings) =>
-      settings.quietHours?.contains(minuteOfDay) ?? false;
+  bool _isQuiet(DateTime at, String zoneId, NotificationSettings settings) =>
+      settings.quietHours?.contains(
+        MinuteOfDay.of(_zones.wallClock(at, zoneId)).value,
+      ) ??
+      false;
 
   /// The full adhan belongs to the prayer time itself, not to its reminders.
   static ReminderDelivery _withoutAdhan(ReminderDelivery delivery) =>
@@ -324,20 +323,7 @@ final class ReminderPlanner {
     String zoneId,
     NotificationSettings settings, {
     bool isChosen = false,
-  }) {
-    if (settings.silenceAdhan && wanted == ReminderDelivery.adhan) {
-      return ReminderDelivery.silent;
-    }
-    // A bell set for this very day goes before the switch for all.
-    final alert =
-        settings.vibrateOnly && !isChosen && wanted != ReminderDelivery.silent
-        ? ReminderDelivery.vibrate
-        : wanted;
-    final quiet = settings.quietHours;
-    if (quiet == null) return alert;
-    final wall = _zones.wallClock(at, zoneId);
-    return quiet.contains(wall.hour * 60 + wall.minute)
-        ? ReminderDelivery.silent
-        : alert;
-  }
+  }) => _isQuiet(at, zoneId, settings)
+      ? ReminderDelivery.silent
+      : settings.applied(wanted, isChosen: isChosen);
 }

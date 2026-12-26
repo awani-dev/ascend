@@ -64,8 +64,16 @@ extension type const Minutes(int value) {
   Duration get duration => Duration(minutes: value);
 }
 
+extension StartedMinutes on Duration {
+  /// Started minutes count, so time that is left never becomes 0 too early.
+  int get startedMinutes => (inSeconds / 60).ceil();
+}
+
 /// Minutes since local midnight.
 extension type const MinuteOfDay(int value) {
+  /// What a clock shows at [clock].
+  new of(DateTime clock) : value = clock.hour * 60 + clock.minute;
+
   int get hour => value ~/ 60;
   int get minute => value % 60;
 }

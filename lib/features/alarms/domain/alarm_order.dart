@@ -1,3 +1,4 @@
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 
 enum AlarmSort { nextRing, timeOfDay, name, added }
@@ -55,7 +56,7 @@ final class AlarmOrder {
     return [for (final (alarm, _) in keyed) alarm];
   }
 
-  static num _minuteOf(DateTime clock) => clock.hour * 60 + clock.minute;
+  static num _minuteOf(DateTime clock) => MinuteOfDay.of(clock).value;
 
   /// An alarm's id is the moment it was made, so that undoing a deletion also
   /// restores its place.

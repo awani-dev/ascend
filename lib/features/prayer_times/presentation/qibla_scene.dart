@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:ascend/core/angles.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
 import 'package:material_ui/material_ui.dart';
@@ -184,8 +185,6 @@ class _QiblaScenePainter extends CustomPainter {
   /// Where the ground leaves the view at the bottom, under the card.
   static const _nearest = 1.1;
 
-  static double _rad(double degrees) => degrees * pi / 180;
-
   /// Degrees from -180 to 180 around where the phone points.
   double _ahead(double azimuth) => turnBetween(heading, azimuth);
 
@@ -219,7 +218,7 @@ class _QiblaScenePainter extends CustomPainter {
       _drawPath(canvas, size, middle, focus);
       // How far the Kaaba is past the edge of the view. It slides out as a
       // whole, and the end of the path with it, before the icon comes.
-      final past = focus * tan(_rad(turn.abs().clamp(0, 80))) - middle;
+      final past = focus * tan(radians(turn.abs().clamp(0, 80))) - middle;
       const gone = 64.0;
       if (past < gone + _glow) _drawKaaba(canvas, project);
       if (past > gone) {
@@ -308,7 +307,7 @@ class _QiblaScenePainter extends CustomPainter {
     for (var azimuth = 0; azimuth < 360; azimuth += 10) {
       final angle = _ahead(azimuth.toDouble());
       if (angle.abs() > 72) continue;
-      final (x, y) = (sin(_rad(angle)), cos(_rad(angle)));
+      final (x, y) = (sin(radians(angle)), cos(radians(angle)));
       canvas.drawLine(
         project(x * _nearest, y * _nearest, 0)!,
         project(x * 60, y * 60, 0)!,
@@ -319,8 +318,8 @@ class _QiblaScenePainter extends CustomPainter {
       final ring = Path();
       for (var angle = -76; angle <= 76; angle += 4) {
         final Offset(:dx, :dy) = project(
-          sin(_rad(angle.toDouble())) * radius,
-          cos(_rad(angle.toDouble())) * radius,
+          sin(radians(angle.toDouble())) * radius,
+          cos(radians(angle.toDouble())) * radius,
           0,
         )!;
         angle == -76 ? ring.moveTo(dx, dy) : ring.lineTo(dx, dy);
@@ -334,7 +333,7 @@ class _QiblaScenePainter extends CustomPainter {
     for (var azimuth = 0; azimuth < 360; azimuth += 30) {
       final angle = _ahead(azimuth.toDouble());
       if (angle.abs() > 60) continue;
-      final x = middle + focus * tan(_rad(angle));
+      final x = middle + focus * tan(radians(angle));
       canvas.drawLine(
         Offset(x, horizon - 7),
         Offset(x, horizon),
@@ -373,7 +372,10 @@ class _QiblaScenePainter extends CustomPainter {
     final (near, far) = (below(_nearest), below(_distance));
     // Far to the side it only has to leave the view.
     final reach = size.width * 1.2;
-    final goal = (focus * tan(_rad(turn.clamp(-80, 80)))).clamp(-reach, reach);
+    final goal = (focus * tan(radians(turn.clamp(-80, 80)))).clamp(
+      -reach,
+      reach,
+    );
     final from = Offset(middle, near);
     final bend = Offset(middle, far + (near - far) * 0.36);
     final to = Offset(middle + goal, far);
@@ -412,7 +414,7 @@ class _QiblaScenePainter extends CustomPainter {
     Canvas canvas,
     Offset? Function(double, double, double) project,
   ) {
-    final angle = _rad(turn);
+    final angle = radians(turn);
     final (x, y) = (sin(angle) * _distance, cos(angle) * _distance);
     final heart = project(x, y, 1)!;
     final reach = _glow + 40 * confirmed;
@@ -426,7 +428,7 @@ class _QiblaScenePainter extends CustomPainter {
         ]),
     );
     // Seen from a corner, from every side the same.
-    final rotation = _rad(32) - angle;
+    final rotation = radians(32) - angle;
     final (c, s) = (cos(rotation), sin(rotation));
     Offset corner(double right, double ahead) =>
         Offset(x + right * c - ahead * s, y + right * s + ahead * c);

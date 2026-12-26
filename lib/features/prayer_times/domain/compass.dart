@@ -1,3 +1,5 @@
+import 'package:ascend/core/angles.dart';
+
 /// How far the sensor trusts itself.
 enum Calibration { unknown, poor, fair, good }
 
@@ -97,5 +99,5 @@ final class CompassReading {
       !isReliable && errorDegrees != null && errorDegrees! <= _widest;
 
   /// Degrees to turn to face [bearing], from -180 to 180.
-  double turnTo(double bearing) => ((bearing - heading + 540) % 360) - 180;
+  double turnTo(double bearing) => turnBetween(heading, bearing);
 }

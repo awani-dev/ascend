@@ -74,18 +74,12 @@ final class PlannedReminder {
     required NotificationSettings settings,
   }) {
     final rule = settings.ruleFor(prayer);
-    final left = Minutes((prayerAt.difference(now).inSeconds / 60).ceil());
+    final left = Minutes(prayerAt.difference(now).startedMinutes);
     return PlannedReminder(
       id: 'sample',
       at: now,
       subject: PrayerSubject(prayer, BeforePrayer(left), prayerAt),
-      delivery: switch (rule.delivery) {
-        ReminderDelivery.adhan when settings.silenceAdhan =>
-          ReminderDelivery.silent,
-        ReminderDelivery.silent => ReminderDelivery.silent,
-        _ when settings.vibrateOnly => ReminderDelivery.vibrate,
-        final delivery => delivery,
-      },
+      delivery: settings.applied(rule.delivery),
       vibration: rule.vibration,
       soundId: rule.soundId,
     );

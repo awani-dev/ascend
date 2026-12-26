@@ -31,7 +31,7 @@ final upcomingEventsProvider = Provider<List<UpcomingEvent>>((ref) {
       .hijriFor(ref.read(settingsProvider));
   return IslamicEvent.upcoming(
     ref.watch(todayProvider),
-    (date) => hijri.forDaytimeOf(date, adjustment: adjustment).valueOrNull,
+    hijri.lookup(adjustment),
   );
 });
 

@@ -11,6 +11,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -41,10 +42,7 @@ void main() {
     int minute = 0,
     bool followsDay = true,
   }) async {
-    tester.view
-      ..physicalSize = const Size(599, 1600)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(599, 1600));
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, hour, minute),
       settings: AppSettings(
@@ -81,8 +79,7 @@ void main() {
         AscendTheme.accent(dayAccents[time]!, Brightness.light).primary,
         reason: '$hour',
       );
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     }
   });
 
@@ -112,7 +109,6 @@ void main() {
     expect(look().followsDay, isFalse);
     expect(look().seedColor, 0xFF1F5FA8);
     semantics.dispose();
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 }

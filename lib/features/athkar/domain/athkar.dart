@@ -39,8 +39,12 @@ final class AthkarCategory {
   /// Whether [id] has the athkar of the morning or the evening.
   static bool isDaily(String id) => id == morningId || id == eveningId;
 
-  /// Shown first: after prayer, before sleep, waking up.
-  static const featuredIds = ['ch25', 'ch29', 'ch1'];
+  static const wakingUpId = 'ch1';
+  static const afterPrayerId = 'ch25';
+  static const beforeSleepId = 'ch29';
+
+  /// Shown first.
+  static const featuredIds = [afterPrayerId, beforeSleepId, wakingUpId];
 
   final String id;
   final String titleArabic;

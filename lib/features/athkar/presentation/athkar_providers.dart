@@ -176,8 +176,8 @@ extension AthkarCategoryTitle on AthkarCategory {
     _ => switch (id) {
       AthkarCategory.morningId => context.l10n.morningAthkar,
       AthkarCategory.eveningId => context.l10n.eveningAthkar,
-      'ch25' => context.l10n.afterPrayer,
-      'ch29' => context.l10n.beforeSleep,
+      AthkarCategory.afterPrayerId => context.l10n.afterPrayer,
+      AthkarCategory.beforeSleepId => context.l10n.beforeSleep,
       _ => titleEnglish,
     },
   };

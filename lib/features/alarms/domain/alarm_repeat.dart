@@ -1,8 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 
-typedef HijriLookup = HijriDate? Function(CivilDate date);
-
 /// The days on which an alarm rings.
 sealed class AlarmRepeat {
   const new();

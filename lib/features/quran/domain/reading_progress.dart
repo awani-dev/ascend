@@ -73,7 +73,7 @@ final class ReadingProgress {
             now.readIn(surah.number) >= surah.ayahCount)
           SurahFinished(surah.number),
     ];
-    final total = surahs.fold(0, (sum, surah) => sum + surah.ayahCount);
+    final total = surahs.ayahTotal;
     final isWhole = total > 0 && now.read.length >= total;
     final result = ReadingProgress(
       round: isWhole ? round + 1 : round,

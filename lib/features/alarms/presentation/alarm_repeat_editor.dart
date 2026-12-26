@@ -195,8 +195,7 @@ class _Weekly extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final first = format.display.firstWeekday;
-    final ordered = [for (var i = 0; i < 7; i++) (first - 1 + i) % 7 + 1];
+    final ordered = format.display.weekdays;
     final chosen = ordered.where(repeat.weekdays.contains).toList();
     final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     void setDayTime(int day, int time) =>

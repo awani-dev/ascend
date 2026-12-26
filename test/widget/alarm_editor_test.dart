@@ -1,31 +1,16 @@
-import 'package:ascend/app.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 extension on WidgetTester {
-  Future<void> settle() async {
-    for (var i = 0; i < 8; i++) {
-      await pump(const Duration(milliseconds: 120));
-    }
-  }
-
-  Future<void> openAlarms(TestApp app) async {
-    view
-      ..physicalSize = const Size(412, 1000)
-      ..devicePixelRatio = 1;
-    addTearDown(view.reset);
-    await pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-    GoRouter.of(element(find.byType(NavigationBar))).go('/alarms');
-    await settle();
-  }
+  Future<void> openAlarms(TestApp app) =>
+      open(app, '/alarms', size: const Size(412, 1000));
 
   Future<void> tapText(String text) async {
     // The text of a chosen chip lies beside its checkmark and does not take
@@ -36,11 +21,6 @@ extension on WidgetTester {
     await settle();
     await tap(target);
     await settle();
-  }
-
-  Future<void> stop() async {
-    await pumpWidget(const SizedBox());
-    await pump(const Duration(seconds: 1));
   }
 }
 
@@ -79,7 +59,7 @@ void main() {
     await tester.tapText('30');
     await tester.tapText('Save');
     expect(find.text('Yearly · 21–29 Ramadan'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('before, at or after a prayer, and by how much', (tester) async {
@@ -107,7 +87,7 @@ void main() {
     expect(saved.anchor, const PrayerAnchor(Prayer.asr));
     expect(saved.direction, AlarmDirection.after);
     expect(saved.offset, const Minutes(45));
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('all seven days chosen one by one stay in sight', (tester) async {
@@ -123,7 +103,7 @@ void main() {
     expect(find.text('Mon'), findsOneWidget);
     await tester.tapText('Save');
     expect(find.text('Every day'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('what is folded says what it is set to', (tester) async {
@@ -143,6 +123,6 @@ void main() {
     await tester.settle();
     await tester.tapText('Vibrate');
     expect(find.text('Snooze: 9 minutes'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 }

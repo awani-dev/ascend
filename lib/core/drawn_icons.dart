@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:ascend/core/angles.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -291,7 +292,7 @@ class _GlyphPainter extends CustomPainter {
     List<int> degrees,
   ) {
     for (final angle in degrees) {
-      final way = Offset.fromDirection(angle * pi / 180);
+      final way = Offset.fromDirection(radians(angle.toDouble()));
       canvas.drawLine(center + way * from, center + way * (from + 1.2), line);
     }
   }

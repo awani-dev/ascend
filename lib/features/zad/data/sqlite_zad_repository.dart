@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/zad/data/zad_rows.dart';
@@ -23,7 +24,7 @@ final class SqliteZadRepository implements ZadRepository {
 
   @override
   Future<void> save(Iterable<HifzAyah> ayahs) async =>
-      _transaction(() => ayahs.forEach(_store));
+      _db.transaction(() => ayahs.forEach(_store));
 
   void _store(HifzAyah ayah) => _db.execute(
     'INSERT OR REPLACE INTO hifz(surah, ayah, place, step, due, last, slips) '
@@ -32,7 +33,7 @@ final class SqliteZadRepository implements ZadRepository {
   );
 
   @override
-  Future<void> remove(Iterable<AyahRef> refs) async => _transaction(() {
+  Future<void> remove(Iterable<AyahRef> refs) async => _db.transaction(() {
     for (final ref in refs) {
       _db.execute('DELETE FROM hifz WHERE surah = ? AND ayah = ?', [
         ref.surah,
@@ -43,7 +44,7 @@ final class SqliteZadRepository implements ZadRepository {
 
   @override
   Future<void> saveAnswer(HifzAyah after, HifzAnswer answer) async =>
-      _transaction(() {
+      _db.transaction(() {
         _store(after);
         _db.execute(
           'INSERT INTO hifz_answer(day, surah, ayah, recall, seconds) '
@@ -111,7 +112,7 @@ final class SqliteZadRepository implements ZadRepository {
   );
 
   @override
-  Future<void> resume(CivilDate day) async => _transaction(
+  Future<void> resume(CivilDate day) async => _db.transaction(
     () => _db
       ..execute('DELETE FROM zad_pause WHERE first = ?', ['$day'])
       ..execute(
@@ -135,7 +136,7 @@ final class SqliteZadRepository implements ZadRepository {
   }
 
   @override
-  Future<void> saveChallenge(ChallengeRun? run) async => _transaction(() {
+  Future<void> saveChallenge(ChallengeRun? run) async => _db.transaction(() {
     _db.execute('DELETE FROM challenge');
     if (run != null) {
       _db.execute('INSERT INTO challenge VALUES (1, ?)', [
@@ -155,16 +156,4 @@ final class SqliteZadRepository implements ZadRepository {
     'INSERT OR IGNORE INTO milestone(name, day) VALUES (?, ?)',
     [name, '$day'],
   );
-
-  /// Runs all of [action], or none of it.
-  void _transaction(void Function() action) {
-    _db.execute('BEGIN IMMEDIATE');
-    try {
-      action();
-      _db.execute('COMMIT');
-    } on Object {
-      _db.execute('ROLLBACK');
-      rethrow;
-    }
-  }
 }

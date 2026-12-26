@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 /// The font chosen in the settings is the font of every word that is not
 /// Arabic. Arabic to read has fonts of its own there.
@@ -15,10 +16,7 @@ void main() {
   setUpAll(initializeDateFormatting);
 
   testWidgets('every page is in the chosen font', (tester) async {
-    tester.view
-      ..physicalSize = const Size(599, 2000)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(599, 2000));
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: const AppSettings(
@@ -61,7 +59,6 @@ void main() {
       }
       expect(words, greaterThan(0), reason: path);
     }
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 }

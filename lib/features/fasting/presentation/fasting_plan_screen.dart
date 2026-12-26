@@ -81,10 +81,7 @@ class FastingPlanScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
-    final firstWeekday = ref.watch(
-      settingsProvider.select((s) => s.display.firstWeekday),
-    );
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final isArabic = context.languageCode == 'ar';
 
     void edit(FastingPlan Function(FastingPlan plan) change) => ref.change(
       (s) =>
@@ -153,26 +150,24 @@ class FastingPlanScreen extends ConsumerWidget {
                         spacing: 8,
                         runSpacing: 4,
                         children: [
-                          for (var i = 0; i < 7; i++)
-                            if ((firstWeekday - 1 + i) % 7 + 1
-                                case final weekday)
-                              _PlanPart(
-                                of: (plan) => plan.weekdays.contains(weekday),
-                                builder: (isOn) => FilterChip(
-                                  label: Text(
-                                    format.weekdayShort(weekday),
-                                    semanticsLabel: format.weekdayLong(weekday),
-                                  ),
-                                  selected: isOn,
-                                  onSelected: (on) => edit(
-                                    (plan) => plan.copyWith(
-                                      weekdays: on
-                                          ? {...plan.weekdays, weekday}
-                                          : plan.weekdays.difference({weekday}),
-                                    ),
+                          for (final weekday in format.display.weekdays)
+                            _PlanPart(
+                              of: (plan) => plan.weekdays.contains(weekday),
+                              builder: (isOn) => FilterChip(
+                                label: Text(
+                                  format.weekdayShort(weekday),
+                                  semanticsLabel: format.weekdayLong(weekday),
+                                ),
+                                selected: isOn,
+                                onSelected: (on) => edit(
+                                  (plan) => plan.copyWith(
+                                    weekdays: on
+                                        ? {...plan.weekdays, weekday}
+                                        : plan.weekdays.difference({weekday}),
                                   ),
                                 ),
                               ),
+                            ),
                         ],
                       ),
                     ),

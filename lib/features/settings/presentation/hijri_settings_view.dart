@@ -39,9 +39,7 @@ class HijriSettingsView extends ConsumerWidget {
           label: l10n.dayAdjustment,
           hint: l10n.dayAdjustmentHint,
           value: hijri.dayAdjustment,
-          text: format.digits(
-            '${hijri.dayAdjustment > 0 ? '+' : ''}${hijri.dayAdjustment}',
-          ),
+          text: format.shift(hijri.dayAdjustment),
           min: -HijriSettings.maxAdjustment,
           max: HijriSettings.maxAdjustment,
           defaultValue: 0,

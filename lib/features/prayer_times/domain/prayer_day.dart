@@ -62,6 +62,10 @@ final class PrayerDay {
     ExtraTime.lastThird => lastThird,
   };
 
+  /// The forbidden time that is passing at [instant], if any.
+  ForbiddenWindow? forbiddenAt(DateTime instant) =>
+      forbidden.where((time) => time.contains(instant)).firstOrNull;
+
   Iterable<PrayerInstant> get instants =>
       Prayer.values.map((p) => (prayer: p, at: this[p], day: date));
 }

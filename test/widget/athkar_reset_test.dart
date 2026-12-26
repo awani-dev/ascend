@@ -1,15 +1,14 @@
-import 'package:ascend/app.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 /// Two dhikr, and counts that are kept as in the real table.
 final class _TwoAthkar implements AthkarRepository {
@@ -61,34 +60,21 @@ void main() {
   testWidgets('evening athkar left open begin again after the night', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(360, 700)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
     final app = TestApp(
       now: local(zone, 2026, 3, 10, 18),
       athkar: _TwoAthkar(),
     );
-    Future<void> settle() async {
-      for (var i = 0; i < 12; i++) {
-        await tester.pump(const Duration(milliseconds: 200));
-      }
-    }
 
     double done() => tester
         .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
         .value!;
     String position() => tester.widget<ValuePill>(find.byType(ValuePill)).text;
 
-    await tester.pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-    GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/read-athkar/evening');
-    await settle();
+    await tester.open(app, '/read-athkar/evening', size: const Size(360, 700));
     expect(position(), '1 / 2');
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.byType(ValuePill));
-      await settle();
+      await tester.settle(20);
     }
     expect(done(), 1);
     expect(position(), '2 / 2');
@@ -99,47 +85,29 @@ void main() {
       local(zone, 2026, 3, 11, 0, 1),
     ]) {
       app.clock.now = now;
-      await settle();
+      await tester.settle(20);
       expect(done(), 1);
     }
 
     app.clock.now = local(zone, 2026, 3, 11, 5);
-    await settle();
+    await tester.settle(20);
     expect(done(), 0);
     expect(position(), '1 / 2');
 
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
-
-  Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 12; i++) {
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-  }
 
   Future<TestApp> open(
     WidgetTester tester, {
     AthkarSettings athkar = const AthkarSettings(),
   }) async {
-    tester.view
-      ..physicalSize = const Size(599, 900)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
     final app = TestApp(
       now: local(zone, 2026, 3, 10, 17),
       athkar: _TwoAthkar(),
       settings: AppSettings(onboarded: true, place: algiers, athkar: athkar),
     );
-    await tester.pumpWidget(app.wrap(const AscendApp()));
-    await settle(tester);
+    await tester.start(app, size: const Size(599, 900));
     return app;
-  }
-
-  Future<void> close(WidgetTester tester) async {
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
   }
 
   String position(WidgetTester tester) =>
@@ -150,39 +118,39 @@ void main() {
   ) async {
     await open(tester);
     await tester.tap(find.text('Evening athkar'));
-    await settle(tester);
+    await tester.settle(20);
     final undo = find.byTooltip('Undo one');
     expect(find.text('Tap anywhere to count.'), findsOneWidget);
     // While there is nothing to undo, a tap on the button counts nothing.
     await tester.tap(undo);
     await tester.tap(find.byTooltip('Previous page'));
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '1 / 2');
     expect(find.text('Tap anywhere to count.'), findsOneWidget);
 
     await tester.tap(find.byType(CircularProgressIndicator));
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '2 / 2');
     expect(find.text('Tap anywhere to count.'), findsNothing);
     await tester.tap(undo);
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '1 / 2');
     expect(find.text('Tap anywhere to count.'), findsOneWidget);
 
     // Turning the page counts nothing, and leaves nothing to undo.
     await tester.tap(find.byTooltip('Next page'));
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '2 / 2');
     await tester.tap(undo);
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '2 / 2');
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('athkar can be counted with a keyboard', (tester) async {
     await open(tester);
     await tester.tap(find.text('Evening athkar'));
-    await settle(tester);
+    await tester.settle(20);
     final ring = find.ancestor(
       of: find.byType(CircularProgressIndicator),
       matching: find.byType(InkWell),
@@ -197,13 +165,13 @@ void main() {
     expect(ring, findsOneWidget);
     expect(isFocused(), isTrue);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await settle(tester);
+    await tester.settle(20);
     expect(position(tester), '2 / 2');
     // The next one can be counted at once.
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await settle(tester);
+    await tester.settle(20);
     expect(find.text('Done'), findsOneWidget);
-    await close(tester);
+    await tester.leave();
   });
 
   testWidgets('athkar that were said make room for the counter', (
@@ -213,21 +181,21 @@ void main() {
       await open(tester, athkar: AthkarSettings(dailyReset: resets));
       expect(find.text('Dhikr counter'), findsNothing);
       await tester.ensureVisible(find.text('Evening athkar'));
-      await settle(tester);
+      await tester.settle(20);
       await tester.tap(find.text('Evening athkar'));
-      await settle(tester);
+      await tester.settle(20);
       for (var i = 0; i < 2; i++) {
         expect(find.text('Done'), findsNothing);
         await tester.tap(find.byType(CircularProgressIndicator));
-        await settle(tester);
+        await tester.settle(20);
       }
       expect(find.text('All done. May Allah accept it.'), findsOneWidget);
       // One tap more changes nothing and does not leave the page.
       await tester.tap(find.byType(CircularProgressIndicator));
-      await settle(tester);
+      await tester.settle(20);
       expect(position(tester), '2 / 2');
       await tester.tap(find.text('Done'));
-      await settle(tester);
+      await tester.settle(20);
       expect(find.byType(ValuePill), findsNothing);
       // Counts that are kept would hide the athkar for good.
       Finder onTile(String text) => find.descendant(
@@ -236,28 +204,21 @@ void main() {
       );
       expect(onTile('Evening athkar'), resets ? findsNothing : findsOneWidget);
       expect(onTile('Dhikr counter'), resets ? findsOneWidget : findsNothing);
-      GoRouter.of(tester.element(find.byType(NavigationBar))).go('/athkar');
-      await settle(tester);
+      await tester.go('/athkar');
       expect(find.text('Done today'), resets ? findsOneWidget : findsNothing);
       expect(
         find.text('Now is the time for these'),
         resets ? findsNothing : findsOneWidget,
       );
-      await close(tester);
+      await tester.leave();
     }
   });
 
   testWidgets('the end of the athkar fits in every language with double text', (
     tester,
   ) async {
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    addTearDown(tester.view.reset);
     final problems = <String>[];
     for (final language in AppLanguage.values) {
-      tester.view
-        ..physicalSize = const Size(360, 640)
-        ..devicePixelRatio = 1;
       final app = TestApp(
         now: local(zone, 2026, 3, 10, 18),
         settings: AppSettings(
@@ -267,21 +228,21 @@ void main() {
         ),
         athkar: _TwoAthkar(),
       );
-      await tester.pumpWidget(app.wrap(const AscendApp()));
-      await settle(tester);
-      GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .go('/read-athkar/evening');
-      await settle(tester);
+      await tester.open(
+        app,
+        '/read-athkar/evening',
+        size: const Size(360, 640),
+        textScale: 2,
+      );
       for (var i = 0; i < 2; i++) {
         await tester.tapAt(const Offset(180, 200));
-        await settle(tester);
+        await tester.settle(20);
       }
       expect(find.byType(FilledButton), findsOneWidget, reason: language.name);
       if (tester.takeException() case final error?) {
         problems.add('${language.name}: $error');
       }
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     }
     expect(problems, isEmpty);
   });

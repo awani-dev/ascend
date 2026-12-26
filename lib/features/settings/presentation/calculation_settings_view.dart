@@ -91,10 +91,7 @@ class CalculationSettingsView extends ConsumerWidget {
           StepperTile(
             label: format.prayer(prayer),
             value: calculation.adjustmentFor(prayer),
-            text: format.digits(
-              '${calculation.adjustmentFor(prayer) > 0 ? '+' : ''}'
-              '${calculation.adjustmentFor(prayer)}',
-            ),
+            text: format.shift(calculation.adjustmentFor(prayer)),
             min: -CalculationSettings.maxAdjustment,
             max: CalculationSettings.maxAdjustment,
             defaultValue: 0,

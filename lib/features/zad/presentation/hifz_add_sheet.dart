@@ -101,7 +101,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
     Formatter format,
     AyahOrder order,
     List<QuranSegment> segments,
-    List<QuranDivision> quarters,
+    List<AyahRef> juzStarts,
     Surah surah,
     int last,
   ) {
@@ -129,10 +129,10 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
           format.digits(l10n.pageNumber(_page)),
         );
       case _Way.juz:
-        final from = order.indexOf(quarters[(_juz - 1) * 8].start);
-        final to = _juz == 30
+        final from = order.indexOf(juzStarts[_juz - 1]);
+        final to = _juz == juzStarts.length
             ? order.total
-            : order.indexOf(quarters[_juz * 8].start);
+            : order.indexOf(juzStarts[_juz]);
         return (
           [for (var i = from; i < to; i++) order.ayahAt(i)],
           format.digits(l10n.juzNumber(_juz)),
@@ -147,9 +147,12 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
     final format = ref.formatter(context);
     final order = ref.watch(ayahOrderProvider).value;
     final segments = ref.watch(segmentsProvider).value;
-    final quarters = ref.watch(quartersProvider).value;
+    final juzStarts = ref.watch(quartersProvider).value?.juzStarts;
     final hifz = ref.watch(hifzProvider).value;
-    if (order == null || segments == null || quarters == null || hifz == null) {
+    if (order == null ||
+        segments == null ||
+        juzStarts == null ||
+        hifz == null) {
       return const SizedBox(height: 200);
     }
     final ladder = ref.watch(settingsProvider.select((s) => s.zad)).ladder;
@@ -163,7 +166,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
       format,
       order,
       segments,
-      quarters,
+      juzStarts,
       surah,
       last,
     );
@@ -185,7 +188,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
               (_Way.surah, l10n.surah),
               (_Way.verses, l10n.someVerses),
               (_Way.page, l10n.page),
-              if (quarters.length == 240) (_Way.juz, l10n.juz),
+              if (juzStarts.isNotEmpty) (_Way.juz, l10n.juz),
             ])
               ChoiceChip(
                 label: Text(label),

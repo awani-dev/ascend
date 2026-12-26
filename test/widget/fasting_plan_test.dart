@@ -1,41 +1,17 @@
 import 'dart:ui' show Tristate;
 
-import 'package:ascend/app.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 // Thursday 7 May 2026, outside Ramadan. The White Days of this month have
 // passed.
 const _zone = 'Africa/Algiers';
-
-extension on WidgetTester {
-  /// The countdown ticks for ever, so `pumpAndSettle` would never return.
-  Future<void> settle() async {
-    for (var i = 0; i < 8; i++) {
-      await pump(const Duration(milliseconds: 120));
-    }
-  }
-
-  Future<void> start(TestApp app, {Size size = const Size(412, 915)}) async {
-    view
-      ..physicalSize = size
-      ..devicePixelRatio = 1;
-    addTearDown(view.reset);
-    await pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-  }
-
-  Future<void> stop() async {
-    await pumpWidget(const SizedBox());
-    await pump(const Duration(seconds: 1));
-  }
-}
 
 void main() {
   TestApp app({FastingPlan plan = const FastingPlan()}) => TestApp(
@@ -47,10 +23,7 @@ void main() {
     ),
   );
 
-  Future<void> openPlan(WidgetTester tester) async {
-    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/fasting');
-    await tester.settle();
-  }
+  Future<void> openPlan(WidgetTester tester) => tester.go('/fasting');
 
   Future<void> tap(WidgetTester tester, Finder target) async {
     await tester.ensureVisible(target);
@@ -84,7 +57,7 @@ void main() {
     );
     await tap(tester, find.text('Undo changes to single days'));
     expect(a.store.value.fasting.plan.changes, isEmpty);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('one weekday alone, a warning for Friday, and every other day', (
@@ -108,7 +81,7 @@ void main() {
       ),
     );
     expect(a.store.value.fasting.plan.everyOtherDay, CivilDate(2026, 5, 7));
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('Eid and days that have passed cannot be chosen', (tester) async {
@@ -124,7 +97,7 @@ void main() {
         reason: day,
       );
     }
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('a planned day counts down on home without asking', (
@@ -141,7 +114,7 @@ void main() {
     await tester.tap(find.text('No'));
     await tester.settle();
     expect(find.text('Not fasting'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('iftar appears at Fajr, and at night the answer can change', (
@@ -166,14 +139,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.settle();
     expect(find.text('Iftar in 13 h 10 min'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('home does not ask unless the user wants that', (tester) async {
     await tester.start(app());
     expect(find.text('Fasting today?'), findsNothing);
     expect(find.textContaining('Iftar in'), findsNothing);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('one tap leads back to the current month', (tester) async {
@@ -186,7 +159,7 @@ void main() {
     await tap(tester, find.byIcon(Icons.today_outlined));
     expect(find.text('May 2026'), findsOneWidget);
     expect(find.byIcon(Icons.today_outlined), findsNothing);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the calendar marks the days that are fasted', (tester) async {
@@ -199,8 +172,7 @@ void main() {
       ),
     );
     await tester.start(a);
-    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/calendar');
-    await tester.settle();
+    await tester.go('/calendar');
     // Thursdays are, except the one left out. So is the day of Arafah.
     for (final (date, isFasted) in [
       ('Thursday, May 14, 2026', true),
@@ -218,7 +190,7 @@ void main() {
     // The marks of the month are explained below it.
     expect(find.text('Fasting'), findsOneWidget);
     expect(find.text('White Days'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
     semantics.dispose();
   });
 
@@ -230,8 +202,7 @@ void main() {
     await tester.settle();
     await tester.tap(find.text('No'));
     await tester.settle();
-    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/calendar');
-    await tester.settle();
+    await tester.go('/calendar');
     expect(
       find.bySemanticsLabel(RegExp('^Thursday, May 7, 2026.*, Fasting')),
       findsNothing,
@@ -240,7 +211,7 @@ void main() {
       find.bySemanticsLabel(RegExp('^Thursday, May 14, 2026.*, Fasting')),
       findsOneWidget,
     );
-    await tester.stop();
+    await tester.leave();
     semantics.dispose();
   });
 
@@ -250,6 +221,6 @@ void main() {
     await tester.start(a);
     expect(find.text('Fasting today?'), findsNothing);
     expect(find.text('No fasting on this day'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 }

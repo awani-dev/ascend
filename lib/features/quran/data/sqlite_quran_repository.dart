@@ -15,6 +15,9 @@ final class SqliteQuranRepository implements QuranRepository {
   final AssetDatabases _databases;
   final Database _user;
 
+  /// Under this name, the reading that goes on.
+  static const _currentReading = 'quran.reading';
+
   Future<Database> get _quran => _databases.open('quran.db');
 
   @override
@@ -127,23 +130,16 @@ final class SqliteQuranRepository implements QuranRepository {
 
   @override
   Future<Readings> readings() async {
-    final current = _user.select(
-      "SELECT text FROM value WHERE key = 'quran.reading'",
-    );
-    return Readings(
-      [
-        for (final row in _user.select(
-          'SELECT * FROM quran_reading ORDER BY reading',
-        ))
-          Reading.fromJson(
-            row['reading'] as int,
-            jsonDecode(row['json'] as String) as Map<String, Object?>,
-          ),
-      ],
-      currentId: current.isEmpty
-          ? null
-          : int.parse(current.first['text'] as String),
-    );
+    final current = _user.value(_currentReading);
+    return Readings([
+      for (final row in _user.select(
+        'SELECT * FROM quran_reading ORDER BY reading',
+      ))
+        Reading.fromJson(
+          row['reading'] as int,
+          jsonDecode(row['json'] as String) as Map<String, Object?>,
+        ),
+    ], currentId: current == null ? null : int.parse(current));
   }
 
   @override
@@ -155,13 +151,11 @@ final class SqliteQuranRepository implements QuranRepository {
   );
 
   @override
-  Future<void> chooseReading(int id) async => _user.execute(
-    "INSERT OR REPLACE INTO value VALUES ('quran.reading', ?)",
-    ['$id'],
-  );
+  Future<void> chooseReading(int id) async =>
+      _user.setValue(_currentReading, '$id');
 
   @override
-  Future<void> deleteReading(int id) async => _transaction(() {
+  Future<void> deleteReading(int id) async => _user.transaction(() {
     _user
       ..execute('DELETE FROM quran_reading WHERE reading = ?', [id])
       // Nothing has the id 0, but the day still counts its verses.
@@ -229,7 +223,7 @@ final class SqliteQuranRepository implements QuranRepository {
     required CivilDate day,
     required int round,
     required bool reachedGoal,
-  }) async => _transaction(() {
+  }) async => _user.transaction(() {
     for (final ref in refs) {
       _user.execute('INSERT OR IGNORE INTO quran_read VALUES (?, ?, ?, ?, ?)', [
         reading.id,
@@ -246,16 +240,4 @@ final class SqliteQuranRepository implements QuranRepository {
     }
     _store(reading);
   });
-
-  /// Runs all of [action], or none of it.
-  void _transaction(void Function() action) {
-    _user.execute('BEGIN IMMEDIATE');
-    try {
-      action();
-      _user.execute('COMMIT');
-    } on Object {
-      _user.execute('ROLLBACK');
-      rethrow;
-    }
-  }
 }

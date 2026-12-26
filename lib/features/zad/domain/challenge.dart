@@ -155,7 +155,7 @@ final class ChallengeRun {
           total: verses.length,
         );
       case ChallengeKind.read:
-        final total = surahs.fold(0, (sum, s) => sum + s.ayahCount);
+        final total = surahs.ayahTotal;
         return (done: min(versesRead, total), total: total);
       case ChallengeKind.steady || ChallengeKind.mornings:
         final total = days ?? challenge.days!;

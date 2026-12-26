@@ -305,7 +305,7 @@ class _NextPhases extends ConsumerWidget {
     final zones = ref.watch(servicesProvider).zones;
     final zone = ref.watch(moonZoneProvider);
     // A phase stays listed until the minute it happens.
-    ref.watch(nowProvider.select((now) => now.millisecondsSinceEpoch ~/ 60000));
+    ref.watch(currentMinute);
     final moments = Moon.next(ref.read(nowProvider));
     return Card(
       child: Padding(

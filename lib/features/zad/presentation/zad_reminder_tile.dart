@@ -109,6 +109,6 @@ class ZadReminderTile extends ConsumerWidget {
 
   static int _minuteOf(WidgetRef ref, DateTime at, String zoneId) {
     final wall = ref.watch(servicesProvider).zones.wallClock(at, zoneId);
-    return wall.hour * 60 + wall.minute;
+    return MinuteOfDay.of(wall).value;
   }
 }

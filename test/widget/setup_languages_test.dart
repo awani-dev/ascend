@@ -5,6 +5,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 /// Every step of the setup in every language, on a small phone with double
 /// text. Words that do not fit show up as an overflow, which fails the test.
@@ -15,17 +16,8 @@ void main() {
   testWidgets('the setup fits in every language with double text', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(360, 640)
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.view.reset);
+    tester.useWindow(const Size(360, 640), textScale: 2);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    Future<void> settle() async {
-      for (var i = 0; i < 6; i++) {
-        await tester.pump(const Duration(milliseconds: 150));
-      }
-    }
 
     final problems = <String>[];
     for (final language in AppLanguage.values) {
@@ -39,17 +31,16 @@ void main() {
           ),
         );
         await tester.pumpWidget(app.wrap(const AscendApp()));
-        await settle();
+        await tester.settle();
         // Without a place the second step is the last one that can be reached.
         for (var step = 1; step <= (place == null ? 2 : 5); step++) {
           final error = tester.takeException();
           if (error != null) problems.add('${language.name}, $step: $error');
           if (step == 5) break;
           await tester.tap(find.byType(FilledButton).last, warnIfMissed: false);
-          await settle();
+          await tester.settle();
         }
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 1));
+        await tester.leave();
       }
     }
     expect(problems, isEmpty);

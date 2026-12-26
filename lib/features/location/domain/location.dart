@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:ascend/core/angles.dart';
 import 'package:ascend/core/result.dart';
 
 final class GeoPoint {
@@ -20,12 +21,11 @@ final class GeoPoint {
   }
 
   double metersTo(GeoPoint other) {
-    double rad(double degrees) => degrees * pi / 180;
     final h =
-        pow(sin(rad(other.latitude - latitude) / 2), 2) +
-        cos(rad(latitude)) *
-            cos(rad(other.latitude)) *
-            pow(sin(rad(other.longitude - longitude) / 2), 2);
+        pow(sin(radians(other.latitude - latitude) / 2), 2) +
+        cos(radians(latitude)) *
+            cos(radians(other.latitude)) *
+            pow(sin(radians(other.longitude - longitude) / 2), 2);
     return 12742000 * asin(min(1, sqrt(h)));
   }
 
@@ -52,6 +52,26 @@ final class Place {
     this.countryCode,
     this.accuracyMeters,
   });
+
+  /// A place that has only its position, named after the nearest [city].
+  factory near(
+    Place? city, {
+    required GeoPoint point,
+    required String zoneId,
+    required LocationSource source,
+    double? accuracyMeters,
+  }) => Place(
+    point: point,
+    zoneId: zoneId,
+    name:
+        city?.name ??
+        '${point.latitude.toStringAsFixed(2)}, '
+            '${point.longitude.toStringAsFixed(2)}',
+    arabicName: city?.arabicName,
+    countryCode: city?.countryCode,
+    source: source,
+    accuracyMeters: accuracyMeters,
+  );
 
   factory fromJson(Map<String, Object?> json) => Place(
     point: GeoPoint(
@@ -153,17 +173,11 @@ final class PlaceDetector {
       case Err(:final failure):
         return Err(failure);
       case Ok(value: (:final point, :final accuracyMeters)):
-        final city = await _cities.nearest(point);
-        final coordinates =
-            '${point.latitude.toStringAsFixed(2)}, '
-            '${point.longitude.toStringAsFixed(2)}';
         return Ok(
-          Place(
+          Place.near(
+            await _cities.nearest(point),
             point: point,
             zoneId: await _locator.deviceZoneId(),
-            name: city?.name ?? coordinates,
-            arabicName: city?.arabicName,
-            countryCode: city?.countryCode,
             source: LocationSource.gps,
             accuracyMeters: accuracyMeters,
           ),

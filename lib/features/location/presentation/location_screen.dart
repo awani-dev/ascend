@@ -305,17 +305,11 @@ class _ManualFormState extends ConsumerState<_ManualForm> {
       _isZoneUnknown = zone == null;
     });
     if (point case Ok(:final value) when zone != null) {
-      final near = await cities.nearest(value);
       await widget.onPicked(
-        Place(
+        Place.near(
+          await cities.nearest(value),
           point: value,
           zoneId: zone,
-          name:
-              near?.name ??
-              '${value.latitude.toStringAsFixed(2)}, '
-                  '${value.longitude.toStringAsFixed(2)}',
-          arabicName: near?.arabicName,
-          countryCode: near?.countryCode,
           source: LocationSource.manual,
         ),
       );

@@ -430,6 +430,16 @@ final class FakeFiles extends UserFiles {
   Future<String?> import() async => file;
 }
 
+/// A surah of which only the length matters.
+Surah surah(int number, int ayahs) => Surah(
+  number: number,
+  nameArabic: '$number',
+  nameLatin: '$number',
+  meaning: '',
+  ayahCount: ayahs,
+  isMeccan: true,
+);
+
 /// Everything a widget test needs, with only the platform edges faked.
 final class TestApp {
   new({

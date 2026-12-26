@@ -9,21 +9,11 @@ import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/assets.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late Directory directory;
-  late AssetDatabases assets;
-
-  setUpAll(() {
-    directory = Directory.systemTemp.createTempSync('ascend_assets');
-    assets = AssetDatabases(directory);
-  });
-  tearDownAll(() async {
-    for (final name in ['quran.db', 'cities.db', 'athkar.db']) {
-      (await assets.open(name)).close();
-    }
-    directory.deleteSync(recursive: true);
-  });
+  final assets = shippedDatabases(['quran.db', 'cities.db', 'athkar.db']);
 
   group('Quran', () {
     late SqliteQuranRepository quran;

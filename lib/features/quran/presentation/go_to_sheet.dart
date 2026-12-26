@@ -33,7 +33,7 @@ class _GoToSheetState extends ConsumerState<_GoToSheet> {
     final format = ref.formatter(context);
     final segments = ref.watch(segmentsProvider).value ?? const [];
     final surahs = ref.watch(surahsProvider).value ?? const [];
-    final quarters = ref.watch(quartersProvider).value ?? const [];
+    final juzStarts = ref.watch(quartersProvider).value?.juzStarts ?? const [];
     if (segments.isEmpty || surahs.isEmpty) return const SizedBox(height: 200);
     final current = switch (widget.at) {
       final at? => segments.pageOf(at),
@@ -64,7 +64,7 @@ class _GoToSheetState extends ConsumerState<_GoToSheet> {
               onPressed: () => Navigator.of(context).pop(target),
               child: Text(placeName(context, format, surahs, target)),
             ),
-            if (quarters.length == 240) ...[
+            if (juzStarts.isNotEmpty) ...[
               const SizedBox(height: 20),
               Text(l10n.juz, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -72,14 +72,12 @@ class _GoToSheetState extends ConsumerState<_GoToSheet> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (var juz = 1; juz <= 30; juz++)
+                  for (final (index, start) in juzStarts.indexed)
                     Semantics(
-                      label: format.digits(l10n.juzNumber(juz)),
+                      label: format.digits(l10n.juzNumber(index + 1)),
                       excludeSemantics: true,
                       button: true,
-                      onTap: () =>
-                          Navigator.of(context)
-                              .pop(quarters[(juz - 1) * 8].start),
+                      onTap: () => Navigator.of(context).pop(start),
                       child: SizedBox(
                         width: 52,
                         height: 48,
@@ -87,10 +85,10 @@ class _GoToSheetState extends ConsumerState<_GoToSheet> {
                           style: FilledButton.styleFrom(
                             padding: const EdgeInsets.all(6),
                           ),
-                          onPressed: () =>
-                              Navigator.of(context)
-                                  .pop(quarters[(juz - 1) * 8].start),
-                          child: FittedBox(child: Text(format.digits(juz))),
+                          onPressed: () => Navigator.of(context).pop(start),
+                          child: FittedBox(
+                            child: Text(format.digits(index + 1)),
+                          ),
                         ),
                       ),
                     ),

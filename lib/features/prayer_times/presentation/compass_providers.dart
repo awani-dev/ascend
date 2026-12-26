@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:ascend/core/angles.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
-import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

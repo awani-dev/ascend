@@ -81,17 +81,33 @@ Database upgradeUserDatabase(Database db) {
     ..execute('PRAGMA synchronous = NORMAL')
     ..execute('PRAGMA busy_timeout = 4000');
   if (db.userVersion < _userVersion) {
-    db.execute('BEGIN IMMEDIATE');
+    // The versions are read again: the other connection may have been first.
+    db.transaction(() => _upgrade(db));
+  }
+  return db;
+}
+
+/// What several repositories do with the user's database.
+extension UserDatabase on Database {
+  /// Runs all of [action], or none of it.
+  void transaction(void Function() action) {
+    execute('BEGIN IMMEDIATE');
     try {
-      // The versions are read again: the other connection may have been first.
-      _upgrade(db);
-      db.execute('COMMIT');
+      action();
+      execute('COMMIT');
     } on Object {
-      db.execute('ROLLBACK');
+      execute('ROLLBACK');
       rethrow;
     }
   }
-  return db;
+
+  /// A single value that needs no table of its own.
+  String? value(String key) =>
+      select('SELECT text FROM value WHERE key = ?', [key]).firstOrNull?['text']
+          as String?;
+
+  void setValue(String key, String text) =>
+      execute('INSERT OR REPLACE INTO value VALUES (?, ?)', [key, text]);
 }
 
 const _userVersion = 5;
@@ -149,14 +165,9 @@ void _upgrade(Database db) {
 /// There can be several readings of the Quran. What was read before belongs to
 /// the first.
 void _addReadings(Database db) {
-  String? value(String key) =>
-      db.select('SELECT text FROM value WHERE key = ?', [
-            key,
-          ]).firstOrNull?['text']
-          as String?;
   final first = Reading.fromSinglePlace(
-    last: value('quran.lastRead'),
-    round: value('quran.round'),
+    last: db.value('quran.lastRead'),
+    round: db.value('quran.round'),
   );
   db
     ..execute('''

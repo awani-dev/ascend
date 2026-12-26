@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/data/databases.dart';
@@ -32,7 +31,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/assets.dart';
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 final _pages = [
   ...[
@@ -60,32 +61,14 @@ final _pages = [
 /// that do not fit show up as an overflow, which fails the test.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late Directory directory;
-  late AssetDatabases assets;
+  final assets = shippedDatabases();
 
-  setUpAll(() async {
-    await initializeDateFormatting();
-    directory = Directory.systemTemp.createTempSync('ascend_languages');
-    assets = AssetDatabases(directory);
-    await assets.open('quran.db');
-    await assets.open('athkar.db');
-  });
-  tearDownAll(() async {
-    for (final name in ['quran.db', 'athkar.db']) {
-      (await assets.open(name)).close();
-    }
-    directory.deleteSync(recursive: true);
-  });
+  setUpAll(initializeDateFormatting);
 
   testWidgets('the Qibla page fits in every language with double text', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(360, 640)
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    tester.useWindow(const Size(360, 640), textScale: 2);
     const jeddah = GeoPoint(21.54, 39.17);
     SatelliteReading heard(SatelliteAccess access, {int? age}) =>
         SatelliteReading(
@@ -139,8 +122,7 @@ void main() {
         if (error != null) {
           problems.add('${language.name}, ${satellites.access.name}: $error');
         }
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 6));
+        await tester.leave(6);
       }
     }
     expect(problems, isEmpty);
@@ -148,12 +130,7 @@ void main() {
 
   for (final language in AppLanguage.values) {
     testWidgets('${language.nativeName} fits', (tester) async {
-      tester.view
-        ..physicalSize = const Size(360, 640)
-        ..devicePixelRatio = 1;
-      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      tester.useWindow(const Size(360, 640), textScale: 1.3);
       Future<void> settle() async {
         for (var i = 0; i < 3; i++) {
           await tester.runAsync(
@@ -346,8 +323,7 @@ void main() {
       await tester.tap(prayer.at(1));
       await settle();
       check('an alarm around a prayer');
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 6));
+      await tester.leave(6);
       expect(problems, isEmpty);
     });
   }

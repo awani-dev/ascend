@@ -1,4 +1,3 @@
-import 'package:ascend/app.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -11,33 +10,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 extension on WidgetTester {
-  Future<void> settle([int steps = 8]) async {
-    for (var i = 0; i < steps; i++) {
-      await runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      await pump(const Duration(milliseconds: 120));
-    }
-  }
-
   /// Opens [page] on a screen high enough to hold all of it.
-  Future<void> open(TestApp app, String page) async {
-    view
-      ..physicalSize = const Size(412, 6000)
-      ..devicePixelRatio = 1;
-    addTearDown(view.reset);
-    await pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-    GoRouter.of(element(find.byType(NavigationBar))).go(page);
-    await settle();
-  }
-
-  Future<void> stop() async {
-    await pumpWidget(const SizedBox());
-    await pump(const Duration(seconds: 3));
-  }
+  Future<void> openAll(TestApp app, String page) =>
+      open(app, page, size: const Size(412, 6000));
 
   double top(String text) => getTopLeft(find.text(text).first).dy;
 }
@@ -55,12 +33,12 @@ void main() {
 
   group('the full adhan', () {
     Future<void> openRule(WidgetTester tester, AppSettings settings) async {
-      await tester.open(
+      await tester.openAll(
         TestApp(now: now, settings: settings),
         '/section/notifications',
       );
       await tester.tap(find.text('All prayers'));
-      await tester.settle();
+      await tester.load();
     }
 
     testWidgets('is not offered without a recording, and says how to get it', (
@@ -74,10 +52,10 @@ void main() {
       expect(find.text('Silence the adhan'), findsNothing);
       expect(find.text('Volume of your own sounds'), findsNothing);
       await tester.tap(find.text('How it alerts'));
-      await tester.settle();
+      await tester.load();
       expect(find.text('Vibrate only'), findsWidgets);
       expect(find.text('Full adhan'), findsNothing);
-      await tester.stop();
+      await tester.leave(3);
     });
 
     testWidgets('is offered once there is a recording', (tester) async {
@@ -88,9 +66,9 @@ void main() {
       expect(find.text('Silence the adhan'), findsOneWidget);
       expect(find.text('Volume of your own sounds'), findsOneWidget);
       await tester.tap(find.text('How it alerts'));
-      await tester.settle();
+      await tester.load();
       expect(find.text('Full adhan'), findsOneWidget);
-      await tester.stop();
+      await tester.leave(3);
     });
 
     testWidgets('stays for whoever chose it earlier', (tester) async {
@@ -98,14 +76,14 @@ void main() {
       expect(find.text('Full adhan'), findsOneWidget);
       expect(find.textContaining('Until then a short tone'), findsOneWidget);
       expect(find.text('Silence the adhan'), findsOneWidget);
-      await tester.stop();
+      await tester.leave(3);
     });
   });
 
   testWidgets('the reminders come first on the notification page', (
     tester,
   ) async {
-    await tester.open(TestApp(now: now), '/section/notifications');
+    await tester.openAll(TestApp(now: now), '/section/notifications');
     final order = [
       'All prayers',
       'Other times',
@@ -119,24 +97,24 @@ void main() {
     expect(find.text('Off'), findsNWidgets(2));
     expect(find.text('On'), findsOneWidget);
     await tester.tap(find.text('Quiet hours'));
-    await tester.settle();
+    await tester.load();
     await tester.tap(find.byType(Switch));
-    await tester.settle();
+    await tester.load();
     await tester.tap(find.byType(BackButton));
-    await tester.settle();
+    await tester.load();
     expect(find.text('23:00 – 04:00'), findsOneWidget);
     // Sentences instead of signs.
     expect(find.text('15 min before · At prayer time'), findsOneWidget);
-    await tester.stop();
+    await tester.leave(3);
   });
 
   testWidgets('the main switch says what being off means', (tester) async {
-    await tester.open(TestApp(now: now), '/section/notifications');
+    await tester.openAll(TestApp(now: now), '/section/notifications');
     expect(find.textContaining('For prayers, athkar'), findsOneWidget);
     await tester.tap(find.text('Reminders'));
-    await tester.settle();
+    await tester.load();
     expect(find.textContaining('No reminder arrives.'), findsOneWidget);
-    await tester.stop();
+    await tester.leave(3);
   });
 
   testWidgets('the usual method keeps the corrections and can be undone', (
@@ -152,50 +130,50 @@ void main() {
       now: now,
       settings: base.copyWith(calculation: mine),
     );
-    await tester.open(app, '/section/calculation');
+    await tester.openAll(app, '/section/calculation');
     await tester.tap(find.text('Use the usual method for my country'));
-    await tester.settle();
+    await tester.load();
     final changed = app.store.value.calculation;
     expect(changed.method, CalculationSettings.suggestedFor('DZ').method);
     expect(changed.highLatitude, HighLatitudeMode.automatic);
     expect(changed.adjustmentFor(Prayer.dhuhr), 7);
     await tester.tap(find.text('Undo'));
-    await tester.settle();
+    await tester.load();
     expect(app.store.value.calculation.toJson(), mine.toJson());
-    await tester.stop();
+    await tester.leave(3);
   });
 
   testWidgets('on iPhone nothing is shown that does nothing there', (
     tester,
   ) async {
     final app = TestApp(now: now, isAndroid: false);
-    await tester.open(app, '/section/alarms');
+    await tester.openAll(app, '/section/alarms');
     expect(find.text('Start quietly'), findsNothing);
     expect(find.text('New alarms start with these.'), findsOneWidget);
     GoRouter.of(tester.element(find.text('Sound'))).go('/alarms');
-    await tester.settle();
+    await tester.load();
     await tester.tap(find.byType(FloatingActionButton));
-    await tester.settle();
+    await tester.load();
     await tester.ensureVisible(find.text('More').last);
-    await tester.settle();
+    await tester.load();
     await tester.tap(find.text('More').last);
-    await tester.settle();
+    await tester.load();
     expect(find.text('Snooze length'), findsOneWidget);
     expect(find.text('Snoozes allowed'), findsNothing);
     final snooze = find.widgetWithText(SwitchListTile, 'Snooze');
     expect(tester.widget<SwitchListTile>(snooze).value, isTrue);
     await tester.ensureVisible(snooze);
-    await tester.settle();
+    await tester.load();
     await tester.tap(snooze);
-    await tester.settle();
+    await tester.load();
     expect(tester.widget<SwitchListTile>(snooze).value, isFalse);
-    await tester.stop();
+    await tester.leave(3);
   });
 
   testWidgets('following a journey says when it cannot work', (tester) async {
-    await tester.open(TestApp(now: now), '/location');
+    await tester.openAll(TestApp(now: now), '/location');
     expect(find.text('Works after you tap Use my location.'), findsOneWidget);
-    await tester.stop();
+    await tester.leave(3);
 
     final app = TestApp(
       now: now,
@@ -209,19 +187,19 @@ void main() {
         ),
       ),
     );
-    await tester.open(app, '/location');
+    await tester.openAll(app, '/location');
     expect(find.textContaining('it asks first'), findsOneWidget);
     await tester.tap(find.text('Update when I travel'));
-    await tester.settle();
+    await tester.load();
     expect(find.textContaining('follow by themselves'), findsOneWidget);
-    await tester.stop();
+    await tester.leave(3);
   });
 
   testWidgets('screen readers get each explanation with its control', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    await tester.open(TestApp(now: now), '/section/alarms');
+    await tester.openAll(TestApp(now: now), '/section/alarms');
     // A slider, a list of choices and a switch.
     final slider = tester
         .getSemantics(
@@ -242,20 +220,20 @@ void main() {
     expect(slider.hasAction(SemanticsAction.increase), isTrue);
     // Said once, with the slider, and not again on its own.
     expect(find.bySemanticsLabel(RegExp('gets louder')), findsNothing);
-    await tester.stop();
+    await tester.leave(3);
 
-    await tester.open(TestApp(now: now), '/section/calculation');
+    await tester.openAll(TestApp(now: now), '/section/calculation');
     expect(
       find.bySemanticsLabel(RegExp(r'Asr time[\s\S]*schools differ')),
       findsOneWidget,
     );
-    await tester.stop();
+    await tester.leave(3);
 
-    await tester.open(TestApp(now: now), '/');
+    await tester.openAll(TestApp(now: now), '/');
     final bell = tester.getSemantics(find.byTooltip(RegExp('^Asr · Sound')));
     expect(bell.hint, 'Change to Vibrate only');
     expect(bell.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
-    await tester.stop();
+    await tester.leave(3);
     handle.dispose();
   });
 }

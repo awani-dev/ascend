@@ -25,9 +25,7 @@ final class SchedulePlanBuilder {
     FastingAnswer? fastingAnswer,
     Map<CivilDate, HifzDue> hifzDue = const {},
   }) {
-    HijriDate? hijriOf(CivilDate date) => _hijri
-        .forDaytimeOf(date, adjustment: settings.hijri.dayAdjustment)
-        .valueOrNull;
+    final hijriOf = _hijri.lookup(settings.hijri.dayAdjustment);
     final today = schedule.dateAt(now);
     final days = schedule.days(today.addDays(-1), limits.days + 2).toList();
     final fastingDays = FastingDays(

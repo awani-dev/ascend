@@ -10,6 +10,8 @@ final class HijriDate {
   final int month;
   final int day;
 
+  bool get isRamadan => month == 9;
+
   @override
   bool operator ==(Object other) =>
       other is HijriDate &&
@@ -23,6 +25,9 @@ final class HijriDate {
   @override
   String toString() => '$year-$month-$day AH';
 }
+
+/// Finds the Hijri date of a day. Null where the calendar has none.
+typedef HijriLookup = HijriDate? Function(CivilDate date);
 
 enum HijriSystem { ummAlQura, tabular }
 
@@ -114,6 +119,10 @@ final class HijriDateResolver {
   Result<HijriDate> forDaytimeOf(CivilDate date, {int adjustment = 0}) =>
       _calendar.fromCivil(date.addDays(adjustment));
 
+  /// [forDaytimeOf] for rules that look at many days.
+  HijriLookup lookup(int adjustment) =>
+      (date) => forDaytimeOf(date, adjustment: adjustment).valueOrNull;
+
   Result<HijriDate> dateAt({
     required PrayerSchedule schedule,
     required DateTime now,
@@ -155,10 +164,7 @@ enum IslamicEvent {
 
   /// The next occurrence of each yearly event, soonest first, from [from] on.
   /// White Days are left out because they come every month.
-  static List<UpcomingEvent> upcoming(
-    CivilDate from,
-    HijriDate? Function(CivilDate date) hijriOf,
-  ) {
+  static List<UpcomingEvent> upcoming(CivilDate from, HijriLookup hijriOf) {
     final found = <IslamicEvent, UpcomingEvent>{};
     // A Hijri year has at most 355 days, so every event falls within one.
     var step = 1;
@@ -201,10 +207,7 @@ final class MonthSpan {
   }
 
   /// The Hijri month that holds [date], or null outside the calendar's range.
-  static MonthSpan? hijri(
-    CivilDate date,
-    HijriDate? Function(CivilDate date) hijriOf,
-  ) {
+  static MonthSpan? hijri(CivilDate date, HijriLookup hijriOf) {
     final at = hijriOf(date);
     if (at == null) return null;
     final first = date.addDays(1 - at.day);

@@ -4,11 +4,10 @@ import 'package:ascend/app.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 /// The month is a table where it fits and a list where it would hide more than
 /// a column. The font of the tests is much wider than a real one, so this uses
@@ -41,23 +40,14 @@ void main() {
     (800.0, 2.0, 2),
   ]) {
     testWidgets('the month $width wide with text times $scale', (tester) async {
-      tester.view
-        ..physicalSize = Size(width, 9000)
-        ..devicePixelRatio = 1;
-      tester.platformDispatcher.textScaleFactorTestValue = scale;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
       final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
-      Future<void> settle() async {
-        for (var i = 0; i < 6; i++) {
-          await tester.pump(const Duration(milliseconds: 200));
-        }
-      }
 
-      await tester.pumpWidget(app.wrap(const AscendApp()));
-      await settle();
-      GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/month');
-      await settle();
+      await tester.open(
+        app,
+        '/month',
+        size: Size(width, 9000),
+        textScale: scale,
+      );
       expect(find.text('Isha'), findsNWidgets(names));
       expect(find.text('19:40'), findsNWidgets(31));
       if (names == 31) {
@@ -67,18 +57,12 @@ void main() {
         }
       }
       expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     });
   }
 
   testWidgets('a long name stands on one line with its time', (tester) async {
-    tester.view
-      ..physicalSize = const Size(360, 9000)
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    tester.useWindow(const Size(360, 9000), textScale: 2);
     for (final clock in ClockFormat.values) {
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
@@ -88,24 +72,17 @@ void main() {
           display: DisplaySettings(language: .german, clock: clock),
         ),
       );
-      Future<void> settle() async {
-        for (var i = 0; i < 6; i++) {
-          await tester.pump(const Duration(milliseconds: 200));
-        }
-      }
 
       await tester.pumpWidget(app.wrap(const AscendApp()));
-      await settle();
-      GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/month');
-      await settle();
+      await tester.settle(10);
+      await tester.go('/month');
       final name = tester.getRect(find.text('Sonnenaufgang').first);
       final time = tester.getRect(find.textContaining('6:30').first);
       expect(time.left, greaterThan(name.right - 1));
       expect(time.top, lessThan(name.bottom));
       expect(time.right, lessThanOrEqualTo(360));
       expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     }
   });
 }

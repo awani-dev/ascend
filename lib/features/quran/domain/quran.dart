@@ -18,6 +18,10 @@ final class Surah {
   final bool isMeccan;
 }
 
+extension AyahTotal on List<Surah> {
+  int get ayahTotal => fold(0, (sum, surah) => sum + surah.ayahCount);
+}
+
 typedef AyahRef = ({int surah, int ayah});
 
 /// In the order of the Quran.
@@ -79,6 +83,11 @@ extension QuranPages on List<QuranSegment> {
 }
 
 extension QuranJuz on List<QuranDivision> {
+  /// The first verse of each juz, or none while the quarters are not there.
+  List<AyahRef> get juzStarts => length == 240
+      ? [for (var i = 0; i < 30; i++) this[i * 8].start]
+      : const [];
+
   /// The juz that [ref] is in, from 1 to 30.
   int juzOf(AyahRef ref) {
     final next = indexWhere(

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:ascend/app.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
@@ -31,33 +30,11 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
-import '../support/home.dart';
+import '../support/tester.dart';
 
 const _zone = 'Africa/Algiers';
 
 extension on WidgetTester {
-  /// The countdown ticks for ever, so `pumpAndSettle` would never return.
-  Future<void> settle() async {
-    for (var i = 0; i < 8; i++) {
-      await pump(const Duration(milliseconds: 120));
-    }
-  }
-
-  Future<void> start(TestApp app, {Size size = const Size(412, 915)}) async {
-    view
-      ..physicalSize = size
-      ..devicePixelRatio = 1;
-    addTearDown(view.reset);
-    await pumpWidget(app.wrap(const AscendApp()));
-    await settle();
-  }
-
-  /// Removes the app and lets its timers finish.
-  Future<void> stop() async {
-    await pumpWidget(const SizedBox());
-    await pump(const Duration(seconds: 1));
-  }
-
   Future<void> openTab(String label) async {
     await tap(
       find.descendant(
@@ -94,15 +71,15 @@ void main() {
       await tester.start(a);
       expect(find.text('Algiers'), findsOneWidget);
       expect(find.textContaining('2:45:00'), findsOneWidget);
-      await openWholeDay(tester);
+      await tester.openWholeDay();
       for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
-      await goBack(tester);
+      await tester.goBack();
       a.clock.now = a.clock.now.add(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.textContaining('2:44:59'), findsOneWidget);
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('the Hijri date flips while the screen is open', (
@@ -115,7 +92,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pump();
       expect(find.textContaining('22 Ramadan 1447'), findsOneWidget);
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('without a location it asks for one', (tester) async {
@@ -124,7 +101,7 @@ void main() {
         find.text('Choose your location to see prayer times.'),
         findsOneWidget,
       );
-      await tester.stop();
+      await tester.leave();
     });
   });
 
@@ -147,7 +124,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.settle();
       expect(find.text('Fast completed'), findsOneWidget);
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('no leaves a small way back, and yes can be undone', (
@@ -169,7 +146,7 @@ void main() {
       await tester.settle();
       expect(find.text('Not fasting'), findsOneWidget);
       expect((await a.services.fasting.latest())?.fasting, isFalse);
-      await tester.stop();
+      await tester.leave();
     });
   });
 
@@ -188,7 +165,7 @@ void main() {
     ]) {
       router.go(path);
       await tester.settle();
-      if (path == '/') await openWholeDay(tester);
+      if (path == '/') await tester.openWholeDay();
       final page = find.byType(Scrollable).hitTestable().first;
       await tester.drag(page, const Offset(0, -200));
       await tester.settle();
@@ -219,7 +196,7 @@ void main() {
     );
     await tester.settle();
     expect(a.device.statusBarVisible, isTrue);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the top bar scrolls away with the page', (tester) async {
@@ -241,7 +218,7 @@ void main() {
     await tester.drag(find.text('Location'), const Offset(0, -300));
     await tester.settle();
     expect(title.hitTestable(), findsNothing);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('tasbeeh opens from home and goes on with the last text', (
@@ -280,7 +257,7 @@ void main() {
     expect(find.text(other.steps.first.arabic), findsOneWidget);
     expect(find.textContaining('Today: 1'), findsOneWidget);
     expect((await a.services.tasbeeh.load())?.last, other.id);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the moon opens from the calendar and shows any night', (
@@ -303,7 +280,7 @@ void main() {
     await tester.tap(find.byTooltip('Next month'));
     await tester.settle();
     expect(find.text('Shawwal'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('every prayer has a bell, and a passed one is for tomorrow', (
@@ -311,7 +288,7 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
-    await openWholeDay(tester);
+    await tester.openWholeDay();
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
     expect(
       find.byWidgetPredicate((w) => w is DrawnIcon && w.glyph == Glyph.bell),
@@ -341,7 +318,7 @@ void main() {
     await tester.tap(find.byTooltip('Next day'));
     await tester.settle();
     expect(find.byTooltip('Fajr · Vibrate only · Tomorrow'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
   testWidgets('a holiday in the calendar opens its month', (tester) async {
     await tester.start(app());
@@ -356,7 +333,7 @@ void main() {
     await tester.tap(find.text('Start of Ramadan'));
     await tester.settle();
     expect(find.text('February 2027'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('holidays are there on the first frame of the calendar', (
@@ -376,15 +353,13 @@ void main() {
       ),
       findsNothing,
     );
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the athkar sample follows the text size', (tester) async {
     final a = app();
     await tester.start(a);
-    GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/section/appearance');
-    await tester.settle();
+    await tester.go('/section/appearance');
     double shown() => tester
         .widget<Text>(find.byKey(const ValueKey('athkar-sample')))
         .style!
@@ -411,15 +386,13 @@ void main() {
       find.byTooltip('Reset Text size to default').hitTestable(),
       findsNothing,
     );
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the app icon is chosen by shape and by colour', (tester) async {
     final a = app();
     await tester.start(a);
-    GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/section/appearance');
-    await tester.settle();
+    await tester.go('/section/appearance');
     await tester.scrollUntilVisible(
       find.byTooltip('Cobalt'),
       200,
@@ -445,15 +418,13 @@ void main() {
     expect(isChosen(find.text('Dome')), isFalse);
     expect(isChosen(find.byTooltip('Cobalt')), isTrue);
     expect(isChosen(find.byTooltip('Black')), isFalse);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('a picked font shows in the sample and is saved', (tester) async {
     final a = app();
     await tester.start(a);
-    GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/section/appearance');
-    await tester.settle();
+    await tester.go('/section/appearance');
     await tester.ensureVisible(find.text('Arabic font'));
     await tester.settle();
     await tester.tap(find.text('Arabic font'));
@@ -466,7 +437,7 @@ void main() {
     expect(style.fontFamily, 'ScheherazadeNew');
     expect(style.fontFamilyFallback, ['Amiri']);
     expect(a.store.value.appearance.arabicFont, ArabicFont.scheherazade);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('tasbeeh switches by swipe or by name, each with its own count', (
@@ -507,7 +478,7 @@ void main() {
     expect(stored.last, 'subhanAllah');
     expect(stored.of(tasbeehList[0]), 1);
     expect(stored.of(tasbeehList[1]), 1);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('a goal of any size can be typed', (tester) async {
@@ -528,7 +499,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.settle();
     expect(find.text('/ 70'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('vibration can be turned down to milestones only', (
@@ -558,7 +529,7 @@ void main() {
       for (var i = 0; i < 3; i++) (HapticCue.milestone, 30),
       (HapticCue.complete, 30),
     ]);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the counter fits small and wide screens', (tester) async {
@@ -577,7 +548,7 @@ void main() {
         expect(ring.width, greaterThanOrEqualTo(48));
         expect(ring.height, greaterThanOrEqualTo(48));
       }
-      await tester.stop();
+      await tester.leave();
     }
   });
 
@@ -594,7 +565,7 @@ void main() {
       a.scheduler.plans.last.reminders.map((r) => r.id),
       isNot(contains('2026-03-10|fasting|iftar15')),
     );
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the countdown preview shows iftar while fasting', (
@@ -605,16 +576,14 @@ void main() {
     await tester.tap(find.text('Yes'));
     await tester.settle();
     expect(a.scheduler.plans.last.fasts, isNotEmpty);
-    GoRouter.of(tester.element(find.byType(NavigationBar)))
-        .go('/section/countdown');
-    await tester.settle();
+    await tester.go('/section/countdown');
     expect(find.textContaining('Iftar · '), findsOneWidget);
     await tester.ensureVisible(find.text('Iftar countdown'));
     await tester.settle();
     await tester.tap(find.text('Iftar countdown'));
     await tester.settle();
     expect(find.textContaining('Iftar · '), findsNothing);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('widget and notification previews follow their options', (
@@ -673,7 +642,7 @@ void main() {
     await tester.tap(find.text('Try a notification'));
     await tester.settle();
     expect(a.scheduler.shown, hasLength(1));
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('animations are skipped when motion is reduced', (tester) async {
@@ -681,7 +650,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
-    await openWholeDay(tester);
+    await tester.openWholeDay();
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
@@ -692,7 +661,7 @@ void main() {
       find.descendant(of: find.byType(DayScreen), matching: find.text('Fajr')),
       findsOneWidget,
     );
-    await tester.stop();
+    await tester.leave();
   });
 
   group('alarms', () {
@@ -713,7 +682,7 @@ void main() {
       expect(find.textContaining('30 minutes before Fajr'), findsWidgets);
       await tester.pump(const Duration(milliseconds: 500));
       expect(a.scheduler.plans.last.alarms, isNotEmpty);
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('the switch turns it off, a swipe deletes, undo restores', (
@@ -733,7 +702,7 @@ void main() {
       await tester.tap(find.text('Undo'));
       await tester.settle();
       expect(await a.services.alarms.all(), hasLength(1));
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('the editor deletes too, and undo keeps the place', (
@@ -756,7 +725,7 @@ void main() {
       await tester.tap(find.text('Undo'));
       await tester.settle();
       expect(top('Alarm 1'), lessThan(top('Alarm 2')));
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('the list is sorted, and the choice is saved', (tester) async {
@@ -778,7 +747,7 @@ void main() {
       expect(top('Zohr'), lessThan(top('Asr')));
       expect(a.store.value.alarmOrder.by, AlarmSort.name);
       expect(a.store.value.alarmOrder.descending, isTrue);
-      await tester.stop();
+      await tester.leave();
     });
   });
 
@@ -790,7 +759,7 @@ void main() {
       await tester.settle();
       expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Prayer time method'), findsNothing);
-      await tester.stop();
+      await tester.leave();
     });
 
     testWidgets('a change is saved and re-plans', (tester) async {
@@ -806,7 +775,7 @@ void main() {
       expect(a.store.value.notifications.enabled, isFalse);
       expect(a.scheduler.plans.length, greaterThan(before));
       expect(a.scheduler.plans.last.reminders, isEmpty);
-      await tester.stop();
+      await tester.leave();
     });
   });
 
@@ -852,7 +821,7 @@ void main() {
     await tester.settle();
     expect(a.store.value.onboarded, isTrue);
     expect(find.byType(NavigationBar), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   group('every screen lays out', () {
@@ -886,8 +855,6 @@ void main() {
     for (final MapEntry(key: name, value: (settings, scale, size))
         in variants.entries) {
       testWidgets(name, (tester) async {
-        tester.platformDispatcher.textScaleFactorTestValue = scale;
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await tester.start(
           app(
             settings: settings.copyWith(
@@ -898,6 +865,7 @@ void main() {
             ),
           ),
           size: size,
+          textScale: scale,
         );
         final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
         for (var i = 0; i < bar.destinations.length; i++) {
@@ -937,7 +905,7 @@ void main() {
         );
         await tapIn(day, 'day');
         expect(find.byType(DayScreen), findsOneWidget);
-        await goBack(tester);
+        await tester.goBack();
         final date = find.descendant(
           of: find.byType(HijriDateCard),
           matching: find.byIcon(Icons.chevron_right_outlined),
@@ -998,7 +966,7 @@ void main() {
           ),
           'a time for each day',
         );
-        await tester.stop();
+        await tester.leave();
       });
     }
   });
@@ -1022,7 +990,7 @@ void main() {
     await tester.settle();
     expect(find.text('Glory be to Allah'), findsOneWidget);
     expect(find.textContaining('Today: 32'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('the sunrise and Duha bells turn reminders on', (tester) async {
@@ -1031,7 +999,7 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     await tester.start(a);
-    await openWholeDay(tester);
+    await tester.openWholeDay();
     for (final name in ['Sunrise', 'Duha']) {
       final bell = find.byTooltip('$name · Off · Every day');
       await tester.ensureVisible(bell);
@@ -1042,7 +1010,7 @@ void main() {
     }
     expect(a.store.value.notifications.hasReminder(ExtraTime.sunrise), isTrue);
     expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('an alarm every two weeks, at a clock time', (tester) async {
@@ -1082,7 +1050,7 @@ void main() {
     expect(saved.anchor, const ClockAnchor(MinuteOfDay(360)));
     expect((saved.repeat as WeeklyRepeat).every, 2);
     expect(find.text('Every 2 weeks: Fri'), findsOneWidget);
-    await tester.stop();
+    await tester.leave();
   });
 
   testWidgets('touch targets and labels meet the guidelines', (tester) async {
@@ -1097,6 +1065,6 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
-    await tester.stop();
+    await tester.leave();
   });
 }

@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/theme.dart';
@@ -13,7 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/contrast.dart';
 import '../support/fakes.dart';
+import '../support/tester.dart';
 
 const _themes = {
   'light': AppearanceSettings(
@@ -37,11 +38,6 @@ const _themes = {
     seedColor: AppearanceSettings.monochromeSeed,
   ),
 };
-
-double _contrast(Color a, Color b) {
-  final (la, lb) = (a.computeLuminance(), b.computeLuminance());
-  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-}
 
 void main() {
   setUpAll(() async {
@@ -68,10 +64,7 @@ void main() {
 
   for (final MapEntry(key: name, value: appearance) in _themes.entries) {
     testWidgets('home in the $name theme', (tester) async {
-      tester.view
-        ..physicalSize = const Size(412, 915)
-        ..devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+      tester.useWindow(const Size(412, 915));
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 13),
         settings: AppSettings(
@@ -91,21 +84,13 @@ void main() {
         find.byType(AscendApp),
         matchesGoldenFile('goldens/home_$name.png'),
       );
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.leave();
     });
   }
 
   testWidgets('the fasting question fits one line on a narrow phone', (
     tester,
   ) async {
-    tester.view
-      ..physicalSize = const Size(360, 800)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    // A little larger, as some phone makers' fonts are wider than Roboto.
-    tester.platformDispatcher.textScaleFactorTestValue = 1.08;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: const AppSettings(
@@ -114,24 +99,17 @@ void main() {
         fasting: FastingSettings(askOnHome: true, plan: FastingPlan(days: {})),
       ),
     );
-    await tester.pumpWidget(app.wrap(const AscendApp()));
-    for (var i = 0; i < 8; i++) {
-      await tester.pump(const Duration(milliseconds: 120));
-    }
+    // A little larger, as some phone makers' fonts are wider than Roboto.
+    await tester.start(app, size: const Size(360, 800), textScale: 1.08);
     // The question is one line, beside the answers.
     final question = tester.getRect(find.text('Fasting today?'));
     final yes = tester.getRect(find.widgetWithText(FilledButton, 'Yes'));
     expect(question.height, lessThan(30));
     expect(question.center.dy, inInclusiveRange(yes.top, yes.bottom));
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 
   testWidgets('fasting pill and calendar', (tester) async {
-    tester.view
-      ..physicalSize = const Size(412, 915)
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: AppSettings(
@@ -144,26 +122,19 @@ void main() {
       day: CivilDate(2026, 3, 10),
       fasting: true,
     ));
-    Future<void> settle() async {
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(milliseconds: 120));
-      }
-    }
 
-    await tester.pumpWidget(app.wrap(const AscendApp()));
-    await settle();
+    await tester.start(app);
     await expectLater(
       find.byType(AscendApp),
       matchesGoldenFile('goldens/fasting.png'),
     );
     await tester.tap(find.byTooltip('Calendar'));
-    await settle();
+    await tester.settle();
     await expectLater(
       find.byType(AscendApp),
       matchesGoldenFile('goldens/calendar.png'),
     );
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.leave();
   });
 
   test('pure black is #000000 for surface and scaffold', () {
@@ -199,7 +170,7 @@ void main() {
           (c.onTertiaryContainer, c.tertiaryContainer),
         ]) {
           expect(
-            _contrast(front, back),
+            contrast(front, back),
             greaterThanOrEqualTo(4.5),
             reason: page.name,
           );
@@ -242,17 +213,14 @@ void main() {
         };
         for (final MapEntry(key: role, value: (front, back)) in pairs.entries) {
           expect(
-            _contrast(front, back),
+            contrast(front, back),
             greaterThanOrEqualTo(4.5),
             reason: '$role, $name, ${seed.toRadixString(16)}',
           );
         }
         // Disabled text is exempt from AA, but must still be readable.
         expect(
-          _contrast(
-            Color.alphaBlend(theme.disabledColor, c.surface),
-            c.surface,
-          ),
+          contrast(Color.alphaBlend(theme.disabledColor, c.surface), c.surface),
           greaterThanOrEqualTo(3),
         );
       }

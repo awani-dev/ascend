@@ -77,7 +77,7 @@ final class NativePlanScheduler implements PlanScheduler {
     final clock = _zones.wallClock(at, settings.place?.zoneId ?? 'UTC');
     final alarm = Alarm(
       id: AlarmId.test,
-      anchor: ClockAnchor(MinuteOfDay(clock.hour * 60 + clock.minute)),
+      anchor: ClockAnchor(.of(clock)),
       label: lookupAppLocalizations(Locale(settings.display.language.code))
           .testAlarm,
       soundId: defaults.soundId,

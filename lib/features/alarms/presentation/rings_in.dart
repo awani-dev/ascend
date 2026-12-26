@@ -1,11 +1,12 @@
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/time.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How long until [at], in words. The last minute counts as one.
 String ringsInText(Formatter format, DateTime at, DateTime now) {
-  final minutes = (at.difference(now).inSeconds / 60).ceil();
+  final minutes = at.difference(now).startedMinutes;
   return format.l10n.ringsIn(format.timeLeft(minutes < 1 ? 1 : minutes));
 }
 
