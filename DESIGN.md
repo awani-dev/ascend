@@ -223,7 +223,7 @@ Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A ro
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-Under the sky: the Hijri date, at most one Now card in the primary container (athkar that are due, or else the iftar countdown), the next two times with "See the whole day", and three equal buttons (icon, name, one line). Above 1.15 times the text size the buttons are rows.
+Under the sky: the Hijri date, at most one Now card in the primary container (athkar that are due, or else the iftar countdown, from Fajr to Maghrib), the next two times with "See the whole day", and three equal buttons (icon, name, one line). Above 1.15 times the text size the buttons are rows.
 
 ### Badges
 - **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.

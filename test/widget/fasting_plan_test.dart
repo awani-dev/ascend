@@ -144,6 +144,31 @@ void main() {
     await tester.stop();
   });
 
+  testWidgets('iftar appears at Fajr, and at night the answer can change', (
+    tester,
+  ) async {
+    final a = app(plan: const FastingPlan(weekdays: {DateTime.thursday}));
+    a.clock.now = local(_zone, 2026, 5, 7, 4, 59);
+    await tester.start(a);
+    expect(find.textContaining('Iftar in'), findsNothing);
+    await tester.tap(find.text('Fasting'));
+    await tester.settle();
+    await tester.tap(find.text('No'));
+    await tester.settle();
+    await tester.tap(find.text('Not fasting'));
+    await tester.settle();
+    await tester.tap(find.text('Yes'));
+    await tester.settle();
+    expect(find.text('Fasting'), findsOneWidget);
+    expect(find.textContaining('Iftar in'), findsNothing);
+
+    a.clock.now = local(_zone, 2026, 5, 7, 5);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.settle();
+    expect(find.text('Iftar in 13 h 10 min'), findsOneWidget);
+    await tester.stop();
+  });
+
   testWidgets('home does not ask unless the user wants that', (tester) async {
     await tester.start(app());
     expect(find.text('Fasting today?'), findsNothing);

@@ -32,6 +32,7 @@ class FastingQuestion extends ConsumerWidget {
     final status = ref.watch(fastingStatusProvider);
     final isAsked = switch (status) {
       FastingStatus.unanswered => true,
+      FastingStatus.beforeFajr ||
       FastingStatus.fasting ||
       FastingStatus.notFasting => ref.watch(_changingAnswerProvider),
       FastingStatus.completed ||
@@ -100,8 +101,8 @@ class _Answer extends ConsumerWidget {
   );
 }
 
-/// The fast in a few words, beside the date: the time left until Maghrib,
-/// or that it is done. A tap changes the answer.
+/// The fast in a few words, beside the date: from Fajr on the time left until
+/// Maghrib, then that it is done. A tap changes the answer.
 class FastingNote extends ConsumerWidget {
   const new({
     required this.color,
@@ -136,6 +137,8 @@ class FastingNote extends ConsumerWidget {
         );
       case FastingStatus.notFasting:
         return _ChangeButton(l10n.notFasting, color: color, hasSign: true);
+      case FastingStatus.beforeFajr:
+        return _ChangeButton(l10n.fasting, color: color, hasSign: true);
       case FastingStatus.completed:
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -175,8 +178,8 @@ int _minutesUntil(WidgetRef ref, DateTime maghrib) => ref.watch(
   nowProvider.select((now) => (maghrib.difference(now).inSeconds / 60).ceil()),
 );
 
-/// The time left of the fast, as the one thing that matters now. A tap changes
-/// the answer.
+/// The time left of the fast from Fajr on, as the one thing that matters now. A
+/// tap changes the answer.
 class IftarCard extends ConsumerWidget {
   const new({super.key});
 

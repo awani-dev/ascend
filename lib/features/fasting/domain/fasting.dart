@@ -15,6 +15,11 @@ enum FastingStatus {
   /// Not answered yet today.
   unanswered,
   notFasting,
+
+  /// Fasts today, but Fajr has not come yet.
+  beforeFajr,
+
+  /// From Fajr to Maghrib.
   fasting,
 
   /// Fasted today, and Maghrib has passed.
@@ -30,6 +35,7 @@ enum FastingStatus {
     required FastingAnswer? answer,
     required CivilDate today,
     required DateTime now,
+    required DateTime fajr,
     required DateTime maghrib,
     bool isPlanned = false,
     bool isForbidden = false,
@@ -42,7 +48,7 @@ enum FastingStatus {
     if (!now.isBefore(maghrib)) return fasting ?? false ? completed : hidden;
     return switch (fasting) {
       null => unanswered,
-      true => FastingStatus.fasting,
+      true => now.isBefore(fajr) ? beforeFajr : FastingStatus.fasting,
       false => notFasting,
     };
   }

@@ -15,6 +15,7 @@ void main() {
   group('fasting status', () {
     const zone = 'Africa/Algiers';
     final today = CivilDate(2026, 3, 10);
+    final fajr = local(zone, 2026, 3, 10, 5);
     final maghrib = local(zone, 2026, 3, 10, 18, 10);
     FastingStatus at(DateTime now, {bool? fasting, CivilDate? day}) =>
         FastingStatus.resolve(
@@ -23,6 +24,7 @@ void main() {
               : (day: day ?? today, fasting: fasting),
           today: today,
           now: now,
+          fajr: fajr,
           maghrib: maghrib,
         );
     final noon = local(zone, 2026, 3, 10, 12);
@@ -35,6 +37,17 @@ void main() {
         at(maghrib.subtract(const Duration(seconds: 1)), fasting: true),
         FastingStatus.fasting,
       );
+    });
+
+    test('the fast begins at Fajr exactly, not at midnight', () {
+      final midnight = local(zone, 2026, 3, 10, 0);
+      final last = fajr.subtract(const Duration(seconds: 1));
+      for (final night in [midnight, last]) {
+        expect(at(night), FastingStatus.unanswered);
+        expect(at(night, fasting: true), FastingStatus.beforeFajr);
+        expect(at(night, fasting: false), FastingStatus.notFasting);
+      }
+      expect(at(fajr, fasting: true), FastingStatus.fasting);
     });
 
     test('completes at Maghrib exactly, and otherwise stops asking', () {

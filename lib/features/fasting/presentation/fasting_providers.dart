@@ -72,6 +72,7 @@ final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
     isForbidden: FastingPlan.isForbidden(ref.watch(hijriOfDayProvider(today))),
     today: today,
     now: ref.watch(nowProvider),
+    fajr: day[Prayer.fajr],
     maghrib: day[Prayer.maghrib],
   );
   final asks = ref.watch(settingsProvider.select((s) => s.fasting.askOnHome));

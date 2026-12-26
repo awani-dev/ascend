@@ -146,6 +146,7 @@ void main() {
       answer: answer == null ? null : (day: day, fasting: answer),
       today: day,
       now: DateTime.utc(2026, 7, 20, 12),
+      fajr: DateTime.utc(2026, 7, 20, 3),
       maghrib: DateTime.utc(2026, 7, 20, 19),
       isPlanned: true,
     );
@@ -202,6 +203,7 @@ void main() {
       answer: (day: eid, fasting: true),
       today: eid,
       now: now,
+      fajr: noon.subtract(const Duration(hours: 7)),
       maghrib: noon.add(const Duration(hours: 6)),
       isForbidden: true,
     );
