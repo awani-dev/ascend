@@ -94,25 +94,17 @@ class SkyPath {
     );
   }
 
-  double get horizon => size.height - height * 0.5;
-
-  /// How far the sun rises over the horizon, and how far it sinks under it.
-  double get _peak => height * 0.36;
-  double get _depth => height * 0.26;
-
   double get noon => (sunrise + sunset) / 2;
 
-  Offset at(double t) {
-    final day = sunset - sunrise;
-    final double y;
-    if (t >= sunrise && t <= sunset) {
-      y = -_peak * math.sin(math.pi * (t - sunrise) / day);
-    } else {
-      final sinceSunset = t > sunset ? t - sunset : t + 1 - sunset;
-      y = _depth * math.sin(math.pi * sinceSunset / (1 - day));
-    }
-    return Offset(size.width * (rightToLeft ? 1 - t : t), horizon + y);
-  }
+  /// Where the sun rises and sets. As in the real sky the horizon cuts the way,
+  /// higher up when days are short, so the line has no bend there.
+  double get horizon => _heightAt(sunrise);
+
+  double _heightAt(double t) =>
+      size.height - height * (0.55 + 0.31 * math.cos(2 * math.pi * (t - noon)));
+
+  Offset at(double t) =>
+      Offset(size.width * (rightToLeft ? 1 - t : t), _heightAt(t));
 
   /// Where on the way, from 0 to 1, something at [x] is.
   double fractionAt(double x) {

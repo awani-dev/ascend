@@ -69,7 +69,7 @@ class SkyPainter extends CustomPainter {
       warmth = 1 - _smooth(0.02, 0.55, height);
     } else if (span != null) {
       // Counted within this one day, whose night is at both of its ends.
-      final isEvening = now > path.sunset;
+      final isEvening = !at.isBefore(span.sunset);
       final below = isEvening
           ? at.difference(span.sunset).inSeconds / 60
           : span.sunrise.difference(at).inSeconds / 60;

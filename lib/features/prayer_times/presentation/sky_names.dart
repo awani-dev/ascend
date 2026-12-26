@@ -10,7 +10,7 @@ const skyNameShadows = [
 
 /// Where the names of the prayers stand, one for each of [marks], which are
 /// fractions of the way. A name keeps clear of the way, of the sun at [now] and
-/// of the names before it. Null where there is no room: the times are in the
+/// of each other. Null where there is no room: the times are in the
 /// list below too.
 List<Rect?> placeSkyNames(
   SkyPath path, {
@@ -26,7 +26,7 @@ List<Rect?> placeSkyNames(
     // Below that is the page.
     path.size.height - 24,
   );
-  final placed = <Rect>[];
+  final names = List<Rect?>.filled(marks.length, null);
 
   bool isFree(Rect name) {
     final near = Offset(
@@ -35,21 +35,24 @@ List<Rect?> placeSkyNames(
     );
     return room.expandToInclude(name) == room &&
         (near - sun).distance >= _sunRoom &&
-        !placed.any((other) => other.inflate(2).overlaps(name));
+        !names.nonNulls.any((other) => other.inflate(2).overlaps(name));
   }
 
-  return [
-    for (final (index, mark) in marks.indexed)
-      () {
-        final name = _placesAround(
-          path,
-          mark,
-          sizes[index],
-        ).where(isFree).firstOrNull;
-        if (name != null) placed.add(name);
-        return name;
-      }(),
-  ];
+  // The prayer the sun is on matters most, so it picks its place first.
+  final onSun = marks.indexWhere(
+    (mark) => (path.at(mark) - sun).distance < _sunRoom,
+  );
+  for (final index in {
+    if (onSun >= 0) onSun,
+    ...marks.indexed.map((m) => m.$1),
+  }) {
+    names[index] = _placesAround(
+      path,
+      marks[index],
+      sizes[index],
+    ).where(isFree).firstOrNull;
+  }
+  return names;
 }
 
 /// The sun, and a little air around it.
@@ -79,4 +82,6 @@ Iterable<Rect> _placesAround(SkyPath path, double mark, Size size) sync* {
   for (final distance in _distances) {
     yield Offset(left(distance, isLeft: !isOuterLeft), dy + 1) & size;
   }
+  // Near the edge of the page there is only room above.
+  yield Offset(dx - size.width / 2, dy - _distances.last - size.height) & size;
 }

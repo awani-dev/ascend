@@ -213,6 +213,11 @@ void main() {
       // It goes on where it leaves.
       expect(way.at(0).dy, closeTo(way.at(1).dy, 0.01));
       expect(way.at(0).dx, rightToLeft ? 400 : 0);
+      // Without a bend, also where it crosses the horizon.
+      double slope(double t) => way.at(t + 0.005).dy - way.at(t).dy;
+      for (var t = 0.0; t < 0.99; t += 0.005) {
+        expect(slope(t + 0.005), closeTo(slope(t), 0.1));
+      }
       for (var t = 0.025; t < 1; t += 0.05) {
         expect(way.at(t).dy < way.horizon, t > 0.2 && t < 0.8);
         expect(way.at(t).dy, inInclusiveRange(340 - 126, 340 - 20));
@@ -395,6 +400,39 @@ void main() {
       await tester.leave();
     }
     expect(places.first, lessThan(places[1]));
+  });
+
+  test('the glow does not jump when the sun sets or rises', () {
+    final schedule = scheduleIn(algiers);
+    final span = _spanOf(schedule.day(CivilDate(2026, 12, 26)).valueOrNull!);
+    final recorder = _Recorder();
+    double powerAt(DateTime at) {
+      SkyPainter(
+        frame: () => (
+          sky: Sky.at(schedule, at),
+          seconds: 0,
+          span: span,
+          at: at,
+          scrolled: 0,
+        ),
+        air: recorder,
+        wayHeight: 126,
+        figureHeight: 88,
+        rightToLeft: false,
+        land: Colors.black,
+        repaint: null,
+      ).paint(Canvas(ui.PictureRecorder()), const Size(376, 330));
+      return recorder.last.sunPower;
+    }
+
+    for (final edge in [span.sunrise, span.sunset]) {
+      for (final second in [-1, 0, 1]) {
+        expect(
+          powerAt(edge.add(Duration(seconds: second))),
+          closeTo(0.8, 0.01),
+        );
+      }
+    }
   });
 
   testWidgets('the wind rests when the sky is out of sight', (tester) async {
