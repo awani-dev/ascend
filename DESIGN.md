@@ -203,7 +203,7 @@ There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from
 ## Shapes
 
 - **Cards** 24px, **items inside or between cards** mostly 20px, **text fields** 16px, **badges and pills** 12px, **progress bars** 8px or less.
-- **The eight-pointed star** (`starPath`) carries surah numbers and progress. It fills when something is finished.
+- **The eight-pointed star** (`starPath`) carries surah numbers and progress. It fills when something is finished. As an outline with a ring in it, it is the gear of the settings.
 - Days of a calendar have the corners of a badge. A track around a card-shaped switch has 28px, 4 more than the card in it.
 - They are named in `Corners` in `lib/core/tokens.dart`. A number of its own is only for previews of things outside the app and for drawn pictures.
 

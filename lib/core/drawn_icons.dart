@@ -38,11 +38,6 @@ class DrawnIcon extends StatelessWidget {
       angle: sin(progress * 6 * pi) * (1 - progress) * 0.35,
       child: const Icon(Icons.alarm_outlined),
     ),
-    // Half a turn, after which it looks the same.
-    Glyph.gear => Transform.rotate(
-      angle: Curves.easeInOutCubic.transform(progress) * pi,
-      child: const Icon(Icons.settings_outlined),
-    ),
     _ => _paint(context),
   };
 
@@ -118,6 +113,25 @@ class _GlyphPainter extends CustomPainter {
     ..moveTo(3, 9.8)
     ..cubicTo(3.2, 16.4, 5.6, 20.2, 10.2, 20.6)
     ..cubicTo(10.4, 14.4, 9.6, 8.8, 7.2, 3.8);
+
+  /// The eight-pointed star of the app as a gear, with rounded corners.
+  static final Path _gear = () {
+    Offset corner(int i) =>
+        const Offset(12, 12) +
+        Offset.fromDirection(i * pi / 8, i.isEven ? 10 : 7.65);
+    final path = Path();
+    for (var i = 0; i < 16; i++) {
+      final at = corner(i);
+      final cut = i.isEven ? 1.3 : 0.7;
+      Offset towards(Offset other) =>
+          at + Offset.fromDirection((other - at).direction, cut);
+      final from = towards(corner(i - 1));
+      final to = towards(corner(i + 1));
+      i == 0 ? path.moveTo(from.dx, from.dy) : path.lineTo(from.dx, from.dy);
+      path.quadraticBezierTo(at.dx, at.dy, to.dx, to.dy);
+    }
+    return path..close();
+  }();
 
   /// Outline, rim, knob and clapper.
   static final Path _bell = Path()
@@ -219,7 +233,15 @@ class _GlyphPainter extends CustomPainter {
           )
           ..drawLine(const Offset(3.5, 3.5), const Offset(21, 21), line)
           ..restore();
-      case Glyph.clock || Glyph.alarm || Glyph.gear:
+      case Glyph.gear:
+        // Half a turn, after which it looks the same.
+        canvas
+          ..translate(12, 12)
+          ..rotate(Curves.easeInOutCubic.transform(progress) * pi)
+          ..translate(-12, -12)
+          ..drawPath(_gear, line)
+          ..drawCircle(const Offset(12, 12), 3, line);
+      case Glyph.clock || Glyph.alarm:
         // The long hand goes round once.
         final angle = Curves.easeInOutCubic.transform(progress) * 2 * pi;
         const center = Offset(12, 12);
