@@ -170,7 +170,7 @@ class Notifications(private val context: Context) {
         )
         val screen = PendingIntent.getActivity(
             context,
-            2,
+            RequestCodes.ALARM_SCREEN,
             AlarmActivity.intent(context, alarm, snoozeCount),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
@@ -226,7 +226,7 @@ class Notifications(private val context: Context) {
         )
         val repost = PendingIntent.getBroadcast(
             context,
-            3,
+            RequestCodes.REPOST,
             Intent(context, TriggerReceiver::class.java)
                 .setData(Uri.parse("ascend://${TriggerReceiver.ACTION_REPOST}/now")),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

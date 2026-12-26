@@ -71,7 +71,7 @@ class AlarmActivity : Activity(), SensorEventListener {
 
     private fun bind(intent: Intent) {
         val item = intent.getStringExtra(RingService.EXTRA_ITEM) ?: return finish()
-        alarm = PlanStore.decodeAlarm(JSONObject(item))
+        alarm = PlanJson.decodeAlarm(JSONObject(item))
         snoozeCount = intent.getIntExtra(RingService.EXTRA_COUNT, 0)
         shakeBar = null
         setContentView(buildContent())
@@ -327,7 +327,7 @@ class AlarmActivity : Activity(), SensorEventListener {
         fun intent(context: Context, alarm: NativeAlarm, snoozeCount: Int): Intent =
             Intent(context, AlarmActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
-                .putExtra(RingService.EXTRA_ITEM, PlanStore.encodeAlarm(alarm).toString())
+                .putExtra(RingService.EXTRA_ITEM, PlanJson.encodeAlarm(alarm).toString())
                 .putExtra(RingService.EXTRA_COUNT, snoozeCount)
     }
 }

@@ -97,7 +97,7 @@ object Widgets {
     /** Opens the prayers, whichever page the app was on. */
     fun openIntent(context: Context): PendingIntent = PendingIntent.getActivity(
         context,
-        4,
+        RequestCodes.OPEN_PRAYERS,
         open(context, Uri.parse("ascend://open/")),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.util.SizeF
 import android.util.TypedValue
-import android.view.View
 import android.widget.RemoteViews
 
 /**
@@ -362,11 +361,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
     private fun frame(vararg parts: Part?, isTight: Boolean = false): Choice {
         val present = parts.filterNotNull()
         val views = RemoteViews(context.packageName, R.layout.ascend_widget)
-        views.setInt(
-            android.R.id.background,
-            "setLayoutDirection",
-            if (plan?.rightToLeft == true) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
-        )
+        views.setDirection(android.R.id.background, plan)
         colors.paint(views, R.id.ascend_background, "setColorFilter", colors.background)
         views.setInt(
             R.id.ascend_background,

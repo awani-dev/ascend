@@ -10,62 +10,15 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
-import android.os.VibrationEffect
 import android.os.Vibrator
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import org.json.JSONObject
-import java.io.File
-import java.io.IOException
-
-object Sounds {
-    private val bundled = mapOf(
-        "chime" to R.raw.ascend_chime,
-        "soft" to R.raw.ascend_soft,
-        "dawn" to R.raw.ascend_dawn,
-        "adhan" to R.raw.ascend_adhan_placeholder,
-    )
-
-    fun bundledUri(context: Context, soundId: String): Uri = Uri.parse(
-        "android.resource://${context.packageName}/${bundled[soundId] ?: R.raw.ascend_chime}",
-    )
-
-    /** The user's own file when it still exists, otherwise a bundled tone. */
-    fun uri(context: Context, soundId: String, path: String?): Uri =
-        path?.let(::File)?.takeIf(File::exists)?.let(Uri::fromFile) ?: bundledUri(context, soundId)
-
-    /**
-     * Ready to start, with the bundled tone when the user's own file cannot be
-     * played. Null when neither can.
-     */
-    fun player(
-        context: Context,
-        soundId: String,
-        path: String?,
-        attributes: AudioAttributes,
-    ): MediaPlayer? =
-        listOf(uri(context, soundId, path), bundledUri(context, soundId)).distinct()
-            .firstNotNullOfOrNull { candidate ->
-                val player = MediaPlayer()
-                try {
-                    player.setAudioAttributes(attributes)
-                    player.setDataSource(context, candidate)
-                    player.prepare()
-                    player
-                } catch (_: IOException) {
-                    player.also(MediaPlayer::release).let { null }
-                } catch (_: RuntimeException) {
-                    // Damaged files end in several of these.
-                    player.also(MediaPlayer::release).let { null }
-                }
-            }
-}
 
 /**
  * Plays alarms and full-length adhan audio. Type `systemExempted`, which
@@ -84,11 +37,11 @@ class RingService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_ALARM -> {
-                val alarm = PlanStore.decodeAlarm(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!))
+                val alarm = PlanJson.decodeAlarm(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!))
                 ringAlarm(alarm, intent.getIntExtra(EXTRA_COUNT, 0))
             }
             ACTION_ADHAN ->
-                playAdhan(PlanStore.decodeReminder(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!)))
+                playAdhan(PlanJson.decodeReminder(JSONObject(intent.getStringExtra(EXTRA_ITEM)!!)))
             ACTION_SNOOZE -> snooze()
             else -> finish()
         }
@@ -118,7 +71,9 @@ class RingService : Service() {
             loop = true,
         )
         ramp(alarm.rampSeconds * 1000, alarm.volume / 100f)
-        if (alarm.vibrate) vibrate()
+        if (alarm.vibrate) {
+            Vibrations.play(this, longArrayOf(0, 600, 700), AudioAttributes.USAGE_ALARM, loops = true)
+        }
         handler.postDelayed(::onUnanswered, RING_LIMIT_MS)
         // Once Fajr is there, nothing is left to count down.
         val left = alarm.moment?.let { it.atMs - System.currentTimeMillis() } ?: return
@@ -202,19 +157,6 @@ class RingService : Service() {
         step.run()
     }
 
-    private fun vibrator() = getSystemService(Vibrator::class.java)
-
-    @Suppress("DEPRECATION")
-    private fun vibrate() {
-        val pattern = longArrayOf(0, 600, 700)
-        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator().vibrate(VibrationEffect.createWaveform(pattern, 0), attributes)
-        } else {
-            vibrator().vibrate(pattern, 0, attributes)
-        }
-    }
-
     private fun onUnanswered() {
         val current = ringing ?: return finish()
         if (current.count < current.alarm.maxSnoozes) {
@@ -250,7 +192,7 @@ class RingService : Service() {
         handler.removeCallbacksAndMessages(null)
         player?.release()
         player = null
-        vibrator().cancel()
+        getSystemService(Vibrator::class.java).cancel()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             focus?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
         }
@@ -291,14 +233,14 @@ class RingService : Service() {
         fun startAlarm(context: Context, alarm: NativeAlarm, snoozeCount: Int) = start(
             context,
             Intent(context, RingService::class.java).setAction(ACTION_ALARM)
-                .putExtra(EXTRA_ITEM, PlanStore.encodeAlarm(alarm).toString())
+                .putExtra(EXTRA_ITEM, PlanJson.encodeAlarm(alarm).toString())
                 .putExtra(EXTRA_COUNT, snoozeCount),
         ) { Notifications(context).let { it.post(Notifications.RING_ID, it.alarm(alarm, snoozeCount)) } }
 
         fun startAdhan(context: Context, reminder: NativeReminder) = start(
             context,
             Intent(context, RingService::class.java).setAction(ACTION_ADHAN)
-                .putExtra(EXTRA_ITEM, PlanStore.encodeReminder(reminder).toString()),
+                .putExtra(EXTRA_ITEM, PlanJson.encodeReminder(reminder).toString()),
         ) { Notifications(context).showReminder(reminder) }
 
         private fun start(context: Context, intent: Intent, onRefused: () -> Unit) {
@@ -322,7 +264,7 @@ class RingService : Service() {
 
         fun action(context: Context, action: String): PendingIntent = PendingIntent.getService(
             context,
-            0,
+            RequestCodes.RING,
             Intent(context, RingService::class.java).setAction(action),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

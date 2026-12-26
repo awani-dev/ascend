@@ -2,7 +2,6 @@ package app.ascend.bridge
 
 import android.content.Context
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -11,7 +10,6 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.os.Build
 import android.os.SystemClock
-import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.IconCompat
@@ -196,13 +194,8 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         return bitmap
     }
 
-    private fun views(layout: Int) = RemoteViews(context.packageName, layout).apply {
-        setInt(
-            R.id.ascend_root,
-            "setLayoutDirection",
-            if (plan?.rightToLeft == true) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
-        )
-    }
+    private fun views(layout: Int) = RemoteViews(context.packageName, layout)
+        .apply { setDirection(R.id.ascend_root, plan) }
 
     private fun RemoteViews.countDown(view: Int, toMs: Long?) {
         show(view, toMs != null)
@@ -218,45 +211,37 @@ class NotificationViews(private val context: Context, private val plan: NativePl
     }
 
     /** The accent on a light and on a dark notification. */
-    private val accents: Pair<Int, Int> by lazy {
+    private val accent: Ink by lazy {
         if (style?.colorFromWallpaper == true && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            context.getColor(android.R.color.system_accent1_700) to
-                context.getColor(android.R.color.system_accent1_200)
+            Ink(
+                context.getColor(android.R.color.system_accent1_700),
+                context.getColor(android.R.color.system_accent1_200),
+            )
         } else {
-            (style?.accentLight ?: AMBER_LIGHT).toInt() to (style?.accentDark ?: AMBER_DARK).toInt()
+            Ink(
+                (style?.accentLight ?: DefaultColors.ACCENT_LIGHT).toInt(),
+                (style?.accentDark ?: DefaultColors.ACCENT_DARK).toInt(),
+            )
         }
     }
 
-    private val isNight = context.resources.configuration.uiMode and
-        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-
-    private fun RemoteViews.tint(view: Int, method: String) {
-        val (light, dark) = accents
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Follows the phone when its theme changes later.
-            setColorInt(view, method, light, dark)
-        } else {
-            setInt(view, method, if (isNight) dark else light)
-        }
-    }
+    private fun RemoteViews.tint(view: Int, method: String) =
+        paint(context, view, method, accent)
 
     private fun RemoteViews.highlight(view: Int) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val (light, dark) = accents
         // The shape itself is faint, so the tint replaces it whole.
         setColorStateList(
             view,
             "setBackgroundTintList",
-            ColorStateList.valueOf(ColorUtils.setAlphaComponent(light, 31)),
-            ColorStateList.valueOf(ColorUtils.setAlphaComponent(dark, 46)),
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent.light, 31)),
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent.dark, 46)),
         )
     }
 
     private companion object {
         const val ICON_DP = 24
         const val MOON_DP = 14
-        const val AMBER_LIGHT = 0xFF8F4E00
-        const val AMBER_DARK = 0xFFFFC56B
 
         /** With larger text, or longer names as in French, a list fits better. */
         const val LARGEST_SCALE = 1.2f

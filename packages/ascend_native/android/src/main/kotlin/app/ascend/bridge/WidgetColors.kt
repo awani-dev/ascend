@@ -1,12 +1,8 @@
 package app.ascend.bridge
 
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Build
 import android.widget.RemoteViews
-
-/** A colour in light and in dark mode. */
-internal class Ink(val light: Int, val dark: Int)
 
 /** The colours of the home screen widgets, for the theme chosen in [style]. */
 internal class WidgetColors(private val context: Context, private val style: NativeStyle?) {
@@ -21,8 +17,8 @@ internal class WidgetColors(private val context: Context, private val style: Nat
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         fun wall(color: Int?) = color?.takeIf { hasWallpaper }?.let(context::getColor)
         return Ink(
-            wall(light) ?: inLight ?: part(DEFAULT).toInt(),
-            wall(dark) ?: inDark ?: part(DEFAULT).toInt(),
+            wall(light) ?: inLight ?: part(DefaultColors.palette).toInt(),
+            wall(dark) ?: inDark ?: part(DefaultColors.palette).toInt(),
         )
     }
 
@@ -69,24 +65,7 @@ internal class WidgetColors(private val context: Context, private val style: Nat
         else -> ink(null, null) { it.muted }
     }
 
-    private val isNight = context.resources.configuration.uiMode and
-        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-
     /** Gives [ink] to the [method] of [view]. */
-    fun paint(views: RemoteViews, view: Int, method: String, ink: Ink) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Follows the phone when its theme changes later.
-            views.setColorInt(view, method, ink.light, ink.dark)
-        } else {
-            views.setInt(view, method, if (isNight) ink.dark else ink.light)
-        }
-    }
+    fun paint(views: RemoteViews, view: Int, method: String, ink: Ink) =
+        views.paint(context, view, method, ink)
 }
-
-/** Before the app has sent its own colours. */
-private val DEFAULT = NativePalette(
-    background = 0xFF0B0F0E,
-    text = 0xFFFFFFFF,
-    accent = 0xFF9FD8C8,
-    muted = 0xFFB8C4BF,
-)

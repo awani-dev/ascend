@@ -108,7 +108,7 @@ class TriggerScheduler(private val context: Context) {
     private fun cancel(uri: String) {
         PendingIntent.getBroadcast(
             context,
-            0,
+            RequestCodes.TRIGGER,
             Intent(context, TriggerReceiver::class.java).setData(Uri.parse(uri)),
             PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
         )?.let {
@@ -119,7 +119,7 @@ class TriggerScheduler(private val context: Context) {
 
     private fun pendingIntent(uri: String, atMs: Long) = PendingIntent.getBroadcast(
         context,
-        0,
+        RequestCodes.TRIGGER,
         Intent(context, TriggerReceiver::class.java)
             .setData(Uri.parse(uri))
             .putExtra(EXTRA_AT, atMs),
@@ -142,7 +142,7 @@ class TriggerScheduler(private val context: Context) {
             val icon = AppIcons(context).launchIntent()
             return PendingIntent.getActivity(
                 context,
-                1,
+                RequestCodes.OPEN_PAGE,
                 page?.let { Widgets.open(context, Uri.parse("ascend://open$it")) } ?: icon,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )

@@ -17,17 +17,21 @@ internal object Vibrations {
         NativeVibration.PULSING -> longArrayOf(0, 200, 120, 200, 120, 200, 120, 200)
     }
 
-    @Suppress("DEPRECATION")
     fun play(context: Context, vibration: NativeVibration) {
         val pattern = pattern(vibration) ?: return
+        play(context, pattern, AudioAttributes.USAGE_NOTIFICATION)
+    }
+
+    /** Plays [pattern] once, or again and again until it is cancelled. */
+    @Suppress("DEPRECATION")
+    fun play(context: Context, pattern: LongArray, usage: Int, loops: Boolean = false) {
         val vibrator = context.getSystemService(Vibrator::class.java) ?: return
-        val attributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-            .build()
+        val attributes = AudioAttributes.Builder().setUsage(usage).build()
+        val repeatFrom = if (loops) 0 else -1
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1), attributes)
+            vibrator.vibrate(VibrationEffect.createWaveform(pattern, repeatFrom), attributes)
         } else {
-            vibrator.vibrate(pattern, -1, attributes)
+            vibrator.vibrate(pattern, repeatFrom, attributes)
         }
     }
 }
