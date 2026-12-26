@@ -1,6 +1,6 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/presentation/athkar_day.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

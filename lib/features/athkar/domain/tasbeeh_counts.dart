@@ -1,9 +1,9 @@
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 
 /// The counts of one day, which begins at Fajr as for the athkar, and the
 /// user's own goals for texts without a narrated number.

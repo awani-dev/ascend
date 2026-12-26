@@ -2,13 +2,10 @@ import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/unread.dart';
+import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-final deviceStatusProvider = FutureProvider.autoDispose<DeviceStatus>(
-  (ref) => ref.watch(servicesProvider).device.status(),
-);
 
 /// Every permission, why it matters, and a button that fixes it.
 class PermissionList extends ConsumerStatefulWidget {

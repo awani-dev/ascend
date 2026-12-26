@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/result.dart';
@@ -8,7 +9,6 @@ import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

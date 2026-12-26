@@ -1,33 +1,13 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/presentation/app_symbol.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:flutter/services.dart';
+import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// The icon in use, which the system remembers. Null where it has no choice.
-final appIconProvider = AsyncNotifierProvider<AppIconController, AppIcon?>(
-  AppIconController.new,
-);
-
-class AppIconController extends AsyncNotifier<AppIcon?> {
-  @override
-  Future<AppIcon?> build() => ref.watch(servicesProvider).device.appIcon();
-
-  Future<void> choose(AppIcon icon) async {
-    final device = ref.read(servicesProvider).device;
-    try {
-      await device.setAppIcon(icon);
-    } on PlatformException {
-      // The picker goes on showing the icon the system kept.
-    }
-    state = AsyncData(await device.appIcon());
-  }
-}
 
 /// Lets the user choose the shape and the colour of the app icon. Empty where
 /// the system has no choice.

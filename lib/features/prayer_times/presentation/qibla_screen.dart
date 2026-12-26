@@ -1,53 +1,19 @@
 import 'dart:async';
 
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
+import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_scene.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_trust.dart';
-import 'package:ascend/features/prayer_times/presentation/satellite_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-final _samplesProvider = StreamProvider.autoDispose<CompassSample>(
-  (ref) => ref
-      .watch(servicesProvider)
-      .device
-      .headings(earth: () => ref.read(_earthFieldProvider).value),
-);
-
-/// Kept once known: it depends only on where the user is.
-final _earthFieldProvider = FutureProvider<MagneticField?>((ref) async {
-  final here = ref.watch(hereProvider);
-  if (here == null) return null;
-  return await ref.watch(servicesProvider).device.magneticField(here);
-});
-
-/// Null until the phone gives a direction.
-final compassProvider = Provider.autoDispose<CompassReading?>((ref) {
-  final earth = ref.watch(_earthFieldProvider);
-  final sample = ref.watch(_samplesProvider).value;
-  // Without the correction the arrow would jump a moment later. While it is
-  // looked up for a new position, the one before serves.
-  if (sample == null || (earth.isLoading && !earth.hasValue)) return null;
-  return CompassReading.from(sample, earth.value);
-});
-
-/// Wakes the sensor before the page is there: it takes a moment to give its
-/// first direction. Without the page it sleeps again soon after.
-void warmUpCompass(BuildContext context) {
-  final warm = ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).listen(compassProvider, (_, _) {});
-  Timer(const Duration(seconds: 2), warm.close);
-}
 
 class QiblaScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -142,7 +108,8 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     );
     final hasNoCompass =
         quality == null &&
-        (_gaveUp || ref.watch(_samplesProvider.select((s) => s.hasError)));
+        (_gaveUp ||
+            ref.watch(compassSamplesProvider.select((s) => s.hasError)));
     final isLow = quality?.accuracy == Accuracy.low;
     final state = hasNoCompass
         ? QiblaState.still

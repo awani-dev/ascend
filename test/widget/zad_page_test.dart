@@ -7,7 +7,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';

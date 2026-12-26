@@ -6,7 +6,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
+import 'package:ascend/core/arabic.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 const _sources = 'tool/sources';

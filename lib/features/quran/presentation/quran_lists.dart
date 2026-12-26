@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';

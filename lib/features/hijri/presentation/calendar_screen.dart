@@ -11,7 +11,7 @@ import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/hijri/presentation/month_grid.dart';
-import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';

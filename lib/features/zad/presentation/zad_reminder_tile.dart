@@ -1,11 +1,11 @@
+import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/presentation/setting_tiles.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

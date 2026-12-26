@@ -7,7 +7,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

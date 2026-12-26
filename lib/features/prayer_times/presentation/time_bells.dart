@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';

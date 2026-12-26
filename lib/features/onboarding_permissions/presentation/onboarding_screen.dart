@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -12,8 +14,6 @@ import 'package:ascend/features/onboarding_permissions/presentation/permission_l
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/setting_tiles.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

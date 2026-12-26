@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -8,7 +9,6 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';

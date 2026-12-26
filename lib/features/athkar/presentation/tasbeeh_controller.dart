@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
-import 'package:ascend/features/athkar/presentation/athkar_day.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,7 +35,7 @@ final class TasbeehController extends AsyncNotifier<TasbeehCounts> {
     unawaited(_repository.save(next));
   }
 
-  Haptics get _haptics => ref.read(hapticsProvider);
+  HapticPlayer get _haptics => ref.read(hapticsProvider);
 
   /// Counts one. A stronger pulse marks the end of a phrase or a round, so
   /// there is no need to look.

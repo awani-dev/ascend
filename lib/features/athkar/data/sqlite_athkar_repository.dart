@@ -1,8 +1,8 @@
 import 'dart:convert';
 
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 import 'package:sqlite3/sqlite3.dart';
 
 final class SqliteAthkarRepository implements AthkarRepository {

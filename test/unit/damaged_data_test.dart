@@ -2,9 +2,12 @@ import 'dart:convert';
 
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
-import 'package:ascend/core/data/user_repositories.dart';
+import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
+import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
+import 'package:ascend/features/fasting/data/sqlite_fasting_repository.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
+import 'package:ascend/features/settings/data/preferences_settings_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

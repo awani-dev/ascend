@@ -1,8 +1,7 @@
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
-import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -10,7 +9,7 @@ import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
+import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

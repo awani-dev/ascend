@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -13,135 +13,13 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
-import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-final athkarItemsProvider = FutureProvider.autoDispose
-    .family<List<Dhikr>, String>(
-      (ref, id) => ref.watch(servicesProvider).athkar.items(id),
-    );
-
-/// Key of the running session. It changes when the daily reset is due.
-final athkarSessionKeyProvider = Provider.autoDispose.family<String, String>((
-  ref,
-  categoryId,
-) {
-  final schedule = ref.watch(prayerScheduleProvider);
-  if (schedule == null) return '$categoryId|${ref.watch(todayProvider)}';
-  return const AthkarWindows().sessionKey(
-    categoryId,
-    schedule,
-    ref.watch(settingsProvider.select((s) => s.athkar)),
-    ref.watch(nowProvider),
-  );
-});
-
-/// Whether every dhikr of a set was said today. Never for sets whose counts
-/// are kept, because they would stay said for good.
-final isAthkarSaidProvider = Provider.autoDispose.family<bool, String>((
-  ref,
-  categoryId,
-) {
-  if (!ref.watch(settingsProvider.select((s) => s.athkar.dailyReset))) {
-    return false;
-  }
-  final items = ref.watch(athkarItemsProvider(categoryId)).value;
-  final session = ref.watch(athkarSessionKeyProvider(categoryId));
-  final counts = ref.watch(athkarProgressProvider(session)).value;
-  return items != null && counts != null && _areSaid(items, counts);
-});
-
-/// The athkar whose time it is, until they are said.
-final dueAthkarProvider = Provider.autoDispose<AthkarWindow?>((ref) {
-  final active = ref.watch(activeAthkarProvider);
-  if (active == null) return null;
-  return ref.watch(isAthkarSaidProvider(active.period.categoryId))
-      ? null
-      : active;
-});
-
-bool _areSaid(List<Dhikr> items, Map<int, int> counts) =>
-    items.isNotEmpty && items.every((d) => (counts[d.id] ?? 0) >= d.repeat);
-
-final athkarProgressProvider = AsyncNotifierProvider.autoDispose
-    .family<AthkarProgressController, Map<int, int>, String>(
-      AthkarProgressController.new,
-    );
-
-final class AthkarProgressController extends AsyncNotifier<Map<int, int>> {
-  new(this.sessionKey);
-  final String sessionKey;
-
-  /// Counters that hold the count of a dhikr of this set, by its id.
-  Map<int, Tasbeeh> _shared = const {};
-
-  AthkarRepository get _repository => ref.read(servicesProvider).athkar;
-
-  @override
-  Future<Map<int, int>> build() async {
-    // Counters begin anew each day. A set that never does cannot share theirs.
-    final [category, day] = sessionKey.split('|');
-    final shares = category == AthkarCategory.morningId && day != 'always';
-    final items = shares
-        ? ref.watch(athkarItemsProvider(category).future)
-        : null;
-    final counting = shares ? ref.watch(tasbeehProvider.future) : null;
-    final own = await _repository.progress(sessionKey);
-    final shared = sharedCounters(await items ?? const []);
-    final counts = await counting;
-    _shared = shared;
-    return {
-      ...own,
-      if (counts != null)
-        for (final MapEntry(key: id, value: item) in shared.entries)
-          id: min(item.narratedTotal!, max(own[id] ?? 0, counts.of(item))),
-    };
-  }
-
-  /// Counts one repetition. Returns the new count.
-  int count(Dhikr dhikr) => _set(dhikr, _countOf(dhikr) + 1);
-
-  /// Whether there is a repetition to take back. A counter that went on past
-  /// this set would lose what was counted there.
-  bool canUndo(Dhikr dhikr) {
-    if (_countOf(dhikr) == 0) return false;
-    final item = _shared[dhikr.id];
-    final counts = ref.read(tasbeehProvider).value;
-    return item == null || counts == null || counts.of(item) <= dhikr.repeat;
-  }
-
-  void undo(Dhikr dhikr) => _set(dhikr, _countOf(dhikr) - 1);
-
-  int _countOf(Dhikr dhikr) => state.value?[dhikr.id] ?? 0;
-
-  int _set(Dhikr dhikr, int count) {
-    final next = count.clamp(0, dhikr.repeat);
-    state = AsyncData({...?state.value, dhikr.id: next});
-    if (_shared[dhikr.id] case final item?) {
-      ref.read(tasbeehProvider.notifier).share(item, next);
-    } else {
-      unawaited(_repository.saveProgress(sessionKey, dhikr.id, next));
-    }
-    return next;
-  }
-
-  Future<void> reset() async {
-    await _repository.clearProgress(sessionKey);
-    for (final item in _shared.values) {
-      ref.read(tasbeehProvider.notifier).share(item, 0);
-    }
-    state = const AsyncData({});
-  }
-}
 
 class AthkarReaderScreen extends ConsumerStatefulWidget {
   const new({required this.categoryId, super.key});
@@ -175,7 +53,8 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
         .count(dhikr);
     final finished = count >= dhikr.repeat;
     final counts = ref.read(athkarProgressProvider(session)).value ?? const {};
-    if (AthkarCategory.isDaily(widget.categoryId) && _areSaid(items, counts)) {
+    if (AthkarCategory.isDaily(widget.categoryId) &&
+        areAthkarSaid(items, counts)) {
       unawaited(ref.read(zadDaysProvider.notifier).finishDhikr());
       if (widget.categoryId == AthkarCategory.morningId) {
         unawaited(ref.read(challengeProvider.notifier).markMorning());

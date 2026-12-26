@@ -1,9 +1,9 @@
+import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_preview.dart';
-import 'package:ascend/features/settings/presentation/setting_tiles.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

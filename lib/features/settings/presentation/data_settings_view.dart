@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:ascend/core/confirm.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/settings/presentation/backup_controller.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

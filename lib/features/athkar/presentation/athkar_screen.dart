@@ -12,59 +12,11 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/athkar_topic.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-final athkarCategoriesProvider = FutureProvider<List<AthkarCategory>>(
-  (ref) => ref.watch(servicesProvider).athkar.categories(),
-);
-
-final athkarSearchProvider = FutureProvider.autoDispose
-    .family<List<DhikrSearchResult>, String>(
-      (ref, query) => ref.watch(servicesProvider).athkar.search(query),
-    );
-
-/// The categories the user saved, as ids.
-final savedAthkarProvider = AsyncNotifierProvider<SavedAthkar, List<String>>(
-  SavedAthkar.new,
-);
-
-final class SavedAthkar extends AsyncNotifier<List<String>> {
-  @override
-  Future<List<String>> build() =>
-      ref.watch(servicesProvider).athkar.savedCategories();
-
-  Future<void> toggle(String id) async {
-    final ids = await future;
-    final next = ids.contains(id)
-        ? [
-            for (final other in ids)
-              if (other != id) other,
-          ]
-        : [...ids, id];
-    state = AsyncData(next);
-    await ref.read(servicesProvider).athkar.saveCategories(next);
-  }
-}
-
-extension AthkarCategoryTitle on AthkarCategory {
-  /// The chapters of every day have a name in each language. The others keep
-  /// those of their source, which has Arabic and English.
-  String title(BuildContext context) => switch (context.languageCode) {
-    'ar' => titleArabic,
-    'en' => titleEnglish,
-    _ => switch (id) {
-      AthkarCategory.morningId => context.l10n.morningAthkar,
-      AthkarCategory.eveningId => context.l10n.eveningAthkar,
-      'ch25' => context.l10n.afterPrayer,
-      'ch29' => context.l10n.beforeSleep,
-      _ => titleEnglish,
-    },
-  };
-}
 
 class AthkarScreen extends ConsumerStatefulWidget {
   const new({super.key});

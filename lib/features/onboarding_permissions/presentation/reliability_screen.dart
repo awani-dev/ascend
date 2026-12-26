@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
@@ -9,7 +10,6 @@ import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/trigger_label.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

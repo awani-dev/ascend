@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -5,7 +6,6 @@ import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

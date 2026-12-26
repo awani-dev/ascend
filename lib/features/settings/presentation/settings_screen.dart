@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -9,10 +10,9 @@ import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
-import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
-import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
+import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/about_settings_view.dart';
+import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';

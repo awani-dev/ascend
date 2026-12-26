@@ -1,6 +1,6 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/presentation/daily_goal_tile.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/zad/presentation/hifz_settings.dart';
 import 'package:ascend/features/zad/presentation/pause_tile.dart';
 import 'package:ascend/features/zad/presentation/zad_reminder_tile.dart';

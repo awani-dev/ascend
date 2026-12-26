@@ -2,35 +2,9 @@ import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/domain/today_steps.dart';
-import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// The steps of today. Null until everything they need was read once.
-final todayStepsProvider = Provider.autoDispose<List<TodayStep>?>((ref) {
-  final (goal, withDhikr) = ref.watch(
-    settingsProvider.select((s) => (s.quran.dailyGoal, s.zad.withDhikr)),
-  );
-  final progress = ref.watch(readingProgressProvider).value;
-  final days = ref.watch(zadDaysProvider).value;
-  final hifz = ref.watch(hifzDayProvider);
-  if (progress == null || days == null || (hifz.isLoading && !hifz.hasValue)) {
-    return null;
-  }
-  final day = hifz.value;
-  final left = (day?.today.review.length ?? 0) + (day?.today.learn.length ?? 0);
-  return todaySteps(
-    done: days.on(ref.watch(zadDayProvider)),
-    goal: goal,
-    read: progress.today.length,
-    answered: (day?.toReview ?? 0) + (day?.toLearn ?? 0) - left,
-    left: left,
-    withDhikr: withDhikr,
-  );
-});
 
 /// One line that all steps of today fill together, each its own part.
 class TodayLine extends ConsumerWidget {

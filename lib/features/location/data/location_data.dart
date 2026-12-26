@@ -1,8 +1,8 @@
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/location/domain/location.dart';
-import 'package:ascend/features/quran/domain/quran.dart' show foldArabic;
 import 'package:flutter/services.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:geolocator/geolocator.dart';

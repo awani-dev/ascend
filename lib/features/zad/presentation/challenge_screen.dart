@@ -1,12 +1,12 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/settings/presentation/setting_tiles.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/challenge_texts.dart';

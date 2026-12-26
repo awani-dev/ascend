@@ -10,13 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Whether home has the way to memorizing.
-final hasMemorizeTileProvider = Provider.autoDispose<bool>(
-  (ref) => ref.watch(
-    settingsProvider.select((s) => s.zad.isShown && s.zad.isOnHome),
-  ),
-);
-
 /// The way to memorizing, with what there is to review or to learn today.
 class MemorizeTile extends ConsumerWidget {
   const new({super.key});

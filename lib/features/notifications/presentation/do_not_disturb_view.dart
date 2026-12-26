@@ -1,10 +1,10 @@
+import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/presentation/setting_tiles.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

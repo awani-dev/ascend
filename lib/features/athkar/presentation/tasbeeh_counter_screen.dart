@@ -11,7 +11,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/athkar/presentation/athkar_day.dart';
+import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';

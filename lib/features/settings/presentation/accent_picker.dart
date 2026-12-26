@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 

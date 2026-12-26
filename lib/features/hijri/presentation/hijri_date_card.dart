@@ -4,7 +4,7 @@ import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
-import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,14 +1,8 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
+import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-
-/// The version of the installed app, with its build.
-final versionProvider = FutureProvider<String>((ref) async {
-  final info = await PackageInfo.fromPlatform();
-  return '${info.version} (${info.buildNumber})';
-});
 
 class AboutSettingsView extends ConsumerWidget {
   const new({super.key});

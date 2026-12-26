@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -10,8 +12,6 @@ import 'package:ascend/features/quran/domain/reading.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/quran/presentation/surah_menu.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';

@@ -1,3 +1,4 @@
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 

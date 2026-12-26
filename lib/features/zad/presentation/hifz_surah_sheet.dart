@@ -3,13 +3,13 @@ import 'dart:math';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/confirm.dart';
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/presentation/hifz_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';

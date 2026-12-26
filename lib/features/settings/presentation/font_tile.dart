@@ -1,9 +1,9 @@
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The current font. Opens a list where each font shows [sample] in itself.

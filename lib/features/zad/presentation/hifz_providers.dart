@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/zad/domain/covered_words.dart';
 import 'package:ascend/features/zad/domain/hifz.dart';
 import 'package:ascend/features/zad/domain/review_plan.dart';
+import 'package:ascend/features/zad/domain/today_steps.dart';
 import 'package:ascend/features/zad/domain/zad_day.dart';
 import 'package:ascend/features/zad/domain/zad_repository.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
@@ -143,3 +147,33 @@ extension SurahMemoryName on SurahMemory {
     SurahMemory.firm => context.l10n.hifzFirm,
   };
 }
+
+/// Whether home has the way to memorizing.
+final hasMemorizeTileProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(
+    settingsProvider.select((s) => s.zad.isShown && s.zad.isOnHome),
+  ),
+);
+
+/// The steps of today. Null until everything they need was read once.
+final todayStepsProvider = Provider.autoDispose<List<TodayStep>?>((ref) {
+  final (goal, withDhikr) = ref.watch(
+    settingsProvider.select((s) => (s.quran.dailyGoal, s.zad.withDhikr)),
+  );
+  final progress = ref.watch(readingProgressProvider).value;
+  final days = ref.watch(zadDaysProvider).value;
+  final hifz = ref.watch(hifzDayProvider);
+  if (progress == null || days == null || (hifz.isLoading && !hifz.hasValue)) {
+    return null;
+  }
+  final day = hifz.value;
+  final left = (day?.today.review.length ?? 0) + (day?.today.learn.length ?? 0);
+  return todaySteps(
+    done: days.on(ref.watch(zadDayProvider)),
+    goal: goal,
+    read: progress.today.length,
+    answered: (day?.toReview ?? 0) + (day?.toLearn ?? 0) - left,
+    left: left,
+    withDhikr: withDhikr,
+  );
+});

@@ -1,14 +1,14 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
 import 'package:ascend/features/settings/presentation/settings_link.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

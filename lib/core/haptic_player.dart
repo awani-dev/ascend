@@ -5,7 +5,7 @@ import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final hapticsProvider = Provider<Haptics>(Haptics.new);
+final hapticsProvider = Provider<HapticPlayer>(HapticPlayer.new);
 
 /// False on devices without a vibration motor.
 final canVibrateProvider = FutureProvider<bool>(
@@ -13,7 +13,7 @@ final canVibrateProvider = FutureProvider<bool>(
 );
 
 /// Vibrations while counting, as strong as the user wants them.
-final class Haptics {
+final class HapticPlayer {
   new(this._ref);
 
   final Ref _ref;

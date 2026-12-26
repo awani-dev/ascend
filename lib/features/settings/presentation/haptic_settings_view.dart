@@ -1,8 +1,8 @@
+import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/athkar/presentation/haptics.dart';
-import 'package:ascend/features/settings/presentation/settings_column.dart';
-import 'package:ascend/features/settings/presentation/slider_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
