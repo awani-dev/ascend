@@ -136,7 +136,7 @@ class ReviewControls extends StatelessWidget {
         (Recall.hesitated, l10n.hesitated),
         (Recall.known, l10n.knewIt),
       ])
-        _Answer(
+        _RecallButton(
           label: label,
           days: daysAfter(recall),
           // A suggestion, which the user can overrule.
@@ -170,7 +170,7 @@ class ReviewControls extends StatelessWidget {
   }
 }
 
-class _Answer extends ConsumerWidget {
+class _RecallButton extends ConsumerWidget {
   const new({
     required this.label,
     required this.days,

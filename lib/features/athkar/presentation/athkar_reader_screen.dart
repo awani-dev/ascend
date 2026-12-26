@@ -340,7 +340,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
                         constraints: isLow
                             ? const BoxConstraints(maxWidth: 256)
                             : BoxConstraints(maxHeight: area.maxHeight * 0.6),
-                        child: _Dock(
+                        child: _ReaderDock(
                           dhikr: items[_index],
                           count: progress[items[_index].id] ?? 0,
                           position: format.digits(
@@ -525,7 +525,7 @@ class _DhikrText extends ConsumerWidget {
 /// What to do with the dhikr in view: count it, take one back, turn the page.
 /// It stays in place while the pages turn, so a finger, a key or a screen
 /// reader can go on from one dhikr to the next.
-class _Dock extends ConsumerWidget {
+class _ReaderDock extends ConsumerWidget {
   const new({
     required this.dhikr,
     required this.count,

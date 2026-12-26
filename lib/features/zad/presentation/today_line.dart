@@ -48,7 +48,7 @@ class TodayLine extends ConsumerWidget {
       child: Row(
         spacing: 4,
         children: [
-          for (final step in steps) Expanded(child: _Part(step.share)),
+          for (final step in steps) Expanded(child: _StepBar(step.share)),
         ],
       ),
     );
@@ -56,7 +56,7 @@ class TodayLine extends ConsumerWidget {
 }
 
 /// The part of the line that belongs to one step.
-class _Part extends ConsumerWidget {
+class _StepBar extends ConsumerWidget {
   const new(this.value);
   final double value;
 

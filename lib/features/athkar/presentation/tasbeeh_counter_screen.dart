@@ -279,7 +279,7 @@ class _CounterPage extends ConsumerWidget {
         ),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: _Dock(item: item, counts: counts),
+          child: _CounterDock(item: item, counts: counts),
         ),
       ],
     ),
@@ -288,23 +288,23 @@ class _CounterPage extends ConsumerWidget {
 
 /// The number between undo and start again, over a line for the round and the
 /// day's total.
-class _Dock extends ConsumerStatefulWidget {
+class _CounterDock extends ConsumerStatefulWidget {
   const new({required this.item, required this.counts});
 
   final Tasbeeh item;
   final TasbeehCounts counts;
 
   @override
-  ConsumerState<_Dock> createState() => _DockState();
+  ConsumerState<_CounterDock> createState() => _CounterDockState();
 }
 
-class _DockState extends ConsumerState<_Dock> {
+class _CounterDockState extends ConsumerState<_CounterDock> {
   /// The count before starting again. Undo brings it back until something new
   /// is counted. A message would cover the button to count with.
   int? _cleared;
 
   @override
-  void didUpdateWidget(_Dock old) {
+  void didUpdateWidget(_CounterDock old) {
     super.didUpdateWidget(old);
     if (widget.item != old.item ||
         widget.counts.day != old.counts.day ||
@@ -315,7 +315,7 @@ class _DockState extends ConsumerState<_Dock> {
 
   @override
   Widget build(BuildContext context) {
-    final _Dock(:item, :counts) = widget;
+    final _CounterDock(:item, :counts) = widget;
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);

@@ -25,7 +25,7 @@ class BackToTopButton extends StatelessWidget {
       left: 0,
       right: 0,
       bottom: 16 + MediaQuery.paddingOf(context).bottom,
-      child: _AtContentEnd(
+      child: _ContentEnd(
         child: AnimatedSwitcher(
           duration: Motion.of(context, Motion.short),
           switchInCurve: Motion.curve,
@@ -52,7 +52,7 @@ class BackToTopButton extends StatelessWidget {
 }
 
 /// At the end of the content, not of a wide window.
-class _AtContentEnd extends StatelessWidget {
+class _ContentEnd extends StatelessWidget {
   const new({required this.child});
   final Widget child;
 

@@ -99,7 +99,7 @@ class FastingPlanScreen extends ConsumerWidget {
       String? about, {
       required bool Function(FastingPlan plan) isOn,
       required FastingPlan Function(FastingPlan plan, bool on) change,
-    }) => _Part(
+    }) => _PlanPart(
       of: isOn,
       builder: (isOn) => SettingSwitch(
         title: title,
@@ -156,7 +156,7 @@ class FastingPlanScreen extends ConsumerWidget {
                           for (var i = 0; i < 7; i++)
                             if ((firstWeekday - 1 + i) % 7 + 1
                                 case final weekday)
-                              _Part(
+                              _PlanPart(
                                 of: (plan) => plan.weekdays.contains(weekday),
                                 builder: (isOn) => FilterChip(
                                   label: Text(
@@ -176,7 +176,7 @@ class FastingPlanScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    _Part(
+                    _PlanPart(
                       of: (plan) => plan.isEveryDay
                           ? about(_endless, l10n.fastEveryDayHint)
                           : plan.hasLoneFriday
@@ -193,7 +193,7 @@ class FastingPlanScreen extends ConsumerWidget {
                         everyOtherDay: () => on ? today.addDays(1) : null,
                       ),
                     ),
-                    _Part(
+                    _PlanPart(
                       of: (plan) => plan.everyOtherDay,
                       builder: (first) => first == null
                           ? const SizedBox.shrink()
@@ -230,7 +230,7 @@ class FastingPlanScreen extends ConsumerWidget {
                     Text(l10n.fastDayByDayHint),
                     FastingDayByDay(edit: edit),
                     _Cautions(about: about),
-                    _Part(
+                    _PlanPart(
                       of: (plan) => plan.changes.isNotEmpty,
                       builder: (hasChanges) => !hasChanges
                           ? const SizedBox.shrink()
@@ -285,7 +285,7 @@ void _clearDays(BuildContext context, WidgetRef ref) {
 }
 
 /// Rebuilds with one piece of the plan, and leaves the rest of the page alone.
-class _Part<T> extends ConsumerWidget {
+class _PlanPart<T> extends ConsumerWidget {
   const new({required this.of, required this.builder, super.key});
 
   final T Function(FastingPlan plan) of;

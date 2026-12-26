@@ -283,7 +283,7 @@ class _Weeks extends ConsumerWidget {
                   children: [
                     for (var day = 6; day >= 0; day--)
                       Expanded(
-                        child: _Day(
+                        child: _DayMark(
                           isDone: isDone(week * 7 + day),
                           isToday: week == 0 && day == 0,
                         ),
@@ -300,7 +300,7 @@ class _Weeks extends ConsumerWidget {
   }
 }
 
-class _Day extends StatelessWidget {
+class _DayMark extends StatelessWidget {
   const new({required this.isDone, required this.isToday});
 
   final bool isDone;

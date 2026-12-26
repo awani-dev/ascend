@@ -1,6 +1,6 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/alarms/presentation/alarm_test.dart';
+import 'package:ascend/features/alarms/presentation/alarm_test_tile.dart';
 import 'package:ascend/features/alarms/presentation/challenge_tile.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/permission_list.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -70,7 +70,7 @@ class AlarmDefaultsView extends ConsumerWidget {
           ),
         ],
         SettingsHeading(l10n.testAlarm),
-        const AlarmTest(),
+        const AlarmTestTile(),
         SettingsHeading(l10n.alarmProblems),
         const PermissionList(onlyProblems: true),
       ],

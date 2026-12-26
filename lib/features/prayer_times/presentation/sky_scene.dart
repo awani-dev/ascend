@@ -84,11 +84,11 @@ class SkyScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    painter: _ScenePainter(sky: moment.sky, sunY: moment.sunY),
+    painter: _SkyScenePainter(sky: moment.sky, sunY: moment.sunY),
   );
 }
 
-class _ScenePainter extends CustomPainter {
+class _SkyScenePainter extends CustomPainter {
   const new({required this.sky, required this.sunY});
 
   final Sky sky;
@@ -145,7 +145,8 @@ class _ScenePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ScenePainter old) => old.sky != sky || old.sunY != sunY;
+  bool shouldRepaint(_SkyScenePainter old) =>
+      old.sky != sky || old.sunY != sunY;
 }
 
 /// A [SkyScene] in a circle, in place of an icon.

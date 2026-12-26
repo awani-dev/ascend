@@ -230,7 +230,7 @@ class _WrappingTitle extends StatelessWidget {
 }
 
 /// A button at the end of the content, not of a wide window.
-class _AtContentEnd extends FloatingActionButtonLocation {
+class _ContentEndLocation extends FloatingActionButtonLocation {
   const new();
 
   @override
@@ -265,7 +265,7 @@ class PageFrame extends StatelessWidget {
     value: Theme.of(context).appBarTheme.systemOverlayStyle!,
     child: Scaffold(
       floatingActionButton: floatingActionButton,
-      floatingActionButtonLocation: const _AtContentEnd(),
+      floatingActionButtonLocation: const _ContentEndLocation(),
       body: SafeArea(
         top: false,
         bottom: false,

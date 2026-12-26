@@ -120,7 +120,7 @@ class QiblaScene extends StatelessWidget {
               final facing = heading.value ?? 0;
               final turn = turnBetween(facing, bearing);
               return CustomPaint(
-                painter: _ScenePainter(
+                painter: _QiblaScenePainter(
                   heading: facing,
                   // Within reach of the mark, it is drawn towards it.
                   turn: turn * (1 - 0.7 * shown.dy),
@@ -142,7 +142,7 @@ class QiblaScene extends StatelessWidget {
   }
 }
 
-class _ScenePainter extends CustomPainter {
+class _QiblaScenePainter extends CustomPainter {
   const new({
     required this.heading,
     required this.turn,
@@ -525,7 +525,7 @@ class _ScenePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ScenePainter old) =>
+  bool shouldRepaint(_QiblaScenePainter old) =>
       old.heading != heading ||
       old.turn != turn ||
       old.hasDirection != hasDirection ||

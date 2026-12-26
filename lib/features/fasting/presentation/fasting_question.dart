@@ -69,8 +69,8 @@ class _Question extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              _Answer(l10n.no, fasting: false),
-              _Answer(l10n.yes, fasting: true),
+              _FastingAnswerButton(l10n.no, fasting: false),
+              _FastingAnswerButton(l10n.yes, fasting: true),
             ],
           ),
         ],
@@ -80,7 +80,7 @@ class _Question extends ConsumerWidget {
 }
 
 /// Both look the same, so neither answer is pushed.
-class _Answer extends ConsumerWidget {
+class _FastingAnswerButton extends ConsumerWidget {
   const new(this.label, {required this.fasting});
 
   final String label;

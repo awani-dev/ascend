@@ -10,7 +10,7 @@ challenges, milestones and sharing since phase 5. Any can still be changed. Text
 - **Part A** is the check of every source, and what it changes in the plan.
 - **Part B** is every English and Arabic text, numbered, so that you can write
   "change 41 to ...". The other 11 languages come with each phase and are listed
-  in [TRANSLATIONS.md](TRANSLATIONS.md) for native readers.
+  in [TRANSLATIONS.md](../TRANSLATIONS.md) for native readers.
 - `{count}` and the like are filled in by the app. Arabic shows one form of each
   number. The app uses the six Arabic plural forms, as it does now.
 

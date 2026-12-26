@@ -91,16 +91,16 @@ class ForbiddenTimesCard extends ConsumerWidget {
             ),
             for (final window in day.forbidden) ...[
               if (window.time == ForbiddenTime.sunrise)
-                _TimeRow(
+                _ForbiddenTimeRow(
                   l10n.afterFajrPrayer,
                   l10n.untilTime(time(day[Prayer.sunrise])),
                 ),
               if (window.time == ForbiddenTime.sunset)
-                _TimeRow(
+                _ForbiddenTimeRow(
                   l10n.afterAsrPrayer,
                   l10n.untilTime(time(day[Prayer.maghrib])),
                 ),
-              _TimeRow(
+              _ForbiddenTimeRow(
                 switch (window.time) {
                   ForbiddenTime.sunrise => l10n.sunrise,
                   ForbiddenTime.noon => l10n.sunHighest,
@@ -128,7 +128,7 @@ class ForbiddenTimesCard extends ConsumerWidget {
   }
 }
 
-class _TimeRow extends StatelessWidget {
+class _ForbiddenTimeRow extends StatelessWidget {
   const new(this.name, this.time, {this.isNow = false});
 
   final String name;

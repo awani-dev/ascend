@@ -46,14 +46,14 @@ Everything is calculated and stored on the phone. The Android release cannot use
 ## Brand Commitments
 
 - Names: Ascend for the app, Zad (زاد) for the page of reading, memorizing and dhikr.
-- Voice: one sentence where possible, everyday words, what happens and why it matters, never the label again. See `WORDING.md`.
+- Voice: one sentence where possible, everyday words, what happens and why it matters, never the label again. See `docs/WORDING.md`.
 - The app icon has four shapes in six colours; the black dome is the default. Sources are in `design/icon`.
 
 ## Evidence on Hand
 
 - Reference images of home, the calendar and fasting: `test/widget/goldens`.
-- Sources of the texts: `tool/sources`, `ZAD-TEXTS.md`, `assets/licenses`.
-- A walkthrough as a first-time user, with findings: section 5 of `AUDIT.md`.
+- Sources of the texts: `tool/sources`, `docs/ZAD-TEXTS.md`, `assets/licenses`.
+- A walkthrough as a first-time user, with findings: section 5 of `docs/AUDIT.md`.
 - There are no testimonials, user numbers or reviews. Do not invent any.
 
 ## Product Principles

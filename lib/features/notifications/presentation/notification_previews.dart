@@ -57,7 +57,7 @@ class CountdownPreview extends ConsumerWidget {
                 '${format.time(maghrib, schedule!.place.zoneId)}',
             time: format.countdown(maghrib.difference(ref.watch(nowProvider))),
           ),
-        if (shown.expanded) _Day(showSunrise: shown.showSunrise),
+        if (shown.expanded) _DayTimes(showSunrise: shown.showSunrise),
       ],
     );
   }
@@ -305,7 +305,7 @@ class _FastRow extends ConsumerWidget {
 }
 
 /// The day's prayers, with the next one marked.
-class _Day extends ConsumerWidget {
+class _DayTimes extends ConsumerWidget {
   const new({required this.showSunrise});
   final bool showSunrise;
 

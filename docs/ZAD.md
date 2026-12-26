@@ -1,7 +1,7 @@
 # Zad: the plan
 
-25 December 2026. **Phase 1 is built: storage and rules, without a page yet.**
-Everything after it is still a plan. It covers memorizing the Quran, daily steps,
+25 December 2026. **Phases 1 to 5 are built**, see section 10. Phases 6 and 7 are
+still a plan. It covers memorizing the Quran, daily steps,
 challenges and milestones, and where each of them goes in the app. The sources
 and all texts of phase 0 are in [ZAD-TEXTS.md](ZAD-TEXTS.md). Each text can still
 be changed.

@@ -60,7 +60,7 @@ class HomeWidgetPreview extends ConsumerWidget {
             ),
             child: switch (kind) {
               HomeWidget.next => _Next(palette),
-              HomeWidget.day => _Day(palette),
+              HomeWidget.day => _DayWidget(palette),
             },
           ),
         ),
@@ -145,7 +145,7 @@ class _Next extends ConsumerWidget {
   }
 }
 
-class _Day extends ConsumerWidget {
+class _DayWidget extends ConsumerWidget {
   const new(this.palette);
   final SurfacePalette palette;
 

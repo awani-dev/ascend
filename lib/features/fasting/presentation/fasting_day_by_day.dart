@@ -40,7 +40,7 @@ class _FastingDayByDayState extends ConsumerState<FastingDayByDay> {
           onShow: show,
           day: (date) {
             final hijri = ref.watch(hijriOfDayProvider(date));
-            return _Day(
+            return _FastingDay(
               date: date,
               hijri: hijri,
               isToday: date == today,
@@ -73,7 +73,7 @@ class _FastingDayByDayState extends ConsumerState<FastingDayByDay> {
   }
 }
 
-class _Day extends ConsumerWidget {
+class _FastingDay extends ConsumerWidget {
   const new({
     required this.date,
     required this.hijri,

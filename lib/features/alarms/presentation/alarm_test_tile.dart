@@ -17,14 +17,14 @@ final testAlarmProvider = FutureProvider.autoDispose<DateTime?>((ref) async {
 });
 
 /// Starts a test alarm, or shows how long is left and cancels it.
-class AlarmTest extends ConsumerStatefulWidget {
+class AlarmTestTile extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  ConsumerState<AlarmTest> createState() => _AlarmTestState();
+  ConsumerState<AlarmTestTile> createState() => _AlarmTestTileState();
 }
 
-class _AlarmTestState extends ConsumerState<AlarmTest> {
+class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
   late final AppLifecycleListener _lifecycle;
 
   /// Long enough to lock the phone.
