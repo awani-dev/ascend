@@ -92,7 +92,7 @@ class AccentPicker extends StatelessWidget {
 
   final AppearanceSettings appearance;
 
-  /// The accent in use, or null while the colours of the wallpaper are.
+  /// The accent in use, or null while the wallpaper or the day sets it.
   final int? shown;
   final ValueChanged<int> onPicked;
 
@@ -104,7 +104,6 @@ class AccentPicker extends StatelessWidget {
     0xFFA63D57: l10n.colorRed,
     0xFFB3681E: l10n.colorOrange,
     0xFF5B6B2F: l10n.colorOlive,
-    0xFF5C6470: l10n.colorGray,
     AppearanceSettings.monochromeSeed: l10n.monochrome,
   };
 

@@ -1678,7 +1678,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'কাছে চৌম্বক কিছু আছে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন।';
+      'কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি পুরো একবার ঘোরান।';
 
   @override
   String get compassUnreliable => 'এখনো কম্পাসের ওপর ভরসা করবেন না।';
@@ -2180,9 +2180,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get colorOlive => 'জলপাই';
 
   @override
-  String get colorGray => 'ধূসর';
-
-  @override
   String get ownColor => 'নিজের পছন্দের রং';
 
   @override
@@ -2194,6 +2191,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get colorPink => 'গোলাপি';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'দিকটি আনুমানিক: $degrees° পর্যন্ত ভুল হতে পারে।';
+  }
+
+  @override
+  String get qiblaAhead => 'কিবলা মোটামুটি আপনার সামনে।';
+
+  @override
+  String get dayColor => 'দিনের রং';
+
+  @override
+  String get dayColorHint =>
+      'প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত।';
 
   @override
   String searchLimited(String count) {

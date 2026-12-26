@@ -1685,7 +1685,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔';
+      'شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو ایک پورا چکر گھمائیں۔';
 
   @override
   String get compassUnreliable => 'ابھی کمپاس پر بھروسہ نہ کریں۔';
@@ -2189,9 +2189,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get colorOlive => 'زیتونی';
 
   @override
-  String get colorGray => 'سرمئی';
-
-  @override
   String get ownColor => 'اپنی پسند کا رنگ';
 
   @override
@@ -2203,6 +2200,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get colorPink => 'گلابی';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'سمت اندازاً ہے: $degrees° تک غلط ہو سکتی ہے۔';
+  }
+
+  @override
+  String get qiblaAhead => 'قبلہ تقریباً آپ کے سامنے ہے۔';
+
+  @override
+  String get dayColor => 'دن کے رنگ';
+
+  @override
+  String get dayColorHint =>
+      'نمایاں رنگ ہر نماز کے وقت اور طلوعِ آفتاب پر بدلتا ہے، فجر سے رات تک۔';
 
   @override
   String searchLimited(String count) {

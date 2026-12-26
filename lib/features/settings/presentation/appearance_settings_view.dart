@@ -1,3 +1,4 @@
+import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -5,6 +6,7 @@ import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
+import 'package:ascend/features/settings/presentation/day_accent_row.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/setting_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_column.dart';
@@ -35,7 +37,9 @@ class AppearanceSettingsView extends ConsumerWidget {
     final hasWallpaperColors =
         ref.watch(_hasWallpaperColorsProvider).value ?? false;
     // Without those colours, the accent shows even while they are on.
-    final showsAccent = !(appearance.dynamicColor && hasWallpaperColors);
+    final showsAccent =
+        !appearance.followsDay &&
+        !(appearance.dynamicColor && hasWallpaperColors);
     return SettingsColumn(
       children: [
         ChoiceTile<AppThemeMode>(
@@ -59,15 +63,42 @@ class AppearanceSettingsView extends ConsumerWidget {
             title: l10n.dynamicColor,
             subtitle: l10n.dynamicColorHint,
             value: appearance.dynamicColor,
-            onChanged: (v) => set(appearance.copyWith(dynamicColor: v)),
+            onChanged: (v) => set(
+              appearance.copyWith(
+                dynamicColor: v,
+                followsDay: appearance.followsDay && !v,
+              ),
+            ),
           ),
+        SettingSwitch(
+          title: l10n.dayColor,
+          subtitle: l10n.dayColorHint,
+          value: appearance.followsDay,
+          onChanged: (v) => set(
+            appearance.copyWith(
+              followsDay: v,
+              dynamicColor: appearance.dynamicColor && !v,
+            ),
+          ),
+        ),
+        EaseSize(
+          alignment: Alignment.topCenter,
+          child: appearance.followsDay
+              ? const DayAccentRow()
+              : const SizedBox(width: double.infinity),
+        ),
         SettingsHeading(l10n.accentColor),
         const SizedBox(height: 8),
         AccentPicker(
           appearance: appearance,
           shown: showsAccent ? appearance.seedColor : null,
-          onPicked: (seed) =>
-              set(appearance.copyWith(seedColor: seed, dynamicColor: false)),
+          onPicked: (seed) => set(
+            appearance.copyWith(
+              seedColor: seed,
+              dynamicColor: false,
+              followsDay: false,
+            ),
+          ),
         ),
         const AppIconPicker(),
         SettingsHeading(l10n.font),

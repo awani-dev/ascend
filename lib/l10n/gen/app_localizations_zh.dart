@@ -1620,7 +1620,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calibrateHint => '请拿着手机画几次“8”字，直到精度提高。';
 
   @override
-  String get magnetNearby => '附近有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。';
+  String get magnetNearby => '附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后将手机转一整圈。';
 
   @override
   String get compassUnreliable => '暂时不要依赖指南针。';
@@ -2103,9 +2103,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get colorOlive => '橄榄色';
 
   @override
-  String get colorGray => '灰色';
-
-  @override
   String get ownColor => '自选颜色';
 
   @override
@@ -2116,6 +2113,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get colorPink => '粉色';
+
+  @override
+  String compassOffBy(String degrees) {
+    return '方向仅供参考，可能偏差 $degrees°。';
+  }
+
+  @override
+  String get qiblaAhead => '克尔白大致在您前方。';
+
+  @override
+  String get dayColor => '一日色彩';
+
+  @override
+  String get dayColorHint => '强调色随每次礼拜时间和日出而变化，从黎明到夜晚。';
 
   @override
   String searchLimited(String count) {

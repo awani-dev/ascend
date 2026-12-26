@@ -136,6 +136,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                 accuracy: r.accuracy,
                 errorDegrees: r.errorDegrees?.round(),
                 hasMagnetNearby: r.hasMagnetNearby,
+                isApproximate: r.isApproximate,
               ),
       ),
     );
@@ -147,6 +148,8 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         ? QiblaState.still
         : quality == null || _heading.value == null || (isLow && !_isAwake)
         ? QiblaState.waiting
+        : quality.isApproximate
+        ? QiblaState.approximate
         : isLow
         ? QiblaState.unreliable
         : _aligned
@@ -273,9 +276,10 @@ class _Readout extends ConsumerWidget {
           ref.formatter(context).digits(l10n.degreesFromNorth(bearing.round())),
         ),
         QiblaState.unreliable => _Headline(l10n.compassUnreliable),
-        QiblaState.turning => FittedBox(
-          fit: BoxFit.scaleDown,
-          child: _TurnReadout(heading: heading, bearing: bearing),
+        QiblaState.approximate || QiblaState.turning => _TurnReadout(
+          heading: heading,
+          bearing: bearing,
+          isRough: state == QiblaState.approximate,
         ),
         QiblaState.facing => _Headline(l10n.facingQibla),
       },
@@ -310,9 +314,17 @@ class _Headline extends StatelessWidget {
 
 /// How far to turn, in large figures, and to which side.
 class _TurnReadout extends ConsumerWidget {
-  const new({required this.heading, required this.bearing});
+  const new({
+    required this.heading,
+    required this.bearing,
+    required this.isRough,
+  });
+
   final SmoothHeading heading;
   final double bearing;
+
+  /// In steps of ten degrees, so it does not look exact.
+  final bool isRough;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -325,15 +337,19 @@ class _TurnReadout extends ConsumerWidget {
         final turn = turnBetween(heading.value ?? 0, bearing);
         final side = turn < 0 ? l10n.toYourLeft : l10n.toYourRight;
         String degrees(int value) => format.digits('$value\u00B0');
-        return Semantics(
+        final rough = (turn.abs() / 10).round() * 10;
+        if (isRough && rough == 0) return _Headline(l10n.qiblaAhead);
+        final words = Semantics(
           liveRegion: true,
           // Spoken in steps: every single degree would never let it finish.
-          label: '${degrees((turn.abs() / 15).ceil() * 15)} $side',
+          label: isRough
+              ? '~${degrees(rough)} $side'
+              : '${degrees((turn.abs() / 15).ceil() * 15)} $side',
           excludeSemantics: true,
           child: Column(
             children: [
               Text(
-                degrees(turn.abs().round()),
+                isRough ? '~${degrees(rough)}' : degrees(turn.abs().round()),
                 style: theme.textTheme.displayLarge?.copyWith(
                   height: 1.1,
                   fontWeight: FontWeight.w600,
@@ -350,6 +366,7 @@ class _TurnReadout extends ConsumerWidget {
             ],
           ),
         );
+        return FittedBox(fit: BoxFit.scaleDown, child: words);
       },
     );
   }

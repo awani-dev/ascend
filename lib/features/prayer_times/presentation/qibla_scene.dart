@@ -94,15 +94,21 @@ class QiblaScene extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final hasDirection =
-        state == QiblaState.turning || state == QiblaState.facing;
+    final hasDirection = switch (state) {
+      QiblaState.approximate || QiblaState.turning || QiblaState.facing => true,
+      _ => false,
+    };
     return ExcludeSemantics(
       child: RepaintBoundary(
         child: TweenAnimationBuilder<Offset>(
           // How far the direction has appeared, and how far it is confirmed.
           tween: Tween(
             end: Offset(
-              hasDirection ? 1 : 0,
+              state == QiblaState.approximate
+                  ? 0.45
+                  : hasDirection
+                  ? 1
+                  : 0,
               state == QiblaState.facing ? 1 : 0,
             ),
           ),

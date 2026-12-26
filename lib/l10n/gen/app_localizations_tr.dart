@@ -1684,7 +1684,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Yakında manyetik bir şey var. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın.';
+      'Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu bir tam tur çevirin.';
 
   @override
   String get compassUnreliable => 'Henüz pusulaya güvenmeyin.';
@@ -2188,9 +2188,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get colorOlive => 'Zeytin yeşili';
 
   @override
-  String get colorGray => 'Gri';
-
-  @override
   String get ownColor => 'Özel renk';
 
   @override
@@ -2202,6 +2199,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get colorPink => 'Pembe';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'Yaklaşık yön: $degrees° sapabilir.';
+  }
+
+  @override
+  String get qiblaAhead => 'Kıble aşağı yukarı önünüzde.';
+
+  @override
+  String get dayColor => 'Günün renkleri';
+
+  @override
+  String get dayColorHint =>
+      'Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar.';
 
   @override
   String searchLimited(String count) {

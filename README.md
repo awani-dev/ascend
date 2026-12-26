@@ -201,6 +201,7 @@ On both platforms:
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
 - [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
+- [ ] Switch on the colours of the day. At the next prayer, with the app closed, the widget and the next notification have the new colour, and so has the app when it is opened.
 - [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
 - [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
@@ -253,6 +254,7 @@ On both platforms:
 - [ ] Leave the Qibla page or the app. The phone's location sign disappears.
 - [ ] Turn the phone's location off, and take the exact location away from Ascend. The row says what is missing, and a tap leads there.
 - [ ] Hold a magnet or speaker near the phone on the Qibla page. The accuracy falls and a warning appears. A figure of eight brings it back.
+- [ ] Move the magnet away slowly. While the accuracy is low but not hopeless, the direction is faint, has a "~" and says by how much it can be off. It never says that you face the Qibla.
 - [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
 - [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.
 - [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.

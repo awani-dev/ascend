@@ -1683,7 +1683,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis.';
+      'Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu putar ponsel satu putaran penuh.';
 
   @override
   String get compassUnreliable => 'Jangan andalkan kompas dulu.';
@@ -2189,9 +2189,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get colorOlive => 'Zaitun';
 
   @override
-  String get colorGray => 'Abu-abu';
-
-  @override
   String get ownColor => 'Warna pilihan sendiri';
 
   @override
@@ -2203,6 +2200,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get colorPink => 'Merah muda';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'Arah perkiraan: bisa meleset $degrees°.';
+  }
+
+  @override
+  String get qiblaAhead => 'Kiblat kira-kira di depan Anda.';
+
+  @override
+  String get dayColor => 'Warna sepanjang hari';
+
+  @override
+  String get dayColorHint =>
+      'Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam.';
 
   @override
   String searchLimited(String count) {

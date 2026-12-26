@@ -1691,7 +1691,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Há algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética.';
+      'Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois gire o telefone uma volta completa.';
 
   @override
   String get compassUnreliable => 'Ainda não confie na bússola.';
@@ -2197,9 +2197,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get colorOlive => 'Oliva';
 
   @override
-  String get colorGray => 'Cinza';
-
-  @override
   String get ownColor => 'Cor personalizada';
 
   @override
@@ -2211,6 +2208,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get colorPink => 'Rosa';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'Direção aproximada: pode ter um desvio de $degrees°.';
+  }
+
+  @override
+  String get qiblaAhead => 'A Qibla está mais ou menos à sua frente.';
+
+  @override
+  String get dayColor => 'Cores do dia';
+
+  @override
+  String get dayColorHint =>
+      'A cor de destaque muda a cada oração e ao nascer do sol, da alvorada à noite.';
 
   @override
   String searchLimited(String count) {

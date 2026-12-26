@@ -129,6 +129,34 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('an unsure one gives a rough direction and never confirms it', (
+    tester,
+  ) async {
+    CompassSample turned(double by, {bool isDisturbed = false}) => (
+      degrees: facing(Calibration.good).degrees + by,
+      isTrueNorth: false,
+      errorDegrees: 34,
+      calibration: Calibration.good,
+      isDisturbed: isDisturbed,
+    );
+    await open(tester, '/qibla', compass: turned(-63), scale: 2);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('~60\u00B0'), findsOneWidget);
+    expect(find.text('to your right'), findsOneWidget);
+    expect(find.text('Compass · Low accuracy'), findsOneWidget);
+    expect(find.textContaining('off by 34°. Move the phone'), findsOneWidget);
+    await close(tester);
+    await open(tester, '/qibla', compass: turned(0, isDisturbed: true));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('The Qibla is roughly ahead.'), findsOneWidget);
+    expect(find.text('You are facing the Qibla.'), findsNothing);
+    expect(
+      find.textContaining('off by 34°. Something magnetic may be'),
+      findsOneWidget,
+    );
+    await close(tester);
+  });
+
   group('satellites', () {
     SatelliteReading found(
       GeoPoint point, {

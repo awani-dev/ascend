@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 345 texts
+## Arabic (`ar`): 349 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -111,7 +111,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | أحمر |
 | colorOrange | Orange | برتقالي |
 | colorOlive | Olive | زيتوني |
-| colorGray | Gray | رمادي |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث. |
 | fastDaysUndone | Changes to single days were removed | أُزيلت تغييرات الأيام المفردة |
 | settingsReset | Settings are back to their defaults | عادت الإعدادات إلى الأصل |
@@ -360,8 +359,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | يشتقّ التطبيق منه درجاته الفاتحة والداكنة، فيبقى النص سهل القراءة. |
 | colorTeal | Teal | فيروزي |
 | colorPink | Pink | وردي |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | اتجاه تقريبي، وقد ينحرف بمقدار {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | القبلة أمامك تقريبًا. |
+| dayColor | Colors of the day | ألوان اليوم |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم أدر الهاتف دورة كاملة. |
 
-## French (`fr`): 345 texts
+## French (`fr`): 349 texts
 
 | Key | English | French |
 |---|---|---|
@@ -461,7 +465,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rouge |
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Olive |
-| colorGray | Gray | Gris |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser. |
 | fastDaysUndone | Changes to single days were removed | Les changements de jours isolés ont été retirés |
 | settingsReset | Settings are back to their defaults | Réglages réinitialisés |
@@ -710,8 +713,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | L’app en tire ses teintes claires et foncées, pour que le texte reste facile à lire. |
 | colorTeal | Teal | Turquoise |
 | colorPink | Pink | Rose |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Direction approximative : l’écart peut atteindre {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | La Qibla est à peu près devant vous. |
+| dayColor | Colors of the day | Couleurs du jour |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | La couleur d’accent change à chaque prière et au lever du soleil, de l’aube à la nuit. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite un tour complet avec le téléphone. |
 
-## Spanish (`es`): 346 texts
+## Spanish (`es`): 350 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -812,7 +820,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rojo |
 | colorOrange | Orange | Naranja |
 | colorOlive | Olive | Oliva |
-| colorGray | Gray | Gris |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Solo se muestran los primeros {count} versículos. Añade una palabra para afinar. |
 | fastDaysUndone | Changes to single days were removed | Se quitaron los cambios de días sueltos |
 | settingsReset | Settings are back to their defaults | Ajustes restablecidos |
@@ -1061,8 +1068,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | La app saca de él sus tonos claros y oscuros, para que el texto se lea bien. |
 | colorTeal | Teal | Turquesa |
 | colorPink | Pink | Rosa |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Dirección aproximada: puede desviarse unos {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | La Qibla está más o menos delante de ti. |
+| dayColor | Colors of the day | Colores del día |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | El color de acento cambia con cada oración y al salir el sol, del alba a la noche. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego gira el teléfono una vuelta completa. |
 
-## Portuguese (`pt`): 345 texts
+## Portuguese (`pt`): 349 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1162,7 +1174,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Vermelho |
 | colorOrange | Orange | Laranja |
 | colorOlive | Olive | Oliva |
-| colorGray | Gray | Cinza |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar. |
 | fastDaysUndone | Changes to single days were removed | As mudanças de dias avulsos foram removidas |
 | settingsReset | Settings are back to their defaults | Ajustes redefinidos |
@@ -1411,8 +1422,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | O app cria a partir dela os tons claros e escuros, para que o texto continue fácil de ler. |
 | colorTeal | Teal | Turquesa |
 | colorPink | Pink | Rosa |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Direção aproximada: pode ter um desvio de {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | A Qibla está mais ou menos à sua frente. |
+| dayColor | Colors of the day | Cores do dia |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | A cor de destaque muda a cada oração e ao nascer do sol, da alvorada à noite. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois gire o telefone uma volta completa. |
 
-## German (`de`): 344 texts
+## German (`de`): 348 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1511,7 +1527,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rot |
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Oliv |
-| colorGray | Gray | Grau |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer. |
 | fastDaysUndone | Changes to single days were removed | Änderungen einzelner Tage wurden entfernt |
 | settingsReset | Settings are back to their defaults | Einstellungen sind wieder auf Standard |
@@ -1760,8 +1775,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Die App leitet daraus helle und dunkle Töne ab, damit Text gut lesbar bleibt. |
 | colorTeal | Teal | Türkis |
 | colorPink | Pink | Rosa |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Nur ungefähr: Die Richtung kann um {degrees}° abweichen. |
+| qiblaAhead | The Qibla is roughly ahead. | Die Qibla liegt ungefähr vor dir. |
+| dayColor | Colors of the day | Farben des Tages |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Drehe das Handy danach einmal im Kreis. |
 
-## Turkish (`tr`): 346 texts
+## Turkish (`tr`): 350 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1862,7 +1882,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Kırmızı |
 | colorOrange | Orange | Turuncu |
 | colorOlive | Olive | Zeytin yeşili |
-| colorGray | Gray | Gri |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle. |
 | fastDaysUndone | Changes to single days were removed | Tek günlük değişiklikler kaldırıldı |
 | settingsReset | Settings are back to their defaults | Ayarlar varsayılana döndü |
@@ -2111,8 +2130,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Uygulama açık ve koyu tonlarını bu renkten üretir, böylece metin kolay okunur. |
 | colorTeal | Teal | Turkuaz |
 | colorPink | Pink | Pembe |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Yaklaşık yön: {degrees}° sapabilir. |
+| qiblaAhead | The Qibla is roughly ahead. | Kıble aşağı yukarı önünüzde. |
+| dayColor | Colors of the day | Günün renkleri |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu bir tam tur çevirin. |
 
-## Indonesian (`id`): 346 texts
+## Indonesian (`id`): 350 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2213,7 +2237,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Merah |
 | colorOrange | Orange | Oranye |
 | colorOlive | Olive | Zaitun |
-| colorGray | Gray | Abu-abu |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit. |
 | fastDaysUndone | Changes to single days were removed | Perubahan hari tertentu dihapus |
 | settingsReset | Settings are back to their defaults | Setelan kembali ke bawaan |
@@ -2462,8 +2485,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Aplikasi membuat nuansa terang dan gelap dari warna ini, sehingga teks tetap mudah dibaca. |
 | colorTeal | Teal | Toska |
 | colorPink | Pink | Merah muda |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Arah perkiraan: bisa meleset {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | Kiblat kira-kira di depan Anda. |
+| dayColor | Colors of the day | Warna sepanjang hari |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu putar ponsel satu putaran penuh. |
 
-## Russian (`ru`): 344 texts
+## Russian (`ru`): 348 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2562,7 +2590,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Красный |
 | colorOrange | Orange | Оранжевый |
 | colorOlive | Olive | Оливковый |
-| colorGray | Gray | Серый |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Показаны только первые аяты ({count}). Добавьте слово, чтобы уточнить поиск. |
 | fastDaysUndone | Changes to single days were removed | Изменения отдельных дней удалены |
 | settingsReset | Settings are back to their defaults | Настройки сброшены |
@@ -2811,8 +2838,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | Приложение само подбирает к нему светлые и тёмные оттенки, чтобы текст легко читался. |
 | colorTeal | Teal | Бирюзовый |
 | colorPink | Pink | Розовый |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | Направление приблизительное: ошибка может достигать {degrees}°. |
+| qiblaAhead | The Qibla is roughly ahead. | Кибла примерно перед вами. |
+| dayColor | Colors of the day | Цвета дня |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи. |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем поверните телефон на полный круг. |
 
-## Chinese (`zh`): 344 texts
+## Chinese (`zh`): 348 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2911,7 +2943,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | 红色 |
 | colorOrange | Orange | 橙色 |
 | colorOlive | Olive | 橄榄色 |
-| colorGray | Gray | 灰色 |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | 仅显示前 {count} 节经文。再加一个词可缩小范围。 |
 | fastDaysUndone | Changes to single days were removed | 单日更改已移除 |
 | settingsReset | Settings are back to their defaults | 设置已恢复默认 |
@@ -3160,8 +3191,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | 应用会据此生成浅色和深色，让文字始终清晰易读。 |
 | colorTeal | Teal | 青色 |
 | colorPink | Pink | 粉色 |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | 方向仅供参考，可能偏差 {degrees}°。 |
+| qiblaAhead | The Qibla is roughly ahead. | 克尔白大致在您前方。 |
+| dayColor | Colors of the day | 一日色彩 |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | 强调色随每次礼拜时间和日出而变化，从黎明到夜晚。 |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后将手机转一整圈。 |
 
-## Hindi (`hi`): 345 texts
+## Hindi (`hi`): 349 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3261,7 +3297,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | लाल |
 | colorOrange | Orange | नारंगी |
 | colorOlive | Olive | ज़ैतूनी |
-| colorGray | Gray | स्लेटी |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | सिर्फ़ पहली {count} आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें। |
 | fastDaysUndone | Changes to single days were removed | अलग-अलग दिनों के बदलाव हटा दिए गए |
 | settingsReset | Settings are back to their defaults | सेटिंग शुरुआती हाल पर लौट गई |
@@ -3510,8 +3545,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | ऐप इसी से अपने हल्के और गहरे रंग बनाता है, ताकि टेक्स्ट पढ़ना आसान रहे। |
 | colorTeal | Teal | फ़िरोज़ी |
 | colorPink | Pink | गुलाबी |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | दिशा केवल अनुमानित है: {degrees}° तक ग़लत हो सकती है। |
+| qiblaAhead | The Qibla is roughly ahead. | क़िबला लगभग आपके सामने है। |
+| dayColor | Colors of the day | दिन के रंग |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | मुख्य रंग हर नमाज़ के समय और सूर्योदय पर बदलता है, भोर से रात तक। |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को एक पूरा चक्कर घुमाएँ। |
 
-## Bengali (`bn`): 345 texts
+## Bengali (`bn`): 349 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3611,7 +3651,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | লাল |
 | colorOrange | Orange | কমলা |
 | colorOlive | Olive | জলপাই |
-| colorGray | Gray | ধূসর |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | শুধু প্রথম {count}টি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন। |
 | fastDaysUndone | Changes to single days were removed | আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে |
 | settingsReset | Settings are back to their defaults | সেটিংস শুরুর অবস্থায় ফিরেছে |
@@ -3860,8 +3899,13 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | অ্যাপ এ থেকেই হালকা ও গাঢ় রং তৈরি করে, তাই লেখা পড়া সহজ থাকে। |
 | colorTeal | Teal | ফিরোজা |
 | colorPink | Pink | গোলাপি |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | দিকটি আনুমানিক: {degrees}° পর্যন্ত ভুল হতে পারে। |
+| qiblaAhead | The Qibla is roughly ahead. | কিবলা মোটামুটি আপনার সামনে। |
+| dayColor | Colors of the day | দিনের রং |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত। |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি পুরো একবার ঘোরান। |
 
-## Urdu (`ur`): 345 texts
+## Urdu (`ur`): 349 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -3961,7 +4005,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | سرخ |
 | colorOrange | Orange | نارنجی |
 | colorOlive | Olive | زیتونی |
-| colorGray | Gray | سرمئی |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | صرف پہلی {count} آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔ |
 | fastDaysUndone | Changes to single days were removed | الگ دنوں کی تبدیلیاں ہٹا دی گئیں |
 | settingsReset | Settings are back to their defaults | ترتیبات ابتدائی حالت پر آ گئیں |
@@ -4210,3 +4253,8 @@ run `flutter gen-l10n`.
 | accentShades | Ascend takes its light and dark shades from it, so that text stays easy to read. | ایپ اسی سے اپنے ہلکے اور گہرے رنگ بناتی ہے، تاکہ متن پڑھنا آسان رہے۔ |
 | colorTeal | Teal | فیروزی |
 | colorPink | Pink | گلابی |
+| compassOffBy | Only approximate: it can be off by {degrees}°. | سمت اندازاً ہے: {degrees}° تک غلط ہو سکتی ہے۔ |
+| qiblaAhead | The Qibla is roughly ahead. | قبلہ تقریباً آپ کے سامنے ہے۔ |
+| dayColor | Colors of the day | دن کے رنگ |
+| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | نمایاں رنگ ہر نماز کے وقت اور طلوعِ آفتاب پر بدلتا ہے، فجر سے رات تک۔ |
+| magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once. | شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو ایک پورا چکر گھمائیں۔ |

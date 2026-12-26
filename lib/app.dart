@@ -149,7 +149,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
 
   @override
   Widget build(BuildContext context) {
-    final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
+    final appearance = ref.watch(appearanceProvider);
     final language = ref.watch(
       settingsProvider.select((s) => s.display.language),
     );

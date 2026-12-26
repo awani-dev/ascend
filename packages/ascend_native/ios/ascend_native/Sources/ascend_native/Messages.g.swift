@@ -1138,6 +1138,69 @@ struct NativePalette: Hashable, CustomStringConvertible {
   }
 }
 
+/// The colours of a [NativeStyle] up to one time of the day.
+///
+/// Generated class from Pigeon that represents data sent in messages.
+struct NativeDayColors: Hashable, CustomStringConvertible {
+  /// They hold until this prayer, or sunrise.
+  var untilPrayerId: String
+  var color: Int64? = nil
+  var accentLight: Int64
+  var accentDark: Int64
+  var widgetInLight: NativePalette
+  var widgetInDark: NativePalette
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> NativeDayColors? {
+    let untilPrayerId = pigeonVar_list[0] as! String
+    let color: Int64? = nilOrValue(pigeonVar_list[1])
+    let accentLight = pigeonVar_list[2] as! Int64
+    let accentDark = pigeonVar_list[3] as! Int64
+    let widgetInLight = pigeonVar_list[4] as! NativePalette
+    let widgetInDark = pigeonVar_list[5] as! NativePalette
+
+    return NativeDayColors(
+      untilPrayerId: untilPrayerId,
+      color: color,
+      accentLight: accentLight,
+      accentDark: accentDark,
+      widgetInLight: widgetInLight,
+      widgetInDark: widgetInDark
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      untilPrayerId,
+      color,
+      accentLight,
+      accentDark,
+      widgetInLight,
+      widgetInDark,
+    ]
+  }
+  static func == (lhs: NativeDayColors, rhs: NativeDayColors) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.untilPrayerId, rhs.untilPrayerId) && MessagesPigeonInternal.deepEquals(lhs.color, rhs.color) && MessagesPigeonInternal.deepEquals(lhs.accentLight, rhs.accentLight) && MessagesPigeonInternal.deepEquals(lhs.accentDark, rhs.accentDark) && MessagesPigeonInternal.deepEquals(lhs.widgetInLight, rhs.widgetInLight) && MessagesPigeonInternal.deepEquals(lhs.widgetInDark, rhs.widgetInDark)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("NativeDayColors")
+    MessagesPigeonInternal.deepHash(value: untilPrayerId, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: color, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: accentLight, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: accentDark, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: widgetInLight, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: widgetInDark, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "NativeDayColors(untilPrayerId: \(String(describing: untilPrayerId)), color: \(String(describing: color)), accentLight: \(String(describing: accentLight)), accentDark: \(String(describing: accentDark)), widgetInLight: \(String(describing: widgetInLight)), widgetInDark: \(String(describing: widgetInDark)))"
+  }
+}
+
 /// How the notifications and the home screen widgets look. Sizes are in
 /// sp, colours are ARGB. Android only.
 ///
@@ -1180,6 +1243,9 @@ struct NativeStyle: Hashable, CustomStringConvertible {
   var reminderOnLockScreen: Bool
   /// How long a reminder stays. 0 keeps it until it is dismissed.
   var reminderMinutes: Int64
+  /// Take the place of the colours above while the day sets them. Otherwise
+  /// empty.
+  var dayColors: [NativeDayColors]
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -1210,6 +1276,7 @@ struct NativeStyle: Hashable, CustomStringConvertible {
     let reminderPopUp = pigeonVar_list[23] as! Bool
     let reminderOnLockScreen = pigeonVar_list[24] as! Bool
     let reminderMinutes = pigeonVar_list[25] as! Int64
+    let dayColors = pigeonVar_list[26] as! [NativeDayColors]
 
     return NativeStyle(
       color: color,
@@ -1237,7 +1304,8 @@ struct NativeStyle: Hashable, CustomStringConvertible {
       reminderCountdown: reminderCountdown,
       reminderPopUp: reminderPopUp,
       reminderOnLockScreen: reminderOnLockScreen,
-      reminderMinutes: reminderMinutes
+      reminderMinutes: reminderMinutes,
+      dayColors: dayColors
     )
   }
   func toList() -> [Any?] {
@@ -1268,13 +1336,14 @@ struct NativeStyle: Hashable, CustomStringConvertible {
       reminderPopUp,
       reminderOnLockScreen,
       reminderMinutes,
+      dayColors,
     ]
   }
   static func == (lhs: NativeStyle, rhs: NativeStyle) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.color, rhs.color) && MessagesPigeonInternal.deepEquals(lhs.colorFromWallpaper, rhs.colorFromWallpaper) && MessagesPigeonInternal.deepEquals(lhs.accentLight, rhs.accentLight) && MessagesPigeonInternal.deepEquals(lhs.accentDark, rhs.accentDark) && MessagesPigeonInternal.deepEquals(lhs.icon, rhs.icon) && MessagesPigeonInternal.deepEquals(lhs.isSouthern, rhs.isSouthern) && MessagesPigeonInternal.deepEquals(lhs.usesWallpaper, rhs.usesWallpaper) && MessagesPigeonInternal.deepEquals(lhs.showCountdown, rhs.showCountdown) && MessagesPigeonInternal.deepEquals(lhs.showFasting, rhs.showFasting) && MessagesPigeonInternal.deepEquals(lhs.showMoon, rhs.showMoon) && MessagesPigeonInternal.deepEquals(lhs.showHijri, rhs.showHijri) && MessagesPigeonInternal.deepEquals(lhs.showPlace, rhs.showPlace) && MessagesPigeonInternal.deepEquals(lhs.showSunrise, rhs.showSunrise) && MessagesPigeonInternal.deepEquals(lhs.widgetTheme, rhs.widgetTheme) && MessagesPigeonInternal.deepEquals(lhs.widgetInLight, rhs.widgetInLight) && MessagesPigeonInternal.deepEquals(lhs.widgetInDark, rhs.widgetInDark) && MessagesPigeonInternal.deepEquals(lhs.widgetOpacity, rhs.widgetOpacity) && MessagesPigeonInternal.deepEquals(lhs.widgetTextSize, rhs.widgetTextSize) && MessagesPigeonInternal.deepEquals(lhs.widgetShowCountdown, rhs.widgetShowCountdown) && MessagesPigeonInternal.deepEquals(lhs.widgetShowHijri, rhs.widgetShowHijri) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPlace, rhs.widgetShowPlace) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPrayers, rhs.widgetShowPrayers) && MessagesPigeonInternal.deepEquals(lhs.reminderCountdown, rhs.reminderCountdown) && MessagesPigeonInternal.deepEquals(lhs.reminderPopUp, rhs.reminderPopUp) && MessagesPigeonInternal.deepEquals(lhs.reminderOnLockScreen, rhs.reminderOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.reminderMinutes, rhs.reminderMinutes)
+    return MessagesPigeonInternal.deepEquals(lhs.color, rhs.color) && MessagesPigeonInternal.deepEquals(lhs.colorFromWallpaper, rhs.colorFromWallpaper) && MessagesPigeonInternal.deepEquals(lhs.accentLight, rhs.accentLight) && MessagesPigeonInternal.deepEquals(lhs.accentDark, rhs.accentDark) && MessagesPigeonInternal.deepEquals(lhs.icon, rhs.icon) && MessagesPigeonInternal.deepEquals(lhs.isSouthern, rhs.isSouthern) && MessagesPigeonInternal.deepEquals(lhs.usesWallpaper, rhs.usesWallpaper) && MessagesPigeonInternal.deepEquals(lhs.showCountdown, rhs.showCountdown) && MessagesPigeonInternal.deepEquals(lhs.showFasting, rhs.showFasting) && MessagesPigeonInternal.deepEquals(lhs.showMoon, rhs.showMoon) && MessagesPigeonInternal.deepEquals(lhs.showHijri, rhs.showHijri) && MessagesPigeonInternal.deepEquals(lhs.showPlace, rhs.showPlace) && MessagesPigeonInternal.deepEquals(lhs.showSunrise, rhs.showSunrise) && MessagesPigeonInternal.deepEquals(lhs.widgetTheme, rhs.widgetTheme) && MessagesPigeonInternal.deepEquals(lhs.widgetInLight, rhs.widgetInLight) && MessagesPigeonInternal.deepEquals(lhs.widgetInDark, rhs.widgetInDark) && MessagesPigeonInternal.deepEquals(lhs.widgetOpacity, rhs.widgetOpacity) && MessagesPigeonInternal.deepEquals(lhs.widgetTextSize, rhs.widgetTextSize) && MessagesPigeonInternal.deepEquals(lhs.widgetShowCountdown, rhs.widgetShowCountdown) && MessagesPigeonInternal.deepEquals(lhs.widgetShowHijri, rhs.widgetShowHijri) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPlace, rhs.widgetShowPlace) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPrayers, rhs.widgetShowPrayers) && MessagesPigeonInternal.deepEquals(lhs.reminderCountdown, rhs.reminderCountdown) && MessagesPigeonInternal.deepEquals(lhs.reminderPopUp, rhs.reminderPopUp) && MessagesPigeonInternal.deepEquals(lhs.reminderOnLockScreen, rhs.reminderOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.reminderMinutes, rhs.reminderMinutes) && MessagesPigeonInternal.deepEquals(lhs.dayColors, rhs.dayColors)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1305,10 +1374,11 @@ struct NativeStyle: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: reminderPopUp, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: reminderOnLockScreen, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: reminderMinutes, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: dayColors, hasher: &hasher)
   }
 
   public var description: String {
-    return "NativeStyle(color: \(String(describing: color)), colorFromWallpaper: \(String(describing: colorFromWallpaper)), accentLight: \(String(describing: accentLight)), accentDark: \(String(describing: accentDark)), icon: \(String(describing: icon)), isSouthern: \(String(describing: isSouthern)), usesWallpaper: \(String(describing: usesWallpaper)), showCountdown: \(String(describing: showCountdown)), showFasting: \(String(describing: showFasting)), showMoon: \(String(describing: showMoon)), showHijri: \(String(describing: showHijri)), showPlace: \(String(describing: showPlace)), showSunrise: \(String(describing: showSunrise)), widgetTheme: \(String(describing: widgetTheme)), widgetInLight: \(String(describing: widgetInLight)), widgetInDark: \(String(describing: widgetInDark)), widgetOpacity: \(String(describing: widgetOpacity)), widgetTextSize: \(String(describing: widgetTextSize)), widgetShowCountdown: \(String(describing: widgetShowCountdown)), widgetShowHijri: \(String(describing: widgetShowHijri)), widgetShowPlace: \(String(describing: widgetShowPlace)), widgetShowPrayers: \(String(describing: widgetShowPrayers)), reminderCountdown: \(String(describing: reminderCountdown)), reminderPopUp: \(String(describing: reminderPopUp)), reminderOnLockScreen: \(String(describing: reminderOnLockScreen)), reminderMinutes: \(String(describing: reminderMinutes)))"
+    return "NativeStyle(color: \(String(describing: color)), colorFromWallpaper: \(String(describing: colorFromWallpaper)), accentLight: \(String(describing: accentLight)), accentDark: \(String(describing: accentDark)), icon: \(String(describing: icon)), isSouthern: \(String(describing: isSouthern)), usesWallpaper: \(String(describing: usesWallpaper)), showCountdown: \(String(describing: showCountdown)), showFasting: \(String(describing: showFasting)), showMoon: \(String(describing: showMoon)), showHijri: \(String(describing: showHijri)), showPlace: \(String(describing: showPlace)), showSunrise: \(String(describing: showSunrise)), widgetTheme: \(String(describing: widgetTheme)), widgetInLight: \(String(describing: widgetInLight)), widgetInDark: \(String(describing: widgetInDark)), widgetOpacity: \(String(describing: widgetOpacity)), widgetTextSize: \(String(describing: widgetTextSize)), widgetShowCountdown: \(String(describing: widgetShowCountdown)), widgetShowHijri: \(String(describing: widgetShowHijri)), widgetShowPlace: \(String(describing: widgetShowPlace)), widgetShowPrayers: \(String(describing: widgetShowPrayers)), reminderCountdown: \(String(describing: reminderCountdown)), reminderPopUp: \(String(describing: reminderPopUp)), reminderOnLockScreen: \(String(describing: reminderOnLockScreen)), reminderMinutes: \(String(describing: reminderMinutes)), dayColors: \(String(describing: dayColors)))"
   }
 }
 
@@ -1956,24 +2026,26 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
     case 146:
       return NativePalette.fromList(self.readValue() as! [Any?])
     case 147:
-      return NativeStyle.fromList(self.readValue() as! [Any?])
+      return NativeDayColors.fromList(self.readValue() as! [Any?])
     case 148:
-      return NativeFast.fromList(self.readValue() as! [Any?])
+      return NativeStyle.fromList(self.readValue() as! [Any?])
     case 149:
-      return NativeSilence.fromList(self.readValue() as! [Any?])
+      return NativeFast.fromList(self.readValue() as! [Any?])
     case 150:
-      return NativePlan.fromList(self.readValue() as! [Any?])
+      return NativeSilence.fromList(self.readValue() as! [Any?])
     case 151:
-      return NativeStatus.fromList(self.readValue() as! [Any?])
+      return NativePlan.fromList(self.readValue() as! [Any?])
     case 152:
-      return NativePending.fromList(self.readValue() as! [Any?])
+      return NativeStatus.fromList(self.readValue() as! [Any?])
     case 153:
-      return NativeHeading.fromList(self.readValue() as! [Any?])
+      return NativePending.fromList(self.readValue() as! [Any?])
     case 154:
-      return NativeMotion.fromList(self.readValue() as! [Any?])
+      return NativeHeading.fromList(self.readValue() as! [Any?])
     case 155:
-      return NativeSatellites.fromList(self.readValue() as! [Any?])
+      return NativeMotion.fromList(self.readValue() as! [Any?])
     case 156:
+      return NativeSatellites.fromList(self.readValue() as! [Any?])
+    case 157:
       return NativeMagneticField.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -2037,35 +2109,38 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? NativePalette {
       super.writeByte(146)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStyle {
+    } else if let value = value as? NativeDayColors {
       super.writeByte(147)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeFast {
+    } else if let value = value as? NativeStyle {
       super.writeByte(148)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSilence {
+    } else if let value = value as? NativeFast {
       super.writeByte(149)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePlan {
+    } else if let value = value as? NativeSilence {
       super.writeByte(150)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStatus {
+    } else if let value = value as? NativePlan {
       super.writeByte(151)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePending {
+    } else if let value = value as? NativeStatus {
       super.writeByte(152)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHeading {
+    } else if let value = value as? NativePending {
       super.writeByte(153)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeMotion {
+    } else if let value = value as? NativeHeading {
       super.writeByte(154)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSatellites {
+    } else if let value = value as? NativeMotion {
       super.writeByte(155)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeMagneticField {
+    } else if let value = value as? NativeSatellites {
       super.writeByte(156)
+      super.writeValue(value.toList())
+    } else if let value = value as? NativeMagneticField {
+      super.writeByte(157)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)

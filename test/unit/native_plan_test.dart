@@ -8,6 +8,7 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend_native/ascend_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -189,6 +190,7 @@ void main() {
       phoneUses24Hours: true,
     );
 
+    expect(plan(const NotificationSettings()).style.dayColors, isEmpty);
     final plain = plan(const NotificationSettings());
     expect(plain.reminders.single.title, '1 hour 30 minutes before Maghrib');
     expect(plain.reminders.single.body, isNot(contains('·')));
@@ -244,6 +246,39 @@ void main() {
       ).delivery,
       ReminderDelivery.silent,
     );
+  });
+
+  test('the colours of the day reach the phone, each until the next', () {
+    NativeStyle style({required bool followsDay}) => scheduler
+        .toNative(
+          SchedulePlan.empty,
+          AppSettings(
+            place: algiers,
+            appearance: AppearanceSettings(
+              followsDay: followsDay,
+              dynamicColor: false,
+            ),
+            notifications: const NotificationSettings(
+              color: NotificationColor.accent,
+            ),
+          ),
+          phoneUses24Hours: true,
+        )
+        .style;
+    expect(style(followsDay: false).dayColors, isEmpty);
+    final colors = style(followsDay: true).dayColors;
+    expect(
+      [for (final c in colors) (c.untilPrayerId, c.color)],
+      [
+        ('sunrise', dayAccents[Prayer.fajr]),
+        ('dhuhr', dayAccents[Prayer.sunrise]),
+        ('asr', dayAccents[Prayer.dhuhr]),
+        ('maghrib', dayAccents[Prayer.asr]),
+        ('isha', dayAccents[Prayer.maghrib]),
+        ('fajr', dayAccents[Prayer.isha]),
+      ],
+    );
+    expect({for (final c in colors) c.widgetInDark.accent}, hasLength(6));
   });
 
   test('fasts, the moon and the look reach the phone', () {

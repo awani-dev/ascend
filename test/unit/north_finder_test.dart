@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -106,6 +108,40 @@ void main() {
     expect(phone.sample!.isDisturbed, isFalse);
     expect(phone.error, lessThan(3));
     expect(phone.sample!.errorDegrees, lessThan(20));
+  });
+
+  test('the larger cause of doubt is blamed', () {
+    CompassReading read(SimulatedPhone phone) =>
+        CompassReading.from(phone.sample!, earthField);
+    // Too weak to be seen at once, but strong enough to spoil it.
+    final magnet = SimulatedPhone()
+      ..disturbance = [0, 5.5, 0]
+      ..move(2);
+    expect(read(magnet).isReliable, isFalse);
+    expect(read(magnet).hasMagnetNearby, isTrue);
+    final phone = SimulatedPhone(
+      systemError: [0, 5.5, 0],
+      calibration: Calibration.poor,
+    )..move(2);
+    expect(read(phone).isReliable, isFalse);
+    expect(read(phone).hasMagnetNearby, isFalse);
+  });
+
+  test('a rough direction beside a weak magnet is worth showing', () {
+    var kept = 0;
+    var shown = 0;
+    for (var seed = 1; seed <= 60; seed++) {
+      final way = seed * 2.4;
+      final phone = SimulatedPhone(seed: seed)
+        ..disturbance = [9 * sin(way), 9 * cos(way), 5 * sin(way * 3)]
+        ..move(1);
+      final reading = CompassReading.from(phone.sample!, earthField);
+      if (!reading.isApproximate) continue;
+      shown++;
+      if (phone.error <= reading.errorDegrees!) kept++;
+    }
+    expect(shown, greaterThan(20));
+    expect(kept / shown, greaterThan(0.9));
   });
 
   test('it promises no more than it keeps while carried about', () {

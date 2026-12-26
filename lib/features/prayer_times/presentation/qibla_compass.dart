@@ -60,6 +60,9 @@ enum QiblaState {
 
   /// The sensor cannot be trusted. The view shows how to calibrate it.
   unreliable,
+
+  /// A rough direction, shown faintly. It is never confirmed.
+  approximate,
   turning,
   facing,
 }

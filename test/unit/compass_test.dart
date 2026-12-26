@@ -67,6 +67,20 @@ void main() {
     }
   });
 
+  test('an unsure direction is rough, and a hopeless one is none', () {
+    CompassReading at(double error) =>
+        CompassReading.from(_sample(error: error), _earth);
+    expect(at(18).isApproximate, isFalse);
+    expect(at(35).isApproximate, isTrue);
+    expect(at(35).isReliable, isFalse);
+    expect(at(60).isApproximate, isFalse);
+    final silent = CompassReading.from(
+      _sample(calibration: Calibration.poor),
+      _earth,
+    );
+    expect(silent.isApproximate, isFalse);
+  });
+
   test('nothing is claimed when the phone says nothing', () {
     final reading = CompassReading.from(
       _sample(calibration: Calibration.unknown, error: 0),

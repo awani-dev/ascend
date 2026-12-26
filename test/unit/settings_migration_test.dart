@@ -231,4 +231,19 @@ void main() {
     }
     expect(const DisplaySettings().clock, ClockFormat.system);
   });
+
+  test('version 5 settings keep the accent that was picked', () {
+    final json = jsonDecode(
+      jsonEncode(
+        const AppSettings(appearance: AppearanceSettings(seedColor: 0xFF5C6470))
+            .toJson(),
+      ),
+    ) as Map<String, Object?>;
+    json['schema'] = 5;
+    (json['appearance']! as Map).remove('followsDay');
+    final look = AppSettings.tryParse(json).valueOrNull!.appearance;
+    expect(look.followsDay, isFalse);
+    // Gray is no longer among the ready ones, but whoever has it keeps it.
+    expect(look.seedColor, 0xFF5C6470);
+  });
 }

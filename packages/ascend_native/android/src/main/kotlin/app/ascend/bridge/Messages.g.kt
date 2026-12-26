@@ -1180,6 +1180,68 @@ data class NativePalette (
 }
 
 /**
+ * The colours of a [NativeStyle] up to one time of the day.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class NativeDayColors (
+  /** They hold until this prayer, or sunrise. */
+  val untilPrayerId: String,
+  val color: Long? = null,
+  val accentLight: Long,
+  val accentDark: Long,
+  val widgetInLight: NativePalette,
+  val widgetInDark: NativePalette
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): NativeDayColors {
+      val untilPrayerId = pigeonVar_list[0] as String
+      val color = pigeonVar_list[1] as Long?
+      val accentLight = pigeonVar_list[2] as Long
+      val accentDark = pigeonVar_list[3] as Long
+      val widgetInLight = pigeonVar_list[4] as NativePalette
+      val widgetInDark = pigeonVar_list[5] as NativePalette
+      return NativeDayColors(untilPrayerId, color, accentLight, accentDark, widgetInLight, widgetInDark)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      untilPrayerId,
+      color,
+      accentLight,
+      accentDark,
+      widgetInLight,
+      widgetInDark,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as NativeDayColors
+    return MessagesPigeonUtils.deepEquals(this.untilPrayerId, other.untilPrayerId) && MessagesPigeonUtils.deepEquals(this.color, other.color) && MessagesPigeonUtils.deepEquals(this.accentLight, other.accentLight) && MessagesPigeonUtils.deepEquals(this.accentDark, other.accentDark) && MessagesPigeonUtils.deepEquals(this.widgetInLight, other.widgetInLight) && MessagesPigeonUtils.deepEquals(this.widgetInDark, other.widgetInDark)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.untilPrayerId)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.color)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.accentLight)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.accentDark)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetInLight)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.widgetInDark)
+    return result
+  }
+  override fun toString(): String {
+    return "NativeDayColors(untilPrayerId=$untilPrayerId, color=$color, accentLight=$accentLight, accentDark=$accentDark, widgetInLight=$widgetInLight, widgetInDark=$widgetInDark)"
+  }
+}
+
+/**
  * How the notifications and the home screen widgets look. Sizes are in
  * sp, colours are ARGB. Android only.
  *
@@ -1224,7 +1286,12 @@ data class NativeStyle (
   val reminderPopUp: Boolean,
   val reminderOnLockScreen: Boolean,
   /** How long a reminder stays. 0 keeps it until it is dismissed. */
-  val reminderMinutes: Long
+  val reminderMinutes: Long,
+  /**
+   * Take the place of the colours above while the day sets them. Otherwise
+   * empty.
+   */
+  val dayColors: List<NativeDayColors>
 )
  {
   companion object {
@@ -1255,7 +1322,8 @@ data class NativeStyle (
       val reminderPopUp = pigeonVar_list[23] as Boolean
       val reminderOnLockScreen = pigeonVar_list[24] as Boolean
       val reminderMinutes = pigeonVar_list[25] as Long
-      return NativeStyle(color, colorFromWallpaper, accentLight, accentDark, icon, isSouthern, usesWallpaper, showCountdown, showFasting, showMoon, showHijri, showPlace, showSunrise, widgetTheme, widgetInLight, widgetInDark, widgetOpacity, widgetTextSize, widgetShowCountdown, widgetShowHijri, widgetShowPlace, widgetShowPrayers, reminderCountdown, reminderPopUp, reminderOnLockScreen, reminderMinutes)
+      val dayColors = pigeonVar_list[26] as List<NativeDayColors>
+      return NativeStyle(color, colorFromWallpaper, accentLight, accentDark, icon, isSouthern, usesWallpaper, showCountdown, showFasting, showMoon, showHijri, showPlace, showSunrise, widgetTheme, widgetInLight, widgetInDark, widgetOpacity, widgetTextSize, widgetShowCountdown, widgetShowHijri, widgetShowPlace, widgetShowPrayers, reminderCountdown, reminderPopUp, reminderOnLockScreen, reminderMinutes, dayColors)
     }
   }
   fun toList(): List<Any?> {
@@ -1286,6 +1354,7 @@ data class NativeStyle (
       reminderPopUp,
       reminderOnLockScreen,
       reminderMinutes,
+      dayColors,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1296,7 +1365,7 @@ data class NativeStyle (
       return true
     }
     val other = other as NativeStyle
-    return MessagesPigeonUtils.deepEquals(this.color, other.color) && MessagesPigeonUtils.deepEquals(this.colorFromWallpaper, other.colorFromWallpaper) && MessagesPigeonUtils.deepEquals(this.accentLight, other.accentLight) && MessagesPigeonUtils.deepEquals(this.accentDark, other.accentDark) && MessagesPigeonUtils.deepEquals(this.icon, other.icon) && MessagesPigeonUtils.deepEquals(this.isSouthern, other.isSouthern) && MessagesPigeonUtils.deepEquals(this.usesWallpaper, other.usesWallpaper) && MessagesPigeonUtils.deepEquals(this.showCountdown, other.showCountdown) && MessagesPigeonUtils.deepEquals(this.showFasting, other.showFasting) && MessagesPigeonUtils.deepEquals(this.showMoon, other.showMoon) && MessagesPigeonUtils.deepEquals(this.showHijri, other.showHijri) && MessagesPigeonUtils.deepEquals(this.showPlace, other.showPlace) && MessagesPigeonUtils.deepEquals(this.showSunrise, other.showSunrise) && MessagesPigeonUtils.deepEquals(this.widgetTheme, other.widgetTheme) && MessagesPigeonUtils.deepEquals(this.widgetInLight, other.widgetInLight) && MessagesPigeonUtils.deepEquals(this.widgetInDark, other.widgetInDark) && MessagesPigeonUtils.deepEquals(this.widgetOpacity, other.widgetOpacity) && MessagesPigeonUtils.deepEquals(this.widgetTextSize, other.widgetTextSize) && MessagesPigeonUtils.deepEquals(this.widgetShowCountdown, other.widgetShowCountdown) && MessagesPigeonUtils.deepEquals(this.widgetShowHijri, other.widgetShowHijri) && MessagesPigeonUtils.deepEquals(this.widgetShowPlace, other.widgetShowPlace) && MessagesPigeonUtils.deepEquals(this.widgetShowPrayers, other.widgetShowPrayers) && MessagesPigeonUtils.deepEquals(this.reminderCountdown, other.reminderCountdown) && MessagesPigeonUtils.deepEquals(this.reminderPopUp, other.reminderPopUp) && MessagesPigeonUtils.deepEquals(this.reminderOnLockScreen, other.reminderOnLockScreen) && MessagesPigeonUtils.deepEquals(this.reminderMinutes, other.reminderMinutes)
+    return MessagesPigeonUtils.deepEquals(this.color, other.color) && MessagesPigeonUtils.deepEquals(this.colorFromWallpaper, other.colorFromWallpaper) && MessagesPigeonUtils.deepEquals(this.accentLight, other.accentLight) && MessagesPigeonUtils.deepEquals(this.accentDark, other.accentDark) && MessagesPigeonUtils.deepEquals(this.icon, other.icon) && MessagesPigeonUtils.deepEquals(this.isSouthern, other.isSouthern) && MessagesPigeonUtils.deepEquals(this.usesWallpaper, other.usesWallpaper) && MessagesPigeonUtils.deepEquals(this.showCountdown, other.showCountdown) && MessagesPigeonUtils.deepEquals(this.showFasting, other.showFasting) && MessagesPigeonUtils.deepEquals(this.showMoon, other.showMoon) && MessagesPigeonUtils.deepEquals(this.showHijri, other.showHijri) && MessagesPigeonUtils.deepEquals(this.showPlace, other.showPlace) && MessagesPigeonUtils.deepEquals(this.showSunrise, other.showSunrise) && MessagesPigeonUtils.deepEquals(this.widgetTheme, other.widgetTheme) && MessagesPigeonUtils.deepEquals(this.widgetInLight, other.widgetInLight) && MessagesPigeonUtils.deepEquals(this.widgetInDark, other.widgetInDark) && MessagesPigeonUtils.deepEquals(this.widgetOpacity, other.widgetOpacity) && MessagesPigeonUtils.deepEquals(this.widgetTextSize, other.widgetTextSize) && MessagesPigeonUtils.deepEquals(this.widgetShowCountdown, other.widgetShowCountdown) && MessagesPigeonUtils.deepEquals(this.widgetShowHijri, other.widgetShowHijri) && MessagesPigeonUtils.deepEquals(this.widgetShowPlace, other.widgetShowPlace) && MessagesPigeonUtils.deepEquals(this.widgetShowPrayers, other.widgetShowPrayers) && MessagesPigeonUtils.deepEquals(this.reminderCountdown, other.reminderCountdown) && MessagesPigeonUtils.deepEquals(this.reminderPopUp, other.reminderPopUp) && MessagesPigeonUtils.deepEquals(this.reminderOnLockScreen, other.reminderOnLockScreen) && MessagesPigeonUtils.deepEquals(this.reminderMinutes, other.reminderMinutes) && MessagesPigeonUtils.deepEquals(this.dayColors, other.dayColors)
   }
 
   override fun hashCode(): Int {
@@ -1327,10 +1396,11 @@ data class NativeStyle (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.reminderPopUp)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.reminderOnLockScreen)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.reminderMinutes)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.dayColors)
     return result
   }
   override fun toString(): String {
-    return "NativeStyle(color=$color, colorFromWallpaper=$colorFromWallpaper, accentLight=$accentLight, accentDark=$accentDark, icon=$icon, isSouthern=$isSouthern, usesWallpaper=$usesWallpaper, showCountdown=$showCountdown, showFasting=$showFasting, showMoon=$showMoon, showHijri=$showHijri, showPlace=$showPlace, showSunrise=$showSunrise, widgetTheme=$widgetTheme, widgetInLight=$widgetInLight, widgetInDark=$widgetInDark, widgetOpacity=$widgetOpacity, widgetTextSize=$widgetTextSize, widgetShowCountdown=$widgetShowCountdown, widgetShowHijri=$widgetShowHijri, widgetShowPlace=$widgetShowPlace, widgetShowPrayers=$widgetShowPrayers, reminderCountdown=$reminderCountdown, reminderPopUp=$reminderPopUp, reminderOnLockScreen=$reminderOnLockScreen, reminderMinutes=$reminderMinutes)"
+    return "NativeStyle(color=$color, colorFromWallpaper=$colorFromWallpaper, accentLight=$accentLight, accentDark=$accentDark, icon=$icon, isSouthern=$isSouthern, usesWallpaper=$usesWallpaper, showCountdown=$showCountdown, showFasting=$showFasting, showMoon=$showMoon, showHijri=$showHijri, showPlace=$showPlace, showSunrise=$showSunrise, widgetTheme=$widgetTheme, widgetInLight=$widgetInLight, widgetInDark=$widgetInDark, widgetOpacity=$widgetOpacity, widgetTextSize=$widgetTextSize, widgetShowCountdown=$widgetShowCountdown, widgetShowHijri=$widgetShowHijri, widgetShowPlace=$widgetShowPlace, widgetShowPrayers=$widgetShowPrayers, reminderCountdown=$reminderCountdown, reminderPopUp=$reminderPopUp, reminderOnLockScreen=$reminderOnLockScreen, reminderMinutes=$reminderMinutes, dayColors=$dayColors)"
   }
 }
 
@@ -1979,50 +2049,55 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
       }
       147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStyle.fromList(it)
+          NativeDayColors.fromList(it)
         }
       }
       148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeFast.fromList(it)
+          NativeStyle.fromList(it)
         }
       }
       149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSilence.fromList(it)
+          NativeFast.fromList(it)
         }
       }
       150.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePlan.fromList(it)
+          NativeSilence.fromList(it)
         }
       }
       151.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeStatus.fromList(it)
+          NativePlan.fromList(it)
         }
       }
       152.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativePending.fromList(it)
+          NativeStatus.fromList(it)
         }
       }
       153.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeHeading.fromList(it)
+          NativePending.fromList(it)
         }
       }
       154.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeMotion.fromList(it)
+          NativeHeading.fromList(it)
         }
       }
       155.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          NativeSatellites.fromList(it)
+          NativeMotion.fromList(it)
         }
       }
       156.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          NativeSatellites.fromList(it)
+        }
+      }
+      157.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMagneticField.fromList(it)
         }
@@ -2104,44 +2179,48 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is NativeStyle -> {
+      is NativeDayColors -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is NativeFast -> {
+      is NativeStyle -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is NativeSilence -> {
+      is NativeFast -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is NativePlan -> {
+      is NativeSilence -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is NativeStatus -> {
+      is NativePlan -> {
         stream.write(151)
         writeValue(stream, value.toList())
       }
-      is NativePending -> {
+      is NativeStatus -> {
         stream.write(152)
         writeValue(stream, value.toList())
       }
-      is NativeHeading -> {
+      is NativePending -> {
         stream.write(153)
         writeValue(stream, value.toList())
       }
-      is NativeMotion -> {
+      is NativeHeading -> {
         stream.write(154)
         writeValue(stream, value.toList())
       }
-      is NativeSatellites -> {
+      is NativeMotion -> {
         stream.write(155)
         writeValue(stream, value.toList())
       }
-      is NativeMagneticField -> {
+      is NativeSatellites -> {
         stream.write(156)
+        writeValue(stream, value.toList())
+      }
+      is NativeMagneticField -> {
+        stream.write(157)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)

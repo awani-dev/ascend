@@ -14,6 +14,7 @@ import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/platform/native_vibration.dart';
 import 'package:ascend/platform/surface_palette.dart';
@@ -253,8 +254,8 @@ final class NativePlanScheduler implements PlanScheduler {
     final notifications = settings.notifications;
     final widget = settings.widget;
     final appearance = settings.appearance;
-    NativePalette palette(Brightness phone) {
-      final colors = SurfacePalette.of(widget.theme, appearance, phone: phone);
+    NativePalette palette(AppearanceSettings look, Brightness phone) {
+      final colors = SurfacePalette.of(widget.theme, look, phone: phone);
       return NativePalette(
         background: colors.background.toARGB32(),
         text: colors.text.toARGB32(),
@@ -263,17 +264,33 @@ final class NativePlanScheduler implements PlanScheduler {
       );
     }
 
-    int accent(Brightness brightness) => notificationAccent(
-      notifications.color,
-      brightness,
-      AscendTheme.accent(appearance.seedColor, brightness).primary,
-    ).toARGB32();
+    int accent(AppearanceSettings look, Brightness brightness) =>
+        notificationAccent(
+          notifications.color,
+          brightness,
+          AscendTheme.accent(look.seedColor, brightness).primary,
+        ).toARGB32();
+    int? color(AppearanceSettings look) => switch (notifications.color) {
+      NotificationColor.amber => 0xFFB86A00,
+      NotificationColor.accent => look.seedColor,
+      NotificationColor.neutral => null,
+    };
+    const times = Prayer.values;
     return NativeStyle(
-      color: switch (notifications.color) {
-        NotificationColor.amber => 0xFFB86A00,
-        NotificationColor.accent => appearance.seedColor,
-        NotificationColor.neutral => null,
-      },
+      color: color(appearance),
+      dayColors: [
+        if (appearance.followsDay && !appearance.dynamicColor)
+          for (final (i, time) in times.indexed)
+            if (appearance.at(time) case final look)
+              NativeDayColors(
+                untilPrayerId: times[(i + 1) % times.length].name,
+                color: color(look),
+                accentLight: accent(look, Brightness.light),
+                accentDark: accent(look, Brightness.dark),
+                widgetInLight: palette(look, Brightness.light),
+                widgetInDark: palette(look, Brightness.dark),
+              ),
+      ],
       colorFromWallpaper:
           notifications.color == NotificationColor.accent &&
           appearance.dynamicColor,
@@ -286,8 +303,8 @@ final class NativePlanScheduler implements PlanScheduler {
         NotificationIcon.prayer => NativeNotificationIcon.prayer,
         NotificationIcon.app => NativeNotificationIcon.app,
       },
-      accentLight: accent(Brightness.light),
-      accentDark: accent(Brightness.dark),
+      accentLight: accent(appearance, Brightness.light),
+      accentDark: accent(appearance, Brightness.dark),
       isSouthern: (settings.place?.point.latitude ?? 0) < 0,
       showHijri: notifications.persistent.showHijri,
       showPlace: notifications.persistent.showPlace,
@@ -298,8 +315,8 @@ final class NativePlanScheduler implements PlanScheduler {
         HomeWidgetTheme.light => NativeWidgetTheme.light,
         HomeWidgetTheme.accent => NativeWidgetTheme.accent,
       },
-      widgetInLight: palette(Brightness.light),
-      widgetInDark: palette(Brightness.dark),
+      widgetInLight: palette(appearance, Brightness.light),
+      widgetInDark: palette(appearance, Brightness.dark),
       widgetOpacity: widget.opacity,
       widgetTextSize: widget.textSize,
       widgetShowCountdown: widget.showCountdown,

@@ -1706,7 +1706,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'يوجد جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي.';
+      'قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم أدر الهاتف دورة كاملة.';
 
   @override
   String get compassUnreliable => 'لا تعتمد على البوصلة الآن.';
@@ -2215,9 +2215,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get colorOlive => 'زيتوني';
 
   @override
-  String get colorGray => 'رمادي';
-
-  @override
   String get ownColor => 'لون من اختيارك';
 
   @override
@@ -2229,6 +2226,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get colorPink => 'وردي';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'اتجاه تقريبي، وقد ينحرف بمقدار $degrees°.';
+  }
+
+  @override
+  String get qiblaAhead => 'القبلة أمامك تقريبًا.';
+
+  @override
+  String get dayColor => 'ألوان اليوم';
+
+  @override
+  String get dayColorHint =>
+      'يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل.';
 
   @override
   String searchLimited(String count) {

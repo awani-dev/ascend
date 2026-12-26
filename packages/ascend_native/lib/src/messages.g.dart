@@ -957,6 +957,84 @@ class NativePalette {
   }
 }
 
+/// The colours of a [NativeStyle] up to one time of the day.
+class NativeDayColors {
+  NativeDayColors({
+    required this.untilPrayerId,
+    this.color,
+    required this.accentLight,
+    required this.accentDark,
+    required this.widgetInLight,
+    required this.widgetInDark,
+  });
+
+  /// They hold until this prayer, or sunrise.
+  String untilPrayerId;
+
+  int? color;
+
+  int accentLight;
+
+  int accentDark;
+
+  NativePalette widgetInLight;
+
+  NativePalette widgetInDark;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      untilPrayerId,
+      color,
+      accentLight,
+      accentDark,
+      widgetInLight,
+      widgetInDark,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static NativeDayColors decode(Object result) {
+    result as List<Object?>;
+    return NativeDayColors(
+      untilPrayerId: result[0]! as String,
+      color: result[1] as int?,
+      accentLight: result[2]! as int,
+      accentDark: result[3]! as int,
+      widgetInLight: result[4]! as NativePalette,
+      widgetInDark: result[5]! as NativePalette,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! NativeDayColors || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(untilPrayerId, other.untilPrayerId) &&
+        _deepEquals(color, other.color) &&
+        _deepEquals(accentLight, other.accentLight) &&
+        _deepEquals(accentDark, other.accentDark) &&
+        _deepEquals(widgetInLight, other.widgetInLight) &&
+        _deepEquals(widgetInDark, other.widgetInDark);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'NativeDayColors(untilPrayerId: $untilPrayerId, color: $color, accentLight: $accentLight, accentDark: $accentDark, widgetInLight: $widgetInLight, widgetInDark: $widgetInDark)';
+  }
+}
+
 /// How the notifications and the home screen widgets look. Sizes are in
 /// sp, colours are ARGB. Android only.
 class NativeStyle {
@@ -987,6 +1065,7 @@ class NativeStyle {
     required this.reminderPopUp,
     required this.reminderOnLockScreen,
     required this.reminderMinutes,
+    required this.dayColors,
   });
 
   /// Behind the small icon. Null leaves it to the system.
@@ -1052,6 +1131,10 @@ class NativeStyle {
   /// How long a reminder stays. 0 keeps it until it is dismissed.
   int reminderMinutes;
 
+  /// Take the place of the colours above while the day sets them. Otherwise
+  /// empty.
+  List<NativeDayColors> dayColors;
+
   List<Object?> _toList() {
     return <Object?>[
       color,
@@ -1080,6 +1163,7 @@ class NativeStyle {
       reminderPopUp,
       reminderOnLockScreen,
       reminderMinutes,
+      dayColors,
     ];
   }
 
@@ -1116,6 +1200,7 @@ class NativeStyle {
       reminderPopUp: result[23]! as bool,
       reminderOnLockScreen: result[24]! as bool,
       reminderMinutes: result[25]! as int,
+      dayColors: (result[26]! as List<Object?>).cast<NativeDayColors>(),
     );
   }
 
@@ -1153,7 +1238,8 @@ class NativeStyle {
         _deepEquals(reminderCountdown, other.reminderCountdown) &&
         _deepEquals(reminderPopUp, other.reminderPopUp) &&
         _deepEquals(reminderOnLockScreen, other.reminderOnLockScreen) &&
-        _deepEquals(reminderMinutes, other.reminderMinutes);
+        _deepEquals(reminderMinutes, other.reminderMinutes) &&
+        _deepEquals(dayColors, other.dayColors);
   }
 
   @override
@@ -1162,7 +1248,7 @@ class NativeStyle {
 
   @override
   String toString() {
-    return 'NativeStyle(color: $color, colorFromWallpaper: $colorFromWallpaper, accentLight: $accentLight, accentDark: $accentDark, icon: $icon, isSouthern: $isSouthern, usesWallpaper: $usesWallpaper, showCountdown: $showCountdown, showFasting: $showFasting, showMoon: $showMoon, showHijri: $showHijri, showPlace: $showPlace, showSunrise: $showSunrise, widgetTheme: $widgetTheme, widgetInLight: $widgetInLight, widgetInDark: $widgetInDark, widgetOpacity: $widgetOpacity, widgetTextSize: $widgetTextSize, widgetShowCountdown: $widgetShowCountdown, widgetShowHijri: $widgetShowHijri, widgetShowPlace: $widgetShowPlace, widgetShowPrayers: $widgetShowPrayers, reminderCountdown: $reminderCountdown, reminderPopUp: $reminderPopUp, reminderOnLockScreen: $reminderOnLockScreen, reminderMinutes: $reminderMinutes)';
+    return 'NativeStyle(color: $color, colorFromWallpaper: $colorFromWallpaper, accentLight: $accentLight, accentDark: $accentDark, icon: $icon, isSouthern: $isSouthern, usesWallpaper: $usesWallpaper, showCountdown: $showCountdown, showFasting: $showFasting, showMoon: $showMoon, showHijri: $showHijri, showPlace: $showPlace, showSunrise: $showSunrise, widgetTheme: $widgetTheme, widgetInLight: $widgetInLight, widgetInDark: $widgetInDark, widgetOpacity: $widgetOpacity, widgetTextSize: $widgetTextSize, widgetShowCountdown: $widgetShowCountdown, widgetShowHijri: $widgetShowHijri, widgetShowPlace: $widgetShowPlace, widgetShowPrayers: $widgetShowPrayers, reminderCountdown: $reminderCountdown, reminderPopUp: $reminderPopUp, reminderOnLockScreen: $reminderOnLockScreen, reminderMinutes: $reminderMinutes, dayColors: $dayColors)';
   }
 }
 
@@ -1883,35 +1969,38 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is NativePalette) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStyle) {
+    } else if (value is NativeDayColors) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is NativeFast) {
+    } else if (value is NativeStyle) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is NativeSilence) {
+    } else if (value is NativeFast) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is NativePlan) {
+    } else if (value is NativeSilence) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is NativeStatus) {
+    } else if (value is NativePlan) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is NativePending) {
+    } else if (value is NativeStatus) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    } else if (value is NativeHeading) {
+    } else if (value is NativePending) {
       buffer.putUint8(153);
       writeValue(buffer, value.encode());
-    } else if (value is NativeMotion) {
+    } else if (value is NativeHeading) {
       buffer.putUint8(154);
       writeValue(buffer, value.encode());
-    } else if (value is NativeSatellites) {
+    } else if (value is NativeMotion) {
       buffer.putUint8(155);
       writeValue(buffer, value.encode());
-    } else if (value is NativeMagneticField) {
+    } else if (value is NativeSatellites) {
       buffer.putUint8(156);
+      writeValue(buffer, value.encode());
+    } else if (value is NativeMagneticField) {
+      buffer.putUint8(157);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1969,24 +2058,26 @@ class _PigeonCodec extends StandardMessageCodec {
       case 146:
         return NativePalette.decode(readValue(buffer)!);
       case 147:
-        return NativeStyle.decode(readValue(buffer)!);
+        return NativeDayColors.decode(readValue(buffer)!);
       case 148:
-        return NativeFast.decode(readValue(buffer)!);
+        return NativeStyle.decode(readValue(buffer)!);
       case 149:
-        return NativeSilence.decode(readValue(buffer)!);
+        return NativeFast.decode(readValue(buffer)!);
       case 150:
-        return NativePlan.decode(readValue(buffer)!);
+        return NativeSilence.decode(readValue(buffer)!);
       case 151:
-        return NativeStatus.decode(readValue(buffer)!);
+        return NativePlan.decode(readValue(buffer)!);
       case 152:
-        return NativePending.decode(readValue(buffer)!);
+        return NativeStatus.decode(readValue(buffer)!);
       case 153:
-        return NativeHeading.decode(readValue(buffer)!);
+        return NativePending.decode(readValue(buffer)!);
       case 154:
-        return NativeMotion.decode(readValue(buffer)!);
+        return NativeHeading.decode(readValue(buffer)!);
       case 155:
-        return NativeSatellites.decode(readValue(buffer)!);
+        return NativeMotion.decode(readValue(buffer)!);
       case 156:
+        return NativeSatellites.decode(readValue(buffer)!);
+      case 157:
         return NativeMagneticField.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

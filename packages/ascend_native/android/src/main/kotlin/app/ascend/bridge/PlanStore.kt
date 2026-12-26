@@ -8,6 +8,21 @@ import java.io.IOException
 /** A snoozed alarm waiting to ring again. */
 data class Snooze(val alarm: NativeAlarm, val atMs: Long, val count: Int)
 
+/** With the colours of this time of day, if the day sets them. */
+internal fun NativePlan.inColorsOfNow(): NativePlan {
+    val next = PlanNow(this).next?.prayerId
+    val now = style.dayColors.firstOrNull { it.untilPrayerId == next } ?: return this
+    return copy(
+        style = style.copy(
+            color = now.color,
+            accentLight = now.accentLight,
+            accentDark = now.accentDark,
+            widgetInLight = now.widgetInLight,
+            widgetInDark = now.widgetInDark,
+        ),
+    )
+}
+
 /**
  * The last plan Dart produced, kept on disk so that boot, clock changes and
  * alarm callbacks can work without starting a Flutter engine.
@@ -27,9 +42,11 @@ class PlanStore(context: Context) {
         }
     }
 
+    /** The plan in the colours of this moment, so not one to save again. */
     fun load(): NativePlan? = synchronized(lock) {
         if (!planFile.baseFile.exists()) return null
         runCatching { decode(JSONObject(String(planFile.readFully()))) }.getOrNull()
+            ?.inColorsOfNow()
     }
 
     var callbackHandle: Long
@@ -225,6 +242,15 @@ class PlanStore(context: Context) {
             .put("wPlace", s.widgetShowPlace).put("wPrayers", s.widgetShowPrayers)
             .put("rCountdown", s.reminderCountdown).put("rPopUp", s.reminderPopUp)
             .put("rLockScreen", s.reminderOnLockScreen).put("rMinutes", s.reminderMinutes)
+            .put(
+                "day",
+                s.dayColors.toJson {
+                    JSONObject().put("until", it.untilPrayerId).putOpt("color", it.color)
+                        .put("accentLight", it.accentLight).put("accentDark", it.accentDark)
+                        .put("wLight", encodePalette(it.widgetInLight))
+                        .put("wDark", encodePalette(it.widgetInDark))
+                },
+            )
 
         private fun decodeStyle(o: JSONObject) = NativeStyle(
             color = if (o.has("color")) o.getLong("color") else null,
@@ -255,6 +281,16 @@ class PlanStore(context: Context) {
             reminderPopUp = o.optBoolean("rPopUp", true),
             reminderOnLockScreen = o.optBoolean("rLockScreen", true),
             reminderMinutes = o.optLong("rMinutes", 0),
+            dayColors = o.optJSONArray("day")?.objects().orEmpty().map {
+                NativeDayColors(
+                    untilPrayerId = it.getString("until"),
+                    color = if (it.has("color")) it.getLong("color") else null,
+                    accentLight = it.getLong("accentLight"),
+                    accentDark = it.getLong("accentDark"),
+                    widgetInLight = decodePalette(it.getJSONObject("wLight")),
+                    widgetInDark = decodePalette(it.getJSONObject("wDark")),
+                )
+            },
         )
 
         private fun encodePalette(p: NativePalette) = JSONObject()

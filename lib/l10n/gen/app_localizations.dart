@@ -3066,7 +3066,7 @@ abstract class AppLocalizations {
   /// No description provided for @magnetNearby.
   ///
   /// In en, this message translates to:
-  /// **'Something magnetic is close. Move away from metal and speakers, and take off a magnetic case.'**
+  /// **'Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then turn the phone around once.'**
   String get magnetNearby;
 
   /// No description provided for @compassUnreliable.
@@ -3939,12 +3939,6 @@ abstract class AppLocalizations {
   /// **'Olive'**
   String get colorOlive;
 
-  /// No description provided for @colorGray.
-  ///
-  /// In en, this message translates to:
-  /// **'Gray'**
-  String get colorGray;
-
   /// No description provided for @ownColor.
   ///
   /// In en, this message translates to:
@@ -3968,6 +3962,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pink'**
   String get colorPink;
+
+  /// No description provided for @compassOffBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approximate: it can be off by {degrees}°.'**
+  String compassOffBy(String degrees);
+
+  /// No description provided for @qiblaAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'The Qibla is roughly ahead.'**
+  String get qiblaAhead;
+
+  /// No description provided for @dayColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors of the day'**
+  String get dayColor;
+
+  /// No description provided for @dayColorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The accent color changes with each prayer and at sunrise, from dawn to night.'**
+  String get dayColorHint;
 
   /// No description provided for @searchLimited.
   ///

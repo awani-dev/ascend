@@ -10,6 +10,7 @@ import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -178,6 +179,15 @@ final prayerPositionProvider = Provider.autoDispose<PrayerPosition?>((ref) {
   if (schedule == null) return null;
   final now = ref.watch(nowProvider);
   return const PrayerPositionFinder().find(schedule, now).valueOrNull;
+});
+
+/// The look of the app at this time of day.
+final appearanceProvider = Provider.autoDispose<AppearanceSettings>((ref) {
+  final chosen = ref.watch(settingsProvider.select((s) => s.appearance));
+  if (!chosen.followsDay) return chosen;
+  return chosen.at(
+    ref.watch(prayerPositionProvider.select((p) => p?.current?.prayer)),
+  );
 });
 
 /// Local date at the chosen place.

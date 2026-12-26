@@ -14,6 +14,7 @@ typedef CompassQuality = ({
   Accuracy? accuracy,
   int? errorDegrees,
   bool hasMagnetNearby,
+  bool isApproximate,
 });
 
 extension AccuracyWords on AppLocalizations {
@@ -91,8 +92,17 @@ class _CompassRow extends ConsumerWidget {
         ),
         title: '${l10n.compassName} \u00B7 ${l10n.accuracyGrade(accuracy)}',
         text: switch (compass) {
-          CompassQuality(hasMagnetNearby: true) => l10n.magnetNearby,
-          _ when isLow => l10n.calibrateHint,
+          _ when isLow => [
+            if (compass case CompassQuality(
+              isApproximate: true,
+              :final errorDegrees?,
+            ))
+              ref.formatter(context).digits(l10n.compassOffBy('$errorDegrees')),
+            if (compass!.hasMagnetNearby)
+              l10n.magnetNearby
+            else
+              l10n.calibrateHint,
+          ].join(' '),
           CompassQuality(:final errorDegrees?) =>
             ref.formatter(context).digits(l10n.accuracyWithin('$errorDegrees')),
           _ => l10n.compassHint,

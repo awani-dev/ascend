@@ -67,8 +67,9 @@ final class NorthFinder {
   /// Noise of the sensor and small unevenness of any field, in microtesla.
   static const _noise = 0.8;
 
-  /// Further from the Earth's field than this, something else is near.
-  static const _foreign = 6.0;
+  /// Further from the Earth's field than this, something else is near. From
+  /// about here on it can make the direction untrustworthy by itself.
+  static const _foreign = 4.0;
 
   /// The distance taken where the Earth's field is not known.
   static const _unknown = 5.0;
@@ -171,8 +172,8 @@ final class NorthFinder {
     }
     // Only an error to the side turns the direction, and that cannot be
     // seen. It is taken to be as large as what can be seen.
-    final error =
-        _noise * _noise + doubtAlong(y / level, -x / level, 0) + mismatch;
+    final phoneDoubt = doubtAlong(y / level, -x / level, 0);
+    final error = _noise * _noise + phoneDoubt + mismatch;
     final share = max(0.5, min(level, expected));
     // A direction cannot be worse than unknown.
     final double variance = min(3, error / (share * share));
@@ -198,7 +199,10 @@ final class NorthFinder {
       final before? => before + (variance - before) * 0.1,
       null => variance,
     };
-    final isForeign = mismatch > _foreign * _foreign;
+    // The page blames whichever is the larger: a magnet, to move away from, or
+    // the phone itself, to be turned. Only a known field can tell.
+    final isForeign =
+        earth != null && mismatch > max(_foreign * _foreign, phoneDoubt);
     _disturbance += ((isForeign ? 1 : 0) - _disturbance) * 0.1;
   }
 }

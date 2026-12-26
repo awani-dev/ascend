@@ -22,7 +22,7 @@ class HomeWidgetPreview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
-    final appearance = settings.appearance;
+    final appearance = ref.watch(appearanceProvider);
     final palette = SurfacePalette.of(
       settings.widget.theme,
       appearance,

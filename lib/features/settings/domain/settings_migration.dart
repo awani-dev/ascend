@@ -2,12 +2,25 @@
 /// every choice the user made is kept. Throws on malformed input.
 Map<String, Object?> migrateSettings(Map<String, Object?> json) =>
     switch (json['schema']) {
-      1 => _toVersion5(_toVersion4(_toVersion3(_toVersion2(json)))),
-      2 => _toVersion5(_toVersion4(_toVersion3(json))),
-      3 => _toVersion5(_toVersion4(json)),
-      4 => _toVersion5(json),
+      1 => _toVersion6(
+        _toVersion5(_toVersion4(_toVersion3(_toVersion2(json)))),
+      ),
+      2 => _toVersion6(_toVersion5(_toVersion4(_toVersion3(json)))),
+      3 => _toVersion6(_toVersion5(_toVersion4(json))),
+      4 => _toVersion6(_toVersion5(json)),
+      5 => _toVersion6(json),
       _ => json,
     };
+
+/// Version 6 can let the time of day set the accent.
+Map<String, Object?> _toVersion6(Map<String, Object?> json) => {
+  ...json,
+  'schema': 6,
+  'appearance': {
+    ...json['appearance']! as Map<String, Object?>,
+    'followsDay': false,
+  },
+};
 
 /// Version 5 follows the clock of the phone. Before, 24 hours were the default,
 /// so only whoever had turned them off had made a choice.

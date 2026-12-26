@@ -89,6 +89,13 @@ final class CompassReading {
 
   bool get isReliable => accuracy != Accuracy.low;
 
+  /// Beyond this, a direction would only mislead.
+  static const _widest = 45;
+
+  /// Too unsure to confirm anything, but good enough for a rough direction.
+  bool get isApproximate =>
+      !isReliable && errorDegrees != null && errorDegrees! <= _widest;
+
   /// Degrees to turn to face [bearing], from -180 to 180.
   double turnTo(double bearing) => ((bearing - heading + 540) % 360) - 180;
 }

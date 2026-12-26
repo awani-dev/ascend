@@ -70,6 +70,7 @@ List<_Entry> _entries(
       l.theme,
       l.pureBlack,
       l.dynamicColor,
+      l.dayColor,
       l.accentColor,
       l.interfaceFont,
       l.arabicFont,

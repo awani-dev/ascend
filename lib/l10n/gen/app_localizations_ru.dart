@@ -1708,7 +1708,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get magnetNearby =>
-      'Рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол.';
+      'Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем поверните телефон на полный круг.';
 
   @override
   String get compassUnreliable => 'Пока не полагайтесь на компас.';
@@ -2220,9 +2220,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get colorOlive => 'Оливковый';
 
   @override
-  String get colorGray => 'Серый';
-
-  @override
   String get ownColor => 'Свой цвет';
 
   @override
@@ -2234,6 +2231,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get colorPink => 'Розовый';
+
+  @override
+  String compassOffBy(String degrees) {
+    return 'Направление приблизительное: ошибка может достигать $degrees°.';
+  }
+
+  @override
+  String get qiblaAhead => 'Кибла примерно перед вами.';
+
+  @override
+  String get dayColor => 'Цвета дня';
+
+  @override
+  String get dayColorHint =>
+      'Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи.';
 
   @override
   String searchLimited(String count) {

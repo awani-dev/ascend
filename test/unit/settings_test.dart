@@ -49,6 +49,7 @@ final _custom = AppSettings(
     themeMode: AppThemeMode.dark,
     pureBlack: false,
     dynamicColor: false,
+    followsDay: true,
     seedColor: 0xFF123456,
     athkarFontSize: 30,
     arabicFont: ArabicFont.lateef,
