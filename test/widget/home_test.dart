@@ -206,13 +206,12 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the sky says what it counts to, without a title', (
-    tester,
-  ) async {
+  testWidgets('the sky says what it counts to once', (tester) async {
     await start(tester, hour: 17);
     Finder inSky(String text) =>
         find.descendant(of: find.byType(SkyStage), matching: find.text(text));
-    expect(inSky('Maghrib'), findsNothing);
+    // Only on the way of the sun.
+    expect(inSky('Maghrib'), findsOneWidget);
     expect(inSky('المغرب'), findsNothing);
     expect(inSky('until Maghrib'), findsOneWidget);
     expect(find.text('18:10'), findsOneWidget);

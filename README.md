@@ -204,7 +204,7 @@ On both platforms:
 - [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
 - [ ] Watch the sky on home at different times of day. The clouds drift smoothly, words stay easy to read, and scrolling does not stutter.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
-- [ ] Drag the sun along its arc. The sky and time follow, and return on letting go. The page still scrolls from there.
+- [ ] Drag the sun along the line, from one night to the next. The sky and time follow, and return on letting go. The page still scrolls from there.
 - [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
 - [ ] Scroll down on the Quran and athkar pages and tap the arrow. The page returns to the top. In a surah it returns to the first verse, and "Return" goes back.
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
@@ -231,7 +231,7 @@ On both platforms:
 - [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
 - [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
-- [ ] At night, drag the sun along its path under the horizon. The sun looks the same as by day. The names stay easy to read and step aside for it, and letting go returns to now.
+- [ ] Open home by day and by night. The line, the names and the countdown are in the same places. Drag the sun over the names: they stay easy to read and step aside for it. In the middle of the night the sun leaves on one side and comes back on the other.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.

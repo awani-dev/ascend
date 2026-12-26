@@ -62,23 +62,17 @@ class NextPrayerPanel extends ConsumerWidget {
         spacing: isLowWindow(context) ? 12 : 0,
         children: [
           Flexible(
-            child: ConstrainedBox(
-              // Leaves the sun its room beside the last digit.
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * 0.54,
-              ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  preview == null
-                      ? format.untilNext(remaining)
-                      : format.time(preview, zone),
-                  textScaler: SkyPath.numberScaler(context),
-                  style: text.displayLarge?.copyWith(
-                    color: Sky.foreground,
-                    fontFeatures: tabularFigures,
-                    height: 1.1,
-                  ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                preview == null
+                    ? format.untilNext(remaining)
+                    : format.time(preview, zone),
+                textScaler: SkyPath.numberScaler(context),
+                style: text.displayLarge?.copyWith(
+                  color: Sky.foreground,
+                  fontFeatures: tabularFigures,
+                  height: 1.1,
                 ),
               ),
             ),
@@ -124,42 +118,33 @@ class NextPrayerPanel extends ConsumerWidget {
   }
 }
 
-/// The day or night around [now], or null where it cannot be calculated.
+/// The day around [now], or null where it cannot be calculated.
 SkySpan? _span(
   PrayerSchedule schedule,
   CivilDate today,
   DateTime now,
   String Function(Prayer) name,
 ) {
-  ({DateTime at, String name}) mark(PrayerDay day, Prayer prayer) =>
-      (at: day[prayer], name: name(prayer));
-  final day = schedule.day(today).valueOrNull;
-  if (day == null) return null;
-  final sunrise = day[Prayer.sunrise];
-  final sunset = day[Prayer.maghrib];
-  if (!now.isBefore(sunrise) && now.isBefore(sunset)) {
+  const half = Duration(hours: 12);
+  // It begins in the middle of the night, which may be before or after 0:00.
+  for (final date in [today, today.addDays(-1), today.addDays(1)]) {
+    final day = schedule.day(date).valueOrNull;
+    if (day == null) continue;
+    final sunrise = day[Prayer.sunrise];
+    final sunset = day[Prayer.maghrib];
+    final noon = sunrise.add(sunset.difference(sunrise) ~/ 2);
+    final (start, end) = (noon.subtract(half), noon.add(half));
+    if (now.isBefore(start) || now.isAfter(end)) continue;
     return (
-      start: sunrise,
-      end: sunset,
-      isDay: true,
-      marks: [mark(day, Prayer.dhuhr), mark(day, Prayer.asr)],
+      start: start,
+      end: end,
+      sunrise: sunrise,
+      sunset: sunset,
+      marks: [
+        for (final prayer in Prayer.values)
+          if (prayer != Prayer.sunrise) (at: day[prayer], name: name(prayer)),
+      ],
     );
   }
-  final beforeDawn = now.isBefore(sunrise);
-  final evening = beforeDawn
-      ? schedule.day(today.addDays(-1)).valueOrNull
-      : day;
-  final morning = beforeDawn ? day : schedule.day(today.addDays(1)).valueOrNull;
-  if (evening == null || morning == null) return null;
-  return (
-    start: evening[Prayer.maghrib],
-    end: morning[Prayer.sunrise],
-    isDay: false,
-    marks: [
-      mark(evening, Prayer.maghrib),
-      mark(evening, Prayer.isha),
-      mark(morning, Prayer.fajr),
-      mark(morning, Prayer.sunrise),
-    ],
-  );
+  return null;
 }

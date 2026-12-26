@@ -121,7 +121,7 @@ Recorded from the code on 25 December 2026. px means Flutter's logical pixels (d
 
 **Creative North Star: "The Living Sky"**
 
-The sky of this moment, at this place, leads. It is drawn from the prayer times: its colours, the sun on its arc and the night under the horizon all say what time it is before a word is read. It is information first and beauty second.
+The sky of this moment, at this place, leads. It is drawn from the prayer times: its colours, the sun on its way over and under the horizon all say what time it is before a word is read. It is information first and beauty second.
 
 Everything below it stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star that divides the Quran, and thin outlined icons.
 
@@ -258,7 +258,7 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 `EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
-A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It looks the same all day and night; words alone say when voluntary prayer is forbidden. Clouds are decoration, not weather.
+A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. One line across the whole width is the day, from the middle of one night to the middle of the next: over the horizon while the sun is up, and under it by night. The five prayers stand on it by name. The land, the line and the countdown above them keep their places day and night. Only the light changes and the sun moves, and it can be dragged to look at another time. A name steps aside for the sun, and is left out for a while where there is no room (`placeSkyNames`). The sun looks the same all day and night; words alone say when voluntary prayer is forbidden. Clouds are decoration, not weather.
 
 ### Motion
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_names.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:flutter/foundation.dart';
@@ -11,7 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The sky at the top of home, alive behind its text. When it appears, the day
-/// or night so far passes by until now. Dragging along the arc shows other
+/// so far passes by until now. Dragging along the way of the sun shows other
 /// moments through [onPreview], with the clouds and stars of those hours.
 /// Letting go returns to now.
 class SkyStage extends StatefulWidget {
@@ -37,7 +38,7 @@ class SkyStage extends StatefulWidget {
   final String spoken;
   final Widget bar;
 
-  /// The countdown, under the arc.
+  /// The countdown, over the way of the sun.
   final Widget figure;
 
   @override
@@ -231,11 +232,11 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final span = widget.span;
-        final arcHeight = SkyPath.heightFor(context, width);
-        final path = SkyPath(
-          size: Size(width, arcHeight),
-          arcHeight: arcHeight,
-          isNight: span != null && !span.isDay,
+        final heights = SkyPath.heightsFor(context, width);
+        final path = SkyPath.of(
+          span,
+          size: Size(width, heights.way),
+          height: heights.way,
           rightToLeft: rightToLeft,
         );
         return Stack(
@@ -246,7 +247,8 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                   painter: SkyPainter(
                     frame: _frame,
                     air: _air,
-                    arcHeight: arcHeight,
+                    wayHeight: heights.way,
+                    figureHeight: heights.figure,
                     rightToLeft: rightToLeft,
                     land: Theme.of(context).colorScheme.surface,
                     repaint: Listenable.merge([_seconds, _travel, _scroll]),
@@ -261,44 +263,34 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                   container: true,
                   excludeSemantics: true,
                   label: widget.spoken,
-                  child: Column(
-                    children: [
-                      GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onHorizontalDragUpdate: span == null
-                            ? null
-                            : (details) =>
-                                  _drag(details.localPosition.dx, path, span),
-                        onHorizontalDragEnd: (_) => _release(),
-                        onHorizontalDragCancel: _release,
-                        child: SizedBox(
-                          width: width,
-                          height: arcHeight,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: Padding(
-                                  padding: SkyPath.figureInsets(
-                                    width,
-                                    arcHeight,
-                                    isNight: path.isNight,
-                                  ),
-                                  child: widget.figure,
-                                ),
-                              ),
-                              if (path.isNight)
-                                for (final mark in span!.marks)
-                                  _MarkName(
-                                    mark: mark,
-                                    now: widget.preview ?? widget.now,
-                                    span: span,
-                                    path: path,
-                                  ),
-                            ],
-                          ),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onHorizontalDragUpdate: span == null
+                        ? null
+                        : (details) =>
+                              _drag(details.localPosition.dx, path, span),
+                    onHorizontalDragEnd: (_) => _release(),
+                    onHorizontalDragCancel: _release,
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: width * (1 - 2 * SkyPainter.figureMargin),
+                          height: heights.figure,
+                          child: widget.figure,
                         ),
-                      ),
-                    ],
+                        SizedBox(
+                          width: width,
+                          height: heights.way,
+                          child: span == null
+                              ? null
+                              : _Names(
+                                  span: span,
+                                  now: widget.preview ?? widget.now,
+                                  path: path,
+                                ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -310,50 +302,58 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   }
 }
 
-/// The name of a prayer on the way of the sun by night. At the ends it stands
-/// over the horizon. Between them it stands under its dot, on the outer side,
-/// where two names can never meet.
-class _MarkName extends StatelessWidget {
-  const new({
-    required this.mark,
-    required this.now,
-    required this.span,
-    required this.path,
-  });
+/// The names of the prayers along the way of the sun.
+class _Names extends StatelessWidget {
+  const new({required this.span, required this.now, required this.path});
 
-  final ({DateTime at, String name}) mark;
-  final DateTime now;
   final SkySpan span;
+  final DateTime now;
   final SkyPath path;
 
   @override
   Widget build(BuildContext context) {
-    double fraction(DateTime time) =>
-        time.difference(span.start).inSeconds /
-        span.end.difference(span.start).inSeconds;
-    final t = fraction(mark.at);
-    final at = path.at(t);
-    final aside = path.makesWay(t, fraction(now).clamp(0, 1));
-    final isOnHorizon = t <= 0 || t >= 1;
-    // Names on the horizon run inwards, and the others outwards.
-    final startsAtDot = (t < 0.5) == isOnHorizon;
-    final isLeft = startsAtDot != path.rightToLeft;
-    final text = Text(
-      mark.name,
-      maxLines: 1,
-      // The same names stand in the list below, in the size the user picked.
-      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
-      style: Theme.of(context).textTheme.labelMedium
-          ?.copyWith(color: Sky.foreground),
+    // The same names stand in the list below, in the size the user picked.
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2);
+    final style = Theme.of(context).textTheme.labelMedium
+        ?.copyWith(color: Sky.foreground, shadows: skyNameShadows);
+    Size sizeOf(String name) {
+      final painter = TextPainter(
+        text: TextSpan(text: name, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        locale: Localizations.maybeLocaleOf(context),
+        maxLines: 1,
+      )..layout();
+      final size = painter.size;
+      painter.dispose();
+      return size;
+    }
+
+    final places = placeSkyNames(
+      path,
+      marks: [for (final mark in span.marks) span.fraction(mark.at) % 1],
+      sizes: [for (final mark in span.marks) sizeOf(mark.name)],
+      now: span.fraction(now).clamp(0, 1),
     );
-    final side = isOnHorizon ? aside - 4 : 0;
-    return AnimatedPositioned(
-      duration: Motion.of(context, Motion.short),
-      left: isLeft ? at.dx + side : null,
-      right: isLeft ? null : path.size.width - at.dx + side,
-      top: isOnHorizon ? null : at.dy + 8 + aside,
-      bottom: isOnHorizon ? path.size.height - at.dy + 8 : null,
-      child: text,
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        for (final (index, place) in places.indexed)
+          if (place != null)
+            AnimatedPositioned(
+              key: ValueKey(index),
+              duration: Motion.of(context, Motion.short),
+              left: place.left,
+              top: place.top,
+              child: Text(
+                span.marks[index].name,
+                maxLines: 1,
+                softWrap: false,
+                textScaler: scaler,
+                style: style,
+              ),
+            ),
+      ],
     );
   }
 }

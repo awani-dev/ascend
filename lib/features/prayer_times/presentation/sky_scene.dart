@@ -26,14 +26,7 @@ class StarryPainter extends CustomPainter {
 }
 
 /// Rolling land up to [height] above [base], filling down to the bottom.
-/// [valleys] is how far from both sides it dips.
-Path landPath(
-  Size size,
-  double base,
-  double height,
-  double shift, {
-  double? valleys,
-}) {
+Path landPath(Size size, double base, double height, double shift) {
   final path = Path()..moveTo(0, size.height);
   const steps = 40;
   for (var i = 0; i <= steps; i++) {
@@ -42,13 +35,7 @@ Path landPath(
         0.5 +
         0.32 * math.sin(x * 5.2 + shift) +
         0.18 * math.sin(x * 11 + shift * 2.3);
-    var top = wave;
-    if (valleys != null) {
-      final side = math.min(x, 1 - x) * size.width;
-      final dip = (side - valleys) / 40;
-      top *= 1 - 0.85 * math.exp(-dip * dip);
-    }
-    path.lineTo(size.width * x, base - height * top);
+    path.lineTo(size.width * x, base - height * wave);
   }
   return path
     ..lineTo(size.width, size.height)

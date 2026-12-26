@@ -9,14 +9,15 @@ import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The living sky on home. From back to front: the air, stars that turn with
-/// the night, the way of the sun with the prayers on it, the sun, and hills
-/// that end in the colour of the page. By night the way is in front of the
-/// hills, since prayer times follow the sun then too.
+/// the night, hills that end in the colour of the page, and in front of them
+/// the way of the sun with the prayers on it. The land and the way are the same
+/// by day and by night. Only the light changes.
 class SkyPainter extends CustomPainter {
   new({
     required this.frame,
     required this.air,
-    required this.arcHeight,
+    required this.wayHeight,
+    required this.figureHeight,
     required this.rightToLeft,
     required this.land,
     required super.repaint,
@@ -24,11 +25,18 @@ class SkyPainter extends CustomPainter {
 
   final SkyFrame Function() frame;
   final SkyAirRenderer air;
-  final double arcHeight;
+
+  /// The room for the way of the sun, at the foot of the sky. The countdown is
+  /// above it, and the bar above that.
+  final double wayHeight;
+  final double figureHeight;
   final bool rightToLeft;
 
   /// The colour of the page below.
   final Color land;
+
+  /// Beside the countdown, as a share of the width.
+  static const figureMargin = 0.2;
 
   static double _smooth(double from, double to, double x) {
     final t = ((x - from) / (to - from)).clamp(0.0, 1.0);
@@ -38,21 +46,13 @@ class SkyPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final (:sky, :seconds, :span, :at, :scrolled) = frame();
-    final isDay = span?.isDay ?? false;
-    final isNight = span != null && !isDay;
-    final path = SkyPath(
+    final path = SkyPath.of(
+      span,
       size: size,
-      arcHeight: arcHeight,
-      isNight: isNight,
+      height: wayHeight,
       rightToLeft: rightToLeft,
     );
-    double fraction(DateTime time) => span == null
-        ? 0
-        : (time.difference(span.start).inSeconds /
-                  span.end.difference(span.start).inSeconds)
-              .clamp(0.0, 1.0);
-    final now = fraction(at);
-    final height = math.sin(math.pi * now);
+    final now = span == null ? 0.0 : span.fraction(at).clamp(0.0, 1.0);
     final body = path.at(now);
     final hours = span == null
         ? 0.0
@@ -61,25 +61,26 @@ class SkyPainter extends CustomPainter {
     // By night the sky still glows where the sun went down, and later where it
     // will come up.
     var (sun, sunPower, warmth) = (body, 0.0, 0.0);
-    if (span != null && isDay) {
+    if (span != null && span.isDayAt(at)) {
+      final height = math.sin(
+        math.pi * (now - path.sunrise) / (path.sunset - path.sunrise),
+      );
       sunPower = 0.8 + 0.2 * height;
       warmth = 1 - _smooth(0.02, 0.55, height);
     } else if (span != null) {
-      final since = at.difference(span.start).inSeconds / 60;
-      final until = span.end.difference(at).inSeconds / 60;
-      final isEvening = since < until;
-      final below = isEvening ? since : until;
-      sun = path.at(isEvening ? 0 : 1).translate(0, 4 + below * 0.7);
+      // Counted within this one day, whose night is at both of its ends.
+      final isEvening = now > path.sunset;
+      final below = isEvening
+          ? at.difference(span.sunset).inSeconds / 60
+          : span.sunrise.difference(at).inSeconds / 60;
+      sun = path
+          .at(isEvening ? path.sunset : path.sunrise)
+          .translate(0, 4 + below * 0.7);
       sunPower = 0.8 * math.exp(-below / 24);
       warmth = 1;
     }
     final light = SkyAirRenderer.light(warmth);
-    final insets = SkyPath.figureInsets(
-      size.width,
-      arcHeight,
-      isNight: isNight,
-    );
-    final arcTop = size.height - arcHeight;
+    final figureTop = size.height - wayHeight - figureHeight;
     // The heavens turn around a point below the land.
     final pole = Offset(size.width / 2, size.height * 1.38);
     final turn = hours * math.pi / 12 * (rightToLeft ? -1 : 1);
@@ -97,35 +98,25 @@ class SkyPainter extends CustomPainter {
       hours: hours,
       seed: span == null
           ? 0
-          : span.start.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay +
-                (isDay ? 5000 : 0),
+          : span.start.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay,
       sun: sun,
       sunPower: sunPower,
       warmth: warmth,
       pole: pole,
       turn: turn,
-      header: Rect.fromLTRB(0, 0, size.width, arcTop),
+      header: Rect.fromLTRB(0, 0, size.width, figureTop),
       figure: Rect.fromLTRB(
-        insets.left,
-        arcTop + insets.top,
-        size.width - insets.right,
-        size.height - insets.bottom,
+        size.width * figureMargin,
+        figureTop,
+        size.width * (1 - figureMargin),
+        // The name of Dhuhr, under the top of the way, is in the sky too.
+        size.height - wayHeight * 0.7,
       ),
     ));
     if (sky.darkness > 0) {
       _drawStars(canvas, path, pole, turn, sky.darkness, seconds);
       _drawMeteor(canvas, path, sky.darkness, seconds);
     }
-    void drawWay() {
-      if (span == null) return;
-      _drawArc(canvas, path, now);
-      _drawSun(canvas, size, body, seconds);
-      for (final mark in span.marks) {
-        _drawMark(canvas, path, fraction(mark.at), now);
-      }
-    }
-
-    if (isDay) drawWay();
     _drawLand(
       canvas,
       path,
@@ -134,9 +125,27 @@ class SkyPainter extends CustomPainter {
       light.withValues(alpha: sunPower * (0.25 + 0.75 * warmth)),
       scrolled,
     );
-    if (isNight) {
-      _shadeNames(canvas, path, now);
-      drawWay();
+    // The way has no ends: on one edge the sun leaves, and on the other it
+    // comes back.
+    final suns = [
+      if (span != null) body,
+      if (span != null && body.dx < _bloom) body.translate(size.width, 0),
+      if (span != null && body.dx > size.width - _bloom)
+        body.translate(-size.width, 0),
+    ];
+    for (final sun in suns) {
+      _drawGlow(canvas, sun, seconds);
+    }
+    _drawPage(canvas, size);
+    if (span != null) {
+      _drawArc(canvas, path, now);
+      for (final sun in suns) {
+        _drawDisc(canvas, sun);
+      }
+      for (final mark in span.marks) {
+        // A very late Isha may fall into the next of these days.
+        _drawMark(canvas, path, span.fraction(mark.at) % 1, now);
+      }
     }
     canvas.restore();
   }
@@ -145,33 +154,13 @@ class SkyPainter extends CustomPainter {
   /// Only the air around it changes.
   static final sunlight = SkyAirRenderer.light(0);
 
-  /// The land where it is cut open.
   static const _ground = Color(0xFF0B0F1F);
-
-  /// A soft shade behind the two names on the horizon, where the first and the
-  /// last light would make them hard to read.
-  void _shadeNames(Canvas canvas, SkyPath path, double now) {
-    for (final end in const [0.0, 1.0]) {
-      final from = path.at(end);
-      final inwards = from.dx < path.size.width / 2 ? 1 : -1;
-      final aside = path.makesWay(end, now);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromPoints(
-            from.translate(inwards * aside, -26),
-            from.translate(inwards * (aside + 56), -6),
-          ),
-          const Radius.circular(10),
-        ),
-        Paint()
-          ..color = _ground.withValues(alpha: 0.24)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
-      );
-    }
-  }
 
   static const _sunRadius = 15.0;
   static const _gapRadius = 26.0;
+
+  /// How far the light of the sun reaches at most.
+  static const _bloom = _sunRadius * 3.4;
 
   /// The way so far, brighter towards the sun, and the way to go.
   void _drawArc(Canvas canvas, SkyPath path, double now) {
@@ -187,11 +176,7 @@ class SkyPainter extends CustomPainter {
     }
 
     // Open around the body itself.
-    final gap =
-        _gapRadius /
-        (path.isNight
-            ? path.radiusX * 2
-            : math.pi * (path.radiusX + path.radiusY) / 2);
+    final gap = _gapRadius / path.size.width;
     Paint trail(double low, double high, double width) => Paint()
       ..strokeWidth = width
       ..shader = ui.Gradient.linear(
@@ -238,47 +223,43 @@ class SkyPainter extends CustomPainter {
       ..drawCircle(at, 4.5, Paint()..color = _ground.withValues(alpha: onSun));
   }
 
-  /// White-hot in the middle, and the same by day and by night.
-  void _drawSun(Canvas canvas, Size size, Offset center, double seconds) {
-    const radius = _sunRadius;
+  /// The light around the sun. The page below covers it.
+  void _drawGlow(Canvas canvas, Offset center, double seconds) {
     final breath =
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
-    final bloom = radius * (3.1 + 0.22 * breath);
-    canvas
-      ..save()
-      // The land covers no more than this.
-      ..clipRect(Rect.fromLTRB(0, 0, size.width, size.height - 1))
-      ..drawCircle(
-        center,
-        bloom,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            center,
-            bloom,
-            [
-              sunlight.withValues(alpha: 0.85),
-              sunlight.withValues(alpha: 0.3),
-              sunlight.withValues(alpha: 0),
-            ],
-            const [0.25, 0.48, 1],
-          ),
-      )
-      ..restore()
-      ..drawCircle(
-        center,
-        radius,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            center,
-            radius,
-            [
-              for (final white in const [1.0, 0.65, 0.12])
-                Color.lerp(sunlight, Colors.white, white)!,
-            ],
-            const [0, 0.6, 1],
-          ),
-      );
+    final bloom = _sunRadius * (3.1 + 0.22 * breath);
+    canvas.drawCircle(
+      center,
+      bloom,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          center,
+          bloom,
+          [
+            sunlight.withValues(alpha: 0.85),
+            sunlight.withValues(alpha: 0.3),
+            sunlight.withValues(alpha: 0),
+          ],
+          const [0.25, 0.48, 1],
+        ),
+    );
   }
+
+  /// White-hot in the middle, and the same by day and by night.
+  void _drawDisc(Canvas canvas, Offset center) => canvas.drawCircle(
+    center,
+    _sunRadius,
+    Paint()
+      ..shader = ui.Gradient.radial(
+        center,
+        _sunRadius,
+        [
+          for (final white in const [1.0, 0.65, 0.12])
+            Color.lerp(sunlight, Colors.white, white)!,
+        ],
+        const [0, 0.6, 1],
+      ),
+  );
 
   /// Fixed stars around the pole: angle, distance as a share of the reach,
   /// and brightness. A few are bright and most are faint, as in the real sky.
@@ -385,8 +366,8 @@ class SkyPainter extends CustomPainter {
     );
   }
 
-  /// Three ridges with mist between them. The far ones catch the light, and
-  /// move less than the page when it scrolls.
+  /// Two ridges with mist between them. They catch the light, and move less
+  /// than the page when it scrolls.
   void _drawLand(
     Canvas canvas,
     SkyPath path,
@@ -408,28 +389,9 @@ class SkyPainter extends CustomPainter {
           light.withValues(alpha: 0),
         ],
       );
-    // The sun rises and sets in a valley, so the hills never hide it early. By
-    // night they close, and names stand in front of them.
-    final valleys = path.isNight ? null : SkyPath.margin;
-    final far = landPath(
-      size,
-      horizon + 2 + scrolled * 0.1,
-      30,
-      1.9,
-      valleys: valleys,
-    );
-    final middle = landPath(
-      size,
-      horizon + 8 + scrolled * 0.05,
-      22,
-      3.4,
-      valleys: valleys,
-    );
-    final farColor = Color.lerp(
-      sky.horizon,
-      sky.top,
-      path.isNight ? 0.8 : 0.55,
-    )!;
+    final far = landPath(size, horizon + 2 + scrolled * 0.1, 30, 1.9);
+    final middle = landPath(size, horizon + 8 + scrolled * 0.05, 22, 3.4);
+    final farColor = Color.lerp(sky.horizon, sky.top, 0.8)!;
     final mist = Rect.fromLTRB(0, horizon - 16, size.width, horizon + 12);
     canvas
       ..drawPath(far, Paint()..color = farColor)
@@ -439,21 +401,16 @@ class SkyPainter extends CustomPainter {
         Paint()
           ..shader = ui.Gradient.linear(mist.topCenter, mist.bottomCenter, [
             sky.horizon.withValues(alpha: 0),
-            Color.lerp(
-              sky.horizon,
-              Colors.white,
-              0.22,
-            )!.withValues(alpha: path.isNight ? 0.2 : 0.5),
+            Color.lerp(sky.horizon, Colors.white, 0.22)!.withValues(alpha: 0.2),
           ]),
       )
-      ..drawPath(
-        middle,
-        Paint()
-          ..color = path.isNight
-              ? _ground
-              : Color.lerp(sky.horizon, land, 0.62)!,
-      )
-      ..drawPath(middle, shine(0.5))
+      ..drawPath(middle, Paint()..color = Color.lerp(sky.top, _ground, 0.72)!)
+      ..drawPath(middle, shine(0.5));
+  }
+
+  /// The nearest hill, in the colour of the page.
+  void _drawPage(Canvas canvas, Size size) {
+    canvas
       ..drawPath(
         landPath(size, size.height - 12, 18, 0.6),
         Paint()..color = land,
