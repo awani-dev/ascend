@@ -141,7 +141,7 @@ class _CardTitle extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
     child: Text(
       text,
-      style: context.titleFont(Theme.of(context).textTheme.titleMedium),
+      style: titleStyle(Theme.of(context).textTheme.titleMedium),
     ),
   );
 }

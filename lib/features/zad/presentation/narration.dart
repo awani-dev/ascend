@@ -21,8 +21,7 @@ class Narration extends ConsumerWidget {
           Text(
             text,
             textAlign: TextAlign.center,
-            style: context
-                .titleFont(theme.textTheme.titleLarge)
+            style: titleStyle(theme.textTheme.titleLarge)
                 ?.copyWith(height: 1.6, fontWeight: FontWeight.w400),
           ),
           Text(

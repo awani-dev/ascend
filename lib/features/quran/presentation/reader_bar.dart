@@ -125,7 +125,7 @@ class _ReaderBar extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: displayFont(
+                  style: titleStyle(
                     theme.textTheme.titleLarge,
                   )?.copyWith(color: theme.colorScheme.onSurface, height: 1.2),
                 ),

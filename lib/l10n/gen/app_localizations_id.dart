@@ -202,9 +202,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get wholeDay => 'Lihat sehari penuh';
 
   @override
-  String get showLess => 'Tampilkan lebih sedikit';
-
-  @override
   String get doneToday => 'Selesai hari ini';
 
   @override
@@ -1455,7 +1452,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'Untuk menu dan terjemahan. Judul halaman memakai fontnya sendiri. Font tanpa huruf Arab memakai font ponsel untuk teks Arab.';
+      'Untuk menu, judul, dan terjemahan. Font tanpa huruf Arab memakai font ponsel untuk teks Arab.';
 
   @override
   String get quranFontHint =>

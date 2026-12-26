@@ -101,22 +101,14 @@ class _Answer extends ConsumerWidget {
   );
 }
 
-/// The fast in a few words, beside the date: from Fajr on the time left until
-/// Maghrib, then that it is done. A tap changes the answer.
+/// The fast in a few words, beside the date. A tap changes the answer. From
+/// Fajr to Maghrib an [IftarCard] says more.
 class FastingNote extends ConsumerWidget {
-  const new({
-    required this.color,
-    required this.activeColor,
-    this.hasCard = false,
-    super.key,
-  });
+  const new({required this.color, required this.activeColor, super.key});
 
   final Color color;
 
-  /// Whether an [IftarCard] has the time left.
-  final bool hasCard;
-
-  /// While fasting, and when the fast is done.
+  /// When the fast is done.
   final Color activeColor;
 
   @override
@@ -125,7 +117,9 @@ class FastingNote extends ConsumerWidget {
     final theme = Theme.of(context);
     if (ref.watch(_changingAnswerProvider)) return const SizedBox.shrink();
     switch (ref.watch(fastingStatusProvider)) {
-      case FastingStatus.unanswered || FastingStatus.hidden:
+      case FastingStatus.unanswered ||
+          FastingStatus.fasting ||
+          FastingStatus.hidden:
         return const SizedBox.shrink();
       case FastingStatus.forbidden:
         return Padding(
@@ -136,9 +130,9 @@ class FastingNote extends ConsumerWidget {
           ),
         );
       case FastingStatus.notFasting:
-        return _ChangeButton(l10n.notFasting, color: color, hasSign: true);
+        return _ChangeButton(l10n.notFasting, color: color);
       case FastingStatus.beforeFajr:
-        return _ChangeButton(l10n.fasting, color: color, hasSign: true);
+        return _ChangeButton(l10n.fasting, color: color);
       case FastingStatus.completed:
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -157,16 +151,6 @@ class FastingNote extends ConsumerWidget {
               ),
             ],
           ),
-        );
-      case FastingStatus.fasting:
-        final maghrib = ref.watch(todayTimesProvider)?[Prayer.maghrib];
-        if (maghrib == null || hasCard) return const SizedBox.shrink();
-        final format = ref.formatter(context);
-        final minutes = _minutesUntil(ref, maghrib);
-        return _ChangeButton(
-          l10n.iftarIn(format.shortDuration(minutes)),
-          color: activeColor,
-          spoken: l10n.iftarIn(format.timeLeft(minutes)),
         );
     }
   }
@@ -212,28 +196,16 @@ class IftarCard extends ConsumerWidget {
 }
 
 class _ChangeButton extends ConsumerWidget {
-  const new(
-    this.text, {
-    required this.color,
-    this.spoken,
-    this.hasSign = false,
-  });
+  const new(this.text, {required this.color});
 
   final String text;
   final Color color;
-
-  /// For screen readers, when [text] is shortened.
-  final String? spoken;
-
-  /// Whether to show that it can be changed, for a text that looks like the
-  /// plain words beside other times.
-  final bool hasSign;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
     hint: context.l10n.changeAnswer,
     child: TextButton.icon(
-      icon: hasSign ? const Icon(Icons.edit_outlined, size: 16) : null,
+      icon: const Icon(Icons.edit_outlined, size: 16),
       iconAlignment: IconAlignment.end,
       style: TextButton.styleFrom(
         foregroundColor: color,
@@ -242,7 +214,7 @@ class _ChangeButton extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
       onPressed: ref.read(_changingAnswerProvider.notifier).start,
-      label: Text(text, semanticsLabel: spoken),
+      label: Text(text),
     ),
   );
 }

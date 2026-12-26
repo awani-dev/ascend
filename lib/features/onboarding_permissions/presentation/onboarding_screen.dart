@@ -89,18 +89,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            switch (_step) {
-                              _Step.language => l10n.welcome,
-                              _Step.location => l10n.whereAreYou,
-                              _Step.method => l10n.howCalculated,
-                              _Step.alarm => l10n.wakeForFajr,
-                              _Step.permissions => l10n.stayOnTime,
-                            },
-                            style: context.titleFont(
-                              theme.textTheme.headlineLarge,
-                            ),
-                          ),
+                          Text(switch (_step) {
+                            _Step.language => l10n.welcome,
+                            _Step.location => l10n.whereAreYou,
+                            _Step.method => l10n.howCalculated,
+                            _Step.alarm => l10n.wakeForFajr,
+                            _Step.permissions => l10n.stayOnTime,
+                          }, style: titleStyle(theme.textTheme.headlineLarge)),
                           const SizedBox(height: 8),
                           Text(switch (_step) {
                             _Step.language => l10n.offlinePromise,

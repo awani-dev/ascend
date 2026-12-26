@@ -140,10 +140,9 @@ abstract final class AscendTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         scrolledUnderElevation: 0,
-        titleTextStyle: _titleFont(
-          base.textTheme.headlineMedium,
-          language,
-        )?.copyWith(fontSize: 28, color: scheme.onSurface),
+        // The sizes of the text theme are not known here yet.
+        titleTextStyle: titleStyle(base.textTheme.headlineMedium)
+            ?.copyWith(fontSize: 24, color: scheme.onSurface),
         systemOverlayStyle:
             (isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
                 .copyWith(
@@ -185,34 +184,14 @@ abstract final class AscendTheme {
   }
 }
 
-/// The app's own voice for names in Arabic and Latin letters, which Amiri
-/// draws alike.
-TextStyle? displayFont(TextStyle? base) => base?.copyWith(
-  fontFamily: 'Amiri',
+/// For titles and names, in the font of the app like everything else. They are
+/// bold instead of large.
+TextStyle? titleStyle(TextStyle? base) => base?.copyWith(
+  fontSize: base.fontSize == null ? null : base.fontSize! * 0.88,
   fontWeight: FontWeight.w700,
   letterSpacing: 0,
   height: 1.35,
 );
-
-extension TitleFont on BuildContext {
-  /// For titles in the language of the app.
-  TextStyle? titleFont(TextStyle? base) => _titleFont(
-    base,
-    AppLanguage.fromCode(Localizations.localeOf(this).languageCode),
-  );
-}
-
-/// Amiri where it has the letters. Elsewhere the font of the app, which looks
-/// larger at the same size, so that a title never mixes two fonts.
-TextStyle? _titleFont(TextStyle? base, AppLanguage language) =>
-    language.hasTitleFont
-    ? displayFont(base)
-    : base?.copyWith(
-        fontSize: base.fontSize == null ? null : base.fontSize! * 0.88,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0,
-        height: 1.35,
-      );
 
 /// Tabular figures stop a ticking countdown from shifting sideways.
 const tabularFigures = [FontFeature.tabularFigures()];

@@ -162,7 +162,7 @@ class _Header extends ConsumerWidget {
                     Text(
                       isHijri ? hijri : gregorian,
                       textAlign: TextAlign.center,
-                      style: context.titleFont(theme.textTheme.headlineSmall),
+                      style: titleStyle(theme.textTheme.headlineSmall),
                     ),
                     Text(
                       isHijri ? gregorian : hijri,

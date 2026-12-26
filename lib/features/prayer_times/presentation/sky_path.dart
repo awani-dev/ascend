@@ -17,8 +17,7 @@ typedef SkySpan = ({
 });
 
 /// The way of the sun: over the land by day, and under it by night. The lowest
-/// [arcHeight] of the scene is its room; the name of the prayer is above
-/// that.
+/// [arcHeight] of the scene is its room; the bar is above that.
 class SkyPath {
   const new({
     required this.size,
@@ -34,7 +33,7 @@ class SkyPath {
 
   static const margin = 40.0;
 
-  /// Over the top of the arc, below the name of the prayer.
+  /// Over the top of the arc, below the bar.
   static const _above = 28.0;
 
   static double heightFor(BuildContext context, double width) =>

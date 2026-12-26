@@ -25,24 +25,16 @@ enum AppLanguage {
   german('de', 'Deutsch'),
   turkish('tr', 'Türkçe'),
   indonesian('id', 'Bahasa Indonesia'),
-  russian('ru', 'Русский', hasTitleFont: false),
+  russian('ru', 'Русский'),
   urdu('ur', 'اردو', isRightToLeft: true),
-  bengali('bn', 'বাংলা', hasTitleFont: false),
-  hindi('hi', 'हिन्दी', hasTitleFont: false),
-  chinese('zh', '简体中文', hasTitleFont: false);
+  bengali('bn', 'বাংলা'),
+  hindi('hi', 'हिन्दी'),
+  chinese('zh', '简体中文');
 
-  new(
-    this.code,
-    this.nativeName, {
-    this.isRightToLeft = false,
-    this.hasTitleFont = true,
-  });
+  new(this.code, this.nativeName, {this.isRightToLeft = false});
   final String code;
   final String nativeName;
   final bool isRightToLeft;
-
-  /// Whether the font of the titles has the letters of this language.
-  final bool hasTitleFont;
 
   static AppLanguage fromCode(String code) =>
       values.firstWhere((l) => l.code == code, orElse: () => english);

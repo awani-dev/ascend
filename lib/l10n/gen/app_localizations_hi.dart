@@ -203,9 +203,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wholeDay => 'पूरा दिन देखें';
 
   @override
-  String get showLess => 'कम दिखाएँ';
-
-  @override
   String get doneToday => 'आज का पूरा हुआ';
 
   @override
@@ -1456,7 +1453,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'मेन्यू और अनुवाद के लिए। शीर्षक अपना फ़ॉन्ट रखते हैं। जिन फ़ॉन्ट में ये अक्षर नहीं हैं, वे फ़ोन का फ़ॉन्ट इस्तेमाल करते हैं।';
+      'मेन्यू, शीर्षक और अनुवाद के लिए। जिन फ़ॉन्ट में ये अक्षर नहीं हैं, वे फ़ोन का फ़ॉन्ट इस्तेमाल करते हैं।';
 
   @override
   String get quranFontHint =>

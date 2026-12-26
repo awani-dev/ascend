@@ -43,6 +43,7 @@ final _pages = [
     '/settings',
     '/calendar',
     '/fasting',
+    '/day',
     '/month',
   ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],

@@ -262,7 +262,7 @@ class _SkyTile extends ConsumerWidget {
                 children: [
                   Text(
                     category.title(context),
-                    style: context.titleFont(text.titleLarge),
+                    style: titleStyle(text.titleLarge),
                   ),
                   const SizedBox(height: 4),
                   if (isSaid)

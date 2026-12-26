@@ -296,9 +296,7 @@ class _Headline extends StatelessWidget {
             child: Text(
               text,
               textAlign: TextAlign.center,
-              style: context.titleFont(
-                Theme.of(context).textTheme.headlineMedium,
-              ),
+              style: titleStyle(Theme.of(context).textTheme.headlineMedium),
             ),
           ),
         ),

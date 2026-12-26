@@ -217,9 +217,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wholeDay => 'عرض اليوم كاملًا';
 
   @override
-  String get showLess => 'عرض أقل';
-
-  @override
   String get doneToday => 'أُنجز اليوم';
 
   @override
@@ -1479,7 +1476,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'للقوائم والترجمات. تحتفظ عناوين الصفحات بخطها، وتُعرض العربية بخط الهاتف إن لم يدعمها الخط المختار.';
+      'للقوائم والعناوين والترجمات. تُعرض العربية بخط الهاتف إن لم يدعمها الخط المختار.';
 
   @override
   String get quranFontHint =>

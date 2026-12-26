@@ -6,17 +6,15 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
-import 'package:ascend/features/moon/presentation/moon_screen.dart';
+import 'package:ascend/features/hijri/presentation/hijri_date_button.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
-import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
+import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:flutter/services.dart';
@@ -67,7 +65,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final schedule = ref.watch(prayerScheduleProvider);
     final place = ref.watch(settingsProvider.select((s) => s.place));
     final language = context.languageCode;
@@ -86,40 +83,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             systemNavigationBarColor: Colors.transparent,
           ),
           titleSpacing: 12,
-          title: TextButton.icon(
-            style: TextButton.styleFrom(foregroundColor: Sky.foreground),
-            onPressed: () => unawaited(context.push('/location')),
-            icon: const Icon(Icons.place_outlined),
-            label: ConstrainedBox(
-              constraints: BoxConstraints(
-                // The name of the prayer stands beside it.
-                maxWidth: isLowWindow(context)
-                    ? MediaQuery.sizeOf(context).width * SkyStage.lowBarSide -
-                          72
-                    : double.infinity,
-              ),
-              child: Text(
-                place?.nameFor(language) ?? l10n.chooseLocation,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ),
-          actions: [
-            Listener(
-              onPointerDown: (_) => warmUpCompass(context),
-              child: IconButton(
-                tooltip: l10n.qibla,
-                onPressed: () => unawaited(context.push('/qibla')),
-                icon: const Icon(Icons.explore_outlined),
-              ),
-            ),
-            IconButton(
-              tooltip: l10n.calendar,
-              onPressed: () => unawaited(context.push('/calendar')),
-              icon: const Icon(Icons.calendar_month_outlined),
-            ),
-            const SizedBox(width: 8),
-          ],
+          title: _PlaceButton(place?.nameFor(language)),
         ),
       ),
     );
@@ -145,10 +109,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ReadableWidth(
                     child: Padding(
-                      // The date stands close to the sky, a card does not.
-                      padding: EdgeInsets.fromLTRB(
+                      padding: const EdgeInsets.fromLTRB(
                         Space.lg,
-                        hasTimes ? 0 : Space.lg,
+                        0,
                         Space.lg,
                         Space.lg,
                       ),
@@ -156,14 +119,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
+                          const Entrance(order: 1, child: _DateLine()),
+                          const SizedBox(height: Space.xs),
+                          const Entrance(order: 1, child: IftarCard()),
                           if (hasTimes) ...[
-                            const Entrance(order: 1, child: _DateLine()),
-                            const SizedBox(height: 4),
-                          ],
-                          const Entrance(order: 1, child: NowOnHome()),
-                          if (hasTimes) ...[
-                            const Entrance(order: 1, child: DayTimes()),
-                            const SizedBox(height: 8),
+                            const Entrance(order: 1, child: UpcomingTimes()),
+                            const SizedBox(height: Space.sm),
                           ],
                           Entrance(
                             order: 2,
@@ -172,10 +133,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 const ContinueReadingButton(),
                                 if (ref.watch(hasMemorizeTileProvider))
                                   const MemorizeTile(),
-                                const DhikrTile(),
                               ],
                             ),
                           ),
+                          const SizedBox(height: Space.sm),
+                          const Entrance(order: 2, child: DhikrTile()),
                         ],
                       ),
                     ),
@@ -193,13 +155,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-/// The moon and the Hijri date, with the fast of today beside it, or the
-/// question about it below.
-class _DateLine extends ConsumerWidget {
+/// The compass and the city: the way to the Qibla, where the city can be
+/// changed too. Without a city it leads to choosing one.
+class _PlaceButton extends StatelessWidget {
+  const new(this.name);
+
+  /// Null before there is a city.
+  final String? name;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final style = TextButton.styleFrom(foregroundColor: Sky.foreground);
+    final name = this.name;
+    if (name == null) {
+      return TextButton.icon(
+        style: style,
+        onPressed: () => unawaited(context.push('/location')),
+        icon: const Icon(Icons.place_outlined),
+        label: Text(l10n.chooseLocation, overflow: TextOverflow.ellipsis),
+      );
+    }
+    return Listener(
+      onPointerDown: (_) => warmUpCompass(context),
+      child: Tooltip(
+        message: l10n.qibla,
+        child: TextButton.icon(
+          style: style,
+          onPressed: () => unawaited(context.push('/qibla')),
+          icon: const Icon(Icons.explore_outlined),
+          label: Text(name, overflow: TextOverflow.ellipsis),
+        ),
+      ),
+    );
+  }
+}
+
+/// The Hijri date, with the fast of today beside it, or the question about it
+/// below.
+class _DateLine extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Column(
       children: [
@@ -209,12 +207,10 @@ class _DateLine extends ConsumerWidget {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const MoonDate(),
+              const HijriDateButton(),
               FastingNote(
                 color: colors.onSurfaceVariant,
                 activeColor: colors.primary,
-                // The athkar have the card until they are said.
-                hasCard: ref.watch(dueAthkarProvider) == null,
               ),
             ],
           ),

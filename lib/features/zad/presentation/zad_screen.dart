@@ -214,7 +214,7 @@ class _Number extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               number,
-              style: displayFont(theme.textTheme.headlineMedium),
+              style: titleStyle(theme.textTheme.headlineMedium),
             ),
           ),
           Text(

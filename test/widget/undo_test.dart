@@ -204,7 +204,7 @@ void main() {
     await tester.stop();
   });
 
-  testWidgets('another day on home shows the way back', (tester) async {
+  testWidgets('another day shows the way back', (tester) async {
     await tester.open(TestApp(now: now));
     await openWholeDay(tester);
     final back = find.byIcon(Icons.today_outlined);

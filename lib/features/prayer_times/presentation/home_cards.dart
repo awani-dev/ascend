@@ -9,7 +9,6 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
-import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
@@ -18,51 +17,40 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The dhikr counter, and the dhikr it goes on with.
+/// The morning or evening athkar while their time lasts and until they are
+/// said. Otherwise the dhikr counter, with the dhikr it goes on with.
 class DhikrTile extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final counts = ref.watch(tasbeehProvider).value;
-    return HomeTile(
-      icon: const Icon(Icons.touch_app_outlined),
-      title: context.l10n.tasbeeh,
-      detail: tasbeehName(context, counts?.current ?? tasbeehList.first),
-      onTap: () => openCounter(context, counts),
-    );
-  }
-}
-
-/// What matters now: the athkar while their time lasts and until they are said,
-/// or else the time left of the fast. Nothing stands here on other days.
-class NowOnHome extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final due = ref.watch(dueAthkarProvider);
-    if (due == null) return const IftarCard();
     final l10n = context.l10n;
+    final due = ref.watch(dueAthkarProvider);
+    if (due == null) {
+      final counts = ref.watch(tasbeehProvider).value;
+      return HomeTile(
+        icon: const Icon(Icons.touch_app_outlined),
+        title: l10n.tasbeeh,
+        detail: tasbeehName(context, counts?.current ?? tasbeehList.first),
+        onTap: () => openCounter(context, counts),
+      );
+    }
     final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: NowCard(
-        icon: DayMoment.ofPrayer(switch (due.period) {
-          AthkarPeriod.morning => Prayer.sunrise,
-          AthkarPeriod.evening => Prayer.maghrib,
-        }).icon,
-        title: switch (due.period) {
-          AthkarPeriod.morning => l10n.morningAthkar,
-          AthkarPeriod.evening => l10n.eveningAthkar,
-        },
-        detail: zone == null
-            ? null
-            : l10n.untilTime(ref.formatter(context).time(due.end, zone)),
-        trailing: const Icon(Icons.chevron_right_outlined),
-        onTap: () =>
-            unawaited(context.push('/read-athkar/${due.period.categoryId}')),
-      ),
+    return NowCard(
+      icon: DayMoment.ofPrayer(switch (due.period) {
+        AthkarPeriod.morning => Prayer.sunrise,
+        AthkarPeriod.evening => Prayer.maghrib,
+      }).icon,
+      title: switch (due.period) {
+        AthkarPeriod.morning => l10n.morningAthkar,
+        AthkarPeriod.evening => l10n.eveningAthkar,
+      },
+      detail: zone == null
+          ? null
+          : l10n.untilTime(ref.formatter(context).time(due.end, zone)),
+      trailing: const Icon(Icons.chevron_right_outlined),
+      onTap: () =>
+          unawaited(context.push('/read-athkar/${due.period.categoryId}')),
     );
   }
 }
@@ -105,8 +93,7 @@ class SkyMessage extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: context
-                        .titleFont(text.headlineSmall)
+                    style: titleStyle(text.headlineSmall)
                         ?.copyWith(color: Sky.foreground),
                   ),
                   if (detail != null) ...[

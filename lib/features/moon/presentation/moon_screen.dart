@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -11,7 +9,6 @@ import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A day's moon: its name for the whole day, and its light that evening.
@@ -41,53 +38,6 @@ final isSouthernProvider = Provider.autoDispose<bool>(
       ref.watch(settingsProvider.select((s) => s.place?.point.latitude ?? 0)) <
       0,
 );
-
-/// Today's Hijri date beside tonight's moon. Opens the moon page.
-class MoonDate extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = ref.formatter(context);
-    final theme = Theme.of(context);
-    final hijri = ref.watch(hijriTodayProvider);
-    final today = ref.watch(todayProvider);
-    final moon = ref.watch(moonOfDayProvider(today));
-    return Semantics(
-      value:
-          '${format.moonPhase(moon.phase)}, '
-          '${format.percent(moon.light.lit)}',
-      child: InkWell(
-        borderRadius: Corners.field,
-        onTap: () => unawaited(context.push('/moon')),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              MoonDisc(
-                cycle: moon.light.cycle,
-                size: 30,
-                isSouthern: ref.watch(isSouthernProvider),
-                shade: Sky.night.horizon,
-              ),
-              if (hijri != null)
-                Flexible(
-                  child: Text(
-                    format.hijri(hijri),
-                    style: context
-                        .titleFont(theme.textTheme.titleMedium)
-                        ?.copyWith(fontSize: 17),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// The moon tonight or on any day of a Hijri month, and its next phases.
 class MoonScreen extends ConsumerStatefulWidget {
@@ -182,8 +132,7 @@ class _BigMoon extends ConsumerWidget {
                       Text(
                         format.moonPhase(moon.phase),
                         textAlign: TextAlign.center,
-                        style: context
-                            .titleFont(text.headlineMedium)
+                        style: titleStyle(text.headlineMedium)
                             ?.copyWith(color: Sky.foreground),
                       ),
                       Text(
@@ -257,7 +206,7 @@ class _MonthOfMoons extends ConsumerWidget {
                   child: Text(
                     format.hijriMonth(hijri.month),
                     textAlign: TextAlign.center,
-                    style: context.titleFont(theme.textTheme.titleLarge),
+                    style: titleStyle(theme.textTheme.titleLarge),
                   ),
                 ),
                 IconButton(

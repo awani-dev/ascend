@@ -1,4 +1,3 @@
-import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -8,7 +7,6 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
-import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,8 +83,9 @@ class NextPrayerPanel extends ConsumerWidget {
               ),
             ),
           ),
-          // Says what the number counts to. Apart from it, so that a wide
-          // number does not make these words smaller.
+          // Says what the number counts to, or whose time a dragged sun shows.
+          // Apart from it, so that a wide number does not make these words
+          // smaller.
           Flexible(
             flex: isLowWindow(context) ? 1 : 0,
             child: FittedBox(
@@ -95,8 +94,8 @@ class NextPrayerPanel extends ConsumerWidget {
                 forbidden != null
                     ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
                     : preview != null
-                    ? ''
-                    : l10n.untilNext(_name(l10n, next.prayer)),
+                    ? format.prayer(shown.prayer)
+                    : l10n.untilNext(format.prayer(next.prayer)),
                 style: text.bodyLarge?.copyWith(color: Sky.foreground),
               ),
             ),
@@ -120,69 +119,10 @@ class NextPrayerPanel extends ConsumerWidget {
         ),
       ),
       bar: bar,
-      title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: FadeSwitcher(
-          child: _Title(shown.prayer, key: ValueKey(shown.at)),
-        ),
-      ),
       figure: figure,
     );
   }
 }
-
-/// The prayer's name, with its Arabic name for readers of other languages. Its
-/// time is in the list below the sky.
-class _Title extends StatelessWidget {
-  const new(this.prayer, {super.key});
-  final Prayer prayer;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.5,
-      child: SizedBox(
-        width: double.infinity,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: isLowWindow(context)
-              ? AlignmentDirectional.center
-              : AlignmentDirectional.centerStart,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: 12,
-            children: [
-              Text(
-                _name(context.l10n, prayer),
-                style: context
-                    .titleFont(text.displayMedium)
-                    // Without the room above and below that Amiri asks for.
-                    ?.copyWith(color: Sky.foreground, height: 1),
-              ),
-              if (!context.readsArabic)
-                Text(
-                  _name(lookupAppLocalizations(const Locale('ar')), prayer),
-                  style: displayFont(text.headlineSmall)
-                      ?.copyWith(color: Sky.foreground, height: 1),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-String _name(AppLocalizations l10n, Prayer prayer) => switch (prayer) {
-  Prayer.fajr => l10n.fajr,
-  Prayer.sunrise => l10n.sunrise,
-  Prayer.dhuhr => l10n.dhuhr,
-  Prayer.asr => l10n.asr,
-  Prayer.maghrib => l10n.maghrib,
-  Prayer.isha => l10n.isha,
-};
 
 /// The day or night around [now], or null where it cannot be calculated.
 SkySpan? _span(

@@ -170,8 +170,7 @@ class _MoonCard extends ConsumerWidget {
                         children: [
                           Text(
                             format.hijri(hijri),
-                            style: context
-                                .titleFont(text.titleLarge)
+                            style: titleStyle(text.titleLarge)
                                 ?.copyWith(color: Sky.foreground),
                           ),
                           Text(

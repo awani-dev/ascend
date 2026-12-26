@@ -14,12 +14,11 @@ import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
-import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -97,6 +96,7 @@ void main() {
       for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
+      await goBack(tester);
       a.clock.now = a.clock.now.add(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.textContaining('2:44:59'), findsOneWidget);
@@ -281,14 +281,14 @@ void main() {
     await tester.stop();
   });
 
-  testWidgets('the moon opens from home and shows any night of the month', (
+  testWidgets('the moon opens from the calendar and shows any night', (
     tester,
   ) async {
     await tester.start(app());
     // The last quarter is on 11 March 2026.
-    await tester.ensureVisible(find.byType(MoonDate));
+    await tester.tap(find.byTooltip('Calendar'));
     await tester.settle();
-    await tester.tap(find.byType(MoonDate));
+    await tester.tap(find.textContaining('Waning gibbous'));
     await tester.settle();
     expect(find.textContaining('Tomorrow'), findsOneWidget);
     expect(find.text('Ramadan'), findsOneWidget);
@@ -687,7 +687,7 @@ void main() {
     await tester.pump();
     // During a slide both days would be on screen.
     expect(
-      find.descendant(of: find.byType(DayTimes), matching: find.text('Fajr')),
+      find.descendant(of: find.byType(DayScreen), matching: find.text('Fajr')),
       findsOneWidget,
     );
     await tester.stop();
@@ -921,16 +921,16 @@ void main() {
         }
 
         await tapIn(answer(1), 'fasting countdown');
-        // The countdown is on the card, or beside the date with athkar due.
         final card = find.descendant(
           of: find.byType(IftarCard),
           matching: find.byType(InkWell),
         );
-        await tapIn(tester.any(card) ? card : note, 'changing the answer');
+        await tapIn(card, 'changing the answer');
         await tapIn(answer(0), 'not fasting');
         expect(note, findsOneWidget);
-        await openWholeDay(tester);
-        expect(tester.takeException(), isNull, reason: 'whole day');
+        await tapIn(find.byIcon(Icons.chevron_right_outlined).first, 'day');
+        expect(find.byType(DayScreen), findsOneWidget);
+        await goBack(tester);
         await tapIn(find.byIcon(Icons.calendar_month_outlined), 'calendar');
         expect(find.byType(CalendarScreen), findsOneWidget);
 

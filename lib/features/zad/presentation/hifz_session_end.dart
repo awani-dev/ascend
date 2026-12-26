@@ -96,7 +96,7 @@ class HifzSessionEnd extends ConsumerWidget {
               child: Text(
                 l10n.doneForToday,
                 textAlign: TextAlign.center,
-                style: context.titleFont(theme.textTheme.headlineMedium),
+                style: titleStyle(theme.textTheme.headlineMedium),
               ),
             ),
             const SizedBox(height: 8),

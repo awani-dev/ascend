@@ -202,9 +202,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wholeDay => '查看全天';
 
   @override
-  String get showLess => '收起';
-
-  @override
   String get doneToday => '今日已完成';
 
   @override
@@ -1403,7 +1400,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fontSample => '最美的言语是记念真主。';
 
   @override
-  String get interfaceFontHint => '用于菜单和译文。页面标题保留自己的字体。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。';
+  String get interfaceFontHint => '用于菜单、标题和译文。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。';
 
   @override
   String get quranFontHint => '仅列出包含奥斯曼体全部符号的字体。';

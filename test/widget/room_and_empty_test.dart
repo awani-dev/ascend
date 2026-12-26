@@ -3,6 +3,8 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +13,13 @@ import '../support/fakes.dart';
 
 /// Pages with nothing to show, and pages with little or much room.
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final figtree = FontLoader('Figtree')
+      ..addFont(rootBundle.load('assets/fonts/Figtree-Variable.ttf'));
+    await figtree.load();
+  });
+
   Future<void> settle(WidgetTester tester) async {
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 120));
@@ -50,7 +59,7 @@ void main() {
   testWidgets('a page that needs a place leads to where it is chosen', (
     tester,
   ) async {
-    for (final path in ['/month', '/qibla']) {
+    for (final path in ['/day', '/month', '/qibla']) {
       await open(tester, path, settings: const AppSettings(onboarded: true));
       await tester.tap(find.text('Choose location'));
       await settle(tester);
@@ -83,10 +92,23 @@ void main() {
           ),
         )
         .height;
-    await open(tester, '/reliability');
+    // A font of the app, as the one of the tests is far wider than real ones.
+    const settings = AppSettings(
+      onboarded: true,
+      place: algiers,
+      appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
+    );
+    const size = Size(320, 640);
+    await open(tester, '/reliability', settings: settings, size: size);
     final single = height();
     await stop(tester);
-    await open(tester, '/reliability', scale: 2);
+    await open(
+      tester,
+      '/reliability',
+      settings: settings,
+      size: size,
+      scale: 2,
+    );
     expect(height(), greaterThan(single * 2));
     expect(tester.takeException(), isNull);
     await stop(tester);
@@ -97,8 +119,6 @@ void main() {
   ) async {
     await open(tester, '/', size: const Size(800, 360));
     expect(tester.getSize(find.byType(SkyStage)).height, lessThan(180));
-    // Between the place and the buttons.
-    expect(tester.getCenter(find.text('Asr').first).dy, lessThan(56));
     await stop(tester);
     // Neither large text nor another moment of the day breaks the line.
     await open(tester, '/', size: const Size(800, 360), scale: 2);

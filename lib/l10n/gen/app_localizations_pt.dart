@@ -205,9 +205,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wholeDay => 'Ver o dia inteiro';
 
   @override
-  String get showLess => 'Mostrar menos';
-
-  @override
   String get doneToday => 'Concluído hoje';
 
   @override
@@ -1464,7 +1461,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'Para menus e traduções. Os títulos mantêm sua fonte. Fontes sem letras árabes usam a do celular para o árabe.';
+      'Para menus, títulos e traduções. Fontes sem letras árabes usam a do celular para o árabe.';
 
   @override
   String get quranFontHint =>

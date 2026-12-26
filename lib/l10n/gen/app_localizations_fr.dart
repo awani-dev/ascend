@@ -208,9 +208,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wholeDay => 'Voir toute la journée';
 
   @override
-  String get showLess => 'Afficher moins';
-
-  @override
   String get doneToday => 'Terminé aujourd’hui';
 
   @override
@@ -1473,7 +1470,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'Pour les menus et les traductions. Les titres gardent leur police. L’arabe utilise celle du téléphone si la police choisie ne le contient pas.';
+      'Pour les menus, les titres et les traductions. L’arabe utilise celle du téléphone si la police choisie ne le contient pas.';
 
   @override
   String get quranFontHint =>

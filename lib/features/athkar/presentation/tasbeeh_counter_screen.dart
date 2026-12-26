@@ -94,7 +94,7 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
                         child: Text(
                           tasbeehName(context, item),
                           overflow: TextOverflow.ellipsis,
-                          style: context.titleFont(
+                          style: titleStyle(
                             Theme.of(context).textTheme.titleLarge,
                           ),
                         ),

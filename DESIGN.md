@@ -36,8 +36,8 @@ typography:
     lineHeight: 1.12
     letterSpacing: "-0.25px"
   page-title:
-    fontFamily: "Amiri"
-    fontSize: "28px"
+    fontFamily: "Roboto"
+    fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: "0px"
@@ -123,12 +123,12 @@ Recorded from the code on 25 December 2026. px means Flutter's logical pixels (d
 
 The sky of this moment, at this place, leads. It is drawn from the prayer times: its colours, the sun on its arc and the night under the horizon all say what time it is before a word is read. It is information first and beauty second.
 
-Everything below it stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: Amiri titles, the eight-pointed star that divides the Quran, and thin outlined icons.
+Everything below it stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star that divides the Quran, and thin outlined icons.
 
 **Key Characteristics:**
 - One living picture, then quiet pages
 - Depth from tone, never from shadow
-- Amiri for names and titles, the system font for everything else
+- One font for the whole app, which the user can choose
 - Outlined icons only
 - The user picks accent, font, page colour and animation speed; the design must hold with all of them
 
@@ -140,7 +140,7 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item and progress.
-- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and the one card on home for what matters now.
+- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and on home what matters now: the time left of a fast, and athkar that are due.
 
 ### Neutral
 - **Surface** (`#f4fbf8`, dark `#0e1513`): page, app bar and navigation bar.
@@ -163,16 +163,15 @@ The Quran can be read on the app's colours, on sepia (`#f7efdf` with `#2b2117`) 
 
 ## Typography
 
-**Display Font:** Amiri Bold, for page titles and prayer names
-**Body Font:** the system font (Roboto on Android), or the one the user picked
-**Reading Fonts:** Amiri by default for Arabic, or the user's choice
+**The Font:** the system font (Roboto on Android), or the one the user picked, for everything including titles and names
+**Reading Fonts:** only for the text of the Quran and the Arabic of athkar. Amiri by default, or the user's choice
 
 Sizes follow Material's type scale and grow with the system's text size.
 
 ### Hierarchy
 - **Display** (400, 57px, 1.12): the countdown on the sky. It says what it counts to, and shows minutes without seconds in the last hour (5 min), so it never looks like a time of day. It grows to 1.3 times with large text, and the sky grows with it.
-- **Page title** (Amiri 700, 28px, 1.35): the title of every page.
-- **Section heading** (Amiri 700, 22px, 1.35): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
+- **Page title** (700, 24px, 1.35): the title of every page.
+- **Section heading** (700, 19px, 1.35): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
 - **Title large** (400, 22px, 1.27): important values.
 - **Title medium** (500, 16px, 1.5): names in rows, cards and the main button.
 - **Body large** (400, 16px, 1.5): reading text and empty pages.
@@ -180,7 +179,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 - **Label medium** (500, 12px, 1.33): pills and small labels.
 
 ### Named Rules
-**The One Font Rule.** A line never mixes two fonts. Where Amiri lacks the letters (Russian, Bengali, Hindi, Chinese), titles use the app's font in bold at 88% of the size. `context.titleFont` does this.
+**The One Font Rule.** Everything that is not a text to read is in the font chosen in the settings. Titles stand out by weight, not by another font: bold at 88% of the size, through `titleStyle`. `one_font_test.dart` checks the pages.
 
 **The Still Number Rule.** Times and countdowns use `tabularFigures`, so they do not shift.
 
@@ -223,7 +222,15 @@ Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A ro
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-Under the sky: the Hijri date, at most one Now card in the primary container (athkar that are due, or else the iftar countdown, from Fajr to Maghrib), the next two times with "See the whole day", and three equal buttons (icon, name, one line). Above 1.15 times the text size the buttons are rows.
+On the sky: one button with a compass and the city, which opens the Qibla. Under it, in this order:
+
+- the Hijri date with the moon and a calendar sign, one button to the calendar
+- the time left until iftar, from Fajr to Maghrib on a day of fasting (`NowCard`)
+- the next two times and "See the whole day", which opens `/day`
+- Quran and Memorize, two large buttons side by side, or rows above 1.15 times the text size
+- one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
+
+A button never says the same as another one beside it.
 
 ### Badges
 - **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.
@@ -243,7 +250,7 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It glows black while voluntary prayer is forbidden, always together with words that say so. Clouds are decoration, not weather.
 
 ### Motion
-From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. The whole day on home opens in 900ms (`Motion.slow`), at the user's wish. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
+From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
 
 ## Do's and Don'ts
 

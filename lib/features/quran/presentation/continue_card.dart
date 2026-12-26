@@ -84,7 +84,7 @@ class ContinueCard extends ConsumerWidget {
                             isNew && at.ayah == 1
                                 ? surah.name(context)
                                 : placeName(context, format, surahs, at),
-                            style: displayFont(theme.textTheme.headlineSmall)
+                            style: titleStyle(theme.textTheme.headlineSmall)
                                 ?.copyWith(color: color),
                           ),
                           if (page != null)
@@ -113,7 +113,7 @@ class ContinueCard extends ConsumerWidget {
                             ? FittedBox(
                                 child: Text(
                                   format.digits(surah.number),
-                                  style: displayFont(
+                                  style: titleStyle(
                                     theme.textTheme.headlineMedium,
                                   )?.copyWith(color: color),
                                 ),
@@ -176,7 +176,7 @@ class ArabicSurahName extends StatelessWidget {
       fit: BoxFit.scaleDown,
       child: Text(
         name,
-        style: TextStyle(fontFamily: 'Amiri', fontSize: size, color: color),
+        style: TextStyle(fontSize: size * 0.88, color: color),
       ),
     ),
   );

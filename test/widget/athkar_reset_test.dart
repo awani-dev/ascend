@@ -1,7 +1,7 @@
 import 'package:ascend/app.dart';
 import 'package:ascend/core/badges.dart';
-import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -206,10 +206,14 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('athkar that were said leave the card on home', (tester) async {
+  testWidgets('athkar that were said make room for the counter', (
+    tester,
+  ) async {
     for (final resets in [true, false]) {
       await open(tester, athkar: AthkarSettings(dailyReset: resets));
-      expect(find.byType(NowCard), findsOneWidget);
+      expect(find.text('Dhikr counter'), findsNothing);
+      await tester.ensureVisible(find.text('Evening athkar'));
+      await settle(tester);
       await tester.tap(find.text('Evening athkar'));
       await settle(tester);
       for (var i = 0; i < 2; i++) {
@@ -225,14 +229,13 @@ void main() {
       await tester.tap(find.text('Done'));
       await settle(tester);
       expect(find.byType(ValuePill), findsNothing);
-      // This day is in Ramadan, so the time left of the fast takes its place.
       // Counts that are kept would hide the athkar for good.
-      Finder onCard(String text) => find.descendant(
-        of: find.byType(NowCard),
-        matching: find.textContaining(text),
+      Finder onTile(String text) => find.descendant(
+        of: find.byType(DhikrTile),
+        matching: find.text(text),
       );
-      expect(onCard('Evening athkar'), resets ? findsNothing : findsOneWidget);
-      expect(onCard('Iftar in'), resets ? findsOneWidget : findsNothing);
+      expect(onTile('Evening athkar'), resets ? findsNothing : findsOneWidget);
+      expect(onTile('Dhikr counter'), resets ? findsOneWidget : findsNothing);
       GoRouter.of(tester.element(find.byType(NavigationBar))).go('/athkar');
       await settle(tester);
       expect(find.text('Done today'), resets ? findsOneWidget : findsNothing);

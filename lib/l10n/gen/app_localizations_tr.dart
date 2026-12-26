@@ -202,9 +202,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wholeDay => 'Tüm günü gör';
 
   @override
-  String get showLess => 'Daha az göster';
-
-  @override
   String get doneToday => 'Bugün tamamlandı';
 
   @override
@@ -1456,7 +1453,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'Menüler ve çeviriler için. Sayfa başlıkları kendi yazı tipini korur. Arap harfi içermeyenler Arapça için telefonunkini kullanır.';
+      'Menüler, başlıklar ve çeviriler için. Arap harfi içermeyenler Arapça için telefonunkini kullanır.';
 
   @override
   String get quranFontHint =>

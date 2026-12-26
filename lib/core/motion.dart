@@ -20,8 +20,7 @@ abstract final class Motion {
   static const medium = Duration(milliseconds: 280);
   static const long = Duration(milliseconds: 450);
 
-  /// For the whole day on home, where the user found [long] too fast, and for
-  /// the star of something finished.
+  /// For the star of something finished.
   static const slow = Duration(milliseconds: 900);
   static const Curve curve = Curves.easeOutCubic;
 

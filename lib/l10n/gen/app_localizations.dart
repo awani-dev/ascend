@@ -435,12 +435,6 @@ abstract class AppLocalizations {
   /// **'See the whole day'**
   String get wholeDay;
 
-  /// No description provided for @showLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get showLess;
-
   /// No description provided for @doneToday.
   ///
   /// In en, this message translates to:
@@ -2652,7 +2646,7 @@ abstract class AppLocalizations {
   /// No description provided for @interfaceFontHint.
   ///
   /// In en, this message translates to:
-  /// **'For menus and translations. Page titles keep their own font. Fonts without Arabic letters use the phone’s font for Arabic.'**
+  /// **'For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic.'**
   String get interfaceFontHint;
 
   /// No description provided for @quranFontHint.

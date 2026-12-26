@@ -211,8 +211,10 @@ On both platforms:
 - [ ] Turn slowly on the Qibla page. The ground, the path and the Kaaba follow without trailing or stuttering, and the phone buzzes once when the Kaaba is under the mark. The view is there as the page opens, and the direction and accuracy fade in together.
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
-- [ ] On home, scroll to the times. Each has its bell, the arrows show other days, and after Isha it shows tomorrow.
-- [ ] On home, tap Dhikr counter, and the athkar beside it. The athkar appear and leave at the times chosen in their settings.
+- [ ] On home, tap **See the whole day**. Each time has its bell, the arrows show other days, and after Isha it shows tomorrow. Back leads home.
+- [ ] On home, tap the city. The compass opens, and its first row leads to choosing another city. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
+- [ ] Choose another **App font** in the settings. Every page and title changes, the text of the Quran does not.
+- [ ] On home, the last button is the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter.
 - [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. The sun glows black meanwhile.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] At night, drag the sun along its path under the horizon. The sun looks the same as by day. The names stay easy to read and step aside for it, and letting go returns to now.

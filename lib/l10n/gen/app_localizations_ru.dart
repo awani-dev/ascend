@@ -211,9 +211,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wholeDay => 'Весь день';
 
   @override
-  String get showLess => 'Свернуть';
-
-  @override
   String get doneToday => 'На сегодня всё';
 
   @override
@@ -1480,7 +1477,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get interfaceFontHint =>
-      'Для меню и переводов. Заголовки сохраняют свой шрифт. Если букв нет в шрифте, используется шрифт телефона.';
+      'Для меню, заголовков и переводов. Если букв нет в шрифте, используется шрифт телефона.';
 
   @override
   String get quranFontHint =>

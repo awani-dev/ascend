@@ -334,7 +334,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
 | untilNext | until {prayer} | حتى {prayer} |
 | wholeDay | See the whole day | عرض اليوم كاملًا |
-| showLess | Show less | عرض أقل |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | للقوائم والعناوين والترجمات. تُعرض العربية بخط الهاتف إن لم يدعمها الخط المختار. |
 | doneToday | Done today | أُنجز اليوم |
 | editAlarm | Edit alarm | تعديل المنبّه |
 | wakeForFajr | Wake up for Fajr? | أتريد الاستيقاظ للفجر؟ |
@@ -670,7 +670,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Rien n’a besoin d’être révisé pour l’instant. |
 | untilNext | until {prayer} | avant {prayer} |
 | wholeDay | See the whole day | Voir toute la journée |
-| showLess | Show less | Afficher moins |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Pour les menus, les titres et les traductions. L’arabe utilise celle du téléphone si la police choisie ne le contient pas. |
 | doneToday | Done today | Terminé aujourd’hui |
 | editAlarm | Edit alarm | Modifier l’alarme |
 | wakeForFajr | Wake up for Fajr? | Se réveiller pour Fajr ? |
@@ -1007,7 +1007,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Ahora no hay nada que repasar. |
 | untilNext | until {prayer} | hasta {prayer} |
 | wholeDay | See the whole day | Ver todo el día |
-| showLess | Show less | Mostrar menos |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menús, títulos y traducciones. Las fuentes sin letras árabes usan la del teléfono para el árabe. |
 | doneToday | Done today | Hecho por hoy |
 | editAlarm | Edit alarm | Editar alarma |
 | wakeForFajr | Wake up for Fajr? | ¿Quieres despertarte para Fajr? |
@@ -1343,7 +1343,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Nada precisa de revisão agora. |
 | untilNext | until {prayer} | até {prayer} |
 | wholeDay | See the whole day | Ver o dia inteiro |
-| showLess | Show less | Mostrar menos |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menus, títulos e traduções. Fontes sem letras árabes usam a do celular para o árabe. |
 | doneToday | Done today | Concluído hoje |
 | editAlarm | Edit alarm | Editar alarme |
 | wakeForFajr | Wake up for Fajr? | Quer acordar para Fajr? |
@@ -1678,7 +1678,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Zurzeit braucht nichts eine Wiederholung. |
 | untilNext | until {prayer} | bis {prayer} |
 | wholeDay | See the whole day | Ganzen Tag ansehen |
-| showLess | Show less | Weniger anzeigen |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Für Menüs, Titel und Übersetzungen. Schriften ohne arabische Buchstaben nutzen dafür die des Handys. |
 | doneToday | Done today | Heute erledigt |
 | editAlarm | Edit alarm | Wecker bearbeiten |
 | wakeForFajr | Wake up for Fajr? | Zu Fajr aufwachen? |
@@ -2015,7 +2015,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Şu anda tekrar isteyen bir şey yok. |
 | untilNext | until {prayer} | {prayer} vaktine kadar |
 | wholeDay | See the whole day | Tüm günü gör |
-| showLess | Show less | Daha az göster |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Menüler, başlıklar ve çeviriler için. Arap harfi içermeyenler Arapça için telefonunkini kullanır. |
 | doneToday | Done today | Bugün tamamlandı |
 | editAlarm | Edit alarm | Alarmı düzenle |
 | wakeForFajr | Wake up for Fajr? | Sabah namazına uyanmak ister misiniz? |
@@ -2352,7 +2352,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Saat ini tidak ada yang perlu diulang. |
 | untilNext | until {prayer} | menuju {prayer} |
 | wholeDay | See the whole day | Lihat sehari penuh |
-| showLess | Show less | Tampilkan lebih sedikit |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Untuk menu, judul, dan terjemahan. Font tanpa huruf Arab memakai font ponsel untuk teks Arab. |
 | doneToday | Done today | Selesai hari ini |
 | editAlarm | Edit alarm | Ubah alarm |
 | wakeForFajr | Wake up for Fajr? | Ingin bangun untuk Subuh? |
@@ -2687,7 +2687,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | Сейчас повторять нечего. |
 | untilNext | until {prayer} | до: {prayer} |
 | wholeDay | See the whole day | Весь день |
-| showLess | Show less | Свернуть |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Для меню, заголовков и переводов. Если букв нет в шрифте, используется шрифт телефона. |
 | doneToday | Done today | На сегодня всё |
 | editAlarm | Edit alarm | Изменить будильник |
 | wakeForFajr | Wake up for Fajr? | Разбудить вас на фаджр? |
@@ -3022,7 +3022,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | 目前没有需要复习的内容。 |
 | untilNext | until {prayer} | 距{prayer} |
 | wholeDay | See the whole day | 查看全天 |
-| showLess | Show less | 收起 |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | 用于菜单、标题和译文。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。 |
 | doneToday | Done today | 今日已完成 |
 | editAlarm | Edit alarm | 编辑闹钟 |
 | wakeForFajr | Wake up for Fajr? | 需要叫您起来做晨礼吗？ |
@@ -3358,7 +3358,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | अभी किसी चीज़ को दोहराने की ज़रूरत नहीं। |
 | untilNext | until {prayer} | {prayer} तक |
 | wholeDay | See the whole day | पूरा दिन देखें |
-| showLess | Show less | कम दिखाएँ |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | मेन्यू, शीर्षक और अनुवाद के लिए। जिन फ़ॉन्ट में ये अक्षर नहीं हैं, वे फ़ोन का फ़ॉन्ट इस्तेमाल करते हैं। |
 | doneToday | Done today | आज का पूरा हुआ |
 | editAlarm | Edit alarm | अलार्म बदलें |
 | wakeForFajr | Wake up for Fajr? | फ़ज्र के लिए जागना चाहते हैं? |
@@ -3694,7 +3694,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | এখন কিছু পুনরাবৃত্তির দরকার নেই। |
 | untilNext | until {prayer} | {prayer} পর্যন্ত |
 | wholeDay | See the whole day | পুরো দিন দেখুন |
-| showLess | Show less | কম দেখান |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | মেনু, শিরোনাম ও অনুবাদের জন্য। যে ফন্টে অক্ষর নেই, সেখানে ফোনের ফন্ট ব্যবহৃত হয়। |
 | doneToday | Done today | আজকের পড়া শেষ |
 | editAlarm | Edit alarm | অ্যালার্ম সম্পাদনা |
 | wakeForFajr | Wake up for Fajr? | ফজরের জন্য উঠতে চান? |
@@ -4030,7 +4030,7 @@ run `flutter gen-l10n`.
 | challengeNothingToReview | Nothing needs review now. | ابھی کسی چیز کی دہرائی درکار نہیں۔ |
 | untilNext | until {prayer} | {prayer} تک |
 | wholeDay | See the whole day | پورا دن دیکھیں |
-| showLess | Show less | کم دکھائیں |
+| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | مینو، عنوانات اور ترجمے کے لیے۔ جن فونٹس میں یہ حروف نہیں، وہ فون کا فونٹ استعمال کرتے ہیں۔ |
 | doneToday | Done today | آج کا مکمل ہوا |
 | editAlarm | Edit alarm | الارم میں ترمیم |
 | wakeForFajr | Wake up for Fajr? | کیا آپ فجر کے لیے جاگنا چاہتے ہیں؟ |

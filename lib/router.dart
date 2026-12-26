@@ -15,6 +15,7 @@ import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
@@ -96,6 +97,7 @@ GoRouter createRouter({
       GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),
       GoRoute(path: '/fasting', builder: (_, _) => const FastingPlanScreen()),
       GoRoute(path: '/moon', builder: (_, _) => const MoonScreen()),
+      GoRoute(path: '/day', builder: (_, _) => const DayScreen()),
       GoRoute(path: '/month', builder: (_, _) => const MonthScreen()),
       GoRoute(path: '/location', builder: (_, _) => const LocationScreen()),
       GoRoute(

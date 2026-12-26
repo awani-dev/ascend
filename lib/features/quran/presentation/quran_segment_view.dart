@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -318,11 +319,7 @@ class _SurahHeading extends ConsumerWidget {
                   Text(
                     surah.nameArabic,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Amiri',
-                      fontSize: 30,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: titleStyle(theme.textTheme.headlineMedium),
                   ),
                   Text(
                     surah.about(context, format),

@@ -578,8 +578,17 @@ void main() {
       await gesture.moveBy(Offset(toEnd * box.width / 2, 0));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('1:58:00'), findsNothing);
-      // Sunset itself: the clock shows Maghrib's time.
+      // Sunset itself: the clock shows Maghrib's time, and below it its name.
       expect(find.text('18:50'), findsWidgets);
+      expect(
+        find.descendant(
+          of: find.byType(SkyStage),
+          matching: find.text(
+            language == AppLanguage.arabic ? 'المغرب' : 'Maghrib',
+          ),
+        ),
+        findsOneWidget,
+      );
       await gesture.up();
       await settle();
       expect(find.text('1:58:00'), findsOneWidget);

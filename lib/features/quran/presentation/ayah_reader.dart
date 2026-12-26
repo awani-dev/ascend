@@ -284,7 +284,7 @@ class _CelebrationState extends ConsumerState<_Celebration> {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: context.titleFont(theme.textTheme.headlineMedium),
+                    style: titleStyle(theme.textTheme.headlineMedium),
                   ),
                   const SizedBox(height: 6),
                   Text(

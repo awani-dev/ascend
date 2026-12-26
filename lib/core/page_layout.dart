@@ -109,7 +109,7 @@ class SectionHeading extends StatelessWidget {
       header: true,
       child: Text(
         text,
-        style: context.titleFont(Theme.of(context).textTheme.titleLarge),
+        style: titleStyle(Theme.of(context).textTheme.titleLarge),
       ),
     ),
   );

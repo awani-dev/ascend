@@ -281,7 +281,7 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
                     Text(
                       placeName(context, format, surahs, at),
                       textAlign: TextAlign.center,
-                      style: displayFont(theme.textTheme.titleLarge)
+                      style: titleStyle(theme.textTheme.titleLarge)
                           ?.copyWith(height: 1.2),
                     ),
                     Text(
