@@ -125,13 +125,6 @@ class Sky {
     stops: const [0, 0.55, 1],
   );
 
-  /// The same sky laid on its side, for wide and low shapes.
-  LinearGradient get sideways => LinearGradient(
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
-    colors: [top, middle, horizon],
-  );
-
   @override
   bool operator ==(Object other) =>
       other is Sky &&

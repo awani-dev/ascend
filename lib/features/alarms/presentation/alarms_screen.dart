@@ -10,6 +10,7 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_order_sheet.dart';
+import 'package:ascend/features/alarms/presentation/alarm_sky.dart';
 import 'package:ascend/features/alarms/presentation/alarm_suggestions.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
@@ -224,32 +225,52 @@ class _AlarmTile extends ConsumerWidget {
           // the whole tile rounds its ends.
           shape: const RoundedRectangleBorder(),
           clipBehavior: Clip.antiAlias,
-          child: Ink(
-            decoration: BoxDecoration(gradient: sky?.sideways),
-            child: InkWell(
-              onTap: () => unawaited(showAlarmEditor(context, alarm)),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 12, 14),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _AlarmTexts(alarm, at: at, color: color),
+          child: Stack(
+            children: [
+              if (next != null && schedule != null)
+                Positioned.fill(
+                  child: AlarmSky(schedule: schedule, at: next),
+                ),
+              // Ripples show over the sky.
+              Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  onTap: () => unawaited(showAlarmEditor(context, alarm)),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      20,
+                      14,
+                      12,
+                      14,
                     ),
-                    Semantics(
-                      label: format.alarmRule(alarm),
-                      child: Switch(
-                        value: alarm.enabled,
-                        activeThumbColor: sky?.top,
-                        activeTrackColor: sky == null ? null : Sky.foreground,
-                        onChanged: (value) => unawaited(
-                          controller.save(alarm.copyWith(enabled: value)),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _AlarmTexts(alarm, at: at, color: color),
                         ),
-                      ),
+                        Semantics(
+                          label: format.alarmRule(alarm),
+                          child: Switch(
+                            value: alarm.enabled,
+                            activeThumbColor: sky?.top,
+                            activeTrackColor: sky == null
+                                ? null
+                                : Sky.foreground,
+                            // Keeps its edge in front of a bright cloud.
+                            trackOutlineColor: sky == null
+                                ? null
+                                : WidgetStatePropertyAll(sky.top),
+                            onChanged: (value) => unawaited(
+                              controller.save(alarm.copyWith(enabled: value)),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),

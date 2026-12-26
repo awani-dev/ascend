@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/alarms/presentation/alarm_sky.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -194,6 +195,53 @@ void main() {
           reason: '$reason, digits',
         );
         image.dispose();
+      }
+      shader.dispose();
+    });
+  });
+
+  testWidgets('the words on an alarm are readable at every hour', (
+    tester,
+  ) async {
+    const detail = 0.4;
+    SkyAirRenderer.detail = detail;
+    final schedule = scheduleIn(algiers);
+    final recorder = _Recorder();
+    await tester.runAsync(() async {
+      final program = await ui.FragmentProgram.fromAsset('shaders/sky.frag');
+      final shader = program.fragmentShader();
+      // A short card, one with a name, and one with large text.
+      for (final size in const [
+        Size(344, 116),
+        Size(344, 164),
+        Size(344, 330),
+        Size(720, 144),
+      ]) {
+        for (var hour = 0; hour < 48; hour++) {
+          final day = schedule.day(CivilDate(2026, 3, 1 + hour)).valueOrNull!;
+          final at = day[Prayer.dhuhr].add(Duration(minutes: hour * 30 - 720));
+          for (final rightToLeft in [false, true]) {
+            AlarmSkyPainter(
+              air: recorder,
+              sky: Sky.at(schedule, at),
+              span: _spanOf(day),
+              at: at,
+              rightToLeft: rightToLeft,
+            ).paint(Canvas(ui.PictureRecorder()), size);
+            final image = SkyAirRenderer.render(shader, recorder.last);
+            final pixels = (await image.toByteData())!;
+            // Up to the switch.
+            final words = rightToLeft
+                ? Rect.fromLTRB(76, 14, size.width - 20, size.height - 14)
+                : Rect.fromLTRB(20, 14, size.width - 76, size.height - 14);
+            expect(
+              1.05 / (_brightest(pixels, image.width, detail, words) + 0.05),
+              greaterThanOrEqualTo(4.5),
+              reason: '$size, half hour $hour, right to left: $rightToLeft',
+            );
+            image.dispose();
+          }
+        }
       }
       shader.dispose();
     });

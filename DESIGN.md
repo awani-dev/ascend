@@ -260,6 +260,8 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 ### The sky (signature)
 A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. One line across the whole width is the day, from the middle of one night to the middle of the next: over the horizon while the sun is up, and under it by night. The five prayers stand on it by name. The land, the line and the countdown above them keep their places day and night. Only the light changes and the sun moves, and it can be dragged to look at another time. A name steps aside for the sun, and is left out for a while where there is no room (`placeSkyNames`). The sun looks the same all day and night; words alone say when voluntary prayer is forbidden. Clouds are decoration, not weather.
 
+Each alarm that is on has the sky it will ring under (`AlarmSky`): the same air, stars and hills, standing still and without the line. The light is always at the end of the card, around the switch, and higher the nearer to noon. The words have the rest, where the sky stays dark enough for them. An alarm that is off is a plain card.
+
 ### Motion
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
 

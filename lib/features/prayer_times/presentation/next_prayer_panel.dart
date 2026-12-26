@@ -1,8 +1,6 @@
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/time.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
@@ -100,7 +98,7 @@ class NextPrayerPanel extends ConsumerWidget {
 
     return SkyStage(
       key: skyKey,
-      span: _span(schedule, ref.watch(todayProvider), now, format.prayer),
+      span: skySpan(schedule, now, format.prayer),
       now: now,
       preview: preview,
       onPreview: (at) => ref.read(skyPreviewProvider.notifier).moment = at,
@@ -116,35 +114,4 @@ class NextPrayerPanel extends ConsumerWidget {
       figure: figure,
     );
   }
-}
-
-/// The day around [now], or null where it cannot be calculated.
-SkySpan? _span(
-  PrayerSchedule schedule,
-  CivilDate today,
-  DateTime now,
-  String Function(Prayer) name,
-) {
-  const half = Duration(hours: 12);
-  // It begins in the middle of the night, which may be before or after 0:00.
-  for (final date in [today, today.addDays(-1), today.addDays(1)]) {
-    final day = schedule.day(date).valueOrNull;
-    if (day == null) continue;
-    final sunrise = day[Prayer.sunrise];
-    final sunset = day[Prayer.maghrib];
-    final noon = sunrise.add(sunset.difference(sunrise) ~/ 2);
-    final (start, end) = (noon.subtract(half), noon.add(half));
-    if (now.isBefore(start) || now.isAfter(end)) continue;
-    return (
-      start: start,
-      end: end,
-      sunrise: sunrise,
-      sunset: sunset,
-      marks: [
-        for (final prayer in Prayer.values)
-          if (prayer != Prayer.sunrise) (at: day[prayer], name: name(prayer)),
-      ],
-    );
-  }
-  return null;
 }

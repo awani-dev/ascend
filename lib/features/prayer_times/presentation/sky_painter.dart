@@ -60,25 +60,14 @@ class SkyPainter extends CustomPainter {
 
     // By night the sky still glows where the sun went down, and later where it
     // will come up.
-    var (sun, sunPower, warmth) = (body, 0.0, 0.0);
-    if (span != null && span.isDayAt(at)) {
-      final height = math.sin(
-        math.pi * (now - path.sunrise) / (path.sunset - path.sunrise),
-      );
-      sunPower = 0.8 + 0.2 * height;
-      warmth = 1 - _smooth(0.02, 0.55, height);
-    } else if (span != null) {
-      // Counted within this one day, whose night is at both of its ends.
-      final isEvening = !at.isBefore(span.sunset);
-      final below = isEvening
-          ? at.difference(span.sunset).inSeconds / 60
-          : span.sunrise.difference(at).inSeconds / 60;
-      sun = path
-          .at(isEvening ? path.sunset : path.sunrise)
-          .translate(0, 4 + below * 0.7);
-      sunPower = 0.8 * math.exp(-below / 24);
-      warmth = 1;
-    }
+    final sunLight = span?.lightAt(at);
+    final sunPower = sunLight?.power ?? 0;
+    final warmth = sunLight?.warmth ?? 0;
+    final sun = span == null || span.isDayAt(at)
+        ? body
+        : path
+              .at(at.isBefore(span.sunset) ? path.sunrise : path.sunset)
+              .translate(0, 4 + sunLight!.below * 0.7);
     final light = SkyAirRenderer.light(warmth);
     final figureTop = size.height - wayHeight - figureHeight;
     // The heavens turn around a point below the land.
