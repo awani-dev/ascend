@@ -2201,13 +2201,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get qiblaAhead => 'কিবলা মোটামুটি আপনার সামনে।';
 
   @override
-  String get dayColor => 'দিনের রং';
-
-  @override
-  String get dayColorHint =>
-      'প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত।';
-
-  @override
   String searchLimited(String count) {
     return 'শুধু প্রথম $countটি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন।';
   }
@@ -3134,4 +3127,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month মাসের শেষ 10 দিন';
   }
+
+  @override
+  String get arrangeHome => 'হোম সাজান';
+
+  @override
+  String get arrangeHomeHint => 'হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান।';
+
+  @override
+  String hideCard(String name) {
+    return '$name লুকান';
+  }
+
+  @override
+  String get halfWidth => 'অর্ধেক প্রস্থ';
+
+  @override
+  String get fullWidth => 'পূর্ণ প্রস্থ';
+
+  @override
+  String get hiddenCards => 'লুকানো কার্ড';
 }

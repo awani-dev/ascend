@@ -650,8 +650,6 @@
   "colorPink": "وردي",
   "compassOffBy": "اتجاه تقريبي، وقد ينحرف بمقدار {degrees}°.",
   "qiblaAhead": "القبلة أمامك تقريبًا.",
-  "dayColor": "ألوان اليوم",
-  "dayColorHint": "يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل.",
   "searchLimited": "تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث.",
   "fastDaysUndone": "أُزيلت تغييرات الأيام المفردة",
   "settingsReset": "عادت الإعدادات إلى الأصل",
@@ -885,5 +883,11 @@
   "firstTenDays": "العشر الأوائل",
   "lastTenDays": "العشر الأواخر",
   "firstTenDaysOf": "{month}: العشر الأوائل",
-  "lastTenDaysOf": "{month}: العشر الأواخر"
+  "lastTenDaysOf": "{month}: العشر الأواخر",
+  "arrangeHome": "ترتيب الشاشة الرئيسية",
+  "arrangeHomeHint": "اضغط مطولًا على بطاقة في الشاشة الرئيسية لنقلها إلى مكان آخر.",
+  "hideCard": "إخفاء {name}",
+  "halfWidth": "نصف العرض",
+  "fullWidth": "العرض الكامل",
+  "hiddenCards": "البطاقات المخفية"
 }

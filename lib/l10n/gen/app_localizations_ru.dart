@@ -2241,13 +2241,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get qiblaAhead => 'Кибла примерно перед вами.';
 
   @override
-  String get dayColor => 'Цвета дня';
-
-  @override
-  String get dayColorHint =>
-      'Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи.';
-
-  @override
   String searchLimited(String count) {
     return 'Показаны только первые аяты ($count). Добавьте слово, чтобы уточнить поиск.';
   }
@@ -3224,4 +3217,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return 'Последние 10 дней месяца $month';
   }
+
+  @override
+  String get arrangeHome => 'Настроить главную';
+
+  @override
+  String get arrangeHomeHint =>
+      'Удерживайте карточку на главной, чтобы переместить её.';
+
+  @override
+  String hideCard(String name) {
+    return 'Скрыть: $name';
+  }
+
+  @override
+  String get halfWidth => 'Половина ширины';
+
+  @override
+  String get fullWidth => 'Вся ширина';
+
+  @override
+  String get hiddenCards => 'Скрытые карточки';
 }

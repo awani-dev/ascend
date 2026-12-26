@@ -2210,13 +2210,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get qiblaAhead => 'Kiblat kira-kira di depan Anda.';
 
   @override
-  String get dayColor => 'Warna sepanjang hari';
-
-  @override
-  String get dayColorHint =>
-      'Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam.';
-
-  @override
   String searchLimited(String count) {
     return 'Hanya $count ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.';
   }
@@ -3154,4 +3147,25 @@ class AppLocalizationsId extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '10 hari terakhir $month';
   }
+
+  @override
+  String get arrangeHome => 'Atur beranda';
+
+  @override
+  String get arrangeHomeHint =>
+      'Tekan lama sebuah kartu di beranda untuk memindahkannya.';
+
+  @override
+  String hideCard(String name) {
+    return 'Sembunyikan $name';
+  }
+
+  @override
+  String get halfWidth => 'Setengah lebar';
+
+  @override
+  String get fullWidth => 'Lebar penuh';
+
+  @override
+  String get hiddenCards => 'Kartu tersembunyi';
 }

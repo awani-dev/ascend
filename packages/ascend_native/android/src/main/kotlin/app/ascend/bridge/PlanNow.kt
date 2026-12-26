@@ -26,18 +26,3 @@ internal fun momentIcon(prayerId: String) = when (prayerId) {
     "maghrib" -> R.drawable.ascend_time_maghrib
     else -> R.drawable.ascend_time_isha
 }
-
-/** With the colours of this time of day, if the day sets them. */
-internal fun NativePlan.inColorsOfNow(): NativePlan {
-    val next = PlanNow(this).next?.prayerId
-    val now = style.dayColors.firstOrNull { it.untilPrayerId == next } ?: return this
-    return copy(
-        style = style.copy(
-            color = now.color,
-            accentLight = now.accentLight,
-            accentDark = now.accentDark,
-            widgetInLight = now.widgetInLight,
-            widgetInDark = now.widgetInDark,
-        ),
-    )
-}

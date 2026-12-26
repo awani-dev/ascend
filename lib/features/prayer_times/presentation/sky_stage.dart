@@ -73,10 +73,6 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
   ValueListenable<TickerModeData>? _tickerMode;
   (DateTime, Sky)? _lastSky;
 
-  /// How black the sun is now, and when it was that in [_seconds].
-  double? _black;
-  double _blackAt = 0;
-
   @override
   void initState() {
     super.initState();
@@ -192,20 +188,8 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       seconds: _seconds.value,
       span: widget.span,
       at: at,
-      black: _blacken(SkyPainter.blackness(widget.span, at)),
       scrolled: _scrolled,
     );
-  }
-
-  /// Follows [target] in about a second, so that the colour never jumps, not
-  /// even under a quick finger.
-  double _blacken(double target) {
-    final passed = _seconds.value - _blackAt;
-    _blackAt = _seconds.value;
-    final before = _black;
-    return _black = before == null || _windTimer == null
-        ? target
-        : before + (target - before) * (1 - math.exp(-3.5 * passed / _speed));
   }
 
   void _drag(double x, SkyPath path, SkySpan span) {

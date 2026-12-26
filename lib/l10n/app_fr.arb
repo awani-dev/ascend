@@ -650,8 +650,6 @@
   "colorPink": "Rose",
   "compassOffBy": "Direction approximative : l’écart peut atteindre {degrees}°.",
   "qiblaAhead": "La Qibla est à peu près devant vous.",
-  "dayColor": "Couleurs du jour",
-  "dayColorHint": "La couleur d’accent change à chaque prière et au lever du soleil, de l’aube à la nuit.",
   "searchLimited": "Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser.",
   "fastDaysUndone": "Les changements de jours isolés ont été retirés",
   "settingsReset": "Réglages réinitialisés",
@@ -885,5 +883,11 @@
   "firstTenDays": "10 premiers jours",
   "lastTenDays": "10 derniers jours",
   "firstTenDaysOf": "10 premiers jours de {month}",
-  "lastTenDaysOf": "10 derniers jours de {month}"
+  "lastTenDaysOf": "10 derniers jours de {month}",
+  "arrangeHome": "Organiser l’accueil",
+  "arrangeHomeHint": "Maintenez une carte de l’accueil appuyée pour la déplacer.",
+  "hideCard": "Masquer {name}",
+  "halfWidth": "Demi-largeur",
+  "fullWidth": "Pleine largeur",
+  "hiddenCards": "Cartes masquées"
 }

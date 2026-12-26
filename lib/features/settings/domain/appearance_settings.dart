@@ -8,7 +8,6 @@ final class AppearanceSettings {
     this.pureBlack = true,
     this.dynamicColor = true,
     this.seedColor = defaultSeed,
-    this.followsDay = false,
     this.athkarFontSize = defaultAthkarFont,
     this.arabicFont = ArabicFont.amiri,
     this.interfaceFont = InterfaceFont.system,
@@ -21,7 +20,6 @@ final class AppearanceSettings {
     pureBlack: json['pureBlack']! as bool,
     dynamicColor: json['dynamicColor']! as bool,
     seedColor: json['seedColor']! as int,
-    followsDay: json['followsDay']! as bool,
     athkarFontSize: (json['athkarFontSize']! as num).toDouble().clamp(
       minAthkarFont,
       maxAthkarFont,
@@ -59,8 +57,6 @@ final class AppearanceSettings {
   /// ARGB value; the domain does not know about UI colour types.
   final int seedColor;
 
-  /// Whether the time of day sets the accent instead of [seedColor].
-  final bool followsDay;
   final double athkarFontSize;
   final ArabicFont arabicFont;
   final InterfaceFont interfaceFont;
@@ -76,7 +72,6 @@ final class AppearanceSettings {
     bool? pureBlack,
     bool? dynamicColor,
     int? seedColor,
-    bool? followsDay,
     double? athkarFontSize,
     ArabicFont? arabicFont,
     InterfaceFont? interfaceFont,
@@ -87,7 +82,6 @@ final class AppearanceSettings {
     pureBlack: pureBlack ?? this.pureBlack,
     dynamicColor: dynamicColor ?? this.dynamicColor,
     seedColor: seedColor ?? this.seedColor,
-    followsDay: followsDay ?? this.followsDay,
     athkarFontSize: athkarFontSize ?? this.athkarFontSize,
     arabicFont: arabicFont ?? this.arabicFont,
     interfaceFont: interfaceFont ?? this.interfaceFont,
@@ -100,7 +94,6 @@ final class AppearanceSettings {
     'pureBlack': pureBlack,
     'dynamicColor': dynamicColor,
     'seedColor': seedColor,
-    'followsDay': followsDay,
     'athkarFontSize': athkarFontSize,
     'arabicFont': arabicFont.name,
     'interfaceFont': interfaceFont.name,

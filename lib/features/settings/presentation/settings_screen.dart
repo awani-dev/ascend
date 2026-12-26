@@ -70,7 +70,6 @@ List<_Entry> _entries(
       l.theme,
       l.pureBlack,
       l.dynamicColor,
-      l.dayColor,
       l.accentColor,
       l.interfaceFont,
       l.arabicFont,
@@ -222,7 +221,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     String onOff({required bool isOn}) => isOn ? l10n.on : l10n.off;
     return {
       '/location': ?settings.place?.nameFor(settings.display.language.code),
-      SettingsSection.calculation.path: settings.calculation.method.label,
+      SettingsSection.calculation.path: settings.calculation.method.nameFor(
+        settings.display.language.code,
+      ),
       SettingsSection.display.path: settings.display.language.nativeName,
       SettingsSection.appearance.path: switch (settings.appearance.themeMode) {
         AppThemeMode.system => l10n.themeSystem,

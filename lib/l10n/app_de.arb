@@ -643,8 +643,6 @@
   "colorPink": "Rosa",
   "compassOffBy": "Nur ungefähr: Die Richtung kann um {degrees}° abweichen.",
   "qiblaAhead": "Die Qibla liegt ungefähr vor dir.",
-  "dayColor": "Farben des Tages",
-  "dayColorHint": "Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht.",
   "searchLimited": "Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer.",
   "fastDaysUndone": "Änderungen einzelner Tage wurden entfernt",
   "settingsReset": "Einstellungen sind wieder auf Standard",
@@ -878,5 +876,11 @@
   "firstTenDays": "Erste 10 Tage",
   "lastTenDays": "Letzte 10 Tage",
   "firstTenDaysOf": "Erste 10 Tage im {month}",
-  "lastTenDaysOf": "Letzte 10 Tage im {month}"
+  "lastTenDaysOf": "Letzte 10 Tage im {month}",
+  "arrangeHome": "Startseite anordnen",
+  "arrangeHomeHint": "Halte eine Karte auf der Startseite gedrückt, um sie zu verschieben.",
+  "hideCard": "{name} ausblenden",
+  "halfWidth": "Halbe Breite",
+  "fullWidth": "Ganze Breite",
+  "hiddenCards": "Ausgeblendete Karten"
 }

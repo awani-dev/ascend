@@ -2209,13 +2209,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get qiblaAhead => 'Kıble aşağı yukarı önünüzde.';
 
   @override
-  String get dayColor => 'Günün renkleri';
-
-  @override
-  String get dayColorHint =>
-      'Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar.';
-
-  @override
   String searchLimited(String count) {
     return 'Yalnızca ilk $count ayet gösteriliyor. Daraltmak için bir kelime ekle.';
   }
@@ -3148,4 +3141,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month ayının son 10 günü';
   }
+
+  @override
+  String get arrangeHome => 'Ana sayfayı düzenle';
+
+  @override
+  String get arrangeHomeHint =>
+      'Ana sayfadaki bir kartı taşımak için basılı tutun.';
+
+  @override
+  String hideCard(String name) {
+    return 'Gizle: $name';
+  }
+
+  @override
+  String get halfWidth => 'Yarım genişlik';
+
+  @override
+  String get fullWidth => 'Tam genişlik';
+
+  @override
+  String get hiddenCards => 'Gizli kartlar';
 }

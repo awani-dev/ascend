@@ -8,6 +8,7 @@ import 'package:ascend/core/result.dart';
 import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/unread.dart';
+import 'package:ascend/features/location/domain/arabic_zone_names.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/platform/device_platform.dart';
@@ -21,8 +22,10 @@ final citySearchProvider = FutureProvider.autoDispose
     );
 
 /// `Algiers time` for `Africa/Algiers`.
-String zoneLabel(AppLocalizations l10n, String zoneId) =>
-    l10n.zoneOf(zoneId.split('/').last.replaceAll('_', ' '));
+String zoneLabel(AppLocalizations l10n, String zoneId) {
+  final arabic = l10n.localeName == 'ar' ? arabicZoneNames[zoneId] : null;
+  return l10n.zoneOf(arabic ?? zoneId.split('/').last.replaceAll('_', ' '));
+}
 
 class LocationScreen extends ConsumerWidget {
   const new({super.key});
@@ -32,6 +35,8 @@ class LocationScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
     final place = settings.place;
+    String degrees(double value) =>
+        ref.formatter(context).digits(value.toStringAsFixed(3));
     return ScrollPage(
       title: l10n.location,
       slivers: [
@@ -54,8 +59,8 @@ class LocationScreen extends ConsumerWidget {
                   subtitle: Text(
                     '${zoneLabel(l10n, place.zoneId)}\n'
                     // Latitude first, whichever way the language runs.
-                    '\u2066${place.point.latitude.toStringAsFixed(3)}, '
-                    '${place.point.longitude.toStringAsFixed(3)}\u2069',
+                    '\u2066${degrees(place.point.latitude)}, '
+                    '${degrees(place.point.longitude)}\u2069',
                   ),
                 ),
               ),

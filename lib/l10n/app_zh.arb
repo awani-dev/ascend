@@ -643,8 +643,6 @@
   "colorPink": "粉色",
   "compassOffBy": "方向仅供参考，可能偏差 {degrees}°。",
   "qiblaAhead": "克尔白大致在您前方。",
-  "dayColor": "一日色彩",
-  "dayColorHint": "强调色随每次礼拜时间和日出而变化，从黎明到夜晚。",
   "searchLimited": "仅显示前 {count} 节经文。再加一个词可缩小范围。",
   "fastDaysUndone": "单日更改已移除",
   "settingsReset": "设置已恢复默认",
@@ -878,5 +876,11 @@
   "firstTenDays": "前10天",
   "lastTenDays": "最后10天",
   "firstTenDaysOf": "{month}前10天",
-  "lastTenDaysOf": "{month}最后10天"
+  "lastTenDaysOf": "{month}最后10天",
+  "arrangeHome": "调整首页",
+  "arrangeHomeHint": "按住首页上的卡片即可移动。",
+  "hideCard": "隐藏{name}",
+  "halfWidth": "半宽",
+  "fullWidth": "全宽",
+  "hiddenCards": "已隐藏的卡片"
 }

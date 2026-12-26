@@ -45,13 +45,15 @@ class NextPrayerPanel extends ConsumerWidget {
                   .valueOrNull
                   ?.current ??
               next;
-    // Says why the sun is black when it is dragged to a forbidden time.
-    final forbidden = preview == null
+    // Says so when the sun is dragged to a forbidden time. The hours after Fajr
+    // and Asr keep the name of the prayer.
+    final window = preview == null
         ? null
         : schedule
               .day(schedule.dateAt(preview))
               .valueOrNull
               ?.forbiddenAt(preview);
+    final forbidden = window?.time.after == null ? window : null;
     final figure = Center(
       child: Flex(
         // A low window is wide: side by side, the number keeps its size.
@@ -141,9 +143,6 @@ SkySpan? _span(
       end: sunset,
       isDay: true,
       marks: [mark(day, Prayer.dhuhr), mark(day, Prayer.asr)],
-      forbidden: [
-        for (final time in day.forbidden) (start: time.start, end: time.end),
-      ],
     );
   }
   final beforeDawn = now.isBefore(sunrise);
@@ -162,7 +161,5 @@ SkySpan? _span(
       mark(morning, Prayer.fajr),
       mark(morning, Prayer.sunrise),
     ],
-    // They all fall into the day.
-    forbidden: const [],
   );
 }

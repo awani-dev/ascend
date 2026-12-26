@@ -97,6 +97,16 @@ final class Place {
   /// if it was not measured, or saved before this was kept.
   final double? accuracyMeters;
 
+  Place withArabicName(String? arabicName) => Place(
+    point: point,
+    zoneId: zoneId,
+    name: name,
+    arabicName: arabicName,
+    countryCode: countryCode,
+    source: source,
+    accuracyMeters: accuracyMeters,
+  );
+
   String nameFor(String languageCode) =>
       languageCode == 'ar' ? arabicName ?? name : name;
 

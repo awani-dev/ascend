@@ -643,8 +643,6 @@
   "colorPink": "गुलाबी",
   "compassOffBy": "दिशा केवल अनुमानित है: {degrees}° तक ग़लत हो सकती है।",
   "qiblaAhead": "क़िबला लगभग आपके सामने है।",
-  "dayColor": "दिन के रंग",
-  "dayColorHint": "मुख्य रंग हर नमाज़ के समय और सूर्योदय पर बदलता है, भोर से रात तक।",
   "searchLimited": "सिर्फ़ पहली {count} आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें।",
   "fastDaysUndone": "अलग-अलग दिनों के बदलाव हटा दिए गए",
   "settingsReset": "सेटिंग शुरुआती हाल पर लौट गई",
@@ -878,5 +876,11 @@
   "firstTenDays": "पहले 10 दिन",
   "lastTenDays": "आख़िरी 10 दिन",
   "firstTenDaysOf": "{month} के पहले 10 दिन",
-  "lastTenDaysOf": "{month} के आख़िरी 10 दिन"
+  "lastTenDaysOf": "{month} के आख़िरी 10 दिन",
+  "arrangeHome": "होम व्यवस्थित करें",
+  "arrangeHomeHint": "होम के किसी कार्ड को दबाए रखकर उसे दूसरी जगह ले जाएँ।",
+  "hideCard": "{name} छिपाएँ",
+  "halfWidth": "आधी चौड़ाई",
+  "fullWidth": "पूरी चौड़ाई",
+  "hiddenCards": "छिपे हुए कार्ड"
 }

@@ -894,7 +894,7 @@ void main() {
 
         await tapIn(answer(1), 'fasting countdown');
         final card = find.descendant(
-          of: find.byType(IftarCard),
+          of: find.byType(IftarRow),
           matching: find.byType(InkWell),
         );
         await tapIn(card, 'changing the answer');

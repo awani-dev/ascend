@@ -3975,18 +3975,6 @@ abstract class AppLocalizations {
   /// **'The Qibla is roughly ahead.'**
   String get qiblaAhead;
 
-  /// No description provided for @dayColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Colors of the day'**
-  String get dayColor;
-
-  /// No description provided for @dayColorHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The accent color changes with each prayer and at sunrise, from dawn to night.'**
-  String get dayColorHint;
-
   /// No description provided for @searchLimited.
   ///
   /// In en, this message translates to:
@@ -5390,6 +5378,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 10 days of {month}'**
   String lastTenDaysOf(String month);
+
+  /// No description provided for @arrangeHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange home'**
+  String get arrangeHome;
+
+  /// No description provided for @arrangeHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a card on home to move it to another place.'**
+  String get arrangeHomeHint;
+
+  /// No description provided for @hideCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name}'**
+  String hideCard(String name);
+
+  /// No description provided for @halfWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Half width'**
+  String get halfWidth;
+
+  /// No description provided for @fullWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Full width'**
+  String get fullWidth;
+
+  /// No description provided for @hiddenCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden cards'**
+  String get hiddenCards;
 }
 
 class _AppLocalizationsDelegate

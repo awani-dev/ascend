@@ -87,27 +87,31 @@ final class AdhanDartCalculator implements PrayerTimesCalculator {
     Map<Prayer, DateTime> shown,
     DuhaWindow? duha,
   ) {
-    // On such short days the three would run into each other.
+    // On such short days they would run into each other.
     if (duha == null) return const [];
     DateTime later(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
     final sunrise = sun.sunrise.toUtc();
+    final risen = sunrise.isBefore(shown[Prayer.sunrise]!)
+        ? sunrise
+        : shown[Prayer.sunrise]!;
     final sunset = sun.maghrib.toUtc();
+    final sinking = sunset.subtract(_spearLength);
+    final fajr = shown[Prayer.fajr]!;
+    final asr = shown[Prayer.asr]!;
     return [
-      (
-        time: ForbiddenTime.sunrise,
-        start: sunrise.isBefore(shown[Prayer.sunrise]!)
-            ? sunrise
-            : shown[Prayer.sunrise]!,
-        end: duha.start,
-      ),
+      if (fajr.isBefore(risen))
+        (time: ForbiddenTime.afterFajr, start: fajr, end: risen),
+      (time: ForbiddenTime.sunrise, start: risen, end: duha.start),
       (
         time: ForbiddenTime.noon,
         start: duha.end,
         end: later(sun.dhuhr.toUtc(), shown[Prayer.dhuhr]!),
       ),
+      if (asr.isBefore(sinking))
+        (time: ForbiddenTime.afterAsr, start: asr, end: sinking),
       (
         time: ForbiddenTime.sunset,
-        start: sunset.subtract(_spearLength),
+        start: sinking,
         end: later(sunset, shown[Prayer.maghrib]!),
       ),
     ];

@@ -209,26 +209,6 @@ class NativePalette {
   int muted;
 }
 
-/// The colours of a [NativeStyle] up to one time of the day.
-class NativeDayColors {
-  new({
-    required this.untilPrayerId,
-    required this.accentLight,
-    required this.accentDark,
-    required this.widgetInLight,
-    required this.widgetInDark,
-    this.color,
-  });
-
-  /// They hold until this prayer, or sunrise.
-  String untilPrayerId;
-  int? color;
-  int accentLight;
-  int accentDark;
-  NativePalette widgetInLight;
-  NativePalette widgetInDark;
-}
-
 /// How the notifications and the home screen widgets look. Sizes are in
 /// sp, colours are ARGB. Android only.
 class NativeStyle {
@@ -258,7 +238,6 @@ class NativeStyle {
     required this.reminderPopUp,
     required this.reminderOnLockScreen,
     required this.reminderMinutes,
-    required this.dayColors,
     this.color,
   });
 
@@ -308,10 +287,6 @@ class NativeStyle {
 
   /// How long a reminder stays. 0 keeps it until it is dismissed.
   int reminderMinutes;
-
-  /// Take the place of the colours above while the day sets them. Otherwise
-  /// empty.
-  List<NativeDayColors> dayColors;
 }
 
 /// A day of fasting, from Fajr to Maghrib.

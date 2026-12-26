@@ -9,16 +9,32 @@ typedef PrayerInstant = ({Prayer prayer, DateTime at, CivilDate day});
 
 typedef DuhaWindow = ({DateTime start, DateTime end});
 
-/// The three times in which prayer is forbidden (Muslim 831).
+/// The three times in which prayer is forbidden (Muslim 831), and the two that
+/// begin once Fajr and Asr are prayed (al-Bukhari 586).
 enum ForbiddenTime {
+  /// From the Fajr prayer until sunrise. The app only knows when its time
+  /// begins, so whoever has not prayed yet is not meant.
+  afterFajr,
+
   /// From sunrise until the sun is a spear's length up.
   sunrise,
 
   /// While the sun stands at its highest.
   noon,
 
+  /// From the Asr prayer until the sun sinks. As with Fajr, only the beginning
+  /// of its time is known.
+  afterAsr,
+
   /// From the sun being a spear's length above the horizon until it has set.
-  sunset,
+  sunset;
+
+  /// The prayer that this time comes after, if it begins with one.
+  Prayer? get after => switch (this) {
+    afterFajr => Prayer.fajr,
+    afterAsr => Prayer.asr,
+    sunrise || noon || sunset => null,
+  };
 }
 
 typedef ForbiddenWindow = ({ForbiddenTime time, DateTime start, DateTime end});
@@ -65,6 +81,16 @@ final class PrayerDay {
   /// The forbidden time that is passing at [instant], if any.
   ForbiddenWindow? forbiddenAt(DateTime instant) =>
       forbidden.where((time) => time.contains(instant)).firstOrNull;
+
+  /// When voluntary prayers are allowed again. After Fajr and Asr one
+  /// forbidden time goes over into the next. Null if none passes at [instant].
+  DateTime? forbiddenUntil(DateTime instant) {
+    DateTime? until;
+    for (final window in forbidden) {
+      if (window.contains(until ?? instant)) until = window.end;
+    }
+    return until;
+  }
 
   Iterable<PrayerInstant> get instants =>
       Prayer.values.map((p) => (prayer: p, at: this[p], day: date));

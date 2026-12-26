@@ -141,10 +141,13 @@ void main() {
     const size = Size(376, 830);
     await open(tester, '/', size: size, settings: settings);
     for (final text in [
-      ...['21 Ramadan', 'Iftar in', 'Quran', 'Memorize', 'Dhikr counter'],
+      ...['Quran', 'Memorize', 'Dhikr counter'],
     ]) {
       expect(card(text).height, 64, reason: text);
     }
+    // The time until iftar is a line of the card with the date.
+    expect(card('21 Ramadan').height, 64 + 48);
+    expect(card('Iftar in').height, 64 + 48);
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);

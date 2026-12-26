@@ -1,57 +1,81 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The forbidden time that is passing now, if any.
-final currentForbiddenTimeProvider = Provider.autoDispose<ForbiddenWindow?>((
-  ref,
-) {
-  final day = ref
-      .watch(prayerScheduleProvider)
-      ?.day(ref.watch(todayProvider))
-      .valueOrNull;
-  if (day == null) return null;
-  final now = ref.watch(nowProvider);
-  return day.forbiddenAt(now);
-});
+/// The forbidden time that is passing now, if any, and when voluntary prayers
+/// are allowed again.
+final _forbiddenNowProvider =
+    Provider.autoDispose<({ForbiddenWindow window, DateTime until})?>((ref) {
+      final day = ref
+          .watch(prayerScheduleProvider)
+          ?.day(ref.watch(todayProvider))
+          .valueOrNull;
+      final now = ref.watch(nowProvider);
+      final window = day?.forbiddenAt(now);
+      return window == null
+          ? null
+          : (window: window, until: day!.forbiddenUntil(now)!);
+    });
 
-/// Says so while a forbidden time lasts, and when it ends.
+/// Says so while a forbidden time lasts, and when voluntary prayers are allowed
+/// again.
 class ForbiddenTimeNotice extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final time = ref.watch(currentForbiddenTimeProvider);
+    final now = ref.watch(_forbiddenNowProvider);
     final schedule = ref.watch(prayerScheduleProvider);
-    if (time == null || schedule == null) return const SizedBox.shrink();
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    if (now == null || schedule == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    final time = ref.formatter(context).time(now.until, schedule.place.zoneId);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: Space.sm),
       child: Card(
         color: colors.secondaryContainer,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            spacing: 16,
-            children: [
-              Icon(Icons.block_outlined, color: colors.onSecondaryContainer),
-              Expanded(
-                child: Text(
-                  context.l10n.noVoluntaryUntil(
-                    ref
-                        .formatter(context)
-                        .time(time.end, schedule.place.zoneId),
-                  ),
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: colors.onSecondaryContainer,
-                  ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.xl,
+            vertical: Space.sm,
+          ),
+          child: IconTheme.merge(
+            data: IconThemeData(color: colors.onSecondaryContainer),
+            child: DefaultTextStyle.merge(
+              style: text.titleSmall?.copyWith(
+                color: colors.onSecondaryContainer,
+              ),
+              child: MergeSemantics(
+                child: Row(
+                  spacing: Space.lg,
+                  children: [
+                    const Icon(Icons.block_outlined, size: 28),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (now.window.time.after case final prayer?)
+                            Text(
+                              prayer == Prayer.fajr
+                                  ? l10n.afterFajrPrayer
+                                  : l10n.afterAsrPrayer,
+                              style: text.bodySmall?.copyWith(
+                                color: colors.onSecondaryContainer,
+                              ),
+                            ),
+                          Text(l10n.noVoluntaryUntil(time)),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -70,7 +94,7 @@ class ForbiddenTimesCard extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
-    final now = ref.watch(currentForbiddenTimeProvider);
+    final now = ref.watch(_forbiddenNowProvider)?.window;
     final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     String time(DateTime at) => format.time(at, zone);
     final isArabic = context.languageCode == 'ar';
@@ -89,27 +113,23 @@ class ForbiddenTimesCard extends ConsumerWidget {
                 style: theme.textTheme.titleMedium,
               ),
             ),
-            for (final window in day.forbidden) ...[
-              if (window.time == ForbiddenTime.sunrise)
-                _ForbiddenTimeRow(
-                  l10n.afterFajrPrayer,
-                  l10n.untilTime(time(day[Prayer.sunrise])),
-                ),
-              if (window.time == ForbiddenTime.sunset)
-                _ForbiddenTimeRow(
-                  l10n.afterAsrPrayer,
-                  l10n.untilTime(time(day[Prayer.maghrib])),
-                ),
+            for (final window in day.forbidden)
               _ForbiddenTimeRow(
                 switch (window.time) {
+                  ForbiddenTime.afterFajr => l10n.afterFajrPrayer,
                   ForbiddenTime.sunrise => l10n.sunrise,
                   ForbiddenTime.noon => l10n.sunHighest,
+                  ForbiddenTime.afterAsr => l10n.afterAsrPrayer,
                   ForbiddenTime.sunset => l10n.sunset,
                 },
-                '${time(window.start)} – ${time(window.end)}',
+                // Nobody knows when exactly the user has prayed.
+                switch (window.time.after) {
+                  Prayer.fajr => l10n.untilTime(time(day[Prayer.sunrise])),
+                  Prayer.asr => l10n.untilTime(time(day[Prayer.maghrib])),
+                  _ => '${time(window.start)} – ${time(window.end)}',
+                },
                 isNow: window == now,
               ),
-            ],
             Text(
               [
                 l10n.forbiddenTimesHint,

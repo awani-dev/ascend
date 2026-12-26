@@ -643,8 +643,6 @@
   "colorPink": "গোলাপি",
   "compassOffBy": "দিকটি আনুমানিক: {degrees}° পর্যন্ত ভুল হতে পারে।",
   "qiblaAhead": "কিবলা মোটামুটি আপনার সামনে।",
-  "dayColor": "দিনের রং",
-  "dayColorHint": "প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত।",
   "searchLimited": "শুধু প্রথম {count}টি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন।",
   "fastDaysUndone": "আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে",
   "settingsReset": "সেটিংস শুরুর অবস্থায় ফিরেছে",
@@ -878,5 +876,11 @@
   "firstTenDays": "প্রথম 10 দিন",
   "lastTenDays": "শেষ 10 দিন",
   "firstTenDaysOf": "{month} মাসের প্রথম 10 দিন",
-  "lastTenDaysOf": "{month} মাসের শেষ 10 দিন"
+  "lastTenDaysOf": "{month} মাসের শেষ 10 দিন",
+  "arrangeHome": "হোম সাজান",
+  "arrangeHomeHint": "হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান।",
+  "hideCard": "{name} লুকান",
+  "halfWidth": "অর্ধেক প্রস্থ",
+  "fullWidth": "পূর্ণ প্রস্থ",
+  "hiddenCards": "লুকানো কার্ড"
 }

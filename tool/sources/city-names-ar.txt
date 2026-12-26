@@ -1,0 +1,789 @@
+50672	Wanlaweyn	ونلوين
+51228	Tog Wajaale	توغ وجالي
+52867	Qoryooley	قوريولي
+54225	Marka	مركة
+54715	Luuq	لوق
+56055	Kaambooni	كامبوني
+56166	Jilib	جلب
+56399	Jamaame	جمامة
+58831	Gebiley	جبيلي
+58933	Garoowe	غاروي
+60019	Eyl	إيل
+62691	Ceerigaabo	عيرجابو
+62788	Ceeldheer	عيل طير
+63400	Cabudwaaq	عابد واق
+63571	Buurhakaba	بور هكبة
+63689	Buulobarde	بولو بردي
+64460	Beledweyne	بلدوين
+65170	Baardheere	بارطيري
+65785	Afgooye	أفجوي
+73560	Laḩij	لحج
+88562	At Tāj	التاج
+89087	Al Abyār	الأبيار
+89824	Umm Qaşr	أم قصر
+91812	Saddat al Hindīyah	سدة الهندية
+92002	Ṟuwandiz	رواندز
+92138	Al Qā’im	القائم
+92430	Al-Hamdaniya	الحمدانية
+92511	Qal‘at Sukkar	قلعة سكر
+94220	Koysinceq	كويسنجق
+94824	Karbala	كربلاء
+96961	Soran	سوران
+98589	Nāḩiyat ash Shināfīyah	الشنافية
+99010	Al-Qāsim	القاسم
+99226	Nāḩiyat al Iskandarīyah	الإسكندرية
+99434	Nahiyat Ghammas	غماس
+99439	Nāḩiyat al Fuhūd	الفهود
+99759	Ad Dujayl	الدجيل
+101312	Turaif	طريف
+101313	Ţurayf	طريف
+101322	Turabah	تربة
+101516	Taymā’	تيماء
+101732	Unaizah	عنيزة
+101760	Sulţānah	سلطانة
+102451	Şāmitah	صامطة
+102985	Raḩīmah	رحيمة
+103035	Rābigh	رابغ
+104515	Makkah	مكة المكرمة
+104578	Mahd adh Dhahab	مهد الذهب
+104716	Laylá	ليلى
+104828	King Faisal Military City	مدينة الملك فيصل العسكرية
+104923	Khulayş	خليص
+106102	Ḩaql	حقل
+106297	Hafar Al-Batin	حفر الباطن
+107744	Badr Ḩunayn	بدر حنين
+108048	As Sulayyil	السليل
+108918	Qaisumah	القيصومة
+109059	Al Munayzilah	المنيزلة
+109253	Al Līth	الليث
+109306	Al Khurmah	الخرمة
+109380	Al Khafjī	الخفجي
+109915	Al Baţţālīyah	البطالية
+110059	Al ‘Aqīq	العقيق
+110250	Afif	عفيف
+110325	Ad Dawādimī	الدوادمي
+110619	Abū ‘Arīsh	أبو عريش
+112931	Tehran	طهران
+124665	Mashhad	مشهد
+128747	Karaj	كرج
+163270	Ţayyibat al Imām	طيبة الإمام
+163345	Ţarţūs	طرطوس
+165060	Şāfītā	صافيتا
+166365	Nawá	نوى
+166742	Maharda	محردة
+166833	Muadamiyat al-Sham	معضمية الشام
+168620	Kafr Zaytā	كفر زيتا
+168661	Kafranbel	كفرنبل
+169375	Inkhil	إنخل
+169577	Homs	حمص
+170905	Dar‘ā	درعا
+171998	Babīlā	ببيلا
+172256	‘Ayn al ‘Arab	عين العرب
+172374	Al-Tabqa	الطبقة
+173230	‘Āmūdā	عامودا
+173377	Al Qāmishlī	القامشلي
+174448	Ālbū Kamāl	البوكمال
+184745	Nairobi	نيروبي
+246314	Umm as Summāq	أم السماق
+248370	Mādabā	مادبا
+250267	Safi	غور الصافي
+250441	Amman	عمّان
+264371	Athens	أثينا
+266826	Tripoli	طرابلس
+267008	Tyre	صور
+273203	Byblos	جبيل
+278913	Nabatîyé et Tahta	النبطية التحتا
+280425	Aley	عاليه
+281818	Shu‘fāţ	شعفاط
+282993	Ma‘ale Adummim	معاليه أدوميم
+284375	Battir	بتير
+284446	Balāţah	بلاطة
+284572	‘Aţārūt	عطاروت
+285787	Kuwait City	الكويت
+286188	Ţāqah	طاقة
+286293	Sufālat Samā’il	سفالة سمائل
+286647	Şaḩam	صحم
+287830	‘Ibrī	عبري
+288721	Bidbid	بدبد
+288902	Badīyah	بدية
+288967	Seeb	السيب
+289716	Mu‘aydhir Rawḑat Rāshid	معيذر
+289847	Az̧ Z̧a‘āyin	الظعاين
+289962	Al Khawr	الخور
+290680	Ţarīf Kalbā	طريف كلباء
+291696	Khawr Fakkān	خورفكان
+291763	Kalbā	كلباء
+292239	Dibba Al-Hisn	دبا الحصن
+292672	Sharjah	الشارقة
+292913	Al Ain City	العين
+292932	Ajman	عجمان
+292968	Abu Dhabi	أبوظبي
+314830	Gaziantep	غازي عنتاب
+342803	Balanbale	بلنبلي
+346201	Zaafarana	الزعفرانة
+347542	Ţāmiyah	طامية
+347749	Sumusţā as Sulţānī	سمسطا السلطاني
+347863	Sīwah	سيوة
+347907	Sinnūris	سنورس
+350207	Ras Gharib	رأس غارب
+351434	Nag Hammâdi	نجع حمادي
+351766	Mūţ	موط
+352679	Mashtūl as Sūq	مشتول السوق
+353219	6th of October City	السادس من أكتوبر
+353223	Madīnat as Sādāt	مدينة السادات
+353802	Kom Ombo	كوم أمبو
+353828	Kawm Ḩamādah	كوم حمادة
+354076	Kafr Shukr	كفر شكر
+354440	Aş Şalāḩāt	كفر الصلاحات
+354605	Kafr al Kurdī	كفر الكردي
+355595	Ihnāsyā al Madīnah	إهناسيا المدينة
+355596	Ihnāsīyah	إهناسيا
+356000	Ḩawsh ‘Īsá	حوش عيسى
+357039	Fāyīd	فايد
+358388	Darāw	دراو
+358600	Būsh	بوش
+358769	Birkat as Sab‘	بركة السبع
+358970	Basyūn	بسيون
+359541	Al ‘Ayn as Sukhnah	العين السخنة
+359749	Aţfīḩ	أطفيح
+359849	As Sanţah	السنطة
+360159	Ar Radīsīyah Qiblī	الرديسية قبلي
+360464	Al Wāsiţah	الواسطى
+360890	Al Khuşūş	الخصوص
+360928	Al Khānkah	الخانكة
+361179	Al Ḩawāmidīyah	الحوامدية
+361405	Al Başalīyah Baḩrī	البصيلية بحري
+361473	Al Badrashayn	البدرشين
+361495	Al ‘Ayyāţ	العياط
+362028	Abu Suweir-el-Mahatta	أبو صوير المحطة
+362865	Abū an Numrus	أبو النمرس
+362882	Abū al Maţāmīr	أبو المطامير
+364621	Umm Shawkah	أم شوكة
+365641	Tullus	تلس
+366426	Tandaltī	تندلتي
+366846	Sinkat	سنكات
+367972	Rufā‘a	رفاعة
+368230	Rahad al Bardi	رهيد البردي
+370181	Mellit	مليط
+370838	Maiurno	مايرنو
+371745	Kutum	كتم
+371760	Kosti	كوستي
+371870	Kuraymah	كريمة
+372386	Kināna	كنانة
+372753	Kassala	كسلا
+372773	Kas	كاس
+373198	Kabkābīyah	كبكابية
+374290	Hala'ib	حلايب
+374866	Ghubaysh	غبيش
+376332	Doka	دوكة
+376450	Dilling	الدلنج
+377108	Burām	برام
+377690	Berber	بربر
+377724	Bārah	بارا
+377962	Babanūsah	بابنوسة
+378271	As Sūkī	السوكي
+379003	El Obeid	الأبيض
+379014	Al Qiţena	القطينة
+379102	Al Mijlad	المجلد
+379149	Al Manāqil	المناقل
+379252	Khartoum	الخرطوم
+379302	El Geneina Fort	الجنينة
+379406	Al Hilāliyya	الهلالية
+379416	Al Ḩawātah	الحواتة
+379427	Al Hasaheisa	الحصاحيصا
+379535	Al Fūlah	الفولة
+379630	El Bauga	الباوقة
+380129	Ad Douiem	الدويم
+380151	Ad Dindar	الدندر
+380348	Abū Zabad	أبو زبد
+380757	Abu Jibeha	أبو جبيهة
+387345	Abu Gharaq	أبو غرق
+400769	Laascaanood	لاسعانود
+409682	Thuwal	ثول
+415561	Badr	بدر
+421600	Badr	بدر
+425378	Bujumbura	بوجومبورا
+433441	Banī Suwayf al Jadīdah	بني سويف الجديدة
+434418	An Nāşirīyah	الناصرية
+446208	Khasnahzān	كسنزان
+447022	Hajiawa	حاجياوا
+456172	Riga	ريغا
+472757	Volgograd	فولغوغراد
+580497	Astrakhan	أستراخان
+693805	Simferopol	سيمفيروبول
+706483	Kharkiv	خاركيف
+745044	Istanbul	إسطنبول
+785842	Skopje	سكوبيه
+890299	Harare	هراري
+932505	Maseru	ماسيرو
+933773	Gaborone	غابورون
+993800	Johannesburg	جوهانسبرغ
+1138958	Kabul	كابول
+1177662	Gujranwala	غوجرانوالا
+1205733	Chattogram	شيتاغونغ
+1214520	Medan	ميدان
+1254661	Thāne	ثانه
+1255364	Surat	سورات
+1258847	Rājkot	راجكوت
+1261731	Nashik	ناشيك
+1264521	Madurai	مادوراي
+1264728	Ludhiana	لوديانا
+1267995	Kanpur	كانبور
+1269843	Hyderabad	حيدر آباد
+1271951	Faridabad	فريد آباد
+1279259	Agra	أغرا
+1298824	Yangon	يانغون
+1486209	Yekaterinburg	يكاترينبورغ
+1510853	Barnaul	بارناول
+1519922	Qyzylorda	قيزيلوردا
+1566083	Ho Chi Minh City	هو تشي منه
+1580240	Huế	هوي
+1583992	Da Nang	دا نانغ
+1622786	Makassar	ماكاسار
+1625084	Tangerang	تانغيرانغ
+1627896	Semarang	سيمارانغ
+1633070	Palembang	باليمبانغ
+1645524	Depok	ديبوك
+1650357	Bandung	باندونغ
+1668399	Taichung	تايتشونغ
+1692192	Quezon City	مدينة كيزون
+1715348	Davao	دافاو
+1786657	Yinchuan	ينتشوان
+1787093	Yantai	يانتاي
+1788534	Xinyang	شينيانغ
+1790842	Wuzhong	ووتشونغ
+1791236	Wuhu	ووهو
+1791247	Wuhan	ووهان
+1791681	Weifang	ويفانغ
+1793346	Tangshan	تانغشان
+1802940	Puning	بونينغ
+1804430	Lanzhou	لانتشو
+1805753	Jinan	جينان
+1808198	Heze	خه تسه
+1809858	Guangzhou	قوانغتشو
+1810821	Fuzhou	فوتشو
+1819729	Hong Kong	هونغ كونغ
+1835235	Daejeon	دايجون
+1835329	Daegu	دايغو
+1835848	Seoul	سيول
+2037799	Datong	داتونغ
+2038432	Baotou	باوتو
+2082600	Jayapura	جايابورا
+2110257	Tarawa	تاراوا
+2110394	Funafuti	فونافوتي
+2113779	Majuro	ماجورو
+2123628	Magadan	ماغادان
+2139521	Nouméa	نوميا
+2174003	Brisbane	بريزبان
+2210221	Tarhuna	ترهونة
+2210394	Tājūrā’	تاجوراء
+2213618	Qaşr Bin Ghashīr	قصر بن غشير
+2218983	Az Zahrā’	الزهراء
+2219356	As Sawānī	السواني
+2219471	Ar Rayāyinah	الرياينة
+2219591	An Nāşirīyah	الناصرية
+2219736	Al Qawāsim	القواسم
+2220153	Al Aşābi‘ah	الأصابعة
+2240449	Luanda	لواندا
+2293538	Abidjan	أبيدجان
+2332459	Lagos	لاغوس
+2347283	Benin City	مدينة بنين
+2352778	Abuja	أبوجا
+2365267	Lomé	لومي
+2374775	Bissau	بيساو
+2376189	Tékane	تيكان
+2376719	Sélibaby	سيليبابي
+2376898	Rosso	روصو
+2376976	Elghabra	الغبرة
+2378160	Magṭa‘ Laḥjar	مقطع لحجار
+2380066	El ’Ayoûn	العيون
+2380670	Boutilimitt	بوتلميت
+2380817	Bougadoum	بوكادوم
+2381291	Ayoun El Atrous	لعيون
+2389853	Bangui	بانغي
+2399697	Libreville	ليبرفيل
+2410763	São Tomé	ساو تومي
+2411585	Gibraltar	جبل طارق
+2422465	Conakry	كوناكري
+2427123	N'Djamena	نجامينا
+2463941	Zaouiet Sousse	زاوية سوسة
+2464168	Oued Lill	وادي الليل
+2464378	Moularès	أم العرائس
+2464522	Tinja	تينجة
+2464795	Thala	تالة
+2464804	Takelsa	تاكلسة
+2464809	Tajerouine	تاجروين
+2464860	Teboulbou	طبلبو
+2464953	Soliman	سليمان
+2466698	Sidi Abid	سيدي عابد
+2467242	Sakiet ez Zit	ساقية الزيت
+2467243	Sakiet ed Daier	ساقية الداير
+2467246	Skanes	سقانص
+2467521	La Sebala du Mornag	سبالة مرناق
+2467732	Rass el Djebel	رأس الجبل
+2467898	Grombalia	قرمبالية
+2467920	Korba	قربة
+2468106	Ksar Hellal	قصر هلال
+2468245	Carthage	قرطاج
+2468329	Galaat el Andeless	قلعة الأندلس
+2468561	Nefta	نفطة
+2468925	Midoun	ميدون
+2469081	Maatmeur	معتمر
+2469088	Mateur	ماطر
+2469230	Mégrine	مقرين
+2469250	Menzel Temime	منزل تميم
+2469262	Mennzel Bou Zelfa	منزل بوزلفة
+2469386	Medjez el Bab	مجاز الباب
+2470579	Hammam Sousse	حمام سوسة
+2471055	Fouchana	فوشانة
+2471287	Douz	دوز
+2471475	Douar Tindja	دوار تينجة
+2471575	Douar Dahmani	الدهماني
+2471637	Dar Chabanne	دار شعبان
+2472431	Ben Gardane	بن قردان
+2472722	Beni Khiar	بني خيار
+2472724	Beni Khalled	بني خلاد
+2473164	Sīdī Ḥusayn	سيدي حسين
+2473190	Sahline	الساحلين
+2473229	Chebba	الشابة
+2473420	Ouardenine	الوردانين
+2473470	Gremda	قرمدة
+2473481	Kalaa Srira	القلعة الصغرى
+2473483	Kelaa Kebira	القلعة الكبرى
+2473489	La Mornaghia	المرناقية
+2473496	Moknine	المكنين
+2473499	La Mohammedia	المحمدية
+2473531	Métouia	المطوية
+2473540	La Marsa	المرسى
+2473626	Le Kram	الكرم
+2473639	Jedeïda	الجديدة
+2473654	El Jem	الجم
+2473835	El Ain	العين
+2473876	El Alia	العالية
+2473913	Akouda	أكودة
+2474141	Boumerdas	بومرداس
+2474399	Zighout Youcef	زيغود يوسف
+2474506	Zeribet el Oued	زريبة الوادي
+2474583	Zeralda	زرالدة
+2474638	Zemoura	زمورة
+2475612	Tolga	طولقة
+2475740	Tizi Rached	تيزي راشد
+2475752	Tizi-n-Tleta	تيزي نتلاثة
+2475764	Tizi Gheniff	تيزي غنيف
+2475860	Tissemsilt	تيسمسيلت
+2476396	Timizart	تيميزارت
+2476403	Timimoun	تيميمون
+2476412	el hed	الحد
+2476700	Tighenif	تيغنيف
+2476915	Theniet el Had	ثنية الحد
+2476917	Thenia	الثنية
+2477148	Ténès	تنس
+2477255	Telerghma	تلاغمة
+2477462	Tebesbest	تبسبست
+2477528	Tazoult-Lambese	تازولت
+2478216	Tamanghasset	تمنراست
+2478509	Taïbet	الطيبات
+2478831	Tadmaït	تادمايت
+2478876	Tadjenanet	تاجنانت
+2479161	Sour el Ghozlane	سور الغزلان
+2479183	Souma	الصومعة
+2479203	Lardjem	لرجام
+2479247	Sougueur	السوقر
+2479609	Sig	سيق
+2479916	Sidi Okba	سيدي عقبة
+2479966	Sidi Moussa	سيدي موسى
+2480198	Sidi Mérouane	سيدي مروان
+2480618	Sidi ech Chahmi	سيدي الشحمي
+2481058	Sidi Amrane	سيدي عمران
+2481207	Sidi Akkacha	سيدي عكاشة
+2481246	Sidi Aïssa	سيدي عيسى
+2481389	Sidi Abdelli	سيدي العبدلي
+2482090	Sedrata	سدراتة
+2482211	Sebdou	سبدو
+2482390	Saoula	السحاولة
+2482447	Salah Bey	صالح باي
+2482886	Rouissat	الرويسات
+2482939	Rouached	الرواشد
+2483000	Robbah	الرباح
+2483757	Reghaïa	الرغاية
+2483936	Râs el Oued	رأس الوادي
+2483968	Râs el Aïoun	رأس العيون
+2484777	Ouled Slama Fouaga	أولاد سلامة
+2484835	Ouled Moussa	أولاد موسى
+2484846	Ouled Mimoun	أولاد ميمون
+2484891	Ouled Haddaj	أولاد هداج
+2485540	Ouenza	الونزة
+2485551	Oued Zenati	وادي الزناتي
+2485572	Oued Sly	وادي سلي
+2485582	Oued Rhiou	وادي رهيو
+2485618	Oued Fodda	وادي الفضة
+2485633	Oued el Alleug	وادي العلايق
+2485636	Oued el Abtal	وادي الأبطال
+2486284	Nedroma	ندرومة
+2486505	Naciria	الناصرية
+2486825	Mouzaïa	موزاية
+2487134	Mostaganem	مستغانم
+2487293	Mohammadia	المحمدية
+2487620	Metlili Chaamba	متليلي الشعانبة
+2487772	Messaad	مسعد
+2487805	Meskiana	مسكيانة
+2487882	Merouana	مروانة
+2488202	Melouza	ملوزة
+2488616	Mehdia daira de meghila	مهدية
+2488716	Megarine	المقارين
+2488722	Meftah	مفتاح
+2489865	Mecheria	المشرية
+2489922	M’Daourouch	مداوروش
+2489987	Mazouna	مازونة
+2490180	Mansourah	المنصورة
+2490183	Mansoûra	المنصورة
+2490297	Makouda	ماكودة
+2490584	Maghnia	مغنية
+2491042	L’Arbaa Naït Irathen	الأربعاء ناث إيراثن
+2491050	Larbaâ	الأربعاء
+2491323	Ksar el Boukhari	قصر البخاري
+2491335	Ksar Chellala	قصر الشلالة
+2491578	Kolea	القليعة
+2491911	Khemis Miliana	خميس مليانة
+2491913	Khemis el Khechna	خميس الخشنة
+2492809	Kaïs	قايس
+2492920	Djidiouia	جديوية
+2493605	Ighram	إغرم
+2493918	Hennaya	الحناية
+2493956	Héliopolis	هيليوبوليس
+2494065	Assi Bou Nif	حاسي بونيف
+2494073	Hassi Bahbah	حاسي بحبح
+2494548	Hammamet	الحمامات
+2494554	Hammam Bou Hadjar	حمام بوحجر
+2494610	Hamma Bouziane	حامة بوزيان
+2494962	Hadjout	حجوط
+2495524	Guerara	القرارة
+2495601	Guemar	قمار
+2495846	Grarem	القرارم
+2496042	Ghazaouet	الغزوات
+2496059	Gdyel	قديل
+2496232	Frenda	فرندة
+2496241	Freha	فريحة
+2496643	Feidh el Botma	فيض البطمة
+2496681	Fedj M’Zala	فج مزالة
+2497060	Es Senia	السانية
+2497269	En Nedjma	النجمة
+2497509	El Milia	الميلية
+2497849	El Khroub	الخروب
+2498000	El Idrissia	الإدريسية
+2498172	El Hadjira	الحجيرة
+2498183	El Hadjar	الحجار
+2498392	El Eulma	العلمة
+2498590	El Attaf	العطاف
+2498614	El Arrouch	الحروش
+2498667	El Aouinet	العوينات
+2498752	El Affroun	العفرون
+2498775	El Abiodh Sidi Cheikh	الأبيض سيدي الشيخ
+2498782	El Abadia	العبادية
+2498954	Ech Chettia	الشطية
+2499055	Drean	الذرعان
+2499104	Draa el Mizan	ذراع الميزان
+2499116	Draa Ben Khedda	ذراع بن خدة
+2500401	Didouche Mourad	ديدوش مراد
+2500737	Debila	الدبيلة
+2500904	Dar Chioukh	دار الشيوخ
+2501289	Chorfa	الشرفة
+2501323	Chiffa	الشفة
+2501362	Chetouane	شتوان
+2501404	Cheria	الشريعة
+2501465	Cheraga	الشراقة
+2501508	Chemini	شميني
+2501525	Chellalat el Adhaouara	شلالة العذاورة
+2501541	Chelghoum el Aïd	شلغوم العيد
+2501767	Charef	الشارف
+2501873	Chabet el Ameur	شعبة العامر
+2502034	Brezina	بريزينة
+2502239	Bou Tlelis	بوتليليس
+2502686	Boumahra Ahmed	بومهرة أحمد
+2502939	Bou Ismaïl	بواسماعيل
+2502962	Bouinan	بوعينان
+2503033	Bou Hanifia el Hamamat	بوحنيفية
+2503075	Bou Hadjar	بوحجار
+2503147	Bougara	بوقرة
+2503156	Bougaa	بوقاعة
+2503181	Boufarik	بوفاريك
+2503237	Boudjima	بوجيمة
+2503468	Boû Arfa	بوعرفة
+2503620	Bordj Zemoura	برج زمورة
+2503641	Bordj Menaïel	برج منايل
+2503654	Bordj Ghdir	برج الغدير
+2503852	Birine	بيرين
+2503874	Bir el Djir	بئر الجير
+2504072	Besbes	البسباس
+2504099	Berrouaghia	البرواقية
+2504110	Berriane	بريان
+2504136	Berrahal	برحال
+2504385	Bensekrane	بن سكران
+2504486	Ben Mehidi	بن مهيدي
+2504553	Beni Tamou	بني تامو
+2504616	Beni Mester	بني مستار
+2504622	Beni Mered	بني مراد
+2504703	Beni Douala	بني دوالة
+2506043	Azazga	عزازقة
+2506404	Arris	أريس
+2506519	Arhribs	أغريب
+2506623	Arbatache	الأربعطاش
+2506795	Aoulef	أولف
+2507155	Ammi Moussa	عمي موسى
+2507480	Algiers	الجزائر
+2507877	Aïn Touta	عين التوتة
+2507943	Aïn Sefra	عين الصفراء
+2507979	Aïn Oulmene	عين ولمان
+2508002	Aïn M’Lila	عين مليلة
+2508059	Aïn Kercha	عين كرشة
+2508102	Aïn Fakroun	عين فكرون
+2508130	’Aïn el Melh	عين الملح
+2508152	’Aïn el Hammam	عين الحمام
+2508157	Ain el Hadjel	عين الحجل
+2508174	Aïn el Bya	عين البية
+2508180	’Aïn el Berd	عين البرد
+2508184	’Aïn el Bell	عين الإبل
+2508225	’Aïn Deheb	عين الذهب
+2508228	Aïn Defla	عين الدفلى
+2508275	’Aïn Benian	عين البنيان
+2508287	Aïn Beïda	عين البيضاء
+2508295	’Aïn Azel	عين آزال
+2508309	’Aïn Abid	عين عبيد
+2508455	Ahmed Bel Hadj	أحمد بلحاج
+2508737	Aflou	آفلو
+2526239	Setti Fatma	ستي فاطمة
+2526359	Zawyat ech Cheïkh	زاوية الشيخ
+2526435	Zaïo	زايو
+2526452	Zagora	زاكورة
+2526488	Youssoufia	اليوسفية
+2527271	Tit Mellil	تيط مليل
+2527915	Tinghir	تنغير
+2528659	Tiflet	تيفلت
+2529013	Temara	تمارة
+2529362	Tata	طاطا
+2530048	Taourirt	تاوريرت
+2530155	Taounate	تاونات
+2530704	Tamallalt	تملالت
+2531480	Tahla	تاهلة
+2532171	Tabount	تابونت
+2532394	Souq Larb’a al Gharb	سوق الأربعاء الغرب
+2532412	Souq Sebt Oulad Nemma	سوق السبت أولاد النمة
+2532421	Souk et Tnine Jorf el Mellah	جرف الملحة
+2532822	Sidi Yahia El Gharb	سيدي يحيى الغرب
+2532945	Sidi Slimane	سيدي سليمان
+2533182	Sidi Rahal	سيدي رحال
+2533191	Sidi Kacem	سيدي قاسم
+2535530	Bouknadel	بوقنادل
+2536074	Sidi Bennour	سيدي بنور
+2536392	Sidi Allal El Bahraoui	سيدي علال البحراوي
+2537368	Gueznaia	اكزناية
+2537469	Selouane	سلوان
+2537538	Zeghanghane	أزغنغان
+2537545	Sefrou	صفرو
+2537610	Sebt Gzoula	سبت جزولة
+2538027	Reçani	الريصاني
+2538059	Rich	الريش
+2538401	Ras el Ma	رأس الماء
+2538573	Outat Oulad Al Haj	أوطاط الحاج
+2539134	Oulad Teïma	أولاد تايمة
+2539139	Oulad Tayeb	أولاد الطيب
+2540180	Oulad Barhil	أولاد برحيل
+2540207	Oulad Ayad	أولاد عياد
+2540810	Ouezzane	وزان
+2541210	Zawyat an Nwaçer	النواصر
+2542013	Al Aaroui	العروي
+2542147	Missour	ميسور
+2542227	Midelt	ميدلت
+2542230	Midar	ميضار
+2542768	Mehdya	المهدية
+2542826	Mediouna	مديونة
+2542866	Mechraa Bel Ksiri	مشرع بلقصيري
+2542898	Mdiq	المضيق
+2542987	Martil	مرتيل
+2543667	Lalla Mimouna	لالة ميمونة
+2544001	Ksar El Kebir	القصر الكبير
+2544720	Kasba Tadla	قصبة تادلة
+2544821	Karia Ba Mohamed	قرية با محمد
+2545017	Jerada	جرادة
+2545069	Mrirt	مريرت
+2545957	Inezgane	إنزكان
+2546028	Imouzzer Kandar	إيموزار كندر
+2546128	Imi-n-Tanout	إيمنتانوت
+2548489	Guercif	جرسيف
+2548818	Fnidek	الفنيدق
+2548830	Al Fqih Ben Çalah	الفقيه بن صالح
+2549356	Arfoud	أرفود
+2549750	El Ksiba	القصيبة
+2549979	El Kelaa des Srarhna	قلعة السراغنة
+2549981	Kelaat Mgouna	قلعة مكونة
+2550162	El Harhoura	الهرهورة
+2550252	El Hajeb	الحاجب
+2550419	El Gara	الكارة
+2550547	Al Brouj	البروج
+2550806	El Aïoun	العيون الشرقية
+2550898	Imzouren	إمزورن
+2550985	Driouch	الدريوش
+2551147	Douar Toulal	تولال
+2552292	Ad Darwa	الدروة
+2552317	Demnate	دمنات
+2552615	Dar Bouazza	دار بوعزة
+2553303	Chichaoua	شيشاوة
+2553382	Echemmaia Est	الشماعية
+2553604	Casablanca	الدار البيضاء
+2553751	Bouznika	بوزنيقة
+2554006	Bouskoura	بوسكورة
+2554281	Boumia	بومية
+2554594	Bou Izakarn	بويزكارن
+2555157	Bouarfa	بوعرفة
+2555342	Bir Jdid	البئر الجديد
+2555504	Ben Taieb	بن الطيب
+2555519	Benslimane	بنسليمان
+2555882	Beni Enzar	بني أنصار
+2556018	Ben Guerir	ابن جرير
+2556076	Ben Ahmed	ابن أحمد
+2556272	Berrechid	برشيد
+2556570	Azilal	أزيلال
+2556657	Azemmour	أزمور
+2556996	Assa	آسا
+2557019	Asni	أسني
+2557500	Aourir	أورير
+2557533	Aoulouz	أولوز
+2558052	Amizmiz	أمزميز
+2558428	El Mansouria	المنصورية
+2558436	Beni Yakhlef	بني يخلف
+2558470	Khemisset	الخميسات
+2558844	Ait Yazza	آيت يعزة
+2559217	Ait Ourir	آيت أورير
+2560774	Aïn Taoujdat	عين تاوجطات
+2560841	Aïn Harrouda	عين حرودة
+2560922	Aïn Beni Mathar	عين بني مطهر
+2560939	Ain El Aouda	عين العودة
+2561124	Ahfir	أحفير
+2561290	Aguelmous	أكلموس
+2561358	Agouraï	أكوراي
+2561668	Agadir	أكادير
+2562055	Skhirate	الصخيرات
+2571932	Azla	أزلا
+2584420	Dar el Haj Taïeb	دار الحاج الطيب
+2586370	Ez Zahra	الزهراء
+2595352	Ksar	لكصر
+2596460	Ribat Al Khayr	رباط الخير
+2643743	London	لندن
+2759794	Amsterdam	أمستردام
+2867714	Munich	ميونخ
+2993458	Monaco	موناكو
+3041732	Mariehamn	ماريهامن
+3042030	Vaduz	فادوز
+3168070	San Marino	سان مارينو
+3169070	Rome	روما
+3186886	Zagreb	زغرب
+3191281	Sarajevo	سراييفو
+3389353	Santarém	سانتاريم
+3395981	Maceió	ماسيو
+3399415	Fortaleza	فورتاليزا
+3405870	Belém	بيليم
+3407357	Araguaína	أراغواينا
+3441575	Montevideo	مونتيفيديو
+3450554	Salvador	سلفادور
+3470127	Belo Horizonte	بيلو هوريزونتي
+3492908	Santo Domingo	سانتو دومينغو
+3523349	Mérida	ميريدا
+3530597	Mexico City	مكسيكو سيتي
+3571824	Nassau	ناساو
+3578851	Marigot	ماريغو
+3625549	Valencia	فالنسيا
+3662762	Porto Velho	بورتو فيليو
+3663517	Manaus	ماناوس
+3664321	Eirunepé	إيرونيبي
+3674962	Medellín	ميديلين
+3688689	Bogotá	بوغوتا
+3837702	Catamarca	كاتاماركا
+3838859	Río Gallegos	ريو غاييغوس
+3860259	Córdoba	قرطبة
+3994469	Ojinaga	أوخيناغا
+3996322	Mazatlán	مازاتلان
+4004898	Hermosillo	هيرموسيو
+4887398	Chicago	شيكاغو
+5110266	The Bronx	برونكس
+5133273	Queens	كوينز
+5368361	Los Angeles	لوس أنجلوس
+5879400	Anchorage	أنكوراج
+5961564	Glace Bay	غليس باي
+6077243	Montréal	مونتريال
+6119109	Regina	ريجينا
+6546693	Boujniba	بوجنيبة
+6692494	Borj Cedria	برج السدرية
+6765385	‘Anah	عنة
+6871926	Al-'Alam	العلم
+6911696	Ṭinṭâne	الطينطان
+6946409	Karak City	الكرك
+7602388	Shahhat	شحات
+7828758	Saipan	سايبان
+7870039	Ouerdanine	الوردانين
+7870240	Rawad	رواد
+8045596	Baki	باكي
+8299790	Tamesna	تامسنا
+8504943	Tamansourt	تامنصورت
+9253107	Dêrelûk Devera Nihêliya	ديرلوك
+10303650	Simele	سميل
+10374934	Ait Melloul	آيت ملول
+10374981	Tine Biougra	بيوكرى
+10375044	Lqoliaa	القليعة
+10375138	Oadar Temsia	التمسية
+10375207	My Drarga	الدراركة
+10797349	Sidi Taibi	سيدي الطيبي
+10920963	Salé Al Jadida	سلا الجديدة
+10958491	Bni Bouayach	بني بوعياش
+11009418	Tevragh Zeina	تفرغ زينة
+11025266	Sabaa Aiyoun	سبع عيون
+11204413	El Mourouj	المروج
+11204500	Ali Mendjeli	علي منجلي
+11204573	Ezzouhour	الزهور
+11428685	Rukban	الركبان
+12042052	Bani Yas City	بني ياس
+12047416	Al Shamkhah City	الشامخة
+12212406	Beled Hawo	بلد حواء
+12326384	District of Taher	الطاهير
+12493849	Al Jazeera Aba	الجزيرة أبا
+12495725	Bariq	بارق
+12640238	Maâtkas	معاتقة
+12640239	Sidi Amar	سيدي عمار
+12640357	Al-Khārijah	الخارجة
+12640359	Al-Minyā al-Jadīdah	المنيا الجديدة
+12640363	Ar-Rawḍah	الروضة
+12640381	Yūsuf aṣ-Ṣiddīq	يوسف الصديق
+12687304	Al-'Alūaṣ	العلوص
+12687305	Qarqūzah	قرقوزة
+12687308	Wādī 'Utbah	وادي عتبة
+12718653	Guerou	كرو
+12718663	Bejaâd	أبي الجعد
+12718664	Moulay Ali Cherif	مولاي علي الشريف
+12718669	Ouislane	ويسلان
+12718675	Had Soualem	حد السوالم
+12718676	Lahraouyine	الهراويين
+12718680	Méchouar-Kasba	المشور القصبة
+12718681	Laâttaouia	العطاوية
+12718684	Sidi Slimane Echcharaa	سيدي سليمان الشراعة
+12718686	Mers El Kheir	مرس الخير
+12718687	Aïn Attig	عين عتيق
+12718688	Souk El Arbaa	سوق الأربعاء
+12908892	New Taipei City	تايبيه الجديدة
+13118437	Halwan	حلوان
+13118438	Al Sajaah	الصجعة
+13118447	Mohammed Bin Zayed City	مدينة محمد بن زايد
+13118928	New Bani Sewif City	بني سويف الجديدة
+13132448	Ad-Dindar	الدندر
+13132449	Al-Fashaqah	الفشقة
+13132450	Al-Fāw	الفاو
+13132451	Al-Quṭaynah	القطينة
+13132452	'Ārdamatā	أردمتا
+13132453	Sh'īarīah	شعيرية
+13132708	Bembla et Mnara	بنبلة والمنارة
+13132709	Chenini Nahal	شنني النحال
+13132710	Mnihla	المنيهلة
+13132711	Douar Hicher	دوار هيشر
+13132712	Ettadhamen	التضامن
+13512674	Lusail	لوسيل
+13631407	Abū al-Kahṣīb	أبو الخصيب
+13631408	Ḥawṭah Banī Tamīm	حوطة بني تميم
+13680586	Shelādiz	شيلادزي

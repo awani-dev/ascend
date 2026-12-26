@@ -643,8 +643,6 @@
   "colorPink": "Pembe",
   "compassOffBy": "Yaklaşık yön: {degrees}° sapabilir.",
   "qiblaAhead": "Kıble aşağı yukarı önünüzde.",
-  "dayColor": "Günün renkleri",
-  "dayColorHint": "Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar.",
   "searchLimited": "Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle.",
   "fastDaysUndone": "Tek günlük değişiklikler kaldırıldı",
   "settingsReset": "Ayarlar varsayılana döndü",
@@ -878,5 +876,11 @@
   "firstTenDays": "İlk 10 gün",
   "lastTenDays": "Son 10 gün",
   "firstTenDaysOf": "{month} ayının ilk 10 günü",
-  "lastTenDaysOf": "{month} ayının son 10 günü"
+  "lastTenDaysOf": "{month} ayının son 10 günü",
+  "arrangeHome": "Ana sayfayı düzenle",
+  "arrangeHomeHint": "Ana sayfadaki bir kartı taşımak için basılı tutun.",
+  "hideCard": "Gizle: {name}",
+  "halfWidth": "Yarım genişlik",
+  "fullWidth": "Tam genişlik",
+  "hiddenCards": "Gizli kartlar"
 }

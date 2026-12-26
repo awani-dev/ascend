@@ -27,7 +27,7 @@ class CalculationSettingsView extends ConsumerWidget {
         unawaited(notifier.change((s) => s.copyWith(calculation: value)));
     set(suggested);
     ScaffoldMessenger.of(context).say(
-      '${l10n.method}: ${suggested.method.label}',
+      '${l10n.method}: ${suggested.method.nameFor(context.languageCode)}',
       action: (label: l10n.undo, onTap: () => set(calculation)),
     );
   }
@@ -46,7 +46,10 @@ class CalculationSettingsView extends ConsumerWidget {
           label: l10n.method,
           value: calculation.method,
           hint: l10n.methodHint,
-          options: {for (final m in PrayerMethod.values) m: m.label},
+          options: {
+            for (final m in PrayerMethod.values)
+              m: m.nameFor(context.languageCode),
+          },
           onChanged: (m) => set(calculation.copyWith(method: m)),
         ),
         ChoiceTile<AsrMadhab>(

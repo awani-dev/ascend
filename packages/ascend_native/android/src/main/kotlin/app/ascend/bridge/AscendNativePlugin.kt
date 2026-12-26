@@ -64,7 +64,7 @@ class AscendNativePlugin :
             PlanStore(context).save(plan)
             TriggerScheduler(context).registerAll()
             Surfaces.refresh(context)
-            Widgets.publishPreviews(context, plan.inColorsOfNow())
+            Widgets.publishPreviews(context, plan)
             Notifications(context).removeUnusedChannels(plan)
         }
         Handler(Looper.getMainLooper()).post { callback(result) }

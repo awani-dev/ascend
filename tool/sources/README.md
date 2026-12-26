@@ -8,6 +8,7 @@
 | `quran-simple-clean.txt` | tanzil.net, Simple Clean. Search index only, never displayed | CC BY 3.0 |
 | `quran-data.xml` | tanzil.net metadata 1.0 | CC BY 3.0 |
 | `cities15000.txt` | geonames.org | CC BY 4.0 |
+| `city-names-ar.txt` | Written for this app: Arabic names of cities where GeoNames has none or a wrong one. Not reviewed by a second person | Ours |
 | `athkar/seen-*.json` | github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB | MIT |
 | `athkar/hisn.json` | `muslim_data_flutter` 1.5.0 on pub.dev, Hisn al-Muslim, exported from its database | Apache 2.0 |
 | `athkar/second-copy.json` | github.com/asellam/HisnElMuslim, typed from the printed book. Repeat counts and checking only | MIT |

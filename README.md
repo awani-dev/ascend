@@ -210,7 +210,6 @@ On both platforms:
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
 - [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
-- [ ] Switch on the colours of the day. At the next prayer, with the app closed, the widget and the next notification have the new colour, and so has the app when it is opened.
 - [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
 - [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
@@ -229,7 +228,8 @@ On both platforms:
 - [ ] With **Time format** on "Same as phone", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
 - [ ] Choose another **App font** in the settings. Every page and title changes, the text of the Quran does not.
 - [ ] On home, the last button is the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter.
-- [ ] Shortly before Dhuhr and before Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time. The sun glows black meanwhile.
+- [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
+- [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] At night, drag the sun along its path under the horizon. The sun looks the same as by day. The names stay easy to read and step aside for it, and letting go returns to now.
 - [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.

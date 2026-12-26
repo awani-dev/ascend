@@ -10,6 +10,7 @@ import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
@@ -28,6 +29,7 @@ final class AppSettings {
     this.notifications = const NotificationSettings(),
     this.alarmDefaults = const AlarmDefaults(),
     this.alarmOrder = const AlarmOrder(),
+    this.home = const HomeLayout(),
     this.athkar = const AthkarSettings(),
     this.quran = const QuranSettings(),
     this.zad = const ZadSettings(),
@@ -118,6 +120,12 @@ final class AppSettings {
         const AlarmOrder(),
         isNew: true,
       ),
+      home: section(
+        'home',
+        HomeLayout.fromJson,
+        const HomeLayout(),
+        isNew: true,
+      ),
       fasting: section(
         'fasting',
         FastingSettings.fromJson,
@@ -199,6 +207,7 @@ final class AppSettings {
   final NotificationSettings notifications;
   final AlarmDefaults alarmDefaults;
   final AlarmOrder alarmOrder;
+  final HomeLayout home;
   final AthkarSettings athkar;
   final QuranSettings quran;
   final ZadSettings zad;
@@ -229,6 +238,7 @@ final class AppSettings {
     NotificationSettings? notifications,
     AlarmDefaults? alarmDefaults,
     AlarmOrder? alarmOrder,
+    HomeLayout? home,
     AthkarSettings? athkar,
     QuranSettings? quran,
     ZadSettings? zad,
@@ -247,6 +257,7 @@ final class AppSettings {
     notifications: notifications ?? this.notifications,
     alarmDefaults: alarmDefaults ?? this.alarmDefaults,
     alarmOrder: alarmOrder ?? this.alarmOrder,
+    home: home ?? this.home,
     athkar: athkar ?? this.athkar,
     quran: quran ?? this.quran,
     zad: zad ?? this.zad,
@@ -268,6 +279,7 @@ final class AppSettings {
     'notifications': notifications.toJson(),
     'alarmDefaults': alarmDefaults.toJson(),
     'alarmOrder': alarmOrder.toJson(),
+    'home': home.toJson(),
     'athkar': athkar.toJson(),
     'quran': quran.toJson(),
     'zad': zad.toJson(),

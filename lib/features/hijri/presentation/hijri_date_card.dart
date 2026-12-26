@@ -54,7 +54,7 @@ class HijriDateCard extends ConsumerWidget {
         Icons.chevron_right_outlined,
         color: colors.onSurfaceVariant,
       ),
-      below: const FastingQuestion(),
+      below: const Column(children: [FastingQuestion(), IftarRow()]),
       onTap: () => unawaited(context.push('/calendar')),
     );
   }

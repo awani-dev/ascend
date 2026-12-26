@@ -643,8 +643,6 @@
   "colorPink": "گلابی",
   "compassOffBy": "سمت اندازاً ہے: {degrees}° تک غلط ہو سکتی ہے۔",
   "qiblaAhead": "قبلہ تقریباً آپ کے سامنے ہے۔",
-  "dayColor": "دن کے رنگ",
-  "dayColorHint": "نمایاں رنگ ہر نماز کے وقت اور طلوعِ آفتاب پر بدلتا ہے، فجر سے رات تک۔",
   "searchLimited": "صرف پہلی {count} آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔",
   "fastDaysUndone": "الگ دنوں کی تبدیلیاں ہٹا دی گئیں",
   "settingsReset": "ترتیبات ابتدائی حالت پر آ گئیں",
@@ -878,5 +876,11 @@
   "firstTenDays": "پہلے 10 دن",
   "lastTenDays": "آخری 10 دن",
   "firstTenDaysOf": "{month} کے پہلے 10 دن",
-  "lastTenDaysOf": "{month} کے آخری 10 دن"
+  "lastTenDaysOf": "{month} کے آخری 10 دن",
+  "arrangeHome": "ہوم ترتیب دیں",
+  "arrangeHomeHint": "ہوم کے کسی کارڈ کو دبائے رکھ کر دوسری جگہ لے جائیں۔",
+  "hideCard": "{name} چھپائیں",
+  "halfWidth": "آدھی چوڑائی",
+  "fullWidth": "پوری چوڑائی",
+  "hiddenCards": "چھپے ہوئے کارڈ"
 }

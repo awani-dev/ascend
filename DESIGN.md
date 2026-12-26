@@ -136,7 +136,7 @@ Everything below it stays calm. Pages are flat, standard Material components on 
 
 A deep green-teal by default, on surfaces tinted faintly towards it.
 
-The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, purple, red, orange, olive or black and white, any other hue from a line of 72 (`AccentWheel`), use the wallpaper's colour, let it change with the time of day (`dayAccents`), or pure black (`#000000`) backgrounds.
+The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, purple, red, orange, olive or black and white, any other hue from a line of 72 (`AccentWheel`), use the wallpaper's colour, or pure black (`#000000`) backgrounds.
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item and progress.
@@ -225,10 +225,13 @@ Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 On the sky: the city, which can be changed there, and at the other end the compass, which opens the Qibla. Under it, cards that are all 64 high as long as their words fit (`HomeRow`), in this order:
 
 - the Hijri date with the moon, which opens the calendar. What there is to say or ask about the fast of the day is on the same card
-- the time left until iftar, from Fajr to Maghrib on a day of fasting (`NowCard`)
 - the next two times and "See the whole day", which opens `/day`
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 - one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
+
+The time left until iftar is a 48px line in the accent colour at the foot of the date card, from Fajr to Maghrib on a day of fasting.
+
+Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 
 A button never says the same as another one beside it.
 
@@ -255,7 +258,7 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 `EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
-A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It glows black while voluntary prayer is forbidden, always together with words that say so. Clouds are decoration, not weather.
+A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. The sun follows its arc by day and goes on under the horizon by night, and it can be dragged to look at another time. It looks the same all day and night; words alone say when voluntary prayer is forbidden. Clouds are decoration, not weather.
 
 ### Motion
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.

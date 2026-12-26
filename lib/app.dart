@@ -36,6 +36,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     _router.routerDelegate.addListener(_showStatusBar);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _onOpen();
+      unawaited(_updatePlaceName());
       unawaited(_showLostSettings());
     });
   }
@@ -114,6 +115,30 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     );
   }
 
+  /// A place keeps the Arabic name it was saved with. A new version of the app
+  /// may know a better one.
+  Future<void> _updatePlaceName() async {
+    final place = ref.read(settingsProvider).place;
+    if (place == null) return;
+    final AppServices(:cities, :log) = ref.read(servicesProvider);
+    try {
+      final city = await cities.nearest(place.point);
+      if (!mounted ||
+          city == null ||
+          city.name != place.name ||
+          city.arabicName == place.arabicName ||
+          ref.read(settingsProvider).place != place) {
+        return;
+      }
+      await ref
+          .read(settingsProvider.notifier)
+          .setPlace(place.withArabicName(city.arabicName));
+    } on Object catch (error, stack) {
+      // The name can wait. The place itself is fine.
+      log.add(error, stack);
+    }
+  }
+
   /// Says so once when saved settings could not be read.
   Future<void> _showLostSettings() async {
     final AppServices(settings: repository, :log) = ref.read(servicesProvider);
@@ -150,7 +175,7 @@ class _AscendAppState extends ConsumerState<AscendApp> {
 
   @override
   Widget build(BuildContext context) {
-    final appearance = ref.watch(appearanceProvider);
+    final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
     final language = ref.watch(
       settingsProvider.select((s) => s.display.language),
     );

@@ -4,19 +4,28 @@ import 'package:material_ui/material_ui.dart';
 /// Buttons of the same size beside each other. Large words need the whole
 /// width, and so does a button alone, so then they are below each other.
 class HomeTiles extends StatelessWidget {
-  const new({required this.children, super.key});
+  const new({required this.children, this.leavesRoom = false, super.key});
   final List<Widget> children;
+
+  /// Whether a button alone keeps its half, to show the room beside it.
+  final bool leavesRoom;
+
+  /// Whether the words are small enough for two buttons in a row.
+  static bool fitBeside(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.15;
 
   @override
   Widget build(BuildContext context) =>
-      children.length > 1 &&
-          MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.15
+      (children.length > 1 || leavesRoom) && fitBeside(context)
       ? _SideBySide(
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.sm,
-              children: [for (final child in children) Expanded(child: child)],
+              children: [
+                for (final child in children) Expanded(child: child),
+                if (children.length == 1) const Spacer(),
+              ],
             ),
           ),
         )
@@ -80,12 +89,7 @@ class HomeTile extends StatelessWidget {
         data: IconThemeData(color: colors.primary),
         child: icon,
       ),
-      title: isNarrow
-          ? FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(title, maxLines: 1, softWrap: false),
-            )
-          : Text(title),
+      title: _Title(title, isNarrow: isNarrow),
       detail: detail,
       trailing: isNarrow
           ? null
@@ -104,31 +108,44 @@ class NowCard extends StatelessWidget {
     required this.detail,
     required this.trailing,
     required this.onTap,
-    this.titleSpoken,
-    this.hint,
     super.key,
   });
 
   final Widget icon;
   final String title;
-
-  /// For screen readers, when [title] is shortened.
-  final String? titleSpoken;
   final String? detail;
   final Widget trailing;
-  final String? hint;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => HomeRow(
-    isNow: true,
-    icon: icon,
-    title: Text(title, semanticsLabel: titleSpoken),
-    detail: detail == null ? null : Text(detail!),
-    trailing: trailing,
-    hint: hint,
-    onTap: onTap,
-  );
+  Widget build(BuildContext context) {
+    final isNarrow = _SideBySide.of(context);
+    return HomeRow(
+      isNow: true,
+      isNarrow: isNarrow,
+      icon: icon,
+      title: _Title(title, isNarrow: isNarrow),
+      detail: detail == null ? null : Text(detail!),
+      trailing: isNarrow ? null : trailing,
+      onTap: onTap,
+    );
+  }
+}
+
+/// Shrinks rather than going on in a second line where there is little room.
+class _Title extends StatelessWidget {
+  const new(this.text, {required this.isNarrow});
+
+  final String text;
+  final bool isNarrow;
+
+  @override
+  Widget build(BuildContext context) => isNarrow
+      ? FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(text, maxLines: 1, softWrap: false),
+        )
+      : Text(text);
 }
 
 /// The cards of home. All of them have the same height as long as their words
@@ -141,7 +158,6 @@ class HomeRow extends StatelessWidget {
     this.detail,
     this.trailing,
     this.below,
-    this.hint,
     this.tooltip,
     this.isNow = false,
     this.isNarrow = false,
@@ -155,7 +171,6 @@ class HomeRow extends StatelessWidget {
 
   /// Part of the card, but not of the button.
   final Widget? below;
-  final String? hint;
 
   /// Where the button leads, if its words do not say so.
   final String? tooltip;
@@ -174,7 +189,6 @@ class HomeRow extends StatelessWidget {
     final ink = isNow ? colors.onPrimaryContainer : colors.onSurface;
     Widget button = Semantics(
       button: true,
-      hint: hint,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

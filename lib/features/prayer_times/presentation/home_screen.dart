@@ -1,23 +1,16 @@
 import 'dart:async';
 
-import 'package:ascend/core/home_tile.dart';
-import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/fasting/presentation/fasting_question.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
+import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
-import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
-import 'package:ascend/features/quran/presentation/continue_button.dart';
-import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -42,8 +35,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   /// The land at the foot of the sky already has the page's colour.
   static const _land = 24.0;
-
-  /// As low as a button may be, so that everything is in view.
 
   @override
   void initState() {
@@ -71,7 +62,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final schedule = ref.watch(prayerScheduleProvider);
     const bar = _Bar();
     final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
-    return Scaffold(
+    final isArranging = ref.watch(isArrangingHomeProvider);
+    final stopArranging = ref.read(isArrangingHomeProvider.notifier).stop;
+    final page = Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: isArranging
+          ? FloatingActionButton.extended(
+              onPressed: stopArranging,
+              icon: const Icon(Icons.check_outlined),
+              label: Text(context.l10n.done),
+            )
+          : null,
       body: Stack(
         children: [
           HidesStatusBar(
@@ -102,25 +103,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
-                          const Entrance(order: 1, child: HijriDateCard()),
-                          const SizedBox(height: Space.sm),
-                          const Entrance(order: 1, child: IftarCard()),
-                          if (hasTimes) ...[
-                            const Entrance(order: 1, child: UpcomingTimes()),
-                            const SizedBox(height: Space.sm),
-                          ],
-                          Entrance(
-                            order: 2,
-                            child: HomeTiles(
-                              children: [
-                                const ContinueReadingButton(),
-                                if (ref.watch(hasMemorizeTileProvider))
-                                  const MemorizeTile(),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: Space.sm),
-                          const Entrance(order: 2, child: DhikrTile()),
+                          ArrangedCards(hasTimes: hasTimes),
                         ],
                       ),
                     ),
@@ -134,6 +117,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
+    );
+    return PopScope(
+      canPop: !isArranging,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) stopArranging();
+      },
+      child: page,
     );
   }
 }

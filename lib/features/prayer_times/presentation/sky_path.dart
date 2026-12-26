@@ -11,9 +11,6 @@ typedef SkySpan = ({
 
   /// Prayers from [start] to [end]. By night they are named.
   List<({DateTime at, String name})> marks,
-
-  /// When voluntary prayers are forbidden, by day.
-  List<({DateTime start, DateTime end})> forbidden,
 });
 
 /// The way of the sun: over the land by day, and under it by night. The lowest
@@ -145,9 +142,6 @@ typedef SkyFrame = ({
   /// Null where the sun does not rise or set.
   SkySpan? span,
   DateTime at,
-
-  /// How black the sun is, from 0 to 1.
-  double black,
 
   /// How far the page has scrolled.
   double scrolled,

@@ -1,33 +1,56 @@
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 
 enum PrayerMethod {
-  muslimWorldLeague('Muslim World League'),
-  egyptian('Egyptian General Authority of Survey'),
-  ummAlQura('Umm al-Qura, Makkah'),
-  karachi('University of Islamic Sciences, Karachi'),
-  northAmerica('ISNA, North America'),
-  moonsighting('Moonsighting Committee'),
-  algerian('Algerian Ministry of Religious Affairs'),
-  tunisian('Tunisian Ministry of Religious Affairs'),
-  moroccan('Moroccan Ministry of Habous'),
-  france('Musulmans de France (UOIF)'),
-  portugal('Islamic Community of Lisbon'),
-  turkiye('Diyanet, Türkiye'),
-  russia('Spiritual Administration of Muslims of Russia'),
-  dubai('Dubai'),
-  gulf('Gulf Region'),
-  kuwait('Kuwait'),
-  qatar('Qatar'),
-  jordan('Jordan'),
-  singapore('Singapore (MUIS)'),
-  indonesian('Indonesia (Kemenag)'),
-  tehran('Institute of Geophysics, Tehran'),
-  jafari('Jafari (Leva Institute, Qum)');
+  muslimWorldLeague('Muslim World League', 'رابطة العالم الإسلامي'),
+  egyptian(
+    'Egyptian General Authority of Survey',
+    'الهيئة المصرية العامة للمساحة',
+  ),
+  ummAlQura('Umm al-Qura, Makkah', 'أم القرى، مكة المكرمة'),
+  karachi(
+    'University of Islamic Sciences, Karachi',
+    'جامعة العلوم الإسلامية، كراتشي',
+  ),
+  northAmerica('ISNA, North America', 'الجمعية الإسلامية لأمريكا الشمالية'),
+  moonsighting('Moonsighting Committee', 'لجنة رؤية الهلال'),
+  algerian(
+    'Algerian Ministry of Religious Affairs',
+    'وزارة الشؤون الدينية والأوقاف الجزائرية',
+  ),
+  tunisian(
+    'Tunisian Ministry of Religious Affairs',
+    'وزارة الشؤون الدينية التونسية',
+  ),
+  moroccan(
+    'Moroccan Ministry of Habous',
+    'وزارة الأوقاف والشؤون الإسلامية المغربية',
+  ),
+  france('Musulmans de France (UOIF)', 'مسلمو فرنسا'),
+  portugal('Islamic Community of Lisbon', 'الجماعة الإسلامية في لشبونة'),
+  turkiye('Diyanet, Türkiye', 'رئاسة الشؤون الدينية، تركيا'),
+  russia(
+    'Spiritual Administration of Muslims of Russia',
+    'الإدارة الدينية لمسلمي روسيا',
+  ),
+  dubai('Dubai', 'دبي'),
+  gulf('Gulf Region', 'منطقة الخليج'),
+  kuwait('Kuwait', 'الكويت'),
+  qatar('Qatar', 'قطر'),
+  jordan('Jordan', 'الأردن'),
+  singapore('Singapore (MUIS)', 'سنغافورة'),
+  indonesian('Indonesia (Kemenag)', 'إندونيسيا'),
+  tehran('Institute of Geophysics, Tehran', 'معهد الجيوفيزياء، طهران'),
+  jafari('Jafari (Leva Institute, Qum)', 'الجعفري (معهد ليفا، قم)');
 
-  new(this.label);
+  new(this._name, this._arabicName);
 
-  /// Proper name of the issuing body. Not translated.
-  final String label;
+  /// Proper names of the issuing bodies. In other languages they stay as they
+  /// are.
+  final String _name;
+  final String _arabicName;
+
+  String nameFor(String languageCode) =>
+      languageCode == 'ar' ? _arabicName : _name;
 
   /// Offline suggestion from the ISO country code.
   static PrayerMethod suggestedFor(String? countryCode) =>

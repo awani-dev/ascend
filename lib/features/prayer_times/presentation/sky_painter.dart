@@ -37,7 +37,7 @@ class SkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final (:sky, :seconds, :span, :at, :black, :scrolled) = frame();
+    final (:sky, :seconds, :span, :at, :scrolled) = frame();
     final isDay = span?.isDay ?? false;
     final isNight = span != null && !isDay;
     final path = SkyPath(
@@ -119,9 +119,9 @@ class SkyPainter extends CustomPainter {
     void drawWay() {
       if (span == null) return;
       _drawArc(canvas, path, now);
-      _drawSun(canvas, size, body, seconds, black);
+      _drawSun(canvas, size, body, seconds);
       for (final mark in span.marks) {
-        _drawMark(canvas, path, fraction(mark.at), now, black);
+        _drawMark(canvas, path, fraction(mark.at), now);
       }
     }
 
@@ -170,8 +170,6 @@ class SkyPainter extends CustomPainter {
     }
   }
 
-  static const _ember = Color(0xFF9A4A12);
-
   static const _sunRadius = 15.0;
   static const _gapRadius = 26.0;
 
@@ -212,21 +210,13 @@ class SkyPainter extends CustomPainter {
     );
   }
 
-  /// The dot of a prayer. In front of the sun it turns dark, or stays light if
-  /// the sun is [black]. The way then shows across the sun too, as a dot alone
-  /// in the middle would make it look like an eye.
-  void _drawMark(
-    Canvas canvas,
-    SkyPath path,
-    double mark,
-    double now,
-    double black,
-  ) {
+  /// The dot of a prayer. In front of the sun it turns dark. The way then shows
+  /// across the sun too, as a dot alone in the middle would look like an eye.
+  void _drawMark(Canvas canvas, SkyPath path, double mark, double now) {
     final at = path.at(mark);
     final sun = path.at(now);
     final color = mark <= now ? sunlight : Colors.white;
     final onSun = 1 - _smooth(_sunRadius, _gapRadius, (at - sun).distance);
-    final ink = Color.lerp(_ground, color, black)!;
     if (onSun > 0) {
       canvas
         ..save()
@@ -238,54 +228,22 @@ class SkyPainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2
-            ..color = ink.withValues(alpha: 0.7 * onSun),
+            ..color = _ground.withValues(alpha: 0.7 * onSun),
         )
         ..restore();
     }
     canvas
       ..drawCircle(at, 9, Paint()..color = color.withValues(alpha: 0.2))
       ..drawCircle(at, 4.5 + 1.5 * onSun, Paint()..color = color)
-      ..drawCircle(at, 4.5, Paint()..color = ink.withValues(alpha: onSun));
+      ..drawCircle(at, 4.5, Paint()..color = _ground.withValues(alpha: onSun));
   }
 
-  /// How black the sun should be at [at]. It turns slowly before a forbidden
-  /// time and is black from its first minute to its last. At sunrise and
-  /// sunset, where the day begins and ends, it turns within that time.
-  static double blackness(SkySpan? span, DateTime at) {
-    if (span == null) return 0;
-    var black = 0.0;
-    for (final (:start, :end) in span.forbidden) {
-      final since = at.difference(start).inMilliseconds / 60000;
-      final until = end.difference(at).inMilliseconds / 60000;
-      final rise = start.isAfter(span.start)
-          ? _smooth(-12, 0, since)
-          : _smooth(0, 4, since);
-      final fall = end.isBefore(span.end)
-          ? _smooth(-6, 0, until)
-          : _smooth(0, 2, until);
-      black = math.max(black, math.min(rise, fall));
-    }
-    return black;
-  }
-
-  /// White-hot in the middle, and the same by day and by night. While prayer is
-  /// forbidden it glows [black], with a thin edge of light to keep its shape.
-  void _drawSun(
-    Canvas canvas,
-    Size size,
-    Offset center,
-    double seconds,
-    double black,
-  ) {
+  /// White-hot in the middle, and the same by day and by night.
+  void _drawSun(Canvas canvas, Size size, Offset center, double seconds) {
     const radius = _sunRadius;
     final breath =
         math.sin(seconds * 0.8) * 0.5 + math.sin(seconds * 1.9) * 0.2;
-    final bloom = radius * (3.1 + 0.22 * breath) + 13 * black;
-    // It goes out like an ember; straight to black it would turn grey.
-    Color dimmed(Color color) => black < 0.5
-        ? Color.lerp(color, _ember, black * 2)!
-        : Color.lerp(_ember, Colors.black, black * 2 - 1)!;
-    final glow = dimmed(sunlight);
+    final bloom = radius * (3.1 + 0.22 * breath);
     canvas
       ..save()
       // The land covers no more than this.
@@ -298,9 +256,9 @@ class SkyPainter extends CustomPainter {
             center,
             bloom,
             [
-              glow.withValues(alpha: 0.85 + 0.15 * black),
-              glow.withValues(alpha: 0.3 + 0.35 * black),
-              glow.withValues(alpha: 0),
+              sunlight.withValues(alpha: 0.85),
+              sunlight.withValues(alpha: 0.3),
+              sunlight.withValues(alpha: 0),
             ],
             const [0.25, 0.48, 1],
           ),
@@ -315,18 +273,10 @@ class SkyPainter extends CustomPainter {
             radius,
             [
               for (final white in const [1.0, 0.65, 0.12])
-                dimmed(Color.lerp(sunlight, Colors.white, white)!),
+                Color.lerp(sunlight, Colors.white, white)!,
             ],
             const [0, 0.6, 1],
           ),
-      )
-      ..drawCircle(
-        center,
-        radius,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = sunlight.withValues(alpha: 0.7 * black),
       );
   }
 

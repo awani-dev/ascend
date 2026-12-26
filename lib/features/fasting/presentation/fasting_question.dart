@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -103,7 +103,7 @@ class _FastingAnswerButton extends ConsumerWidget {
 }
 
 /// The fast in a few words, with the date. A tap changes the answer. From
-/// Fajr to Maghrib an [IftarCard] says more.
+/// Fajr to Maghrib the [IftarRow] says more.
 class FastingNote extends ConsumerWidget {
   const new({required this.color, required this.activeColor, super.key});
 
@@ -154,9 +154,9 @@ int _minutesUntil(WidgetRef ref, DateTime maghrib) => ref.watch(
   nowProvider.select((now) => maghrib.difference(now).startedMinutes),
 );
 
-/// The time left of the fast from Fajr on, as the one thing that matters now. A
-/// tap changes the answer.
-class IftarCard extends ConsumerWidget {
+/// The time left of the fast from Fajr on, as a line at the foot of the card
+/// with the date. A tap changes the answer.
+class IftarRow extends ConsumerWidget {
   const new({super.key});
 
   @override
@@ -171,17 +171,46 @@ class IftarCard extends ConsumerWidget {
     }
     final l10n = context.l10n;
     final format = ref.formatter(context);
+    final theme = Theme.of(context);
+    final ink = theme.colorScheme.onPrimaryContainer;
     final minutes = _minutesUntil(ref, maghrib);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: NowCard(
-        icon: const Icon(Icons.nightlight_outlined),
-        title: l10n.iftarIn(format.shortDuration(minutes)),
-        titleSpoken: l10n.iftarIn(format.timeLeft(minutes)),
-        detail: l10n.fasting,
-        trailing: Text(format.time(maghrib, zone)),
-        hint: l10n.changeAnswer,
-        onTap: ref.read(_changingAnswerProvider.notifier).start,
+    return Semantics(
+      button: true,
+      hint: l10n.changeAnswer,
+      child: Material(
+        color: theme.colorScheme.primaryContainer,
+        child: InkWell(
+          onTap: ref.read(_changingAnswerProvider.notifier).start,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.xl,
+                vertical: Space.xs,
+              ),
+              child: DefaultTextStyle.merge(
+                style: theme.textTheme.titleSmall?.copyWith(color: ink),
+                child: Row(
+                  spacing: Space.lg,
+                  children: [
+                    // As wide as the moon above it.
+                    SizedBox(
+                      width: 28,
+                      child: Icon(Icons.nightlight_outlined, color: ink),
+                    ),
+                    Expanded(
+                      child: Text(
+                        l10n.iftarIn(format.shortDuration(minutes)),
+                        semanticsLabel: l10n.iftarIn(format.timeLeft(minutes)),
+                      ),
+                    ),
+                    Text(format.time(maghrib, zone)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

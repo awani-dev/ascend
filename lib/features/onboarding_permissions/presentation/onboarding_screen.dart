@@ -367,7 +367,10 @@ class _MethodStep extends ConsumerWidget {
         ChoiceTile<PrayerMethod>(
           label: l10n.method,
           value: calculation.method,
-          options: {for (final m in PrayerMethod.values) m: m.label},
+          options: {
+            for (final m in PrayerMethod.values)
+              m: m.nameFor(context.languageCode),
+          },
           onChanged: (m) => ref.change(
             (s) => s.copyWith(calculation: s.calculation.copyWith(method: m)),
           ),

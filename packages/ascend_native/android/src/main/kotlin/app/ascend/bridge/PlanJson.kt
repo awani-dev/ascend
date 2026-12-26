@@ -147,15 +147,6 @@ internal object PlanJson {
         .put("wPlace", s.widgetShowPlace).put("wPrayers", s.widgetShowPrayers)
         .put("rCountdown", s.reminderCountdown).put("rPopUp", s.reminderPopUp)
         .put("rLockScreen", s.reminderOnLockScreen).put("rMinutes", s.reminderMinutes)
-        .put(
-            "day",
-            s.dayColors.toJson {
-                JSONObject().put("until", it.untilPrayerId).putOpt("color", it.color)
-                    .put("accentLight", it.accentLight).put("accentDark", it.accentDark)
-                    .put("wLight", encodePalette(it.widgetInLight))
-                    .put("wDark", encodePalette(it.widgetInDark))
-            },
-        )
 
     private fun decodeStyle(o: JSONObject) = NativeStyle(
         color = if (o.has("color")) o.getLong("color") else null,
@@ -186,16 +177,6 @@ internal object PlanJson {
         reminderPopUp = o.optBoolean("rPopUp", true),
         reminderOnLockScreen = o.optBoolean("rLockScreen", true),
         reminderMinutes = o.optLong("rMinutes", 0),
-        dayColors = o.optJSONArray("day")?.objects().orEmpty().map {
-            NativeDayColors(
-                untilPrayerId = it.getString("until"),
-                color = if (it.has("color")) it.getLong("color") else null,
-                accentLight = it.getLong("accentLight"),
-                accentDark = it.getLong("accentDark"),
-                widgetInLight = decodePalette(it.getJSONObject("wLight")),
-                widgetInDark = decodePalette(it.getJSONObject("wDark")),
-            )
-        },
     )
 
     private fun encodePalette(p: NativePalette) = JSONObject()

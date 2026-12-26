@@ -2123,12 +2123,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qiblaAhead => '克尔白大致在您前方。';
 
   @override
-  String get dayColor => '一日色彩';
-
-  @override
-  String get dayColorHint => '强调色随每次礼拜时间和日出而变化，从黎明到夜晚。';
-
-  @override
   String searchLimited(String count) {
     return '仅显示前 $count 节经文。再加一个词可缩小范围。';
   }
@@ -3010,4 +3004,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month最后10天';
   }
+
+  @override
+  String get arrangeHome => '调整首页';
+
+  @override
+  String get arrangeHomeHint => '按住首页上的卡片即可移动。';
+
+  @override
+  String hideCard(String name) {
+    return '隐藏$name';
+  }
+
+  @override
+  String get halfWidth => '半宽';
+
+  @override
+  String get fullWidth => '全宽';
+
+  @override
+  String get hiddenCards => '已隐藏的卡片';
 }

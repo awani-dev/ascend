@@ -701,8 +701,6 @@
   "compassOffBy": "Only approximate: it can be off by {degrees}°.",
   "@compassOffBy": {"placeholders": {"degrees": {"type": "String"}}},
   "qiblaAhead": "The Qibla is roughly ahead.",
-  "dayColor": "Colors of the day",
-  "dayColorHint": "The accent color changes with each prayer and at sunrise, from dawn to night.",
   "searchLimited": "Only the first {count} verses are shown. Add a word to find fewer.",
   "@searchLimited": {"placeholders": {"count": {"type": "String"}}},
   "fastDaysUndone": "Changes to single days were removed",
@@ -985,5 +983,12 @@
   "firstTenDaysOf": "First 10 days of {month}",
   "@firstTenDaysOf": {"placeholders": {"month": {"type": "String"}}},
   "lastTenDaysOf": "Last 10 days of {month}",
-  "@lastTenDaysOf": {"placeholders": {"month": {"type": "String"}}}
+  "@lastTenDaysOf": {"placeholders": {"month": {"type": "String"}}},
+  "arrangeHome": "Arrange home",
+  "arrangeHomeHint": "Hold a card on home to move it to another place.",
+  "hideCard": "Hide {name}",
+  "@hideCard": {"placeholders": {"name": {"type": "String"}}},
+  "halfWidth": "Half width",
+  "fullWidth": "Full width",
+  "hiddenCards": "Hidden cards"
 }

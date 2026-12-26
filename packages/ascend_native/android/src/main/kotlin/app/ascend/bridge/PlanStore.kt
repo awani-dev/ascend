@@ -27,11 +27,9 @@ class PlanStore(context: Context) {
         }
     }
 
-    /** The plan in the colours of this moment, so not one to save again. */
     fun load(): NativePlan? = synchronized(lock) {
         if (!planFile.baseFile.exists()) return null
         runCatching { PlanJson.decodePlan(JSONObject(String(planFile.readFully()))) }.getOrNull()
-            ?.inColorsOfNow()
     }
 
     var callbackHandle: Long

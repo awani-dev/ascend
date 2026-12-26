@@ -268,7 +268,7 @@ class _Words extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          item.virtue.of(language),
+          format.digits(item.virtue.of(language)),
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),

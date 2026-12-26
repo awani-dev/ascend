@@ -1,18 +1,18 @@
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
-import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
+import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
-import 'package:ascend/features/settings/presentation/day_accent_row.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether the phone offers the colours of its wallpaper.
@@ -37,9 +37,7 @@ class AppearanceSettingsView extends ConsumerWidget {
     final hasWallpaperColors =
         ref.watch(_hasWallpaperColorsProvider).value ?? false;
     // Without those colours, the accent shows even while they are on.
-    final showsAccent =
-        !appearance.followsDay &&
-        !(appearance.dynamicColor && hasWallpaperColors);
+    final showsAccent = !(appearance.dynamicColor && hasWallpaperColors);
     return SettingsColumn(
       children: [
         ChoiceTile<AppThemeMode>(
@@ -63,44 +61,28 @@ class AppearanceSettingsView extends ConsumerWidget {
             title: l10n.dynamicColor,
             subtitle: l10n.dynamicColorHint,
             value: appearance.dynamicColor,
-            onChanged: (v) => set(
-              appearance.copyWith(
-                dynamicColor: v,
-                followsDay: appearance.followsDay && !v,
-              ),
-            ),
+            onChanged: (v) => set(appearance.copyWith(dynamicColor: v)),
           ),
-        SettingSwitch(
-          title: l10n.dayColor,
-          subtitle: l10n.dayColorHint,
-          value: appearance.followsDay,
-          onChanged: (v) => set(
-            appearance.copyWith(
-              followsDay: v,
-              dynamicColor: appearance.dynamicColor && !v,
-            ),
-          ),
-        ),
-        EaseSize(
-          alignment: Alignment.topCenter,
-          child: appearance.followsDay
-              ? const DayAccentRow()
-              : const SizedBox(width: double.infinity),
-        ),
         SettingsHeading(l10n.accentColor),
         const SizedBox(height: 8),
         AccentPicker(
           appearance: appearance,
           shown: showsAccent ? appearance.seedColor : null,
-          onPicked: (seed) => set(
-            appearance.copyWith(
-              seedColor: seed,
-              dynamicColor: false,
-              followsDay: false,
-            ),
-          ),
+          onPicked: (seed) =>
+              set(appearance.copyWith(seedColor: seed, dynamicColor: false)),
         ),
         const AppIconPicker(),
+        const SettingsBreak(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.arrangeHome),
+          subtitle: Text(l10n.arrangeHomeHint),
+          trailing: const Icon(Icons.chevron_right_outlined),
+          onTap: () {
+            ref.read(isArrangingHomeProvider.notifier).start();
+            context.go('/');
+          },
+        ),
         SettingsHeading(l10n.font),
         FontTile<InterfaceFont>(
           label: l10n.interfaceFont,

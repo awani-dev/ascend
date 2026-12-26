@@ -232,6 +232,22 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('a saved place gets the better Arabic name of an update', (
+    tester,
+  ) async {
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      settings: AppSettings(
+        onboarded: true,
+        place: algiers.withArabicName(null),
+      ),
+    );
+    await tester.start(app);
+    expect(app.store.value.place?.arabicName, algiers.arabicName);
+    expect(app.store.value.place?.point, algiers.point);
+    await tester.leave();
+  });
+
   testWidgets('the Hijri date opens the calendar', (tester) async {
     final semantics = tester.ensureSemantics();
     await start(tester);
@@ -250,7 +266,7 @@ void main() {
       await tester.tap(find.text('Yes'));
       await tester.settle(10);
       final card = find.descendant(
-        of: find.byType(IftarCard),
+        of: find.byType(IftarRow),
         matching: find.text('Iftar in $left'),
       );
       expect(card, findsOneWidget);
@@ -342,6 +358,25 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     expect(find.text('No voluntary prayers until 12:59'), findsOneWidget);
+    expect(find.text('After the Asr prayer'), findsNothing);
+    await tester.leave();
+    // From Asr on, not only while the sun sinks.
+    for (final (hour, minute) in [(16, 30), (18, 40)]) {
+      await start(
+        tester,
+        hour: hour,
+        minute: minute,
+        calculator: const AdhanDartCalculator(),
+      );
+      expect(find.text('No voluntary prayers until 18:50'), findsOneWidget);
+      expect(
+        find.text('After the Asr prayer'),
+        hour == 16 ? findsOneWidget : findsNothing,
+      );
+      await tester.leave();
+    }
+    await start(tester, hour: 19, calculator: const AdhanDartCalculator());
+    expect(find.textContaining('No voluntary prayers until'), findsNothing);
     await tester.leave();
   });
 

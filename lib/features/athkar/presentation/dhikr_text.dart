@@ -20,10 +20,18 @@ class DhikrText extends ConsumerWidget {
     final size = ref.watch(
       settingsProvider.select((s) => s.appearance.athkarFontSize),
     );
-    final virtue = isArabic ? dhikr.virtue : dhikr.virtueEnglish;
-    final source = isArabic
-        ? dhikr.source
-        : dhikr.sourceEnglish ?? dhikr.source;
+    // The books are quoted with the numerals of their own edition.
+    final digits = ref.formatter(context).digits;
+    final words = digits(dhikr.arabic);
+    final virtue = digits(
+      (isArabic ? dhikr.virtue : dhikr.virtueEnglish) ?? '',
+    );
+    final source = digits(
+      isArabic ? dhikr.source : dhikr.sourceEnglish ?? dhikr.source,
+    );
+    final translation = isArabic || dhikr.translation == null
+        ? null
+        : digits(dhikr.translation!);
     return BackToTop(
       after: 200,
       child: ListView(
@@ -34,10 +42,10 @@ class DhikrText extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
               child: Text(
-                dhikr.arabic,
+                words,
                 textDirection: TextDirection.rtl,
                 style: ref.arabicStyle(
-                  dhikr.arabic,
+                  words,
                   size,
                   height: 1.95,
                   color: theme.colorScheme.onSurface,
@@ -45,18 +53,18 @@ class DhikrText extends ConsumerWidget {
               ),
             ),
           ),
-          if (!isArabic && dhikr.translation != null) ...[
+          if (translation != null) ...[
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
-                dhikr.translation!,
+                translation,
                 textDirection: TextDirection.ltr,
                 style: theme.textTheme.bodyLarge,
               ),
             ),
           ],
-          if (virtue != null && virtue.isNotEmpty) ...[
+          if (virtue.isNotEmpty) ...[
             const SizedBox(height: 16),
             Card(
               color: theme.colorScheme.secondaryContainer,
@@ -100,13 +108,7 @@ class DhikrText extends ConsumerWidget {
                 tooltip: context.l10n.share,
                 // The text as published, with its source.
                 onPressed: () => unawaited(
-                  shareText(
-                    [
-                      dhikr.arabic,
-                      if (!isArabic) ?dhikr.translation,
-                      source,
-                    ].join('\n\n'),
-                  ),
+                  shareText([words, ?translation, source].join('\n\n')),
                 ),
                 icon: const Icon(Icons.share_outlined),
               ),

@@ -643,8 +643,6 @@
   "colorPink": "Merah muda",
   "compassOffBy": "Arah perkiraan: bisa meleset {degrees}°.",
   "qiblaAhead": "Kiblat kira-kira di depan Anda.",
-  "dayColor": "Warna sepanjang hari",
-  "dayColorHint": "Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam.",
   "searchLimited": "Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.",
   "fastDaysUndone": "Perubahan hari tertentu dihapus",
   "settingsReset": "Setelan kembali ke bawaan",
@@ -878,5 +876,11 @@
   "firstTenDays": "10 hari pertama",
   "lastTenDays": "10 hari terakhir",
   "firstTenDaysOf": "10 hari pertama {month}",
-  "lastTenDaysOf": "10 hari terakhir {month}"
+  "lastTenDaysOf": "10 hari terakhir {month}",
+  "arrangeHome": "Atur beranda",
+  "arrangeHomeHint": "Tekan lama sebuah kartu di beranda untuk memindahkannya.",
+  "hideCard": "Sembunyikan {name}",
+  "halfWidth": "Setengah lebar",
+  "fullWidth": "Lebar penuh",
+  "hiddenCards": "Kartu tersembunyi"
 }

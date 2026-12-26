@@ -12,14 +12,11 @@ Map<String, Object?> migrateSettings(Map<String, Object?> json) =>
       _ => json,
     };
 
-/// Version 6 can let the time of day set the accent.
+/// Version 6 had one more choice of the accent, which is gone again. Settings
+/// that still name it are read without it.
 Map<String, Object?> _toVersion6(Map<String, Object?> json) => {
   ...json,
   'schema': 6,
-  'appearance': {
-    ...json['appearance']! as Map<String, Object?>,
-    'followsDay': false,
-  },
 };
 
 /// Version 5 follows the clock of the phone. Before, 24 hours were the default,

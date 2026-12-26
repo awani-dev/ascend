@@ -47,7 +47,19 @@ void main() {
         final schedule = scheduleIn(place);
         for (var month = 1; month <= 12; month++) {
           final day = schedule.day(CivilDate(2026, month, 15)).valueOrNull!;
-          final [sunrise, noon, sunset] = day.forbidden;
+          final [afterFajr, sunrise, noon, afterAsr, sunset] = day.forbidden;
+          expect(afterFajr.time, ForbiddenTime.afterFajr);
+          expect(afterFajr.start, day[Prayer.fajr]);
+          expect(afterFajr.end, sunrise.start);
+          expect(afterAsr.time, ForbiddenTime.afterAsr);
+          expect(afterAsr.start, day[Prayer.asr]);
+          expect(afterAsr.end, sunset.start);
+          // One goes over into the next.
+          expect(day.forbiddenUntil(day[Prayer.fajr]), sunrise.end);
+          expect(day.forbiddenUntil(day[Prayer.asr]), day[Prayer.maghrib]);
+          expect(day.forbiddenUntil(noon.start), day[Prayer.dhuhr]);
+          expect(day.forbiddenUntil(day[Prayer.dhuhr]), isNull);
+          expect(day.forbiddenUntil(day[Prayer.maghrib]), isNull);
           expect(sunrise.time, ForbiddenTime.sunrise);
           expect(sunrise.start, day[Prayer.sunrise]);
           expect(sunrise.end, day.duha!.start);
@@ -79,8 +91,8 @@ void main() {
         [for (final time in plain.forbidden) time.start],
       );
       // They last until the prayer the user sees.
-      expect(adjusted.forbidden[1].end, adjusted[Prayer.dhuhr]);
-      expect(adjusted.forbidden[2].end, adjusted[Prayer.maghrib]);
+      expect(adjusted.forbidden[2].end, adjusted[Prayer.dhuhr]);
+      expect(adjusted.forbidden[4].end, adjusted[Prayer.maghrib]);
     });
   });
 }

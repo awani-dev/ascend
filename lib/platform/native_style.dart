@@ -1,10 +1,7 @@
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/domain/appearance_settings.dart';
-import 'package:ascend/features/settings/domain/day_accent.dart';
 import 'package:ascend/platform/surface_palette.dart';
 import 'package:ascend_native/ascend_native.dart';
 import 'package:flutter/widgets.dart' show Brightness;
@@ -14,8 +11,8 @@ NativeStyle nativeStyle(AppSettings settings) {
   final notifications = settings.notifications;
   final widget = settings.widget;
   final appearance = settings.appearance;
-  NativePalette palette(AppearanceSettings look, Brightness phone) {
-    final colors = SurfacePalette.of(widget.theme, look, phone: phone);
+  NativePalette palette(Brightness phone) {
+    final colors = SurfacePalette.of(widget.theme, appearance, phone: phone);
     return NativePalette(
       background: colors.background.toARGB32(),
       text: colors.text.toARGB32(),
@@ -24,33 +21,17 @@ NativeStyle nativeStyle(AppSettings settings) {
     );
   }
 
-  int accent(AppearanceSettings look, Brightness brightness) =>
-      notificationAccent(
-        notifications.color,
-        brightness,
-        AscendTheme.accent(look.seedColor, brightness).primary,
-      ).toARGB32();
-  int? color(AppearanceSettings look) => switch (notifications.color) {
-    NotificationColor.amber => 0xFFB86A00,
-    NotificationColor.accent => look.seedColor,
-    NotificationColor.neutral => null,
-  };
-  const times = Prayer.values;
+  int accent(Brightness brightness) => notificationAccent(
+    notifications.color,
+    brightness,
+    AscendTheme.accent(appearance.seedColor, brightness).primary,
+  ).toARGB32();
   return NativeStyle(
-    color: color(appearance),
-    dayColors: [
-      if (appearance.followsDay && !appearance.dynamicColor)
-        for (final (i, time) in times.indexed)
-          if (appearance.at(time) case final look)
-            NativeDayColors(
-              untilPrayerId: times[(i + 1) % times.length].name,
-              color: color(look),
-              accentLight: accent(look, Brightness.light),
-              accentDark: accent(look, Brightness.dark),
-              widgetInLight: palette(look, Brightness.light),
-              widgetInDark: palette(look, Brightness.dark),
-            ),
-    ],
+    color: switch (notifications.color) {
+      NotificationColor.amber => 0xFFB86A00,
+      NotificationColor.accent => appearance.seedColor,
+      NotificationColor.neutral => null,
+    },
     colorFromWallpaper:
         notifications.color == NotificationColor.accent &&
         appearance.dynamicColor,
@@ -63,8 +44,8 @@ NativeStyle nativeStyle(AppSettings settings) {
       NotificationIcon.prayer => NativeNotificationIcon.prayer,
       NotificationIcon.app => NativeNotificationIcon.app,
     },
-    accentLight: accent(appearance, Brightness.light),
-    accentDark: accent(appearance, Brightness.dark),
+    accentLight: accent(Brightness.light),
+    accentDark: accent(Brightness.dark),
     isSouthern: (settings.place?.point.latitude ?? 0) < 0,
     showHijri: notifications.persistent.showHijri,
     showPlace: notifications.persistent.showPlace,
@@ -75,8 +56,8 @@ NativeStyle nativeStyle(AppSettings settings) {
       HomeWidgetTheme.light => NativeWidgetTheme.light,
       HomeWidgetTheme.accent => NativeWidgetTheme.accent,
     },
-    widgetInLight: palette(appearance, Brightness.light),
-    widgetInDark: palette(appearance, Brightness.dark),
+    widgetInLight: palette(Brightness.light),
+    widgetInDark: palette(Brightness.dark),
     widgetOpacity: widget.opacity,
     widgetTextSize: widget.textSize,
     widgetShowCountdown: widget.showCountdown,

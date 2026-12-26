@@ -18,6 +18,7 @@ import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -36,6 +37,9 @@ final _custom = AppSettings(
   place: algiers,
   autoUpdateLocation: true,
   alarmOrder: const AlarmOrder(by: AlarmSort.name, descending: true),
+  home: const HomeLayout()
+      .move(HomeCard.dhikr, HomeCard.date)
+      .copyWith(hidden: {HomeCard.times}, narrow: {HomeCard.dhikr}),
   calculation: const CalculationSettings(
     method: PrayerMethod.algerian,
     madhab: AsrMadhab.hanafi,
@@ -52,7 +56,6 @@ final _custom = AppSettings(
     themeMode: AppThemeMode.dark,
     pureBlack: false,
     dynamicColor: false,
-    followsDay: true,
     seedColor: 0xFF123456,
     athkarFontSize: 30,
     arabicFont: ArabicFont.lateef,

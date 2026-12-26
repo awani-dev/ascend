@@ -152,10 +152,8 @@ void main() {
                   : after[Prayer.sunrise],
               isDay: isDay,
               marks: const [],
-              forbidden: const [],
             ),
             at: at,
-            black: 0,
             scrolled: 0,
           ),
           air: recorder,
@@ -253,15 +251,8 @@ void main() {
           frame: () => (
             sky: Sky.at(schedule, at),
             seconds: 0,
-            span: (
-              start: start,
-              end: end,
-              isDay: false,
-              marks: const [],
-              forbidden: const [],
-            ),
+            span: (start: start, end: end, isDay: false, marks: const []),
             at: at,
-            black: 0,
             scrolled: 0,
           ),
           air: air,
@@ -408,40 +399,7 @@ void main() {
     });
   });
 
-  test('the sun turns black step by step, and only around forbidden times', () {
-    final start = DateTime.utc(2026, 3, 10, 6);
-    DateTime at(num minute) =>
-        start.add(Duration(seconds: (minute * 60).round()));
-    final span = (
-      start: start,
-      end: at(700),
-      isDay: true,
-      marks: const <({DateTime at, String name})>[],
-      forbidden: [
-        (start: at(0), end: at(15)),
-        (start: at(340), end: at(350)),
-        (start: at(685), end: at(700)),
-      ],
-    );
-    double black(num minute) => SkyPainter.blackness(span, at(minute));
-    for (final minute in [5, 10, 340, 345, 350, 685, 695]) {
-      expect(black(minute), closeTo(1, 0.01), reason: 'minute $minute');
-    }
-    for (final minute in [0, 30, 200, 327, 357, 500, 672]) {
-      expect(black(minute), 0, reason: 'minute $minute');
-    }
-    for (var minute = 0.0; minute < 700; minute += 0.25) {
-      expect(
-        (black(minute + 0.25) - black(minute)).abs(),
-        lessThan(0.2),
-        reason: 'minute $minute',
-      );
-    }
-  });
-
-  testWidgets('the sun looks the same day and night, and goes black', (
-    tester,
-  ) async {
+  testWidgets('the sun looks the same day and night', (tester) async {
     const size = Size(376, 330);
     final start = DateTime.utc(2026, 3, 10, 6);
     final end = start.add(const Duration(hours: 12));
@@ -449,7 +407,6 @@ void main() {
     Future<List<Color>> disc(
       double t, {
       bool isDay = true,
-      double black = 0,
       bool onPrayer = false,
     }) async {
       final recorder = ui.PictureRecorder();
@@ -465,10 +422,8 @@ void main() {
               if (onPrayer)
                 (at: start.add(const Duration(hours: 12) * t), name: 'Asr'),
             ],
-            forbidden: const [],
           ),
           at: start.add(const Duration(hours: 12) * t),
-          black: black,
           scrolled: 0,
         ),
         air: _Recorder(),
@@ -511,16 +466,11 @@ void main() {
           expect(color.b, closeTo(noon[index].b, 0.02));
         }
       }
-      for (final color in await disc(0.5, black: 1)) {
-        expect(color.computeLuminance(), lessThan(0.01));
-      }
-      // The dot of a prayer shows on the sun, also on a black one.
+      // The dot of a prayer shows on the sun.
       for (final isDay in [true, false]) {
         final [dot, ...] = await disc(0.7, isDay: isDay, onPrayer: true);
         expect(dot.computeLuminance(), lessThan(0.02));
       }
-      final [dot, ...] = await disc(0.5, black: 1, onPrayer: true);
-      expect(dot.computeLuminance(), greaterThan(0.7));
     });
   });
 

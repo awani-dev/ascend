@@ -643,8 +643,6 @@
   "colorPink": "Rosa",
   "compassOffBy": "Dirección aproximada: puede desviarse unos {degrees}°.",
   "qiblaAhead": "La Qibla está más o menos delante de ti.",
-  "dayColor": "Colores del día",
-  "dayColorHint": "El color de acento cambia con cada oración y al salir el sol, del alba a la noche.",
   "searchLimited": "Solo se muestran los primeros {count} versículos. Añade una palabra para afinar.",
   "fastDaysUndone": "Se quitaron los cambios de días sueltos",
   "settingsReset": "Ajustes restablecidos",
@@ -878,5 +876,11 @@
   "firstTenDays": "Primeros 10 días",
   "lastTenDays": "Últimos 10 días",
   "firstTenDaysOf": "Primeros 10 días de {month}",
-  "lastTenDaysOf": "Últimos 10 días de {month}"
+  "lastTenDaysOf": "Últimos 10 días de {month}",
+  "arrangeHome": "Organizar inicio",
+  "arrangeHomeHint": "Mantén pulsada una tarjeta de inicio para moverla a otro lugar.",
+  "hideCard": "Ocultar {name}",
+  "halfWidth": "Media anchura",
+  "fullWidth": "Anchura completa",
+  "hiddenCards": "Tarjetas ocultas"
 }

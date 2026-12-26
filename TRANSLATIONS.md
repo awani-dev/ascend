@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 345 texts
+## Arabic (`ar`): 351 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -357,11 +357,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | وردي |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | اتجاه تقريبي، وقد ينحرف بمقدار {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | القبلة أمامك تقريبًا. |
-| dayColor | Colors of the day | ألوان اليوم |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | يتغيّر اللون الأساسي عند كل صلاة وعند الشروق، من الفجر إلى الليل. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم حرّك الهاتف على شكل الرقم 8. |
+| arrangeHome | Arrange home | ترتيب الشاشة الرئيسية |
+| arrangeHomeHint | Hold a card on home to move it to another place. | اضغط مطولًا على بطاقة في الشاشة الرئيسية لنقلها إلى مكان آخر. |
+| hideCard | Hide {name} | إخفاء {name} |
+| halfWidth | Half width | نصف العرض |
+| fullWidth | Full width | العرض الكامل |
+| hiddenCards | Hidden cards | البطاقات المخفية |
 
-## French (`fr`): 345 texts
+## French (`fr`): 351 texts
 
 | Key | English | French |
 |---|---|---|
@@ -707,11 +711,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Rose |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Direction approximative : l’écart peut atteindre {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla est à peu près devant vous. |
-| dayColor | Colors of the day | Couleurs du jour |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | La couleur d’accent change à chaque prière et au lever du soleil, de l’aube à la nuit. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite des huit avec le téléphone. |
+| arrangeHome | Arrange home | Organiser l’accueil |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Maintenez une carte de l’accueil appuyée pour la déplacer. |
+| hideCard | Hide {name} | Masquer {name} |
+| halfWidth | Half width | Demi-largeur |
+| fullWidth | Full width | Pleine largeur |
+| hiddenCards | Hidden cards | Cartes masquées |
 
-## Spanish (`es`): 346 texts
+## Spanish (`es`): 352 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -1058,11 +1066,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Rosa |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Dirección aproximada: puede desviarse unos {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla está más o menos delante de ti. |
-| dayColor | Colors of the day | Colores del día |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | El color de acento cambia con cada oración y al salir el sol, del alba a la noche. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego mueve el teléfono en forma de ocho. |
+| arrangeHome | Arrange home | Organizar inicio |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Mantén pulsada una tarjeta de inicio para moverla a otro lugar. |
+| hideCard | Hide {name} | Ocultar {name} |
+| halfWidth | Half width | Media anchura |
+| fullWidth | Full width | Anchura completa |
+| hiddenCards | Hidden cards | Tarjetas ocultas |
 
-## Portuguese (`pt`): 345 texts
+## Portuguese (`pt`): 351 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1408,11 +1420,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Rosa |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Direção aproximada: pode ter um desvio de {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | A Qibla está mais ou menos à sua frente. |
-| dayColor | Colors of the day | Cores do dia |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | A cor de destaque muda a cada oração e ao nascer do sol, da alvorada à noite. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito. |
+| arrangeHome | Arrange home | Organizar o início |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Mantenha pressionado um cartão do início para movê-lo para outro lugar. |
+| hideCard | Hide {name} | Ocultar {name} |
+| halfWidth | Half width | Meia largura |
+| fullWidth | Full width | Largura total |
+| hiddenCards | Hidden cards | Cartões ocultos |
 
-## German (`de`): 344 texts
+## German (`de`): 350 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1757,11 +1773,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Rosa |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Nur ungefähr: Die Richtung kann um {degrees}° abweichen. |
 | qiblaAhead | The Qibla is roughly ahead. | Die Qibla liegt ungefähr vor dir. |
-| dayColor | Colors of the day | Farben des Tages |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Bewege das Handy danach in einer Acht. |
+| arrangeHome | Arrange home | Startseite anordnen |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Halte eine Karte auf der Startseite gedrückt, um sie zu verschieben. |
+| hideCard | Hide {name} | {name} ausblenden |
+| halfWidth | Half width | Halbe Breite |
+| fullWidth | Full width | Ganze Breite |
+| hiddenCards | Hidden cards | Ausgeblendete Karten |
 
-## Turkish (`tr`): 346 texts
+## Turkish (`tr`): 352 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -2108,11 +2128,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Pembe |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Yaklaşık yön: {degrees}° sapabilir. |
 | qiblaAhead | The Qibla is roughly ahead. | Kıble aşağı yukarı önünüzde. |
-| dayColor | Colors of the day | Günün renkleri |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Vurgu rengi her namaz vaktinde ve güneş doğarken değişir, tan vaktinden geceye kadar. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin. |
+| arrangeHome | Arrange home | Ana sayfayı düzenle |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Ana sayfadaki bir kartı taşımak için basılı tutun. |
+| hideCard | Hide {name} | Gizle: {name} |
+| halfWidth | Half width | Yarım genişlik |
+| fullWidth | Full width | Tam genişlik |
+| hiddenCards | Hidden cards | Gizli kartlar |
 
-## Indonesian (`id`): 346 texts
+## Indonesian (`id`): 352 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2459,11 +2483,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Merah muda |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Arah perkiraan: bisa meleset {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | Kiblat kira-kira di depan Anda. |
-| dayColor | Colors of the day | Warna sepanjang hari |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Warna aksen berubah di setiap waktu salat dan saat matahari terbit, dari fajar hingga malam. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan. |
+| arrangeHome | Arrange home | Atur beranda |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Tekan lama sebuah kartu di beranda untuk memindahkannya. |
+| hideCard | Hide {name} | Sembunyikan {name} |
+| halfWidth | Half width | Setengah lebar |
+| fullWidth | Full width | Lebar penuh |
+| hiddenCards | Hidden cards | Kartu tersembunyi |
 
-## Russian (`ru`): 344 texts
+## Russian (`ru`): 350 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2808,11 +2836,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | Розовый |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Направление приблизительное: ошибка может достигать {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | Кибла примерно перед вами. |
-| dayColor | Colors of the day | Цвета дня |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | Акцентный цвет меняется с каждым намазом и на восходе, от рассвета до ночи. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем проведите телефоном «восьмёрку». |
+| arrangeHome | Arrange home | Настроить главную |
+| arrangeHomeHint | Hold a card on home to move it to another place. | Удерживайте карточку на главной, чтобы переместить её. |
+| hideCard | Hide {name} | Скрыть: {name} |
+| halfWidth | Half width | Половина ширины |
+| fullWidth | Full width | Вся ширина |
+| hiddenCards | Hidden cards | Скрытые карточки |
 
-## Chinese (`zh`): 344 texts
+## Chinese (`zh`): 350 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -3157,11 +3189,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | 粉色 |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | 方向仅供参考，可能偏差 {degrees}°。 |
 | qiblaAhead | The Qibla is roughly ahead. | 克尔白大致在您前方。 |
-| dayColor | Colors of the day | 一日色彩 |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | 强调色随每次礼拜时间和日出而变化，从黎明到夜晚。 |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后拿着手机画“8”字。 |
+| arrangeHome | Arrange home | 调整首页 |
+| arrangeHomeHint | Hold a card on home to move it to another place. | 按住首页上的卡片即可移动。 |
+| hideCard | Hide {name} | 隐藏{name} |
+| halfWidth | Half width | 半宽 |
+| fullWidth | Full width | 全宽 |
+| hiddenCards | Hidden cards | 已隐藏的卡片 |
 
-## Hindi (`hi`): 345 texts
+## Hindi (`hi`): 351 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3507,11 +3543,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | गुलाबी |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | दिशा केवल अनुमानित है: {degrees}° तक ग़लत हो सकती है। |
 | qiblaAhead | The Qibla is roughly ahead. | क़िबला लगभग आपके सामने है। |
-| dayColor | Colors of the day | दिन के रंग |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | मुख्य रंग हर नमाज़ के समय और सूर्योदय पर बदलता है, भोर से रात तक। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को आठ के आकार में घुमाएँ। |
+| arrangeHome | Arrange home | होम व्यवस्थित करें |
+| arrangeHomeHint | Hold a card on home to move it to another place. | होम के किसी कार्ड को दबाए रखकर उसे दूसरी जगह ले जाएँ। |
+| hideCard | Hide {name} | {name} छिपाएँ |
+| halfWidth | Half width | आधी चौड़ाई |
+| fullWidth | Full width | पूरी चौड़ाई |
+| hiddenCards | Hidden cards | छिपे हुए कार्ड |
 
-## Bengali (`bn`): 345 texts
+## Bengali (`bn`): 351 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3857,11 +3897,15 @@ run `flutter gen-l10n`.
 | colorPink | Pink | গোলাপি |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | দিকটি আনুমানিক: {degrees}° পর্যন্ত ভুল হতে পারে। |
 | qiblaAhead | The Qibla is roughly ahead. | কিবলা মোটামুটি আপনার সামনে। |
-| dayColor | Colors of the day | দিনের রং |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | প্রতি নামাজের সময় ও সূর্যোদয়ে মূল রং বদলায়, ভোর থেকে রাত পর্যন্ত। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি ইংরেজি আটের মতো ঘোরান। |
+| arrangeHome | Arrange home | হোম সাজান |
+| arrangeHomeHint | Hold a card on home to move it to another place. | হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান। |
+| hideCard | Hide {name} | {name} লুকান |
+| halfWidth | Half width | অর্ধেক প্রস্থ |
+| fullWidth | Full width | পূর্ণ প্রস্থ |
+| hiddenCards | Hidden cards | লুকানো কার্ড |
 
-## Urdu (`ur`): 345 texts
+## Urdu (`ur`): 351 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -4207,6 +4251,10 @@ run `flutter gen-l10n`.
 | colorPink | Pink | گلابی |
 | compassOffBy | Only approximate: it can be off by {degrees}°. | سمت اندازاً ہے: {degrees}° تک غلط ہو سکتی ہے۔ |
 | qiblaAhead | The Qibla is roughly ahead. | قبلہ تقریباً آپ کے سامنے ہے۔ |
-| dayColor | Colors of the day | دن کے رنگ |
-| dayColorHint | The accent color changes with each prayer and at sunrise, from dawn to night. | نمایاں رنگ ہر نماز کے وقت اور طلوعِ آفتاب پر بدلتا ہے، فجر سے رات تک۔ |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو انگریزی آٹھ کی شکل میں گھمائیں۔ |
+| arrangeHome | Arrange home | ہوم ترتیب دیں |
+| arrangeHomeHint | Hold a card on home to move it to another place. | ہوم کے کسی کارڈ کو دبائے رکھ کر دوسری جگہ لے جائیں۔ |
+| hideCard | Hide {name} | {name} چھپائیں |
+| halfWidth | Half width | آدھی چوڑائی |
+| fullWidth | Full width | پوری چوڑائی |
+| hiddenCards | Hidden cards | چھپے ہوئے کارڈ |

@@ -2228,13 +2228,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get qiblaAhead => 'Die Qibla liegt ungefähr vor dir.';
 
   @override
-  String get dayColor => 'Farben des Tages';
-
-  @override
-  String get dayColorHint =>
-      'Die Akzentfarbe wechselt mit jedem Gebet und zum Sonnenaufgang, vom Morgengrauen bis zur Nacht.';
-
-  @override
   String searchLimited(String count) {
     return 'Nur die ersten $count Verse werden gezeigt. Mit einem weiteren Wort findest du genauer.';
   }
@@ -3188,4 +3181,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return 'Letzte 10 Tage im $month';
   }
+
+  @override
+  String get arrangeHome => 'Startseite anordnen';
+
+  @override
+  String get arrangeHomeHint =>
+      'Halte eine Karte auf der Startseite gedrückt, um sie zu verschieben.';
+
+  @override
+  String hideCard(String name) {
+    return '$name ausblenden';
+  }
+
+  @override
+  String get halfWidth => 'Halbe Breite';
+
+  @override
+  String get fullWidth => 'Ganze Breite';
+
+  @override
+  String get hiddenCards => 'Ausgeblendete Karten';
 }

@@ -328,4 +328,27 @@ void main() {
       expect(problems, isEmpty);
     });
   }
+
+  testWidgets('the digits of the athkar follow the settings', (tester) async {
+    for (final hasArabicDigits in [false, true]) {
+      final app = TestApp(
+        now: local('Africa/Algiers', 2026, 3, 10, 13),
+        athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          display: DisplaySettings(
+            language: AppLanguage.arabic,
+            arabicDigits: hasArabicDigits,
+          ),
+        ),
+      );
+      await tester.open(app, '/read-athkar/morning');
+      final latin = find.textContaining(RegExp('[0-9]'));
+      final arabic = find.textContaining(RegExp('[٠-٩]'));
+      expect(hasArabicDigits ? arabic : latin, findsWidgets);
+      expect(hasArabicDigits ? latin : arabic, findsNothing);
+      await tester.leave();
+    }
+  });
 }
