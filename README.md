@@ -2,7 +2,13 @@
 
 Prayer times, Quran, athkar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
 
-[PLAN.md](PLAN.md) has the decision log.
+| Document | Holds |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | The structure of the code, and the conventions that keep it tidy |
+| [PLAN.md](PLAN.md) | Every decision with its reason |
+| [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) | What the app is for, and how it looks |
+| [TRANSLATIONS.md](TRANSLATIONS.md) | The texts that wait for a review in each language |
+| `docs/` | Older plans and reviews, kept as history |
 
 ## Setup
 
@@ -16,6 +22,7 @@ flutter run
 Checks:
 
 ```sh
+dart format lib test tool
 flutter analyze
 flutter test
 bash tool/check_offline.sh
@@ -70,6 +77,8 @@ It builds a copy with its own app ID and data, starts it several times, opens an
  boot, clock ┤                                everything it had
  background ─┘
 ```
+
+`lib/core` holds what several features use, and `test/support` what several tests use.
 
 `lib/core/services.dart` is the only place where implementations are chosen. The app and the background isolate both build it.
 
