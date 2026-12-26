@@ -126,7 +126,7 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
   }
 
   Future<void> _save() async {
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final readings = ref.read(readingsProvider.notifier);
     final typed = _name.text.trim();
     // Without a name it keeps the one it has.
@@ -141,12 +141,12 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
       case final reading:
         await readings.save(reading.copyWith(name: name, last: _at));
     }
-    navigator.pop();
+    sheet?.closeIfOpen();
   }
 
   Future<void> _delete(Reading reading) async {
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final confirmed = await confirm(
       context,
       action: l10n.deleteReading,
@@ -154,7 +154,7 @@ class _ReadingFormState extends ConsumerState<_ReadingForm> {
     );
     if (!confirmed || !mounted) return;
     await ref.read(readingsProvider.notifier).delete(reading.id);
-    navigator.pop();
+    sheet?.closeIfOpen();
   }
 
   @override

@@ -8,6 +8,9 @@ final class ReminderCenter: NSObject {
     static let shared = ReminderCenter()
     static let hardCap = 64
     private static let alarmCategory = "ascend.alarm"
+
+    /// For an alarm that may not be snoozed, or not again.
+    private static let lastAlarmCategory = "ascend.alarm.last"
     private static let snoozeAction = "ascend.snooze"
 
     /// On systems without AlarmKit each alarm becomes a chain of alerts.
@@ -19,6 +22,7 @@ final class ReminderCenter: NSObject {
     private static let testPrefix = "alarm|test|"
 
     private let center = UNUserNotificationCenter.current()
+    private let plans = OneByOne()
 
     func apply(_ plan: NativePlan, includeAlarms: Bool) {
         registerCategories(plan.strings)
@@ -35,12 +39,13 @@ final class ReminderCenter: NSObject {
             .filter { $0.0 > now }
             .prefix(max(0, room))
         // A pending snooze or test was asked for by the user and must survive.
-        center.getPendingNotificationRequests { [center] pending in
-            let stale = pending.map(\.identifier).filter {
+        let wanted = requests.map(\.1)
+        plans.run { [center] in
+            let stale = await center.pendingNotificationRequests().map(\.identifier).filter {
                 !$0.hasPrefix("snooze|") && !$0.hasPrefix(Self.testPrefix)
             }
             center.removePendingNotificationRequests(withIdentifiers: stale)
-            for (_, request) in requests { center.add(request) }
+            for request in wanted { try? await center.add(request) }
         }
     }
 
@@ -85,9 +90,11 @@ final class ReminderCenter: NSObject {
         content.interruptionLevel = .timeSensitive
         content.relevanceScore = 1
         content.sound = SoundLibrary.notificationSound(id: alarm.soundId, customPath: alarm.customSoundPath)
-        content.categoryIdentifier = Self.alarmCategory
+        content.categoryIdentifier = alarm.maxSnoozes > 0 ? Self.alarmCategory : Self.lastAlarmCategory
         content.threadIdentifier = "alarm|\(alarm.id)"
-        content.userInfo = ["alarm": alarm.id, "snooze": alarm.snoozeMinutes]
+        content.userInfo = [
+            "alarm": alarm.id, "snooze": alarm.snoozeMinutes, "snoozesLeft": alarm.maxSnoozes,
+        ]
         if let moment = alarm.moment {
             content.userInfo["label"] = alarm.label
             content.userInfo["moment"] = moment.text
@@ -103,7 +110,13 @@ final class ReminderCenter: NSObject {
                 actions: [snooze],
                 intentIdentifiers: [],
                 options: [.customDismissAction]
-            )
+            ),
+            UNNotificationCategory(
+                identifier: Self.lastAlarmCategory,
+                actions: [],
+                intentIdentifiers: [],
+                options: [.customDismissAction]
+            ),
         ])
     }
 
@@ -122,6 +135,11 @@ final class ReminderCenter: NSObject {
                 let label = original.userInfo["label"] as? String ?? ""
                 copy.title = label.isEmpty ? moment : label
                 copy.body = label.isEmpty ? "" : moment
+            }
+            // Missing in alarms that were set before an update.
+            if let left = original.userInfo["snoozesLeft"] as? Int64 {
+                copy.userInfo["snoozesLeft"] = left - 1
+                if left <= 1 { copy.categoryIdentifier = Self.lastAlarmCategory }
             }
             let trigger = UNTimeIntervalNotificationTrigger(
                 timeInterval: Double(minutes) * 60, repeats: false)

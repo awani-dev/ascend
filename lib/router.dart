@@ -56,8 +56,7 @@ GoRouter createRouter({
             GoRoute(
               path: ':id',
               parentNavigatorKey: root,
-              builder: (_, state) =>
-                  AthkarReaderScreen(categoryId: state.pathParameters['id']!),
+              builder: (_, state) => _athkarReader(state),
             ),
           ]),
           _branch('/', const HomeScreen(), [
@@ -120,8 +119,7 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: '/read-athkar/:id',
-        builder: (_, state) =>
-            AthkarReaderScreen(categoryId: state.pathParameters['id']!),
+        builder: (_, state) => _athkarReader(state),
       ),
       GoRoute(path: '/zad', builder: (_, _) => const ZadScreen()),
       GoRoute(path: '/zad/hifz', builder: (_, _) => const HifzScreen()),
@@ -148,6 +146,13 @@ GoRouter createRouter({
       ),
     ],
   );
+}
+
+/// A link may lead from one set to another, which begins at its own place and
+/// not at that of the one before.
+AthkarReaderScreen _athkarReader(GoRouterState state) {
+  final id = state.pathParameters['id']!;
+  return AthkarReaderScreen(key: ValueKey(id), categoryId: id);
 }
 
 SettingsSection? _section(GoRouterState state) =>

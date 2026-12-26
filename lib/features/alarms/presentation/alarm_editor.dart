@@ -86,8 +86,18 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
 
   Future<void> _save() async {
     setState(() => _isSaving = true);
+    try {
+      await _saveAndClose();
+    } on Object {
+      // The sheet is still open, so it can be tried again.
+      if (mounted) setState(() => _isSaving = false);
+      rethrow;
+    }
+  }
+
+  Future<void> _saveAndClose() async {
     final controller = ref.read(alarmsProvider.notifier);
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final format = ref.formatter(context);
     final AppServices(:device, :clock) = ref.read(servicesProvider);
     final alarm = _alarm.copyWith(label: _alarm.label.trim(), enabled: true);
@@ -105,7 +115,7 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
       isAndroid: device.isAndroid,
     );
     final next = controller.nextTrigger(alarm);
-    navigator.pop<_Finished>((
+    sheet?.closeIfOpen((
       message: !isAllowed
           ? format.l10n.notificationsBlocked
           : next == null

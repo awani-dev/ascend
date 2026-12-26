@@ -271,6 +271,7 @@ class _TryButton extends ConsumerWidget {
           final messenger = ScaffoldMessenger.of(context);
           final services = ref.read(servicesProvider);
           final hijri = ref.read(hijriTodayProvider);
+          final replan = ref.read(replanProvider.notifier);
           if (!await services.device.requestNotifications()) {
             messenger.showSnackBar(
               SnackBar(content: Text(l10n.notificationsBlocked)),
@@ -278,7 +279,7 @@ class _TryButton extends ConsumerWidget {
             return;
           }
           // The phone draws it with the stored choices, so store them first.
-          await ref.read(replanProvider.notifier).runNow();
+          await replan.runNow();
           final settings = await services.settings.load();
           final now = services.clock.nowUtc();
           await services.scheduler.showNow(

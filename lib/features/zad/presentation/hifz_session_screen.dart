@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -230,8 +231,6 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
 
   /// The verse at hand, with the buttons that belong to it.
   Widget _verse(BuildContext context, List<Surah> surahs) {
-    // That of the app, as this context lies above the colours of the page.
-    final theme = Theme.of(context);
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final verses = _verses!;
@@ -273,10 +272,9 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
           verse: format.digits(
             l10n.verseOf('${_index + 1}', '${verses.length}'),
           ),
-          theme: theme,
           onClose: _close,
         ),
-        _Progress((_index + part) / verses.length, theme: theme),
+        _Progress((_index + part) / verses.length),
         Expanded(
           child: ayah == null
               ? Unread(
@@ -339,23 +337,18 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
 
 /// The way out, where the user is, and how the text looks.
 class _SessionBar extends StatelessWidget {
-  const new({
-    required this.place,
-    required this.verse,
-    required this.theme,
-    required this.onClose,
-  });
+  const new({required this.place, required this.verse, required this.onClose});
 
   final String place;
 
   /// Which one of today's verses it is.
   final String verse;
-  final ThemeData theme;
   final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Row(
@@ -396,14 +389,12 @@ class _SessionBar extends StatelessWidget {
 }
 
 /// How much of the session is done, from 0 to 1.
-class _Progress extends StatelessWidget {
-  const new(this.value, {required this.theme});
-
+class _Progress extends ConsumerWidget {
+  const new(this.value);
   final double value;
-  final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: ExcludeSemantics(
       child: TweenAnimationBuilder<double>(
@@ -412,9 +403,11 @@ class _Progress extends StatelessWidget {
         curve: Motion.curve,
         builder: (_, value, _) => LinearProgressIndicator(
           value: value,
-          minHeight: 6,
+          minHeight: 6 * ref.progressThickness,
           borderRadius: Corners.bar,
-          backgroundColor: theme.colorScheme.surfaceContainerHighest,
+          backgroundColor: Theme.of(context)
+              .colorScheme
+              .surfaceContainerHighest,
         ),
       ),
     ),

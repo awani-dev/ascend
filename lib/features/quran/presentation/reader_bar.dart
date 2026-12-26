@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -116,7 +117,7 @@ class SlidingReaderBar extends StatelessWidget {
   );
 }
 
-class _ReaderBar extends StatelessWidget {
+class _ReaderBar extends ConsumerWidget {
   const new({
     required this.title,
     required this.subtitle,
@@ -134,15 +135,16 @@ class _ReaderBar extends StatelessWidget {
   final VoidCallback onSettings;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final thickness = 3 * ref.progressThickness;
     return Container(
       height: readerBarHeight(context),
       color: theme.appBarTheme.backgroundColor,
       child: ReadableWidth(
         child: AppBar(
-          toolbarHeight: _height - 3,
+          toolbarHeight: _height - thickness,
           title: FittedBox(
             fit: BoxFit.scaleDown,
             child: Column(
@@ -177,14 +179,14 @@ class _ReaderBar extends StatelessWidget {
             ),
           ],
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(3),
+            preferredSize: Size.fromHeight(thickness),
             child: ExcludeSemantics(
               // The Quran runs from right to left.
               child: Directionality(
                 textDirection: TextDirection.rtl,
                 child: LinearProgressIndicator(
                   value: progress,
-                  minHeight: 3,
+                  minHeight: thickness,
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,
                 ),
               ),

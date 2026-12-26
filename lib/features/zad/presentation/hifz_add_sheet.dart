@@ -71,7 +71,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
   Future<void> _add(List<HifzAyah> ayahs, String place) async {
     if (_isSaving) return;
     setState(() => _isSaving = true);
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final added = context.l10n.versesAdded(place);
     try {
@@ -79,7 +79,7 @@ class _AddVersesState extends ConsumerState<_AddVerses> {
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
-    navigator.pop();
+    sheet?.closeIfOpen();
     messenger.say(added);
   }
 

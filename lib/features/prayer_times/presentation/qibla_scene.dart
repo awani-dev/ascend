@@ -1,10 +1,10 @@
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:ascend/core/angles.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_compass.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The colours of the 3D view. All come from the accent the user picked, and
@@ -61,10 +61,23 @@ class SceneTones {
 
   @override
   bool operator ==(Object other) =>
-      other is SceneTones && other.accent == accent && other.ink == ink;
+      other is SceneTones &&
+      listEquals(other.sky, sky) &&
+      listEquals(other.ground, ground) &&
+      other.pathNear == pathNear &&
+      other.accent == accent &&
+      other.ink == ink &&
+      other.hasStars == hasStars;
 
   @override
-  int get hashCode => Object.hash(accent, ink);
+  int get hashCode => Object.hash(
+    Object.hashAll(sky),
+    Object.hashAll(ground),
+    pathNear,
+    accent,
+    ink,
+    hasStars,
+  );
 }
 
 /// The world ahead of the phone: the ground, a path from the user's feet to the

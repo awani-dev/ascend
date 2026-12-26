@@ -43,7 +43,7 @@ class _PauseSheet extends ConsumerWidget {
   Future<void> _untilDate(BuildContext context, WidgetRef ref) async {
     final today = ref.read(zadDayProvider);
     DateTime local(CivilDate date) => DateTime(date.year, date.month, date.day);
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final days = ref.read(zadDaysProvider.notifier);
     final picked = await showDatePicker(
       context: context,
@@ -53,7 +53,7 @@ class _PauseSheet extends ConsumerWidget {
     );
     if (picked == null) return;
     await days.pause(last: CivilDate(picked.year, picked.month, picked.day));
-    if (navigator.mounted) navigator.pop();
+    sheet?.closeIfOpen();
   }
 
   @override

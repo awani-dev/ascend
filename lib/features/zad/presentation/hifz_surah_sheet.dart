@@ -45,7 +45,7 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
 
   Future<void> _stop(List<HifzAyah> ayahs, String place) async {
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
+    final sheet = ModalRoute.of(context);
     final messenger = ScaffoldMessenger.of(context);
     // This sheet is gone by the time it can be undone.
     final hifz = ref.read(hifzProvider.notifier);
@@ -56,7 +56,7 @@ class _HifzSurahState extends ConsumerState<_HifzSurah> {
     );
     if (!confirmed) return;
     await hifz.remove(ayahs.map((ayah) => ayah.ref));
-    navigator.pop();
+    sheet?.closeIfOpen();
     messenger.say(
       l10n.stoppedReviewing(place),
       action: (label: l10n.undo, onTap: () => unawaited(hifz.save(ayahs))),

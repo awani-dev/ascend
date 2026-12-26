@@ -41,7 +41,7 @@ class PersistentService : Service() {
     }
 
     private fun placeholder() = androidx.core.app.NotificationCompat
-        .Builder(this, "persistent_v1")
+        .Builder(this, Notifications.PERSISTENT_CHANNEL)
         .setSmallIcon(R.drawable.ascend_ic_symbol_dome)
         .build()
 

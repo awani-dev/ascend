@@ -58,6 +58,8 @@ class _PermissionListState extends ConsumerState<PermissionList> {
   }
 
   void _refresh() {
+    // The page may be closed by the time a question is answered.
+    if (!mounted) return;
     ref
       ..invalidate(deviceStatusProvider)
       ..read(replanProvider.notifier).request();

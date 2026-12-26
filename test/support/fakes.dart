@@ -254,8 +254,15 @@ final class FakeDevice implements DevicePlatform {
 
   @override
   Future<List<PendingTrigger>> pending() async => scheduled();
+
+  /// What happens while the user is asked about notifications.
+  Future<void> Function()? whileAsked;
   @override
-  Future<bool> requestNotifications() async => !blocked;
+  Future<bool> requestNotifications() async {
+    await whileAsked?.call();
+    return !blocked;
+  }
+
   @override
   Future<bool> requestAlarms() async => true;
 

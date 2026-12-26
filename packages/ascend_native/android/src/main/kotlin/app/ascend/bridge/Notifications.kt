@@ -220,7 +220,7 @@ class Notifications(private val context: Context) {
         val now = PlanNow(plan)
         val next = now.next ?: return null
         val channel = channel(
-            "persistent_v$VERSION",
+            PERSISTENT_CHANNEL,
             plan.strings.channelPersistent,
             NotificationManager.IMPORTANCE_LOW,
         )
@@ -351,6 +351,7 @@ class Notifications(private val context: Context) {
         private const val REMINDER_VERSION = 2
         private const val REMINDER_CHANNEL = "reminder_"
         const val ALARM_CHANNEL = "alarms_v$VERSION"
+        const val PERSISTENT_CHANNEL = "persistent_v$VERSION"
         const val PERSISTENT_ID = 1001
         const val RING_ID = 1002
         private const val REMINDER_ID = 1003

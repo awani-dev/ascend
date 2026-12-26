@@ -13,6 +13,7 @@ import SwiftUI
 enum SystemAlarms {
     private static let idsKey = "ascend.alarmkit.ids"
     private static let testKey = "ascend.alarmkit.test"
+    private static let plans = OneByOne()
 
     static var isReady: Bool {
         #if canImport(AlarmKit)
@@ -36,7 +37,7 @@ enum SystemAlarms {
     static func apply(_ plan: NativePlan) {
         #if canImport(AlarmKit)
             if #available(iOS 26.0, *) {
-                Task { await schedule(plan) }
+                plans.run { await schedule(plan) }
             }
         #endif
     }

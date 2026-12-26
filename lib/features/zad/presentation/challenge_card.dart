@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
@@ -75,7 +76,7 @@ class ChallengeCard extends ConsumerWidget {
                   value: progress.total == 0
                       ? 0
                       : progress.done / progress.total,
-                  minHeight: 8,
+                  minHeight: 8 * ref.progressThickness,
                   borderRadius: Corners.bar,
                 ),
                 HintText(

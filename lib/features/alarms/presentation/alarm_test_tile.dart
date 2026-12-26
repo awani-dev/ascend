@@ -48,9 +48,10 @@ class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
 
   Future<void> _start() async {
     final services = ref.read(servicesProvider);
+    final replan = ref.read(replanProvider.notifier);
     await services.device.requestNotifications();
     // The phone rings with the stored choices, so store them first.
-    await ref.read(replanProvider.notifier).runNow();
+    await replan.runNow();
     final settings = await services.settings.load();
     await services.scheduler.startAlarmTest(
       services.clock.nowUtc().add(Duration(seconds: _delay)),

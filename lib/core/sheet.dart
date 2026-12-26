@@ -14,6 +14,14 @@ Future<T?> showSheet<T>(
   builder: builder,
 );
 
+/// To close a sheet or a dialog after something was awaited. By then the user
+/// may have closed it, and the page below must stay.
+extension CloseIfOpen on ModalRoute<Object?> {
+  void closeIfOpen([Object? result]) {
+    if (isCurrent) navigator?.pop(result);
+  }
+}
+
 /// The content of a sheet, which scrolls where the screen is too small.
 class SheetBody extends StatelessWidget {
   const new({
