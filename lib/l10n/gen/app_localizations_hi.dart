@@ -1844,6 +1844,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get transliteration => 'लिप्यंतरण';
 
   @override
+  String get reward => 'फ़ज़ीलत';
+
+  @override
   String get transliterationHint =>
       'अरबी का उच्चारण लातिन अक्षरों में: काउंटर और सुबह, शाम व नमाज़ के बाद के अज़कार के लिए।';
 
@@ -2285,6 +2288,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ownColor => 'अपना रंग';
+
+  @override
+  String get ownPicture => 'अपनी तस्वीर';
+
+  @override
+  String get pictureFailed => 'यह तस्वीर नहीं खुल सकी। कोई दूसरी आज़माएँ।';
 
   @override
   String get accentShades =>

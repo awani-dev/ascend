@@ -1772,6 +1772,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transliteration => '拉丁字母注音';
 
   @override
+  String get reward => '回赐';
+
+  @override
   String get transliterationHint => '用拉丁字母标出阿拉伯文读音，适用于计数器以及早晨、傍晚和礼拜后的记主词。';
 
   @override
@@ -2194,6 +2197,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ownColor => '自选颜色';
+
+  @override
+  String get ownPicture => '自选图片';
+
+  @override
+  String get pictureFailed => '无法打开此图片。请换一张。';
 
   @override
   String get accentShades => '应用会据此生成浅色和深色，让文字始终清晰易读。';

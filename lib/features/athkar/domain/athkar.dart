@@ -16,6 +16,7 @@ final class Dhikr {
     this.transliteration,
     this.virtue,
     this.virtueEnglish,
+    this.virtueIsNote = false,
     this.prayers = const {},
     this.reference,
     this.verse,
@@ -30,8 +31,11 @@ final class Dhikr {
 
   /// The sound of [arabic] in Latin letters. Only the daily athkar have it.
   final String? transliteration;
+
+  /// What the hadith says of it. That is its reward, unless [virtueIsNote].
   final String? virtue;
   final String? virtueEnglish;
+  final bool virtueIsNote;
 
   /// The prayers it is said after, or empty for all of them.
   final Set<Prayer> prayers;

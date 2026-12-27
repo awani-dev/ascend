@@ -150,6 +150,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
   const Tasbeeh(
     id: 'istighfar',
     isAlsoMorning: true,
+    virtueIsNote: true,
     name: (ar: 'أستغفر الله', en: 'Astaghfiru Allah', fr: 'Astaghfiru Allah'),
     steps: [
       (

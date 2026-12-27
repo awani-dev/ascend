@@ -1844,6 +1844,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get transliteration => 'رومن حروف میں تلفظ';
 
   @override
+  String get reward => 'فضیلت';
+
+  @override
   String get transliterationHint =>
       'عربی کا تلفظ لاطینی حروف میں، کاؤنٹر اور صبح، شام اور نماز کے بعد کے اذکار کے لیے۔';
 
@@ -2285,6 +2288,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get ownColor => 'اپنی پسند کا رنگ';
+
+  @override
+  String get ownPicture => 'اپنی پسند کی تصویر';
+
+  @override
+  String get pictureFailed => 'یہ تصویر نہیں کھل سکی۔ کوئی دوسری آزمائیں۔';
 
   @override
   String get accentShades =>

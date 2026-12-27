@@ -1853,6 +1853,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get transliteration => 'Transliteração';
 
   @override
+  String get reward => 'Recompensa';
+
+  @override
   String get transliterationHint =>
       'O som do árabe em letras latinas, para o contador e os adhkar da manhã, da tarde e após a oração.';
 
@@ -2295,6 +2298,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ownColor => 'Cor personalizada';
+
+  @override
+  String get ownPicture => 'Imagem personalizada';
+
+  @override
+  String get pictureFailed =>
+      'Não foi possível abrir esta imagem. Tente outra.';
 
   @override
   String get accentShades =>

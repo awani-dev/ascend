@@ -1837,6 +1837,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get transliteration => 'লাতিন হরফে উচ্চারণ';
 
   @override
+  String get reward => 'ফজিলত';
+
+  @override
   String get transliterationHint =>
       'আরবির উচ্চারণ লাতিন হরফে: কাউন্টার এবং সকাল, সন্ধ্যা ও নামাজের পরের জিকিরের জন্য।';
 
@@ -2276,6 +2279,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get ownColor => 'নিজের পছন্দের রং';
+
+  @override
+  String get ownPicture => 'নিজের পছন্দের ছবি';
+
+  @override
+  String get pictureFailed => 'এই ছবিটি খোলা যায়নি। অন্য একটি চেষ্টা করুন।';
 
   @override
   String get accentShades =>

@@ -1844,6 +1844,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get transliteration => 'Transliterasi';
 
   @override
+  String get reward => 'Keutamaan';
+
+  @override
   String get transliterationHint =>
       'Bunyi teks Arab dalam huruf Latin, untuk penghitung serta zikir pagi, petang, dan setelah salat.';
 
@@ -2287,6 +2290,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ownColor => 'Warna pilihan sendiri';
+
+  @override
+  String get ownPicture => 'Gambar pilihan sendiri';
+
+  @override
+  String get pictureFailed => 'Gambar ini tidak dapat dibuka. Coba yang lain.';
 
   @override
   String get accentShades =>

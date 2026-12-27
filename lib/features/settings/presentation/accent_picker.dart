@@ -94,8 +94,8 @@ class AccentPicker extends StatelessWidget {
 }
 
 /// A small dot in a space that is easy to hit.
-class _Dot extends StatelessWidget {
-  const new({required this.decoration, this.child});
+class PickerDot extends StatelessWidget {
+  const new({required this.decoration, this.child, super.key});
 
   static const size = 32.0;
 
@@ -131,7 +131,7 @@ class _AccentDot extends StatelessWidget {
   final bool isHalved;
 
   @override
-  Widget build(BuildContext context) => _Dot(
+  Widget build(BuildContext context) => PickerDot(
     decoration: BoxDecoration(
       shape: BoxShape.circle,
       color: isHalved ? null : Color(seed),
@@ -172,14 +172,14 @@ class _OwnDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final wheel = AccentWheel.shown(colors.brightness);
-    return _Dot(
+    return PickerDot(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: SweepGradient(colors: [...wheel, wheel.first]),
       ),
       child: Container(
-        width: _Dot.size - 6,
-        height: _Dot.size - 6,
+        width: PickerDot.size - 6,
+        height: PickerDot.size - 6,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: seed == null ? colors.surfaceContainer : Color(seed!),

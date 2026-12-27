@@ -58,7 +58,8 @@
    "source": "أبو داود، برقم 1522، والنسائي، برقم 1303. صححه الألباني",
    "sourceEn": "Abu Dawud 1522, An-Nasa’i 1303. Sahih according to al-Albani",
    "virtue": "أوصى النبي ﷺ معاذًا ألا يدعها في دبر كل صلاة.",
-   "virtueEn": "The Prophet ﷺ told Mu’adh never to leave this out after a prayer."
+   "virtueEn": "The Prophet ﷺ told Mu’adh never to leave this out after a prayer.",
+   "virtueIsNote": true
   },
   {
    "category": "ch25",
@@ -200,7 +201,8 @@
    "source": "مسلم، برقم 2723",
    "sourceEn": "Sahih Muslim 2723",
    "virtue": "رواية أخرى في صحيح مسلم لذكر «أمسينا وأمسى الملك لله».",
-   "virtueEn": "Another wording of “We have reached the evening”, also in Sahih Muslim."
+   "virtueEn": "Another wording of “We have reached the evening”, also in Sahih Muslim.",
+   "virtueIsNote": true
   },
   {
    "category": "ch134",
@@ -260,7 +262,8 @@
    "source": "أبو داود، برقم 1516. صححه الألباني",
    "sourceEn": "Abu Dawud 1516. Sahih according to al-Albani",
    "virtue": "كان الصحابة يعدّونها للنبي ﷺ في المجلس الواحد مائة مرة.",
-   "virtueEn": "The Companions counted the Prophet ﷺ saying it a hundred times in one sitting."
+   "virtueEn": "The Companions counted the Prophet ﷺ saying it a hundred times in one sitting.",
+   "virtueIsNote": true
   },
   {
    "category": "ch134",

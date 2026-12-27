@@ -1874,6 +1874,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get transliteration => 'Транслитерация';
 
   @override
+  String get reward => 'Награда';
+
+  @override
   String get transliterationHint =>
       'Звучание арабского латинскими буквами: для счётчика, утренних и вечерних азкаров и азкаров после намаза.';
 
@@ -2319,6 +2322,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ownColor => 'Свой цвет';
+
+  @override
+  String get ownPicture => 'Своё изображение';
+
+  @override
+  String get pictureFailed =>
+      'Не удалось открыть это изображение. Попробуйте другое.';
 
   @override
   String get accentShades =>

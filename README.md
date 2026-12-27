@@ -96,7 +96,7 @@ WorkManager and `BGAppRefreshTask` only refill the plan. They never show a notif
 | `material_ui`, `cupertino_ui`, `dynamic_color` | Interface |
 | `sqlite3`, `shared_preferences`, `path`, `path_provider` | Storage |
 | `cupertino_icons` | Icons for iOS-style controls |
-| `file_picker` | Settings export and import, custom sounds |
+| `file_picker` | Settings export and import, custom sounds, a picture behind a text |
 | `intl`, `package_info_plus` | Formatting, version number |
 | `ascend_native` (local) | Alarms, notifications, widgets, sensors |
 
@@ -267,6 +267,7 @@ On both platforms:
 - [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
 - [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.
 - [ ] Share a verse as an image with another ground, text colour, font, side and size, and save one. It arrives whole in another app, and the saved file opens in the gallery.
+- [ ] On the image of a dhikr, switch the reward off and on, and set a photo of your own as the background: a light one, a dark one and one taken upright. It stands the right way up and every word can be read.
 - [ ] Tap "sunnah.com" under a dhikr. The browser opens at that hadith.
 - [ ] On the page of the month, download Ramadan as a PDF and as a calendar file. The PDF opens with one page, and the calendar app shows the prayers at the right times.
 - [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.

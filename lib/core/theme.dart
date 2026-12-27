@@ -88,7 +88,7 @@ abstract final class AscendTheme {
 
   /// Black or white, whichever is easier to read on [paper].
   static Color inkOn(Color paper) =>
-      _contrast(Colors.white, paper) > _contrast(Colors.black, paper)
+      contrast(Colors.white, paper) > contrast(Colors.black, paper)
       ? Colors.white
       : Colors.black;
 
@@ -96,13 +96,14 @@ abstract final class AscendTheme {
   static Color readable(Color color, Color paper) {
     final ink = inkOn(paper);
     var shade = color;
-    for (var i = 1; i <= 10 && _contrast(shade, paper) < 4.5; i++) {
+    for (var i = 1; i <= 10 && contrast(shade, paper) < 4.5; i++) {
       shade = Color.lerp(color, ink, i / 10)!;
     }
     return shade;
   }
 
-  static double _contrast(Color a, Color b) {
+  /// From 1 to 21. Text needs 4.5.
+  static double contrast(Color a, Color b) {
     final (first, second) = (a.computeLuminance(), b.computeLuminance());
     return (math.max(first, second) + 0.05) / (math.min(first, second) + 0.05);
   }

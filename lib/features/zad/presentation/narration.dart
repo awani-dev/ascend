@@ -38,6 +38,7 @@ class Narration extends StatelessWidget {
             words: text,
             source: source,
             wordsSource: null,
+            reward: null,
             reference: reference,
           )),
         ),

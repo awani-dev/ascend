@@ -75,6 +75,37 @@
     "131/283": {
       "why": "A misprint in the copy: 3697 for Muslim 2697.",
       "source": "مسلم، ٤/ ٢٠٧٣، برقم ٢٦٩٧، وفي رواية له أيضاً: ((فإن هؤلاء تجمع لك دنياك وآخرتك))."
+    },
+    "1/2": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "enUntil": "(Whoever says this",
+      "sourceCut": "من قال ذلك غُفِرَ له، فإن دعا استجيب له، فإن قام فتوضأ ثم صلى قُبلت صلاته، "
+    },
+    "29/120": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "enUntil": "(Whoever reads this",
+      "sourceCut": "، من قرأها إذا أوى إلى فراشه فإنه لن يزال عليه من اللَّه حافظ ولا يقربه شيطان حتى يصبح"
+    },
+    "29/121": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "sourceCut": "من قرأهما في ليلة كفتاه، "
+    },
+    "29/126": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "sourceCut": "من قال ذلك عندما يأوي إلى فراشه كان خيراً له من خادم. "
+    },
+    "29/131": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "enCut": ". Whoever says this and dies in his sleep, has died in a state of the natural monotheism (Fitrah)",
+      "sourceCut": ".\r\nقال صلى الله عليه وسلم لمن قال ذلك: ((فإن مُتَّ مُتَّ على الفطرة))"
+    },
+    "50/168": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "sourceCut": "((ما من عبد مسلم يعود مريضاً لم يحضر أجله فيقول سبع مرات...)) الحديث.. إلاَّ عوفي. "
+    },
+    "130/270": {
+      "why": "The reward stands on its own, in rewards.json.",
+      "enUntil": "(Allah will forgive him"
     }
   }
 }

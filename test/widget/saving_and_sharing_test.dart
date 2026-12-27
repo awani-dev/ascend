@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:ascend/core/data/databases.dart';
@@ -211,6 +212,50 @@ void main() {
     await tester.load();
     expect(picture().size, lessThan(1));
     expect(words().height, lessThan(before.height));
+  });
+
+  testWidgets('an image tells the reward and may have a picture behind it', (
+    tester,
+  ) async {
+    final router = await start(tester);
+    TextPicture picture() => tester.widget(find.byType(TextPicture));
+    Future<void> open(String counter) async {
+      router.go('/tasbeeh/$counter');
+      await tester.load();
+      await tester.tapOn(find.byTooltip('Share or save as an image'));
+    }
+
+    // What the Prophet did is no reward.
+    await open('istighfar');
+    expect(picture().reward, isNull);
+    expect(find.text('Reward'), findsNothing);
+    await tester.tapAt(const Offset(200, 20));
+    await tester.load();
+
+    await open('subhanWaBihamdih');
+    expect(picture().reward, contains('sins are wiped away'));
+    await tester.tapOn(find.text('Reward'));
+    expect(picture().reward, isNull);
+
+    final own = find.bySemanticsLabel('Your own picture');
+    app.files.picture = Uint8List.fromList(utf8.encode('no picture'));
+    await tester.tapOn(own);
+    expect(find.textContaining('could not be opened'), findsOne);
+    expect(picture().backdrop, isNull);
+
+    app.files.picture = File('test/widget/goldens/home_light.png')
+        .readAsBytesSync();
+    await tester.tapOn(own);
+    expect(find.textContaining('could not be opened'), findsNothing);
+    expect(picture().backdrop, isNotNull);
+    expect(picture().paper, picture().backdrop!.paper);
+    // None chosen, as before.
+    app.files.picture = null;
+    await tester.tapOn(own);
+    expect(picture().backdrop, isNotNull);
+    await tester.tapOn(find.bySemanticsLabel('Blue').first);
+    expect(picture().backdrop, isNull);
+    await tester.leave(6);
   });
 
   testWidgets('the times of a period can be saved to print or for a calendar', (

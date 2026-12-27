@@ -228,6 +228,7 @@ class _Words extends ConsumerWidget {
     );
     // In Arabic the meaning is an explanation, not a translation.
     final translation = step.meaning.of(language == 'ar' ? 'en' : language);
+    final virtue = format.digits(item.virtue.of(language));
     // Short words may stand large. Long ones keep the size the user chose.
     final isShort = step.arabic.length < 40;
     return Column(
@@ -274,7 +275,7 @@ class _Words extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          format.digits(item.virtue.of(language)),
+          virtue,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),
@@ -290,6 +291,7 @@ class _Words extends ConsumerWidget {
           words: translation,
           source: item.source.of(language),
           wordsSource: null,
+          reward: item.virtueIsNote ? null : virtue,
           reference: item.reference,
         )),
         if (item.isAlsoMorning) ...[

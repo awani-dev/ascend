@@ -12,6 +12,7 @@ void main() {
               child: TextPicture(
                 shape: shape,
                 paper: Colors.white,
+                backdrop: null,
                 ink: Colors.black,
                 textColor: Colors.black,
                 align: TextAlign.center,
@@ -22,6 +23,8 @@ void main() {
                 latin: 'Subhan Allah ' * length,
                 words: 'Glory be to Allah ' * length,
                 wordsStyle: const TextStyle(fontSize: 17, height: 1.5),
+                reward: 'Whoever says it is forgiven. ' * length,
+                rewardStyle: const TextStyle(fontSize: 14, height: 1.5),
                 source: 'A long note about the books ' * 20,
                 proof: 'Sahih (authentic) · Muslim\nsunnah.com/muslim:597',
               ),

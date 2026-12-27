@@ -3327,6 +3327,12 @@ abstract class AppLocalizations {
   /// **'Transliteration'**
   String get transliteration;
 
+  /// No description provided for @reward.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward'**
+  String get reward;
+
   /// No description provided for @transliterationHint.
   ///
   /// In en, this message translates to:
@@ -4124,6 +4130,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own color'**
   String get ownColor;
+
+  /// No description provided for @ownPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own picture'**
+  String get ownPicture;
+
+  /// No description provided for @pictureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture could not be opened. Try another one.'**
+  String get pictureFailed;
 
   /// No description provided for @accentShades.
   ///

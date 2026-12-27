@@ -442,6 +442,11 @@ final class FakeFiles extends UserFiles {
   Future<PickedSound?> pickSound() async =>
       isFull ? throw const FileSystemException() : null;
 
+  /// The file that the user will choose as a picture.
+  Uint8List? picture;
+  @override
+  Future<Uint8List?> pickPicture() async => picture;
+
   @override
   Future<bool> export(String json) async {
     if (isFull) throw const FileSystemException();

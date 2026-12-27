@@ -212,6 +212,26 @@ void main() {
       }
     });
 
+    test('a reward is told apart from other notes', () async {
+      final athkar = SqliteAthkarRepository(assets, openInMemoryUserDatabase());
+      final all = {
+        for (final category in await athkar.categories())
+          for (final item in await athkar.items(category.id)) item.id: item,
+      };
+      final notes = all.values.where((d) => d.virtueIsNote);
+      expect(notes.map((d) => d.id).toSet(), {298, 314, 320});
+      expect(notes.map((d) => d.virtue), everyElement(isNotNull));
+      expect(
+        all.values.where((d) => d.virtueEnglish?.isNotEmpty ?? false),
+        hasLength(77),
+      );
+      // Its translation and its source no longer say the reward as well.
+      final wakingUp = all[52]!;
+      expect(wakingUp.virtueEnglish, contains('is answered'));
+      expect(wakingUp.translation, endsWith('My Lord, forgive me.'));
+      expect(wakingUp.source, startsWith('البخاري'));
+    });
+
     test('counters persist per session', () async {
       final athkar = SqliteAthkarRepository(assets, openInMemoryUserDatabase());
       await athkar.saveProgress('morning|2026-03-10', 1, 2);

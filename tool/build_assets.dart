@@ -320,7 +320,8 @@ void _buildAthkar() {
     CREATE TABLE dhikr(id INTEGER PRIMARY KEY, category TEXT, position INTEGER,
       ar TEXT NOT NULL, search TEXT, repeat INTEGER, source TEXT,
       source_en TEXT, translation TEXT, transliteration TEXT, virtue TEXT, virtue_en TEXT,
-      prayers TEXT, grade TEXT, graded_by TEXT, link TEXT, verse TEXT, companion INTEGER);
+      virtue_is_note INTEGER, prayers TEXT, grade TEXT, graded_by TEXT, link TEXT,
+      verse TEXT, companion INTEGER);
     CREATE INDEX dhikr_category ON dhikr(category, position);
   ''')..execute('BEGIN');
   final audit = jsonDecode(
@@ -331,6 +332,9 @@ void _buildAthkar() {
   final applied = <String>{};
   final references = (jsonDecode(
     File('$_sources/athkar/references.json').readAsStringSync(),
+  ) as Map<String, Object?>)..remove('about');
+  final rewards = (jsonDecode(
+    File('$_sources/athkar/rewards.json').readAsStringSync(),
   ) as Map<String, Object?>)..remove('about');
   // By the Arabic, for every chapter that has the same words. Seen-Arabic has
   // transliterations too, but in four different spellings.
@@ -372,14 +376,17 @@ void _buildAthkar() {
     String? translation,
     String? virtue,
     String? virtueEn,
+    bool virtueIsNote = false,
     String? prayers,
     String? quran,
   }) {
     unheard.remove(_skeleton(ar));
     final reference = references.remove('$id') as Map<String, Object?>?;
     if (reference == null && quran == null) _fail('No reference for $id: $ar');
+    final reward = rewards.remove('$id') as Map<String, Object?>?;
+    if (reward != null && virtue != null) _fail('Two rewards for $id: $ar');
     db.execute(
-      'INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      'INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       [
         id,
         key,
@@ -391,8 +398,9 @@ void _buildAthkar() {
         sourceEn,
         translation,
         sounds[_skeleton(ar)],
-        virtue,
-        virtueEn,
+        reward?['ar'] ?? virtue,
+        reward?['en'] ?? virtueEn,
+        if (virtueIsNote) 1 else 0,
         prayers,
         reference?['grade'],
         reference?['by'],
@@ -511,7 +519,10 @@ void _buildAthkar() {
         trim['repeat'] as int? ??
             (number == narrations ? 1 : counts[skeleton] ?? 1),
         trim['source'] as String? ??
-            _until(field('source'), trim['sourceUntil']),
+            _cut(
+              _until(field('source'), trim['sourceUntil']),
+              trim['sourceCut'],
+            ),
         sourceEn:
             trim['sourceEn'] as String? ??
             _until(field('sourceEn'), trim['sourceEnUntil']),
@@ -553,11 +564,13 @@ void _buildAthkar() {
       translation: item['en']! as String,
       virtue: item['virtue'] as String?,
       virtueEn: item['virtueEn'] as String?,
+      virtueIsNote: item['virtueIsNote'] == true,
       prayers: item['prayers'] as String?,
       quran: item['quran'] as String?,
     );
   }
   if (references.isNotEmpty) _fail('No text for ${references.keys}');
+  if (rewards.isNotEmpty) _fail('No text for ${rewards.keys}');
 
   if (unheard.isNotEmpty) _fail('No text sounds like $unheard');
 

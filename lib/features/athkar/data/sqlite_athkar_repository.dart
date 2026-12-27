@@ -74,6 +74,7 @@ final class SqliteAthkarRepository implements AthkarRepository {
     transliteration: row['transliteration'] as String?,
     virtue: row['virtue'] as String?,
     virtueEnglish: row['virtue_en'] as String?,
+    virtueIsNote: row['virtue_is_note'] == 1,
     prayers: {
       if (row['prayers'] case final String names)
         for (final name in names.split(' ')) Prayer.values.byName(name),

@@ -32,6 +32,7 @@ final class Tasbeeh {
     this.name,
     this.kind = TasbeehKind.single,
     this.isAlsoMorning = false,
+    this.virtueIsNote = false,
   });
 
   /// Stable: counts are stored under it.
@@ -42,8 +43,10 @@ final class Tasbeeh {
   final LocalizedWords? name;
   final List<TasbeehStep> steps;
 
-  /// What the narration says, in short.
+  /// What the narration says, in short. That is its reward, unless
+  /// [virtueIsNote].
   final LocalizedWords virtue;
+  final bool virtueIsNote;
   final LocalizedWords source;
   final HadithReference reference;
 

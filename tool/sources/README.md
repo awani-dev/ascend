@@ -15,6 +15,7 @@
 | `athkar/additions.json` | Collected for this app from sunnah.com, dorar.net and the Quran file above, with English of our own | Ours |
 | `athkar/transliterations.json` | The sound of the daily athkar in Latin letters, in the spelling of the counters. Written for this app. Not reviewed by a second person | Ours |
 | `athkar/references.json` | For every text from a hadith: a page to read it on (sunnah.com or dorar.net), its grade and who gave it. Collected for this app | Ours |
+| `athkar/rewards.json` | The reward that the linked hadith states, for athkar whose source here leaves it out. Short texts of our own, by the id of the text. Written for this app. Not reviewed by a second person | Ours |
 | `athkar/second-copy.json` | github.com/asellam/HisnElMuslim, typed from the printed book. Repeat counts and checking only | MIT |
 | `athkar/witness.json` | github.com/rn0x/Adhkar-json | **None stated** |
 

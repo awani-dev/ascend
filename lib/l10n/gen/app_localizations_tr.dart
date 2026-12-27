@@ -1845,6 +1845,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get transliteration => 'Latin harfleriyle okunuş';
 
   @override
+  String get reward => 'Fazilet';
+
+  @override
   String get transliterationHint =>
       'Arapçanın Latin harfleriyle okunuşu; sayaç ile sabah, akşam ve namaz sonrası zikirler için.';
 
@@ -2286,6 +2289,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ownColor => 'Özel renk';
+
+  @override
+  String get ownPicture => 'Özel resim';
+
+  @override
+  String get pictureFailed => 'Bu resim açılamadı. Başka bir tane deneyin.';
 
   @override
   String get accentShades =>

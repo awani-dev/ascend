@@ -66,6 +66,7 @@ Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
       words: ayah.meanings[QuranMeaning.english]!.replaceAll(footnoteMark, ''),
       source: '${surah.name(context)} ${ayah.ref.ayah}',
       wordsSource: QuranMeaning.english.source(context),
+      reward: null,
       reference: null,
     ),
     isQuran: true,

@@ -1875,6 +1875,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get transliteration => 'النطق بالحروف اللاتينية';
 
   @override
+  String get reward => 'الفضل';
+
+  @override
   String get transliterationHint =>
       'نطق النص العربي بحروف لاتينية، للعدّاد ولأذكار الصباح والمساء وبعد الصلاة.';
 
@@ -2311,6 +2314,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ownColor => 'لون من اختيارك';
+
+  @override
+  String get ownPicture => 'صورة من اختيارك';
+
+  @override
+  String get pictureFailed => 'تعذّر فتح هذه الصورة. جرّب صورة أخرى.';
 
   @override
   String get accentShades =>

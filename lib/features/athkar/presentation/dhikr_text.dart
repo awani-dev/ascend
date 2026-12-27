@@ -154,6 +154,7 @@ class DhikrText extends ConsumerWidget {
                 words: translation,
                 source: source,
                 wordsSource: null,
+                reward: virtue.isEmpty || dhikr.virtueIsNote ? null : virtue,
                 reference: dhikr.reference,
               )),
             ],

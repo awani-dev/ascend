@@ -7,7 +7,8 @@ import 'package:path/path.dart' as p;
 
 typedef PickedSound = ({String id, String name});
 
-/// Copies user-chosen audio and backup files in and out of app storage.
+/// Copies user-chosen audio and backup files in and out of app storage, and
+/// reads a picture.
 class UserFiles {
   const new(this._directory);
   final Directory _directory;
@@ -31,6 +32,15 @@ class UserFiles {
     await target.parent.create(recursive: true);
     await File(source).copy(target.path);
     return (id: id, name: p.basenameWithoutExtension(file.name));
+  }
+
+  /// The picture the user chose, or null for none. The app keeps no copy.
+  Future<Uint8List?> pickPicture() async {
+    final file = await FilePicker.pickFile(type: FileType.image);
+    final bytes = await file?.readAsBytes();
+    // The picker left one in the cache.
+    if (file != null) await FilePicker.clearTemporaryFiles();
+    return bytes;
   }
 
   Future<void> deleteSound(String id) async {
