@@ -2378,6 +2378,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsReset => 'Réglages réinitialisés';
 
   @override
+  String get resetPage => 'Réinitialiser cette page';
+
+  @override
+  String get pageReset => 'Page réinitialisée';
+
+  @override
   String get remindersOnHint =>
       'Pour les prières, les athkar, le jeûne et les autres moments.';
 

@@ -3,6 +3,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/verse_meaning.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/sharing/presentation/text_picture.dart';
@@ -79,9 +80,12 @@ void main() {
     await tester.go('/read-athkar/morning');
     await tester.tap(find.byTooltip('Text and page'));
     await tester.load();
+    // The sample goes along.
+    expect(words('beloved to the Most Merciful'), findsOne);
     await tester.tap(chip('Transliteration'));
     await tester.tap(chip('Reward'));
     await tester.load();
+    expect(words('beloved to the Most Merciful'), findsNothing);
     await tester.go('/read/1/2');
     await tester.tap(find.byTooltip('Text and page').hitTestable());
     await tester.load();
@@ -154,8 +158,10 @@ void main() {
     await tester.go('/tasbeeh/tahlil');
     expect(size(), moreOrLessEquals(small * 1.2));
     await tester.go('/read/1/2');
+    final published = tester.widget<RichText>(verse).text.toPlainText();
     await tester.tap(find.byTooltip('Text and page').hitTestable());
     await tester.load();
+    expect(find.text(published.replaceAll(footnoteMark, '')), findsOne);
     await tester.tapOn(bigger);
     await tester.binding.handlePopRoute();
     await tester.load();

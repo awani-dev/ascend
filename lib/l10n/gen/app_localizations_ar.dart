@@ -2376,6 +2376,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsReset => 'عادت الإعدادات إلى الأصل';
 
   @override
+  String get resetPage => 'إعادة ضبط هذه الصفحة';
+
+  @override
+  String get pageReset => 'عادت هذه الصفحة إلى الأصل';
+
+  @override
   String get remindersOnHint => 'للصلوات والأذكار والصيام والأوقات الأخرى.';
 
   @override

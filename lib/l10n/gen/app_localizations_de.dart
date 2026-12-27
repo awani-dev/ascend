@@ -2371,6 +2371,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsReset => 'Einstellungen sind wieder auf Standard';
 
   @override
+  String get resetPage => 'Diese Seite zurücksetzen';
+
+  @override
+  String get pageReset => 'Diese Seite ist wieder auf Standard';
+
+  @override
   String get remindersOnHint => 'Für Gebete, Adhkar, Fasten und andere Zeiten.';
 
   @override

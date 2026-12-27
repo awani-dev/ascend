@@ -4239,6 +4239,18 @@ abstract class AppLocalizations {
   /// **'Settings are back to their defaults'**
   String get settingsReset;
 
+  /// No description provided for @resetPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset this page'**
+  String get resetPage;
+
+  /// No description provided for @pageReset.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is back to its defaults'**
+  String get pageReset;
+
   /// No description provided for @remindersOnHint.
   ///
   /// In en, this message translates to:

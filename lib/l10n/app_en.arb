@@ -746,6 +746,8 @@
   "@searchLimited": {"placeholders": {"count": {"type": "String"}}},
   "fastDaysUndone": "Changes to single days were removed",
   "settingsReset": "Settings are back to their defaults",
+  "resetPage": "Reset this page",
+  "pageReset": "This page is back to its defaults",
   "remindersOnHint": "For prayers, athkar, fasting and other times.",
   "remindersOffHint": "No reminder arrives. Alarms still ring, and the countdown stays.",
   "offsetBefore": "{offset} before",

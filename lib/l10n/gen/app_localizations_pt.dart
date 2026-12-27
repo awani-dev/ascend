@@ -2361,6 +2361,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsReset => 'Ajustes redefinidos';
 
   @override
+  String get resetPage => 'Redefinir esta página';
+
+  @override
+  String get pageReset => 'Página redefinida';
+
+  @override
   String get remindersOnHint =>
       'Para as orações, os adhkar, o jejum e outros horários.';
 

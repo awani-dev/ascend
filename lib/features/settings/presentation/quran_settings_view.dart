@@ -1,7 +1,9 @@
+import 'package:ascend/core/controls/reset_page.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/zad/presentation/zad_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +43,18 @@ class QuranSettingsView extends ConsumerWidget {
           subtitle: l10n.resumeReadingHint,
           value: quran.resume,
           onChanged: (v) => set(quran.copyWith(resume: v)),
+        ),
+        const SettingsBreak(),
+        ResetPage(
+          (s, other) => s.copyWith(
+            // Which commentary was read last is not a setting of this page.
+            quran: other.quran.copyWith(meaning: s.quran.meaning),
+            zad: other.zad,
+            appearance: s.appearance.withWordsOf(
+              other.appearance,
+              TextPlace.quran,
+            ),
+          ),
         ),
       ],
     );

@@ -687,6 +687,8 @@
   "searchLimited": "仅显示前 {count} 节经文。再加一个词可缩小范围。",
   "fastDaysUndone": "单日更改已移除",
   "settingsReset": "设置已恢复默认",
+  "resetPage": "重置此页",
+  "pageReset": "此页已恢复默认",
   "remindersOnHint": "用于礼拜、记主词、封斋和其他时间。",
   "remindersOffHint": "不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。",
   "offsetBefore": "提前 {offset}",

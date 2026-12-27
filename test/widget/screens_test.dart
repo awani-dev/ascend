@@ -763,6 +763,34 @@ void main() {
       await tester.leave();
     });
 
+    testWidgets('search finds what can be hidden, resized and reset', (
+      tester,
+    ) async {
+      await tester.start(app());
+      await tester.openTab('Settings');
+      for (final (query, pages) in [
+        ('below the arabic', ['Appearance', 'Athkar', 'Quran']),
+        ('reward', ['Appearance', 'Athkar']),
+        ('size below', ['Appearance', 'Athkar', 'Quran']),
+        ('midnight', ['Language and display']),
+        ('reset this page', ['Appearance', 'Athkar', 'Quran']),
+      ]) {
+        await tester.enterText(find.byType(TextField), query);
+        await tester.settle();
+        expect(
+          [
+            for (final tile in tester.widgetList<ListTile>(
+              find.byType(ListTile),
+            ))
+              (tile.title! as Text).data,
+          ],
+          unorderedEquals(pages),
+          reason: query,
+        );
+      }
+      await tester.leave();
+    });
+
     testWidgets('a change is saved and re-plans', (tester) async {
       final a = app();
       await tester.start(a);

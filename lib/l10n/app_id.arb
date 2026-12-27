@@ -687,6 +687,8 @@
   "searchLimited": "Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit.",
   "fastDaysUndone": "Perubahan hari tertentu dihapus",
   "settingsReset": "Setelan kembali ke bawaan",
+  "resetPage": "Atur ulang halaman ini",
+  "pageReset": "Halaman ini kembali ke bawaan",
   "remindersOnHint": "Untuk salat, zikir, puasa, dan waktu lainnya.",
   "remindersOffHint": "Tidak ada pengingat yang datang. Alarm tetap berbunyi dan hitung mundur tetap ada.",
   "offsetBefore": "{offset} sebelumnya",

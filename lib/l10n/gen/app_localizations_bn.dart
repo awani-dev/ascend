@@ -2341,6 +2341,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsReset => 'সেটিংস শুরুর অবস্থায় ফিরেছে';
 
   @override
+  String get resetPage => 'এই পৃষ্ঠা রিসেট করুন';
+
+  @override
+  String get pageReset => 'এই পৃষ্ঠা শুরুর অবস্থায় ফিরেছে';
+
+  @override
   String get remindersOnHint => 'নামাজ, জিকির, রোজা ও অন্যান্য সময়ের জন্য।';
 
   @override

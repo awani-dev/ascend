@@ -159,6 +159,17 @@ final class AppearanceSettings {
     words: {...this.words, for (final place in places) (words, place): isShown},
   );
 
+  /// With the words that [other] has at [place].
+  AppearanceSettings withWordsOf(AppearanceSettings other, TextPlace place) =>
+      copyWith(
+        words: {
+          for (final MapEntry(:key, :value) in words.entries)
+            if (key.$2 != place) key: value,
+          for (final MapEntry(:key, :value) in other.words.entries)
+            if (key.$2 == place) key: value,
+        },
+      );
+
   Map<String, Object?> toJson() => {
     'themeMode': themeMode.name,
     'pureBlack': pureBlack,

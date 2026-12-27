@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/reset_page.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
@@ -126,6 +127,8 @@ class AppearanceSettingsView extends ConsumerWidget {
           defaultValue: 100,
           onChanged: (v) => set(appearance.copyWith(animationSpeed: v.round())),
         ),
+        const SettingsBreak(),
+        ResetPage((s, other) => s.copyWith(appearance: other.appearance)),
       ],
     );
   }

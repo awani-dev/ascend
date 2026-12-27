@@ -2357,6 +2357,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsReset => 'Settings are back to their defaults';
 
   @override
+  String get resetPage => 'Reset this page';
+
+  @override
+  String get pageReset => 'This page is back to its defaults';
+
+  @override
   String get remindersOnHint => 'For prayers, athkar, fasting and other times.';
 
   @override

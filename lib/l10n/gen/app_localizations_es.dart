@@ -2365,6 +2365,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsReset => 'Ajustes restablecidos';
 
   @override
+  String get resetPage => 'Restablecer esta página';
+
+  @override
+  String get pageReset => 'Página restablecida';
+
+  @override
   String get remindersOnHint =>
       'Para las oraciones, los adhkar, el ayuno y otros momentos.';
 

@@ -2257,6 +2257,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsReset => '设置已恢复默认';
 
   @override
+  String get resetPage => '重置此页';
+
+  @override
+  String get pageReset => '此页已恢复默认';
+
+  @override
   String get remindersOnHint => '用于礼拜、记主词、封斋和其他时间。';
 
   @override

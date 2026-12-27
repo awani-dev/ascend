@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/reset_page.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
@@ -90,6 +91,19 @@ class AthkarSettingsView extends ConsumerWidget {
               : l10n.dailyResetOffHint,
           value: athkar.dailyReset,
           onChanged: (v) => set(athkar.copyWith(dailyReset: v)),
+        ),
+        const SettingsBreak(),
+        ResetPage(
+          (s, other) => s.copyWith(
+            athkar: other.athkar,
+            appearance: s.appearance
+                .withWordsOf(other.appearance, TextPlace.athkar)
+                .copyWith(
+                  athkarFontSize: other.appearance.athkarFontSize,
+                  belowSize: other.appearance.belowSize,
+                  arabicFont: other.appearance.arabicFont,
+                ),
+          ),
         ),
       ],
     );

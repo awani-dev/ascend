@@ -3,6 +3,7 @@ import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -10,7 +11,7 @@ import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-final _sample = tasbeehList.firstWhere((t) => t.id == 'twoWords').steps[0];
+final _sample = tasbeehList.firstWhere((t) => t.id == 'twoWords');
 
 /// What stands under the Arabic of the athkar, their size and font, with a
 /// sample that follows them.
@@ -27,10 +28,14 @@ class AthkarTextSettings extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final said = _sample.steps.single;
     final format = ref.formatter(context);
     final appearance = ref.watch(settingsProvider.select((s) => s.appearance));
     void set(AppearanceSettings value) =>
         ref.change((s) => s.copyWith(appearance: value));
+    final belowSize = appearance.belowSize / 100;
+    final below = theme.textTheme.bodyLarge?.apply(fontSizeFactor: belowSize);
     bool shows(Words words) =>
         offered.contains(words) &&
         (place == null ? TextPlace.ofAthkar : [place!]).any(
@@ -46,33 +51,32 @@ class AthkarTextSettings extends ConsumerWidget {
             child: Column(
               children: [
                 Text(
-                  _sample.arabic,
+                  said.arabic,
                   key: const ValueKey('athkar-sample'),
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
                   // The same style as the reading page.
                   style: ref.arabicStyle(
-                    _sample.arabic,
+                    said.arabic,
                     appearance.athkarFontSize,
                     height: 1.95,
-                    color: theme.colorScheme.onSurface,
+                    color: colors.onSurface,
                   ),
                 ),
-                for (final (text, color) in [
+                for (final (text, style) in [
                   if (shows(Words.transliteration))
-                    (_sample.latin, theme.colorScheme.primary),
-                  if (shows(Words.translation))
-                    (_sample.meaning.en, theme.colorScheme.onSurface),
-                ])
-                  Text(
-                    text,
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.ltr,
-                    style: theme.textTheme.bodyLarge?.apply(
-                      color: color,
-                      fontSizeFactor: appearance.belowSize / 100,
+                    (said.latin, below?.apply(color: colors.primary)),
+                  if (shows(Words.translation)) (said.meaning.en, below),
+                  if (shows(Words.reward))
+                    (
+                      _sample.virtue.of(context.languageCode),
+                      theme.textTheme.bodyMedium?.apply(
+                        color: colors.onSurfaceVariant,
+                        fontSizeFactor: belowSize,
+                      ),
                     ),
-                  ),
+                ])
+                  Text(text, textAlign: TextAlign.center, style: style),
               ],
             ),
           ),
@@ -95,7 +99,7 @@ class AthkarTextSettings extends ConsumerWidget {
           label: l10n.arabicFont,
           value: appearance.arabicFont,
           fonts: ArabicFont.values,
-          sample: _sample.arabic,
+          sample: said.arabic,
           onChanged: (v) => set(appearance.copyWith(arabicFont: v)),
         ),
       ],

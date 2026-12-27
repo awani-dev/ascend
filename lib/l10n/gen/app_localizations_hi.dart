@@ -2350,6 +2350,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsReset => 'सेटिंग शुरुआती हाल पर लौट गई';
 
   @override
+  String get resetPage => 'यह पृष्ठ रीसेट करें';
+
+  @override
+  String get pageReset => 'यह पृष्ठ शुरुआती हाल पर लौट गया';
+
+  @override
   String get remindersOnHint => 'नमाज़, अज़कार, रोज़े और दूसरे समय के लिए।';
 
   @override

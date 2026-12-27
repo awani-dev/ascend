@@ -2351,6 +2351,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsReset => 'ترتیبات ابتدائی حالت پر آ گئیں';
 
   @override
+  String get resetPage => 'یہ صفحہ ری سیٹ کریں';
+
+  @override
+  String get pageReset => 'یہ صفحہ ابتدائی حالت پر آ گیا';
+
+  @override
   String get remindersOnHint => 'نماز، اذکار، روزے اور دیگر اوقات کے لیے۔';
 
   @override

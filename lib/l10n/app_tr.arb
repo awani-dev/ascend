@@ -687,6 +687,8 @@
   "searchLimited": "Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle.",
   "fastDaysUndone": "Tek günlük değişiklikler kaldırıldı",
   "settingsReset": "Ayarlar varsayılana döndü",
+  "resetPage": "Bu sayfayı sıfırla",
+  "pageReset": "Bu sayfa varsayılana döndü",
   "remindersOnHint": "Namazlar, zikirler, oruç ve diğer vakitler için.",
   "remindersOffHint": "Hiçbir hatırlatma gelmez. Alarmlar yine çalar, geri sayım da kalır.",
   "offsetBefore": "{offset} önce",

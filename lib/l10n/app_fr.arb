@@ -694,6 +694,8 @@
   "searchLimited": "Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser.",
   "fastDaysUndone": "Les changements de jours isolés ont été retirés",
   "settingsReset": "Réglages réinitialisés",
+  "resetPage": "Réinitialiser cette page",
+  "pageReset": "Page réinitialisée",
   "remindersOnHint": "Pour les prières, les athkar, le jeûne et les autres moments.",
   "remindersOffHint": "Aucun rappel n’arrive. Les alarmes sonnent toujours et le compte à rebours reste.",
   "offsetBefore": "{offset} avant",

@@ -687,6 +687,8 @@
   "searchLimited": "Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer.",
   "fastDaysUndone": "Änderungen einzelner Tage wurden entfernt",
   "settingsReset": "Einstellungen sind wieder auf Standard",
+  "resetPage": "Diese Seite zurücksetzen",
+  "pageReset": "Diese Seite ist wieder auf Standard",
   "remindersOnHint": "Für Gebete, Adhkar, Fasten und andere Zeiten.",
   "remindersOffHint": "Es kommt keine Erinnerung. Wecker klingeln weiterhin, und der Countdown bleibt.",
   "offsetBefore": "{offset} vorher",

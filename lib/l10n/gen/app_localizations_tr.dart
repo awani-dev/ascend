@@ -2351,6 +2351,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsReset => 'Ayarlar varsayılana döndü';
 
   @override
+  String get resetPage => 'Bu sayfayı sıfırla';
+
+  @override
+  String get pageReset => 'Bu sayfa varsayılana döndü';
+
+  @override
   String get remindersOnHint =>
       'Namazlar, zikirler, oruç ve diğer vakitler için.';
 

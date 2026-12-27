@@ -2353,6 +2353,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsReset => 'Setelan kembali ke bawaan';
 
   @override
+  String get resetPage => 'Atur ulang halaman ini';
+
+  @override
+  String get pageReset => 'Halaman ini kembali ke bawaan';
+
+  @override
   String get remindersOnHint => 'Untuk salat, zikir, puasa, dan waktu lainnya.';
 
   @override

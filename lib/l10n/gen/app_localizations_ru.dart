@@ -2385,6 +2385,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsReset => 'Настройки сброшены';
 
   @override
+  String get resetPage => 'Сбросить эту страницу';
+
+  @override
+  String get pageReset => 'Страница сброшена';
+
+  @override
   String get remindersOnHint => 'Для намазов, азкаров, поста и других времён.';
 
   @override

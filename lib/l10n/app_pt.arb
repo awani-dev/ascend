@@ -687,6 +687,8 @@
   "searchLimited": "Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar.",
   "fastDaysUndone": "As mudanças de dias avulsos foram removidas",
   "settingsReset": "Ajustes redefinidos",
+  "resetPage": "Redefinir esta página",
+  "pageReset": "Página redefinida",
   "remindersOnHint": "Para as orações, os adhkar, o jejum e outros horários.",
   "remindersOffHint": "Nenhum lembrete chega. Os alarmes continuam tocando e a contagem permanece.",
   "offsetBefore": "{offset} antes",
