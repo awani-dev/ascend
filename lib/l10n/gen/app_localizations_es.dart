@@ -394,6 +394,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eveningAthkar => 'Adhkar de la tarde';
 
   @override
+  String get afterPrayerAthkar => 'Adhkar tras la oración';
+
+  @override
   String get athkarReminderBody => 'Toca para abrir Ascend y leer.';
 
   @override
@@ -748,7 +751,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'Las cuentas de todos los adhkar se borran en Fajr.';
+      'Las cuentas de todos los adhkar se borran en Fajr. Las de después de la oración, en cada oración.';
 
   @override
   String get font => 'Fuente';

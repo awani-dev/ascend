@@ -259,13 +259,29 @@ String _cut(String text, Object? part) {
   return text.replaceFirst(target, '').trim();
 }
 
+/// Fails unless [quote] stands in the verses of [ref], such as `20:25-28`.
+void _checkQuote(String quote, String ref, Map<(int, int), String> quran) {
+  final [surah, first, ...last] = [
+    for (final number in ref.split(RegExp('[:-]'))) int.parse(number),
+  ];
+  final verses = [
+    for (var ayah = first; ayah <= (last.firstOrNull ?? first); ayah++)
+      quran[(surah, ayah)]!,
+  ].join(' ');
+  final words = quote.replaceAll(RegExp('[﴿﴾]'), '').replaceAll('\n', ' ');
+  if (!verses.contains(words)) {
+    _fail('$ref does not say: $quote');
+  }
+}
+
 void _buildAthkar() {
   final db = _create('athkar.db', '''
     CREATE TABLE category(id TEXT PRIMARY KEY, position INTEGER, ar TEXT,
       en TEXT);
     CREATE TABLE dhikr(id INTEGER PRIMARY KEY, category TEXT, position INTEGER,
       ar TEXT NOT NULL, search TEXT, repeat INTEGER, source TEXT,
-      source_en TEXT, translation TEXT, virtue TEXT, virtue_en TEXT);
+      source_en TEXT, translation TEXT, virtue TEXT, virtue_en TEXT,
+      prayers TEXT);
     CREATE INDEX dhikr_category ON dhikr(category, position);
   ''')..execute('BEGIN');
   final audit = jsonDecode(
@@ -298,7 +314,8 @@ void _buildAthkar() {
     String? translation,
     String? virtue,
     String? virtueEn,
-  }) => db.execute('INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
+    String? prayers,
+  }) => db.execute('INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [
     id,
     key,
     position,
@@ -310,6 +327,7 @@ void _buildAthkar() {
     translation,
     virtue,
     virtueEn,
+    prayers,
   ]);
 
   // Morning and evening: Seen-Arabic (MIT). Types: 0 both, 1 morning,
@@ -372,6 +390,9 @@ void _buildAthkar() {
   };
   // Chapter 131 is narrations about the reward of tasbih, not texts to repeat.
   const narrations = 131;
+  // The book puts several counts into one text here. The additions have each
+  // on its own, and more.
+  const afterPrayer = 25;
   var confirmed = 0;
   final unconfirmed = <String>[];
   for (final chapter in chapters) {
@@ -392,6 +413,10 @@ void _buildAthkar() {
       (chapter['ar']! as String).trim(),
       (chapter['en']! as String).trim(),
     );
+    if (number == afterPrayer) {
+      id += entries.length;
+      continue;
+    }
     for (final (position, item) in entries.indexed) {
       final ref = '$number/${item['id']}';
       if (leftOut(ref)) continue;
@@ -417,6 +442,44 @@ void _buildAthkar() {
       );
     }
   }
+
+  final additions = jsonDecode(
+    File('$_sources/athkar/additions.json').readAsStringSync(),
+  ) as Map<String, Object?>;
+  for (final item
+      in (additions['categories']! as List<Object?>)
+          .cast<Map<String, Object?>>()) {
+    final key = item['id']! as String;
+    category(
+      key,
+      10 + int.parse(key.substring(2)),
+      item['ar']! as String,
+      item['en']! as String,
+    );
+  }
+  final quran = _readTanzil('quran-uthmani.txt');
+  for (final (index, item)
+      in (additions['items']! as List<Object?>)
+          .cast<Map<String, Object?>>()
+          .indexed) {
+    id++;
+    final ar = item['ar']! as String;
+    if (item['quran'] case final String ref) _checkQuote(ar, ref, quran);
+    dhikr(
+      item['category']! as String,
+      // After what the other sources have.
+      1000 + index,
+      ar,
+      item['repeat']! as int,
+      item['source']! as String,
+      sourceEn: item['sourceEn']! as String,
+      translation: item['en']! as String,
+      virtue: item['virtue'] as String?,
+      virtueEn: item['virtueEn'] as String?,
+      prayers: item['prayers'] as String?,
+    );
+  }
+
   final unknown = {...removed.keys, ...trims.keys}.difference(applied);
   if (unknown.isNotEmpty) _fail('Audit entries match nothing: $unknown');
   db.execute('COMMIT');

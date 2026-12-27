@@ -76,8 +76,8 @@ void main() {
       expect(other.source, contains('2692'));
       expect(counter('subhanWaBihamdih').source.en, isNot(contains('2692')));
       // Nothing left the athkar, and the words for the morning only are there.
-      expect(morning, hasLength(19));
-      expect(await athkar.items(AthkarCategory.eveningId), hasLength(17));
+      expect(morning, hasLength(20));
+      expect(await athkar.items(AthkarCategory.eveningId), hasLength(18));
       expect(tasbeehList.map((t) => t.id), isNot(contains('adadaKhalqih')));
     },
   );

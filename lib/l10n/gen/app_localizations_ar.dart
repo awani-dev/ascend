@@ -405,6 +405,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eveningAthkar => 'أذكار المساء';
 
   @override
+  String get afterPrayerAthkar => 'أذكار بعد الصلاة';
+
+  @override
   String get athkarReminderBody => 'اضغط لفتح Ascend والقراءة.';
 
   @override
@@ -757,7 +760,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dailyReset => 'البدء من جديد كل يوم';
 
   @override
-  String get dailyResetHint => 'يُصفَّر عدّ كل الأذكار عند الفجر.';
+  String get dailyResetHint =>
+      'يُصفَّر عدّ الأذكار عند الفجر، وأذكار بعد الصلاة مع كل صلاة.';
 
   @override
   String get font => 'الخط';

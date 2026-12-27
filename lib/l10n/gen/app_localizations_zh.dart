@@ -384,6 +384,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get eveningAthkar => '傍晚记主词';
 
   @override
+  String get afterPrayerAthkar => '礼拜后记主词';
+
+  @override
   String get athkarReminderBody => '点按打开 Ascend 诵读。';
 
   @override
@@ -722,7 +725,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyReset => '每天重新开始';
 
   @override
-  String get dailyResetHint => '所有记主词的计数在晨礼时清零。';
+  String get dailyResetHint => '所有记主词的计数在晨礼时清零，礼拜后的记主词在每次礼拜时清零。';
 
   @override
   String get font => '字体';

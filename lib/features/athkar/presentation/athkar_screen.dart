@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/fonts.dart';
-import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
@@ -211,7 +210,7 @@ class _SkyTile extends ConsumerWidget {
                   else if (isNow)
                     Text(context.l10n.timeForThis, style: text.bodyMedium)
                   else
-                    ValuePill(_countOf(ref.formatter(context), category)),
+                    ValuePill(_countOf(context, ref, category)),
                 ],
               ),
             ),
@@ -222,9 +221,15 @@ class _SkyTile extends ConsumerWidget {
   }
 }
 
-/// `19 athkar`
-String _countOf(Formatter format, AthkarCategory category) =>
-    format.digits(format.l10n.athkarCount(category.count));
+/// `19 athkar`. After prayer it depends on the prayer.
+String _countOf(BuildContext context, WidgetRef ref, AthkarCategory category) {
+  final items = category.id == AthkarCategory.afterPrayerId
+      ? ref.watch(athkarItemsProvider(category.id)).value
+      : null;
+  return ref
+      .formatter(context)
+      .digits(context.l10n.athkarCount(items?.length ?? category.count));
+}
 
 class _FeaturedRow extends ConsumerWidget {
   const new({required this.category});
@@ -239,7 +244,11 @@ class _FeaturedRow extends ConsumerWidget {
       _ => const IconBadge.art(DrawnIcon(Glyph.hands)),
     },
     title: Text(category.title(context)),
-    subtitle: Text(_countOf(ref.formatter(context), category)),
+    subtitle: Text(
+      ref.watch(dueAthkarProvider)?.categoryId == category.id
+          ? context.l10n.timeForThis
+          : _countOf(context, ref, category),
+    ),
     onTap: () => _open(context, category.id),
   );
 }
@@ -290,7 +299,7 @@ class _CategoryTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
     title: Text(category.title(context)),
-    subtitle: Text(_countOf(ref.formatter(context), category)),
+    subtitle: Text(_countOf(context, ref, category)),
     onTap: () => _open(context, category.id),
   );
 }

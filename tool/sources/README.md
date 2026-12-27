@@ -11,10 +11,13 @@
 | `city-names-ar.txt` | Written for this app: Arabic names of cities where GeoNames has none or a wrong one. Not reviewed by a second person | Ours |
 | `athkar/seen-*.json` | github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB | MIT |
 | `athkar/hisn.json` | `muslim_data_flutter` 1.5.0 on pub.dev, Hisn al-Muslim, exported from its database | Apache 2.0 |
+| `athkar/additions.json` | Collected for this app from sunnah.com, dorar.net and the Quran file above, with English of our own | Ours |
 | `athkar/second-copy.json` | github.com/asellam/HisnElMuslim, typed from the printed book. Repeat counts and checking only | MIT |
 | `athkar/witness.json` | github.com/rn0x/Adhkar-json | **None stated** |
 
 `second-copy.json` and `witness.json` are independent copies of Hisn al-Muslim. The builder compares every library text with them and reports differences. `witness.json` has no license, so nothing from it goes into the app and it is listed in `.gitignore`. Download it again to repeat the full check, or run the builder without it.
+
+`athkar/additions.json` replaces chapter 25, the athkar after prayer, and adds chapters 134 to 136. Its Arabic was compared with sunnah.com, except for the few texts of narrations found there only under another number or not at all: Muslim 709, 2654 and 592, al-Bukhari 6347 and at-Tabarani 20/355. Those were compared with search results and dorar.net. No scholar has reviewed it.
 
 `athkar/authenticity.json` lists the texts that are left out or shortened, with the reason for each. The builder applies it.
 

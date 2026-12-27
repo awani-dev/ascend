@@ -13,6 +13,7 @@ final class Dhikr {
     this.translation,
     this.virtue,
     this.virtueEnglish,
+    this.prayers = const {},
   });
 
   final int id;
@@ -23,6 +24,9 @@ final class Dhikr {
   final String? translation;
   final String? virtue;
   final String? virtueEnglish;
+
+  /// The prayers it is said after, or empty for all of them.
+  final Set<Prayer> prayers;
 }
 
 final class AthkarCategory {
@@ -170,7 +174,7 @@ typedef AthkarWindow = ({
   DateTime end,
 });
 
-/// Derives the morning and evening windows from the day's prayer times.
+/// Derives from the day's prayer times when athkar are said.
 final class AthkarWindows {
   const new();
 
@@ -215,9 +219,22 @@ final class AthkarWindows {
     return null;
   }
 
+  /// The prayer that athkar are said after at [now]. Those of Fajr stay past
+  /// sunrise, for whoever prays late.
+  PrayerInstant? prayerAt(PrayerSchedule schedule, DateTime now) => schedule
+      .days(schedule.dateAt(now).addDays(-1), 2)
+      .expand((day) => day.instants)
+      .where((i) => i.prayer != Prayer.sunrise && !i.at.isAfter(now))
+      .lastOrNull;
+
+  /// Until when home offers the athkar after [prayer].
+  DateTime afterPrayerEnd(PrayerInstant prayer) =>
+      prayer.at.add(const Duration(hours: 1));
+
   /// Identifies a reading session. A new key means the counters start again.
   ///
-  /// Every set starts again at Fajr, once for each Hijri date. That date
+  /// The set after prayer starts again with each prayer. Every other one
+  /// starts again at Fajr, once for each Hijri date. That date
   /// changes at Maghrib, in the middle of the evening athkar, while at Fajr
   /// the evening is surely over and the next one has not been started early.
   String sessionKey(
@@ -227,6 +244,11 @@ final class AthkarWindows {
     DateTime now,
   ) {
     if (!settings.dailyReset) return '$categoryId|always';
+    if (categoryId == AthkarCategory.afterPrayerId) {
+      if (prayerAt(schedule, now) case (:final prayer, at: _, :final day)) {
+        return '$categoryId|$day.${prayer.name}';
+      }
+    }
     return '$categoryId|${dayAt(schedule, now)}';
   }
 

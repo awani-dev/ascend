@@ -225,7 +225,7 @@ void main() {
   testWidgets('tasbeeh opens from home and goes on with the last text', (
     tester,
   ) async {
-    final a = app();
+    final a = app(hour: 14);
     await tester.start(a);
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     // Home shows the progress; counting is on the page behind it.

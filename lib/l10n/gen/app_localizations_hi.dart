@@ -389,6 +389,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get eveningAthkar => 'शाम के अज़कार';
 
   @override
+  String get afterPrayerAthkar => 'नमाज़ के बाद के अज़कार';
+
+  @override
   String get athkarReminderBody => 'Ascend खोलकर पढ़ने के लिए टैप करें।';
 
   @override
@@ -741,7 +744,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dailyReset => 'हर दिन फिर से शुरू';
 
   @override
-  String get dailyResetHint => 'सभी अज़कार की गिनती फ़ज्र पर मिट जाती है।';
+  String get dailyResetHint =>
+      'सभी अज़कार की गिनती फ़ज्र पर मिट जाती है, और नमाज़ के बाद वालों की हर नमाज़ पर।';
 
   @override
   String get font => 'फ़ॉन्ट';

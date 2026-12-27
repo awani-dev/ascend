@@ -391,6 +391,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get eveningAthkar => 'Akşam zikirleri';
 
   @override
+  String get afterPrayerAthkar => 'Namaz sonrası zikirler';
+
+  @override
   String get athkarReminderBody => 'Ascend’i açıp okumak için dokunun.';
 
   @override
@@ -741,7 +744,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dailyReset => 'Her gün baştan başla';
 
   @override
-  String get dailyResetHint => 'Tüm zikirlerin sayıları imsakta sıfırlanır.';
+  String get dailyResetHint =>
+      'Tüm zikirlerin sayıları imsakta, namaz sonrası zikirlerinki her namazda sıfırlanır.';
 
   @override
   String get font => 'Yazı tipi';

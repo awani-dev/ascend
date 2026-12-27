@@ -16,6 +16,10 @@ abstract interface class AppFont {
   double get scale;
 }
 
+/// Signs of the Uthmani text, quoted in some athkar, that several fonts cannot
+/// draw.
+const _quranSigns = '\u06D6\u06D7\u06DA\u06DF\u06E2\u06E5\u06E6';
+
 /// For athkar and other Arabic texts apart from the Quran.
 enum ArabicFont implements AppFont {
   amiri('Amiri', 'Amiri'),
@@ -23,12 +27,12 @@ enum ArabicFont implements AppFont {
   notoNaskh('NotoNaskhArabic', 'Noto Naskh Arabic', scale: 0.94),
   lateef('Lateef', 'Lateef', scale: 1.22),
   harmattan('Harmattan', 'Harmattan', scale: 1.06),
-  cairo('Cairo', 'Cairo', scale: 0.88, lacks: '\u06E2\u06E5'),
-  markazi('MarkaziText', 'Markazi Text', scale: 1.1, lacks: '\u06E2\u06E5'),
+  cairo('Cairo', 'Cairo', scale: 0.88, lacks: _quranSigns),
+  markazi('MarkaziText', 'Markazi Text', scale: 1.1, lacks: _quranSigns),
   notoKufi('NotoKufiArabic', 'Noto Kufi Arabic', scale: 0.84),
   plex('IBMPlexSansArabic', 'IBM Plex Sans Arabic', scale: 0.9),
-  tajawal('Tajawal', 'Tajawal', scale: 0.94, lacks: '\u06E2\u06E5\u0671'),
-  arefRuqaa('ArefRuqaa', 'Aref Ruqaa', lacks: '\u06E2\u06E5');
+  tajawal('Tajawal', 'Tajawal', scale: 0.94, lacks: '$_quranSigns\u0671'),
+  arefRuqaa('ArefRuqaa', 'Aref Ruqaa', lacks: _quranSigns);
 
   new(this.family, this.label, {this.scale = 1, this.lacks = ''});
 
@@ -39,7 +43,7 @@ enum ArabicFont implements AppFont {
   @override
   final double scale;
 
-  /// Signs of the Quran, quoted in some athkar, that this font cannot draw.
+  /// What this font cannot draw.
   final String lacks;
 
   /// This font, or the default for a text this one cannot draw completely.

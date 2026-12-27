@@ -391,6 +391,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get eveningAthkar => 'شام کے اذکار';
 
   @override
+  String get afterPrayerAthkar => 'نماز کے بعد کے اذکار';
+
+  @override
   String get athkarReminderBody => 'Ascend کھول کر پڑھنے کے لیے ٹیپ کریں۔';
 
   @override
@@ -743,7 +746,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dailyReset => 'ہر روز نئے سرے سے';
 
   @override
-  String get dailyResetHint => 'تمام اذکار کی گنتی فجر پر صاف ہو جاتی ہے۔';
+  String get dailyResetHint =>
+      'تمام اذکار کی گنتی فجر پر صاف ہو جاتی ہے، اور نماز کے بعد والوں کی ہر نماز پر۔';
 
   @override
   String get font => 'فونٹ';

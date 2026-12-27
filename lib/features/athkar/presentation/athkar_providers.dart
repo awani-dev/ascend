@@ -7,6 +7,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,12 +18,29 @@ final athkarDayProvider = Provider.autoDispose<CivilDate>((ref) {
   return const AthkarWindows().dayAt(schedule, ref.watch(nowProvider));
 });
 
-final athkarItemsProvider = FutureProvider.autoDispose
-    .family<List<Dhikr>, String>(
-      (ref, id) => ref.watch(servicesProvider).athkar.items(id),
-    );
+/// The prayer that athkar are said after now.
+final _athkarPrayerProvider = Provider.autoDispose<PrayerInstant?>((ref) {
+  final schedule = ref.watch(prayerScheduleProvider);
+  if (schedule == null) return null;
+  return const AthkarWindows().prayerAt(schedule, ref.watch(nowProvider));
+});
 
-/// Key of the running session. It changes when the daily reset is due.
+/// The athkar of a set. The set after prayer has those of the last prayer, or
+/// all of them while the prayer times are unknown.
+final athkarItemsProvider = FutureProvider.autoDispose
+    .family<List<Dhikr>, String>((ref, id) async {
+      final prayer = id == AthkarCategory.afterPrayerId
+          ? ref.watch(_athkarPrayerProvider)?.prayer
+          : null;
+      final items = await ref.watch(servicesProvider).athkar.items(id);
+      if (prayer == null) return items;
+      return [
+        for (final dhikr in items)
+          if (dhikr.prayers.isEmpty || dhikr.prayers.contains(prayer)) dhikr,
+      ];
+    });
+
+/// Key of the running session. It changes when the counts start again.
 final athkarSessionKeyProvider = Provider.autoDispose.family<String, String>((
   ref,
   categoryId,
@@ -37,8 +55,8 @@ final athkarSessionKeyProvider = Provider.autoDispose.family<String, String>((
   );
 });
 
-/// Whether every dhikr of a set was said today. Never for sets whose counts
-/// are kept, because they would stay said for good.
+/// Whether every dhikr of a set was said in the running session. Never for sets
+/// whose counts are kept, because they would stay said for good.
 final isAthkarSaidProvider = Provider.autoDispose.family<bool, String>((
   ref,
   categoryId,
@@ -52,14 +70,28 @@ final isAthkarSaidProvider = Provider.autoDispose.family<bool, String>((
   return items != null && counts != null && areAthkarSaid(items, counts);
 });
 
-/// The athkar whose time it is, until they are said.
-final dueAthkarProvider = Provider.autoDispose<AthkarWindow?>((ref) {
-  final active = ref.watch(activeAthkarProvider);
-  if (active == null) return null;
-  return ref.watch(isAthkarSaidProvider(active.period.categoryId))
-      ? null
-      : active;
-});
+/// The set whose time it is and when that ends, until it is said. The one after
+/// prayer goes first, because its time is the shorter one.
+final dueAthkarProvider =
+    Provider.autoDispose<({String categoryId, DateTime end})?>((ref) {
+      final due = [
+        if (ref.watch(_athkarPrayerProvider) case final prayer?)
+          (
+            categoryId: AthkarCategory.afterPrayerId,
+            end: const AthkarWindows().afterPrayerEnd(prayer),
+          ),
+        if (ref.watch(activeAthkarProvider) case final active?)
+          (categoryId: active.period.categoryId, end: active.end),
+      ];
+      final now = ref.watch(nowProvider);
+      for (final set in due) {
+        if (now.isBefore(set.end) &&
+            !ref.watch(isAthkarSaidProvider(set.categoryId))) {
+          return set;
+        }
+      }
+      return null;
+    });
 
 bool areAthkarSaid(List<Dhikr> items, Map<int, int> counts) =>
     items.isNotEmpty && items.every((d) => (counts[d.id] ?? 0) >= d.repeat);
@@ -176,7 +208,7 @@ extension AthkarCategoryTitle on AthkarCategory {
     _ => switch (id) {
       AthkarCategory.morningId => context.l10n.morningAthkar,
       AthkarCategory.eveningId => context.l10n.eveningAthkar,
-      AthkarCategory.afterPrayerId => context.l10n.afterPrayer,
+      AthkarCategory.afterPrayerId => context.l10n.afterPrayerAthkar,
       AthkarCategory.beforeSleepId => context.l10n.beforeSleep,
       _ => titleEnglish,
     },

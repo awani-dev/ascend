@@ -112,9 +112,11 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(athkarSessionKeyProvider(widget.categoryId));
-    // A list left open overnight goes back to its beginning with its counts.
+    // A list left open goes back to its beginning with its counts. The next
+    // one can be shorter.
     ref.listen(athkarSessionKeyProvider(widget.categoryId), (_, _) {
       _openedByCount = null;
+      _index = 0;
       if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
     });
     final loaded = ref.watch(athkarItemsProvider(widget.categoryId));

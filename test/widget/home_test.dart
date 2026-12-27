@@ -128,11 +128,16 @@ void main() {
   testWidgets('one button has the athkar in their time, else the counter', (
     tester,
   ) async {
-    const labels = {8: 'Morning athkar', 13: null, 17: 'Evening athkar'};
+    const labels = {
+      8: 'Morning athkar',
+      13: 'After-prayer athkar',
+      14: null,
+      17: 'Evening athkar',
+    };
     for (final scale in [1.0, 2.0]) {
       for (final MapEntry(key: hour, value: due) in labels.entries) {
         await start(tester, hour: hour, scale: scale);
-        for (final label in ['Morning athkar', 'Evening athkar']) {
+        for (final label in labels.values.nonNulls) {
           expect(
             find.text(label),
             label == due ? findsOneWidget : findsNothing,
@@ -305,7 +310,7 @@ void main() {
 
   testWidgets('all buttons are in view without scrolling', (tester) async {
     for (final (hour, last) in [
-      (13, 'Dhikr counter'),
+      (14, 'Dhikr counter'),
       (17, 'Evening athkar'),
     ]) {
       await start(tester, hour: hour, size: const Size(412, 915));
@@ -417,7 +422,7 @@ void main() {
   testWidgets('the counter tile shows its dhikr, without a number', (
     tester,
   ) async {
-    await start(tester);
+    await start(tester, hour: 14);
     final tile = find.byType(DhikrTile);
     Finder on(Finder what) => find.descendant(of: tile, matching: what);
     expect(on(find.text('After prayer')), findsOneWidget);

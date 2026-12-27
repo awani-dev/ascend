@@ -771,6 +771,12 @@ abstract class AppLocalizations {
   /// **'Evening athkar'**
   String get eveningAthkar;
 
+  /// No description provided for @afterPrayerAthkar.
+  ///
+  /// In en, this message translates to:
+  /// **'After-prayer athkar'**
+  String get afterPrayerAthkar;
+
   /// No description provided for @athkarReminderBody.
   ///
   /// In en, this message translates to:
@@ -1422,7 +1428,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyResetHint.
   ///
   /// In en, this message translates to:
-  /// **'The counts of all athkar clear at Fajr.'**
+  /// **'The counts of all athkar clear at Fajr. Those after prayer clear at each prayer.'**
   String get dailyResetHint;
 
   /// No description provided for @font.

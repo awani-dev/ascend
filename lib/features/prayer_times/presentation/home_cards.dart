@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -17,8 +18,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The morning or evening athkar while their time lasts and until they are
-/// said. Otherwise the dhikr counter, with the dhikr it goes on with.
+/// The athkar after prayer, or of the morning or evening, while their time
+/// lasts and until they are said. Otherwise the dhikr counter, with the dhikr
+/// it goes on with.
 class DhikrTile extends ConsumerWidget {
   const new({super.key});
 
@@ -36,21 +38,25 @@ class DhikrTile extends ConsumerWidget {
       );
     }
     final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
+    final (icon, title) = switch (due.categoryId) {
+      AthkarCategory.morningId => (
+        DayMoment.ofPrayer(Prayer.sunrise).icon,
+        l10n.morningAthkar,
+      ),
+      AthkarCategory.eveningId => (
+        DayMoment.ofPrayer(Prayer.maghrib).icon,
+        l10n.eveningAthkar,
+      ),
+      _ => (const DrawnIcon(Glyph.hands), l10n.afterPrayerAthkar),
+    };
     return NowCard(
-      icon: DayMoment.ofPrayer(switch (due.period) {
-        AthkarPeriod.morning => Prayer.sunrise,
-        AthkarPeriod.evening => Prayer.maghrib,
-      }).icon,
-      title: switch (due.period) {
-        AthkarPeriod.morning => l10n.morningAthkar,
-        AthkarPeriod.evening => l10n.eveningAthkar,
-      },
+      icon: icon,
+      title: title,
       detail: zone == null
           ? null
           : l10n.untilTime(ref.formatter(context).time(due.end, zone)),
       trailing: const Icon(Icons.chevron_right_outlined),
-      onTap: () =>
-          unawaited(context.push('/read-athkar/${due.period.categoryId}')),
+      onTap: () => unawaited(context.push('/read-athkar/${due.categoryId}')),
     );
   }
 }

@@ -141,7 +141,7 @@ void main() {
     const size = Size(376, 830);
     await open(tester, '/', size: size, settings: settings);
     for (final text in [
-      ...['Quran', 'Memorize', 'Dhikr counter'],
+      ...['Quran', 'Memorize', 'After-prayer athkar'],
     ]) {
       expect(card(text).height, 64, reason: text);
     }
@@ -151,7 +151,7 @@ void main() {
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);
-    expect(card('Quran').width, card('Dhikr counter').width);
+    expect(card('Quran').width, card('After-prayer athkar').width);
     await tester.leave();
   });
 

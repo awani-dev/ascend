@@ -390,6 +390,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get eveningAthkar => 'Zikir petang';
 
   @override
+  String get afterPrayerAthkar => 'Zikir setelah salat';
+
+  @override
   String get athkarReminderBody => 'Ketuk untuk membuka Ascend dan membaca.';
 
   @override
@@ -741,7 +744,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get dailyReset => 'Mulai lagi setiap hari';
 
   @override
-  String get dailyResetHint => 'Hitungan semua zikir dihapus saat Subuh.';
+  String get dailyResetHint =>
+      'Hitungan semua zikir dihapus saat Subuh. Zikir setelah salat dihapus di setiap salat.';
 
   @override
   String get font => 'Font';

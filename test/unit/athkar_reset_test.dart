@@ -64,8 +64,28 @@ void main() {
     }
   });
 
+  test('after prayer each prayer is a session, and sunrise is not', () {
+    String after(int day, int hour, [int minute = 0]) =>
+        key(AthkarCategory.afterPrayerId, day, hour, minute);
+    // Fajr, Dhuhr, Asr, Maghrib and Isha of one day, then the next Fajr.
+    final keys = [
+      after(10, 5),
+      after(10, 12, 30),
+      after(10, 15, 45),
+      after(10, 18, 10),
+      after(10, 19, 40),
+      after(11, 5),
+    ];
+    expect(keys.toSet(), hasLength(6));
+    expect(after(10, 12, 29), keys[0]);
+    // Isha lasts through the night, also past midnight.
+    expect(after(11, 4, 59), keys[4]);
+  });
+
   test('without the daily reset nothing starts again', () {
     const never = AthkarSettings(dailyReset: false);
-    expect(key('evening', 10, 19, 0, never), key('evening', 16, 19, 0, never));
+    for (final set in ['evening', AthkarCategory.afterPrayerId]) {
+      expect(key(set, 10, 19, 0, never), key(set, 16, 12, 45, never));
+    }
   });
 }

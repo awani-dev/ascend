@@ -399,6 +399,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get eveningAthkar => 'Вечерние азкары';
 
   @override
+  String get afterPrayerAthkar => 'Азкары после намаза';
+
+  @override
   String get athkarReminderBody => 'Нажмите, чтобы открыть Ascend и читать.';
 
   @override
@@ -755,7 +758,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dailyReset => 'Каждый день заново';
 
   @override
-  String get dailyResetHint => 'Счёт всех азкаров сбрасывается на фаджр.';
+  String get dailyResetHint =>
+      'Счёт всех азкаров сбрасывается на фаджр, а азкаров после намаза — с каждым намазом.';
 
   @override
   String get font => 'Шрифт';

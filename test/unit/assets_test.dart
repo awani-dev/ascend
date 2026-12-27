@@ -8,6 +8,7 @@ import 'package:ascend/features/location/data/location_data.dart';
 import 'package:ascend/features/location/domain/arabic_zone_names.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -136,11 +137,22 @@ void main() {
   });
 
   group('athkar', () {
+    test('some athkar after prayer belong to certain prayers', () async {
+      final athkar = SqliteAthkarRepository(assets, openInMemoryUserDatabase());
+      final items = await athkar.items(AthkarCategory.afterPrayerId);
+      int after(Prayer prayer) => items
+          .where((d) => d.prayers.isEmpty || d.prayers.contains(prayer))
+          .length;
+      expect(after(Prayer.fajr), items.length);
+      expect(after(Prayer.maghrib), items.length - 1);
+      expect(after(Prayer.dhuhr), items.length - 2);
+    });
+
     test('every entry has a text, a source and a sane count', () async {
       final athkar = SqliteAthkarRepository(assets, openInMemoryUserDatabase());
       final categories = await athkar.categories();
       // 133 chapters, less three with no text left after the audit.
-      expect(categories, hasLength(130));
+      expect(categories, hasLength(133));
       expect(
         categories.map((c) => c.id),
         containsAll([

@@ -1,5 +1,6 @@
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
@@ -26,9 +27,17 @@ final class _TwoAthkar implements AthkarRepository {
   ];
 
   @override
-  Future<List<Dhikr>> items(String categoryId) async => const [
-    Dhikr(id: 1, arabic: 'أولى', repeat: 1, source: 's'),
-    Dhikr(id: 2, arabic: 'ثانية', repeat: 1, source: 's'),
+  Future<List<Dhikr>> items(String categoryId) async => [
+    const Dhikr(id: 1, arabic: 'أولى', repeat: 1, source: 's'),
+    const Dhikr(id: 2, arabic: 'ثانية', repeat: 1, source: 's'),
+    if (categoryId == AthkarCategory.afterPrayerId)
+      const Dhikr(
+        id: 3,
+        arabic: 'ثالثة',
+        repeat: 1,
+        source: 's',
+        prayers: {Prayer.fajr, Prayer.maghrib},
+      ),
   ];
 
   @override
@@ -95,6 +104,54 @@ void main() {
     expect(done(), 0);
     expect(position(), '1 / 2');
 
+    await tester.leave();
+  });
+
+  testWidgets('athkar after prayer follow the prayer, and then home', (
+    tester,
+  ) async {
+    Finder onTile(String text) =>
+        find.descendant(of: find.byType(DhikrTile), matching: find.text(text));
+    String position() => tester.widget<ValuePill>(find.byType(ValuePill)).text;
+    final app = TestApp(
+      now: local(zone, 2026, 3, 10, 18, 9),
+      athkar: _TwoAthkar(),
+    );
+    await tester.start(app, size: const Size(599, 900));
+    expect(onTile('Evening athkar'), findsOneWidget);
+
+    // Maghrib, which has one more than other prayers.
+    app.clock.now = local(zone, 2026, 3, 10, 18, 10);
+    await tester.settle(20);
+    expect(onTile('After-prayer athkar'), findsOneWidget);
+    expect(onTile('Until 19:10'), findsOneWidget);
+    await tester.tapOn(find.byType(DhikrTile));
+    expect(position(), '1 / 3');
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byType(CircularProgressIndicator));
+      await tester.settle(20);
+    }
+    expect(position(), '3 / 3');
+
+    // Left open on the last one until Isha, which has fewer.
+    app.clock.now = local(zone, 2026, 3, 10, 19, 40);
+    await tester.settle(20);
+    expect(position(), '1 / 2');
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byType(CircularProgressIndicator));
+      await tester.settle(20);
+    }
+    await tester.tap(find.text('Done'));
+    await tester.settle(20);
+    expect(onTile('Dhikr counter'), findsOneWidget);
+
+    // The next prayer asks again, for an hour.
+    app.clock.now = local(zone, 2026, 3, 11, 12, 30);
+    await tester.settle(20);
+    expect(onTile('After-prayer athkar'), findsOneWidget);
+    app.clock.now = local(zone, 2026, 3, 11, 13, 30);
+    await tester.settle(20);
+    expect(onTile('Dhikr counter'), findsOneWidget);
     await tester.leave();
   });
 

@@ -227,7 +227,7 @@ On both platforms:
 - [ ] On home, tap the city to choose another one, and the compass for the Qibla. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
 - [ ] With **Time format** on "Same as phone", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
 - [ ] Choose another **App font** in the settings. Every page and title changes, the text of the Quran does not.
-- [ ] On home, the last button is the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter.
+- [ ] On home, the last button is the after-prayer athkar for an hour from each prayer time, then the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter. At the next prayer, those after prayer start again.
 - [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
 - [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.

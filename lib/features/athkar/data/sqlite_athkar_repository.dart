@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 final class SqliteAthkarRepository implements AthkarRepository {
@@ -71,6 +72,10 @@ final class SqliteAthkarRepository implements AthkarRepository {
     translation: row['translation'] as String?,
     virtue: row['virtue'] as String?,
     virtueEnglish: row['virtue_en'] as String?,
+    prayers: {
+      if (row['prayers'] case final String names)
+        for (final name in names.split(' ')) Prayer.values.byName(name),
+    },
   );
 
   @override

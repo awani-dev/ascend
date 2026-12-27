@@ -398,6 +398,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eveningAthkar => 'Athkar du soir';
 
   @override
+  String get afterPrayerAthkar => 'Athkar après la prière';
+
+  @override
   String get athkarReminderBody => 'Touchez pour ouvrir Ascend et lire.';
 
   @override
@@ -754,7 +757,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyResetHint =>
-      'Les compteurs de tous les athkar repartent à zéro à Fajr.';
+      'Les compteurs de tous les athkar repartent à zéro à Fajr, ceux d’après la prière à chaque prière.';
 
   @override
   String get font => 'Police';
