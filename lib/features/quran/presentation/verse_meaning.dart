@@ -9,6 +9,7 @@ import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,8 +29,11 @@ extension MeaningNames on QuranMeaning {
       'QuranEnc.com $version';
 }
 
-/// Grows with the verse above it, but less.
-double _sizeUnder(double quranSize) => 10 + quranSize / 4;
+extension MeaningSize on WidgetRef {
+  /// Grows with the verse above it, but less.
+  double get meaningSize =>
+      10 + watch(settingsProvider.select((s) => s.quran.fontSize)) / 4;
+}
 
 /// The English of a verse, word for word as published.
 class VerseTranslation extends ConsumerWidget {
@@ -39,9 +43,7 @@ class VerseTranslation extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
-    final size = _sizeUnder(
-      ref.watch(settingsProvider.select((s) => s.quran.fontSize)),
-    );
+    final size = ref.meaningSize;
     final parts = <TextSpan>[];
     ayah.meanings[QuranMeaning.english]!.splitMapJoin(
       footnoteMark,
@@ -99,15 +101,14 @@ class _MeaningSheetState extends ConsumerState<_MeaningSheet> {
     final ayah = widget.ayah;
     final colors = Theme.of(context).colorScheme;
     final offered = [
-      if (ref.showsTranslation(context)) QuranMeaning.english,
+      if (ref.shows(context, Words.translation, TextPlace.quran))
+        QuranMeaning.english,
       QuranMeaning.muyassar,
       QuranMeaning.mukhtasar,
     ];
     final shown = offered.contains(_picked) ? _picked! : offered.first;
     final text = ayah.meanings[shown]!;
-    final size = _sizeUnder(
-      ref.watch(settingsProvider.select((s) => s.quran.fontSize)),
-    );
+    final size = ref.meaningSize;
     return SheetBody(
       child: Column(
         crossAxisAlignment: .stretch,

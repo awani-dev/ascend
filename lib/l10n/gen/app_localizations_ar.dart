@@ -1882,6 +1882,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'نطق النص العربي بحروف لاتينية، للعدّاد ولأذكار الصباح والمساء وبعد الصلاة.';
 
   @override
+  String get belowArabic => 'تحت النص العربي';
+
+  @override
+  String get rewardHint => 'ما ورد في الحديث من فضل، أو فائدة عنه.';
+
+  @override
   String get meaningAndTafsir => 'المعنى والتفسير';
 
   @override

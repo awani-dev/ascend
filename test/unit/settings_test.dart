@@ -60,8 +60,12 @@ final _custom = AppSettings(
     dynamicColor: false,
     seedColor: 0xFF123456,
     athkarFontSize: 30,
-    showsTranslation: false,
-    showsTransliteration: true,
+    words: {
+      (Words.translation, TextPlace.quran): false,
+      (Words.translation, TextPlace.athkar): true,
+      (Words.transliteration, TextPlace.counter): true,
+      (Words.reward, TextPlace.athkar): false,
+    },
     arabicFont: ArabicFont.lateef,
     interfaceFont: InterfaceFont.lora,
     animationSpeed: 150,
@@ -257,12 +261,30 @@ void main() {
     }
   });
 
-  test('settings from before translations could be switched still load', () {
-    final appearance = const AppearanceSettings().toJson()
-      ..remove('showsTranslation')
-      ..remove('showsTransliteration');
+  test('one choice for the whole app becomes that of every place', () {
+    final before = const AppearanceSettings().toJson()..remove('words');
+    expect(AppearanceSettings.fromJson(before).words, isEmpty);
+    final chosen = AppearanceSettings.fromJson({
+      ...before,
+      'showsTranslation': false,
+      'showsTransliteration': null,
+    });
+    expect(chosen.words, {
+      for (final place in TextPlace.values) (Words.translation, place): false,
+    });
+    // From then on each place has its own.
+    final changed = chosen.show(Words.translation, [
+      TextPlace.athkar,
+    ], isShown: true);
+    expect(AppearanceSettings.fromJson(changed.toJson()).words, {
+      (Words.translation, TextPlace.quran): false,
+      (Words.translation, TextPlace.athkar): true,
+      (Words.translation, TextPlace.counter): false,
+    });
+  });
+
+  test('settings from before a commentary was picked still load', () {
     final quran = const QuranSettings().toJson()..remove('meaning');
-    expect(AppearanceSettings.fromJson(appearance).showsTranslation, isNull);
     expect(QuranSettings.fromJson(quran).meaning, isNull);
   });
 

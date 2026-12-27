@@ -3339,6 +3339,18 @@ abstract class AppLocalizations {
   /// **'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.'**
   String get transliterationHint;
 
+  /// No description provided for @belowArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the Arabic'**
+  String get belowArabic;
+
+  /// No description provided for @rewardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the hadith promises, or a note on it.'**
+  String get rewardHint;
+
   /// No description provided for @meaningAndTafsir.
   ///
   /// In en, this message translates to:

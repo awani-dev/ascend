@@ -5,6 +5,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/haptic_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,8 +79,8 @@ class AthkarSettingsView extends ConsumerWidget {
           onChanged: (v) => set(athkar.copyWith(eveningReminder: () => v)),
         ),
         Text(l10n.athkarSoundHint),
-        SettingsHeading(l10n.textSize),
-        const AthkarTextSettings(),
+        SettingsHeading(l10n.textAndPage),
+        const AthkarTextSettings(place: TextPlace.athkar),
         SettingsHeading(l10n.counter),
         const HapticSettingsView(),
         SettingSwitch(

@@ -6,6 +6,8 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/verse_meaning.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,8 +15,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// The start of the first surah's second verse, as published.
 const _ayahSample = 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ';
+const _englishSample = '[All] praise is [due] to Allāh, Lord of the worlds -';
 
-/// Font, size, layout and page colour, with a sample that follows them.
+/// The translation, font, size, layout and page colour, with a sample that
+/// follows them.
 class QuranTextSettings extends ConsumerWidget {
   const new({super.key});
 
@@ -27,6 +31,11 @@ class QuranTextSettings extends ConsumerWidget {
     final quran = settings.quran;
     void set(QuranSettings value) =>
         ref.change((s) => s.copyWith(quran: value));
+    final hasTranslation = ref.shows(
+      context,
+      Words.translation,
+      TextPlace.quran,
+    );
     final page = AscendTheme.page(theme, settings.appearance, quran.page);
     Widget choices<T extends Object>(
       String label,
@@ -58,6 +67,9 @@ class QuranTextSettings extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const WordsChips(TextPlace.quran),
+        if (hasTranslation && quran.layout == QuranLayout.flowing)
+          HintText(l10n.translationByTap),
         ExcludeSemantics(
           child: Container(
             margin: const EdgeInsets.symmetric(vertical: 8),
@@ -67,15 +79,29 @@ class QuranTextSettings extends ConsumerWidget {
               borderRadius: Corners.inner,
               border: Border.all(color: theme.colorScheme.outlineVariant),
             ),
-            child: Text(
-              _ayahSample,
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
-              style: ref.quranStyle(
-                quran.fontSize,
-                height: 2,
-                color: page.colorScheme.onSurface,
-              ),
+            child: Column(
+              children: [
+                Text(
+                  _ayahSample,
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
+                  style: ref.quranStyle(
+                    quran.fontSize,
+                    height: 2,
+                    color: page.colorScheme.onSurface,
+                  ),
+                ),
+                if (hasTranslation)
+                  Text(
+                    _englishSample,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: ref.translationStyle(
+                      ref.meaningSize,
+                      color: page.colorScheme.onSurface,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
@@ -101,11 +127,6 @@ class QuranTextSettings extends ConsumerWidget {
           QuranLayout.flowing: l10n.layoutFlowing,
           QuranLayout.verses: l10n.layoutVerses,
         }, (v) => set(quran.copyWith(layout: v))),
-        TranslationSwitch(
-          hint: quran.layout == QuranLayout.flowing
-              ? l10n.translationByTap
-              : null,
-        ),
         choices(l10n.pageColor, quran.page, {
           QuranPage.app: l10n.pageApp,
           QuranPage.sepia: l10n.pageSepia,

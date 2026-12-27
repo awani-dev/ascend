@@ -537,6 +537,8 @@
   "transliteration": "拉丁字母注音",
   "reward": "回赐",
   "transliterationHint": "用拉丁字母标出阿拉伯文读音，适用于计数器以及早晨、傍晚和礼拜后的记主词。",
+  "belowArabic": "阿拉伯文下方",
+  "rewardHint": "圣训所许诺的回赐，或相关说明。",
   "meaningAndTafsir": "含义与经注",
   "textColor": "文字颜色",
   "alignLeft": "左对齐",

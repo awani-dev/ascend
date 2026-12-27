@@ -1851,6 +1851,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Bunyi teks Arab dalam huruf Latin, untuk penghitung serta zikir pagi, petang, dan setelah salat.';
 
   @override
+  String get belowArabic => 'Di bawah teks Arab';
+
+  @override
+  String get rewardHint =>
+      'Keutamaan yang dijanjikan hadis, atau catatan tentangnya.';
+
+  @override
   String get meaningAndTafsir => 'Makna dan tafsir';
 
   @override

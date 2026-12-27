@@ -1851,6 +1851,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'عربی کا تلفظ لاطینی حروف میں، کاؤنٹر اور صبح، شام اور نماز کے بعد کے اذکار کے لیے۔';
 
   @override
+  String get belowArabic => 'عربی متن کے نیچے';
+
+  @override
+  String get rewardHint =>
+      'حدیث میں بیان کی گئی فضیلت، یا اس کے بارے میں ایک نوٹ۔';
+
+  @override
   String get meaningAndTafsir => 'معنی اور تفسیر';
 
   @override

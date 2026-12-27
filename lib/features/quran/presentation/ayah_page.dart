@@ -12,6 +12,7 @@ import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/quran/presentation/verse_meaning.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -160,7 +161,7 @@ class _AyahPageState extends ConsumerState<AyahPage> {
                     ),
                     const SizedBox(height: 16),
                     _AyahText(ayah),
-                    if (ref.showsTranslation(context))
+                    if (ref.shows(context, Words.translation, TextPlace.quran))
                       // With its footnotes.
                       InkWell(
                         borderRadius: Corners.field,

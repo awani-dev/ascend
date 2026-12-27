@@ -1851,6 +1851,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'अरबी का उच्चारण लातिन अक्षरों में: काउंटर और सुबह, शाम व नमाज़ के बाद के अज़कार के लिए।';
 
   @override
+  String get belowArabic => 'अरबी पाठ के नीचे';
+
+  @override
+  String get rewardHint => 'हदीस में बताई गई फ़ज़ीलत, या उस पर एक टिप्पणी।';
+
+  @override
   String get meaningAndTafsir => 'अर्थ और तफ़सीर';
 
   @override

@@ -1778,6 +1778,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transliterationHint => '用拉丁字母标出阿拉伯文读音，适用于计数器以及早晨、傍晚和礼拜后的记主词。';
 
   @override
+  String get belowArabic => '阿拉伯文下方';
+
+  @override
+  String get rewardHint => '圣训所许诺的回赐，或相关说明。';
+
+  @override
   String get meaningAndTafsir => '含义与经注';
 
   @override

@@ -1860,6 +1860,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'O som do árabe em letras latinas, para o contador e os adhkar da manhã, da tarde e após a oração.';
 
   @override
+  String get belowArabic => 'Abaixo do texto árabe';
+
+  @override
+  String get rewardHint => 'O que o hadith promete, ou uma nota sobre ele.';
+
+  @override
   String get meaningAndTafsir => 'Significado e tafsir';
 
   @override

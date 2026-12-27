@@ -213,6 +213,7 @@ On both platforms:
 - [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
 - [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
+- [ ] On an athkar page, tap the button for text and turn off the translation. It leaves no gap, TalkBack does not read it, and the Quran still has its own.
 - [ ] Turn off touch vibration in the system settings. Counting still vibrates, unless it is set to follow the phone. In silent mode it never does.
 - [ ] Try each reminder vibration, and `Vibrate only` at a prayer time with the adhan chosen.
 - [ ] Turn on Do Not Disturb during prayer. It goes on and off on time, stays on if you had turned it on yourself, and stays off if you end it early.

@@ -2,6 +2,25 @@ import 'package:ascend/features/settings/domain/fonts.dart';
 
 enum AppThemeMode { system, light, dark }
 
+/// What can stand under the Arabic of a text.
+enum Words {
+  translation,
+  transliteration,
+  reward;
+
+  /// The Quran has only the first.
+  List<TextPlace> get places =>
+      this == translation ? TextPlace.values : TextPlace.ofAthkar;
+}
+
+enum TextPlace {
+  quran,
+  athkar,
+  counter;
+
+  static const ofAthkar = [athkar, counter];
+}
+
 final class AppearanceSettings {
   const new({
     this.themeMode = AppThemeMode.system,
@@ -9,8 +28,7 @@ final class AppearanceSettings {
     this.dynamicColor = true,
     this.seedColor = defaultSeed,
     this.athkarFontSize = defaultAthkarFont,
-    this.showsTranslation,
-    this.showsTransliteration,
+    this.words = const {},
     this.arabicFont = ArabicFont.amiri,
     this.interfaceFont = InterfaceFont.system,
     this.animationSpeed = 100,
@@ -26,8 +44,7 @@ final class AppearanceSettings {
       minAthkarFont,
       maxAthkarFont,
     ),
-    showsTranslation: json['showsTranslation'] as bool?,
-    showsTransliteration: json['showsTransliteration'] as bool?,
+    words: _wordsFrom(json),
     arabicFont: ArabicFont.values.byName(json['arabicFont']! as String),
     interfaceFont: InterfaceFont.values.byName(
       json['interfaceFont']! as String,
@@ -41,6 +58,22 @@ final class AppearanceSettings {
       maxThickness,
     ),
   );
+
+  static Map<(Words, TextPlace), bool> _wordsFrom(Map<String, Object?> json) {
+    final saved = json['words'] as Map<String, Object?>? ?? const {};
+    // Before there were places, one choice counted for the whole app.
+    final before = {
+      Words.translation: json['showsTranslation'],
+      Words.transliteration: json['showsTransliteration'],
+    };
+    return {
+      for (final words in Words.values)
+        for (final place in words.places)
+          if (saved['${words.name}.${place.name}'] ?? before[words]
+              case final bool isShown)
+            (words, place): isShown,
+    };
+  }
 
   static const defaultSeed = 0xFF2C6E63;
 
@@ -63,10 +96,9 @@ final class AppearanceSettings {
 
   final double athkarFontSize;
 
-  /// What stands under Arabic, in the whole app. Null until the user decides:
-  /// it depends on the language then.
-  final bool? showsTranslation;
-  final bool? showsTransliteration;
+  /// What the user chose to see under the Arabic or not. What is missing here
+  /// depends on the language.
+  final Map<(Words, TextPlace), bool> words;
   final ArabicFont arabicFont;
   final InterfaceFont interfaceFont;
 
@@ -82,8 +114,7 @@ final class AppearanceSettings {
     bool? dynamicColor,
     int? seedColor,
     double? athkarFontSize,
-    bool? showsTranslation,
-    bool? showsTransliteration,
+    Map<(Words, TextPlace), bool>? words,
     ArabicFont? arabicFont,
     InterfaceFont? interfaceFont,
     int? animationSpeed,
@@ -94,12 +125,20 @@ final class AppearanceSettings {
     dynamicColor: dynamicColor ?? this.dynamicColor,
     seedColor: seedColor ?? this.seedColor,
     athkarFontSize: athkarFontSize ?? this.athkarFontSize,
-    showsTranslation: showsTranslation ?? this.showsTranslation,
-    showsTransliteration: showsTransliteration ?? this.showsTransliteration,
+    words: words ?? this.words,
     arabicFont: arabicFont ?? this.arabicFont,
     interfaceFont: interfaceFont ?? this.interfaceFont,
     animationSpeed: animationSpeed ?? this.animationSpeed,
     progressThickness: progressThickness ?? this.progressThickness,
+  );
+
+  /// With [words] shown or hidden at [places].
+  AppearanceSettings show(
+    Words words,
+    List<TextPlace> places, {
+    required bool isShown,
+  }) => copyWith(
+    words: {...this.words, for (final place in places) (words, place): isShown},
   );
 
   Map<String, Object?> toJson() => {
@@ -108,8 +147,10 @@ final class AppearanceSettings {
     'dynamicColor': dynamicColor,
     'seedColor': seedColor,
     'athkarFontSize': athkarFontSize,
-    'showsTranslation': showsTranslation,
-    'showsTransliteration': showsTransliteration,
+    'words': {
+      for (final MapEntry(key: (words, place), value: isShown) in words.entries)
+        '${words.name}.${place.name}': isShown,
+    },
     'arabicFont': arabicFont.name,
     'interfaceFont': interfaceFont.name,
     'animationSpeed': animationSpeed,

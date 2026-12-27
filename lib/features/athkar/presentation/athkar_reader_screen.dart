@@ -14,6 +14,7 @@ import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_dock.dart';
 import 'package:ascend/features/athkar/presentation/dhikr_text.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/zad/presentation/challenge_providers.dart';
 import 'package:ascend/features/zad/presentation/zad_providers.dart';
@@ -270,11 +271,25 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
   }
 
-  Future<void> _showText() => showSheet(
-    context,
-    (_) => const SheetBody(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
-      child: AthkarTextSettings(),
-    ),
-  );
+  Future<void> _showText() {
+    final items =
+        ref.read(athkarItemsProvider(widget.categoryId)).value ?? const [];
+    return showSheet(
+      context,
+      (_) => SheetBody(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: AthkarTextSettings(
+          place: TextPlace.athkar,
+          offered: [
+            Words.translation,
+            // Only what this set has, or the choice would change nothing here.
+            if (items.any((d) => d.transliteration != null))
+              Words.transliteration,
+            if (items.any((d) => d.virtueIn(context.languageCode) != null))
+              Words.reward,
+          ],
+        ),
+      ),
+    );
+  }
 }

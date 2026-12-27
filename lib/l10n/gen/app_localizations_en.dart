@@ -1854,6 +1854,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.';
 
   @override
+  String get belowArabic => 'Below the Arabic';
+
+  @override
+  String get rewardHint => 'What the hadith promises, or a note on it.';
+
+  @override
   String get meaningAndTafsir => 'Meaning and tafsir';
 
   @override

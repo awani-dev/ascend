@@ -1863,6 +1863,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Klang des Arabischen in lateinischen Buchstaben, für den Zähler und die Adhkar am Morgen, am Abend und nach dem Gebet.';
 
   @override
+  String get belowArabic => 'Unter dem Arabischen';
+
+  @override
+  String get rewardHint =>
+      'Was der Hadith verspricht, oder eine Anmerkung dazu.';
+
+  @override
   String get meaningAndTafsir => 'Bedeutung und Tafsir';
 
   @override

@@ -10,6 +10,7 @@ import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -242,18 +243,14 @@ extension FormatterContext on WidgetRef {
   );
 }
 
-/// What stands under Arabic, in the whole app. Until the user decides, all of
-/// it, but nothing for those who use the app in Arabic.
 extension WordsUnderArabic on WidgetRef {
-  bool showsTranslation(BuildContext context) =>
-      watch(settingsProvider.select((s) => s.appearance.showsTranslation)) ??
-      context.languageCode != 'ar';
-
-  bool showsTransliteration(BuildContext context) =>
+  /// Whether [words] stand under the Arabic at [place]. Until the user decides
+  /// all of them do, but in Arabic only the reward does.
+  bool shows(BuildContext context, Words words, TextPlace place) =>
       watch(
-        settingsProvider.select((s) => s.appearance.showsTransliteration),
+        settingsProvider.select((s) => s.appearance.words[(words, place)]),
       ) ??
-      context.languageCode != 'ar';
+      (words == Words.reward || context.languageCode != 'ar');
 }
 
 extension LocalizedContext on BuildContext {

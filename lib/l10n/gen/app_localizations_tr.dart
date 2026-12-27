@@ -1852,6 +1852,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Arapçanın Latin harfleriyle okunuşu; sayaç ile sabah, akşam ve namaz sonrası zikirler için.';
 
   @override
+  String get belowArabic => 'Arapça metnin altında';
+
+  @override
+  String get rewardHint => 'Hadiste vadedilen, ya da hadisle ilgili bir not.';
+
+  @override
   String get meaningAndTafsir => 'Meal ve tefsir';
 
   @override

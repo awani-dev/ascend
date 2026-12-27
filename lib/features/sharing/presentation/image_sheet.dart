@@ -36,13 +36,14 @@ typedef ImageText = ({
 
 /// Opens the sheet that makes an image of [text].
 class ImageButton extends StatelessWidget {
-  const new(this.text, {super.key});
+  const new(this.text, {required this.place, super.key});
   final ImageText text;
+  final TextPlace place;
 
   @override
   Widget build(BuildContext context) => IconButton(
     tooltip: context.l10n.asImage,
-    onPressed: () => unawaited(showImageSheet(context, text)),
+    onPressed: () => unawaited(showImageSheet(context, text, place: place)),
     icon: const Icon(Icons.image_outlined),
   );
 }
@@ -50,19 +51,19 @@ class ImageButton extends StatelessWidget {
 Future<void> showImageSheet(
   BuildContext context,
   ImageText text, {
-  bool isQuran = false,
+  required TextPlace place,
   String? basmala,
 }) => showSheet(
   context,
-  (_) => _ImageSheet(text, isQuran: isQuran, basmala: basmala),
+  (_) => _ImageSheet(text, place: place, basmala: basmala),
 );
 
 class _ImageSheet extends ConsumerStatefulWidget {
-  const new(this.text, {required this.isQuran, required this.basmala});
+  const new(this.text, {required this.place, required this.basmala});
   final ImageText text;
 
-  /// Written in a font of the Quran, not in one of the athkar.
-  final bool isQuran;
+  /// Where the text is from. The Quran has fonts of its own.
+  final TextPlace place;
 
   /// The one before the first verse of a surah.
   final String? basmala;
@@ -76,12 +77,14 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
   var _shape = PictureShape.square;
   var _align = TextAlign.center;
 
-  /// As in the app, until it is changed for this image. Words without Arabic
+  /// As at its place, until it is changed for this image. Words without Arabic
   /// are the text itself.
-  late bool _withLatin = ref.showsTransliteration(context);
+  late bool _withLatin = _shows(Words.transliteration);
   late bool _withWords =
-      widget.text.arabic == null || ref.showsTranslation(context);
-  var _withReward = true;
+      widget.text.arabic == null || _shows(Words.translation);
+  late bool _withReward = _shows(Words.reward);
+
+  bool _shows(Words words) => ref.shows(context, words, widget.place);
 
   /// In percent of the largest size that fits.
   double _size = 100;
@@ -96,7 +99,9 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
   /// Black or white, whichever can be read, until a colour is picked.
   int _ink = AppearanceSettings.monochromeSeed;
 
-  late AppFont _arabicFont = widget.isQuran
+  bool get _isQuran => widget.place == TextPlace.quran;
+
+  late AppFont _arabicFont = _isQuran
       ? _settings.quran.font
       : _settings.appearance.arabicFont.forText(widget.text.arabic ?? '');
 
@@ -119,7 +124,7 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
       return [
         for (final font in InterfaceFont.values)
           if (font.forLanguage(language) == font &&
-              (!widget.isQuran || font.forTranslation == font))
+              (!_isQuran || font.forTranslation == font))
             font,
       ];
     }
@@ -358,7 +363,7 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
           icon: Icons.font_download_outlined,
           label: l10n.arabicFont,
           child: _fonts(
-            widget.isQuran ? QuranFont.values : _arabicFonts(arabic),
+            _isQuran ? QuranFont.values : _arabicFonts(arabic),
             chosen: _arabicFont,
             onChosen: (font) => _arabicFont = font,
           ),

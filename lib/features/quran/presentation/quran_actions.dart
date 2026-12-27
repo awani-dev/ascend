@@ -6,6 +6,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/verse_meaning.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
@@ -40,7 +41,7 @@ Future<void> toggleBookmark(
 /// The published texts, unchanged, each with its source below.
 String _quote(BuildContext context, WidgetRef ref, Ayah ayah, Surah surah) => [
   '${ayah.text}\n(${surah.nameArabic} ${ayah.ref.ayah})',
-  if (ref.showsTranslation(context)) ...[
+  if (ref.shows(context, Words.translation, TextPlace.quran)) ...[
     ayah.meanings[QuranMeaning.english]!,
     if (ayah.footnotes.isNotEmpty) ayah.footnotes,
     '(${QuranMeaning.english.source(context)})',
@@ -69,7 +70,7 @@ Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
       reward: null,
       reference: null,
     ),
-    isQuran: true,
+    place: TextPlace.quran,
     basmala: basmala,
   );
 }

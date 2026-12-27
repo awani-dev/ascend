@@ -1,6 +1,7 @@
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,7 +33,7 @@ class Narration extends StatelessWidget {
         ),
         HadithSource(source: source, reference: reference, isCentered: true),
         Center(
-          child: ImageButton((
+          child: ImageButton(place: TextPlace.athkar, (
             arabic: null,
             latin: null,
             words: text,

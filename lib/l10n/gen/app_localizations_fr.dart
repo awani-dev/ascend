@@ -1870,6 +1870,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le son de l’arabe en lettres latines, pour le compteur et les athkar du matin, du soir et d’après la prière.';
 
   @override
+  String get belowArabic => 'Sous le texte arabe';
+
+  @override
+  String get rewardHint => 'Ce que promet le hadith, ou une note à son sujet.';
+
+  @override
   String get meaningAndTafsir => 'Sens et tafsir';
 
   @override

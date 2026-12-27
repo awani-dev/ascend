@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
@@ -13,7 +14,7 @@ import '../support/assets.dart';
 import '../support/fakes.dart';
 import '../support/tester.dart';
 
-/// Translation and transliteration: one switch each, for the whole app.
+/// What stands under the Arabic, in the whole app or at one place.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final assets = shippedDatabases();
@@ -36,48 +37,91 @@ void main() {
 
   Finder words(String text) => find.textContaining(text, findRichText: true);
   final verse = words('praise is [due] to Allāh, Lord');
-  final dhikr = words('Say, He is Allah');
-  final sound = words('Qul huwallahu ahad');
 
-  testWidgets('a switch counts for the Quran, athkar, counters and images', (
-    tester,
-  ) async {
+  testWidgets('each place shows what was chosen for it', (tester) async {
     final app = build();
     Future<void> expectWords({
-      required bool translation,
-      required bool transliteration,
+      required (bool, bool, bool) translation,
+      required (bool, bool) transliteration,
+      required (bool, bool) reward,
     }) async {
-      final (some, all) = (
-        translation ? findsWidgets : findsNothing,
-        transliteration ? findsWidgets : findsNothing,
-      );
+      Matcher some(bool isShown) => isShown ? findsWidgets : findsNothing;
       await tester.go('/read/1/2');
-      expect(verse, some);
+      expect(verse, some(translation.$1));
+      await tester.go('/read-athkar/morning');
+      expect(words('Allah! There is none worthy'), some(translation.$2));
+      expect(words('minash-shaytanir-rajim'), some(transliteration.$1));
+      expect(find.byIcon(Icons.lightbulb_outlined), some(reward.$1));
       await tester.go('/tasbeeh/tahlil');
-      expect(words('lahul-mulku wa lahul-hamdu'), all);
-      expect(words('None has the right to be worshipped'), some);
+      expect(words('None has the right to be'), some(translation.$3));
+      expect(words('lahul-mulku wa lahul-hamdu'), some(transliteration.$2));
+      expect(words('a reward like freeing ten'), some(reward.$2));
+      // An image starts as its page is.
       await tester.tapOn(find.byTooltip('Share or save as an image'));
       final picture = tester.widget<TextPicture>(find.byType(TextPicture));
-      expect(picture.words, translation ? isNotNull : isNull);
-      expect(picture.latin, transliteration ? isNotNull : isNull);
+      expect(picture.words, translation.$3 ? isNotNull : isNull);
+      expect(picture.latin, transliteration.$2 ? isNotNull : isNull);
+      expect(picture.reward, reward.$2 ? isNotNull : isNull);
       await tester.tapAt(const Offset(200, 20));
       await tester.load();
-      await tester.go('/read-athkar/morning');
-      await tester.drag(find.byType(PageView), const Offset(-400, 0));
-      await tester.load();
-      expect(dhikr, some);
-      expect(sound, all);
     }
 
-    await tester.open(app, '/');
-    await expectWords(translation: true, transliteration: true);
-    // Off with the Quran, and off with the athkar.
-    await tester.go('/section/quran');
-    await tester.tapOn(find.widgetWithText(SwitchListTile, 'Translation'));
-    await expectWords(translation: false, transliteration: true);
-    await tester.go('/section/athkar');
-    await tester.tapOn(find.widgetWithText(SwitchListTile, 'Transliteration'));
-    await expectWords(translation: false, transliteration: false);
+    Finder chip(String name) => find.widgetWithText(FilterChip, name);
+    // So high that the whole of a long dhikr is built.
+    await tester.open(app, '/', size: const Size(412, 3000));
+    await expectWords(
+      translation: (true, true, true),
+      transliteration: (true, true),
+      reward: (true, true),
+    );
+
+    // Two taps from the page, and only for this place.
+    await tester.go('/read-athkar/morning');
+    await tester.tap(find.byTooltip('Text and page'));
+    await tester.load();
+    await tester.tap(chip('Transliteration'));
+    await tester.tap(chip('Reward'));
+    await tester.load();
+    await tester.go('/read/1/2');
+    await tester.tap(find.byTooltip('Text and page').hitTestable());
+    await tester.load();
+    expect(chip('Transliteration'), findsNothing);
+    await tester.tap(chip('Translation'));
+    await tester.load();
+    await expectWords(
+      translation: (false, true, true),
+      transliteration: (false, true),
+      reward: (false, true),
+    );
+
+    // A switch in the settings counts for all, and names the places under it.
+    await tester.go('/section/appearance');
+    Finder everywhere(String name) => find.widgetWithText(SwitchListTile, name);
+    Finder place(String name) => find.descendant(
+      of: find.ancestor(
+        of: everywhere('Translation'),
+        matching: find.byType(WordsEverywhere),
+      ),
+      matching: chip(name),
+    );
+    await tester.tapOn(place('Quran'));
+    await tester.tapOn(place('Counter'));
+    await tester.tapOn(everywhere('Transliteration'));
+    await tester.tapOn(everywhere('Reward'));
+    await expectWords(
+      translation: (true, true, false),
+      transliteration: (false, false),
+      reward: (false, false),
+    );
+    await tester.leave(6);
+  });
+
+  testWidgets('a set offers only what its texts have', (tester) async {
+    await tester.open(build(), '/read-athkar/ch1');
+    await tester.tap(find.byTooltip('Text and page'));
+    await tester.load();
+    expect(find.widgetWithText(FilterChip, 'Translation'), findsOne);
+    expect(find.widgetWithText(FilterChip, 'Transliteration'), findsNothing);
     await tester.leave(6);
   });
 
@@ -129,7 +173,7 @@ void main() {
     await tester.tapAt(const Offset(200, 20));
     await tester.load();
     await tester.go('/section/quran');
-    await tester.tapOn(find.widgetWithText(SwitchListTile, 'الترجمة'));
+    await tester.tapOn(find.widgetWithText(FilterChip, 'الترجمة'));
     await tester.go('/read/1/2');
     expect(verse, findsOne);
     await tester.leave(6);

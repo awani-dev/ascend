@@ -1881,6 +1881,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Звучание арабского латинскими буквами: для счётчика, утренних и вечерних азкаров и азкаров после намаза.';
 
   @override
+  String get belowArabic => 'Под арабским текстом';
+
+  @override
+  String get rewardHint => 'Что обещано в хадисе, или примечание к нему.';
+
+  @override
   String get meaningAndTafsir => 'Смысл и тафсир';
 
   @override

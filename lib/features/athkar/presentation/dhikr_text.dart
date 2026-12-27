@@ -7,6 +7,7 @@ import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,20 +28,19 @@ class DhikrText extends ConsumerWidget {
     // The books are quoted with the numerals of their own edition.
     final digits = ref.formatter(context).digits;
     final words = digits(dhikr.arabic);
-    final virtue = digits(
-      (isArabic ? dhikr.virtue : dhikr.virtueEnglish) ?? '',
-    );
+    final virtue = digits(dhikr.virtueIn(context.languageCode) ?? '');
     final source = digits(
       isArabic ? dhikr.source : dhikr.sourceEnglish ?? dhikr.source,
     );
     final translation = dhikr.translation == null
         ? null
         : digits(dhikr.translation!);
+    bool shows(Words words) => ref.shows(context, words, TextPlace.athkar);
     final below = [
-      if (ref.showsTransliteration(context))
+      if (shows(Words.transliteration))
         if (dhikr.transliteration case final latin?)
           (latin, theme.colorScheme.primary),
-      if (ref.showsTranslation(context))
+      if (shows(Words.translation))
         if (translation != null) (translation, theme.colorScheme.onSurface),
     ];
     return BackToTop(
@@ -75,7 +75,7 @@ class DhikrText extends ConsumerWidget {
               ),
             ),
           ],
-          if (virtue.isNotEmpty) ...[
+          if (virtue.isNotEmpty && shows(Words.reward)) ...[
             const SizedBox(height: 16),
             Card(
               color: theme.colorScheme.secondaryContainer,
@@ -148,7 +148,7 @@ class DhikrText extends ConsumerWidget {
                 ),
                 icon: const Icon(Icons.share_outlined),
               ),
-              ImageButton((
+              ImageButton(place: TextPlace.athkar, (
                 arabic: words,
                 latin: dhikr.transliteration,
                 words: translation,

@@ -1844,6 +1844,12 @@ class AppLocalizationsBn extends AppLocalizations {
       'আরবির উচ্চারণ লাতিন হরফে: কাউন্টার এবং সকাল, সন্ধ্যা ও নামাজের পরের জিকিরের জন্য।';
 
   @override
+  String get belowArabic => 'আরবির নিচে';
+
+  @override
+  String get rewardHint => 'হাদিসে যে ফজিলতের কথা আছে, বা সে বিষয়ে একটি টীকা।';
+
+  @override
   String get meaningAndTafsir => 'অর্থ ও তাফসির';
 
   @override

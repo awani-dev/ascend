@@ -12,6 +12,7 @@ import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_page.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/haptic_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -148,7 +149,11 @@ class _TasbeehCounterScreenState extends ConsumerState<TasbeehCounterScreen> {
     (_) => const SheetBody(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
       child: Column(
-        children: [HapticSettingsView(), Divider(), AthkarTextSettings()],
+        children: [
+          AthkarTextSettings(place: TextPlace.counter),
+          Divider(),
+          HapticSettingsView(),
+        ],
       ),
     ),
   );

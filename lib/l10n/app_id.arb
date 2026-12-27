@@ -537,6 +537,8 @@
   "transliteration": "Transliterasi",
   "reward": "Keutamaan",
   "transliterationHint": "Bunyi teks Arab dalam huruf Latin, untuk penghitung serta zikir pagi, petang, dan setelah salat.",
+  "belowArabic": "Di bawah teks Arab",
+  "rewardHint": "Keutamaan yang dijanjikan hadis, atau catatan tentangnya.",
   "meaningAndTafsir": "Makna dan tafsir",
   "textColor": "Warna teks",
   "alignLeft": "Rata kiri",

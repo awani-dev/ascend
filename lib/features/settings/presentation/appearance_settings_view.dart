@@ -1,6 +1,7 @@
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
@@ -96,6 +97,8 @@ class AppearanceSettingsView extends ConsumerWidget {
           hint: l10n.interfaceFontHint,
           onChanged: (v) => set(appearance.copyWith(interfaceFont: v)),
         ),
+        SettingsHeading(l10n.belowArabic),
+        for (final words in Words.values) WordsEverywhere(words),
         SettingsHeading('${l10n.textSize} (${l10n.navAthkar})'),
         const AthkarTextSettings(),
         SettingsHeading(l10n.motionAndProgress),

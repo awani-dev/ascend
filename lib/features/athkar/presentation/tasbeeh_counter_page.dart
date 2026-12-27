@@ -10,6 +10,7 @@ import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/number_dialog.dart';
 import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -231,6 +232,7 @@ class _Words extends ConsumerWidget {
     final virtue = format.digits(item.virtue.of(language));
     // Short words may stand large. Long ones keep the size the user chose.
     final isShort = step.arabic.length < 40;
+    bool shows(Words words) => ref.shows(context, words, TextPlace.counter);
     return Column(
       children: [
         FadeSwitcher(
@@ -252,7 +254,7 @@ class _Words extends ConsumerWidget {
                   ),
                 ),
               ),
-              if (ref.showsTransliteration(context)) ...[
+              if (shows(Words.transliteration)) ...[
                 const SizedBox(height: 4),
                 Text(
                   step.latin,
@@ -262,7 +264,7 @@ class _Words extends ConsumerWidget {
                   ),
                 ),
               ],
-              if (ref.showsTranslation(context)) ...[
+              if (shows(Words.translation)) ...[
                 const SizedBox(height: 4),
                 Text(
                   translation,
@@ -274,18 +276,20 @@ class _Words extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 16),
-        Text(
-          virtue,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodyMedium?.copyWith(color: muted),
-        ),
-        const SizedBox(height: 8),
+        if (shows(Words.reward)) ...[
+          Text(
+            virtue,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+          ),
+          const SizedBox(height: 8),
+        ],
         HadithSource(
           source: item.source.of(language),
           reference: item.reference,
           isCentered: true,
         ),
-        ImageButton((
+        ImageButton(place: TextPlace.counter, (
           arabic: step.arabic,
           latin: step.latin,
           words: translation,

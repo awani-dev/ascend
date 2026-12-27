@@ -11,6 +11,7 @@ import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/verse_meaning.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,7 +148,8 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
               _AyahTile(
                 spans(ayah, tappable: false),
                 style: style,
-                translation: ref.showsTranslation(context)
+                translation:
+                    ref.shows(context, Words.translation, TextPlace.quran)
                     ? VerseTranslation(ayah)
                     : null,
                 isMarked: _isMarked(ayah.ref.ayah),

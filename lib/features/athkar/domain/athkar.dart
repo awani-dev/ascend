@@ -37,6 +37,9 @@ final class Dhikr {
   final String? virtueEnglish;
   final bool virtueIsNote;
 
+  String? virtueIn(String language) =>
+      language == 'ar' ? virtue : virtueEnglish;
+
   /// The prayers it is said after, or empty for all of them.
   final Set<Prayer> prayers;
 
