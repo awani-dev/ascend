@@ -34,8 +34,10 @@ class Narration extends StatelessWidget {
         Center(
           child: ImageButton((
             arabic: null,
+            latin: null,
             words: text,
             source: source,
+            wordsSource: null,
             reference: reference,
           )),
         ),

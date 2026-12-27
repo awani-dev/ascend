@@ -71,6 +71,7 @@ final class SqliteAthkarRepository implements AthkarRepository {
     source: row['source'] as String,
     sourceEnglish: row['source_en'] as String?,
     translation: row['translation'] as String?,
+    transliteration: row['transliteration'] as String?,
     virtue: row['virtue'] as String?,
     virtueEnglish: row['virtue_en'] as String?,
     prayers: {

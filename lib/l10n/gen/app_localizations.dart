@@ -3303,11 +3303,41 @@ abstract class AppLocalizations {
   /// **'Story'**
   String get imageStory;
 
-  /// No description provided for @noTranslation.
+  /// No description provided for @translation.
   ///
   /// In en, this message translates to:
-  /// **'No translation'**
-  String get noTranslation;
+  /// **'Translation'**
+  String get translation;
+
+  /// No description provided for @translationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'English, under the Arabic of the Quran, athkar and counters.'**
+  String get translationHint;
+
+  /// No description provided for @translationByTap.
+  ///
+  /// In en, this message translates to:
+  /// **'In continuous text, tap a verse to read it.'**
+  String get translationByTap;
+
+  /// No description provided for @transliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration'**
+  String get transliteration;
+
+  /// No description provided for @transliterationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.'**
+  String get transliterationHint;
+
+  /// No description provided for @meaningAndTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning and tafsir'**
+  String get meaningAndTafsir;
 
   /// No description provided for @textColor.
   ///

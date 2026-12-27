@@ -242,6 +242,20 @@ extension FormatterContext on WidgetRef {
   );
 }
 
+/// What stands under Arabic, in the whole app. Until the user decides, all of
+/// it, but nothing for those who use the app in Arabic.
+extension WordsUnderArabic on WidgetRef {
+  bool showsTranslation(BuildContext context) =>
+      watch(settingsProvider.select((s) => s.appearance.showsTranslation)) ??
+      context.languageCode != 'ar';
+
+  bool showsTransliteration(BuildContext context) =>
+      watch(
+        settingsProvider.select((s) => s.appearance.showsTransliteration),
+      ) ??
+      context.languageCode != 'ar';
+}
+
 extension LocalizedContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 

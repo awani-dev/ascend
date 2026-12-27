@@ -1842,7 +1842,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get noTranslation => 'Ohne Übersetzung';
+  String get translation => 'Übersetzung';
+
+  @override
+  String get translationHint =>
+      'Englisch, unter dem Arabischen von Koran, Adhkar und Zähler.';
+
+  @override
+  String get translationByTap =>
+      'Im Fließtext auf einen Vers tippen, um sie zu lesen.';
+
+  @override
+  String get transliteration => 'Umschrift';
+
+  @override
+  String get transliterationHint =>
+      'Der Klang des Arabischen in lateinischen Buchstaben, für den Zähler und die Adhkar am Morgen, am Abend und nach dem Gebet.';
+
+  @override
+  String get meaningAndTafsir => 'Bedeutung und Tafsir';
 
   @override
   String get textColor => 'Textfarbe';

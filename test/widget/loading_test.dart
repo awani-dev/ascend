@@ -36,7 +36,14 @@ final class _FailingQuran extends EmptyQuran {
   @override
   Future<List<Ayah>> search(String query, {int limit = 100}) => _read([
     for (var i = 0; i < limit; i++)
-      Ayah(ref: (surah: 1, ayah: i % 7 + 1), page: 1, juz: 1, text: 'text'),
+      Ayah(
+        ref: (surah: 1, ayah: i % 7 + 1),
+        page: 1,
+        juz: 1,
+        text: 'text',
+        meanings: const {},
+        footnotes: '',
+      ),
   ]);
 }
 

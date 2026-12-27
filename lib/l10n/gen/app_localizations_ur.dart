@@ -1831,7 +1831,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String get imageStory => 'اسٹوری';
 
   @override
-  String get noTranslation => 'بغیر ترجمہ';
+  String get translation => 'ترجمہ';
+
+  @override
+  String get translationHint =>
+      'انگریزی میں، قرآن، اذکار اور کاؤنٹر کی عربی کے نیچے۔';
+
+  @override
+  String get translationByTap => 'مسلسل متن میں پڑھنے کے لیے آیت پر ٹیپ کریں۔';
+
+  @override
+  String get transliteration => 'رومن حروف میں تلفظ';
+
+  @override
+  String get transliterationHint =>
+      'عربی کا تلفظ لاطینی حروف میں، کاؤنٹر اور صبح، شام اور نماز کے بعد کے اذکار کے لیے۔';
+
+  @override
+  String get meaningAndTafsir => 'معنی اور تفسیر';
 
   @override
   String get textColor => 'متن کا رنگ';

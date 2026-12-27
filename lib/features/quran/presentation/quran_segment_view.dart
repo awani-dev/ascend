@@ -10,6 +10,7 @@ import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/quran/presentation/verse_meaning.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -146,6 +147,9 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
               _AyahTile(
                 spans(ayah, tappable: false),
                 style: style,
+                translation: ref.showsTranslation(context)
+                    ? VerseTranslation(ayah)
+                    : null,
                 isMarked: _isMarked(ayah.ref.ayah),
                 onTap: () => unawaited(_showActions(ayah)),
               ),
@@ -176,8 +180,9 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
         onMemorize: ref.read(settingsProvider).zad.isShown
             ? () => showAddVerses(context, from: ayah.ref)
             : null,
-        onCopy: () => copyAyah(context, ayah, widget.surah),
-        onShare: () => shareAyah(ayah, widget.surah),
+        onMeaning: () => showMeaning(context, ayah, widget.surah),
+        onCopy: () => copyAyah(context, ref, ayah, widget.surah),
+        onShare: () => shareAyah(context, ref, ayah, widget.surah),
         onImage: () => imageAyah(context, ayah, widget.surah),
       ),
     );
@@ -190,12 +195,14 @@ class _AyahTile extends StatelessWidget {
   const new(
     this.spans, {
     required this.style,
+    required this.translation,
     required this.isMarked,
     required this.onTap,
   });
 
   final List<InlineSpan> spans;
   final TextStyle style;
+  final Widget? translation;
   final bool isMarked;
   final VoidCallback onTap;
 
@@ -210,12 +217,19 @@ class _AyahTile extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          child: Text.rich(
-            TextSpan(children: spans),
-            style: isMarked
-                ? style.copyWith(color: colors.onPrimaryContainer)
-                : style,
-            textDirection: TextDirection.rtl,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            spacing: Space.xs,
+            children: [
+              Text.rich(
+                TextSpan(children: spans),
+                style: isMarked
+                    ? style.copyWith(color: colors.onPrimaryContainer)
+                    : style,
+                textDirection: TextDirection.rtl,
+              ),
+              ?translation,
+            ],
           ),
         ),
       ),
@@ -231,6 +245,7 @@ class _AyahMenu extends ConsumerWidget {
     required this.isMarked,
     required this.onBookmark,
     required this.onMemorize,
+    required this.onMeaning,
     required this.onCopy,
     required this.onShare,
     required this.onImage,
@@ -243,6 +258,7 @@ class _AyahMenu extends ConsumerWidget {
 
   /// Null while the memorizing pages are hidden.
   final Future<void> Function()? onMemorize;
+  final Future<void> Function() onMeaning;
   final Future<void> Function() onCopy;
   final Future<void> Function() onShare;
   final Future<void> Function() onImage;
@@ -276,6 +292,7 @@ class _AyahMenu extends ConsumerWidget {
               ),
             ),
           ),
+          action(Icons.menu_book_outlined, l10n.meaningAndTafsir, onMeaning),
           action(
             isMarked
                 ? Icons.bookmark_remove_outlined

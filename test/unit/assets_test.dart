@@ -12,6 +12,7 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 import '../support/assets.dart';
 
@@ -44,6 +45,37 @@ void main() {
         }
       }
       expect(shipped, source);
+    });
+
+    test('every meaning equals what QuranEnc.com published', () async {
+      final verses = [
+        for (final segment in await quran.segments())
+          ...await quran.ayahs(segment),
+      ];
+      for (final (meaning, file) in [
+        (QuranMeaning.english, 'english_saheeh'),
+        (QuranMeaning.muyassar, 'arabic_moyassar'),
+        (QuranMeaning.mukhtasar, 'arabic_mokhtasar'),
+      ]) {
+        final source = sqlite3.open(
+          'tool/sources/quranenc/$file.sqlite',
+          mode: OpenMode.readOnly,
+        );
+        final published = source.select(
+          'SELECT * FROM translations ORDER BY sura, aya',
+        );
+        source.close();
+        expect(published, hasLength(6236));
+        for (final (i, row) in published.indexed) {
+          final Ayah(:ref, :meanings, :footnotes) = verses[i];
+          expect((ref.surah, ref.ayah), (row['sura'], row['aya']));
+          final isEnglish = meaning == QuranMeaning.english;
+          // Its own pages leave out the number before the English, too.
+          final number = isEnglish ? '(${ref.ayah}) ' : '';
+          expect('$number${meanings[meaning]}', row['translation']);
+          if (isEnglish) expect(footnotes, row['footnotes']);
+        }
+      }
     });
 
     test('index: 114 surahs, 240 quarters, basmala split', () async {

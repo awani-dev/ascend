@@ -16,9 +16,9 @@ abstract interface class AppFont {
   double get scale;
 }
 
-/// Signs of the Uthmani text, quoted in some athkar, that several fonts cannot
-/// draw.
-const _quranSigns = '\u06D6\u06D7\u06DA\u06DF\u06E2\u06E5\u06E6';
+/// Signs of the Uthmani text, quoted in some athkar and commentaries, that
+/// several fonts cannot draw.
+const _quranSigns = '\u06D6\u06D7\u06DA\u06DD\u06DF\u06E1\u06E2\u06E5\u06E6';
 
 /// For athkar and other Arabic texts apart from the Quran.
 enum ArabicFont implements AppFont {
@@ -31,7 +31,7 @@ enum ArabicFont implements AppFont {
   markazi('MarkaziText', 'Markazi Text', scale: 1.1, lacks: _quranSigns),
   notoKufi('NotoKufiArabic', 'Noto Kufi Arabic', scale: 0.84),
   plex('IBMPlexSansArabic', 'IBM Plex Sans Arabic', scale: 0.9),
-  tajawal('Tajawal', 'Tajawal', scale: 0.94, lacks: '$_quranSigns\u0671'),
+  tajawal('Tajawal', 'Tajawal', scale: 0.94, lacks: '$_quranSigns\u0671\u06F1'),
   arefRuqaa('ArefRuqaa', 'Aref Ruqaa', lacks: _quranSigns);
 
   new(this.family, this.label, {this.scale = 1, this.lacks = ''});
@@ -97,4 +97,11 @@ enum InterfaceFont implements AppFont {
   /// fonts within one word look like a mistake.
   InterfaceFont forLanguage(String code) =>
       hasTurkish || code != 'tr' ? this : system;
+
+  /// This font, or the phone's own if it lacks letters such as ḥ and ʿ, which
+  /// the translation of the Quran has.
+  InterfaceFont get forTranslation => switch (this) {
+    inter || nunito || lexend => this,
+    _ => system,
+  };
 }

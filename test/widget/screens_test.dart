@@ -380,8 +380,7 @@ void main() {
     await tester.tap(find.byTooltip('Decrease Text size'));
     await tester.settle();
     expect(shown(), before - 1);
-    await tester.tap(find.byTooltip('Reset Text size to default'));
-    await tester.settle();
+    await tester.tapOn(find.byTooltip('Reset Text size to default'));
     expect(shown(), 26);
     expect(
       find.byTooltip('Reset Text size to default').hitTestable(),

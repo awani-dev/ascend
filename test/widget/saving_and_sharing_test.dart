@@ -88,7 +88,11 @@ void main() {
     await tester.load();
     await tester.tap(find.byTooltip('Share').hitTestable().first);
     await tester.load();
-    expect(shared.last, endsWith('(الإخلاص 1)'));
+    expect(shared.last, contains('\n(الإخلاص 1)\n\nSay, "He is Allāh'));
+    expect(
+      shared.last,
+      endsWith('(Noor International Center · QuranEnc.com 1.1.2)'),
+    );
 
     router.go('/');
     await tester.load();

@@ -35,12 +35,20 @@ final class Ayah {
     required this.text,
     required this.page,
     required this.juz,
+    required this.meanings,
+    required this.footnotes,
   });
 
   final AyahRef ref;
   final String text;
   final int page;
   final int juz;
+
+  /// Exactly as published, too.
+  final Map<QuranMeaning, String> meanings;
+
+  /// Those of the English. Empty for most verses.
+  final String footnotes;
 
   static const _noBasmala = {1, 9};
 
@@ -99,6 +107,28 @@ extension QuranJuz on List<QuranDivision> {
   }
 }
 
+/// What a verse means: two short commentaries in Arabic, and English. All are
+/// from QuranEnc.com, which asks for the publisher and the version.
+enum QuranMeaning {
+  english('Noor International Center', 'مركز نور إنترناشونال', '1.1.2'),
+  muyassar(
+    'King Fahd Quran Complex',
+    'مجمع الملك فهد لطباعة المصحف الشريف',
+    '1.0.1',
+  ),
+  mukhtasar(
+    'Tafsir Center for Quranic Studies',
+    'مركز تفسير للدراسات القرآنية',
+    '1.0.0',
+  );
+
+  new(this.publisher, this.publisherArabic, this.version);
+
+  final String publisher;
+  final String publisherArabic;
+  final String version;
+}
+
 /// One verse to a page, running text, or verses below each other.
 enum QuranLayout { ayah, flowing, verses }
 
@@ -114,6 +144,7 @@ final class QuranSettings {
     this.layout = QuranLayout.ayah,
     this.page = QuranPage.app,
     this.dailyGoal = defaultDailyGoal,
+    this.meaning,
   });
 
   factory fromJson(Map<String, Object?> json) => QuranSettings(
@@ -132,6 +163,7 @@ final class QuranSettings {
       0,
       maxDailyGoal,
     ),
+    meaning: QuranMeaning.values.asNameMap()[json['meaning']],
   );
 
   static const double minFontSize = 20;
@@ -150,6 +182,9 @@ final class QuranSettings {
   /// Verses to read each day. 0 is no goal.
   final int dailyGoal;
 
+  /// The one read last. Null until one was picked.
+  final QuranMeaning? meaning;
+
   QuranSettings copyWith({
     double? fontSize,
     QuranFont? font,
@@ -158,6 +193,7 @@ final class QuranSettings {
     QuranLayout? layout,
     QuranPage? page,
     int? dailyGoal,
+    QuranMeaning? meaning,
   }) => QuranSettings(
     fontSize: fontSize ?? this.fontSize,
     font: font ?? this.font,
@@ -166,6 +202,7 @@ final class QuranSettings {
     layout: layout ?? this.layout,
     page: page ?? this.page,
     dailyGoal: dailyGoal ?? this.dailyGoal,
+    meaning: meaning ?? this.meaning,
   );
 
   Map<String, Object?> toJson() => {
@@ -176,5 +213,6 @@ final class QuranSettings {
     'view': layout.name,
     'page': page.name,
     'dailyGoal': dailyGoal,
+    'meaning': meaning?.name,
   };
 }

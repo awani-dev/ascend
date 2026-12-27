@@ -9,6 +9,8 @@ final class AppearanceSettings {
     this.dynamicColor = true,
     this.seedColor = defaultSeed,
     this.athkarFontSize = defaultAthkarFont,
+    this.showsTranslation,
+    this.showsTransliteration,
     this.arabicFont = ArabicFont.amiri,
     this.interfaceFont = InterfaceFont.system,
     this.animationSpeed = 100,
@@ -24,6 +26,8 @@ final class AppearanceSettings {
       minAthkarFont,
       maxAthkarFont,
     ),
+    showsTranslation: json['showsTranslation'] as bool?,
+    showsTransliteration: json['showsTransliteration'] as bool?,
     arabicFont: ArabicFont.values.byName(json['arabicFont']! as String),
     interfaceFont: InterfaceFont.values.byName(
       json['interfaceFont']! as String,
@@ -58,6 +62,11 @@ final class AppearanceSettings {
   final int seedColor;
 
   final double athkarFontSize;
+
+  /// What stands under Arabic, in the whole app. Null until the user decides:
+  /// it depends on the language then.
+  final bool? showsTranslation;
+  final bool? showsTransliteration;
   final ArabicFont arabicFont;
   final InterfaceFont interfaceFont;
 
@@ -73,6 +82,8 @@ final class AppearanceSettings {
     bool? dynamicColor,
     int? seedColor,
     double? athkarFontSize,
+    bool? showsTranslation,
+    bool? showsTransliteration,
     ArabicFont? arabicFont,
     InterfaceFont? interfaceFont,
     int? animationSpeed,
@@ -83,6 +94,8 @@ final class AppearanceSettings {
     dynamicColor: dynamicColor ?? this.dynamicColor,
     seedColor: seedColor ?? this.seedColor,
     athkarFontSize: athkarFontSize ?? this.athkarFontSize,
+    showsTranslation: showsTranslation ?? this.showsTranslation,
+    showsTransliteration: showsTransliteration ?? this.showsTransliteration,
     arabicFont: arabicFont ?? this.arabicFont,
     interfaceFont: interfaceFont ?? this.interfaceFont,
     animationSpeed: animationSpeed ?? this.animationSpeed,
@@ -95,6 +108,8 @@ final class AppearanceSettings {
     'dynamicColor': dynamicColor,
     'seedColor': seedColor,
     'athkarFontSize': athkarFontSize,
+    'showsTranslation': showsTranslation,
+    'showsTransliteration': showsTransliteration,
     'arabicFont': arabicFont.name,
     'interfaceFont': interfaceFont.name,
     'animationSpeed': animationSpeed,

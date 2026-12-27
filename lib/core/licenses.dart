@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 const _files = {
   'Tanzil Quran text': 'tanzil.txt',
+  'Quran translation and tafsir (QuranEnc.com)': 'quranenc.txt',
   'Amiri font': 'amiri.txt',
   'Amiri Quran font': 'amiri_quran.txt',
   'Scheherazade New font': 'scheherazade_new.txt',

@@ -1834,7 +1834,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get noTranslation => 'No translation';
+  String get translation => 'Translation';
+
+  @override
+  String get translationHint =>
+      'English, under the Arabic of the Quran, athkar and counters.';
+
+  @override
+  String get translationByTap => 'In continuous text, tap a verse to read it.';
+
+  @override
+  String get transliteration => 'Transliteration';
+
+  @override
+  String get transliterationHint =>
+      'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.';
+
+  @override
+  String get meaningAndTafsir => 'Meaning and tafsir';
 
   @override
   String get textColor => 'Text color';

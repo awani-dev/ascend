@@ -1824,7 +1824,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get imageStory => 'স্টোরি';
 
   @override
-  String get noTranslation => 'অনুবাদ ছাড়া';
+  String get translation => 'অনুবাদ';
+
+  @override
+  String get translationHint =>
+      'ইংরেজিতে, কুরআন, জিকির ও কাউন্টারের আরবির নিচে।';
+
+  @override
+  String get translationByTap => 'টানা লেখায় পড়তে আয়াতে চাপুন।';
+
+  @override
+  String get transliteration => 'লাতিন হরফে উচ্চারণ';
+
+  @override
+  String get transliterationHint =>
+      'আরবির উচ্চারণ লাতিন হরফে: কাউন্টার এবং সকাল, সন্ধ্যা ও নামাজের পরের জিকিরের জন্য।';
+
+  @override
+  String get meaningAndTafsir => 'অর্থ ও তাফসির';
 
   @override
   String get textColor => 'লেখার রং';

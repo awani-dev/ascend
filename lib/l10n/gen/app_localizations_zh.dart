@@ -1760,7 +1760,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStory => '快拍';
 
   @override
-  String get noTranslation => '不含译文';
+  String get translation => '译文';
+
+  @override
+  String get translationHint => '英语译文，显示在古兰经、记主词和计数器的阿拉伯文下方。';
+
+  @override
+  String get translationByTap => '在连续文本中，点按经文即可阅读译文。';
+
+  @override
+  String get transliteration => '拉丁字母注音';
+
+  @override
+  String get transliterationHint => '用拉丁字母标出阿拉伯文读音，适用于计数器以及早晨、傍晚和礼拜后的记主词。';
+
+  @override
+  String get meaningAndTafsir => '含义与经注';
 
   @override
   String get textColor => '文字颜色';

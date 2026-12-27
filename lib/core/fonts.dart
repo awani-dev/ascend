@@ -43,6 +43,16 @@ extension ReadingFonts on WidgetRef {
         color: color,
       );
 
+  /// For the translation of the Quran. It replaces the font of the app, instead
+  /// of adding to it, because that may lack some of the letters.
+  TextStyle translationStyle(double size, {Color? color}) => fontStyle(
+    watch(settingsProvider.select((s) => s.appearance.interfaceFont))
+        .forTranslation,
+    size,
+    height: 1.5,
+    color: color,
+  ).copyWith(inherit: false);
+
   /// The user's thickness for progress rings and bars, 1 being normal.
   double get progressThickness => watch(
     settingsProvider.select((s) => s.appearance.progressThickness / 100),

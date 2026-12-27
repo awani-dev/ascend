@@ -1,14 +1,17 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_actions.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reader_bar.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/quran/presentation/verse_meaning.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -157,7 +160,26 @@ class _AyahPageState extends ConsumerState<AyahPage> {
                     ),
                     const SizedBox(height: 16),
                     _AyahText(ayah),
-                    const SizedBox(height: 20),
+                    if (ref.showsTranslation(context))
+                      // With its footnotes.
+                      InkWell(
+                        borderRadius: Corners.field,
+                        onTap: () => unawaited(
+                          showMeaning(
+                            context,
+                            ayah,
+                            widget.surah,
+                            opened: QuranMeaning.english,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Space.sm),
+                          child: VerseTranslation(ayah),
+                        ),
+                      ),
+                    const SizedBox(height: Space.sm),
+                    MeaningButton(ayah, widget.surah),
+                    const SizedBox(height: Space.sm),
                     AyahActions(ayah: ayah, surah: widget.surah),
                   ],
                 ),

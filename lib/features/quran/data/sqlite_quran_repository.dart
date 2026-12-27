@@ -52,7 +52,8 @@ final class SqliteQuranRepository implements QuranRepository {
   @override
   Future<List<Ayah>> ayahs(QuranSegment segment) async => [
     for (final row in (await _quran).select(
-      'SELECT * FROM ayah WHERE surah = ? AND ayah BETWEEN ? AND ? '
+      'SELECT * FROM ayah JOIN meaning USING (id) '
+      'WHERE surah = ? AND ayah BETWEEN ? AND ? '
       'ORDER BY ayah',
       [segment.surah, segment.firstAyah, segment.lastAyah],
     ))
@@ -77,7 +78,8 @@ final class SqliteQuranRepository implements QuranRepository {
     if (folded.length < 2) return const [];
     return [
       for (final row in (await _quran).select(
-        r"SELECT * FROM ayah WHERE search LIKE ? ESCAPE '\' "
+        'SELECT * FROM ayah JOIN meaning USING (id) '
+        r"WHERE search LIKE ? ESCAPE '\' "
         'ORDER BY id LIMIT ?',
         [likePattern(folded), limit],
       ))
@@ -98,6 +100,11 @@ final class SqliteQuranRepository implements QuranRepository {
     text: row['text'] as String,
     page: row['page'] as int,
     juz: ((row['quarter'] as int) - 1) ~/ 8 + 1,
+    meanings: {
+      for (final meaning in QuranMeaning.values)
+        meaning: row[meaning.name] as String,
+    },
+    footnotes: row['footnotes'] as String,
   );
 
   @override

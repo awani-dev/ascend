@@ -19,6 +19,7 @@ void main() {
                 basmala: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
                 arabic: 'سُبْحَانَ ' * length,
                 arabicStyle: const TextStyle(fontSize: 36, height: 1.9),
+                latin: 'Subhan Allah ' * length,
                 words: 'Glory be to Allah ' * length,
                 wordsStyle: const TextStyle(fontSize: 17, height: 1.5),
                 source: 'A long note about the books ' * 20,

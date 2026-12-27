@@ -19,11 +19,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What stands on an image: Arabic, words in another language or both, and
-/// always the source.
+/// always the source. Under Arabic there is room for its sound in Latin letters
+/// too. The words name a source of their own if it is another one.
 typedef ImageText = ({
   String? arabic,
+  String? latin,
   String? words,
   String source,
+  String? wordsSource,
   HadithReference? reference,
 });
 
@@ -68,7 +71,12 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
   final _picture = GlobalKey();
   var _shape = PictureShape.square;
   var _align = TextAlign.center;
-  var _withWords = true;
+
+  /// As in the app, until it is changed for this image. Words without Arabic
+  /// are the text itself.
+  late bool _withLatin = ref.showsTransliteration(context);
+  late bool _withWords =
+      widget.text.arabic == null || ref.showsTranslation(context);
 
   /// In percent of the largest size that fits.
   double _size = 100;
@@ -92,15 +100,18 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
         (_wordsFonts.contains(app) ? app : _wordsFonts.first);
   }
 
-  /// Those with the letters of the words, which can be in any language. The
-  /// phone has a font for the languages that ours lack.
+  /// Those with the letters of the words, which are English under Arabic, or
+  /// else in the language of the app. The phone has a font for the languages
+  /// that ours lack.
   late final List<AppFont> _wordsFonts = () {
     final words = widget.text.words ?? '';
-    final language = context.languageCode;
+    final language = widget.text.arabic == null ? context.languageCode : 'en';
     if (RegExp('[a-zA-Z]').hasMatch(words)) {
       return [
         for (final font in InterfaceFont.values)
-          if (font.forLanguage(language) == font) font,
+          if (font.forLanguage(language) == font &&
+              (!widget.isQuran || font.forTranslation == font))
+            font,
       ];
     }
     return language == 'ar' ? _arabicFonts(words) : [InterfaceFont.system];
@@ -126,12 +137,15 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final (:arabic, :words, :source, :reference) = widget.text;
+    final (:arabic, :latin, :words, :source, :wordsSource, :reference) =
+        widget.text;
     final paper = Color(_paper);
     final ink = AscendTheme.inkOn(paper);
     // What the controls below leave, so that all of it fits on most phones.
     final room =
-        MediaQuery.sizeOf(context).height - (words == null ? 450 : 500);
+        MediaQuery.sizeOf(context).height -
+        (words == null ? 450 : 500) -
+        (_hasChoice ? 50 : 0);
     return SafeArea(
       child: Column(
         mainAxisSize: .min,
@@ -162,11 +176,12 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
                     basmala: widget.basmala,
                     arabic: arabic,
                     arabicStyle: fontStyle(_arabicFont, 36, height: 1.9),
+                    latin: _withLatin ? latin : null,
                     words: _withWords ? words : null,
                     wordsStyle: fontStyle(_wordsFont, 17, height: 1.5),
                     source: ref.formatter(context).digits(source),
                     proof: reference == null
-                        ? null
+                        ? (_withWords ? wordsSource : null)
                         : '${gradeText(context, reference)}\n${reference.link}',
                   ),
                 ),
@@ -187,9 +202,14 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
     );
   }
 
+  /// Whether anything can be left out: there are words under Arabic.
+  bool get _hasChoice =>
+      widget.text.arabic != null &&
+      (widget.text.words != null || widget.text.latin != null);
+
   List<Widget> _controls(BuildContext context) {
     final l10n = context.l10n;
-    final (:arabic, :words, source: _, reference: _) = widget.text;
+    final ImageText(:arabic, :latin, :words) = widget.text;
     return [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.xl),
@@ -255,22 +275,40 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
           child: _fonts(
             widget.isQuran ? QuranFont.values : _arabicFonts(arabic),
             chosen: _arabicFont,
-            onChosen: (font) => _arabicFont = font!,
+            onChosen: (font) => _arabicFont = font,
           ),
         ),
-      if (words != null && (arabic != null || _wordsFonts.length > 1))
+      if (_hasChoice)
         _Tool(
-          icon: arabic == null
-              ? Icons.font_download_outlined
-              : Icons.translate_outlined,
+          icon: Icons.translate_outlined,
+          label: l10n.translation,
+          child: _Strip(
+            chosen: 0,
+            spacing: Space.sm,
+            children: [
+              if (latin != null)
+                FilterChip(
+                  label: Text(l10n.transliteration),
+                  selected: _withLatin,
+                  onSelected: (on) => setState(() => _withLatin = on),
+                ),
+              if (words != null)
+                FilterChip(
+                  label: Text(l10n.translation),
+                  selected: _withWords,
+                  onSelected: (on) => setState(() => _withWords = on),
+                ),
+            ],
+          ),
+        ),
+      if ((words ?? latin) != null && _wordsFonts.length > 1)
+        _Tool(
+          icon: Icons.font_download_outlined,
           label: l10n.font,
           child: _fonts(
-            [if (arabic != null) null, ..._wordsFonts],
-            chosen: _withWords ? _wordsFont : null,
-            onChosen: (font) {
-              _withWords = font != null;
-              _pickedWordsFont = font ?? _pickedWordsFont;
-            },
+            _wordsFonts,
+            chosen: _wordsFont,
+            onChosen: (font) => _pickedWordsFont = font,
           ),
         ),
       _Tool(
@@ -311,11 +349,11 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
     onPicked: (picked) => setState(() => set(picked)),
   );
 
-  /// Each font in its own letters. Null leaves the translation out.
+  /// Each font in its own letters.
   Widget _fonts(
-    List<AppFont?> fonts, {
-    required AppFont? chosen,
-    required ValueChanged<AppFont?> onChosen,
+    List<AppFont> fonts, {
+    required AppFont chosen,
+    required ValueChanged<AppFont> onChosen,
   }) => _Strip(
     chosen: fonts.indexOf(chosen),
     spacing: Space.sm,
@@ -324,7 +362,6 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
         ChoiceChip(
           showCheckmark: false,
           label: switch (font) {
-            null => Text(context.l10n.noTranslation),
             InterfaceFont(:final family, :final label) => Text(
               label ?? context.l10n.phoneFont,
               style: TextStyle(fontFamily: family),

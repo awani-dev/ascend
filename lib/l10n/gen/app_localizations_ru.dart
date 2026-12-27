@@ -1860,7 +1860,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageStory => 'История';
 
   @override
-  String get noTranslation => 'Без перевода';
+  String get translation => 'Перевод';
+
+  @override
+  String get translationHint =>
+      'На английском, под арабским текстом Корана, азкаров и счётчика.';
+
+  @override
+  String get translationByTap =>
+      'В сплошном тексте нажмите на аят, чтобы прочитать.';
+
+  @override
+  String get transliteration => 'Транслитерация';
+
+  @override
+  String get transliterationHint =>
+      'Звучание арабского латинскими буквами: для счётчика, утренних и вечерних азкаров и азкаров после намаза.';
+
+  @override
+  String get meaningAndTafsir => 'Смысл и тафсир';
 
   @override
   String get textColor => 'Цвет текста';

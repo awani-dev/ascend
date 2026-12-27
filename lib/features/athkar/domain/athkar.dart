@@ -13,6 +13,7 @@ final class Dhikr {
     required this.source,
     this.sourceEnglish,
     this.translation,
+    this.transliteration,
     this.virtue,
     this.virtueEnglish,
     this.prayers = const {},
@@ -26,6 +27,9 @@ final class Dhikr {
   final String source;
   final String? sourceEnglish;
   final String? translation;
+
+  /// The sound of [arabic] in Latin letters. Only the daily athkar have it.
+  final String? transliteration;
   final String? virtue;
   final String? virtueEnglish;
 

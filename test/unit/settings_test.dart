@@ -60,6 +60,8 @@ final _custom = AppSettings(
     dynamicColor: false,
     seedColor: 0xFF123456,
     athkarFontSize: 30,
+    showsTranslation: false,
+    showsTransliteration: true,
     arabicFont: ArabicFont.lateef,
     interfaceFont: InterfaceFont.lora,
     animationSpeed: 150,
@@ -137,6 +139,7 @@ final _custom = AppSettings(
     layout: QuranLayout.verses,
     page: QuranPage.sepia,
     dailyGoal: 25,
+    meaning: QuranMeaning.mukhtasar,
   ),
   zad: const ZadSettings(
     isShown: false,
@@ -252,6 +255,15 @@ void main() {
         isA<InvalidCoordinates>(),
       );
     }
+  });
+
+  test('settings from before translations could be switched still load', () {
+    final appearance = const AppearanceSettings().toJson()
+      ..remove('showsTranslation')
+      ..remove('showsTransliteration');
+    final quran = const QuranSettings().toJson()..remove('meaning');
+    expect(AppearanceSettings.fromJson(appearance).showsTranslation, isNull);
+    expect(QuranSettings.fromJson(quran).meaning, isNull);
   });
 
   group('local storage', () {

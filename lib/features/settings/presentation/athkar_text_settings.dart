@@ -1,5 +1,6 @@
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
@@ -59,6 +60,8 @@ class AthkarTextSettings extends ConsumerWidget {
             ),
           ),
         ),
+        const TranslationSwitch(),
+        const TransliterationSwitch(),
       ],
     );
   }

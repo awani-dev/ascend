@@ -1,5 +1,6 @@
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -100,6 +101,11 @@ class QuranTextSettings extends ConsumerWidget {
           QuranLayout.flowing: l10n.layoutFlowing,
           QuranLayout.verses: l10n.layoutVerses,
         }, (v) => set(quran.copyWith(layout: v))),
+        TranslationSwitch(
+          hint: quran.layout == QuranLayout.flowing
+              ? l10n.translationByTap
+              : null,
+        ),
         choices(l10n.pageColor, quran.page, {
           QuranPage.app: l10n.pageApp,
           QuranPage.sepia: l10n.pageSepia,

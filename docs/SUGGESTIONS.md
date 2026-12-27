@@ -188,6 +188,8 @@ is in the app already.
 
 ## 12. Meanings of the Quran in your language
 
+Done for English, with two commentaries in Arabic (item 192 in `PLAN.md`).
+
 - **Problem:** the Quran is there in Arabic only, although the app speaks twelve
   other languages.
 - **Value:** very high for readers who do not know Arabic. It ranks low only

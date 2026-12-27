@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ascend/core/arabic.dart';
+import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 const _sources = 'tool/sources';
@@ -53,6 +54,31 @@ Map<(int, int), String> _readTanzil(String name) {
   return verses;
 }
 
+/// A text of QuranEnc.com: the words and the footnotes of each verse. The
+/// download puts the number of the verse before each English text, which their
+/// own pages leave out.
+Map<(int, int), (String, String)> _readQuranEnc(String key) {
+  final db = sqlite3.open(
+    '$_sources/quranenc/$key.sqlite',
+    mode: OpenMode.readOnly,
+  );
+  final verses = {
+    for (final row in db.select('SELECT * FROM translations'))
+      (row['sura'] as int, row['aya'] as int): (
+        (row['translation'] as String).replaceFirst(
+          RegExp('^\\(${row['aya']}\\) '),
+          '',
+        ),
+        row['footnotes'] as String,
+      ),
+  };
+  db.close();
+  if (verses.length != 6236 || verses.values.any((v) => v.$1.trim().isEmpty)) {
+    _fail('$key is incomplete');
+  }
+  return verses;
+}
+
 List<Map<String, String>> _xmlElements(String xml, String tag) => [
   for (final element in RegExp('<$tag ([^>]*)/>').allMatches(xml))
     {
@@ -66,6 +92,9 @@ List<Map<String, String>> _xmlElements(String xml, String tag) => [
 void _buildQuran() {
   final text = _readTanzil('quran-uthmani.txt');
   final simple = _readTanzil('quran-simple-clean.txt');
+  final english = _readQuranEnc('english_saheeh');
+  final muyassar = _readQuranEnc('arabic_moyassar');
+  final mukhtasar = _readQuranEnc('arabic_mokhtasar');
   final xml = File('$_sources/quran-data.xml').readAsStringSync();
   final surahs = _xmlElements(xml, 'sura');
   final quarters = _xmlElements(xml, 'quarter');
@@ -80,6 +109,8 @@ void _buildQuran() {
       text TEXT NOT NULL, search TEXT NOT NULL, page INTEGER, quarter INTEGER);
     CREATE UNIQUE INDEX ayah_ref ON ayah(surah, ayah);
     CREATE INDEX ayah_page ON ayah(page);
+    CREATE TABLE meaning(id INTEGER PRIMARY KEY, english TEXT NOT NULL,
+      footnotes TEXT NOT NULL, muyassar TEXT NOT NULL, mukhtasar TEXT NOT NULL);
     CREATE TABLE quarter(number INTEGER PRIMARY KEY, surah INTEGER,
       ayah INTEGER, page INTEGER);
   ''')..execute('BEGIN');
@@ -118,15 +149,23 @@ void _buildQuran() {
           page,
         ]);
       }
-      db.execute('INSERT INTO ayah VALUES (?, ?, ?, ?, ?, ?, ?)', [
-        ++id,
-        number,
-        ayah,
-        text[ref] ?? _fail('Missing $ref'),
-        foldArabic(simple[ref]!),
-        page,
-        quarter,
-      ]);
+      db
+        ..execute('INSERT INTO ayah VALUES (?, ?, ?, ?, ?, ?, ?)', [
+          ++id,
+          number,
+          ayah,
+          text[ref] ?? _fail('Missing $ref'),
+          foldArabic(simple[ref]!),
+          page,
+          quarter,
+        ])
+        ..execute('INSERT INTO meaning VALUES (?, ?, ?, ?, ?)', [
+          id,
+          english[ref]!.$1,
+          english[ref]!.$2,
+          muyassar[ref]!.$1,
+          mukhtasar[ref]!.$1,
+        ]);
     }
   }
   db.execute('COMMIT');
@@ -280,7 +319,7 @@ void _buildAthkar() {
       en TEXT);
     CREATE TABLE dhikr(id INTEGER PRIMARY KEY, category TEXT, position INTEGER,
       ar TEXT NOT NULL, search TEXT, repeat INTEGER, source TEXT,
-      source_en TEXT, translation TEXT, virtue TEXT, virtue_en TEXT,
+      source_en TEXT, translation TEXT, transliteration TEXT, virtue TEXT, virtue_en TEXT,
       prayers TEXT, grade TEXT, graded_by TEXT, link TEXT, verse TEXT, companion INTEGER);
     CREATE INDEX dhikr_category ON dhikr(category, position);
   ''')..execute('BEGIN');
@@ -293,6 +332,22 @@ void _buildAthkar() {
   final references = (jsonDecode(
     File('$_sources/athkar/references.json').readAsStringSync(),
   ) as Map<String, Object?>)..remove('about');
+  // By the Arabic, for every chapter that has the same words. Seen-Arabic has
+  // transliterations too, but in four different spellings.
+  final daily = jsonDecode(
+    File('$_sources/athkar/transliterations.json').readAsStringSync(),
+  ) as Map<String, Object?>;
+  final sounds = {
+    for (final MapEntry(key: ar, value: latin)
+        in (daily['texts']! as Map<String, Object?>).entries)
+      _skeleton(ar): latin! as String,
+  };
+  final unheard = sounds.keys.toSet();
+  for (final item in tasbeehList) {
+    for (final step in item.steps) {
+      sounds.putIfAbsent(_skeleton(step.arabic), () => step.latin);
+    }
+  }
   // Counts what is left out too: progress is stored by id, so ids must not
   // move when the list changes.
   var id = 0;
@@ -320,28 +375,33 @@ void _buildAthkar() {
     String? prayers,
     String? quran,
   }) {
+    unheard.remove(_skeleton(ar));
     final reference = references.remove('$id') as Map<String, Object?>?;
     if (reference == null && quran == null) _fail('No reference for $id: $ar');
-    db.execute('INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
-      id,
-      key,
-      position,
-      ar,
-      foldArabic(ar),
-      repeat,
-      source,
-      sourceEn,
-      translation,
-      virtue,
-      virtueEn,
-      prayers,
-      reference?['grade'],
-      reference?['by'],
-      reference?['link'],
-      // Where to read it in the app. Hadiths about verses keep their link.
-      if (reference == null) quran!.split('-').first else null,
-      if (reference?['companion'] == true) 1 else 0,
-    ]);
+    db.execute(
+      'INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [
+        id,
+        key,
+        position,
+        ar,
+        foldArabic(ar),
+        repeat,
+        source,
+        sourceEn,
+        translation,
+        sounds[_skeleton(ar)],
+        virtue,
+        virtueEn,
+        prayers,
+        reference?['grade'],
+        reference?['by'],
+        reference?['link'],
+        // Where to read it in the app. Hadiths about verses keep their link.
+        if (reference == null) quran!.split('-').first else null,
+        if (reference?['companion'] == true) 1 else 0,
+      ],
+    );
   }
 
   // Morning and evening: Seen-Arabic (MIT). Types: 0 both, 1 morning,
@@ -498,6 +558,8 @@ void _buildAthkar() {
     );
   }
   if (references.isNotEmpty) _fail('No text for ${references.keys}');
+
+  if (unheard.isNotEmpty) _fail('No text sounds like $unheard');
 
   final unknown = {...removed.keys, ...trims.keys}.difference(applied);
   if (unknown.isNotEmpty) _fail('Audit entries match nothing: $unknown');

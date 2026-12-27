@@ -39,7 +39,7 @@ Everything is calculated and stored on the phone. The Android release cannot use
 - Android runs on a real phone. **The iOS code has never been compiled**, because there is no Mac. Designs should suit both, but nothing on iOS may be called tested.
 - Today the app has no internet permission, no accounts and no ads. A design that needs one of these is a product decision, not a design choice.
 - Hijri dates follow Umm al-Qura with a manual offset. Prayer times are calculations, and a mosque may differ.
-- No adhan recording, Quran translation or page-by-page Mushaf is included.
+- No adhan recording or page-by-page Mushaf is included. The Quran has a translation in English only.
 - Ten of the translations were not reviewed by native speakers. New texts need all 13 languages, see `TRANSLATIONS.md`.
 - Decisions and their reasons are in `PLAN.md`. Check it before undoing something that looks odd.
 

@@ -291,8 +291,9 @@ On both platforms:
 - If Ascend is force-stopped while its Do Not Disturb is on, it stays on until Ascend is opened or the user turns it off.
 - Prayer times are calculations. Tests compare them with published tables for eight cities, but a mosque may use its own table.
 - Hijri dates follow the Umm al-Qura calendar. Local moon sighting can differ by a day or two, so there is a manual offset. Dates outside 1318–1500 AH are not shown.
-- The Quran has no translation, and there is no page-by-page Mushaf view. No source was found that was both clearly licensed and accurate enough.
-- Athkar have an English translation only. In the other languages they show in Arabic and English, with the names of most chapters in English.
+- The Quran and the athkar have an English translation only, and the two commentaries on the Quran are in Arabic. In the other languages the names of most chapters of athkar are in English too.
+- The Quran has no transliteration, and there is no page-by-page Mushaf view. No source was found that was both clearly licensed and accurate enough.
+- The transliteration of the athkar was written for this app and not reviewed by a second person. Only the counters and the athkar of the morning, the evening and after prayer have one.
 - The ten languages added last were not reviewed by native speakers. See item 71 in [PLAN.md](PLAN.md). Texts that are new since then need a review in all twelve translations. See [TRANSLATIONS.md](TRANSLATIONS.md).
 - The athkar were checked for authenticity, but not by a scholar. See item 32 in [PLAN.md](PLAN.md).
 - Some library athkar state how often to repeat them only in their text. Their counter is set to one.

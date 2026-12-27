@@ -1830,7 +1830,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get imageStory => 'स्टोरी';
 
   @override
-  String get noTranslation => 'अनुवाद के बिना';
+  String get translation => 'अनुवाद';
+
+  @override
+  String get translationHint =>
+      'अंग्रेज़ी में, क़ुरआन, अज़कार और काउंटर के अरबी पाठ के नीचे।';
+
+  @override
+  String get translationByTap =>
+      'लगातार टेक्स्ट में पढ़ने के लिए आयत पर टैप करें।';
+
+  @override
+  String get transliteration => 'लिप्यंतरण';
+
+  @override
+  String get transliterationHint =>
+      'अरबी का उच्चारण लातिन अक्षरों में: काउंटर और सुबह, शाम व नमाज़ के बाद के अज़कार के लिए।';
+
+  @override
+  String get meaningAndTafsir => 'अर्थ और तफ़सीर';
 
   @override
   String get textColor => 'टेक्स्ट का रंग';

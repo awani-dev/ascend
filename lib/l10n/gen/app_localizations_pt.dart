@@ -1839,7 +1839,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get noTranslation => 'Sem tradução';
+  String get translation => 'Tradução';
+
+  @override
+  String get translationHint =>
+      'Em inglês, sob o árabe do Alcorão, dos adhkar e do contador.';
+
+  @override
+  String get translationByTap =>
+      'No texto contínuo, toque num versículo para a ler.';
+
+  @override
+  String get transliteration => 'Transliteração';
+
+  @override
+  String get transliterationHint =>
+      'O som do árabe em letras latinas, para o contador e os adhkar da manhã, da tarde e após a oração.';
+
+  @override
+  String get meaningAndTafsir => 'Significado e tafsir';
 
   @override
   String get textColor => 'Cor do texto';

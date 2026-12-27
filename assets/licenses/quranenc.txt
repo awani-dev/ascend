@@ -1,0 +1,20 @@
+The English translation of the Quran and the two Arabic commentaries come from
+the Encyclopedia of the Noble Quran, https://quranenc.com
+
+  English translation, Noor International Center, version 1.1.2
+  At-Tafsir Al-Muyassar, King Fahd Quran Complex, version 1.0.1
+  Al-Mukhtasar in Interpreting the Noble Quran, Tafsir Center for Quranic
+  Studies, version 1.0.0
+
+QuranEnc.com lets anyone download and publish them again on these conditions,
+given here in short:
+
+  - Nothing in the text is changed, added or left out.
+  - The publisher and the source, QuranEnc.com, are named clearly.
+  - The number of the version is given.
+  - Remarks on a translation are reported to QuranEnc.com.
+  - New versions from QuranEnc.com are taken over.
+  - No unsuitable advertisements are shown with the translations.
+
+The full conditions stand on the page of each translation, such as
+https://quranenc.com/en/browse/english_saheeh

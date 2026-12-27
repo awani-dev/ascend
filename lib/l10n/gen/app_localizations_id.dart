@@ -1830,7 +1830,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get noTranslation => 'Tanpa terjemahan';
+  String get translation => 'Terjemahan';
+
+  @override
+  String get translationHint =>
+      'Dalam bahasa Inggris, di bawah teks Arab Al-Qur’an, zikir, dan penghitung.';
+
+  @override
+  String get translationByTap =>
+      'Dalam teks bersambung, ketuk ayat untuk membacanya.';
+
+  @override
+  String get transliteration => 'Transliterasi';
+
+  @override
+  String get transliterationHint =>
+      'Bunyi teks Arab dalam huruf Latin, untuk penghitung serta zikir pagi, petang, dan setelah salat.';
+
+  @override
+  String get meaningAndTafsir => 'Makna dan tafsir';
 
   @override
   String get textColor => 'Warna teks';

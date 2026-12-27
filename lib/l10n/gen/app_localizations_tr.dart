@@ -1831,7 +1831,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get imageStory => 'Hikâye';
 
   @override
-  String get noTranslation => 'Çevirisiz';
+  String get translation => 'Çeviri';
+
+  @override
+  String get translationHint =>
+      'İngilizce, Kur’an, zikirler ve sayaçtaki Arapça metnin altında.';
+
+  @override
+  String get translationByTap =>
+      'Kesintisiz metinde okumak için bir ayete dokunun.';
+
+  @override
+  String get transliteration => 'Latin harfleriyle okunuş';
+
+  @override
+  String get transliterationHint =>
+      'Arapçanın Latin harfleriyle okunuşu; sayaç ile sabah, akşam ve namaz sonrası zikirler için.';
+
+  @override
+  String get meaningAndTafsir => 'Meal ve tefsir';
 
   @override
   String get textColor => 'Metin rengi';

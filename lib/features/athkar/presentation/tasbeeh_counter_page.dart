@@ -226,6 +226,8 @@ class _Words extends ConsumerWidget {
     final fontSize = ref.watch(
       settingsProvider.select((s) => s.appearance.athkarFontSize),
     );
+    // In Arabic the meaning is an explanation, not a translation.
+    final translation = step.meaning.of(language == 'ar' ? 'en' : language);
     // Short words may stand large. Long ones keep the size the user chose.
     final isShort = step.arabic.length < 40;
     return Column(
@@ -249,7 +251,7 @@ class _Words extends ConsumerWidget {
                   ),
                 ),
               ),
-              if (language != 'ar') ...[
+              if (ref.showsTransliteration(context)) ...[
                 const SizedBox(height: 4),
                 Text(
                   step.latin,
@@ -258,9 +260,11 @@ class _Words extends ConsumerWidget {
                     color: colors.primary,
                   ),
                 ),
+              ],
+              if (ref.showsTranslation(context)) ...[
                 const SizedBox(height: 4),
                 Text(
-                  step.meaning.of(language),
+                  translation,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge,
                 ),
@@ -282,8 +286,10 @@ class _Words extends ConsumerWidget {
         ),
         ImageButton((
           arabic: step.arabic,
-          words: language == 'ar' ? null : step.meaning.of(language),
+          latin: step.latin,
+          words: translation,
           source: item.source.of(language),
+          wordsSource: null,
           reference: item.reference,
         )),
         if (item.isAlsoMorning) ...[

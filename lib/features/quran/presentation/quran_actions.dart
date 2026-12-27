@@ -5,6 +5,7 @@ import 'package:ascend/core/share.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
+import 'package:ascend/features/quran/presentation/verse_meaning.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
@@ -36,12 +37,22 @@ Future<void> toggleBookmark(
   container.invalidate(bookmarksProvider);
 }
 
-/// The published text, unchanged, with its source below.
-String _quote(Ayah ayah, Surah surah) =>
-    '${ayah.text}\n(${surah.nameArabic} ${ayah.ref.ayah})';
+/// The published texts, unchanged, each with its source below.
+String _quote(BuildContext context, WidgetRef ref, Ayah ayah, Surah surah) => [
+  '${ayah.text}\n(${surah.nameArabic} ${ayah.ref.ayah})',
+  if (ref.showsTranslation(context)) ...[
+    ayah.meanings[QuranMeaning.english]!,
+    if (ayah.footnotes.isNotEmpty) ayah.footnotes,
+    '(${QuranMeaning.english.source(context)})',
+  ],
+].join('\n\n');
 
-Future<void> shareAyah(Ayah ayah, Surah surah) =>
-    shareText(_quote(ayah, surah));
+Future<void> shareAyah(
+  BuildContext context,
+  WidgetRef ref,
+  Ayah ayah,
+  Surah surah,
+) => shareText(_quote(context, ref, ayah, surah));
 
 Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
   // The basmala before a surah is not part of its first verse.
@@ -50,8 +61,11 @@ Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
     context,
     (
       arabic: body,
-      words: null,
+      latin: null,
+      // The footnotes have no room, so their marks would lead nowhere.
+      words: ayah.meanings[QuranMeaning.english]!.replaceAll(footnoteMark, ''),
       source: '${surah.name(context)} ${ayah.ref.ayah}',
+      wordsSource: QuranMeaning.english.source(context),
       reference: null,
     ),
     isQuran: true,
@@ -59,10 +73,17 @@ Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
   );
 }
 
-Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
+Future<void> copyAyah(
+  BuildContext context,
+  WidgetRef ref,
+  Ayah ayah,
+  Surah surah,
+) async {
   final messenger = ScaffoldMessenger.of(context);
   final done = context.l10n.copied;
-  await Clipboard.setData(ClipboardData(text: _quote(ayah, surah)));
+  await Clipboard.setData(
+    ClipboardData(text: _quote(context, ref, ayah, surah)),
+  );
   messenger.showSnackBar(SnackBar(content: Text(done)));
 }
 
@@ -104,12 +125,12 @@ class AyahActions extends ConsumerWidget {
         ],
         IconButton.filledTonal(
           tooltip: l10n.copyVerse,
-          onPressed: () => unawaited(copyAyah(context, ayah, surah)),
+          onPressed: () => unawaited(copyAyah(context, ref, ayah, surah)),
           icon: const Icon(Icons.copy_outlined),
         ),
         IconButton.filledTonal(
           tooltip: l10n.share,
-          onPressed: () => unawaited(shareAyah(ayah, surah)),
+          onPressed: () => unawaited(shareAyah(context, ref, ayah, surah)),
           icon: const Icon(Icons.share_outlined),
         ),
         IconButton.filledTonal(

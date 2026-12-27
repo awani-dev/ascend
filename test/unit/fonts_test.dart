@@ -134,6 +134,24 @@ void main() {
     }
   });
 
+  test('the meanings of the Quran never mix two fonts', () {
+    final db = sqlite3.open('assets/data/quran.db', mode: OpenMode.readOnly);
+    final english = <String>[];
+    final arabic = <String>[];
+    for (final row in db.select('SELECT * FROM meaning')) {
+      english.addAll([row['english'] as String, row['footnotes'] as String]);
+      arabic.addAll([row['muyassar'] as String, row['mukhtasar'] as String]);
+    }
+    db.close();
+    for (final font in InterfaceFont.values) {
+      if (font.forTranslation.family == null) continue;
+      expectCovers(font, _characters(english));
+    }
+    for (final font in ArabicFont.values) {
+      expectCovers(font, _characters(arabic).difference({...font.lacks.runes}));
+    }
+  });
+
   test('every bundled font comes with its license', () {
     for (final name in [
       'amiri',

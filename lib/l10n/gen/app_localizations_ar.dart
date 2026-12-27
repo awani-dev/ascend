@@ -1862,7 +1862,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get imageStory => 'قصة';
 
   @override
-  String get noTranslation => 'بدون ترجمة';
+  String get translation => 'الترجمة';
+
+  @override
+  String get translationHint =>
+      'بالإنجليزية، تحت النص العربي في القرآن والأذكار والعدّاد.';
+
+  @override
+  String get translationByTap => 'في النص المتصل، اضغط على الآية لقراءتها.';
+
+  @override
+  String get transliteration => 'النطق بالحروف اللاتينية';
+
+  @override
+  String get transliterationHint =>
+      'نطق النص العربي بحروف لاتينية، للعدّاد ولأذكار الصباح والمساء وبعد الصلاة.';
+
+  @override
+  String get meaningAndTafsir => 'المعنى والتفسير';
 
   @override
   String get textColor => 'لون النص';

@@ -33,9 +33,16 @@ class DhikrText extends ConsumerWidget {
     final source = digits(
       isArabic ? dhikr.source : dhikr.sourceEnglish ?? dhikr.source,
     );
-    final translation = isArabic || dhikr.translation == null
+    final translation = dhikr.translation == null
         ? null
         : digits(dhikr.translation!);
+    final below = [
+      if (ref.showsTransliteration(context))
+        if (dhikr.transliteration case final latin?)
+          (latin, theme.colorScheme.primary),
+      if (ref.showsTranslation(context))
+        if (translation != null) (translation, theme.colorScheme.onSurface),
+    ];
     return BackToTop(
       after: 200,
       child: ListView(
@@ -57,14 +64,14 @@ class DhikrText extends ConsumerWidget {
               ),
             ),
           ),
-          if (translation != null) ...[
+          for (final (text, color) in below) ...[
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
-                translation,
+                text,
                 textDirection: TextDirection.ltr,
-                style: theme.textTheme.bodyLarge,
+                style: theme.textTheme.bodyLarge?.copyWith(color: color),
               ),
             ),
           ],
@@ -131,14 +138,22 @@ class DhikrText extends ConsumerWidget {
                 tooltip: context.l10n.share,
                 // The text as published, with its source.
                 onPressed: () => unawaited(
-                  shareText([words, ?translation, source].join('\n\n')),
+                  shareText(
+                    [
+                      words,
+                      for (final (text, _) in below) text,
+                      source,
+                    ].join('\n\n'),
+                  ),
                 ),
                 icon: const Icon(Icons.share_outlined),
               ),
               ImageButton((
                 arabic: words,
+                latin: dhikr.transliteration,
                 words: translation,
                 source: source,
+                wordsSource: null,
                 reference: dhikr.reference,
               )),
             ],

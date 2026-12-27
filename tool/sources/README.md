@@ -7,11 +7,13 @@
 | `quran-uthmani.txt` | tanzil.net, Uthmani 1.1 with pause marks, sajdah, rub-el-hizb and tatweel | CC BY 3.0, verbatim copies only |
 | `quran-simple-clean.txt` | tanzil.net, Simple Clean. Search index only, never displayed | CC BY 3.0 |
 | `quran-data.xml` | tanzil.net metadata 1.0 | CC BY 3.0 |
+| `quranenc/*.sqlite` | quranenc.com: `english_saheeh` 1.1.2 (Noor International Center), `arabic_moyassar` 1.0.1, `arabic_mokhtasar` 1.0.0. Look there for new versions before a release, and change the version in `QuranMeaning`, the credits and `assets/licenses/quranenc.txt` | Free to publish unchanged, with publisher, source and version named |
 | `cities15000.txt` | geonames.org | CC BY 4.0 |
 | `city-names-ar.txt` | Written for this app: Arabic names of cities where GeoNames has none or a wrong one. Not reviewed by a second person | Ours |
 | `athkar/seen-*.json` | github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB | MIT |
 | `athkar/hisn.json` | `muslim_data_flutter` 1.5.0 on pub.dev, Hisn al-Muslim, exported from its database | Apache 2.0 |
 | `athkar/additions.json` | Collected for this app from sunnah.com, dorar.net and the Quran file above, with English of our own | Ours |
+| `athkar/transliterations.json` | The sound of the daily athkar in Latin letters, in the spelling of the counters. Written for this app. Not reviewed by a second person | Ours |
 | `athkar/references.json` | For every text from a hadith: a page to read it on (sunnah.com or dorar.net), its grade and who gave it. Collected for this app | Ours |
 | `athkar/second-copy.json` | github.com/asellam/HisnElMuslim, typed from the printed book. Repeat counts and checking only | MIT |
 | `athkar/witness.json` | github.com/rn0x/Adhkar-json | **None stated** |

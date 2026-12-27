@@ -326,7 +326,8 @@ void main() {
     final app = newApp(zad: const ZadSettings(isShown: false));
     seedGoalDays(app, [1, 2]);
     await app.services.zad.save(verses(67, 5));
-    await tester.open(app, '/quran');
+    // High enough for all that comes and goes with the switch.
+    await tester.open(app, '/quran', size: const Size(412, 1200));
     expect(find.byType(TodayCard), findsNothing);
     expect(find.text('Memorize'), findsNothing);
     await read(tester, 1, 2);
