@@ -22,6 +22,17 @@
         android:required="false" />
 
     <application>
+        <!-- Lets the app that the user shares a file with read that file. -->
+        <provider
+            android:name=".SharedFiles"
+            android:authorities="${applicationId}.shared"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/ascend_shared_files" />
+        </provider>
+
         <!-- What rings also works before the phone is first unlocked. -->
         <receiver
             android:name=".TriggerReceiver"

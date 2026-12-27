@@ -3255,6 +3255,48 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get share;
 
+  /// No description provided for @asImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share or save as an image'**
+  String get asImage;
+
+  /// No description provided for @imageSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get imageSquare;
+
+  /// No description provided for @imagePortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get imagePortrait;
+
+  /// No description provided for @imageStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get imageStory;
+
+  /// No description provided for @imageColored.
+  ///
+  /// In en, this message translates to:
+  /// **'Colored'**
+  String get imageColored;
+
+  /// No description provided for @withTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'With translation'**
+  String get withTranslation;
+
+  /// No description provided for @fileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. The phone may be full.'**
+  String get fileFailed;
+
   /// No description provided for @gradeSahih.
   ///
   /// In en, this message translates to:

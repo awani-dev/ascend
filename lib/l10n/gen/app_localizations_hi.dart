@@ -1805,6 +1805,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String get share => 'शेयर करें';
 
   @override
+  String get asImage => 'चित्र के रूप में साझा करें या सहेजें';
+
+  @override
+  String get imageSquare => 'वर्गाकार';
+
+  @override
+  String get imagePortrait => 'खड़ा';
+
+  @override
+  String get imageStory => 'स्टोरी';
+
+  @override
+  String get imageColored => 'रंगीन';
+
+  @override
+  String get withTranslation => 'अनुवाद के साथ';
+
+  @override
+  String get fileFailed => 'यह नहीं हो सका। शायद फ़ोन भर गया है।';
+
+  @override
   String get gradeSahih => 'सहीह (प्रामाणिक)';
 
   @override

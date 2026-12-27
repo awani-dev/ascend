@@ -1,6 +1,7 @@
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The words of the Prophet ﷺ, never without where they are reported.
@@ -30,6 +31,14 @@ class Narration extends StatelessWidget {
               ?.copyWith(height: 1.6, fontWeight: FontWeight.w400),
         ),
         HadithSource(source: source, reference: reference, isCentered: true),
+        Center(
+          child: ImageButton((
+            arabic: null,
+            words: text,
+            source: source,
+            reference: reference,
+          )),
+        ),
       ],
     );
   }

@@ -167,6 +167,9 @@ class AscendNativePlugin :
         Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 
+    override fun shareFile(name: String, mimeType: String, bytes: ByteArray) =
+        SharedFiles.share(context, name, mimeType, bytes)
+
     override fun previewSound(soundId: String, customSoundPath: String?, volume: Long) {
         stopPreview()
         val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()

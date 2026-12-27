@@ -7,6 +7,7 @@ import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,6 +135,12 @@ class DhikrText extends ConsumerWidget {
                 ),
                 icon: const Icon(Icons.share_outlined),
               ),
+              ImageButton((
+                arabic: words,
+                words: translation,
+                source: source,
+                reference: dhikr.reference,
+              )),
             ],
           ),
         ],

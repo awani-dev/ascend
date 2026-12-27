@@ -1,0 +1,34 @@
+import 'package:ascend/features/sharing/presentation/text_picture.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('a text of any length fits on every shape', (tester) async {
+    for (final shape in PictureShape.values) {
+      for (final length in [1, 40, 400]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: FittedBox(
+              child: TextPicture(
+                shape: shape,
+                paper: Colors.white,
+                ink: Colors.black,
+                arabic: 'سُبْحَانَ ' * length,
+                arabicStyle: const TextStyle(fontSize: 36, height: 1.9),
+                words: 'Glory be to Allah ' * length,
+                source: 'A long note about the books ' * 20,
+                proof: 'Sahih (authentic) · Muslim\nsunnah.com/muslim:597',
+              ),
+            ),
+          ),
+        );
+        // An overflow would be an exception.
+        expect(tester.takeException(), isNull, reason: '$shape $length');
+        expect(
+          tester.getSize(find.byType(TextPicture)),
+          Size(PictureShape.width, shape.height),
+        );
+      }
+    }
+  });
+}

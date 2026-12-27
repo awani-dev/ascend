@@ -513,6 +513,9 @@ abstract class AscendHostApi {
 
   /// Opens a web page in the browser. Fails when no app can.
   void openLink(String url);
+
+  /// Offers a file to other apps. It is kept until the next one is shared.
+  void shareFile(String name, String mimeType, Uint8List bytes);
   void previewSound(String soundId, String? customSoundPath, int volume);
   void stopPreview();
 

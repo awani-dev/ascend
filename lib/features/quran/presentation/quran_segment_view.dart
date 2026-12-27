@@ -178,6 +178,7 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
             : null,
         onCopy: () => copyAyah(context, ayah, widget.surah),
         onShare: () => shareAyah(ayah, widget.surah),
+        onImage: () => imageAyah(context, ayah, widget.surah),
       ),
     );
     if (mounted) setState(() => _selected = null);
@@ -232,6 +233,7 @@ class _AyahMenu extends ConsumerWidget {
     required this.onMemorize,
     required this.onCopy,
     required this.onShare,
+    required this.onImage,
   });
 
   final Ayah ayah;
@@ -243,6 +245,7 @@ class _AyahMenu extends ConsumerWidget {
   final Future<void> Function()? onMemorize;
   final Future<void> Function() onCopy;
   final Future<void> Function() onShare;
+  final Future<void> Function() onImage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -284,6 +287,7 @@ class _AyahMenu extends ConsumerWidget {
             action(Icons.school_outlined, l10n.memorizeFromHere, onMemorize),
           action(Icons.copy_outlined, l10n.copyVerse, onCopy),
           action(Icons.share_outlined, l10n.share, onShare),
+          action(Icons.image_outlined, l10n.asImage, onImage),
           const SizedBox(height: 12),
         ],
       ),

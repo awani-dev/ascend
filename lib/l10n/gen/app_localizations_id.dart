@@ -1805,6 +1805,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get share => 'Bagikan';
 
   @override
+  String get asImage => 'Bagikan atau simpan sebagai gambar';
+
+  @override
+  String get imageSquare => 'Persegi';
+
+  @override
+  String get imagePortrait => 'Potret';
+
+  @override
+  String get imageStory => 'Story';
+
+  @override
+  String get imageColored => 'Berwarna';
+
+  @override
+  String get withTranslation => 'Dengan terjemahan';
+
+  @override
+  String get fileFailed => 'Gagal. Mungkin penyimpanan ponsel penuh.';
+
+  @override
   String get gradeSahih => 'Sahih (autentik)';
 
   @override

@@ -1799,6 +1799,27 @@ class AppLocalizationsBn extends AppLocalizations {
   String get share => 'শেয়ার করুন';
 
   @override
+  String get asImage => 'ছবি হিসেবে শেয়ার বা সংরক্ষণ করুন';
+
+  @override
+  String get imageSquare => 'বর্গাকার';
+
+  @override
+  String get imagePortrait => 'লম্বা';
+
+  @override
+  String get imageStory => 'স্টোরি';
+
+  @override
+  String get imageColored => 'রঙিন';
+
+  @override
+  String get withTranslation => 'অনুবাদসহ';
+
+  @override
+  String get fileFailed => 'কাজটি হয়নি। ফোনের জায়গা হয়তো পূর্ণ।';
+
+  @override
   String get gradeSahih => 'সহিহ (বিশুদ্ধ)';
 
   @override

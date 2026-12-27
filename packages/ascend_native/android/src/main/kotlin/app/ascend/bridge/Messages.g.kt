@@ -2174,6 +2174,8 @@ interface AscendHostApi {
   fun openSettings(target: NativeSettingsTarget)
   /** Opens a web page in the browser. Fails when no app can. */
   fun openLink(url: String)
+  /** Offers a file to other apps. It is kept until the next one is shared. */
+  fun shareFile(name: String, mimeType: String, bytes: ByteArray)
   fun previewSound(soundId: String, customSoundPath: String?, volume: Long)
   fun stopPreview()
   /**
@@ -2417,6 +2419,26 @@ interface AscendHostApi {
             val urlArg = args[0] as String
             val wrapped: List<Any?> = try {
               api.openLink(urlArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.shareFile$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val nameArg = args[0] as String
+            val mimeTypeArg = args[1] as String
+            val bytesArg = args[2] as ByteArray
+            val wrapped: List<Any?> = try {
+              api.shareFile(nameArg, mimeTypeArg, bytesArg)
               listOf(null)
             } catch (exception: Throwable) {
               MessagesPigeonUtils.wrapError(exception)

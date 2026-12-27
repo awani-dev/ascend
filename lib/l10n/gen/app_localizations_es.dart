@@ -1816,6 +1816,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get share => 'Compartir';
 
   @override
+  String get asImage => 'Compartir o guardar como imagen';
+
+  @override
+  String get imageSquare => 'Cuadrado';
+
+  @override
+  String get imagePortrait => 'Vertical';
+
+  @override
+  String get imageStory => 'Historia';
+
+  @override
+  String get imageColored => 'Color';
+
+  @override
+  String get withTranslation => 'Con traducción';
+
+  @override
+  String get fileFailed => 'No ha funcionado. Quizá el teléfono esté lleno.';
+
+  @override
   String get gradeSahih => 'Sahih (auténtico)';
 
   @override

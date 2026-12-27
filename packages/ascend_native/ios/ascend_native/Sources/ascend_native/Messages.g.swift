@@ -2110,6 +2110,8 @@ protocol AscendHostApi {
   func openSettings(target: NativeSettingsTarget) throws
   /// Opens a web page in the browser. Fails when no app can.
   func openLink(url: String) throws
+  /// Offers a file to other apps. It is kept until the next one is shared.
+  func shareFile(name: String, mimeType: String, bytes: FlutterStandardTypedData) throws
   func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws
   func stopPreview() throws
   /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
@@ -2328,6 +2330,24 @@ class AscendHostApiSetup {
       }
     } else {
       openLinkChannel.setMessageHandler(nil)
+    }
+    /// Offers a file to other apps. It is kept until the next one is shared.
+    let shareFileChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.shareFile\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      shareFileChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let nameArg = args[0] as! String
+        let mimeTypeArg = args[1] as! String
+        let bytesArg = args[2] as! FlutterStandardTypedData
+        do {
+          try api.shareFile(name: nameArg, mimeType: mimeTypeArg, bytes: bytesArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      shareFileChannel.setMessageHandler(nil)
     }
     let previewSoundChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.previewSound\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

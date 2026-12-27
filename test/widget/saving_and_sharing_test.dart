@@ -120,6 +120,40 @@ void main() {
     expect(router.state.uri.path, '/read/2/127');
   });
 
+  testWidgets('a verse becomes an image to share or save', (tester) async {
+    final router = await start(tester);
+    // The longest verse.
+    router.go('/read/2/282');
+    await tester.load();
+    Future<void> make(String shape, String action) async {
+      await tester.tapOn(find.byTooltip('Share or save as an image').first);
+      await tester.tapOn(find.text(shape));
+      await tester.tapOn(find.text(action));
+      // The drawing is done outside the clock of the test.
+      await tester.load();
+      await tester.load();
+    }
+
+    /// Width and height as a PNG file states them.
+    (int, int) size(Uint8List png) {
+      final data = ByteData.sublistView(png);
+      return (data.getUint32(16), data.getUint32(20));
+    }
+
+    await make('Square', 'Share');
+    expect(size(app.device.sharedFiles['ascend.png']!), (1080, 1080));
+    await tester.tapOn(find.text('Story'));
+    await tester.tapOn(find.text('Save'));
+    await tester.load();
+    await tester.load();
+    expect(size(app.files.saved['ascend.png']!), (1080, 1920));
+    expect(find.text('Saved'), findsOne);
+
+    app.files.isFull = true;
+    await make('Portrait', 'Save');
+    expect(find.textContaining('The phone may be full.'), findsOne);
+  });
+
   testWidgets('a suggested alarm can be checked, then saved', (tester) async {
     final router = await start(tester);
     router.go('/alarms');

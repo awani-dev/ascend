@@ -1806,6 +1806,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get share => 'شیئر کریں';
 
   @override
+  String get asImage => 'تصویر کے طور پر شیئر یا محفوظ کریں';
+
+  @override
+  String get imageSquare => 'مربع';
+
+  @override
+  String get imagePortrait => 'عمودی';
+
+  @override
+  String get imageStory => 'اسٹوری';
+
+  @override
+  String get imageColored => 'رنگین';
+
+  @override
+  String get withTranslation => 'ترجمے کے ساتھ';
+
+  @override
+  String get fileFailed => 'یہ نہیں ہو سکا۔ شاید فون بھرا ہوا ہے۔';
+
+  @override
   String get gradeSahih => 'صحیح (مستند)';
 
   @override

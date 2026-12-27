@@ -5,6 +5,7 @@ import 'package:ascend/core/share.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:ascend/features/zad/presentation/hifz_add_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,6 +41,14 @@ String _quote(Ayah ayah, Surah surah) =>
 
 Future<void> shareAyah(Ayah ayah, Surah surah) =>
     shareText(_quote(ayah, surah));
+
+Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) =>
+    showImageSheet(context, (
+      arabic: ayah.text,
+      words: null,
+      source: '${surah.name(context)} ${ayah.ref.ayah}',
+      reference: null,
+    ), isQuran: true);
 
 Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
   final messenger = ScaffoldMessenger.of(context);
@@ -93,6 +102,12 @@ class AyahActions extends ConsumerWidget {
           tooltip: l10n.share,
           onPressed: () => unawaited(shareAyah(ayah, surah)),
           icon: const Icon(Icons.share_outlined),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          tooltip: l10n.asImage,
+          onPressed: () => unawaited(imageAyah(context, ayah, surah)),
+          icon: const Icon(Icons.image_outlined),
         ),
       ],
     );

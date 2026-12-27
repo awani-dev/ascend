@@ -11,6 +11,7 @@ import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/settings/presentation/number_dialog.dart';
+import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -279,6 +280,12 @@ class _Words extends ConsumerWidget {
           reference: item.reference,
           isCentered: true,
         ),
+        ImageButton((
+          arabic: step.arabic,
+          words: language == 'ar' ? null : step.meaning.of(language),
+          source: item.source.of(language),
+          reference: item.reference,
+        )),
         if (item.isAlsoMorning) ...[
           const SizedBox(height: 4),
           Text(

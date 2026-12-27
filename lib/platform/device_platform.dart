@@ -55,6 +55,9 @@ abstract interface class DevicePlatform {
   /// Opens [link], which stands without `https://`, in the browser. Throws a
   /// [PlatformException] when there is none.
   Future<void> openLink(String link);
+
+  /// Offers a file to other apps, through the phone's own share sheet.
+  Future<void> shareFile(String name, String type, Uint8List bytes);
   Future<List<PendingTrigger>> pending();
 
   /// [volume] is a percentage of the phone's media volume.
@@ -134,6 +137,10 @@ final class NativeDevicePlatform implements DevicePlatform {
 
   @override
   Future<void> openLink(String link) => _host.openLink('https://$link');
+
+  @override
+  Future<void> shareFile(String name, String type, Uint8List bytes) =>
+      _host.shareFile(name, type, bytes);
 
   @override
   Future<void> openSettings(

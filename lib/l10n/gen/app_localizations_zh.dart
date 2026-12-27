@@ -1736,6 +1736,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get share => '分享';
 
   @override
+  String get asImage => '以图片分享或保存';
+
+  @override
+  String get imageSquare => '方形';
+
+  @override
+  String get imagePortrait => '竖版';
+
+  @override
+  String get imageStory => '快拍';
+
+  @override
+  String get imageColored => '彩色';
+
+  @override
+  String get withTranslation => '附译文';
+
+  @override
+  String get fileFailed => '操作失败。手机存储空间可能已满。';
+
+  @override
   String get gradeSahih => '确凿(Sahih)';
 
   @override

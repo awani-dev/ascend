@@ -1835,6 +1835,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get share => 'Поделиться';
 
   @override
+  String get asImage => 'Отправить или сохранить картинкой';
+
+  @override
+  String get imageSquare => 'Квадрат';
+
+  @override
+  String get imagePortrait => 'Портрет';
+
+  @override
+  String get imageStory => 'История';
+
+  @override
+  String get imageColored => 'Цветная';
+
+  @override
+  String get withTranslation => 'С переводом';
+
+  @override
+  String get fileFailed =>
+      'Не получилось. Возможно, память телефона заполнена.';
+
+  @override
   String get gradeSahih => 'Сахих (достоверный)';
 
   @override

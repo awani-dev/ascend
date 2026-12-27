@@ -102,6 +102,20 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         UIApplication.shared.open(url)
     }
 
+    func shareFile(name: String, mimeType: String, bytes: FlutterStandardTypedData) throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try bytes.data.write(to: file)
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        guard var top = scene?.windows.first(where: \.isKeyWindow)?.rootViewController else { return }
+        while let next = top.presentedViewController { top = next }
+        let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        // An iPad shows it as a bubble, which has to come from somewhere.
+        sheet.popoverPresentationController?.sourceView = top.view
+        sheet.popoverPresentationController?.sourceRect = CGRect(
+            x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+        top.present(sheet, animated: true)
+    }
+
     func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws {
         guard let url = SoundLibrary.url(id: soundId, customPath: customSoundPath) else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: .duckOthers)

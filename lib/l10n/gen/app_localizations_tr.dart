@@ -1806,6 +1806,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get share => 'Paylaş';
 
   @override
+  String get asImage => 'Resim olarak paylaş veya kaydet';
+
+  @override
+  String get imageSquare => 'Kare';
+
+  @override
+  String get imagePortrait => 'Dikey';
+
+  @override
+  String get imageStory => 'Hikâye';
+
+  @override
+  String get imageColored => 'Renkli';
+
+  @override
+  String get withTranslation => 'Çeviriyle';
+
+  @override
+  String get fileFailed => 'Olmadı. Telefon dolu olabilir.';
+
+  @override
   String get gradeSahih => 'Sahih (güvenilir)';
 
   @override

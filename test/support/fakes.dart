@@ -283,6 +283,12 @@ final class FakeDevice implements DevicePlatform {
   Future<void> openLink(String link) async => hasBrowser
       ? links.add(link)
       : throw PlatformException(code: 'ActivityNotFoundException');
+
+  /// Files offered to other apps, by name.
+  final Map<String, Uint8List> sharedFiles = {};
+  @override
+  Future<void> shareFile(String name, String type, Uint8List bytes) async =>
+      sharedFiles[name] = bytes;
   @override
   Future<void> previewSound(
     String soundId, {
@@ -440,6 +446,15 @@ final class FakeFiles extends UserFiles {
   Future<bool> export(String json) async {
     if (isFull) throw const FileSystemException();
     file = json;
+    return true;
+  }
+
+  /// What was saved elsewhere, by name.
+  final Map<String, Uint8List> saved = {};
+  @override
+  Future<bool> save(String name, String type, Uint8List bytes) async {
+    if (isFull) throw const FileSystemException();
+    saved[name] = bytes;
     return true;
   }
 

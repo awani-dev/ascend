@@ -1837,6 +1837,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get share => 'مشاركة';
 
   @override
+  String get asImage => 'مشاركة أو حفظ كصورة';
+
+  @override
+  String get imageSquare => 'مربع';
+
+  @override
+  String get imagePortrait => 'طولي';
+
+  @override
+  String get imageStory => 'قصة';
+
+  @override
+  String get imageColored => 'ملوّن';
+
+  @override
+  String get withTranslation => 'مع الترجمة';
+
+  @override
+  String get fileFailed => 'تعذّر ذلك. قد تكون ذاكرة الهاتف ممتلئة.';
+
+  @override
   String get gradeSahih => 'صحيح';
 
   @override

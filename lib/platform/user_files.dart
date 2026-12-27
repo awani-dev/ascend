@@ -109,11 +109,15 @@ class UserFiles {
     }
   }
 
-  Future<bool> export(String json) async {
+  Future<bool> export(String json) =>
+      save('ascend-backup.json', 'application/json', utf8.encode(json));
+
+  /// Lets the user choose a place for a file. False if they chose none.
+  Future<bool> save(String name, String type, Uint8List bytes) async {
     final path = await FilePicker.saveFile(
-      fileName: 'ascend-backup.json',
-      mimeType: 'application/json',
-      bytes: utf8.encode(json),
+      fileName: name,
+      mimeType: type,
+      bytes: bytes,
     );
     return path != null;
   }
