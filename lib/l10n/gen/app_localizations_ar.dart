@@ -1862,16 +1862,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get imageStory => 'قصة';
 
   @override
-  String get imageColored => 'ملوّن';
+  String get noTranslation => 'بدون ترجمة';
 
   @override
-  String get withTranslation => 'مع الترجمة';
-
-  @override
-  String get imageTab => 'الصورة';
-
-  @override
-  String get textTab => 'النص';
+  String get textColor => 'لون النص';
 
   @override
   String get alignLeft => 'محاذاة إلى اليسار';
@@ -2310,6 +2304,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get colorPink => 'وردي';
+
+  @override
+  String get colorYellow => 'أصفر';
+
+  @override
+  String get colorBrown => 'بني';
 
   @override
   String compassOffBy(String degrees) {

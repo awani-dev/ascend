@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart' show QuranPage;
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
@@ -83,6 +85,27 @@ abstract final class AscendTheme {
       seed == AppearanceSettings.monochromeSeed
       ? _monochrome(brightness)
       : ColorScheme.fromSeed(seedColor: Color(seed), brightness: brightness);
+
+  /// Black or white, whichever is easier to read on [paper].
+  static Color inkOn(Color paper) =>
+      _contrast(Colors.white, paper) > _contrast(Colors.black, paper)
+      ? Colors.white
+      : Colors.black;
+
+  /// [color], as far towards black or white as it takes to read it on [paper].
+  static Color readable(Color color, Color paper) {
+    final ink = inkOn(paper);
+    var shade = color;
+    for (var i = 1; i <= 10 && _contrast(shade, paper) < 4.5; i++) {
+      shade = Color.lerp(color, ink, i / 10)!;
+    }
+    return shade;
+  }
+
+  static double _contrast(Color a, Color b) {
+    final (first, second) = (a.computeLuminance(), b.computeLuminance());
+    return (math.max(first, second) + 0.05) / (math.min(first, second) + 0.05);
+  }
 
   static ColorScheme _monochrome(Brightness brightness) {
     final scheme = ColorScheme.fromSeed(

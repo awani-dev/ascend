@@ -1830,16 +1830,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get imageColored => 'Berwarna';
+  String get noTranslation => 'Tanpa terjemahan';
 
   @override
-  String get withTranslation => 'Dengan terjemahan';
-
-  @override
-  String get imageTab => 'Gambar';
-
-  @override
-  String get textTab => 'Teks';
+  String get textColor => 'Warna teks';
 
   @override
   String get alignLeft => 'Rata kiri';
@@ -2285,6 +2279,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get colorPink => 'Merah muda';
+
+  @override
+  String get colorYellow => 'Kuning';
+
+  @override
+  String get colorBrown => 'Cokelat';
 
   @override
   String compassOffBy(String degrees) {

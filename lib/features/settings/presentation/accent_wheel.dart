@@ -42,18 +42,17 @@ abstract final class AccentWheel {
   static List<Color> shown(Brightness brightness) =>
       brightness == Brightness.light ? _light : _dark;
 
-  /// Where on the wheel [seed] is, or what comes closest to it.
+  /// Where on the wheel [seed] is, by its hue.
   static int nearest(int seed) {
-    final wanted = Color(
+    double hue(int seed) => HSVColor.fromColor(Color(seed)).hue;
+    final wanted = hue(
       seed == AppearanceSettings.monochromeSeed
           ? AppearanceSettings.defaultSeed
           : seed,
     );
     double distance(int other) {
-      final color = Color(other);
-      return math.pow(color.r - wanted.r, 2) +
-          math.pow(color.g - wanted.g, 2) +
-          math.pow(color.b - wanted.b, 2).toDouble();
+      final apart = (hue(other) - wanted).abs();
+      return math.min(apart, 360 - apart);
     }
 
     var best = 0;

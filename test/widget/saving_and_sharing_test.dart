@@ -132,7 +132,7 @@ void main() {
     await tester.load();
     Future<void> make(String shape, String action) async {
       await tester.tapOn(find.byTooltip('Share or save as an image').first);
-      await tester.tapOn(find.text(shape));
+      await tester.tapOn(find.byTooltip(shape));
       await tester.tapOn(find.text(action));
       // The drawing is done outside the clock of the test.
       await tester.load();
@@ -147,7 +147,7 @@ void main() {
 
     await make('Square', 'Share');
     expect(size(app.device.sharedFiles['ascend.png']!), (1080, 1080));
-    await tester.tapOn(find.text('Story'));
+    await tester.tapOn(find.byTooltip('Story'));
     await tester.tapOn(find.text('Save'));
     await tester.load();
     await tester.load();
@@ -159,7 +159,7 @@ void main() {
     expect(find.textContaining('The phone may be full.'), findsOne);
   });
 
-  testWidgets('the text of an image has a colour, a side and a size', (
+  testWidgets('an image has colours, a font, a side and a size', (
     tester,
   ) async {
     final router = await start(tester);
@@ -180,29 +180,32 @@ void main() {
     expect(picture().arabic, 'الٓمٓ');
     final before = words();
 
-    for (final look in ['Colored', 'Light', 'Dark']) {
-      await tester.tapOn(find.text('Image'));
-      await tester.tapOn(find.text(look));
-      await tester.tapOn(find.text('Text'));
-      for (final color in ['Green', 'Purple', 'Orange', 'Monochrome']) {
-        await tester.tapOn(find.bySemanticsLabel(color));
+    // The ground is above the text, with the same names. Black and white are
+    // two grounds, but one text that takes the one that can be read.
+    for (final ground in ['Blue', 'Yellow', 'Orange', 'White', 'Black']) {
+      await tester.tapOn(find.bySemanticsLabel(ground).first);
+      for (final color in ['Blue', 'Yellow', 'Brown', 'Monochrome']) {
+        await tester.tapOn(find.bySemanticsLabel(color).last);
         final (light, dark) = (
           picture().paper.computeLuminance(),
           picture().textColor.computeLuminance(),
         );
-        // What large text needs.
         expect(
           (max(light, dark) + 0.05) / (min(light, dark) + 0.05),
-          greaterThan(3),
-          reason: '$color on $look',
+          greaterThanOrEqualTo(4.5),
+          reason: '$color on $ground',
         );
       }
     }
+    expect(picture().paper, Colors.black);
 
+    await tester.tapOn(find.bySemanticsLabel('Noto Naskh Arabic'));
+    expect(picture().arabicStyle.fontFamily, 'NotoNaskhArabic');
     await tester.tapOn(find.byTooltip('Align right'));
     expect(picture().align, TextAlign.right);
-    await tester.tapOn(find.byTooltip('Decrease Text size'));
-    expect(find.text('90%'), findsOne);
+    await tester.tapAt(tester.getRect(find.byType(Slider)).centerLeft);
+    await tester.load();
+    expect(picture().size, lessThan(1));
     expect(words().height, lessThan(before.height));
   });
 

@@ -43,11 +43,13 @@ void main() {
     test('names the ready accents as they are named', () {
       final l10n = AppLocalizationsEn();
       for (final (seed, name) in [
-        (AppearanceSettings.defaultSeed, l10n.colorGreen),
+        (AppearanceSettings.defaultSeed, l10n.colorTeal),
         (0xFF1F5FA8, l10n.colorBlue),
+        (0xFF2E7D32, l10n.colorGreen),
         (0xFF7A4B9E, l10n.colorPurple),
-        (0xFFA63D57, l10n.colorRed),
-        (0xFFB3681E, l10n.colorOrange),
+        (0xFFB3261E, l10n.colorRed),
+        (0xFFC2407F, l10n.colorPink),
+        (0xFFB85800, l10n.colorOrange),
         (0xFF5B6B2F, l10n.colorOlive),
       ]) {
         expect(AccentWheel.nameOf(AccentWheel.nearest(seed), l10n), name);
@@ -87,7 +89,7 @@ void main() {
     testWidgets('any colour can be picked, and is marked then', (tester) async {
       final semantics = tester.ensureSemantics();
       await open(tester, const AppearanceSettings());
-      expect(tester.getSemantics(dot('Green')), isSemantics(isSelected: true));
+      expect(tester.getSemantics(dot('Teal')), isSemantics(isSelected: true));
       await tap(tester, dot('Your own color'));
       final slider = find.byType(Slider).last;
       final line = tester.getRect(slider);
@@ -105,7 +107,7 @@ void main() {
         tester.getSemantics(dot('Your own color')),
         isSemantics(isSelected: true),
       );
-      expect(tester.getSemantics(dot('Green')), isSemantics(isSelected: false));
+      expect(tester.getSemantics(dot('Teal')), isSemantics(isSelected: false));
 
       await tap(tester, dot('Blue').first);
       expect(look().seedColor, 0xFF1F5FA8);

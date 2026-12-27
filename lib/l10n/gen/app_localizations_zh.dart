@@ -1760,16 +1760,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStory => '快拍';
 
   @override
-  String get imageColored => '彩色';
+  String get noTranslation => '不含译文';
 
   @override
-  String get withTranslation => '附译文';
-
-  @override
-  String get imageTab => '图片';
-
-  @override
-  String get textTab => '文字';
+  String get textColor => '文字颜色';
 
   @override
   String get alignLeft => '左对齐';
@@ -2194,6 +2188,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get colorPink => '粉色';
+
+  @override
+  String get colorYellow => '黄色';
+
+  @override
+  String get colorBrown => '棕色';
 
   @override
   String compassOffBy(String degrees) {

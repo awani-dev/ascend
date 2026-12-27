@@ -164,8 +164,8 @@ class _ColorChoice extends StatelessWidget {
           dimension: 48,
           child: Center(
             child: Container(
-              width: 38,
-              height: 38,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Color(color.background),
@@ -176,7 +176,7 @@ class _ColorChoice extends StatelessWidget {
               child: isChosen
                   ? Icon(
                       Icons.check_outlined,
-                      size: 22,
+                      size: 20,
                       color: Color(color.main),
                     )
                   : null,

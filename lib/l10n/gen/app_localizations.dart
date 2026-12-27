@@ -3303,29 +3303,17 @@ abstract class AppLocalizations {
   /// **'Story'**
   String get imageStory;
 
-  /// No description provided for @imageColored.
+  /// No description provided for @noTranslation.
   ///
   /// In en, this message translates to:
-  /// **'Colored'**
-  String get imageColored;
+  /// **'No translation'**
+  String get noTranslation;
 
-  /// No description provided for @withTranslation.
+  /// No description provided for @textColor.
   ///
   /// In en, this message translates to:
-  /// **'With translation'**
-  String get withTranslation;
-
-  /// No description provided for @imageTab.
-  ///
-  /// In en, this message translates to:
-  /// **'Image'**
-  String get imageTab;
-
-  /// No description provided for @textTab.
-  ///
-  /// In en, this message translates to:
-  /// **'Text'**
-  String get textTab;
+  /// **'Text color'**
+  String get textColor;
 
   /// No description provided for @alignLeft.
   ///
@@ -4124,6 +4112,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pink'**
   String get colorPink;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get colorBrown;
 
   /// No description provided for @compassOffBy.
   ///

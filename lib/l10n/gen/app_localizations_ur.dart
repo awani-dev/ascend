@@ -1831,16 +1831,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get imageStory => 'اسٹوری';
 
   @override
-  String get imageColored => 'رنگین';
+  String get noTranslation => 'بغیر ترجمہ';
 
   @override
-  String get withTranslation => 'ترجمے کے ساتھ';
-
-  @override
-  String get imageTab => 'تصویر';
-
-  @override
-  String get textTab => 'متن';
+  String get textColor => 'متن کا رنگ';
 
   @override
   String get alignLeft => 'بائیں جانب';
@@ -2284,6 +2278,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get colorPink => 'گلابی';
+
+  @override
+  String get colorYellow => 'پیلا';
+
+  @override
+  String get colorBrown => 'بھورا';
 
   @override
   String compassOffBy(String degrees) {

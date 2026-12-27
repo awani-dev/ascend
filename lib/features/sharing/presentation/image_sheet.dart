@@ -1,18 +1,15 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:ascend/core/controls/choice_chips.dart';
-import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
+import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/sharing/presentation/file_buttons.dart';
 import 'package:ascend/features/sharing/presentation/text_picture.dart';
@@ -53,13 +50,11 @@ Future<void> showImageSheet(
   (_) => _ImageSheet(text, isQuran: isQuran, basmala: basmala),
 );
 
-enum _Look { light, dark, colored }
-
 class _ImageSheet extends ConsumerStatefulWidget {
   const new(this.text, {required this.isQuran, required this.basmala});
   final ImageText text;
 
-  /// Written in the font of the Quran, not in that of the athkar.
+  /// Written in a font of the Quran, not in one of the athkar.
   final bool isQuran;
 
   /// The one before the first verse of a surah.
@@ -72,19 +67,49 @@ class _ImageSheet extends ConsumerStatefulWidget {
 class _ImageSheetState extends ConsumerState<_ImageSheet> {
   final _picture = GlobalKey();
   var _shape = PictureShape.square;
-  var _look = _Look.colored;
-  var _withWords = true;
   var _align = TextAlign.center;
+  var _withWords = true;
 
   /// In percent of the largest size that fits.
   double _size = 100;
-  late int _seed = ref.read(settingsProvider).appearance.seedColor;
+
+  late final _settings = ref.read(settingsProvider);
+  late int _paper = _settings.appearance.seedColor;
 
   /// Black or white, whichever can be read, until a colour is picked.
-  int _textSeed = AppearanceSettings.monochromeSeed;
+  int _ink = AppearanceSettings.monochromeSeed;
 
-  /// Whether the controls of the text are open, not those of the image.
-  bool _isText = false;
+  late AppFont _arabicFont = widget.isQuran
+      ? _settings.quran.font
+      : _settings.appearance.arabicFont.forText(widget.text.arabic ?? '');
+
+  /// Until one is picked, that of the app if it has the letters.
+  AppFont? _pickedWordsFont;
+
+  AppFont get _wordsFont {
+    final app = _settings.appearance.interfaceFont;
+    return _pickedWordsFont ??
+        (_wordsFonts.contains(app) ? app : _wordsFonts.first);
+  }
+
+  /// Those with the letters of the words, which can be in any language. The
+  /// phone has a font for the languages that ours lack.
+  late final List<AppFont> _wordsFonts = () {
+    final words = widget.text.words ?? '';
+    final language = context.languageCode;
+    if (RegExp('[a-zA-Z]').hasMatch(words)) {
+      return [
+        for (final font in InterfaceFont.values)
+          if (font.forLanguage(language) == font) font,
+      ];
+    }
+    return language == 'ar' ? _arabicFonts(words) : [InterfaceFont.system];
+  }();
+
+  static List<AppFont> _arabicFonts(String text) => [
+    for (final font in ArabicFont.values)
+      if (font.forText(text) == font) font,
+  ];
 
   Future<NewFile> _draw() async {
     final boundary =
@@ -101,32 +126,23 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final (:arabic, :words, :source, :reference) = widget.text;
-    final colors = AscendTheme.accent(_seed, _look == .dark ? .dark : .light);
-    final (paper, ink) = _look == .colored
-        ? (colors.primary, colors.onPrimary)
-        : (colors.surface, colors.onSurface);
-    // The shade of the colour that can be read on this ground.
-    final textColor = _textSeed == AppearanceSettings.monochromeSeed
-        ? ink
-        : AscendTheme.accent(
-            _textSeed,
-            _look == .light ? .light : .dark,
-          ).primary;
-    const size = 36.0;
-    return SheetBody(
+    final paper = Color(_paper);
+    final ink = AscendTheme.inkOn(paper);
+    // What the controls below leave, so that all of it fits on most phones.
+    final room =
+        MediaQuery.sizeOf(context).height - (words == null ? 450 : 500);
+    return SafeArea(
       child: Column(
+        mainAxisSize: .min,
         crossAxisAlignment: .stretch,
-        spacing: Space.md,
         children: [
-          SectionHeading(l10n.asImage),
           SizedBox(
-            height: MediaQuery.sizeOf(context).height * 0.28,
+            height: room.clamp(160, 420),
             child: FittedBox(
               child: DecoratedBox(
                 position: .foreground,
-                // Sets a light image off from a light page.
+                // Sets an image off from a page of the same colour.
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: Theme.of(context).colorScheme.outlineVariant,
@@ -138,15 +154,16 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
                     shape: _shape,
                     paper: paper,
                     ink: ink,
-                    textColor: textColor,
+                    textColor: _ink == AppearanceSettings.monochromeSeed
+                        ? ink
+                        : AscendTheme.readable(Color(_ink), paper),
                     align: _align,
                     size: _size / 100,
                     basmala: widget.basmala,
                     arabic: arabic,
-                    arabicStyle: widget.isQuran
-                        ? ref.quranStyle(size, height: 1.9)
-                        : ref.arabicStyle(arabic ?? '', size, height: 1.9),
-                    words: _withWords || arabic == null ? words : null,
+                    arabicStyle: fontStyle(_arabicFont, 36, height: 1.9),
+                    words: _withWords ? words : null,
+                    wordsStyle: fontStyle(_wordsFont, 17, height: 1.5),
                     source: ref.formatter(context).digits(source),
                     proof: reference == null
                         ? null
@@ -156,117 +173,280 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
               ),
             ),
           ),
-          SegmentedButton(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(value: false, label: Text(l10n.imageTab)),
-              ButtonSegment(value: true, label: Text(l10n.textTab)),
-            ],
-            selected: {_isText},
-            onSelectionChanged: (chosen) =>
-                setState(() => _isText = chosen.single),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: Space.md),
+              child: Column(
+                crossAxisAlignment: .stretch,
+                children: _controls(context),
+              ),
+            ),
           ),
-          // As tall as the taller one, so that nothing jumps.
-          IndexedStack(
-            index: _isText ? 1 : 0,
-            children: [_imageControls(), _textControls()],
-          ),
-          FileButtons(make: _draw),
         ],
       ),
     );
   }
 
-  Widget _imageControls() {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: .stretch,
-      spacing: Space.md,
-      children: [
-        ChoiceChips(
-          {
-            PictureShape.square: l10n.imageSquare,
-            PictureShape.portrait: l10n.imagePortrait,
-            PictureShape.story: l10n.imageStory,
-          },
-          chosen: _shape,
-          onChosen: (shape) => setState(() => _shape = shape),
-        ),
-        ChoiceChips(
-          {
-            _Look.colored: l10n.imageColored,
-            _Look.light: l10n.themeLight,
-            _Look.dark: l10n.themeDark,
-          },
-          chosen: _look,
-          onChosen: (look) => setState(() => _look = look),
-        ),
-        // Light and dark pages of all colours look nearly the same.
-        if (_look == .colored) _colors(_seed, (seed) => _seed = seed),
-      ],
-    );
-  }
-
-  Widget _textControls() {
+  List<Widget> _controls(BuildContext context) {
     final l10n = context.l10n;
     final (:arabic, :words, source: _, reference: _) = widget.text;
-    return Column(
-      crossAxisAlignment: .stretch,
-      spacing: Space.md,
-      children: [
-        _colors(_textSeed, (seed) => _textSeed = seed),
-        // Left stays on the left in Arabic too.
-        Directionality(
-          textDirection: .ltr,
-          child: SegmentedButton(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: TextAlign.left,
-                tooltip: l10n.alignLeft,
-                icon: const Icon(Icons.format_align_left_outlined),
-              ),
-              ButtonSegment(
-                value: TextAlign.center,
-                tooltip: l10n.alignCenter,
-                icon: const Icon(Icons.format_align_center_outlined),
-              ),
-              ButtonSegment(
-                value: TextAlign.right,
-                tooltip: l10n.alignRight,
-                icon: const Icon(Icons.format_align_right_outlined),
-              ),
-            ],
-            selected: {_align},
-            onSelectionChanged: (chosen) =>
-                setState(() => _align = chosen.single),
+    return [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+        child: Row(
+          spacing: Space.md,
+          children: [
+            _Segments(
+              {
+                PictureShape.square: (
+                  Icons.crop_square_outlined,
+                  l10n.imageSquare,
+                ),
+                PictureShape.portrait: (
+                  Icons.crop_portrait_outlined,
+                  l10n.imagePortrait,
+                ),
+                PictureShape.story: (
+                  Icons.stay_current_portrait_outlined,
+                  l10n.imageStory,
+                ),
+              },
+              chosen: _shape,
+              onChosen: (shape) => setState(() => _shape = shape),
+            ),
+            // Left stays on the left in Arabic too.
+            _Segments(
+              {
+                TextAlign.left: (
+                  Icons.format_align_left_outlined,
+                  l10n.alignLeft,
+                ),
+                TextAlign.center: (
+                  Icons.format_align_center_outlined,
+                  l10n.alignCenter,
+                ),
+                TextAlign.right: (
+                  Icons.format_align_right_outlined,
+                  l10n.alignRight,
+                ),
+              },
+              chosen: _align,
+              onChosen: (align) => setState(() => _align = align),
+              direction: .ltr,
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: Space.sm),
+      _Tool(
+        icon: Icons.format_color_fill_outlined,
+        label: l10n.background,
+        child: _colors(_paper, (seed) => _paper = seed, isExact: true),
+      ),
+      _Tool(
+        icon: Icons.format_color_text_outlined,
+        label: l10n.textColor,
+        child: _colors(_ink, (seed) => _ink = seed),
+      ),
+      if (arabic != null)
+        _Tool(
+          icon: Icons.font_download_outlined,
+          label: l10n.arabicFont,
+          child: _fonts(
+            widget.isQuran ? QuranFont.values : _arabicFonts(arabic),
+            chosen: _arabicFont,
+            onChosen: (font) => _arabicFont = font!,
           ),
         ),
-        SliderTile(
-          label: l10n.textSize,
-          value: _size,
-          format: (size) => ref.formatter(context).percent(size / 100),
+      if (words != null && (arabic != null || _wordsFonts.length > 1))
+        _Tool(
+          icon: arabic == null
+              ? Icons.font_download_outlined
+              : Icons.translate_outlined,
+          label: l10n.font,
+          child: _fonts(
+            [if (arabic != null) null, ..._wordsFonts],
+            chosen: _withWords ? _wordsFont : null,
+            onChosen: (font) {
+              _withWords = font != null;
+              _pickedWordsFont = font ?? _pickedWordsFont;
+            },
+          ),
+        ),
+      _Tool(
+        icon: Icons.format_size_outlined,
+        label: l10n.textSize,
+        child: Slider(
           min: 40,
           max: 100,
-          step: 10,
-          defaultValue: 100,
+          divisions: 6,
+          value: _size,
+          label: ref.formatter(context).percent(_size / 100),
+          semanticFormatterCallback: (size) =>
+              ref.formatter(context).percent(size / 100),
           onChanged: (size) => setState(() => _size = size),
         ),
-        if (arabic != null && words != null)
-          SettingSwitch(
-            title: l10n.withTranslation,
-            value: _withWords,
-            onChanged: (on) => setState(() => _withWords = on),
-          ),
-      ],
-    );
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.xl,
+          Space.sm,
+          Space.xl,
+          Space.sm,
+        ),
+        child: FileButtons(make: _draw),
+      ),
+    ];
   }
 
-  Widget _colors(int seed, void Function(int seed) set) => AccentPicker(
-    appearance: ref
-        .watch(settingsProvider.select((s) => s.appearance))
-        .copyWith(seedColor: seed),
+  Widget _colors(
+    int seed,
+    void Function(int seed) set, {
+    bool isExact = false,
+  }) => AccentPicker(
+    appearance: _settings.appearance.copyWith(seedColor: seed),
     shown: seed,
+    isExact: isExact,
+    layout: (dots, chosen) => _Strip(chosen: chosen, children: dots),
     onPicked: (picked) => setState(() => set(picked)),
+  );
+
+  /// Each font in its own letters. Null leaves the translation out.
+  Widget _fonts(
+    List<AppFont?> fonts, {
+    required AppFont? chosen,
+    required ValueChanged<AppFont?> onChosen,
+  }) => _Strip(
+    chosen: fonts.indexOf(chosen),
+    spacing: Space.sm,
+    children: [
+      for (final font in fonts)
+        ChoiceChip(
+          showCheckmark: false,
+          label: switch (font) {
+            null => Text(context.l10n.noTranslation),
+            InterfaceFont(:final family, :final label) => Text(
+              label ?? context.l10n.phoneFont,
+              style: TextStyle(fontFamily: family),
+            ),
+            _ => Text(
+              'أبجد',
+              semanticsLabel: font.label,
+              style: fontStyle(font, 18),
+              // Some fonts leave much more room above the letters than others.
+              strutStyle: const StrutStyle(
+                fontSize: 18,
+                height: 1.3,
+                forceStrutHeight: true,
+              ),
+            ),
+          },
+          selected: font == chosen,
+          onSelected: (_) => setState(() => onChosen(font)),
+        ),
+    ],
+  );
+}
+
+/// One line of the controls. The icon says what it changes.
+class _Tool extends StatelessWidget {
+  const new({required this.icon, required this.label, required this.child});
+
+  final IconData icon;
+  final String label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const SizedBox(width: Space.xl),
+      Tooltip(
+        message: label,
+        child: Icon(
+          icon,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      const SizedBox(width: Space.sm),
+      Expanded(child: child),
+    ],
+  );
+}
+
+/// A few choices that an icon can show, on half of the line.
+class _Segments<T> extends StatelessWidget {
+  const new(
+    this.choices, {
+    required this.chosen,
+    required this.onChosen,
+    this.direction,
+  });
+
+  final Map<T, (IconData, String)> choices;
+  final T chosen;
+  final ValueChanged<T> onChosen;
+  final TextDirection? direction;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Directionality(
+      textDirection: direction ?? Directionality.of(context),
+      child: SegmentedButton(
+        showSelectedIcon: false,
+        style: const ButtonStyle(
+          padding: WidgetStatePropertyAll(EdgeInsets.zero),
+        ),
+        segments: [
+          for (final MapEntry(key: value, value: (icon, name))
+              in choices.entries)
+            ButtonSegment(value: value, tooltip: name, icon: Icon(icon)),
+        ],
+        selected: {chosen},
+        onSelectionChanged: (all) => onChosen(all.single),
+      ),
+    ),
+  );
+}
+
+/// Choices on one line that goes on beyond the edge. It opens where the chosen
+/// one can be seen.
+class _Strip extends StatefulWidget {
+  const new({required this.chosen, required this.children, this.spacing = 0});
+
+  final int chosen;
+  final double spacing;
+  final List<Widget> children;
+
+  @override
+  State<_Strip> createState() => _StripState();
+}
+
+class _StripState extends State<_Strip> {
+  final _first = GlobalKey();
+  late final int _opensAt = widget.chosen;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chosen = _first.currentContext;
+      if (chosen == null) return;
+      // Only this line: the controls must not scroll with it.
+      Scrollable.of(chosen).position
+          .ensureVisible(chosen.findRenderObject()!, alignment: 0.5);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: .horizontal,
+    padding: const EdgeInsetsDirectional.only(end: Space.xl),
+    child: Row(
+      spacing: widget.spacing,
+      children: [
+        for (final (i, child) in widget.children.indexed)
+          KeyedSubtree(key: i == _opensAt ? _first : ValueKey(i), child: child),
+      ],
+    ),
   );
 }

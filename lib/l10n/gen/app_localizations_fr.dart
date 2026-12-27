@@ -1849,16 +1849,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get imageStory => 'Story';
 
   @override
-  String get imageColored => 'Couleur';
+  String get noTranslation => 'Sans traduction';
 
   @override
-  String get withTranslation => 'Avec la traduction';
-
-  @override
-  String get imageTab => 'Image';
-
-  @override
-  String get textTab => 'Texte';
+  String get textColor => 'Couleur du texte';
 
   @override
   String get alignLeft => 'Aligner à gauche';
@@ -2309,6 +2303,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colorPink => 'Rose';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorBrown => 'Marron';
 
   @override
   String compassOffBy(String degrees) {

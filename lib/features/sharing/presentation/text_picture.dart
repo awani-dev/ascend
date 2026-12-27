@@ -32,6 +32,7 @@ class TextPicture extends StatelessWidget {
     required this.arabic,
     required this.arabicStyle,
     required this.words,
+    required this.wordsStyle,
     required this.source,
     required this.proof,
     super.key,
@@ -53,6 +54,9 @@ class TextPicture extends StatelessWidget {
   final String? arabic;
   final TextStyle arabicStyle;
   final String? words;
+
+  /// Also of the source, but for the size.
+  final TextStyle wordsStyle;
   final String source;
 
   /// The grade of a hadith and where to read it.
@@ -60,18 +64,13 @@ class TextPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final font = Theme.of(context).textTheme.bodyLarge!;
-    final small = font.copyWith(color: ink, fontSize: 11, height: 1.4);
+    final small = wordsStyle.copyWith(color: ink, fontSize: 11, height: 1.4);
     final large = arabicStyle.copyWith(color: textColor);
     final parts = <_Part>[
       if (basmala case final basmala?) (basmala, large, isOneLine: true),
       if (arabic case final arabic?) (arabic, large, isOneLine: false),
       if (words case final words?)
-        (
-          words,
-          font.copyWith(color: textColor, fontSize: 17, height: 1.5),
-          isOneLine: false,
-        ),
+        (words, wordsStyle.copyWith(color: textColor), isOneLine: false),
     ];
     return MediaQuery.withNoTextScaling(
       child: ColoredBox(

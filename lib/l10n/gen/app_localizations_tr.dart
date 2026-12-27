@@ -1831,16 +1831,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get imageStory => 'Hikâye';
 
   @override
-  String get imageColored => 'Renkli';
+  String get noTranslation => 'Çevirisiz';
 
   @override
-  String get withTranslation => 'Çeviriyle';
-
-  @override
-  String get imageTab => 'Resim';
-
-  @override
-  String get textTab => 'Metin';
+  String get textColor => 'Metin rengi';
 
   @override
   String get alignLeft => 'Sola hizala';
@@ -2284,6 +2278,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get colorPink => 'Pembe';
+
+  @override
+  String get colorYellow => 'Sarı';
+
+  @override
+  String get colorBrown => 'Kahverengi';
 
   @override
   String compassOffBy(String degrees) {

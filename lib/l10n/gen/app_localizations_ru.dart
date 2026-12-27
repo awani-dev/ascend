@@ -1860,16 +1860,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageStory => 'История';
 
   @override
-  String get imageColored => 'Цветная';
+  String get noTranslation => 'Без перевода';
 
   @override
-  String get withTranslation => 'С переводом';
-
-  @override
-  String get imageTab => 'Картинка';
-
-  @override
-  String get textTab => 'Текст';
+  String get textColor => 'Цвет текста';
 
   @override
   String get alignLeft => 'По левому краю';
@@ -2317,6 +2311,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get colorPink => 'Розовый';
+
+  @override
+  String get colorYellow => 'Жёлтый';
+
+  @override
+  String get colorBrown => 'Коричневый';
 
   @override
   String compassOffBy(String degrees) {
