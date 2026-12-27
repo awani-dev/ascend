@@ -1850,6 +1850,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get withTranslation => 'Con traducción';
 
   @override
+  String get imageTab => 'Imagen';
+
+  @override
+  String get textTab => 'Texto';
+
+  @override
+  String get alignLeft => 'Alinear a la izquierda';
+
+  @override
+  String get alignCenter => 'Centrar';
+
+  @override
+  String get alignRight => 'Alinear a la derecha';
+
+  @override
   String get fileFailed => 'No ha funcionado. Quizá el teléfono esté lleno.';
 
   @override

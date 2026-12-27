@@ -25,6 +25,10 @@ class TextPicture extends StatelessWidget {
     required this.shape,
     required this.paper,
     required this.ink,
+    required this.textColor,
+    required this.align,
+    required this.size,
+    required this.basmala,
     required this.arabic,
     required this.arabicStyle,
     required this.words,
@@ -35,7 +39,17 @@ class TextPicture extends StatelessWidget {
 
   final PictureShape shape;
   final Color paper;
+
+  /// The colour of the source, which is small.
   final Color ink;
+  final Color textColor;
+  final TextAlign align;
+
+  /// The share of the largest size that fits, at most 1.
+  final double size;
+
+  /// Stands above the text, on one line.
+  final String? basmala;
   final String? arabic;
   final TextStyle arabicStyle;
   final String? words;
@@ -48,10 +62,16 @@ class TextPicture extends StatelessWidget {
   Widget build(BuildContext context) {
     final font = Theme.of(context).textTheme.bodyLarge!;
     final small = font.copyWith(color: ink, fontSize: 11, height: 1.4);
-    final parts = [
-      if (arabic case final arabic?) (arabic, arabicStyle.copyWith(color: ink)),
+    final large = arabicStyle.copyWith(color: textColor);
+    final parts = <_Part>[
+      if (basmala case final basmala?) (basmala, large, isOneLine: true),
+      if (arabic case final arabic?) (arabic, large, isOneLine: false),
       if (words case final words?)
-        (words, font.copyWith(color: ink, fontSize: 17, height: 1.5)),
+        (
+          words,
+          font.copyWith(color: textColor, fontSize: 17, height: 1.5),
+          isOneLine: false,
+        ),
     ];
     return MediaQuery.withNoTextScaling(
       child: ColoredBox(
@@ -62,22 +82,24 @@ class TextPicture extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(Space.xxl),
             child: Column(
+              crossAxisAlignment: .stretch,
               spacing: Space.lg,
               children: [
                 Expanded(
                   child: LayoutBuilder(
-                    builder: (context, room) => _Fitted(parts, room.biggest),
+                    builder: (context, room) =>
+                        _Fitted(parts, room.biggest, align: align, size: size),
                   ),
                 ),
                 Text(
                   source,
                   maxLines: 3,
                   overflow: .ellipsis,
-                  textAlign: .center,
+                  textAlign: align,
                   style: small,
                 ),
                 if (proof case final proof?)
-                  Text(proof, textAlign: .center, style: small),
+                  Text(proof, textAlign: align, style: small),
               ],
             ),
           ),
@@ -87,46 +109,58 @@ class TextPicture extends StatelessWidget {
   }
 }
 
-/// Texts below each other, as large as [room] allows.
+typedef _Part = (String text, TextStyle style, {bool isOneLine});
+
+/// Texts below each other, at [size] of the largest scale that [room] allows.
 class _Fitted extends StatelessWidget {
-  const new(this.parts, this.room);
+  const new(this.parts, this.room, {required this.align, required this.size});
 
   static const _gap = 20.0;
 
-  final List<(String, TextStyle)> parts;
+  final List<_Part> parts;
   final Size room;
+  final TextAlign align;
+  final double size;
 
   static TextDirection _direction(String text) =>
       Bidi.detectRtlDirectionality(text) ? .rtl : .ltr;
 
-  double _heightAt(double scale) {
+  bool _fits(double scale) {
+    var hasRoom = true;
     var height = _gap * scale * (parts.length - 1);
-    for (final (text, style) in parts) {
+    for (final (text, style, :isOneLine) in parts) {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
         textDirection: _direction(text),
         textScaler: .linear(scale),
       )..layout(maxWidth: room.width);
       height += painter.height;
+      // A word is never broken over two lines.
+      final width = isOneLine
+          ? painter.maxIntrinsicWidth
+          : painter.minIntrinsicWidth;
+      hasRoom = hasRoom && width <= room.width;
       painter.dispose();
     }
-    return height;
+    return hasRoom && height <= room.height;
   }
 
   @override
   Widget build(BuildContext context) {
-    var scale = 1.4;
-    while (scale > 0.02 && _heightAt(scale) > room.height) {
+    var scale = 2.0;
+    while (scale > 0.02 && !_fits(scale)) {
       scale *= 0.95;
     }
+    scale *= size;
     return Column(
       mainAxisAlignment: .center,
+      crossAxisAlignment: .stretch,
       spacing: _gap * scale,
       children: [
-        for (final (text, style) in parts)
+        for (final (text, style, isOneLine: _) in parts)
           RichText(
             text: TextSpan(text: text, style: style),
-            textAlign: .center,
+            textAlign: align,
             textDirection: _direction(text),
             textScaler: .linear(scale),
           ),

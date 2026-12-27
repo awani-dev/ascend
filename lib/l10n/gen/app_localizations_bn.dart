@@ -1833,6 +1833,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get withTranslation => 'অনুবাদসহ';
 
   @override
+  String get imageTab => 'ছবি';
+
+  @override
+  String get textTab => 'লেখা';
+
+  @override
+  String get alignLeft => 'বামে সারিবদ্ধ';
+
+  @override
+  String get alignCenter => 'মাঝখানে';
+
+  @override
+  String get alignRight => 'ডানে সারিবদ্ধ';
+
+  @override
   String get fileFailed => 'কাজটি হয়নি। ফোনের জায়গা হয়তো পূর্ণ।';
 
   @override

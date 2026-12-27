@@ -266,7 +266,7 @@ On both platforms:
 - [ ] Move the magnet away slowly. While the accuracy is low but not hopeless, the direction is faint, has a "~" and says by how much it can be off. It never says that you face the Qibla.
 - [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
 - [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.
-- [ ] Share a verse as an image, and save one. It arrives whole in another app, and the saved file opens in the gallery.
+- [ ] Share a verse as an image with another text colour, side and size, and save one. It arrives whole in another app, and the saved file opens in the gallery.
 - [ ] Tap "sunnah.com" under a dhikr. The browser opens at that hadith.
 - [ ] On the page of the month, download Ramadan as a PDF and as a calendar file. The PDF opens with one page, and the calendar app shows the prayers at the right times.
 - [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.

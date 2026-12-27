@@ -3321,6 +3321,36 @@ abstract class AppLocalizations {
   /// **'With translation'**
   String get withTranslation;
 
+  /// No description provided for @imageTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get imageTab;
+
+  /// No description provided for @textTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get textTab;
+
+  /// No description provided for @alignLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Align left'**
+  String get alignLeft;
+
+  /// No description provided for @alignCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get alignCenter;
+
+  /// No description provided for @alignRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Align right'**
+  String get alignRight;
+
   /// No description provided for @fileFailed.
   ///
   /// In en, this message translates to:

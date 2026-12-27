@@ -140,6 +140,8 @@ class _AyahPageState extends ConsumerState<AyahPage> {
               ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
+                  // A short verse still has the whole page around it.
+                  minWidth: double.infinity,
                   minHeight: max(
                     0,
                     constraints.maxHeight - readerBarHeight(context) - 104,

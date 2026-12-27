@@ -1839,6 +1839,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get withTranslation => 'अनुवाद के साथ';
 
   @override
+  String get imageTab => 'चित्र';
+
+  @override
+  String get textTab => 'पाठ';
+
+  @override
+  String get alignLeft => 'बाएँ संरेखित करें';
+
+  @override
+  String get alignCenter => 'बीच में';
+
+  @override
+  String get alignRight => 'दाएँ संरेखित करें';
+
+  @override
   String get fileFailed => 'यह नहीं हो सका। शायद फ़ोन भर गया है।';
 
   @override

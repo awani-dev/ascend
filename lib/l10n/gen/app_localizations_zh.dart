@@ -1769,6 +1769,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get withTranslation => '附译文';
 
   @override
+  String get imageTab => '图片';
+
+  @override
+  String get textTab => '文字';
+
+  @override
+  String get alignLeft => '左对齐';
+
+  @override
+  String get alignCenter => '居中';
+
+  @override
+  String get alignRight => '右对齐';
+
+  @override
   String get fileFailed => '操作失败。手机存储空间可能已满。';
 
   @override

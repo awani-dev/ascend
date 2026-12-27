@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
+import 'package:ascend/features/quran/presentation/quran_actions.dart';
+import 'package:ascend/features/sharing/presentation/text_picture.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -154,6 +157,53 @@ void main() {
     app.files.isFull = true;
     await make('Portrait', 'Save');
     expect(find.textContaining('The phone may be full.'), findsOne);
+  });
+
+  testWidgets('the text of an image has a colour, a side and a size', (
+    tester,
+  ) async {
+    final router = await start(tester);
+    router.go('/read/3/1');
+    await tester.load();
+    // A short verse is in the middle of its page.
+    expect(tester.getCenter(find.byType(AyahActions)).dx, 206);
+
+    await tester.tapOn(find.byTooltip('Share or save as an image').first);
+    TextPicture picture() => tester.widget(find.byType(TextPicture));
+    Size words() => tester.getSize(
+      find.descendant(
+        of: find.byType(TextPicture),
+        matching: find.textContaining('الٓمٓ', findRichText: true),
+      ),
+    );
+    expect(picture().basmala, isNotNull);
+    expect(picture().arabic, 'الٓمٓ');
+    final before = words();
+
+    for (final look in ['Colored', 'Light', 'Dark']) {
+      await tester.tapOn(find.text('Image'));
+      await tester.tapOn(find.text(look));
+      await tester.tapOn(find.text('Text'));
+      for (final color in ['Green', 'Purple', 'Orange', 'Monochrome']) {
+        await tester.tapOn(find.bySemanticsLabel(color));
+        final (light, dark) = (
+          picture().paper.computeLuminance(),
+          picture().textColor.computeLuminance(),
+        );
+        // What large text needs.
+        expect(
+          (max(light, dark) + 0.05) / (min(light, dark) + 0.05),
+          greaterThan(3),
+          reason: '$color on $look',
+        );
+      }
+    }
+
+    await tester.tapOn(find.byTooltip('Align right'));
+    expect(picture().align, TextAlign.right);
+    await tester.tapOn(find.byTooltip('Decrease Text size'));
+    expect(find.text('90%'), findsOne);
+    expect(words().height, lessThan(before.height));
   });
 
   testWidgets('the times of a period can be saved to print or for a calendar', (

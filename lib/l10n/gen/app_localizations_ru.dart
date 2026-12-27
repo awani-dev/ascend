@@ -1869,6 +1869,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get withTranslation => 'С переводом';
 
   @override
+  String get imageTab => 'Картинка';
+
+  @override
+  String get textTab => 'Текст';
+
+  @override
+  String get alignLeft => 'По левому краю';
+
+  @override
+  String get alignCenter => 'По центру';
+
+  @override
+  String get alignRight => 'По правому краю';
+
+  @override
   String get fileFailed =>
       'Не получилось. Возможно, память телефона заполнена.';
 

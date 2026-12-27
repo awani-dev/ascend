@@ -1843,6 +1843,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withTranslation => 'With translation';
 
   @override
+  String get imageTab => 'Image';
+
+  @override
+  String get textTab => 'Text';
+
+  @override
+  String get alignLeft => 'Align left';
+
+  @override
+  String get alignCenter => 'Center';
+
+  @override
+  String get alignRight => 'Align right';
+
+  @override
   String get fileFailed => 'That did not work. The phone may be full.';
 
   @override

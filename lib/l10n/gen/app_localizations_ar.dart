@@ -1871,6 +1871,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get withTranslation => 'مع الترجمة';
 
   @override
+  String get imageTab => 'الصورة';
+
+  @override
+  String get textTab => 'النص';
+
+  @override
+  String get alignLeft => 'محاذاة إلى اليسار';
+
+  @override
+  String get alignCenter => 'توسيط';
+
+  @override
+  String get alignRight => 'محاذاة إلى اليمين';
+
+  @override
   String get fileFailed => 'تعذّر ذلك. قد تكون ذاكرة الهاتف ممتلئة.';
 
   @override

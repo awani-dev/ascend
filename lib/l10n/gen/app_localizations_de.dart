@@ -1851,6 +1851,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get withTranslation => 'Mit Übersetzung';
 
   @override
+  String get imageTab => 'Bild';
+
+  @override
+  String get textTab => 'Text';
+
+  @override
+  String get alignLeft => 'Linksbündig';
+
+  @override
+  String get alignCenter => 'Zentriert';
+
+  @override
+  String get alignRight => 'Rechtsbündig';
+
+  @override
   String get fileFailed =>
       'Das hat nicht geklappt. Vielleicht ist das Handy voll.';
 

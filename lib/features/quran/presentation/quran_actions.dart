@@ -43,13 +43,21 @@ String _quote(Ayah ayah, Surah surah) =>
 Future<void> shareAyah(Ayah ayah, Surah surah) =>
     shareText(_quote(ayah, surah));
 
-Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) =>
-    showImageSheet(context, (
-      arabic: ayah.text,
+Future<void> imageAyah(BuildContext context, Ayah ayah, Surah surah) {
+  // The basmala before a surah is not part of its first verse.
+  final (:basmala, :body) = ayah.layoutParts;
+  return showImageSheet(
+    context,
+    (
+      arabic: body,
       words: null,
       source: '${surah.name(context)} ${ayah.ref.ayah}',
       reference: null,
-    ), isQuran: true);
+    ),
+    isQuran: true,
+    basmala: basmala,
+  );
+}
 
 Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
   final messenger = ScaffoldMessenger.of(context);

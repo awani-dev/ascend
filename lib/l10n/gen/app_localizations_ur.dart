@@ -1840,6 +1840,21 @@ class AppLocalizationsUr extends AppLocalizations {
   String get withTranslation => 'ترجمے کے ساتھ';
 
   @override
+  String get imageTab => 'تصویر';
+
+  @override
+  String get textTab => 'متن';
+
+  @override
+  String get alignLeft => 'بائیں جانب';
+
+  @override
+  String get alignCenter => 'درمیان میں';
+
+  @override
+  String get alignRight => 'دائیں جانب';
+
+  @override
   String get fileFailed => 'یہ نہیں ہو سکا۔ شاید فون بھرا ہوا ہے۔';
 
   @override

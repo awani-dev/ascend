@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:ascend/core/messages.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/tokens.dart';
@@ -47,10 +48,8 @@ class _FileButtonsState extends ConsumerState<FileButtons> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: .stretch,
-    spacing: Space.md,
-    children: [
+  Widget build(BuildContext context) {
+    final buttons = [
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
         onPressed: _isBusy ? null : () => unawaited(_run(save: false)),
@@ -58,11 +57,21 @@ class _FileButtonsState extends ConsumerState<FileButtons> {
         label: Text(context.l10n.share),
       ),
       OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(minimumSize: ButtonSize.other),
+        style: OutlinedButton.styleFrom(minimumSize: ButtonSize.main),
         onPressed: _isBusy ? null : () => unawaited(_run(save: true)),
         icon: const Icon(Icons.save_alt_outlined),
         label: Text(context.l10n.save),
       ),
-    ],
-  );
+    ];
+    return context.hasLargeText
+        ? Column(
+            crossAxisAlignment: .stretch,
+            spacing: Space.md,
+            children: buttons,
+          )
+        : Row(
+            spacing: Space.md,
+            children: [for (final button in buttons) Expanded(child: button)],
+          );
+  }
 }

@@ -1840,6 +1840,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get withTranslation => 'Çeviriyle';
 
   @override
+  String get imageTab => 'Resim';
+
+  @override
+  String get textTab => 'Metin';
+
+  @override
+  String get alignLeft => 'Sola hizala';
+
+  @override
+  String get alignCenter => 'Ortala';
+
+  @override
+  String get alignRight => 'Sağa hizala';
+
+  @override
   String get fileFailed => 'Olmadı. Telefon dolu olabilir.';
 
   @override

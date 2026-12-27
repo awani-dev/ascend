@@ -1839,6 +1839,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get withTranslation => 'Dengan terjemahan';
 
   @override
+  String get imageTab => 'Gambar';
+
+  @override
+  String get textTab => 'Teks';
+
+  @override
+  String get alignLeft => 'Rata kiri';
+
+  @override
+  String get alignCenter => 'Rata tengah';
+
+  @override
+  String get alignRight => 'Rata kanan';
+
+  @override
   String get fileFailed => 'Gagal. Mungkin penyimpanan ponsel penuh.';
 
   @override
