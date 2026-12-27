@@ -7,7 +7,8 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// What to do with the dhikr in view: count it, take one back, turn the page.
+/// What to do with the dhikr in view: count it, take one back, turn the page,
+/// or start the set again.
 /// It stays in place while the pages turn, so a finger, a key or a screen
 /// reader can go on from one dhikr to the next.
 class AthkarReaderDock extends StatelessWidget {
@@ -18,6 +19,7 @@ class AthkarReaderDock extends StatelessWidget {
     required this.isUntouched,
     required this.onCount,
     required this.onUndo,
+    required this.onStartAgain,
     required this.onPrevious,
     required this.onNext,
     required this.onDone,
@@ -32,6 +34,7 @@ class AthkarReaderDock extends StatelessWidget {
   final bool isUntouched;
   final VoidCallback onCount;
   final VoidCallback? onUndo;
+  final VoidCallback onStartAgain;
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
 
@@ -60,8 +63,11 @@ class AthkarReaderDock extends StatelessWidget {
                   onPressed: onUndo,
                 ),
                 _CountRing(count: count, total: dhikr.repeat, onTap: onCount),
-                // Keeps the number in the middle.
-                const SizedBox(width: 48),
+                _DockButton(
+                  icon: Icons.restart_alt_outlined,
+                  tooltip: l10n.startAgain,
+                  onPressed: isUntouched ? null : onStartAgain,
+                ),
               ],
             ),
             const SizedBox(height: 4),

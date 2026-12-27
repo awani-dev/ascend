@@ -442,15 +442,21 @@ void main() {
       router.go('/read-athkar/morning');
       await tester.load();
       expect(shown(), startsWith('2 / '));
-      await tester.tap(find.byTooltip('Show menu'));
-      await tester.load();
-      await tester.tap(find.text('Start again'));
+      await tester.tap(find.byTooltip('Start again'));
       await tester.load();
       // Counted ones are asked about first.
       expect(shown(), startsWith('2 / '));
       await tester.tap(find.widgetWithText(FilledButton, 'Start again'));
       await tester.load();
       expect(shown(), startsWith('1 / '));
+      // There is nothing left to clear.
+      await tester.tap(find.byTooltip('Start again'));
+      await tester.load();
+      expect(find.byType(FilledButton), findsNothing);
+      // What the text looks like is one tap away.
+      await tester.tap(find.byTooltip('Text and page'));
+      await tester.load();
+      expect(find.text('Arabic font'), findsOne);
       await tester.leave(6);
     });
 

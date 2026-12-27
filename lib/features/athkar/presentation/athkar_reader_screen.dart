@@ -131,7 +131,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
     final pages = _pages;
     final done = items.where((d) => (progress[d.id] ?? 0) >= d.repeat).length;
     return Scaffold(
-      appBar: _bar(context, session, done: done, total: items.length),
+      appBar: _bar(context, done: done, total: items.length),
       body: ReadableWidth(
         child: pages == null
             ? Unread(
@@ -148,8 +148,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   /// The name of the set, what else can be done with it, and how much of it is
   /// said.
   PreferredSizeWidget _bar(
-    BuildContext context,
-    String session, {
+    BuildContext context, {
     required int done,
     required int total,
   }) {
@@ -168,6 +167,11 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
       title: category?.title(context) ?? '',
       actions: [
         IconButton(
+          tooltip: l10n.textAndPage,
+          onPressed: () => unawaited(_showText()),
+          icon: const Icon(Icons.format_size_outlined),
+        ),
+        IconButton(
           tooltip: isSaved ? l10n.unsaveAthkar : l10n.saveAthkar,
           isSelected: isSaved,
           onPressed: () => unawaited(
@@ -175,19 +179,6 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
           ),
           icon: const Icon(Icons.bookmark_add_outlined),
           selectedIcon: const Icon(Icons.bookmark_added_outlined),
-        ),
-        PopupMenuButton<VoidCallback>(
-          onSelected: (action) => action(),
-          itemBuilder: (_) => [
-            PopupMenuItem(
-              value: () => unawaited(_showTextSize(context)),
-              child: _MenuRow(Icons.format_size_outlined, l10n.textSize),
-            ),
-            PopupMenuItem(
-              value: () => unawaited(_startAgain(session)),
-              child: _MenuRow(Icons.restart_alt_outlined, l10n.startAgain),
-            ),
-          ],
         ),
       ],
       bottom: PreferredSize(
@@ -249,6 +240,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
                     .digits('${_index + 1} / ${items.length}'),
                 isUntouched: progress.values.every((c) => c == 0),
                 onCount: count,
+                onStartAgain: () => unawaited(_startAgain(session)),
                 onUndo: _undoable(session, items) == null
                     ? null
                     : () => _undo(session, items),
@@ -266,42 +258,23 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
   }
 
   Future<void> _startAgain(String session) async {
-    final counts = ref.read(athkarProgressProvider(session)).value ?? const {};
-    if (counts.values.any((count) => count > 0)) {
-      final confirmed = await confirm(
-        context,
-        action: context.l10n.startAgain,
-        text: context.l10n.startAgainHint,
-      );
-      if (!confirmed || !mounted) return;
-    }
+    final confirmed = await confirm(
+      context,
+      action: context.l10n.startAgain,
+      text: context.l10n.startAgainHint,
+    );
+    if (!confirmed || !mounted) return;
     ref.read(hapticsProvider).play(HapticCue.change);
     _openedByCount = null;
     await ref.read(athkarProgressProvider(session).notifier).reset();
     if (_pages case final pages? when pages.hasClients) pages.jumpToPage(0);
   }
 
-  Future<void> _showTextSize(BuildContext context) => showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    builder: (_) => const SheetBody(
+  Future<void> _showText() => showSheet(
+    context,
+    (_) => const SheetBody(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
       child: AthkarTextSettings(),
     ),
-  );
-}
-
-class _MenuRow extends StatelessWidget {
-  const new(this.icon, this.text);
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    spacing: 12,
-    children: [
-      Icon(icon),
-      Flexible(child: Text(text)),
-    ],
   );
 }
