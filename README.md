@@ -300,6 +300,6 @@ On both platforms:
 
 ## Size and speed
 
-The release APK for current phones (arm64) is about 31 MB, and 29 to 32 MB for the other processor types. About 6 MB of that is the Quran, city and athkar data before compression. A debug APK is much larger, about 190 MB.
+The release APK for current phones (arm64) is about 34 MB, and 33 to 36 MB for the other processor types. About 13 MB of that is the Quran, city and athkar data before compression. A debug APK is much larger, about 190 MB.
 
 The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The Quran, cities and athkar are read from SQLite as needed, not loaded at startup. What was measured on a phone is in item 115 in [PLAN.md](PLAN.md).
