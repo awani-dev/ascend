@@ -40,7 +40,7 @@ void main() {
         quran: SqliteQuranRepository(assets, openInMemoryUserDatabase()),
         athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
       );
-      await tester.start(app, size: const Size(360, 700), textScale: scale);
+      await tester.start(app, size: const Size(320, 640), textScale: scale);
       final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
       for (final (path, shows) in [
         ('/quran', find.byType(StarBadge)),

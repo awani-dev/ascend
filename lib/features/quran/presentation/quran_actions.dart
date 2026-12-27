@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -57,7 +58,7 @@ Future<void> copyAyah(BuildContext context, Ayah ayah, Surah surah) async {
   messenger.showSnackBar(SnackBar(content: Text(done)));
 }
 
-/// Bookmark, memorize, copy and share, beside each other.
+/// What can be done with a verse, beside each other.
 class AyahActions extends ConsumerWidget {
   const new({required this.ayah, required this.surah, super.key});
 
@@ -70,8 +71,11 @@ class AyahActions extends ConsumerWidget {
     final isMarked =
         ref.watch(bookmarksProvider).value?.any((b) => b.ref == ayah.ref) ??
         false;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: .center,
+      // All five fit beside each other on the narrowest phones.
+      spacing: Space.sm,
+      runSpacing: Space.sm,
       children: [
         IconButton.filledTonal(
           tooltip: isMarked ? l10n.removeBookmark : l10n.addBookmark,
@@ -83,27 +87,23 @@ class AyahActions extends ConsumerWidget {
                 : Icons.bookmark_add_outlined,
           ),
         ),
-        const SizedBox(width: 12),
         if (ref.watch(settingsProvider.select((s) => s.zad.isShown))) ...[
           IconButton.filledTonal(
             tooltip: l10n.memorizeFromHere,
             onPressed: () => unawaited(showAddVerses(context, from: ayah.ref)),
             icon: const Icon(Icons.school_outlined),
           ),
-          const SizedBox(width: 12),
         ],
         IconButton.filledTonal(
           tooltip: l10n.copyVerse,
           onPressed: () => unawaited(copyAyah(context, ayah, surah)),
           icon: const Icon(Icons.copy_outlined),
         ),
-        const SizedBox(width: 12),
         IconButton.filledTonal(
           tooltip: l10n.share,
           onPressed: () => unawaited(shareAyah(ayah, surah)),
           icon: const Icon(Icons.share_outlined),
         ),
-        const SizedBox(width: 12),
         IconButton.filledTonal(
           tooltip: l10n.asImage,
           onPressed: () => unawaited(imageAyah(context, ayah, surah)),
