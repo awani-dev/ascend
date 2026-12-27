@@ -32,15 +32,11 @@ import 'package:ascend/features/zad/presentation/zad_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-GoRouter createRouter({
-  required bool Function() onboarded,
-  String initialLocation = '/',
-}) {
+GoRouter createRouter({required bool Function() onboarded}) {
   // The navigator that covers the navigation bar.
   final root = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: root,
-    initialLocation: initialLocation,
     // A link that leads nowhere opens the prayers.
     onException: (_, _, router) => router.go('/'),
     redirect: (context, state) =>

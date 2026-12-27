@@ -86,20 +86,17 @@ class FadeSwitcher extends StatelessWidget {
   const new({
     required this.child,
     this.alignment = AlignmentDirectional.topStart,
-    this.duration = Motion.medium,
     super.key,
   });
 
   final Widget child;
   final AlignmentGeometry alignment;
-  final Duration duration;
 
   @override
   Widget build(BuildContext context) => EaseSize(
     alignment: alignment,
-    duration: duration,
     child: AnimatedSwitcher(
-      duration: Motion.of(context, duration),
+      duration: Motion.of(context, Motion.medium),
       switchInCurve: Motion.curve,
       switchOutCurve: Curves.easeInCubic,
       layoutBuilder: (current, previous) => Stack(

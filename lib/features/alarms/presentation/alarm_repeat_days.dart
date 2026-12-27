@@ -435,16 +435,13 @@ Future<CivilDate?> _pickDate(
   required CivilDate initial,
   required CivilDate today,
 }) async {
-  DateTime local(CivilDate date) => DateTime(date.year, date.month, date.day);
   final picked = await showDatePicker(
     context: context,
-    initialDate: local(initial),
+    initialDate: initial.asLocalMidnight,
     // An alarm that is already running may have started in the past.
-    firstDate: local(initial.compareTo(today) < 0 ? initial : today),
+    firstDate: (initial.compareTo(today) < 0 ? initial : today).asLocalMidnight,
     // As far as the next ring is looked for.
-    lastDate: local(today.addDays(365)),
+    lastDate: today.addDays(365).asLocalMidnight,
   );
-  return picked == null
-      ? null
-      : CivilDate(picked.year, picked.month, picked.day);
+  return picked == null ? null : CivilDate.of(picked);
 }

@@ -60,13 +60,12 @@ final class SqliteZadRepository implements ZadRepository {
       });
 
   @override
-  Future<List<HifzAnswer>> answers({CivilDate? day, int limit = 200}) async => [
+  Future<List<HifzAnswer>> answers({CivilDate? day}) async => [
     for (final row
         in day == null
             ? _db.select(
                 'SELECT id, day, surah, ayah, recall, seconds '
-                'FROM hifz_answer ORDER BY id DESC LIMIT ?',
-                [limit],
+                'FROM hifz_answer ORDER BY id DESC LIMIT 200',
               )
             : _db.select(
                 'SELECT id, day, surah, ayah, recall, seconds '

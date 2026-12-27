@@ -115,7 +115,7 @@ void main() {
       final answer = (await zad.answers(day: _day)).single;
       expect((answer.recall, answer.seconds), (Recall.learned, 40));
       expect(await zad.answers(day: _day.addDays(1)), isEmpty);
-      expect(await zad.answers(limit: 5), hasLength(1));
+      expect(await zad.answers(), hasLength(1));
 
       // Taking it back brings everything with it.
       await zad.remove([_first]);

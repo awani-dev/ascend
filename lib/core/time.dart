@@ -20,6 +20,9 @@ final class CivilDate implements Comparable<CivilDate> {
 
   const new _(this._utc);
 
+  /// The date that [time] shows in its own zone.
+  factory of(DateTime time) => CivilDate(time.year, time.month, time.day);
+
   /// Parses `yyyy-MM-dd`.
   factory parse(String iso) {
     final [y, m, d] = iso.split('-').map(int.parse).toList();
@@ -37,6 +40,9 @@ final class CivilDate implements Comparable<CivilDate> {
 
   /// Midnight UTC on this date; use only for date arithmetic or formatting.
   DateTime get asUtcMidnight => _utc;
+
+  /// Midnight in the zone of the phone, as the date pickers want it.
+  DateTime get asLocalMidnight => DateTime(year, month, day);
 
   CivilDate addDays(int days) =>
       CivilDate(_utc.year, _utc.month, _utc.day + days);
@@ -94,6 +100,6 @@ abstract interface class ZoneService {
 extension ZoneServiceDates on ZoneService {
   CivilDate dateAt(DateTime instant, String zoneId) {
     final wall = wallClock(instant, zoneId);
-    return CivilDate(wall.year, wall.month, wall.day);
+    return CivilDate.of(wall);
   }
 }

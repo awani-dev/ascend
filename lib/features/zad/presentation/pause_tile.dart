@@ -43,17 +43,16 @@ class _PauseSheet extends ConsumerWidget {
 
   Future<void> _untilDate(BuildContext context, WidgetRef ref) async {
     final today = ref.read(zadDayProvider);
-    DateTime local(CivilDate date) => DateTime(date.year, date.month, date.day);
     final sheet = ModalRoute.of(context);
     final days = ref.read(zadDaysProvider.notifier);
     final picked = await showDatePicker(
       context: context,
-      initialDate: local(today),
-      firstDate: local(today),
-      lastDate: local(today.addDays(365)),
+      initialDate: today.asLocalMidnight,
+      firstDate: today.asLocalMidnight,
+      lastDate: today.addDays(365).asLocalMidnight,
     );
     if (picked == null) return;
-    await days.pause(last: CivilDate(picked.year, picked.month, picked.day));
+    await days.pause(last: CivilDate.of(picked));
     sheet?.closeIfOpen();
   }
 

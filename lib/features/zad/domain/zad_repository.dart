@@ -18,8 +18,8 @@ abstract interface class ZadRepository {
   /// Stores [answer] together with what it made of its verse.
   Future<void> saveAnswer(HifzAyah after, HifzAnswer answer);
 
-  /// The answers of [day], or the last [limit], newest first.
-  Future<List<HifzAnswer>> answers({CivilDate? day, int limit = 200});
+  /// The answers of [day], or the last 200, newest first.
+  Future<List<HifzAnswer>> answers({CivilDate? day});
 
   Future<ZadDays> days();
   Future<void> finish(ZadStep step, CivilDate day);

@@ -81,22 +81,24 @@ class _CalendarSheetState extends ConsumerState<_CalendarSheet> {
 
   Future<void> _choose(_Period period) async {
     if (period == .own) {
-      DateTime local(CivilDate date) =>
-          DateTime(date.year, date.month, date.day);
-      CivilDate civil(DateTime date) =>
-          CivilDate(date.year, date.month, date.day);
       final year = ref.read(todayProvider).year;
       final picked = await showDateRangePicker(
         context: context,
         firstDate: DateTime(year - 1),
         lastDate: DateTime(year + 2, 12, 31),
         initialDateRange: _period == .own
-            ? DateTimeRange(start: local(_own.first), end: local(_own.last))
+            ? DateTimeRange(
+                start: _own.first.asLocalMidnight,
+                end: _own.last.asLocalMidnight,
+              )
             : null,
       );
       if (picked == null || !mounted) return;
-      final first = civil(picked.start);
-      _own = MonthSpan(first, civil(picked.end).differenceInDays(first) + 1);
+      final first = CivilDate.of(picked.start);
+      _own = MonthSpan(
+        first,
+        CivilDate.of(picked.end).differenceInDays(first) + 1,
+      );
     }
     setState(() => _period = period);
   }
