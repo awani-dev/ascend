@@ -125,6 +125,44 @@ void main() {
     await tester.leave(6);
   });
 
+  testWidgets('what stands under the Arabic has a size of its own', (
+    tester,
+  ) async {
+    final bigger = find.byTooltip('Increase Size below the Arabic');
+    double sizeOf(Finder text) =>
+        tester.widget<RichText>(text).text.style!.fontSize!;
+    double size() => sizeOf(words('None has the right to be'));
+    double verseSize() => sizeOf(verse);
+    await tester.open(build(), '/read/1/2');
+    final before = verseSize();
+    await tester.go('/tasbeeh/tahlil');
+    final small = size();
+    await tester.tap(find.byTooltip('Counter settings'));
+    await tester.load();
+    await tester.tapOn(bigger);
+    await tester.tapOn(bigger);
+    // With nothing under the Arabic there is no size to choose.
+    for (final name in ['Translation', 'Transliteration', 'Reward']) {
+      await tester.tapOn(find.widgetWithText(FilterChip, name));
+    }
+    expect(bigger, findsNothing);
+    await tester.tapOn(find.widgetWithText(FilterChip, 'Translation'));
+    expect(bigger, findsOne);
+    // The Quran has its own.
+    await tester.go('/read/1/2');
+    expect(verseSize(), before);
+    await tester.go('/tasbeeh/tahlil');
+    expect(size(), moreOrLessEquals(small * 1.2));
+    await tester.go('/read/1/2');
+    await tester.tap(find.byTooltip('Text and page').hitTestable());
+    await tester.load();
+    await tester.tapOn(bigger);
+    await tester.binding.handlePopRoute();
+    await tester.load();
+    expect(verseSize(), moreOrLessEquals(before * 1.1));
+    await tester.leave(6);
+  });
+
   testWidgets('a verse opens its footnotes and the commentaries', (
     tester,
   ) async {

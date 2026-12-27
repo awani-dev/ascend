@@ -31,8 +31,11 @@ extension MeaningNames on QuranMeaning {
 
 extension MeaningSize on WidgetRef {
   /// Grows with the verse above it, but less.
-  double get meaningSize =>
-      10 + watch(settingsProvider.select((s) => s.quran.fontSize)) / 4;
+  double get meaningSize => watch(
+    settingsProvider.select(
+      (s) => (10 + s.quran.fontSize / 4) * s.quran.belowSize / 100,
+    ),
+  );
 }
 
 /// The English of a verse, word for word as published.

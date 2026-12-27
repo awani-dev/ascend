@@ -68,7 +68,10 @@ class AthkarTextSettings extends ConsumerWidget {
                     text,
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.ltr,
-                    style: theme.textTheme.bodyLarge?.copyWith(color: color),
+                    style: theme.textTheme.bodyLarge?.apply(
+                      color: color,
+                      fontSizeFactor: appearance.belowSize / 100,
+                    ),
                   ),
               ],
             ),
@@ -83,6 +86,11 @@ class AthkarTextSettings extends ConsumerWidget {
           defaultValue: AppearanceSettings.defaultAthkarFont,
           onChanged: (v) => set(appearance.copyWith(athkarFontSize: v)),
         ),
+        if (Words.values.any(shows))
+          BelowSizeTile(
+            value: appearance.belowSize,
+            onChanged: (v) => set(appearance.copyWith(belowSize: v)),
+          ),
         FontTile<ArabicFont>(
           label: l10n.arabicFont,
           value: appearance.arabicFont,

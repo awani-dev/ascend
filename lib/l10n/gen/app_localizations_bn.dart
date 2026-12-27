@@ -1847,6 +1847,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get belowArabic => 'আরবির নিচে';
 
   @override
+  String get sizeBelowArabic => 'আরবির নিচের লেখার আকার';
+
+  @override
   String get rewardHint => 'হাদিসে যে ফজিলতের কথা আছে, বা সে বিষয়ে একটি টীকা।';
 
   @override

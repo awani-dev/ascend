@@ -1866,6 +1866,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get belowArabic => 'Unter dem Arabischen';
 
   @override
+  String get sizeBelowArabic => 'Größe unter dem Arabischen';
+
+  @override
   String get rewardHint =>
       'Was der Hadith verspricht, oder eine Anmerkung dazu.';
 

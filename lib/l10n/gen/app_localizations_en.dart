@@ -1857,6 +1857,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get belowArabic => 'Below the Arabic';
 
   @override
+  String get sizeBelowArabic => 'Size below the Arabic';
+
+  @override
   String get rewardHint => 'What the hadith promises, or a note on it.';
 
   @override

@@ -29,6 +29,7 @@ final class AppearanceSettings {
     this.seedColor = defaultSeed,
     this.athkarFontSize = defaultAthkarFont,
     this.words = const {},
+    this.belowSize = defaultBelowSize,
     this.arabicFont = ArabicFont.amiri,
     this.interfaceFont = InterfaceFont.system,
     this.animationSpeed = 100,
@@ -45,6 +46,7 @@ final class AppearanceSettings {
       maxAthkarFont,
     ),
     words: _wordsFrom(json),
+    belowSize: belowSizeFrom(json),
     arabicFont: ArabicFont.values.byName(json['arabicFont']! as String),
     interfaceFont: InterfaceFont.values.byName(
       json['interfaceFont']! as String,
@@ -58,6 +60,13 @@ final class AppearanceSettings {
       maxThickness,
     ),
   );
+
+  /// Missing in settings saved before it could be chosen.
+  static int belowSizeFrom(Map<String, Object?> json) =>
+      (json['belowSize'] as int? ?? defaultBelowSize).clamp(
+        minBelowSize,
+        maxBelowSize,
+      );
 
   static Map<(Words, TextPlace), bool> _wordsFrom(Map<String, Object?> json) {
     final saved = json['words'] as Map<String, Object?>? ?? const {};
@@ -82,6 +91,9 @@ final class AppearanceSettings {
   static const double minAthkarFont = 18;
   static const double maxAthkarFont = 44;
   static const double defaultAthkarFont = 26;
+  static const minBelowSize = 80;
+  static const maxBelowSize = 200;
+  static const defaultBelowSize = 100;
   static const minAnimationSpeed = 50;
   static const maxAnimationSpeed = 200;
   static const minThickness = 50;
@@ -99,6 +111,10 @@ final class AppearanceSettings {
   /// What the user chose to see under the Arabic or not. What is missing here
   /// depends on the language.
   final Map<(Words, TextPlace), bool> words;
+
+  /// Percent of the normal size of [words] under athkar and counters. The
+  /// Quran has its own.
+  final int belowSize;
   final ArabicFont arabicFont;
   final InterfaceFont interfaceFont;
 
@@ -115,6 +131,7 @@ final class AppearanceSettings {
     int? seedColor,
     double? athkarFontSize,
     Map<(Words, TextPlace), bool>? words,
+    int? belowSize,
     ArabicFont? arabicFont,
     InterfaceFont? interfaceFont,
     int? animationSpeed,
@@ -126,6 +143,7 @@ final class AppearanceSettings {
     seedColor: seedColor ?? this.seedColor,
     athkarFontSize: athkarFontSize ?? this.athkarFontSize,
     words: words ?? this.words,
+    belowSize: belowSize ?? this.belowSize,
     arabicFont: arabicFont ?? this.arabicFont,
     interfaceFont: interfaceFont ?? this.interfaceFont,
     animationSpeed: animationSpeed ?? this.animationSpeed,
@@ -151,6 +169,7 @@ final class AppearanceSettings {
       for (final MapEntry(key: (words, place), value: isShown) in words.entries)
         '${words.name}.${place.name}': isShown,
     },
+    'belowSize': belowSize,
     'arabicFont': arabicFont.name,
     'interfaceFont': interfaceFont.name,
     'animationSpeed': animationSpeed,

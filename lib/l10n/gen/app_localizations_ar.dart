@@ -1885,6 +1885,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get belowArabic => 'تحت النص العربي';
 
   @override
+  String get sizeBelowArabic => 'حجم ما تحت النص العربي';
+
+  @override
   String get rewardHint => 'ما ورد في الحديث من فضل، أو فائدة عنه.';
 
   @override

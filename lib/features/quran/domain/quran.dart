@@ -1,3 +1,4 @@
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
 
 final class Surah {
@@ -138,6 +139,7 @@ enum QuranPage { app, sepia, night }
 final class QuranSettings {
   const new({
     this.fontSize = defaultFontSize,
+    this.belowSize = AppearanceSettings.defaultBelowSize,
     this.font = QuranFont.amiriQuran,
     this.keepAwake = true,
     this.resume = true,
@@ -152,6 +154,7 @@ final class QuranSettings {
       minFontSize,
       maxFontSize,
     ),
+    belowSize: AppearanceSettings.belowSizeFrom(json),
     font: QuranFont.values.byName(json['font']! as String),
     keepAwake: json['keepAwake']! as bool,
     resume: json['resume']! as bool,
@@ -173,6 +176,9 @@ final class QuranSettings {
   static const maxDailyGoal = 200;
 
   final double fontSize;
+
+  /// Percent of the normal size of the translation and the commentaries.
+  final int belowSize;
   final QuranFont font;
   final bool keepAwake;
   final bool resume;
@@ -187,6 +193,7 @@ final class QuranSettings {
 
   QuranSettings copyWith({
     double? fontSize,
+    int? belowSize,
     QuranFont? font,
     bool? keepAwake,
     bool? resume,
@@ -196,6 +203,7 @@ final class QuranSettings {
     QuranMeaning? meaning,
   }) => QuranSettings(
     fontSize: fontSize ?? this.fontSize,
+    belowSize: belowSize ?? this.belowSize,
     font: font ?? this.font,
     keepAwake: keepAwake ?? this.keepAwake,
     resume: resume ?? this.resume,
@@ -207,6 +215,7 @@ final class QuranSettings {
 
   Map<String, Object?> toJson() => {
     'fontSize': fontSize,
+    'belowSize': belowSize,
     'font': font.name,
     'keepAwake': keepAwake,
     'resume': resume,

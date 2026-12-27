@@ -545,6 +545,7 @@
   "reward": "Mérite",
   "transliterationHint": "Le son de l’arabe en lettres latines, pour le compteur et les athkar du matin, du soir et d’après la prière.",
   "belowArabic": "Sous le texte arabe",
+  "sizeBelowArabic": "Taille sous le texte arabe",
   "rewardHint": "Ce que promet le hadith, ou une note à son sujet.",
   "meaningAndTafsir": "Sens et tafsir",
   "textColor": "Couleur du texte",

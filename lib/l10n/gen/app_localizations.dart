@@ -3345,6 +3345,12 @@ abstract class AppLocalizations {
   /// **'Below the Arabic'**
   String get belowArabic;
 
+  /// No description provided for @sizeBelowArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Size below the Arabic'**
+  String get sizeBelowArabic;
+
   /// No description provided for @rewardHint.
   ///
   /// In en, this message translates to:

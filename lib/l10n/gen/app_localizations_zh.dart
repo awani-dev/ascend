@@ -1781,6 +1781,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get belowArabic => '阿拉伯文下方';
 
   @override
+  String get sizeBelowArabic => '阿拉伯文下方文字大小';
+
+  @override
   String get rewardHint => '圣训所许诺的回赐，或相关说明。';
 
   @override

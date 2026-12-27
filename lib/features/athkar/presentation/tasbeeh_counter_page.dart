@@ -227,6 +227,8 @@ class _Words extends ConsumerWidget {
     final fontSize = ref.watch(
       settingsProvider.select((s) => s.appearance.athkarFontSize),
     );
+    final belowSize =
+        ref.watch(settingsProvider.select((s) => s.appearance.belowSize)) / 100;
     // In Arabic the meaning is an explanation, not a translation.
     final translation = step.meaning.of(language == 'ar' ? 'en' : language);
     final virtue = format.digits(item.virtue.of(language));
@@ -259,8 +261,9 @@ class _Words extends ConsumerWidget {
                 Text(
                   step.latin,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
+                  style: theme.textTheme.titleMedium?.apply(
                     color: colors.primary,
+                    fontSizeFactor: belowSize,
                   ),
                 ),
               ],
@@ -269,7 +272,9 @@ class _Words extends ConsumerWidget {
                 Text(
                   translation,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge,
+                  style: theme.textTheme.bodyLarge?.apply(
+                    fontSizeFactor: belowSize,
+                  ),
                 ),
               ],
             ],
@@ -280,7 +285,10 @@ class _Words extends ConsumerWidget {
           Text(
             virtue,
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+            style: theme.textTheme.bodyMedium?.apply(
+              color: muted,
+              fontSizeFactor: belowSize,
+            ),
           ),
           const SizedBox(height: 8),
         ],

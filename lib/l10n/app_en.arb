@@ -584,6 +584,7 @@
   "reward": "Reward",
   "transliterationHint": "The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.",
   "belowArabic": "Below the Arabic",
+  "sizeBelowArabic": "Size below the Arabic",
   "rewardHint": "What the hadith promises, or a note on it.",
   "meaningAndTafsir": "Meaning and tafsir",
   "textColor": "Text color",

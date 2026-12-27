@@ -1865,6 +1865,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get belowArabic => 'Bajo el texto árabe';
 
   @override
+  String get sizeBelowArabic => 'Tamaño bajo el texto árabe';
+
+  @override
   String get rewardHint => 'Lo que promete el hadiz, o una nota sobre él.';
 
   @override

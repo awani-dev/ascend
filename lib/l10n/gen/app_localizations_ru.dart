@@ -1884,6 +1884,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get belowArabic => 'Под арабским текстом';
 
   @override
+  String get sizeBelowArabic => 'Размер под арабским текстом';
+
+  @override
   String get rewardHint => 'Что обещано в хадисе, или примечание к нему.';
 
   @override

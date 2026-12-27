@@ -1,4 +1,5 @@
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
@@ -108,6 +109,25 @@ class WordsEverywhere extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// The size of what stands under the Arabic, in percent of the normal one.
+class BelowSizeTile extends ConsumerWidget {
+  const new({required this.value, required this.onChanged, super.key});
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SliderTile(
+    label: context.l10n.sizeBelowArabic,
+    value: value.toDouble(),
+    format: (v) => ref.formatter(context).percent(v / 100),
+    min: AppearanceSettings.minBelowSize.toDouble(),
+    max: AppearanceSettings.maxBelowSize.toDouble(),
+    step: 10,
+    defaultValue: AppearanceSettings.defaultBelowSize.toDouble(),
+    onChanged: (v) => onChanged(v.round()),
+  );
 }
 
 extension on WidgetRef {

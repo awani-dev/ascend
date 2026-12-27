@@ -1854,6 +1854,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get belowArabic => 'عربی متن کے نیچے';
 
   @override
+  String get sizeBelowArabic => 'عربی متن کے نیچے کا سائز';
+
+  @override
   String get rewardHint =>
       'حدیث میں بیان کی گئی فضیلت، یا اس کے بارے میں ایک نوٹ۔';
 

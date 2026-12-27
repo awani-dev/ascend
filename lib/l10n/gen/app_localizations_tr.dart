@@ -1855,6 +1855,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get belowArabic => 'Arapça metnin altında';
 
   @override
+  String get sizeBelowArabic => 'Arapça metnin altındaki yazının boyutu';
+
+  @override
   String get rewardHint => 'Hadiste vadedilen, ya da hadisle ilgili bir not.';
 
   @override

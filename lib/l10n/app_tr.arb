@@ -538,6 +538,7 @@
   "reward": "Fazilet",
   "transliterationHint": "Arapçanın Latin harfleriyle okunuşu; sayaç ile sabah, akşam ve namaz sonrası zikirler için.",
   "belowArabic": "Arapça metnin altında",
+  "sizeBelowArabic": "Arapça metnin altındaki yazının boyutu",
   "rewardHint": "Hadiste vadedilen, ya da hadisle ilgili bir not.",
   "meaningAndTafsir": "Meal ve tefsir",
   "textColor": "Metin rengi",

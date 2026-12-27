@@ -66,6 +66,7 @@ final _custom = AppSettings(
       (Words.transliteration, TextPlace.counter): true,
       (Words.reward, TextPlace.athkar): false,
     },
+    belowSize: 130,
     arabicFont: ArabicFont.lateef,
     interfaceFont: InterfaceFont.lora,
     animationSpeed: 150,
@@ -137,6 +138,7 @@ final _custom = AppSettings(
   ),
   quran: const QuranSettings(
     fontSize: 40,
+    belowSize: 90,
     font: QuranFont.scheherazade,
     keepAwake: false,
     resume: false,
@@ -283,9 +285,14 @@ void main() {
     });
   });
 
-  test('settings from before a commentary was picked still load', () {
-    final quran = const QuranSettings().toJson()..remove('meaning');
+  test('settings from before a commentary or a size was picked still load', () {
+    final quran = const QuranSettings().toJson()
+      ..remove('meaning')
+      ..remove('belowSize');
     expect(QuranSettings.fromJson(quran).meaning, isNull);
+    expect(QuranSettings.fromJson(quran).belowSize, 100);
+    final appearance = const AppearanceSettings().toJson()..remove('belowSize');
+    expect(AppearanceSettings.fromJson(appearance).belowSize, 100);
   });
 
   group('local storage', () {

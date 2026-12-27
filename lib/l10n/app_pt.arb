@@ -538,6 +538,7 @@
   "reward": "Recompensa",
   "transliterationHint": "O som do árabe em letras latinas, para o contador e os adhkar da manhã, da tarde e após a oração.",
   "belowArabic": "Abaixo do texto árabe",
+  "sizeBelowArabic": "Tamanho abaixo do texto árabe",
   "rewardHint": "O que o hadith promete, ou uma nota sobre ele.",
   "meaningAndTafsir": "Significado e tafsir",
   "textColor": "Cor do texto",

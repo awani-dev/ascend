@@ -114,6 +114,11 @@ class QuranTextSettings extends ConsumerWidget {
           defaultValue: QuranSettings.defaultFontSize,
           onChanged: (v) => set(quran.copyWith(fontSize: v)),
         ),
+        if (hasTranslation)
+          BelowSizeTile(
+            value: quran.belowSize,
+            onChanged: (v) => set(quran.copyWith(belowSize: v)),
+          ),
         FontTile<QuranFont>(
           label: l10n.font,
           value: quran.font,

@@ -1873,6 +1873,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get belowArabic => 'Sous le texte arabe';
 
   @override
+  String get sizeBelowArabic => 'Taille sous le texte arabe';
+
+  @override
   String get rewardHint => 'Ce que promet le hadith, ou une note à son sujet.';
 
   @override

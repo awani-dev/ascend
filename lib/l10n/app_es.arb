@@ -538,6 +538,7 @@
   "reward": "Recompensa",
   "transliterationHint": "El sonido del árabe en letras latinas, para el contador y los adhkar de la mañana, de la tarde y tras la oración.",
   "belowArabic": "Bajo el texto árabe",
+  "sizeBelowArabic": "Tamaño bajo el texto árabe",
   "rewardHint": "Lo que promete el hadiz, o una nota sobre él.",
   "meaningAndTafsir": "Significado y tafsir",
   "textColor": "Color del texto",

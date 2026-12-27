@@ -25,6 +25,8 @@ class DhikrText extends ConsumerWidget {
     final size = ref.watch(
       settingsProvider.select((s) => s.appearance.athkarFontSize),
     );
+    final belowSize =
+        ref.watch(settingsProvider.select((s) => s.appearance.belowSize)) / 100;
     // The books are quoted with the numerals of their own edition.
     final digits = ref.formatter(context).digits;
     final words = digits(dhikr.arabic);
@@ -71,7 +73,10 @@ class DhikrText extends ConsumerWidget {
               child: Text(
                 text,
                 textDirection: TextDirection.ltr,
-                style: theme.textTheme.bodyLarge?.copyWith(color: color),
+                style: theme.textTheme.bodyLarge?.apply(
+                  color: color,
+                  fontSizeFactor: belowSize,
+                ),
               ),
             ),
           ],
@@ -93,8 +98,9 @@ class DhikrText extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         virtue,
-                        style: theme.textTheme.bodyMedium?.copyWith(
+                        style: theme.textTheme.bodyMedium?.apply(
                           color: theme.colorScheme.onSecondaryContainer,
+                          fontSizeFactor: belowSize,
                         ),
                       ),
                     ),
