@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -272,11 +273,11 @@ class _Words extends ConsumerWidget {
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),
-        const SizedBox(height: 4),
-        Text(
-          format.digits(item.source.of(language)),
-          textAlign: TextAlign.center,
-          style: theme.textTheme.labelMedium?.copyWith(color: muted),
+        const SizedBox(height: 8),
+        HadithSource(
+          source: item.source.of(language),
+          reference: item.reference,
+          isCentered: true,
         ),
         if (item.isAlsoMorning) ...[
           const SizedBox(height: 4),

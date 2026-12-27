@@ -1,3 +1,5 @@
+import 'package:ascend/core/hadith.dart';
+import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -130,16 +132,12 @@ class ForbiddenTimesCard extends ConsumerWidget {
                 },
                 isNow: window == now,
               ),
-            Text(
-              [
-                l10n.forbiddenTimesHint,
-                format.digits(
-                  isArabic
-                      ? 'مسلم، برقم 831، والبخاري، برقم 586'
-                      : 'Sahih Muslim 831, Sahih al-Bukhari 586',
-                ),
-              ].join('\n'),
-              style: theme.textTheme.bodySmall,
+            Text(l10n.forbiddenTimesHint, style: theme.textTheme.bodySmall),
+            HadithSource(
+              source: isArabic
+                  ? 'مسلم، برقم 831، والبخاري، برقم 586'
+                  : 'Sahih Muslim 831, Sahih al-Bukhari 586',
+              reference: const HadithReference.muslim(831),
             ),
           ],
         ),

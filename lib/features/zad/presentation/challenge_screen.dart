@@ -174,7 +174,11 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             HintText(l10n.challengeBasis(challenge)),
             if (narration != null) ...[
               const SizedBox(height: 24),
-              Narration(text: narration.text, source: narration.source),
+              Narration(
+                text: narration.text,
+                source: narration.source,
+                reference: narration.reference,
+              ),
             ],
             const SizedBox(height: 24),
             if (progress != null)

@@ -137,8 +137,8 @@
    "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
    "en": "None has the right to be worshiped but Allah alone, Who has no partner. His is the dominion and His is the praise. He brings life and He causes death, and He is Able to do all things.",
    "repeat": 10,
-   "source": "الترمذي، برقم 3474، وقال: حسن غريب صحيح، وأحمد، برقم 17990",
-   "sourceEn": "At-Tirmidhi 3474, who calls it hasan gharib sahih, and Ahmad 17990",
+   "source": "الترمذي، برقم 3474 بعد الفجر، و3534 بعد المغرب. حسّنهما الألباني في صحيح الترغيب، برقم 472 و473",
+   "sourceEn": "At-Tirmidhi 3474 after Fajr, 3534 after Maghrib. Al-Albani calls both hasan in Sahih at-Targhib 472, 473",
    "prayers": "fajr maghrib"
   },
   {
@@ -399,8 +399,8 @@
    "ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
    "en": "O Allah, You pardon and love to pardon, so pardon me.",
    "repeat": 1,
-   "source": "ابن ماجه، برقم 3850، والترمذي، برقم 3513. صحيح في طبعة دار السلام",
-   "sourceEn": "Ibn Majah 3850, At-Tirmidhi 3513. Sahih in the Darussalam edition"
+   "source": "ابن ماجه، برقم 3850. صحيح في طبعة دار السلام",
+   "sourceEn": "Ibn Majah 3850. Sahih in the Darussalam edition"
   },
   {
    "category": "ch135",
@@ -711,6 +711,16 @@
    "source": "سورة نوح، 28",
    "sourceEn": "Nuh 71:28",
    "quran": "71:28"
+  },
+  {
+   "category": "ch16",
+   "ar": "اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً",
+   "en": "Allah is the Greatest, truly great. Praise be to Allah, abundantly. Glory be to Allah, morning and evening.",
+   "repeat": 1,
+   "source": "مسلم، برقم 601",
+   "sourceEn": "Sahih Muslim 601",
+   "virtue": "قال النبي ﷺ: «عجبت لها، فُتحت لها أبواب السماء».",
+   "virtueEn": "The Prophet ﷺ said: “I marvelled at it. The gates of heaven were opened for it.”"
   }
  ]
 }

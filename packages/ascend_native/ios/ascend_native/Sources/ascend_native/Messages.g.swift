@@ -2108,6 +2108,8 @@ protocol AscendHostApi {
   /// Whether the phone writes times of day with 24 hours.
   func uses24Hours() throws -> Bool
   func openSettings(target: NativeSettingsTarget) throws
+  /// Opens a web page in the browser. Fails when no app can.
+  func openLink(url: String) throws
   func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws
   func stopPreview() throws
   /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
@@ -2310,6 +2312,22 @@ class AscendHostApiSetup {
       }
     } else {
       openSettingsChannel.setMessageHandler(nil)
+    }
+    /// Opens a web page in the browser. Fails when no app can.
+    let openLinkChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.openLink\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      openLinkChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let urlArg = args[0] as! String
+        do {
+          try api.openLink(url: urlArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      openLinkChannel.setMessageHandler(nil)
     }
     let previewSoundChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.previewSound\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
@@ -83,7 +84,11 @@ class _PauseSheet extends ConsumerWidget {
           child: Text(l10n.pauseUntilDate),
         ),
         const SizedBox(height: 28),
-        Narration(text: l10n.hadithAway, source: l10n.hadithAwaySource),
+        Narration(
+          text: l10n.hadithAway,
+          source: l10n.hadithAwaySource,
+          reference: const HadithReference.bukhari(2996),
+        ),
       ],
     );
   }

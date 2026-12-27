@@ -1,7 +1,9 @@
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/quran/domain/quran.dart';
 
 final class Dhikr {
   const new({
@@ -14,6 +16,8 @@ final class Dhikr {
     this.virtue,
     this.virtueEnglish,
     this.prayers = const {},
+    this.reference,
+    this.verse,
   });
 
   final int id;
@@ -27,6 +31,10 @@ final class Dhikr {
 
   /// The prayers it is said after, or empty for all of them.
   final Set<Prayer> prayers;
+
+  /// The hadith it is from. Null for what is from the Quran, at [verse].
+  final HadithReference? reference;
+  final AyahRef? verse;
 }
 
 final class AthkarCategory {

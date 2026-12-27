@@ -1806,6 +1806,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get share => 'Paylaş';
 
   @override
+  String get gradeSahih => 'Sahih (güvenilir)';
+
+  @override
+  String get gradeHasan => 'Hasen (iyi)';
+
+  @override
+  String get companionWords => 'Bir sahabinin sözü';
+
+  @override
+  String get openSource => 'Kaynağı tarayıcıda aç';
+
+  @override
+  String get noBrowser =>
+      'Bu telefonda bağlantıyı açabilecek bir uygulama yok.';
+
+  @override
+  String get narratedIn => 'Nerede rivayet edildiği';
+
+  @override
   String get suggestions => 'Öneriler';
 
   @override
@@ -3067,7 +3086,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kur’an’da otuz âyetlik bir sûre, bir adama bağışlanıncaya kadar şefaat etti. O, Mülk sûresidir.';
 
   @override
-  String get hadithMulkSource => 'Tirmizî 2891, hasen';
+  String get hadithMulkSource => 'Tirmizî 2891';
 
   @override
   String get hadithMonth =>

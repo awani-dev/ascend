@@ -1814,6 +1814,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get share => 'Compartilhar';
 
   @override
+  String get gradeSahih => 'Sahih (autêntico)';
+
+  @override
+  String get gradeHasan => 'Hasan (bom)';
+
+  @override
+  String get companionWords => 'Palavras de um companheiro do Profeta';
+
+  @override
+  String get openSource => 'Abrir a fonte no navegador';
+
+  @override
+  String get noBrowser =>
+      'Nenhum aplicativo deste telefone consegue abrir o link.';
+
+  @override
+  String get narratedIn => 'Onde é narrado';
+
+  @override
   String get suggestions => 'Sugestões';
 
   @override
@@ -3090,7 +3109,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Uma surata de trinta versículos do Alcorão intercedeu por um homem até ele ser perdoado. É al-Mulk.';
 
   @override
-  String get hadithMulkSource => 'at-Tirmidhi 2891, hasan';
+  String get hadithMulkSource => 'at-Tirmidhi 2891';
 
   @override
   String get hadithMonth =>

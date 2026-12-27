@@ -1806,6 +1806,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String get share => 'شیئر کریں';
 
   @override
+  String get gradeSahih => 'صحیح (مستند)';
+
+  @override
+  String get gradeHasan => 'حسن (قابلِ قبول)';
+
+  @override
+  String get companionWords => 'ایک صحابی کے الفاظ';
+
+  @override
+  String get openSource => 'ماخذ براؤزر میں کھولیں';
+
+  @override
+  String get noBrowser => 'اس فون میں کوئی ایپ یہ لنک نہیں کھول سکتی۔';
+
+  @override
+  String get narratedIn => 'کہاں مروی ہے';
+
+  @override
   String get suggestions => 'تجاویز';
 
   @override
@@ -3076,7 +3094,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'قرآن کی تیس آیات والی ایک سورت نے ایک آدمی کی سفارش کی یہاں تک کہ اسے بخش دیا گیا۔ وہ سورۂ ملک ہے۔';
 
   @override
-  String get hadithMulkSource => 'ترمذی 2891، حسن';
+  String get hadithMulkSource => 'ترمذی 2891';
 
   @override
   String get hadithMonth =>

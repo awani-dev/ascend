@@ -94,6 +94,32 @@ void main() {
     await tester.leave(6);
   });
 
+  testWidgets('a hadith says how sure it is, and leads to its source', (
+    tester,
+  ) async {
+    final router = await start(tester);
+    router.go('/read-athkar/ch97');
+    await tester.load();
+    await tester.drag(find.byType(ListView), const Offset(0, -3000));
+    await tester.load();
+    await tester.tapOn(find.byTooltip('Open the source in the browser'));
+    final item = (await tester.runAsync(
+      () => app.services.athkar.items('ch97'),
+    ))!.first;
+    expect(app.device.links, [item.reference!.link]);
+    expect(find.textContaining('Sahih (authentic) · '), findsWidgets);
+
+    app.device.hasBrowser = false;
+    await tester.tapOn(find.byTooltip('Open the source in the browser'));
+    expect(find.text('No app on this phone can open the link.'), findsOne);
+
+    // What is from the Quran leads to the verse in the app.
+    router.go('/read-athkar/ch136');
+    await tester.load();
+    await tester.tapOn(find.text('Al-Baqarah 2:127').first);
+    expect(router.state.uri.path, '/read/2/127');
+  });
+
   testWidgets('a suggested alarm can be checked, then saved', (tester) async {
     final router = await start(tester);
     router.go('/alarms');

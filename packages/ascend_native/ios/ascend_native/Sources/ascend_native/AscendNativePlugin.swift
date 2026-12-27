@@ -97,6 +97,11 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         UIApplication.shared.open(url)
     }
 
+    func openLink(url: String) throws {
+        guard let url = URL(string: url) else { return }
+        UIApplication.shared.open(url)
+    }
+
     func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws {
         guard let url = SoundLibrary.url(id: soundId, customPath: customSoundPath) else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: .duckOthers)

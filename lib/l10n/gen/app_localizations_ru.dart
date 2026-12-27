@@ -1835,6 +1835,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get share => 'Поделиться';
 
   @override
+  String get gradeSahih => 'Сахих (достоверный)';
+
+  @override
+  String get gradeHasan => 'Хасан (хороший)';
+
+  @override
+  String get companionWords => 'Слова сподвижника';
+
+  @override
+  String get openSource => 'Открыть источник в браузере';
+
+  @override
+  String get noBrowser =>
+      'На этом телефоне нет приложения, которое откроет ссылку.';
+
+  @override
+  String get narratedIn => 'Где это передано';
+
+  @override
   String get suggestions => 'Предложения';
 
   @override
@@ -3140,7 +3159,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Одна сура Корана из тридцати аятов заступалась за человека, пока он не был прощён. Это «аль-Мульк».';
 
   @override
-  String get hadithMulkSource => 'ат-Тирмизи 2891, хасан';
+  String get hadithMulkSource => 'ат-Тирмизи 2891';
 
   @override
   String get hadithMonth =>

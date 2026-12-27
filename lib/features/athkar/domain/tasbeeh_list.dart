@@ -2,6 +2,7 @@
 /// Muslim. A number is given only where a narration states one.
 library;
 
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh.dart';
 
 const _subhanAllah = (
@@ -95,6 +96,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih Muslim 597',
       fr: 'Sahih Muslim 597',
     ),
+    reference: const HadithReference.muslim(597),
   ),
   const Tasbeeh(
     id: 'subhanWaBihamdih',
@@ -129,6 +131,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 6405, Sahih Muslim 2691',
       fr: 'Sahih al-Bukhari 6405, Sahih Muslim 2691',
     ),
+    reference: HadithReference.bukhari(6405),
   ),
   Tasbeeh(
     id: 'tahlil',
@@ -163,6 +166,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 3293, Sahih Muslim 2691',
       fr: 'Sahih al-Bukhari 3293, Sahih Muslim 2691',
     ),
+    reference: const HadithReference.bukhari(3293),
   ),
   Tasbeeh(
     id: 'subhanAllah',
@@ -185,6 +189,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih Muslim 2698',
       fr: 'Sahih Muslim 2698',
     ),
+    reference: const HadithReference.muslim(2698),
   ),
   const Tasbeeh(
     id: 'istighfar',
@@ -218,6 +223,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 6307, Sahih Muslim 2702',
       fr: 'Sahih al-Bukhari 6307, Sahih Muslim 2702',
     ),
+    reference: HadithReference.bukhari(6307),
   ),
   const Tasbeeh(
     id: 'twoWords',
@@ -252,6 +258,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 6406, Sahih Muslim 2694',
       fr: 'Sahih al-Bukhari 6406, Sahih Muslim 2694',
     ),
+    reference: HadithReference.bukhari(6406),
   ),
   const Tasbeeh(
     id: 'fourWords',
@@ -294,6 +301,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih Muslim 2137, 2695',
       fr: 'Sahih Muslim 2137, 2695',
     ),
+    reference: HadithReference.muslim(2137),
   ),
   const Tasbeeh(
     id: 'hawqala',
@@ -324,6 +332,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 4205, Sahih Muslim 2704',
       fr: 'Sahih al-Bukhari 4205, Sahih Muslim 2704',
     ),
+    reference: HadithReference.bukhari(4205),
   ),
   const Tasbeeh(
     id: 'salawat',
@@ -363,6 +372,7 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Wording: Sahih al-Bukhari 3370. Reward: Sahih Muslim 408',
       fr: 'Texte : Sahih al-Bukhari 3370. Mérite : Sahih Muslim 408',
     ),
+    reference: HadithReference.bukhari(3370),
   ),
   Tasbeeh(
     id: 'beforeSleep',
@@ -401,5 +411,6 @@ final List<Tasbeeh> tasbeehList = List.unmodifiable([
       en: 'Sahih al-Bukhari 6318, Sahih Muslim 2727',
       fr: 'Sahih al-Bukhari 6318, Sahih Muslim 2727',
     ),
+    reference: const HadithReference.bukhari(6318),
   ),
 ]);

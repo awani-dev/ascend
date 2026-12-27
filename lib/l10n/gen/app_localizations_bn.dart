@@ -1799,6 +1799,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get share => 'শেয়ার করুন';
 
   @override
+  String get gradeSahih => 'সহিহ (বিশুদ্ধ)';
+
+  @override
+  String get gradeHasan => 'হাসান (উত্তম)';
+
+  @override
+  String get companionWords => 'একজন সাহাবির কথা';
+
+  @override
+  String get openSource => 'ব্রাউজারে উৎস খুলুন';
+
+  @override
+  String get noBrowser => 'এই ফোনের কোনো অ্যাপ লিংকটি খুলতে পারে না।';
+
+  @override
+  String get narratedIn => 'কোথায় বর্ণিত';
+
+  @override
   String get suggestions => 'পরামর্শ';
 
   @override
@@ -3054,7 +3072,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছে, যতক্ষণ না তাকে ক্ষমা করা হয়েছে। সেটি সূরা মুলক।';
 
   @override
-  String get hadithMulkSource => 'তিরমিযী 2891, হাসান';
+  String get hadithMulkSource => 'তিরমিযী 2891';
 
   @override
   String get hadithMonth =>

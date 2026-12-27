@@ -12,6 +12,7 @@
 | `athkar/seen-*.json` | github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB | MIT |
 | `athkar/hisn.json` | `muslim_data_flutter` 1.5.0 on pub.dev, Hisn al-Muslim, exported from its database | Apache 2.0 |
 | `athkar/additions.json` | Collected for this app from sunnah.com, dorar.net and the Quran file above, with English of our own | Ours |
+| `athkar/references.json` | For every text from a hadith: a page to read it on (sunnah.com or dorar.net), its grade and who gave it. Collected for this app | Ours |
 | `athkar/second-copy.json` | github.com/asellam/HisnElMuslim, typed from the printed book. Repeat counts and checking only | MIT |
 | `athkar/witness.json` | github.com/rn0x/Adhkar-json | **None stated** |
 
@@ -21,4 +22,6 @@
 
 `athkar/authenticity.json` lists the texts that are left out or shortened, with the reason for each. The builder applies it.
 
-Last check: 232 of 238 library texts matched another copy letter for letter. The other six (74, 139, 153, 180, 215, 286) were compared by hand. They differ only in instructions, honorifics and notes around the supplication, or were shortened on purpose.
+`athkar/references.json` goes by the id of the text, the number the app stores with its counters. The builder stops when a text that is not from the Quran has no entry, or an entry no text. A hadith in al-Bukhari or Muslim counts as sahih by their books. For all others the grade is al-Albani's, or that of the scholar named; "hasan sahih" is shown as hasan. 201 of the 315 texts were matched with the hadith by their words, the others were read one by one. The numbers are those of the linked pages, which differ by one or two from the printed numbers in the source notes. No scholar has reviewed them.
+
+Last check: 223 of 229 library texts matched another copy letter for letter. The other six (74, 139, 153, 180, 215, 286) were compared by hand. They differ only in instructions, honorifics and notes around the supplication, or were shortened on purpose.

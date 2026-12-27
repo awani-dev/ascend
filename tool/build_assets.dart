@@ -281,7 +281,7 @@ void _buildAthkar() {
     CREATE TABLE dhikr(id INTEGER PRIMARY KEY, category TEXT, position INTEGER,
       ar TEXT NOT NULL, search TEXT, repeat INTEGER, source TEXT,
       source_en TEXT, translation TEXT, virtue TEXT, virtue_en TEXT,
-      prayers TEXT);
+      prayers TEXT, grade TEXT, graded_by TEXT, link TEXT, verse TEXT, companion INTEGER);
     CREATE INDEX dhikr_category ON dhikr(category, position);
   ''')..execute('BEGIN');
   final audit = jsonDecode(
@@ -290,6 +290,9 @@ void _buildAthkar() {
   final removed = audit['remove']! as Map<String, Object?>;
   final trims = audit['trim']! as Map<String, Object?>;
   final applied = <String>{};
+  final references = (jsonDecode(
+    File('$_sources/athkar/references.json').readAsStringSync(),
+  ) as Map<String, Object?>)..remove('about');
   // Counts what is left out too: progress is stored by id, so ids must not
   // move when the list changes.
   var id = 0;
@@ -315,20 +318,31 @@ void _buildAthkar() {
     String? virtue,
     String? virtueEn,
     String? prayers,
-  }) => db.execute('INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [
-    id,
-    key,
-    position,
-    ar,
-    foldArabic(ar),
-    repeat,
-    source,
-    sourceEn,
-    translation,
-    virtue,
-    virtueEn,
-    prayers,
-  ]);
+    String? quran,
+  }) {
+    final reference = references.remove('$id') as Map<String, Object?>?;
+    if (reference == null && quran == null) _fail('No reference for $id: $ar');
+    db.execute('INSERT INTO dhikr VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+      id,
+      key,
+      position,
+      ar,
+      foldArabic(ar),
+      repeat,
+      source,
+      sourceEn,
+      translation,
+      virtue,
+      virtueEn,
+      prayers,
+      reference?['grade'],
+      reference?['by'],
+      reference?['link'],
+      // Where to read it in the app. Hadiths about verses keep their link.
+      if (reference == null) quran!.split('-').first else null,
+      if (reference?['companion'] == true) 1 else 0,
+    ]);
+  }
 
   // Morning and evening: Seen-Arabic (MIT). Types: 0 both, 1 morning,
   // 2 evening.
@@ -436,8 +450,11 @@ void _buildAthkar() {
         _cut(_until(field('ar'), trim['arUntil']), trim['arCut']),
         trim['repeat'] as int? ??
             (number == narrations ? 1 : counts[skeleton] ?? 1),
-        _until(field('source'), trim['sourceUntil']),
-        sourceEn: _until(field('sourceEn'), trim['sourceEnUntil']),
+        trim['source'] as String? ??
+            _until(field('source'), trim['sourceUntil']),
+        sourceEn:
+            trim['sourceEn'] as String? ??
+            _until(field('sourceEn'), trim['sourceEnUntil']),
         translation: _cut(_until(field('en'), trim['enUntil']), trim['enCut']),
       );
     }
@@ -477,8 +494,10 @@ void _buildAthkar() {
       virtue: item['virtue'] as String?,
       virtueEn: item['virtueEn'] as String?,
       prayers: item['prayers'] as String?,
+      quran: item['quran'] as String?,
     );
   }
+  if (references.isNotEmpty) _fail('No text for ${references.keys}');
 
   final unknown = {...removed.keys, ...trims.keys}.difference(applied);
   if (unknown.isNotEmpty) _fail('Audit entries match nothing: $unknown');

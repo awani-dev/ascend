@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
@@ -105,6 +106,11 @@ class _Welcome extends StatelessWidget {
             child: Narration(
               text: l10n.hadithAscend,
               source: l10n.hadithAscendSource,
+              reference: const HadithReference(
+                'sunnah.com/tirmidhi:2914',
+                grade: HadithGrade.hasan,
+                by: HadithScholar.albani,
+              ),
             ),
           ),
         ),

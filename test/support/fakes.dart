@@ -37,6 +37,7 @@ import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/user_files.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -274,6 +275,14 @@ final class FakeDevice implements DevicePlatform {
   @override
   Future<void> openSettings(SystemSettingsTarget target) async =>
       opened.add(target);
+
+  /// Pages opened in the browser, and whether the phone has one.
+  final List<String> links = [];
+  bool hasBrowser = true;
+  @override
+  Future<void> openLink(String link) async => hasBrowser
+      ? links.add(link)
+      : throw PlatformException(code: 'ActivityNotFoundException');
   @override
   Future<void> previewSound(
     String soundId, {

@@ -1809,6 +1809,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get share => 'Share';
 
   @override
+  String get gradeSahih => 'Sahih (authentic)';
+
+  @override
+  String get gradeHasan => 'Hasan (good)';
+
+  @override
+  String get companionWords => 'Words of a Companion';
+
+  @override
+  String get openSource => 'Open the source in the browser';
+
+  @override
+  String get noBrowser => 'No app on this phone can open the link.';
+
+  @override
+  String get narratedIn => 'Where it is narrated';
+
+  @override
   String get suggestions => 'Suggestions';
 
   @override
@@ -3083,7 +3101,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk.';
 
   @override
-  String get hadithMulkSource => 'at-Tirmidhi 2891, hasan';
+  String get hadithMulkSource => 'at-Tirmidhi 2891';
 
   @override
   String get hadithMonth =>

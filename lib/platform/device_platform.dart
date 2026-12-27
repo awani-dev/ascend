@@ -51,6 +51,10 @@ abstract interface class DevicePlatform {
   /// Whether the phone writes times of day with 24 hours.
   Future<bool> uses24Hours();
   Future<void> openSettings(SystemSettingsTarget target);
+
+  /// Opens [link], which stands without `https://`, in the browser. Throws a
+  /// [PlatformException] when there is none.
+  Future<void> openLink(String link);
   Future<List<PendingTrigger>> pending();
 
   /// [volume] is a percentage of the phone's media volume.
@@ -127,6 +131,9 @@ final class NativeDevicePlatform implements DevicePlatform {
 
   @override
   Future<bool> uses24Hours() => _host.uses24Hours();
+
+  @override
+  Future<void> openLink(String link) => _host.openLink('https://$link');
 
   @override
   Future<void> openSettings(

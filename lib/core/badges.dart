@@ -158,24 +158,35 @@ class _StarPainter extends CustomPainter {
 
 /// A short value in a rounded label, such as a count.
 class ValuePill extends StatelessWidget {
-  const new(this.text, {super.key});
+  const new(this.text, {this.icon, super.key});
   final String text;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final label = Text(
+      text,
+      style: theme.textTheme.labelMedium?.copyWith(
+        color: theme.colorScheme.onSurface,
+      ),
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: Corners.badge,
       ),
-      child: Text(
-        text,
-        style: theme.textTheme.labelMedium?.copyWith(
-          color: theme.colorScheme.onSurface,
-        ),
-      ),
+      child: icon == null
+          ? label
+          : Row(
+              mainAxisSize: .min,
+              spacing: 6,
+              children: [
+                Icon(icon, size: 16, color: theme.colorScheme.primary),
+                Flexible(child: label),
+              ],
+            ),
     );
   }
 }

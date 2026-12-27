@@ -11,7 +11,7 @@ final class AssetDatabases {
   new(this._directory);
 
   /// Raise after rebuilding any asset so installed copies are replaced.
-  static const _version = 4;
+  static const _version = 5;
 
   final Directory _directory;
   final Map<String, Future<Database>> _open = {};

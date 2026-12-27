@@ -510,6 +510,9 @@ abstract class AscendHostApi {
   bool uses24Hours();
 
   void openSettings(NativeSettingsTarget target);
+
+  /// Opens a web page in the browser. Fails when no app can.
+  void openLink(String url);
   void previewSound(String soundId, String? customSoundPath, int volume);
   void stopPreview();
 

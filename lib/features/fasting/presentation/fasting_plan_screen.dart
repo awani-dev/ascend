@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/format.dart';
+import 'package:ascend/core/hadith.dart';
+import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -42,35 +44,65 @@ class _NextFast extends ConsumerWidget {
 
 /// Where a fast is narrated: the book and the number, in Arabic or English
 /// like every other source in the app.
-typedef _Source = ({String ar, String en});
+typedef _Source = ({String ar, String en, HadithReference reference});
 
 const _Source _mondayThursday = (
   ar: 'الترمذي، برقم 745',
   en: 'Jami at-Tirmidhi 745',
+  reference: HadithReference(
+    'sunnah.com/tirmidhi:745',
+    grade: HadithGrade.sahih,
+    by: HadithScholar.albani,
+  ),
 );
-const _Source _white = (ar: 'النسائي، برقم 2424', en: "Sunan an-Nasa'i 2424");
-const _Source _dawud = (ar: 'البخاري، برقم 1976', en: 'Sahih al-Bukhari 1976');
-const _Source _friday = (ar: 'البخاري، برقم 1985', en: 'Sahih al-Bukhari 1985');
+const _Source _white = (
+  ar: 'النسائي، برقم 2424',
+  en: "Sunan an-Nasa'i 2424",
+  reference: HadithReference(
+    'sunnah.com/nasai:2424',
+    grade: HadithGrade.hasan,
+    by: HadithScholar.albani,
+  ),
+);
+const _Source _dawud = (
+  ar: 'البخاري، برقم 1976',
+  en: 'Sahih al-Bukhari 1976',
+  reference: HadithReference.bukhari(1976),
+);
+const _Source _friday = (
+  ar: 'البخاري، برقم 1985',
+  en: 'Sahih al-Bukhari 1985',
+  reference: HadithReference.bukhari(1985),
+);
 const _Source _endless = (
   ar: 'البخاري، برقم 1977',
   en: 'Sahih al-Bukhari 1977',
+  reference: HadithReference.bukhari(1977),
 );
 const _Source _beforeRamadan = (
   ar: 'البخاري، برقم 1914',
   en: 'Sahih al-Bukhari 1914',
+  reference: HadithReference.bukhari(1914),
 );
 const _Source _forbidden = (
   ar: 'البخاري، برقم 1990، ومسلم، برقم 1141',
   en: 'Sahih al-Bukhari 1990, Sahih Muslim 1141',
+  reference: HadithReference.bukhari(1990),
 );
-const _Source _shawwal = (ar: 'مسلم، برقم 1164', en: 'Sahih Muslim 1164');
+const _Source _shawwal = (
+  ar: 'مسلم، برقم 1164',
+  en: 'Sahih Muslim 1164',
+  reference: HadithReference.muslim(1164),
+);
 const _Source _arafah = (
   ar: 'مسلم، برقم 1162، والبخاري، برقم 1988',
   en: 'Sahih Muslim 1162, Sahih al-Bukhari 1988',
+  reference: HadithReference.muslim(1162),
 );
 const _Source _ashura = (
   ar: 'مسلم، برقم 1162 و1134',
   en: 'Sahih Muslim 1162, 1134',
+  reference: HadithReference.muslim(1162),
 );
 
 /// Chooses the days to fast. Every part can be combined with the others, and
@@ -118,12 +150,13 @@ class FastingPlanScreen extends ConsumerWidget {
                     const _Weekdays(),
                     _PlanPart(
                       of: (plan) => plan.isEveryDay
-                          ? about(_endless, l10n.fastEveryDayHint)
+                          ? (l10n.fastEveryDayHint, _endless)
                           : plan.hasLoneFriday
-                          ? about(_friday, l10n.fastFridayHint)
+                          ? (l10n.fastFridayHint, _friday)
                           : null,
-                      builder: (hint) =>
-                          hint == null ? const SizedBox.shrink() : _Hint(hint),
+                      builder: (hint) => hint == null
+                          ? const SizedBox.shrink()
+                          : _Hint(hint.$1, hint.$2),
                     ),
                     _PlanSwitch(
                       l10n.fastDawud,
@@ -158,7 +191,17 @@ class FastingPlanScreen extends ConsumerWidget {
                     const FastingDayByDay(),
                     const _Cautions(),
                     const _ClearDays(),
-                    Text(about(_forbidden, l10n.fastingDaysHint)),
+                    _Hint(l10n.fastingDaysHint, _forbidden),
+                    SettingsHeading(l10n.narratedIn),
+                    for (final (name, source) in [
+                      (l10n.fastMondayThursday, _mondayThursday),
+                      (l10n.fastDawud, _dawud),
+                      (l10n.fastWhiteDays, _white),
+                      (l10n.fastShawwal, _shawwal),
+                      (l10n.eventArafah, _arafah),
+                      (l10n.fastAshura, _ashura),
+                    ])
+                      _SourceTile(name, source),
                   ],
                 ),
               ],
@@ -170,6 +213,25 @@ class FastingPlanScreen extends ConsumerWidget {
   }
 }
 
+/// Opens the hadith about a fast, and says how sure it is.
+class _SourceTile extends ConsumerWidget {
+  const new(this.name, this.source);
+
+  final String name;
+  final _Source source;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ListTile(
+    title: Text(_about(context, ref.formatter(context), source)),
+    subtitle: Text([name, gradeText(context, source.reference)].join('\n')),
+    trailing: Icon(
+      Icons.open_in_new_outlined,
+      semanticLabel: context.l10n.openSource,
+    ),
+    onTap: () => unawaited(openSource(context, ref, source.reference)),
+  );
+}
+
 /// What a fast is about, above where it is narrated.
 String _about(
   BuildContext context,
@@ -178,8 +240,11 @@ String _about(
   String? hint,
 ]) => [
   if (hint != null) format.digits(hint),
-  format.digits(context.languageCode == 'ar' ? source.ar : source.en),
+  format.digits(_where(context, source)),
 ].join('\n');
+
+String _where(BuildContext context, _Source source) =>
+    context.languageCode == 'ar' ? source.ar : source.en;
 
 /// Rebuilds with one piece of the plan, and leaves the rest of the page alone.
 class _PlanPart<T> extends ConsumerWidget {
@@ -272,14 +337,25 @@ class _Weekdays extends ConsumerWidget {
   }
 }
 
-class _Hint extends StatelessWidget {
-  const new(this.text);
+class _Hint extends ConsumerWidget {
+  const new(this.text, this.source);
   final String text;
+  final _Source source;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
-    child: HintText(text),
+    child: Column(
+      crossAxisAlignment: .start,
+      spacing: 4,
+      children: [
+        HintText(ref.formatter(context).digits(text)),
+        HadithSource(
+          source: _where(context, source),
+          reference: source.reference,
+        ),
+      ],
+    ),
   );
 }
 
@@ -327,7 +403,6 @@ class _Cautions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = ref.formatter(context);
     final plan = ref.watch(settingsProvider.select((s) => s.fasting.plan));
     final cautions = plan.cautions(
       ref.watch(todayProvider),
@@ -337,20 +412,13 @@ class _Cautions extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final caution in cautions)
-          _Hint(switch (caution) {
-            FastCaution.loneFriday => _about(
-              context,
-              format,
-              _friday,
-              l10n.fastFridayHint,
-            ),
-            FastCaution.beforeRamadan => _about(
-              context,
-              format,
-              _beforeRamadan,
+          switch (caution) {
+            FastCaution.loneFriday => _Hint(l10n.fastFridayHint, _friday),
+            FastCaution.beforeRamadan => _Hint(
               l10n.fastBeforeRamadanHint,
+              _beforeRamadan,
             ),
-          }),
+          },
       ],
     );
   }

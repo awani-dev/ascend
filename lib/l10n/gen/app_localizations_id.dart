@@ -1805,6 +1805,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get share => 'Bagikan';
 
   @override
+  String get gradeSahih => 'Sahih (autentik)';
+
+  @override
+  String get gradeHasan => 'Hasan (baik)';
+
+  @override
+  String get companionWords => 'Ucapan seorang sahabat';
+
+  @override
+  String get openSource => 'Buka sumber di peramban';
+
+  @override
+  String get noBrowser =>
+      'Tidak ada aplikasi di ponsel ini yang dapat membuka tautan.';
+
+  @override
+  String get narratedIn => 'Sumber riwayat';
+
+  @override
   String get suggestions => 'Saran';
 
   @override
@@ -3073,7 +3092,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Ada satu surah dalam Al-Qur’an berisi tiga puluh ayat yang memberi syafaat kepada seseorang hingga ia diampuni. Itu al-Mulk.';
 
   @override
-  String get hadithMulkSource => 'at-Tirmidzi 2891, hasan';
+  String get hadithMulkSource => 'at-Tirmidzi 2891';
 
   @override
   String get hadithMonth =>

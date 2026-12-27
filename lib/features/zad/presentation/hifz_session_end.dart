@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -118,6 +119,9 @@ class HifzSessionEnd extends ConsumerWidget {
               source: isEvenDay
                   ? l10n.hadithConstantSource
                   : l10n.hadithKeepGoingSource,
+              reference: isEvenDay
+                  ? const HadithReference.bukhari(6464)
+                  : const HadithReference.bukhari(5033),
             ),
             const SizedBox(height: 28),
             FilledButton(

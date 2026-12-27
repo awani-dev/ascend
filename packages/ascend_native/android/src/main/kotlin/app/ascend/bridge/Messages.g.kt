@@ -2172,6 +2172,8 @@ interface AscendHostApi {
   /** Whether the phone writes times of day with 24 hours. */
   fun uses24Hours(): Boolean
   fun openSettings(target: NativeSettingsTarget)
+  /** Opens a web page in the browser. Fails when no app can. */
+  fun openLink(url: String)
   fun previewSound(soundId: String, customSoundPath: String?, volume: Long)
   fun stopPreview()
   /**
@@ -2397,6 +2399,24 @@ interface AscendHostApi {
             val targetArg = args[0] as NativeSettingsTarget
             val wrapped: List<Any?> = try {
               api.openSettings(targetArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MessagesPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.openLink$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val urlArg = args[0] as String
+            val wrapped: List<Any?> = try {
+              api.openLink(urlArg)
               listOf(null)
             } catch (exception: Throwable) {
               MessagesPigeonUtils.wrapError(exception)

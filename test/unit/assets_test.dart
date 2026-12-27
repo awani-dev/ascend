@@ -168,6 +168,14 @@ void main() {
           expect(item.arabic.trim(), isNotEmpty);
           expect(item.source.trim(), isNotEmpty, reason: '${item.id}');
           expect(item.repeat, inInclusiveRange(1, 100));
+          // From a hadith with a page to read it on, or from the Quran.
+          expect(
+            item.reference?.link,
+            item.verse == null
+                ? matches(r'^(sunnah\.com/[a-z]+:\d+[a-z]?|dorar\.net/h/\w+)$')
+                : isNull,
+            reason: '${item.id}',
+          );
         }
       }
     });

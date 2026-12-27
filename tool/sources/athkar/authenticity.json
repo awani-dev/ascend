@@ -12,6 +12,7 @@
     "seen/24": "Evening form of seen/23.",
     "seen/29": "Salawat ten times, morning and evening. The source note itself cites al-Da'ifah 5788. Salawat without a fixed number is in the tasbeeh list.",
     "11/18": "Entering the home. The chain is disputed. Muslim 2018 establishes mentioning Allah on entering, without this wording.",
+    "16/31": "Allahu akbar kabiran, three times each, with a longer refuge. Sahih to some for its supports, weak to al-Albani (Da'if Abi Dawud 764). The addition with the wording of Muslim 601 takes its place.",
     "48/165": "Congratulation on a birth. Words of al-Hasan al-Basri.",
     "57/181": "Funeral of a child. Words of al-Hasan al-Basri.",
     "69/197": "Before breaking the fast. Words of a Companion with a disputed chain.",
@@ -45,6 +46,35 @@
       "why": "This phrase is only in al-Darimi's wording.",
       "arCut": ", وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى",
       "enCut": ", and in harmony with what our Lord loves and what pleases Him"
+    },
+    "2/5": {
+      "why": "The English note names al-Bukhari and Muslim, who do not have it.",
+      "sourceEn": "Abu Dawud 4023, At-Tirmizi 3458, Ibn Majah 3285, 'Irwa'ul-Ghalil 7/47."
+    },
+    "38/149": {
+      "why": "The English note leaves out that it is another book of al-Bukhari than his Sahih.",
+      "sourceEn": "Al-Bukhari in Al-Adab Al-Mufrad 707."
+    },
+    "38/150": {
+      "why": "The English note leaves out that it is another book of al-Bukhari than his Sahih.",
+      "sourceEn": "Al-Bukhari in Al-Adab Al-Mufrad 708."
+    },
+    "115/252": {
+      "why": "The English note leaves out that it is another book of al-Bukhari than his Sahih.",
+      "sourceEn": "Al-Bukhari in Al-Adab Al-Mufrad 761, Al-Bayhaqi."
+    },
+    "46/161": {
+      "why": "The copy repeats the note of the entry before it.",
+      "source": "أبو داود، برقم ٧٧٥، والترمذي، برقم ٢٤٢. وانظر: سورة المؤمنون، الآيتان ٩٧-٩٨ .",
+      "sourceEn": "Abu Dawud 775, At-Tirmizi 242. See also Surah Al-Mu'minun 23:97-98."
+    },
+    "113/250": {
+      "why": "A misprint in the copy: 396 for Muslim 2601.",
+      "source": "البخاري مع الفتح، ١١/ ١٧١، برقم ٦٣٦١، ومسلم، ٤/ ٢٠٠٧، برقم ٢٦٠١، ولفظه: ((فاجعلها له زكاةً ورحمةً))."
+    },
+    "131/283": {
+      "why": "A misprint in the copy: 3697 for Muslim 2697.",
+      "source": "مسلم، ٤/ ٢٠٧٣، برقم ٢٦٩٧، وفي رواية له أيضاً: ((فإن هؤلاء تجمع لك دنياك وآخرتك))."
     }
   }
 }

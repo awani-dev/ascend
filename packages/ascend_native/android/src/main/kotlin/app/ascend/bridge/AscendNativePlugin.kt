@@ -4,10 +4,12 @@ import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.hardware.GeomagneticField
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -160,6 +162,10 @@ class AscendNativePlugin :
 
     override fun openSettings(target: NativeSettingsTarget) =
         SettingsScreens(activity ?: context).open(target)
+
+    override fun openLink(url: String) = context.startActivity(
+        Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+    )
 
     override fun previewSound(soundId: String, customSoundPath: String?, volume: Long) {
         stopPreview()

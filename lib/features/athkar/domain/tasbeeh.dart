@@ -1,3 +1,5 @@
+import 'package:ascend/core/hadith.dart';
+
 /// The same words in Arabic, English and French. Other languages show the
 /// English ones.
 typedef LocalizedWords = ({String ar, String en, String fr});
@@ -26,6 +28,7 @@ final class Tasbeeh {
     required this.steps,
     required this.virtue,
     required this.source,
+    required this.reference,
     this.name,
     this.kind = TasbeehKind.single,
     this.isAlsoMorning = false,
@@ -42,6 +45,7 @@ final class Tasbeeh {
   /// What the narration says, in short.
   final LocalizedWords virtue;
   final LocalizedWords source;
+  final HadithReference reference;
 
   /// The morning athkar have the same words, number and narration, so both
   /// places share one count. Where only the words are the same, and another

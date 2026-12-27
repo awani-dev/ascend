@@ -1,3 +1,4 @@
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/features/zad/domain/challenge.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 
@@ -31,17 +32,43 @@ extension ChallengeTexts on AppLocalizations {
       challenge.isNarrated ? narrated : yourOwnGoal;
 
   /// What is narrated about it or beside it, and where.
-  ({String text, String source})? challengeNarration(Challenge challenge) =>
-      switch (challenge) {
-        Challenge.kahf => (text: hadithKahf, source: hadithKahfSource),
-        Challenge.baqara => (text: hadithLastTwo, source: hadithLastTwoSource),
-        Challenge.mulk => (text: hadithMulk, source: hadithMulkSource),
-        Challenge.month => (text: hadithMonth, source: hadithMonthSource),
-        Challenge.ramadan => (text: hadithRamadan, source: hadithRamadanSource),
-        Challenge.steady => (
-          text: hadithConstant,
-          source: hadithConstantSource,
-        ),
-        Challenge.juzAmma || Challenge.firm || Challenge.mornings => null,
-      };
+  ({String text, String source, HadithReference reference})? challengeNarration(
+    Challenge challenge,
+  ) => switch (challenge) {
+    Challenge.kahf => (
+      text: hadithKahf,
+      source: hadithKahfSource,
+      reference: const HadithReference.muslim(809),
+    ),
+    Challenge.baqara => (
+      text: hadithLastTwo,
+      source: hadithLastTwoSource,
+      reference: const HadithReference.bukhari(5009),
+    ),
+    Challenge.mulk => (
+      text: hadithMulk,
+      source: hadithMulkSource,
+      reference: const HadithReference(
+        'sunnah.com/tirmidhi:2891',
+        grade: HadithGrade.hasan,
+        by: HadithScholar.albani,
+      ),
+    ),
+    Challenge.month => (
+      text: hadithMonth,
+      source: hadithMonthSource,
+      reference: const HadithReference.bukhari(5054),
+    ),
+    Challenge.ramadan => (
+      text: hadithRamadan,
+      source: hadithRamadanSource,
+      reference: const HadithReference.bukhari(1902),
+    ),
+    Challenge.steady => (
+      text: hadithConstant,
+      source: hadithConstantSource,
+      reference: const HadithReference.bukhari(6464),
+    ),
+    Challenge.juzAmma || Challenge.firm || Challenge.mornings => null,
+  };
 }

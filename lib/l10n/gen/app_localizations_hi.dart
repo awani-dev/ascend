@@ -1805,6 +1805,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get share => 'शेयर करें';
 
   @override
+  String get gradeSahih => 'सहीह (प्रामाणिक)';
+
+  @override
+  String get gradeHasan => 'हसन (अच्छी)';
+
+  @override
+  String get companionWords => 'एक सहाबी के शब्द';
+
+  @override
+  String get openSource => 'स्रोत ब्राउज़र में खोलें';
+
+  @override
+  String get noBrowser => 'इस फ़ोन का कोई ऐप यह लिंक नहीं खोल सकता।';
+
+  @override
+  String get narratedIn => 'कहाँ वर्णित है';
+
+  @override
   String get suggestions => 'सुझाव';
 
   @override
@@ -3076,7 +3094,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'क़ुरआन की तीस आयतों वाली एक सूरत ने एक आदमी के लिए सिफ़ारिश की, यहाँ तक कि उसे बख़्श दिया गया। वह सूरह अल-मुल्क है।';
 
   @override
-  String get hadithMulkSource => 'तिर्मिज़ी 2891, हसन';
+  String get hadithMulkSource => 'तिर्मिज़ी 2891';
 
   @override
   String get hadithMonth =>

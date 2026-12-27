@@ -3255,6 +3255,42 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get share;
 
+  /// No description provided for @gradeSahih.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih (authentic)'**
+  String get gradeSahih;
+
+  /// No description provided for @gradeHasan.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasan (good)'**
+  String get gradeHasan;
+
+  /// No description provided for @companionWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words of a Companion'**
+  String get companionWords;
+
+  /// No description provided for @openSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the source in the browser'**
+  String get openSource;
+
+  /// No description provided for @noBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'No app on this phone can open the link.'**
+  String get noBrowser;
+
+  /// No description provided for @narratedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it is narrated'**
+  String get narratedIn;
+
   /// No description provided for @suggestions.
   ///
   /// In en, this message translates to:
@@ -5256,7 +5292,7 @@ abstract class AppLocalizations {
   /// No description provided for @hadithMulkSource.
   ///
   /// In en, this message translates to:
-  /// **'at-Tirmidhi 2891, hasan'**
+  /// **'at-Tirmidhi 2891'**
   String get hadithMulkSource;
 
   /// No description provided for @hadithMonth.

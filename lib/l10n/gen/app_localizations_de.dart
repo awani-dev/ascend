@@ -1817,6 +1817,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get share => 'Teilen';
 
   @override
+  String get gradeSahih => 'Sahih (authentisch)';
+
+  @override
+  String get gradeHasan => 'Hasan (gut)';
+
+  @override
+  String get companionWords => 'Worte eines Gefährten';
+
+  @override
+  String get openSource => 'Quelle im Browser öffnen';
+
+  @override
+  String get noBrowser => 'Keine App auf diesem Handy kann den Link öffnen.';
+
+  @override
+  String get narratedIn => 'Wo es überliefert ist';
+
+  @override
   String get suggestions => 'Vorschläge';
 
   @override
@@ -3105,7 +3123,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Sure des Korans mit dreißig Versen trat für einen Mann ein, bis ihm vergeben wurde. Es ist al-Mulk.';
 
   @override
-  String get hadithMulkSource => 'at-Tirmidhi 2891, hasan';
+  String get hadithMulkSource => 'at-Tirmidhi 2891';
 
   @override
   String get hadithMonth =>

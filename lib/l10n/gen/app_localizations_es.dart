@@ -1816,6 +1816,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get share => 'Compartir';
 
   @override
+  String get gradeSahih => 'Sahih (auténtico)';
+
+  @override
+  String get gradeHasan => 'Hasan (bueno)';
+
+  @override
+  String get companionWords => 'Palabras de un compañero del Profeta';
+
+  @override
+  String get openSource => 'Abrir la fuente en el navegador';
+
+  @override
+  String get noBrowser =>
+      'Ninguna aplicación de este teléfono puede abrir el enlace.';
+
+  @override
+  String get narratedIn => 'Dónde se narra';
+
+  @override
   String get suggestions => 'Sugerencias';
 
   @override
@@ -3096,7 +3115,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una sura de treinta aleyas del Corán intercedió por un hombre hasta que fue perdonado. Es al-Mulk.';
 
   @override
-  String get hadithMulkSource => 'at-Tirmidhi 2891, hasan';
+  String get hadithMulkSource => 'at-Tirmidhi 2891';
 
   @override
   String get hadithMonth =>

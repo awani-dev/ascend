@@ -1837,6 +1837,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get share => 'مشاركة';
 
   @override
+  String get gradeSahih => 'صحيح';
+
+  @override
+  String get gradeHasan => 'حسن';
+
+  @override
+  String get companionWords => 'من كلام صحابي';
+
+  @override
+  String get openSource => 'فتح المصدر في المتصفح';
+
+  @override
+  String get noBrowser => 'لا يوجد في هاتفك تطبيق يفتح هذا الرابط.';
+
+  @override
+  String get narratedIn => 'مصادر الأحاديث';
+
+  @override
   String get suggestions => 'اقتراحات';
 
   @override
@@ -3144,7 +3162,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك.';
 
   @override
-  String get hadithMulkSource => 'الترمذي، برقم 2891، حسن';
+  String get hadithMulkSource => 'الترمذي، برقم 2891';
 
   @override
   String get hadithMonth =>

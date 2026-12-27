@@ -1736,6 +1736,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get share => '分享';
 
   @override
+  String get gradeSahih => '确凿(Sahih)';
+
+  @override
+  String get gradeHasan => '良好(Hasan)';
+
+  @override
+  String get companionWords => '圣门弟子之言';
+
+  @override
+  String get openSource => '在浏览器中打开来源';
+
+  @override
+  String get noBrowser => '此手机上没有可打开该链接的应用。';
+
+  @override
+  String get narratedIn => '圣训出处';
+
+  @override
   String get suggestions => '建议';
 
   @override
@@ -2931,7 +2949,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hadithMulk => '《古兰经》中有一章三十节，为一个人求情，直到他获得饶恕，那就是国权章。';
 
   @override
-  String get hadithMulkSource => '提尔密济圣训集 2891，哈桑';
+  String get hadithMulkSource => '提尔密济圣训集 2891';
 
   @override
   String get hadithMonth =>

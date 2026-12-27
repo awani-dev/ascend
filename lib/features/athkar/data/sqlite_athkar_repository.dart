@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/hadith.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -75,6 +76,22 @@ final class SqliteAthkarRepository implements AthkarRepository {
     prayers: {
       if (row['prayers'] case final String names)
         for (final name in names.split(' ')) Prayer.values.byName(name),
+    },
+    reference: switch (row['link']) {
+      final String link => HadithReference(
+        link,
+        grade: HadithGrade.values.byName(row['grade'] as String),
+        by: HadithScholar.values.byName(row['graded_by'] as String),
+        isCompanion: row['companion'] == 1,
+      ),
+      _ => null,
+    },
+    verse: switch ((row['verse'] as String?)?.split(':')) {
+      [final surah, final ayah] => (
+        surah: int.parse(surah),
+        ayah: int.parse(ayah),
+      ),
+      _ => null,
     },
   );
 

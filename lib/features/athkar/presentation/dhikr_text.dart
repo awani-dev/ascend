@@ -1,11 +1,14 @@
 import 'dart:async';
 
 import 'package:ascend/core/back_to_top.dart';
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The words of one dhikr, what they mean and where they are from.
@@ -97,12 +100,31 @@ class DhikrText extends ConsumerWidget {
             children: [
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  source,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                child: switch (dhikr) {
+                  Dhikr(:final reference?) => HadithSource(
+                    source: source,
+                    reference: reference,
                   ),
-                ),
+                  Dhikr(:final verse?) => Wrap(
+                    crossAxisAlignment: .center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      ValuePill(
+                        context.l10n.navQuran,
+                        icon: Icons.verified_outlined,
+                      ),
+                      TextButton.icon(
+                        onPressed: () => unawaited(
+                          context.push('/read/${verse.surah}/${verse.ayah}'),
+                        ),
+                        icon: const Icon(Icons.menu_book_outlined, size: 18),
+                        label: Text(source),
+                      ),
+                    ],
+                  ),
+                  _ => Text(source),
+                },
               ),
               IconButton(
                 tooltip: context.l10n.share,
