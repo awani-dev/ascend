@@ -46,13 +46,12 @@ void main() {
             .withCount(item(id), count)
             .cueAfter(item(id));
 
-    test('each phrase after prayer, then the round', () {
-      expect(cue('afterPrayer', 0), HapticCue.count);
-      expect(cue('afterPrayer', 32), HapticCue.milestone);
-      expect(cue('afterPrayer', 65), HapticCue.milestone);
-      expect(cue('afterPrayer', 98), HapticCue.milestone);
-      expect(cue('afterPrayer', 99), HapticCue.complete);
-      expect(cue('afterPrayer', 100), HapticCue.count);
+    test('each phrase before sleep, then the round', () {
+      expect(cue('beforeSleep', 0), HapticCue.count);
+      expect(cue('beforeSleep', 32), HapticCue.milestone);
+      expect(cue('beforeSleep', 65), HapticCue.milestone);
+      expect(cue('beforeSleep', 99), HapticCue.complete);
+      expect(cue('beforeSleep', 100), HapticCue.count);
     });
 
     test('a hundred, a goal of your own, or no end', () {

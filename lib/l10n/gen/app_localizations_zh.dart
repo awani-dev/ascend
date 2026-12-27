@@ -1279,9 +1279,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tasbeehHint => '计数记主词，并附出处';
 
   @override
-  String get afterPrayer => '礼拜后';
-
-  @override
   String get beforeSleep => '睡前';
 
   @override

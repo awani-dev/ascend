@@ -4,6 +4,7 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
+import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
@@ -182,15 +183,19 @@ void main() {
     await tester.leave(10);
   });
 
-  testWidgets('the evening athkar are a step, once all are said', (
+  testWidgets('athkar that have a time are a step, once all are said', (
     tester,
   ) async {
-    for (final withDhikr in [false, true]) {
+    for (final (id, withDhikr) in [
+      ('evening', false),
+      ('evening', true),
+      (AthkarCategory.afterPrayerId, true),
+    ]) {
       final app = newApp(zad: ZadSettings(withDhikr: withDhikr));
-      await tester.open(app, '/athkar/evening');
+      await tester.open(app, '/athkar/$id');
       final scope = container(tester);
-      final session = scope.read(athkarSessionKeyProvider('evening'));
-      final items = scope.read(athkarItemsProvider('evening')).requireValue;
+      final session = scope.read(athkarSessionKeyProvider(id));
+      final items = scope.read(athkarItemsProvider(id)).requireValue;
       // All but the last repetition of the last one.
       final progress = scope.read(athkarProgressProvider(session).notifier);
       for (final dhikr in items) {
@@ -200,7 +205,7 @@ void main() {
         }
       }
       await tester.leave(10);
-      await tester.open(app, '/athkar/evening');
+      await tester.open(app, '/athkar/$id');
       expect((await app.services.zad.days()).steps, isEmpty);
       await tester.tap(
         find.bySemanticsLabel(RegExp('Count one repetition')).last,

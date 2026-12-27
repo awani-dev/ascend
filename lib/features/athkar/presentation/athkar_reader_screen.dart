@@ -53,7 +53,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
         .count(dhikr);
     final finished = count >= dhikr.repeat;
     final counts = ref.read(athkarProgressProvider(session)).value ?? const {};
-    if (AthkarCategory.isDaily(widget.categoryId) &&
+    if (AthkarCategory.hasTime(widget.categoryId) &&
         areAthkarSaid(items, counts)) {
       unawaited(ref.read(zadDaysProvider.notifier).finishDhikr());
       if (widget.categoryId == AthkarCategory.morningId) {

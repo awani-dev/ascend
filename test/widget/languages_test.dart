@@ -48,7 +48,7 @@ final _pages = [
     '/day',
     '/month',
   ],
-  ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
+  ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/beforeSleep'],
   ...['/location', '/reliability'],
   ...['/read-athkar/morning', '/read/2/255', '/read'],
   '/zad',

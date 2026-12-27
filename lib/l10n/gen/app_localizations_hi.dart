@@ -1329,9 +1329,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tasbeehHint => 'ज़िक्र गिनें, स्रोत के साथ';
 
   @override
-  String get afterPrayer => 'नमाज़ के बाद';
-
-  @override
   String get beforeSleep => 'सोने से पहले';
 
   @override

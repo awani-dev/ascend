@@ -1336,9 +1336,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tasbeehHint => 'Conte o dhikr, com a fonte';
 
   @override
-  String get afterPrayer => 'Depois da oração';
-
-  @override
   String get beforeSleep => 'Antes de dormir';
 
   @override

@@ -13,16 +13,16 @@ import 'package:sqlite3/sqlite3.dart';
 void main() {
   group('tasbeeh', () {
     test('the ring has a part for each phrase', () {
-      final prayer = tasbeehList.first;
+      final sleep = tasbeehList.firstWhere((t) => t.id == 'beforeSleep');
       List<double> after(int count) =>
           TasbeehCounts(day: CivilDate(2026, 3, 10))
-              .withCount(prayer, count)
-              .phraseFractions(prayer);
-      expect(after(0), [0, 0, 0, 0]);
-      expect(after(33), [1, 0, 0, 0]);
-      expect(after(66 + 11), [1, 1, closeTo(1 / 3, 0.001), 0]);
-      expect(after(100), [1, 1, 1, 1]);
-      expect(after(101), [closeTo(1 / 33, 0.001), 0, 0, 0]);
+              .withCount(sleep, count)
+              .phraseFractions(sleep);
+      expect(after(0), [0, 0, 0]);
+      expect(after(33), [1, 0, 0]);
+      expect(after(66 + 17), [1, 1, 0.5]);
+      expect(after(100), [1, 1, 1]);
+      expect(after(101), [closeTo(1 / 33, 0.001), 0, 0]);
       final free = tasbeehList.firstWhere((t) => t.narratedTotal == null);
       final counts = TasbeehCounts(day: CivilDate(2026, 3, 10));
       expect(counts.withCount(free, 7).phraseFractions(free), isEmpty);
@@ -49,14 +49,23 @@ void main() {
       }
     });
 
-    test('after prayer it moves through 33, 33, 33 and one', () {
-      final after = item('afterPrayer');
-      expect(after.narratedTotal, 100);
-      expect(after.at(32).step, after.steps[0]);
-      expect(after.at(33), (step: after.steps[1], done: 0));
-      expect(after.at(99), (step: after.steps[3], done: 0));
-      expect(after.at(100), (step: after.steps[3], done: 1));
-      expect(item('beforeSleep').narratedTotal, 100);
+    test('before sleep it moves through 33, 33 and 34', () {
+      final sleep = item('beforeSleep');
+      expect(sleep.narratedTotal, 100);
+      expect(sleep.at(32).step, sleep.steps[0]);
+      expect(sleep.at(33), (step: sleep.steps[1], done: 0));
+      expect(sleep.at(99), (step: sleep.steps[2], done: 33));
+      expect(sleep.at(100), (step: sleep.steps[2], done: 34));
+    });
+
+    test('a counter that is gone gives way to the first one', () {
+      final counts = TasbeehCounts(
+        day: CivilDate(2026, 3, 10),
+        counts: const {'afterPrayer': 40},
+        last: 'afterPrayer',
+      );
+      expect(counts.current, tasbeehList.first);
+      expect(counts.of(counts.current), 0);
     });
 
     test('counts are kept for the day, goals for longer', () async {

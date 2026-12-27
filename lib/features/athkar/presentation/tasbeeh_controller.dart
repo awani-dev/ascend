@@ -85,7 +85,6 @@ void openCounter(BuildContext context, TasbeehCounts? counts) {
 
 String? tasbeehHeading(BuildContext context, Tasbeeh item) =>
     switch (item.kind) {
-      TasbeehKind.afterPrayer => context.l10n.afterPrayer,
       TasbeehKind.beforeSleep => context.l10n.beforeSleep,
       TasbeehKind.single => null,
     };

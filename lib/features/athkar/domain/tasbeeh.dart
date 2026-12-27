@@ -20,7 +20,7 @@ typedef TasbeehStep = ({
   int? times,
 });
 
-enum TasbeehKind { afterPrayer, beforeSleep, single }
+enum TasbeehKind { beforeSleep, single }
 
 final class Tasbeeh {
   const new({

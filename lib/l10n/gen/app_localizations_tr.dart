@@ -1330,9 +1330,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tasbeehHint => 'Zikri kaynağıyla sayın';
 
   @override
-  String get afterPrayer => 'Namazdan sonra';
-
-  @override
   String get beforeSleep => 'Uykudan önce';
 
   @override

@@ -1351,9 +1351,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tasbeehHint => 'Счёт зикра с источником';
 
   @override
-  String get afterPrayer => 'После намаза';
-
-  @override
   String get beforeSleep => 'Перед сном';
 
   @override

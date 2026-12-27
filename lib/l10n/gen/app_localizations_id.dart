@@ -1329,9 +1329,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get tasbeehHint => 'Hitung zikir beserta sumbernya';
 
   @override
-  String get afterPrayer => 'Setelah salat';
-
-  @override
   String get beforeSleep => 'Sebelum tidur';
 
   @override

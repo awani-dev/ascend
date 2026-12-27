@@ -51,53 +51,9 @@ const _tahlil = (
   ),
 );
 
-/// All counters, in the order shown.
+/// All counters, in the order shown. The tasbih after prayer is not one: the
+/// athkar after prayer count it, and start again with each prayer.
 final List<Tasbeeh> tasbeehList = List.unmodifiable([
-  Tasbeeh(
-    id: 'afterPrayer',
-    kind: TasbeehKind.afterPrayer,
-    steps: [
-      (
-        arabic: _subhanAllah.arabic,
-        latin: _subhanAllah.latin,
-        meaning: _subhanAllah.meaning,
-        times: 33,
-      ),
-      (
-        arabic: _alhamdulillah.arabic,
-        latin: _alhamdulillah.latin,
-        meaning: _alhamdulillah.meaning,
-        times: 33,
-      ),
-      (
-        arabic: _allahuAkbar.arabic,
-        latin: _allahuAkbar.latin,
-        meaning: _allahuAkbar.meaning,
-        times: 33,
-      ),
-      (
-        arabic: _tahlil.arabic,
-        latin: _tahlil.latin,
-        meaning: _tahlil.meaning,
-        times: 1,
-      ),
-    ],
-    virtue: (
-      ar: 'من قالها دبر كل صلاة غُفرت خطاياه وإن كانت مثل زبد البحر.',
-      en:
-          'Said after each prayer: sins are forgiven, even if they are like '
-          'the foam of the sea.',
-      fr:
-          'Après chaque prière : les péchés sont pardonnés, même s’ils sont '
-          'comme l’écume de la mer.',
-    ),
-    source: (
-      ar: 'مسلم، برقم 597',
-      en: 'Sahih Muslim 597',
-      fr: 'Sahih Muslim 597',
-    ),
-    reference: const HadithReference.muslim(597),
-  ),
   const Tasbeeh(
     id: 'subhanWaBihamdih',
     name: (

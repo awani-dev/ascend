@@ -1350,9 +1350,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasbeehHint => 'عدّاد الأذكار مع مصادرها';
 
   @override
-  String get afterPrayer => 'بعد الصلاة';
-
-  @override
   String get beforeSleep => 'عند النوم';
 
   @override

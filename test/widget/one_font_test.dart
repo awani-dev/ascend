@@ -33,7 +33,7 @@ void main() {
     for (final path in [
       ...['/', '/day', '/month', '/calendar', '/moon', '/qibla', '/fasting'],
       ...['/quran', '/athkar', '/alarms', '/settings', '/location'],
-      ...['/tasbeeh', '/tasbeeh/afterPrayer', '/section/appearance'],
+      ...['/tasbeeh', '/tasbeeh/beforeSleep', '/section/appearance'],
       ...['/zad', '/zad/hifz', '/zad/milestones', '/reliability'],
     ]) {
       router.go(path);

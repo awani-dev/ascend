@@ -425,7 +425,7 @@ void main() {
     await start(tester, hour: 14);
     final tile = find.byType(DhikrTile);
     Finder on(Finder what) => find.descendant(of: tile, matching: what);
-    expect(on(find.text('After prayer')), findsOneWidget);
+    expect(on(find.text('Subhan Allahi wa bihamdih')), findsOneWidget);
     await tester.tapOn(tile);
     await tester.tap(find.byKey(const ValueKey('tasbeeh-tap')));
     await tester.settle(10);

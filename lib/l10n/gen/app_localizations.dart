@@ -2433,12 +2433,6 @@ abstract class AppLocalizations {
   /// **'Count dhikr, with its source'**
   String get tasbeehHint;
 
-  /// No description provided for @afterPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'After prayer'**
-  String get afterPrayer;
-
   /// No description provided for @beforeSleep.
   ///
   /// In en, this message translates to:

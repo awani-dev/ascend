@@ -329,7 +329,7 @@ void main() {
         '/calendar',
         '/fasting',
       ],
-      ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/afterPrayer'],
+      ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/beforeSleep'],
       ...['/read-athkar/morning', '/read/2/255', '/read'],
       '/section/notifications',
     ]) {

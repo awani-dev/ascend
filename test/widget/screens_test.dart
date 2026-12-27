@@ -448,7 +448,7 @@ void main() {
     await tester.start(a);
     unawaited(
       GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .push('/tasbeeh/afterPrayer'),
+          .push('/tasbeeh/subhanWaBihamdih'),
     );
     await tester.settle();
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
@@ -460,13 +460,14 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 80)),
     );
 
+    final words = find.text(tasbeehList[1].steps.first.meaning.en);
     await tester.drag(ring, const Offset(-300, 0));
     await tester.settle();
-    expect(find.text('Glory and praise be to Allah'), findsOneWidget);
+    expect(words, findsOneWidget);
     expect(a.device.pulses.last.$1, HapticCue.change);
     expect(find.textContaining('Today: 0'), findsOneWidget);
     // The words count too.
-    await tester.tap(find.text('Glory and praise be to Allah'));
+    await tester.tap(words);
     await tester.settle();
     expect(find.textContaining('Today: 1'), findsOneWidget);
 
@@ -518,7 +519,7 @@ void main() {
     await tester.start(a);
     unawaited(
       GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .push('/tasbeeh/afterPrayer'),
+          .push('/tasbeeh/beforeSleep'),
     );
     await tester.settle();
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
@@ -527,7 +528,7 @@ void main() {
       await tester.pump();
     }
     expect(a.device.pulses, [
-      for (var i = 0; i < 3; i++) (HapticCue.milestone, 30),
+      for (var i = 0; i < 2; i++) (HapticCue.milestone, 30),
       (HapticCue.complete, 30),
     ]);
     await tester.leave();
@@ -977,8 +978,8 @@ void main() {
     await tester.openTab('Athkar');
     await tester.tap(find.textContaining('Dhikr counter'));
     await tester.settle();
-    await tester.tap(find.text('After prayer'));
-    await tester.settle();
+    await tester.scrollUntilVisible(find.text('Before sleep'), 200);
+    await tester.tapOn(find.text('Before sleep'));
     final ring = find.byKey(const ValueKey('tasbeeh-tap'));
     for (var i = 0; i < 33; i++) {
       await tester.tap(ring);

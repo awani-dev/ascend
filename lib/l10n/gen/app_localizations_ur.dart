@@ -1331,9 +1331,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tasbeehHint => 'ذکر گنیں، حوالے کے ساتھ';
 
   @override
-  String get afterPrayer => 'نماز کے بعد';
-
-  @override
   String get beforeSleep => 'سونے سے پہلے';
 
   @override

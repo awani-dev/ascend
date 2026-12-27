@@ -1333,9 +1333,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasbeehHint => 'Count dhikr, with its source';
 
   @override
-  String get afterPrayer => 'After prayer';
-
-  @override
   String get beforeSleep => 'Before sleep';
 
   @override
