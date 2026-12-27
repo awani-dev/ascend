@@ -1801,6 +1801,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get monthTitle => 'Monatszeiten';
 
   @override
+  String get downloadTimes => 'Gebetszeiten herunterladen';
+
+  @override
+  String get ownPeriod => 'Anderer Zeitraum';
+
+  @override
+  String get filePdf => 'PDF zum Drucken';
+
+  @override
+  String get fileCalendar => 'Kalender-App';
+
+  @override
+  String get fileCalendarHint =>
+      'Trägt jedes Gebet in deinen Kalender ein. Die Einträge ändern sich nicht, wenn du hier Ort oder Methode änderst.';
+
+  @override
   String get importHint =>
       'Ersetzt Einstellungen, Wecker, Lesezeichen und Fortschritt auf diesem Handy.';
 

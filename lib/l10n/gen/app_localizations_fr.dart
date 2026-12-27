@@ -1808,6 +1808,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthTitle => 'Horaires du mois';
 
   @override
+  String get downloadTimes => 'Télécharger les horaires de prière';
+
+  @override
+  String get ownPeriod => 'Autre période';
+
+  @override
+  String get filePdf => 'PDF à imprimer';
+
+  @override
+  String get fileCalendar => 'Appli d’agenda';
+
+  @override
+  String get fileCalendarHint =>
+      'Ajoute chaque prière à votre agenda. Les entrées ne changent pas si vous changez ici de lieu ou de méthode.';
+
+  @override
   String get importHint =>
       'Remplace vos réglages, alarmes, signets et progrès sur ce téléphone.';
 

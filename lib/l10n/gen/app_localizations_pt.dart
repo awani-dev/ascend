@@ -1798,6 +1798,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monthTitle => 'Horários do mês';
 
   @override
+  String get downloadTimes => 'Baixar os horários de oração';
+
+  @override
+  String get ownPeriod => 'Outro período';
+
+  @override
+  String get filePdf => 'PDF para imprimir';
+
+  @override
+  String get fileCalendar => 'App de calendário';
+
+  @override
+  String get fileCalendarHint =>
+      'Adiciona cada oração ao seu calendário. As entradas não mudam se você mudar o lugar ou o método aqui.';
+
+  @override
   String get importHint =>
       'Substitui seus ajustes, alarmes, marcadores e progresso neste celular.';
 

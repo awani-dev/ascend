@@ -1,17 +1,18 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:ascend/core/controls/choice_chips.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
-import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
+import 'package:ascend/features/sharing/presentation/file_buttons.dart';
 import 'package:ascend/features/sharing/presentation/text_picture.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -66,34 +67,17 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
   var _withWords = true;
   late int _seed = ref.read(settingsProvider).appearance.seedColor;
 
-  Future<void> _use(
-    Future<void> Function(String name, String type, Uint8List bytes) action,
-  ) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final failed = context.l10n.fileFailed;
-    final log = ref.read(servicesProvider).log;
-    final route = ModalRoute.of(context);
-    try {
-      final boundary =
-          _picture.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final image = await boundary.toImage(pixelRatio: PictureShape.sharpness);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      image.dispose();
-      await action('ascend.png', 'image/png', Uint8List.sublistView(data!));
-    } on Exception catch (error, stack) {
-      log.add(error, stack);
-      route?.closeIfOpen();
-      messenger.say(failed);
-    }
-  }
-
-  Future<void> _save(String name, String type, Uint8List bytes) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final saved = context.l10n.saved;
-    final route = ModalRoute.of(context);
-    if (!await ref.read(servicesProvider).files.save(name, type, bytes)) return;
-    route?.closeIfOpen();
-    messenger.say(saved);
+  Future<NewFile> _draw() async {
+    final boundary =
+        _picture.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: PictureShape.sharpness);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    return (
+      name: 'ascend.png',
+      type: 'image/png',
+      bytes: Uint8List.sublistView(data!),
+    );
   }
 
   @override
@@ -143,7 +127,7 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
               ),
             ),
           ),
-          _Choices(
+          ChoiceChips(
             {
               PictureShape.square: l10n.imageSquare,
               PictureShape.portrait: l10n.imagePortrait,
@@ -152,7 +136,7 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
             chosen: _shape,
             onChosen: (shape) => setState(() => _shape = shape),
           ),
-          _Choices(
+          ChoiceChips(
             {
               _Look.colored: l10n.imageColored,
               _Look.light: l10n.themeLight,
@@ -174,43 +158,9 @@ class _ImageSheetState extends ConsumerState<_ImageSheet> {
               value: _withWords,
               onChanged: (on) => setState(() => _withWords = on),
             ),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
-            onPressed: () =>
-                unawaited(_use(ref.read(servicesProvider).device.shareFile)),
-            icon: const Icon(Icons.share_outlined),
-            label: Text(l10n.share),
-          ),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(minimumSize: ButtonSize.other),
-            onPressed: () => unawaited(_use(_save)),
-            icon: const Icon(Icons.save_alt_outlined),
-            label: Text(l10n.save),
-          ),
+          FileButtons(make: _draw),
         ],
       ),
     );
   }
-}
-
-class _Choices<T> extends StatelessWidget {
-  const new(this.names, {required this.chosen, required this.onChosen});
-
-  final Map<T, String> names;
-  final T chosen;
-  final ValueChanged<T> onChosen;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: Space.sm,
-    runSpacing: Space.xs,
-    children: [
-      for (final MapEntry(key: value, value: name) in names.entries)
-        ChoiceChip(
-          label: Text(name),
-          selected: value == chosen,
-          onSelected: (_) => onChosen(value),
-        ),
-    ],
-  );
 }

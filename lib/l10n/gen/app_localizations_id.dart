@@ -1789,6 +1789,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get monthTitle => 'Waktu sebulan';
 
   @override
+  String get downloadTimes => 'Unduh jadwal salat';
+
+  @override
+  String get ownPeriod => 'Periode lain';
+
+  @override
+  String get filePdf => 'PDF untuk dicetak';
+
+  @override
+  String get fileCalendar => 'Aplikasi kalender';
+
+  @override
+  String get fileCalendarHint =>
+      'Menambahkan setiap salat ke kalender Anda. Entri tidak berubah bila Anda mengganti tempat atau metode di sini.';
+
+  @override
   String get importHint =>
       'Menggantikan setelan, alarm, penanda, dan kemajuan di ponsel ini.';
 

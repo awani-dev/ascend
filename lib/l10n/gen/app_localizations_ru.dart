@@ -1819,6 +1819,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthTitle => 'Время на месяц';
 
   @override
+  String get downloadTimes => 'Скачать время намаза';
+
+  @override
+  String get ownPeriod => 'Другой период';
+
+  @override
+  String get filePdf => 'PDF для печати';
+
+  @override
+  String get fileCalendar => 'Календарь';
+
+  @override
+  String get fileCalendarHint =>
+      'Добавляет каждый намаз в ваш календарь. Записи не изменятся, если сменить здесь место или метод.';
+
+  @override
   String get importHint =>
       'Заменит настройки, будильники, закладки и прогресс на этом телефоне.';
 

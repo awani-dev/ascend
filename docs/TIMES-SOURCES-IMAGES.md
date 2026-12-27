@@ -74,8 +74,8 @@ tables of Morocco, Jordan, Egypt and Brunei, which could not be read.
 
 ## 4. The calendar of a period
 
-- A sheet from the page of the month: this month, next month, Ramadan, this year,
-  or any period up to a year.
+- A sheet from the page of the month: the month on show, Ramadan, the year, or any
+  other period.
 - Two files: a PDF to print, one page for each month, and an ICS file for the
   phone's own calendar.
 - The PDF holds pictures of pages drawn by Flutter, so that it needs no PDF package

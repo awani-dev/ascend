@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -5,6 +7,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/prayer_times/presentation/calendar_sheet.dart';
 import 'package:ascend/features/prayer_times/presentation/month_days.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,6 +58,19 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
             onPressed: () =>
                 _show(null, forward: today.differenceInDays(span.first) > 0),
             child: Text(l10n.today),
+          ),
+        if (schedule != null)
+          IconButton(
+            tooltip: l10n.downloadTimes,
+            onPressed: () => unawaited(
+              showCalendarSheet(
+                context,
+                schedule: schedule,
+                month: span,
+                isHijri: _isHijri,
+              ),
+            ),
+            icon: const Icon(Icons.download_outlined),
           ),
       ],
       slivers: [

@@ -1793,6 +1793,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthTitle => 'Monthly times';
 
   @override
+  String get downloadTimes => 'Download prayer times';
+
+  @override
+  String get ownPeriod => 'Other period';
+
+  @override
+  String get filePdf => 'PDF to print';
+
+  @override
+  String get fileCalendar => 'Calendar app';
+
+  @override
+  String get fileCalendarHint =>
+      'Adds each prayer to your calendar as an entry. The entries do not change when you change your place or method here.';
+
+  @override
   String get importHint =>
       'Replaces your settings, alarms, bookmarks and progress on this phone.';
 

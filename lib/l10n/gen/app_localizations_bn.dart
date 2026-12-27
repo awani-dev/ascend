@@ -1783,6 +1783,22 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monthTitle => 'মাসের সময়সূচি';
 
   @override
+  String get downloadTimes => 'নামাজের সময় ডাউনলোড করুন';
+
+  @override
+  String get ownPeriod => 'অন্য সময়কাল';
+
+  @override
+  String get filePdf => 'প্রিন্টের জন্য PDF';
+
+  @override
+  String get fileCalendar => 'ক্যালেন্ডার অ্যাপ';
+
+  @override
+  String get fileCalendarHint =>
+      'প্রতিটি নামাজ আপনার ক্যালেন্ডারে যোগ করে। এখানে স্থান বা পদ্ধতি বদলালে সেগুলো বদলায় না।';
+
+  @override
   String get importHint =>
       'এই ফোনের সেটিংস, অ্যালার্ম, বুকমার্ক ও অগ্রগতি বদলে দেয়।';
 

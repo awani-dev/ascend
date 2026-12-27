@@ -1790,6 +1790,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthTitle => 'Aylık vakitler';
 
   @override
+  String get downloadTimes => 'Namaz vakitlerini indir';
+
+  @override
+  String get ownPeriod => 'Başka bir dönem';
+
+  @override
+  String get filePdf => 'Yazdırmak için PDF';
+
+  @override
+  String get fileCalendar => 'Takvim uygulaması';
+
+  @override
+  String get fileCalendarHint =>
+      'Her namazı takviminize ekler. Burada yeri veya yöntemi değiştirirseniz kayıtlar değişmez.';
+
+  @override
   String get importHint =>
       'Bu telefondaki ayar, alarm, yer imi ve ilerlemenin yerini alır.';
 

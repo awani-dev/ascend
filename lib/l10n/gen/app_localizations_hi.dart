@@ -1789,6 +1789,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get monthTitle => 'महीने का समय';
 
   @override
+  String get downloadTimes => 'नमाज़ के समय डाउनलोड करें';
+
+  @override
+  String get ownPeriod => 'दूसरी अवधि';
+
+  @override
+  String get filePdf => 'प्रिंट के लिए PDF';
+
+  @override
+  String get fileCalendar => 'कैलेंडर ऐप';
+
+  @override
+  String get fileCalendarHint =>
+      'हर नमाज़ को आपके कैलेंडर में जोड़ता है। यहाँ जगह या तरीका बदलने पर वे नहीं बदलतीं।';
+
+  @override
   String get importHint =>
       'इस फ़ोन की सेटिंग, अलार्म, बुकमार्क और प्रगति को बदल देता है।';
 

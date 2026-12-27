@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
@@ -152,6 +154,48 @@ void main() {
     app.files.isFull = true;
     await make('Portrait', 'Save');
     expect(find.textContaining('The phone may be full.'), findsOne);
+  });
+
+  testWidgets('the times of a period can be saved to print or for a calendar', (
+    tester,
+  ) async {
+    final router = await start(tester);
+    router.go('/month');
+    await tester.load();
+    Future<String> save(String period, String kind, String file) async {
+      await tester.tap(find.byTooltip('Download prayer times'));
+      await tester.load();
+      await tester.tapOn(find.text(period).last);
+      await tester.tapOn(find.text(kind));
+      await tester.tapOn(find.text('Save'));
+      while (!app.files.saved.containsKey(file)) {
+        await tester.load();
+      }
+      await tester.load();
+      expect(find.text('Saved'), findsOne);
+      return latin1.decode(app.files.saved[file]!);
+    }
+
+    final march = await save(
+      'March 2026',
+      'PDF to print',
+      'ascend-2026-03-01_2026-03-31.pdf',
+    );
+    expect(march, startsWith('%PDF'));
+    expect(march, contains('/Count 1 '));
+    final year = await save(
+      '2026',
+      'PDF to print',
+      'ascend-2026-01-01_2026-12-31.pdf',
+    );
+    expect(year, contains('/Count 12 '));
+    // It is Ramadan already.
+    final ramadan = await save(
+      'Ramadan 1447',
+      'Calendar app',
+      'ascend-2026-02-18_2026-03-19.ics',
+    );
+    expect('BEGIN:VEVENT'.allMatches(ramadan), hasLength(30 * 5));
   });
 
   testWidgets('a suggested alarm can be checked, then saved', (tester) async {

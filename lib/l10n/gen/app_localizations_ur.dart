@@ -1790,6 +1790,22 @@ class AppLocalizationsUr extends AppLocalizations {
   String get monthTitle => 'مہینے کے اوقات';
 
   @override
+  String get downloadTimes => 'نماز کے اوقات ڈاؤن لوڈ کریں';
+
+  @override
+  String get ownPeriod => 'کوئی اور مدت';
+
+  @override
+  String get filePdf => 'پرنٹ کے لیے PDF';
+
+  @override
+  String get fileCalendar => 'کیلنڈر ایپ';
+
+  @override
+  String get fileCalendarHint =>
+      'ہر نماز آپ کے کیلنڈر میں شامل کرتا ہے۔ یہاں جگہ یا طریقہ بدلنے سے اندراجات نہیں بدلتے۔';
+
+  @override
   String get importHint =>
       'اس فون کی ترتیبات، الارم، نشانیاں اور پیش رفت بدل دیتا ہے۔';
 

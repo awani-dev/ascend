@@ -1721,6 +1721,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthTitle => '本月时间';
 
   @override
+  String get downloadTimes => '下载礼拜时间';
+
+  @override
+  String get ownPeriod => '其他时段';
+
+  @override
+  String get filePdf => '可打印的 PDF';
+
+  @override
+  String get fileCalendar => '日历应用';
+
+  @override
+  String get fileCalendarHint => '将每次礼拜加入您的日历。在此更改地点或计算方法后，已加入的条目不会变化。';
+
+  @override
   String get importHint => '将替换这部手机上的设置、闹钟、书签和进度。';
 
   @override

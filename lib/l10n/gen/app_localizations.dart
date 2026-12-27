@@ -3225,6 +3225,36 @@ abstract class AppLocalizations {
   /// **'Monthly times'**
   String get monthTitle;
 
+  /// No description provided for @downloadTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Download prayer times'**
+  String get downloadTimes;
+
+  /// No description provided for @ownPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Other period'**
+  String get ownPeriod;
+
+  /// No description provided for @filePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to print'**
+  String get filePdf;
+
+  /// No description provided for @fileCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar app'**
+  String get fileCalendar;
+
+  /// No description provided for @fileCalendarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds each prayer to your calendar as an entry. The entries do not change when you change your place or method here.'**
+  String get fileCalendarHint;
+
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:

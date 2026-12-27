@@ -1800,6 +1800,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get monthTitle => 'Horarios del mes';
 
   @override
+  String get downloadTimes => 'Descargar los horarios de oración';
+
+  @override
+  String get ownPeriod => 'Otro período';
+
+  @override
+  String get filePdf => 'PDF para imprimir';
+
+  @override
+  String get fileCalendar => 'App de calendario';
+
+  @override
+  String get fileCalendarHint =>
+      'Añade cada oración a tu calendario. Las entradas no cambian si aquí cambias de lugar o de método.';
+
+  @override
   String get importHint =>
       'Reemplaza tus ajustes, alarmas, marcadores y progreso en este teléfono.';
 

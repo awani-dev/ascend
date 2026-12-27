@@ -1821,6 +1821,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get monthTitle => 'مواقيت الشهر';
 
   @override
+  String get downloadTimes => 'تنزيل مواقيت الصلاة';
+
+  @override
+  String get ownPeriod => 'فترة أخرى';
+
+  @override
+  String get filePdf => 'PDF للطباعة';
+
+  @override
+  String get fileCalendar => 'تطبيق تقويم';
+
+  @override
+  String get fileCalendarHint =>
+      'يضيف كل صلاة إلى تقويمك كموعد. لا تتغير المواعيد إذا غيّرت المكان أو طريقة الحساب هنا.';
+
+  @override
   String get importHint =>
       'تحلّ محلّ إعداداتك ومنبّهاتك وعلاماتك وتقدّمك على هذا الهاتف.';
 
