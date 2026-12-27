@@ -1041,6 +1041,30 @@ abstract class AppLocalizations {
   /// **'Method'**
   String get method;
 
+  /// No description provided for @ownAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'Own angles'**
+  String get ownAngles;
+
+  /// No description provided for @ownAnglesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How far the sun is below the horizon. Your mosque can tell you its angles.'**
+  String get ownAnglesHint;
+
+  /// No description provided for @fajrAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr angle'**
+  String get fajrAngle;
+
+  /// No description provided for @ishaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha angle'**
+  String get ishaAngle;
+
   /// No description provided for @madhab.
   ///
   /// In en, this message translates to:

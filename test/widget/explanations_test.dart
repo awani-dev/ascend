@@ -143,6 +143,26 @@ void main() {
     await tester.leave(3);
   });
 
+  testWidgets('own angles show their sliders, and are kept', (tester) async {
+    final app = TestApp(
+      now: now,
+      settings: base.copyWith(
+        calculation: const CalculationSettings(method: PrayerMethod.custom),
+      ),
+    );
+    await tester.openAll(app, '/section/calculation');
+    expect(find.text('Own angles'), findsOneWidget);
+    await tester.tap(find.byTooltip('Increase Fajr angle'));
+    await tester.load();
+    expect(app.store.value.calculation.fajrAngle, 18.5);
+    expect(find.text('18.5°'), findsOneWidget);
+    await tester.tap(find.text('Use the usual method for my country'));
+    await tester.load();
+    expect(find.text('Fajr angle'), findsNothing);
+    expect(app.store.value.calculation.fajrAngle, 18.5);
+    await tester.leave(3);
+  });
+
   testWidgets('on iPhone nothing is shown that does nothing there', (
     tester,
   ) async {

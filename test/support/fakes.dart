@@ -100,6 +100,7 @@ final class FixedTimesCalculator implements PrayerTimesCalculator {
   @override
   Result<PrayerDay> compute({
     required CivilDate date,
+    required DateTime noon,
     required GeoPoint point,
     required CalculationSettings settings,
   }) => Ok(

@@ -45,6 +45,8 @@ final _custom = AppSettings(
     madhab: AsrMadhab.hanafi,
     highLatitude: HighLatitudeMode.twilightAngle,
     adjustments: {Prayer.fajr: -3, Prayer.isha: 4},
+    fajrAngle: 19.5,
+    ishaAngle: 16.5,
   ),
   display: const DisplaySettings(
     language: AppLanguage.arabic,

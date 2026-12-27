@@ -545,6 +545,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get method => 'Yöntem';
 
   @override
+  String get ownAngles => 'Kendi açılarım';
+
+  @override
+  String get ownAnglesHint =>
+      'Güneşin ufkun ne kadar altında olduğu. Caminiz kendi açılarını söyleyebilir.';
+
+  @override
+  String get fajrAngle => 'İmsak açısı';
+
+  @override
+  String get ishaAngle => 'Yatsı açısı';
+
+  @override
   String get madhab => 'İkindi vakti';
 
   @override

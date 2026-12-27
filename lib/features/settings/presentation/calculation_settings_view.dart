@@ -15,19 +15,23 @@ class CalculationSettingsView extends ConsumerWidget {
   const new({super.key});
 
   /// The minutes that the user's mosque differs by have nothing to do with the
-  /// method, so they stay.
+  /// method, so they stay. So do the angles of their own.
   void _useSuggested(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final AppSettings(:calculation, :place) = ref.read(settingsProvider);
-    final suggested = CalculationSettings.suggestedFor(place?.countryCode)
-        .copyWith(adjustments: calculation.adjustments);
+    final usual = CalculationSettings.suggestedFor(place?.countryCode);
+    final suggested = calculation.copyWith(
+      method: usual.method,
+      madhab: usual.madhab,
+      highLatitude: usual.highLatitude,
+    );
     // The undo works after this page has closed too.
     final notifier = ref.read(settingsProvider.notifier);
     void set(CalculationSettings value) =>
         unawaited(notifier.change((s) => s.copyWith(calculation: value)));
     set(suggested);
     ScaffoldMessenger.of(context).say(
-      '${l10n.method}: ${suggested.method.nameFor(context.languageCode)}',
+      '${l10n.method}: ${ref.formatter(context).method(suggested.method)}',
       action: (label: l10n.undo, onTap: () => set(calculation)),
     );
   }
@@ -46,12 +50,36 @@ class CalculationSettingsView extends ConsumerWidget {
           label: l10n.method,
           value: calculation.method,
           hint: l10n.methodHint,
-          options: {
-            for (final m in PrayerMethod.values)
-              m: m.nameFor(context.languageCode),
-          },
+          options: {for (final m in PrayerMethod.values) m: format.method(m)},
           onChanged: (m) => set(calculation.copyWith(method: m)),
         ),
+        if (calculation.method == PrayerMethod.custom) ...[
+          for (final (label, angle, usual, change) in [
+            (
+              l10n.fajrAngle,
+              calculation.fajrAngle,
+              CalculationSettings.defaultFajrAngle,
+              (double v) => calculation.copyWith(fajrAngle: v),
+            ),
+            (
+              l10n.ishaAngle,
+              calculation.ishaAngle,
+              CalculationSettings.defaultIshaAngle,
+              (double v) => calculation.copyWith(ishaAngle: v),
+            ),
+          ])
+            SliderTile(
+              label: label,
+              value: angle,
+              format: (v) => format.digits('${v.toStringAsFixed(1)}°'),
+              min: CalculationSettings.minAngle,
+              max: CalculationSettings.maxAngle,
+              step: 0.5,
+              defaultValue: usual,
+              onChanged: (v) => set(change(v)),
+            ),
+          Text(l10n.ownAnglesHint),
+        ],
         ChoiceTile<AsrMadhab>(
           label: l10n.madhab,
           hint: l10n.madhabHint,

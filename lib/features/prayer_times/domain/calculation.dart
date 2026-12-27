@@ -28,19 +28,31 @@ enum PrayerMethod {
   france('Musulmans de France (UOIF)', 'مسلمو فرنسا'),
   portugal('Islamic Community of Lisbon', 'الجماعة الإسلامية في لشبونة'),
   turkiye('Diyanet, Türkiye', 'رئاسة الشؤون الدينية، تركيا'),
+  bosnian(
+    'Islamic Community in Bosnia and Herzegovina',
+    'المشيخة الإسلامية في البوسنة والهرسك',
+  ),
   russia(
     'Spiritual Administration of Muslims of Russia',
     'الإدارة الدينية لمسلمي روسيا',
+  ),
+  kazakhstan(
+    'Spiritual Administration of Muslims of Kazakhstan',
+    'الإدارة الدينية لمسلمي كازاخستان',
   ),
   dubai('Dubai', 'دبي'),
   gulf('Gulf Region', 'منطقة الخليج'),
   kuwait('Kuwait', 'الكويت'),
   qatar('Qatar', 'قطر'),
   jordan('Jordan', 'الأردن'),
+  malaysia('Malaysia (JAKIM)', 'ماليزيا'),
   singapore('Singapore (MUIS)', 'سنغافورة'),
   indonesian('Indonesia (Kemenag)', 'إندونيسيا'),
   tehran('Institute of Geophysics, Tehran', 'معهد الجيوفيزياء، طهران'),
-  jafari('Jafari (Leva Institute, Qum)', 'الجعفري (معهد ليفا، قم)');
+  jafari('Jafari (Leva Institute, Qum)', 'الجعفري (معهد ليفا، قم)'),
+
+  /// The angles that the user sets.
+  custom('Own angles', 'زوايا خاصة');
 
   new(this._name, this._arabicName);
 
@@ -72,8 +84,11 @@ enum PrayerMethod {
         'GB' || 'IE' => moonsighting,
         'FR' => france,
         'PT' => portugal,
+        'BA' => bosnian,
         'RU' => russia,
-        'SG' || 'MY' || 'BN' => singapore,
+        'KZ' => kazakhstan,
+        'MY' => malaysia,
+        'SG' || 'BN' => singapore,
         'ID' => indonesian,
         _ => muslimWorldLeague,
       };
@@ -84,7 +99,7 @@ enum AsrMadhab {
   hanafi;
 
   static AsrMadhab suggestedFor(String? countryCode) => switch (countryCode) {
-    'PK' || 'IN' || 'BD' || 'AF' || 'NP' => hanafi,
+    'PK' || 'IN' || 'BD' || 'AF' || 'NP' || 'KZ' => hanafi,
     _ => shafi,
   };
 }
@@ -103,6 +118,8 @@ final class CalculationSettings {
     this.madhab = AsrMadhab.shafi,
     this.highLatitude = HighLatitudeMode.automatic,
     this.adjustments = const {},
+    this.fajrAngle = defaultFajrAngle,
+    this.ishaAngle = defaultIshaAngle,
   });
 
   factory suggestedFor(String? countryCode) => CalculationSettings(
@@ -121,7 +138,19 @@ final class CalculationSettings {
           in (json['adjustments']! as Map<String, Object?>).entries)
         Prayer.values.byName(key): value! as int,
     },
+    fajrAngle: _angle(json['fajrAngle'], defaultFajrAngle),
+    ishaAngle: _angle(json['ishaAngle'], defaultIshaAngle),
   );
+
+  /// Settings from before the angles have none.
+  static double _angle(Object? json, double otherwise) =>
+      ((json ?? otherwise) as num).toDouble().clamp(minAngle, maxAngle);
+
+  /// Known methods lie between 12 and 20 degrees.
+  static const double minAngle = 10;
+  static const double maxAngle = 22;
+  static const double defaultFajrAngle = 18;
+  static const double defaultIshaAngle = 17;
 
   /// Largest manual correction offered, in minutes.
   static const maxAdjustment = 60;
@@ -133,6 +162,10 @@ final class CalculationSettings {
   /// Manual per-prayer correction in minutes. Missing means zero.
   final Map<Prayer, int> adjustments;
 
+  /// How far the sun is below the horizon, for [PrayerMethod.custom].
+  final double fajrAngle;
+  final double ishaAngle;
+
   int adjustmentFor(Prayer prayer) => adjustments[prayer] ?? 0;
 
   CalculationSettings copyWith({
@@ -140,11 +173,15 @@ final class CalculationSettings {
     AsrMadhab? madhab,
     HighLatitudeMode? highLatitude,
     Map<Prayer, int>? adjustments,
+    double? fajrAngle,
+    double? ishaAngle,
   }) => CalculationSettings(
     method: method ?? this.method,
     madhab: madhab ?? this.madhab,
     highLatitude: highLatitude ?? this.highLatitude,
     adjustments: adjustments ?? this.adjustments,
+    fajrAngle: fajrAngle ?? this.fajrAngle,
+    ishaAngle: ishaAngle ?? this.ishaAngle,
   );
 
   Map<String, Object?> toJson() => {
@@ -154,5 +191,7 @@ final class CalculationSettings {
     'adjustments': {
       for (final MapEntry(:key, :value) in adjustments.entries) key.name: value,
     },
+    'fajrAngle': fajrAngle,
+    'ishaAngle': ishaAngle,
   };
 }

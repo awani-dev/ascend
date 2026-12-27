@@ -546,6 +546,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get method => 'طریقہ';
 
   @override
+  String get ownAngles => 'اپنے زاویے';
+
+  @override
+  String get ownAnglesHint =>
+      'سورج افق سے کتنا نیچے ہے۔ آپ کی مسجد اپنے زاویے بتا سکتی ہے۔';
+
+  @override
+  String get fajrAngle => 'فجر کا زاویہ';
+
+  @override
+  String get ishaAngle => 'عشاء کا زاویہ';
+
+  @override
   String get madhab => 'عصر کا وقت';
 
   @override

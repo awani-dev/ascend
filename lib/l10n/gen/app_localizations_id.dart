@@ -544,6 +544,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get method => 'Metode';
 
   @override
+  String get ownAngles => 'Sudut sendiri';
+
+  @override
+  String get ownAnglesHint =>
+      'Seberapa jauh matahari di bawah ufuk. Masjid Anda dapat memberi tahu sudutnya.';
+
+  @override
+  String get fajrAngle => 'Sudut Subuh';
+
+  @override
+  String get ishaAngle => 'Sudut Isya';
+
+  @override
   String get madhab => 'Waktu Asar';
 
   @override

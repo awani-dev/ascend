@@ -532,6 +532,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get method => '方法';
 
   @override
+  String get ownAngles => '自定义角度';
+
+  @override
+  String get ownAnglesHint => '太阳在地平线以下的角度。可向您的清真寺询问其角度。';
+
+  @override
+  String get fajrAngle => '晨礼角度';
+
+  @override
+  String get ishaAngle => '宵礼角度';
+
+  @override
   String get madhab => '晡礼时间';
 
   @override

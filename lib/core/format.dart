@@ -3,6 +3,7 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
@@ -178,6 +179,10 @@ final class Formatter {
     11 => l10n.hijriMonth11,
     _ => l10n.hijriMonth12,
   };
+
+  String method(PrayerMethod method) => method == PrayerMethod.custom
+      ? l10n.ownAngles
+      : method.nameFor(display.language.code);
 
   String prayer(Prayer prayer) => switch (prayer) {
     Prayer.fajr => l10n.fajr,

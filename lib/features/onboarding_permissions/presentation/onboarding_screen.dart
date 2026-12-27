@@ -368,8 +368,9 @@ class _MethodStep extends ConsumerWidget {
           label: l10n.method,
           value: calculation.method,
           options: {
+            // Own angles are set in the settings.
             for (final m in PrayerMethod.values)
-              m: m.nameFor(context.languageCode),
+              if (m != PrayerMethod.custom) m: format.method(m),
           },
           onChanged: (m) => ref.change(
             (s) => s.copyWith(calculation: s.calculation.copyWith(method: m)),

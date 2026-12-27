@@ -548,6 +548,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get method => 'Method';
 
   @override
+  String get ownAngles => 'Own angles';
+
+  @override
+  String get ownAnglesHint =>
+      'How far the sun is below the horizon. Your mosque can tell you its angles.';
+
+  @override
+  String get fajrAngle => 'Fajr angle';
+
+  @override
+  String get ishaAngle => 'Isha angle';
+
+  @override
   String get madhab => 'Asr time';
 
   @override

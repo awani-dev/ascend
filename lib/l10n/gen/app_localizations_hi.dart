@@ -544,6 +544,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get method => 'विधि';
 
   @override
+  String get ownAngles => 'अपने कोण';
+
+  @override
+  String get ownAnglesHint =>
+      'सूरज क्षितिज से कितना नीचे है। आपकी मस्जिद अपने कोण बता सकती है।';
+
+  @override
+  String get fajrAngle => 'फ़ज्र का कोण';
+
+  @override
+  String get ishaAngle => 'इशा का कोण';
+
+  @override
   String get madhab => 'अस्र का समय';
 
   @override

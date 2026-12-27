@@ -98,8 +98,11 @@ final class PrayerDay {
 
 /// Swappable prayer-time engine. Must compute locally.
 abstract interface class PrayerTimesCalculator {
+  /// [noon] is 12:00 on the clocks there. It tells which day [date] is near the
+  /// date line.
   Result<PrayerDay> compute({
     required CivilDate date,
+    required DateTime noon,
     required GeoPoint point,
     required CalculationSettings settings,
   });
@@ -122,8 +125,12 @@ final class PrayerSchedule {
 
   Result<PrayerDay> day(CivilDate date) => _cache.putIfAbsent(
     date,
-    () =>
-        _calculator.compute(date: date, point: place.point, settings: settings),
+    () => _calculator.compute(
+      date: date,
+      noon: instantAt(date, const MinuteOfDay(12 * 60)),
+      point: place.point,
+      settings: settings,
+    ),
   );
 
   CivilDate dateAt(DateTime instant) => _zones.dateAt(instant, place.zoneId);

@@ -557,6 +557,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get method => 'Метод';
 
   @override
+  String get ownAngles => 'Свои углы';
+
+  @override
+  String get ownAnglesHint =>
+      'Насколько солнце ниже горизонта. Свои углы вам может назвать ваша мечеть.';
+
+  @override
+  String get fajrAngle => 'Угол Фаджра';
+
+  @override
+  String get ishaAngle => 'Угол Иша';
+
+  @override
   String get madhab => 'Время асра';
 
   @override

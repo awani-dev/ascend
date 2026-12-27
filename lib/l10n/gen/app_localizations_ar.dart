@@ -562,6 +562,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get method => 'الطريقة';
 
   @override
+  String get ownAngles => 'زوايا خاصة';
+
+  @override
+  String get ownAnglesHint =>
+      'مقدار انخفاض الشمس تحت الأفق. يمكن لمسجدك أن يخبرك بزاويتيه.';
+
+  @override
+  String get fajrAngle => 'زاوية الفجر';
+
+  @override
+  String get ishaAngle => 'زاوية العشاء';
+
+  @override
   String get madhab => 'وقت العصر';
 
   @override

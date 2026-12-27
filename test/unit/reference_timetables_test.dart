@@ -58,6 +58,7 @@ void main() {
           final date = CivilDate.parse(row['date'] as String);
           final day = (calculator.compute(
             date: date,
+            noon: zones.instantAt(date, const MinuteOfDay(720), zone),
             point: GeoPoint(
               (params['latitude'] as num).toDouble(),
               (params['longitude'] as num).toDouble(),
@@ -90,6 +91,10 @@ void main() {
       'Cape Town': (GeoPoint(-33.9258, 18.4232), 'Africa/Johannesburg'),
       'Jakarta': (GeoPoint(-6.2146, 106.8451), 'Asia/Jakarta'),
       'Oslo': (GeoPoint(59.9127, 10.7461), 'Europe/Oslo'),
+      // Both sides of the date line.
+      'Suva': (GeoPoint(-18.1416, 178.4419), 'Pacific/Fiji'),
+      'Nukualofa': (GeoPoint(-21.1394, -175.2049), 'Pacific/Tongatapu'),
+      'Adak': (GeoPoint(51.88, -176.6581), 'America/Adak'),
     };
     for (final MapEntry(key: name, value: (point, zone)) in cities.entries) {
       test('$name sunrise, noon and sunset within 2 minutes', () {
@@ -97,10 +102,13 @@ void main() {
           final date = CivilDate(2026, month, 15);
           final day = (calculator.compute(
             date: date,
+            noon: zones.instantAt(date, const MinuteOfDay(720), zone),
             point: point,
             settings: const CalculationSettings(),
           ) as Ok<PrayerDay>).value;
-          final sun = _noaa(date, point);
+          final sun = [-1, 0, 1]
+              .map((days) => _noaa(date.addDays(days), point))
+              .firstWhere((sun) => zones.dateAt(sun.noon, zone) == date);
           void near(Prayer prayer, DateTime expected) => expect(
             day[prayer].difference(expected).inSeconds.abs(),
             lessThanOrEqualTo(120),
@@ -151,6 +159,7 @@ void main() {
     for (final (latitude, month) in [(64.1, 6), (-54.8, 12), (69.6, 6)]) {
       final day = calculator.compute(
         date: CivilDate(2026, month, 21),
+        noon: DateTime.utc(2026, month, 21, 12),
         point: GeoPoint(latitude, 10),
         settings: const CalculationSettings(),
       );

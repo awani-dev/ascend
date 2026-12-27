@@ -508,6 +508,7 @@ final class _NoTimesCalculator implements PrayerTimesCalculator {
   @override
   Result<PrayerDay> compute({
     required CivilDate date,
+    required DateTime noon,
     required GeoPoint point,
     required CalculationSettings settings,
   }) => const Err(PrayerTimesUnavailable());

@@ -542,6 +542,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get method => 'পদ্ধতি';
 
   @override
+  String get ownAngles => 'নিজস্ব কোণ';
+
+  @override
+  String get ownAnglesHint =>
+      'সূর্য দিগন্তের কত নিচে। আপনার মসজিদ তাদের কোণ জানাতে পারে।';
+
+  @override
+  String get fajrAngle => 'ফজরের কোণ';
+
+  @override
+  String get ishaAngle => 'এশার কোণ';
+
+  @override
   String get madhab => 'আসরের সময়';
 
   @override
