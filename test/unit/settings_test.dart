@@ -53,6 +53,7 @@ final _custom = AppSettings(
     clock: ClockFormat.twelveHours,
     arabicDigits: true,
     firstWeekday: DateTime.monday,
+    showsOtherTimes: false,
   ),
   appearance: const AppearanceSettings(
     themeMode: AppThemeMode.dark,
@@ -283,6 +284,11 @@ void main() {
       (Words.translation, TextPlace.athkar): true,
       (Words.translation, TextPlace.counter): false,
     });
+  });
+
+  test('the other times show in settings from before they could be hidden', () {
+    final display = const DisplaySettings().toJson()..remove('showsOtherTimes');
+    expect(DisplaySettings.fromJson(display).showsOtherTimes, isTrue);
   });
 
   test('settings from before a commentary or a size was picked still load', () {

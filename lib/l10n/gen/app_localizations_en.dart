@@ -205,6 +205,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wholeDay => 'See the whole day';
 
   @override
+  String get onlyPrayers => 'Only the prayers';
+
+  @override
+  String get otherTimesHint =>
+      'Duha, midnight and the last third of the night, on the page of the whole day.';
+
+  @override
+  String get remindersStay => 'Their reminders still arrive';
+
+  @override
   String get doneToday => 'Done today';
 
   @override

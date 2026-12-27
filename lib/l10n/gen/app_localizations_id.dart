@@ -202,6 +202,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get wholeDay => 'Lihat sehari penuh';
 
   @override
+  String get onlyPrayers => 'Hanya salat';
+
+  @override
+  String get otherTimesHint =>
+      'Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
+
+  @override
+  String get remindersStay => 'Pengingatnya tetap datang';
+
+  @override
   String get doneToday => 'Selesai hari ini';
 
   @override

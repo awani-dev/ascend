@@ -211,6 +211,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wholeDay => 'Весь день';
 
   @override
+  String get onlyPrayers => 'Только намазы';
+
+  @override
+  String get otherTimesHint =>
+      'Духа, полночь и последняя треть ночи на странице всего дня.';
+
+  @override
+  String get remindersStay => 'Напоминания о них приходят по-прежнему';
+
+  @override
   String get doneToday => 'На сегодня всё';
 
   @override

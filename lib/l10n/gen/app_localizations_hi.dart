@@ -203,6 +203,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wholeDay => 'पूरा दिन देखें';
 
   @override
+  String get onlyPrayers => 'सिर्फ़ नमाज़ें';
+
+  @override
+  String get otherTimesHint =>
+      'चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, पूरे दिन के पृष्ठ पर।';
+
+  @override
+  String get remindersStay => 'इनके रिमाइंडर आते रहेंगे';
+
+  @override
   String get doneToday => 'आज का पूरा हुआ';
 
   @override

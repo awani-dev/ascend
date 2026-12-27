@@ -31,6 +31,7 @@ final class DisplaySettings {
     this.clock = ClockFormat.system,
     this.arabicDigits = false,
     this.firstWeekday = DateTime.saturday,
+    this.showsOtherTimes = true,
   });
 
   factory fromJson(Map<String, Object?> json) => DisplaySettings(
@@ -38,12 +39,17 @@ final class DisplaySettings {
     clock: ClockFormat.values.byName(json['clock']! as String),
     arabicDigits: json['arabicDigits']! as bool,
     firstWeekday: (json['firstWeekday']! as int).clamp(1, 7),
+    // Missing in settings saved before they could be hidden.
+    showsOtherTimes: json['showsOtherTimes'] as bool? ?? true,
   );
 
   final AppLanguage language;
   final ClockFormat clock;
   final bool arabicDigits;
   final int firstWeekday;
+
+  /// Whether the page of the day has Duha, midnight and the last third.
+  final bool showsOtherTimes;
 
   /// The seven days in the order of the user's week.
   List<int> get weekdays => [
@@ -55,11 +61,13 @@ final class DisplaySettings {
     ClockFormat? clock,
     bool? arabicDigits,
     int? firstWeekday,
+    bool? showsOtherTimes,
   }) => DisplaySettings(
     language: language ?? this.language,
     clock: clock ?? this.clock,
     arabicDigits: arabicDigits ?? this.arabicDigits,
     firstWeekday: firstWeekday ?? this.firstWeekday,
+    showsOtherTimes: showsOtherTimes ?? this.showsOtherTimes,
   );
 
   Map<String, Object?> toJson() => {
@@ -67,5 +75,6 @@ final class DisplaySettings {
     'clock': clock.name,
     'arabicDigits': arabicDigits,
     'firstWeekday': firstWeekday,
+    'showsOtherTimes': showsOtherTimes,
   };
 }

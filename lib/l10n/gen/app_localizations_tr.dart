@@ -202,6 +202,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wholeDay => 'Tüm günü gör';
 
   @override
+  String get onlyPrayers => 'Yalnızca namazlar';
+
+  @override
+  String get otherTimesHint =>
+      'Bütün günün sayfasında kuşluk, gece yarısı ve gecenin son üçte biri.';
+
+  @override
+  String get remindersStay => 'Hatırlatmaları gelmeye devam eder';
+
+  @override
   String get doneToday => 'Bugün tamamlandı';
 
   @override

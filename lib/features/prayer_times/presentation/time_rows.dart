@@ -15,6 +15,7 @@ class PrayerRow extends ConsumerWidget {
     required this.day,
     required this.prayer,
     this.isOnLine = true,
+    this.isLast = false,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class PrayerRow extends ConsumerWidget {
 
   /// Whether it is a stop on the line of the whole day.
   final bool isOnLine;
+
+  /// Whether that line ends here.
+  final bool isLast;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -61,7 +65,7 @@ class PrayerRow extends ConsumerWidget {
       isLow: !isOnLine,
       isMain: prayer.isObligatory,
       isFirst: prayer == Prayer.fajr || !isOnLine,
-      isLast: !isOnLine,
+      isLast: isLast || !isOnLine,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
           : bellDate != null

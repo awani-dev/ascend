@@ -51,6 +51,12 @@ class DisplaySettingsView extends ConsumerWidget {
           options: {for (var d = 1; d <= 7; d++) d: format.weekdayLong(d)},
           onChanged: (v) => set(display.copyWith(firstWeekday: v)),
         ),
+        SettingSwitch(
+          title: l10n.otherTimes,
+          subtitle: l10n.otherTimesHint,
+          value: display.showsOtherTimes,
+          onChanged: (v) => set(display.copyWith(showsOtherTimes: v)),
+        ),
       ],
     );
   }

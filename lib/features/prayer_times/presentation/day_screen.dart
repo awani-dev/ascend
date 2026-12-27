@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/turn_row.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -206,22 +208,69 @@ class _DayHeader extends ConsumerWidget {
   }
 }
 
-/// The times of [day], on one line.
-class _Times extends StatelessWidget {
+/// The times of [day], on one line, and a button for those that are no prayer.
+class _Times extends ConsumerWidget {
   const new(this.day);
   final PrayerDay day;
 
+  void _show(BuildContext context, WidgetRef ref, {required bool others}) {
+    ref.change(
+      (s) => s.copyWith(display: s.display.copyWith(showsOtherTimes: others)),
+    );
+    final notifications = ref.read(settingsProvider).notifications;
+    if (!others &&
+        notifications.enabled &&
+        const [
+          ExtraTime.duha,
+          ExtraTime.midnight,
+          ExtraTime.lastThird,
+        ].any(notifications.hasReminder)) {
+      ScaffoldMessenger.of(context).say(context.l10n.remindersStay);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      for (final prayer in Prayer.values) ...[
-        PrayerRow(day: day, prayer: prayer),
-        if (prayer == Prayer.sunrise)
-          if (day.duha case (:final start, :final end))
-            ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
-      ],
-      ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
-      ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final hasOthers = ref.watch(
+      settingsProvider.select((s) => s.display.showsOtherTimes),
+    );
+    return EaseSize(
+      alignment: Alignment.topCenter,
+      child: Column(
+        children: [
+          for (final prayer in Prayer.values) ...[
+            PrayerRow(
+              day: day,
+              prayer: prayer,
+              isLast: !hasOthers && prayer == Prayer.isha,
+            ),
+            if (hasOthers && prayer == Prayer.sunrise)
+              if (day.duha case (:final start, :final end))
+                ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
+          ],
+          if (hasOthers) ...[
+            ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
+            ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
+          ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => _show(context, ref, others: !hasOthers),
+              icon: Icon(
+                hasOthers
+                    ? Icons.expand_less_outlined
+                    : Icons.expand_more_outlined,
+              ),
+              label: Text(
+                hasOthers
+                    ? l10n.onlyPrayers
+                    : [l10n.duha, l10n.midnight, l10n.lastThird].join(' · '),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

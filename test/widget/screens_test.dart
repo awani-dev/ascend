@@ -1011,7 +1011,23 @@ void main() {
     }
     expect(a.store.value.notifications.hasReminder(ExtraTime.sunrise), isTrue);
     expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
-    await tester.leave();
+
+    // Out of sight, the other times keep their reminders.
+    await tester.tapOn(find.text('Only the prayers'));
+    expect(find.text('Duha'), findsNothing);
+    expect(find.text('Midnight'), findsNothing);
+    expect(find.text('Their reminders still arrive'), findsOne);
+    expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
+    // It stays that way, and the settings have it too.
+    await tester.go('/section/display');
+    await tester.go('/day');
+    expect(find.text('Isha'), findsOne);
+    expect(find.text('Midnight'), findsNothing);
+    await tester.go('/section/display');
+    await tester.tapOn(find.widgetWithText(SwitchListTile, 'Other times'));
+    await tester.go('/day');
+    expect(find.text('Midnight'), findsOne);
+    await tester.leave(6);
   });
 
   testWidgets('an alarm every two weeks, at a clock time', (tester) async {

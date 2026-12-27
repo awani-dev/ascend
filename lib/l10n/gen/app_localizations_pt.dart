@@ -205,6 +205,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wholeDay => 'Ver o dia inteiro';
 
   @override
+  String get onlyPrayers => 'Só as orações';
+
+  @override
+  String get otherTimesHint =>
+      'Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
+
+  @override
+  String get remindersStay => 'Os lembretes deles continuam a chegar';
+
+  @override
   String get doneToday => 'Concluído hoje';
 
   @override

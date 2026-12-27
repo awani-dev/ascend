@@ -202,6 +202,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get wholeDay => 'পুরো দিন দেখুন';
 
   @override
+  String get onlyPrayers => 'শুধু নামাজগুলো';
+
+  @override
+  String get otherTimesHint =>
+      'চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
+
+  @override
+  String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';
+
+  @override
   String get doneToday => 'আজকের পড়া শেষ';
 
   @override

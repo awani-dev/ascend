@@ -435,6 +435,24 @@ abstract class AppLocalizations {
   /// **'See the whole day'**
   String get wholeDay;
 
+  /// No description provided for @onlyPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the prayers'**
+  String get onlyPrayers;
+
+  /// No description provided for @otherTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Duha, midnight and the last third of the night, on the page of the whole day.'**
+  String get otherTimesHint;
+
+  /// No description provided for @remindersStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Their reminders still arrive'**
+  String get remindersStay;
+
   /// No description provided for @doneToday.
   ///
   /// In en, this message translates to:
