@@ -257,8 +257,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    // Appearance needs these at once: a page opens as a still picture, and
-    // what comes later pushes the rest down when it ends.
+    // Appearance needs these at once, or they push the rest down later.
     ref
       ..read(appIconProvider)
       ..read(hasWallpaperColorsProvider);

@@ -175,6 +175,16 @@ abstract final class AscendTheme {
                   systemNavigationBarColor: Colors.transparent,
                 ),
       ),
+      // By default a page opens as a still picture, and what is read from the
+      // phone would only appear when it ends.
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          ...const PageTransitionsTheme().builders,
+          TargetPlatform.android: const PredictiveBackPageTransitionsBuilder(
+            allowSnapshotting: false,
+          ),
+        },
+      ),
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,

@@ -590,6 +590,21 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('a page shows what it loads while it still opens', (
+    tester,
+  ) async {
+    await tester.open(app(), '/settings');
+    await tester.tap(find.text('Appearance'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final pages = tester.widgetList<SnapshotWidget>(
+      find.byType(SnapshotWidget, skipOffstage: false),
+    );
+    expect(pages, isNotEmpty);
+    expect(pages.where((page) => page.controller.allowSnapshotting), isEmpty);
+    await tester.leave();
+  });
+
   testWidgets('Appearance opens with the choice of app icons', (tester) async {
     final a = app();
     a.device.iconDelay = const Duration(milliseconds: 100);
