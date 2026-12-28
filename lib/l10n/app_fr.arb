@@ -719,7 +719,7 @@
   "backFrom": "Tout redevient comme le {date}.",
   "undone": "Tout est redevenu comme avant",
   "backupPrivate": "Toute personne qui possède le fichier peut le lire, y compris votre lieu.",
-  "notSaved": "Vos modifications n'ont pas été enregistrées",
+  "notSaved": "Non enregistré",
   "keepEditing": "Continuer",
   "notLoaded": "Impossible de charger ce contenu.",
   "timeZoneUnknown": "Choisissez un fuseau horaire dans la liste.",

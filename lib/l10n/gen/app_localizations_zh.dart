@@ -2343,7 +2343,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPrivate => '任何拿到此文件的人都能读取其中内容，包括您的位置。';
 
   @override
-  String get notSaved => '您的更改未保存';
+  String get notSaved => '更改未保存';
 
   @override
   String get keepEditing => '继续编辑';

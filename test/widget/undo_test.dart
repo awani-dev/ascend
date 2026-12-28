@@ -84,6 +84,11 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.load();
     expect(find.text('Suhoor'), findsNothing);
+    // The message and its button share a line.
+    expect(
+      tester.getCenter(find.text('Changes not saved')).dy,
+      moreOrLessEquals(tester.getCenter(find.text('Keep editing')).dy),
+    );
     await tester.tapOn(find.text('Keep editing'));
     expect(find.text('Suhoor'), findsOneWidget);
     await tester.tapOn(find.text('Save'));

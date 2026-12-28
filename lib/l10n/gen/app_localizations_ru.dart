@@ -2488,7 +2488,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Любой, у кого есть файл, может его прочитать, включая ваше место.';
 
   @override
-  String get notSaved => 'Изменения не сохранены';
+  String get notSaved => 'Не сохранено';
 
   @override
   String get keepEditing => 'Продолжить';

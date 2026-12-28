@@ -2441,7 +2441,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'যার কাছে ফাইলটি আছে সে এটি পড়তে পারে, আপনার অবস্থানও।';
 
   @override
-  String get notSaved => 'আপনার পরিবর্তন সংরক্ষণ করা হয়নি';
+  String get notSaved => 'পরিবর্তন সংরক্ষিত হয়নি';
 
   @override
   String get keepEditing => 'সম্পাদনা চালিয়ে যান';

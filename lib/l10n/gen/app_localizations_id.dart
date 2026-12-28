@@ -2458,7 +2458,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Siapa pun yang memiliki berkas ini dapat membacanya, termasuk lokasi Anda.';
 
   @override
-  String get notSaved => 'Perubahan Anda tidak disimpan';
+  String get notSaved => 'Tidak disimpan';
 
   @override
   String get keepEditing => 'Lanjutkan mengedit';

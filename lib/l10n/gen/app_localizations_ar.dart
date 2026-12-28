@@ -2473,7 +2473,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupPrivate => 'كل من لديه الملف يستطيع قراءته، بما فيه موقعك.';
 
   @override
-  String get notSaved => 'لم تُحفظ تغييراتك';
+  String get notSaved => 'لم تُحفظ التغييرات';
 
   @override
   String get keepEditing => 'متابعة التعديل';

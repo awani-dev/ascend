@@ -199,6 +199,8 @@ abstract final class AscendTheme {
       dividerTheme: DividerThemeData(color: scheme.outlineVariant),
       listTileTheme: const ListTileThemeData(minTileHeight: 56),
       snackBarTheme: const SnackBarThemeData(
+        // A button goes below the message only if it needs half of the width.
+        actionOverflowThreshold: 0.5,
         behavior: SnackBarBehavior.floating,
       ),
       // As high as they are to the touch.

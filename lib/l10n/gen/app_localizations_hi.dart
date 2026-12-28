@@ -2451,7 +2451,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'जिसके पास यह फ़ाइल है, वह इसे पढ़ सकता है, आपकी जगह भी।';
 
   @override
-  String get notSaved => 'आपके बदलाव सहेजे नहीं गए';
+  String get notSaved => 'बदलाव सहेजे नहीं गए';
 
   @override
   String get keepEditing => 'बदलना जारी रखें';

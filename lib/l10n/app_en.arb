@@ -776,7 +776,7 @@
   "@backFrom": {"placeholders": {"date": {"type": "String"}}},
   "undone": "Everything is back as it was",
   "backupPrivate": "Anyone who has the file can read it, including your location.",
-  "notSaved": "Your changes were not saved",
+  "notSaved": "Changes not saved",
   "keepEditing": "Keep editing",
   "notLoaded": "This could not be loaded.",
   "timeZoneUnknown": "Choose a time zone from the list.",

@@ -712,7 +712,7 @@
   "backFrom": "Semuanya kembali seperti pada {date}.",
   "undone": "Semuanya kembali seperti semula",
   "backupPrivate": "Siapa pun yang memiliki berkas ini dapat membacanya, termasuk lokasi Anda.",
-  "notSaved": "Perubahan Anda tidak disimpan",
+  "notSaved": "Tidak disimpan",
   "keepEditing": "Lanjutkan mengedit",
   "notLoaded": "Ini tidak dapat dimuat.",
   "timeZoneUnknown": "Pilih zona waktu dari daftar.",

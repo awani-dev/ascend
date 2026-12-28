@@ -2450,7 +2450,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'جس کے پاس یہ فائل ہو وہ اسے پڑھ سکتا ہے، آپ کا مقام بھی۔';
 
   @override
-  String get notSaved => 'آپ کی تبدیلیاں محفوظ نہیں ہوئیں';
+  String get notSaved => 'تبدیلیاں محفوظ نہیں ہوئیں';
 
   @override
   String get keepEditing => 'ترمیم جاری رکھیں';

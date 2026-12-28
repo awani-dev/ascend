@@ -4392,7 +4392,7 @@ abstract class AppLocalizations {
   /// No description provided for @notSaved.
   ///
   /// In en, this message translates to:
-  /// **'Your changes were not saved'**
+  /// **'Changes not saved'**
   String get notSaved;
 
   /// No description provided for @keepEditing.

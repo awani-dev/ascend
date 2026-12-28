@@ -2454,7 +2454,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dosyaya sahip olan herkes onu okuyabilir, konumun da dahil.';
 
   @override
-  String get notSaved => 'Değişikliklerin kaydedilmedi';
+  String get notSaved => 'Kaydedilmedi';
 
   @override
   String get keepEditing => 'Düzenlemeye devam et';

@@ -2469,7 +2469,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cualquiera que tenga el archivo puede leerlo, incluida tu ubicación.';
 
   @override
-  String get notSaved => 'No se guardaron tus cambios';
+  String get notSaved => 'Cambios sin guardar';
 
   @override
   String get keepEditing => 'Seguir editando';

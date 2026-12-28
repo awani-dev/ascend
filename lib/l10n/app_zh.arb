@@ -712,7 +712,7 @@
   "backFrom": "一切会回到{date}时的状态。",
   "undone": "一切已恢复原样",
   "backupPrivate": "任何拿到此文件的人都能读取其中内容，包括您的位置。",
-  "notSaved": "您的更改未保存",
+  "notSaved": "更改未保存",
   "keepEditing": "继续编辑",
   "notLoaded": "无法加载此内容。",
   "timeZoneUnknown": "请从列表中选择时区。",

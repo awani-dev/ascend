@@ -2463,7 +2463,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Quem tiver o arquivo pode lê-lo, inclusive sua localização.';
 
   @override
-  String get notSaved => 'Suas alterações não foram salvas';
+  String get notSaved => 'Não salvo';
 
   @override
   String get keepEditing => 'Continuar editando';

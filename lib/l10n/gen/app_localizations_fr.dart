@@ -2480,7 +2480,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Toute personne qui possède le fichier peut le lire, y compris votre lieu.';
 
   @override
-  String get notSaved => 'Vos modifications n\'ont pas été enregistrées';
+  String get notSaved => 'Non enregistré';
 
   @override
   String get keepEditing => 'Continuer';

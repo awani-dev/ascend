@@ -712,7 +712,7 @@
   "backFrom": "Her şey {date} tarihindeki hâline döner.",
   "undone": "Her şey eski hâline döndü",
   "backupPrivate": "Dosyaya sahip olan herkes onu okuyabilir, konumun da dahil.",
-  "notSaved": "Değişikliklerin kaydedilmedi",
+  "notSaved": "Kaydedilmedi",
   "keepEditing": "Düzenlemeye devam et",
   "notLoaded": "Bu yüklenemedi.",
   "timeZoneUnknown": "Listeden bir saat dilimi seç.",
