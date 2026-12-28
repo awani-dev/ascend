@@ -210,6 +210,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, पूरे दिन के पृष्ठ पर।';
 
   @override
+  String get sunriseAndDuha => 'आसमान में सूर्योदय और चाश्त';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'होम के ऊपर सूरज के रास्ते पर, पाँच नमाज़ों के साथ।';
+
+  @override
   String get remindersStay => 'इनके रिमाइंडर आते रहेंगे';
 
   @override

@@ -60,6 +60,7 @@ List<_Entry> _entries(
       l.arabicDigits,
       l.firstWeekday,
       l.otherTimes,
+      l.sunriseAndDuha,
       l.duha,
       l.midnight,
       l.lastThird,

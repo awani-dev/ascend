@@ -447,6 +447,18 @@ abstract class AppLocalizations {
   /// **'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.'**
   String get otherTimesHint;
 
+  /// No description provided for @sunriseAndDuha.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise and Duha in the sky'**
+  String get sunriseAndDuha;
+
+  /// No description provided for @sunriseAndDuhaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the sun’s path at the top of home, beside the five prayers.'**
+  String get sunriseAndDuhaHint;
+
   /// No description provided for @remindersStay.
   ///
   /// In en, this message translates to:

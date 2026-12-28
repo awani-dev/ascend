@@ -127,6 +127,17 @@ class SkyPainter extends CustomPainter {
     }
     _drawPage(canvas, size);
     if (span != null) {
+      if (span.duha case (:final start, :final end, name: _)) {
+        // As wide and as faint as the ring around a dot.
+        canvas.drawPath(
+          path.between(span.fraction(start), span.fraction(end)),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = 12
+            ..color = sunlight.withValues(alpha: 0.28),
+        );
+      }
       _drawArc(canvas, path, now);
       for (final sun in suns) {
         _drawDisc(canvas, sun);

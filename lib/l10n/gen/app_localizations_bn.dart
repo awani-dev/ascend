@@ -209,6 +209,13 @@ class AppLocalizationsBn extends AppLocalizations {
       'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
 
   @override
+  String get sunriseAndDuha => 'আকাশে সূর্যোদয় ও চাশত';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'হোমের উপরে সূর্যের পথে, পাঁচ ওয়াক্ত নামাজের পাশে।';
+
+  @override
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';
 
   @override

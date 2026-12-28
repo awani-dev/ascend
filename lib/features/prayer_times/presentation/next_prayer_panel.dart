@@ -43,15 +43,23 @@ class NextPrayerPanel extends ConsumerWidget {
                   .valueOrNull
                   ?.current ??
               next;
+    final hasMorning = ref.watch(
+      settingsProvider.select((s) => s.display.showsSunriseAndDuha),
+    );
     // Says so when the sun is dragged to a forbidden time. The hours after Fajr
-    // and Asr keep the name of the prayer.
-    final window = preview == null
+    // and Asr keep the name of the prayer, because they begin once it is said.
+    final day = preview == null
         ? null
-        : schedule
-              .day(schedule.dateAt(preview))
-              .valueOrNull
-              ?.forbiddenAt(preview);
-    final forbidden = window?.time.after == null ? window : null;
+        : schedule.day(schedule.dateAt(preview)).valueOrNull;
+    final window = preview == null ? null : day?.forbiddenAt(preview);
+    final isDuha =
+        hasMorning &&
+        preview != null &&
+        switch (day?.duha) {
+          (:final start, :final end) =>
+            !preview.isBefore(start) && preview.isBefore(end),
+          null => false,
+        };
     final figure = Center(
       child: Flex(
         // A low window is wide: side by side, the number keeps its size.
@@ -83,8 +91,16 @@ class NextPrayerPanel extends ConsumerWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                forbidden != null
-                    ? l10n.noVoluntaryUntil(format.time(forbidden.end, zone))
+                window != null
+                    ? [
+                        if (window.time.after case final prayer?)
+                          format.prayer(prayer),
+                        l10n.noVoluntaryUntil(
+                          format.time(day!.forbiddenUntil(preview!)!, zone),
+                        ),
+                      ].join(' · ')
+                    : isDuha
+                    ? l10n.duha
                     : preview != null
                     ? format.prayer(shown.prayer)
                     : l10n.untilNext(format.prayer(next.prayer)),
@@ -98,7 +114,12 @@ class NextPrayerPanel extends ConsumerWidget {
 
     return SkyStage(
       key: skyKey,
-      span: skySpan(schedule, now, format.prayer),
+      span: skySpan(
+        schedule,
+        now,
+        format.prayer,
+        duhaName: hasMorning ? l10n.duha : null,
+      ),
       now: now,
       preview: preview,
       onPreview: (at) => ref.read(skyPreviewProvider.notifier).moment = at,

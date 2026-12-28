@@ -209,6 +209,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bütün günün sayfasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
 
   @override
+  String get sunriseAndDuha => 'Gökyüzünde güneş ve kuşluk';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'Ana sayfanın üstünde güneşin yolunda, beş vakit namazın yanında.';
+
+  @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';
 
   @override

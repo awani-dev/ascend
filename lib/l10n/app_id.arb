@@ -55,6 +55,8 @@
   "wholeDay": "Lihat sehari penuh",
   "onlyPrayers": "Hanya salat",
   "otherTimesHint": "Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.",
+  "sunriseAndDuha": "Terbit dan Duha di langit",
+  "sunriseAndDuhaHint": "Di lintasan matahari di atas beranda, di samping lima salat.",
   "remindersStay": "Pengingatnya tetap datang",
   "doneToday": "Selesai hari ini",
   "calendar": "Kalender",

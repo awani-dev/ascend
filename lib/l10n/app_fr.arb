@@ -55,6 +55,8 @@
   "wholeDay": "Voir toute la journée",
   "onlyPrayers": "Seulement les prières",
   "otherTimesHint": "Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, sur la page de la journée entière.",
+  "sunriseAndDuha": "Lever du soleil et Duha dans le ciel",
+  "sunriseAndDuhaHint": "Sur la course du soleil en haut de l’accueil, avec les cinq prières.",
   "remindersStay": "Leurs rappels arrivent toujours",
   "doneToday": "Terminé aujourd’hui",
   "calendar": "Calendrier",

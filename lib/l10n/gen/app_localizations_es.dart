@@ -212,6 +212,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Amanecer, Duha, medianoche y el último tercio de la noche, en la página del día completo.';
 
   @override
+  String get sunriseAndDuha => 'Amanecer y Duha en el cielo';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'En el recorrido del sol, arriba en el inicio, junto a las cinco oraciones.';
+
+  @override
   String get remindersStay => 'Sus recordatorios siguen llegando';
 
   @override

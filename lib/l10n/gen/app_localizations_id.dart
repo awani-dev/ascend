@@ -209,6 +209,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
 
   @override
+  String get sunriseAndDuha => 'Terbit dan Duha di langit';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'Di lintasan matahari di atas beranda, di samping lima salat.';
+
+  @override
   String get remindersStay => 'Pengingatnya tetap datang';
 
   @override

@@ -13,16 +13,21 @@ typedef SkySpan = ({
   DateTime sunrise,
   DateTime sunset,
 
-  /// The five prayers.
+  /// The five prayers, and sunrise for whoever wants it.
   List<({DateTime at, String name})> marks,
+
+  /// Not a moment but a stretch of the way, for whoever wants it.
+  ({DateTime start, DateTime end, String name})? duha,
 });
 
-/// The day around [now], or null where it cannot be calculated.
+/// The day around [now], or null where it cannot be calculated. With a
+/// [duhaName] it has sunrise and Duha too.
 SkySpan? skySpan(
   PrayerSchedule schedule,
   DateTime now,
-  String Function(Prayer) name,
-) {
+  String Function(Prayer) name, {
+  String? duhaName,
+}) {
   final today = schedule.dateAt(now);
   const half = Duration(hours: 12);
   // It begins in the middle of the night, which may be before or after 0:00.
@@ -41,8 +46,17 @@ SkySpan? skySpan(
       sunset: sunset,
       marks: [
         for (final prayer in Prayer.values)
-          if (prayer != Prayer.sunrise) (at: day[prayer], name: name(prayer)),
+          if (prayer.isObligatory || duhaName != null)
+            (at: day[prayer], name: name(prayer)),
       ],
+      duha: switch (day.duha) {
+        (:final start, :final end) when duhaName != null => (
+          start: start,
+          end: end,
+          name: duhaName,
+        ),
+        _ => null,
+      },
     );
   }
   return null;

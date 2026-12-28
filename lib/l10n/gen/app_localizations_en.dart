@@ -212,6 +212,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.';
 
   @override
+  String get sunriseAndDuha => 'Sunrise and Duha in the sky';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'On the sun’s path at the top of home, beside the five prayers.';
+
+  @override
   String get remindersStay => 'Their reminders still arrive';
 
   @override

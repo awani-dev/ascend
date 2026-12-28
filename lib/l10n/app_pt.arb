@@ -55,6 +55,8 @@
   "wholeDay": "Ver o dia inteiro",
   "onlyPrayers": "Só as orações",
   "otherTimesHint": "Nascer do sol, Duha, meia-noite e o último terço da noite, na página do dia inteiro.",
+  "sunriseAndDuha": "Nascer do sol e Duha no céu",
+  "sunriseAndDuhaHint": "No percurso do sol, no topo do início, ao lado das cinco orações.",
   "remindersStay": "Os lembretes deles continuam a chegar",
   "doneToday": "Concluído hoje",
   "calendar": "Calendário",

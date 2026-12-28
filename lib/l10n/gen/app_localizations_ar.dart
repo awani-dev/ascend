@@ -224,6 +224,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، في صفحة اليوم الكامل.';
 
   @override
+  String get sunriseAndDuha => 'الشروق والضحى في السماء';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'على مسار الشمس أعلى الصفحة الرئيسية، مع الصلوات الخمس.';
+
+  @override
   String get remindersStay => 'تذكيراتها ما زالت تصل';
 
   @override

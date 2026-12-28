@@ -210,6 +210,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، پورے دن کے صفحے پر۔';
 
   @override
+  String get sunriseAndDuha => 'آسمان پر طلوع آفتاب اور چاشت';
+
+  @override
+  String get sunriseAndDuhaHint =>
+      'ہوم کے اوپر سورج کے راستے پر، پانچ نمازوں کے ساتھ۔';
+
+  @override
   String get remindersStay => 'ان کی یاد دہانیاں آتی رہیں گی';
 
   @override

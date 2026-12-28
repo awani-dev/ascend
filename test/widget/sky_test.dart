@@ -76,6 +76,7 @@ SkySpan _spanOf(PrayerDay day) {
       for (final prayer in Prayer.values)
         if (prayer != Prayer.sunrise) (at: day[prayer], name: prayer.name),
     ],
+    duha: null,
   );
 }
 
@@ -571,6 +572,7 @@ void main() {
         sunrise: start.add(day * 0.25),
         sunset: start.add(day * 0.75),
         marks: [if (onPrayer) (at: start.add(day * t), name: 'Asr')],
+        duha: null,
       );
       final recorder = ui.PictureRecorder();
       SkyPainter(
@@ -642,8 +644,44 @@ void main() {
     await gesture.moveTo(Offset(box.left + box.width * 0.738, box.center.dy));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('No voluntary prayers until 18:50'), findsOneWidget);
+    // In the hours after Asr too, with the prayer they come after.
+    await gesture.moveTo(Offset(box.left + box.width * 0.67, box.center.dy));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Asr · No voluntary prayers until 18:50'), findsOneWidget);
     await gesture.up();
     await tester.leave();
+  });
+
+  testWidgets('sunrise and Duha join the way when asked for', (tester) async {
+    for (final shows in [false, true]) {
+      final app = TestApp(
+        now: local('Africa/Algiers', 2026, 3, 10, 14, 20),
+        calculator: const AdhanDartCalculator(),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          display: DisplaySettings(showsSunriseAndDuha: shows),
+        ),
+      );
+      await tester.pumpWidget(app.wrap(const AscendApp()));
+      await tester.settle(16);
+      Finder inSky(String text) =>
+          find.descendant(of: find.byType(SkyStage), matching: find.text(text));
+      expect(inSky('Sunrise'), shows ? findsOne : findsNothing);
+      expect(inSky('Duha'), shows ? findsOne : findsNothing);
+      for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
+        expect(inSky(name), findsOne, reason: name);
+      }
+      // A sun dragged into the morning says so.
+      final box = tester.getRect(find.byType(SkyStage));
+      final gesture = await tester.startGesture(box.center);
+      await gesture.moveBy(const Offset(-30, 0));
+      await gesture.moveTo(Offset(box.left + box.width * 0.38, box.center.dy));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(inSky('Duha'), shows ? findsWidgets : findsNothing);
+      await gesture.up();
+      await tester.leave();
+    }
   });
 
   for (final language in [AppLanguage.english, AppLanguage.arabic]) {

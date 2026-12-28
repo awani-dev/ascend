@@ -208,6 +208,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get otherTimesHint => '全天页面上的日出、上午拜、午夜和夜晚最后三分之一。';
 
   @override
+  String get sunriseAndDuha => '天空中的日出和上午拜';
+
+  @override
+  String get sunriseAndDuhaHint => '显示在主页顶部的太阳轨迹上，与五次礼拜并列。';
+
+  @override
   String get remindersStay => '其提醒仍会照常发送';
 
   @override

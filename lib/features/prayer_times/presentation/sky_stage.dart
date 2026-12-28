@@ -329,10 +329,16 @@ class _Names extends StatelessWidget {
       return size;
     }
 
+    final names = [
+      for (final mark in span.marks)
+        (at: span.fraction(mark.at) % 1, name: mark.name),
+      if (span.duha case (:final start, :final end, :final name))
+        (at: (span.fraction(start) + span.fraction(end)) / 2, name: name),
+    ];
     final places = placeSkyNames(
       path,
-      marks: [for (final mark in span.marks) span.fraction(mark.at) % 1],
-      sizes: [for (final mark in span.marks) sizeOf(mark.name)],
+      marks: [for (final name in names) name.at],
+      sizes: [for (final name in names) sizeOf(name.name)],
       now: span.fraction(now).clamp(0, 1),
     );
     return Stack(
@@ -346,7 +352,7 @@ class _Names extends StatelessWidget {
               left: place.left,
               top: place.top,
               child: Text(
-                span.marks[index].name,
+                names[index].name,
                 maxLines: 1,
                 softWrap: false,
                 textScaler: scaler,
