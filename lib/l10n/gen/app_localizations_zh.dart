@@ -2071,7 +2071,86 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      '这是指副功拜。多数学者认为，延误的主命拜此时仍应礼。对于有缘由的礼拜（如庆贺清真寺拜），学者意见不一。日出、正午和日落的分钟数为估算值。';
+      '这是指副功拜。多数学者认为，延误的主命拜此时仍应礼。对于有缘由的礼拜（如庆贺清真寺拜），学者意见不一。';
+
+  @override
+  String get forbiddenMinutesHint => '日出、正午和日落的分钟数为估算值。';
+
+  @override
+  String get whichPrayersAllowed => '哪些礼拜可以做？';
+
+  @override
+  String get isAllowed => '允许';
+
+  @override
+  String get isNotAllowed => '不允许';
+
+  @override
+  String get notAtThreeTimes => '日出、正午和日落时不可';
+
+  @override
+  String get allFourSchools => '四大学派';
+
+  @override
+  String get schoolsButHanafi => '马立克、沙斐仪、罕百里学派';
+
+  @override
+  String get schoolHanafi => '哈乃斐学派';
+
+  @override
+  String get schoolsButShafii => '哈乃斐、马立克、罕百里学派';
+
+  @override
+  String get shafiiAndOthers => '沙斐仪学派，以及伊本·泰米叶、伊本·盖伊姆、伊本·巴兹和伊本·欧赛敏';
+
+  @override
+  String get todaysAsr => '当天的晡礼，日落时也可以';
+
+  @override
+  String get todaysAsrNote => '日落前礼到一拜的人就赶上了晡礼。但不要拖到那时。';
+
+  @override
+  String get funeralAfterFajrAsr => '晨礼和晡礼后的殡礼';
+
+  @override
+  String get funeralNote => '日出、正午和日落时，各学派看法不同。';
+
+  @override
+  String get missedPrayer => '错过的主命拜';
+
+  @override
+  String get missedPrayerNote => '忘记礼拜的人，想起时就补礼。';
+
+  @override
+  String get prayerWithReason => '有缘由的副功拜';
+
+  @override
+  String get prayerWithReasonNote => '例如进清真寺时的两拜，或日月食拜。';
+
+  @override
+  String get otherVoluntary => '其他副功拜';
+
+  @override
+  String get otherVoluntaryNote => '在这些时间之前或之后礼。';
+
+  @override
+  String get forbiddenExceptions => '例外';
+
+  @override
+  String get middayMaliki => '马立克学派不把正午算作禁时，沙斐仪学派在主麻日不算。';
+
+  @override
+  String get meccaExceptions => '在麦加，沙斐仪学派允许随时礼拜。罕百里学派允许环绕天房后的两拜。';
+
+  @override
+  String get whyForbidden => '为什么是这些时间？';
+
+  @override
+  String get whyForbiddenText => '日出和日落时，拜太阳的人向它叩头；正午时火狱被点燃。先知 ﷺ 是这样解释的。';
+
+  @override
+  String get forbiddenSummaryNote =>
+      '科威特《教法百科》（第7卷）和 dorar.net 教法百科的简要总结。本页未经学者审阅。请遵循自己的学派，或请教有知识的人。';
 
   @override
   String exportedWithout(String names) {

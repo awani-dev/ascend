@@ -2161,7 +2161,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.';
+      'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'The minutes at sunrise, midday and sunset are estimates.';
+
+  @override
+  String get whichPrayersAllowed => 'Which prayers are allowed?';
+
+  @override
+  String get isAllowed => 'Allowed';
+
+  @override
+  String get isNotAllowed => 'Not allowed';
+
+  @override
+  String get notAtThreeTimes => 'Not at sunrise, midday and sunset';
+
+  @override
+  String get allFourSchools => 'All four schools';
+
+  @override
+  String get schoolsButHanafi => 'Maliki, Shafi’i and Hanbali schools';
+
+  @override
+  String get schoolHanafi => 'Hanafi school';
+
+  @override
+  String get schoolsButShafii => 'Hanafi, Maliki and Hanbali schools';
+
+  @override
+  String get shafiiAndOthers =>
+      'Shafi’i school, and Ibn Taymiyya, Ibn al-Qayyim, Ibn Baz and Ibn Uthaymin';
+
+  @override
+  String get todaysAsr => 'Today’s Asr, even while the sun sets';
+
+  @override
+  String get todaysAsrNote =>
+      'Whoever prays one rak’a of it before sunset has reached it. Do not put it off until then.';
+
+  @override
+  String get funeralAfterFajrAsr => 'The funeral prayer after Fajr and Asr';
+
+  @override
+  String get funeralNote => 'At sunrise, midday and sunset the schools differ.';
+
+  @override
+  String get missedPrayer => 'A missed obligatory prayer';
+
+  @override
+  String get missedPrayerNote =>
+      'Whoever forgets a prayer prays it when they remember it.';
+
+  @override
+  String get prayerWithReason => 'A voluntary prayer with a reason';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Such as two rak’as on entering a mosque, or the eclipse prayer.';
+
+  @override
+  String get otherVoluntary => 'Any other voluntary prayer';
+
+  @override
+  String get otherVoluntaryNote => 'Pray it before or after these times.';
+
+  @override
+  String get forbiddenExceptions => 'Exceptions';
+
+  @override
+  String get middayMaliki =>
+      'Midday is not a forbidden time in the Maliki school. In the Shafi’i school it is not one on Fridays.';
+
+  @override
+  String get meccaExceptions =>
+      'In Mecca the Shafi’i school allows prayer at any time. The Hanbali school allows the two rak’as after circling the Kaaba.';
+
+  @override
+  String get whyForbidden => 'Why these times?';
+
+  @override
+  String get whyForbiddenText =>
+      'When the sun rises and sets, people who worship it bow down to it. At midday Hell is stoked. So the Prophet ﷺ explained it.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'A short summary of the Kuwaiti Encyclopedia of Fiqh (volume 7) and the fiqh encyclopedia of dorar.net. No scholar has reviewed this page. Follow your school, or ask someone with knowledge.';
 
   @override
   String exportedWithout(String names) {

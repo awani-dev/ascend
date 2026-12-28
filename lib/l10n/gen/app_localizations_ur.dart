@@ -2156,7 +2156,92 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'یہ نفل نمازوں کے بارے میں ہے۔ اکثر علماء کے نزدیک رہ جانے والی فرض نماز تب بھی پڑھی جاتی ہے۔ سبب والی نمازوں میں، جیسے تحیۃ المسجد، ان کا اختلاف ہے۔ طلوع، زوال اور غروب کے منٹ اندازاً ہیں۔';
+      'یہ نفل نمازوں کے بارے میں ہے۔ اکثر علماء کے نزدیک رہ جانے والی فرض نماز تب بھی پڑھی جاتی ہے۔ سبب والی نمازوں میں، جیسے تحیۃ المسجد، ان کا اختلاف ہے۔';
+
+  @override
+  String get forbiddenMinutesHint => 'طلوع، زوال اور غروب کے منٹ اندازاً ہیں۔';
+
+  @override
+  String get whichPrayersAllowed => 'کون سی نمازیں جائز ہیں؟';
+
+  @override
+  String get isAllowed => 'جائز';
+
+  @override
+  String get isNotAllowed => 'جائز نہیں';
+
+  @override
+  String get notAtThreeTimes => 'طلوع، زوال اور غروب کے وقت نہیں';
+
+  @override
+  String get allFourSchools => 'چاروں مذاہب';
+
+  @override
+  String get schoolsButHanafi => 'مالکی، شافعی اور حنبلی مذہب';
+
+  @override
+  String get schoolHanafi => 'حنفی مذہب';
+
+  @override
+  String get schoolsButShafii => 'حنفی، مالکی اور حنبلی مذہب';
+
+  @override
+  String get shafiiAndOthers =>
+      'شافعی مذہب، نیز ابن تیمیہ، ابن قیم، ابن باز اور ابن عثیمین';
+
+  @override
+  String get todaysAsr => 'آج کی عصر، غروب کے وقت بھی';
+
+  @override
+  String get todaysAsrNote =>
+      'جس نے غروب سے پہلے ایک رکعت پا لی، اس نے عصر پا لی۔ اتنی دیر نہ کریں۔';
+
+  @override
+  String get funeralAfterFajrAsr => 'فجر اور عصر کے بعد نماز جنازہ';
+
+  @override
+  String get funeralNote => 'طلوع، زوال اور غروب کے وقت مذاہب میں اختلاف ہے۔';
+
+  @override
+  String get missedPrayer => 'چھوٹی ہوئی فرض نماز';
+
+  @override
+  String get missedPrayerNote => 'جو نماز بھول جائے، یاد آنے پر پڑھ لے۔';
+
+  @override
+  String get prayerWithReason => 'سبب والی نفل نماز';
+
+  @override
+  String get prayerWithReasonNote =>
+      'جیسے مسجد میں داخل ہونے پر دو رکعت، یا نماز کسوف۔';
+
+  @override
+  String get otherVoluntary => 'کوئی اور نفل نماز';
+
+  @override
+  String get otherVoluntaryNote => 'اسے ان اوقات سے پہلے یا بعد میں پڑھیں۔';
+
+  @override
+  String get forbiddenExceptions => 'مستثنیات';
+
+  @override
+  String get middayMaliki =>
+      'مالکی مذہب میں زوال ممنوع وقت نہیں۔ شافعی مذہب میں جمعے کے دن نہیں۔';
+
+  @override
+  String get meccaExceptions =>
+      'مکہ میں شافعی مذہب ہر وقت نماز کی اجازت دیتا ہے۔ حنبلی مذہب طواف کے بعد دو رکعت کی اجازت دیتا ہے۔';
+
+  @override
+  String get whyForbidden => 'یہ اوقات کیوں؟';
+
+  @override
+  String get whyForbiddenText =>
+      'سورج نکلتے اور ڈوبتے وقت اس کے پجاری اسے سجدہ کرتے ہیں۔ دوپہر کو جہنم بھڑکائی جاتی ہے۔ نبی ﷺ نے یوں بیان فرمایا۔';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'کویتی فقہی انسائیکلوپیڈیا (جلد 7) اور dorar.net کے فقہی انسائیکلوپیڈیا کا مختصر خلاصہ۔ کسی عالم نے یہ صفحہ نہیں دیکھا۔ اپنے مذہب پر چلیں یا کسی عالم سے پوچھیں۔';
 
   @override
   String exportedWithout(String names) {

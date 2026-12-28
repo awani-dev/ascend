@@ -2179,7 +2179,97 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée. Les minutes au lever, à midi et au coucher du soleil sont des estimations.';
+      'Cela concerne les prières surérogatoires. Pour la plupart des savants, une prière obligatoire en retard s’accomplit quand même. Ils divergent sur les prières qui ont une cause, comme la salutation de la mosquée.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Les minutes au lever, à midi et au coucher du soleil sont des estimations.';
+
+  @override
+  String get whichPrayersAllowed => 'Quelles prières sont permises ?';
+
+  @override
+  String get isAllowed => 'Permise';
+
+  @override
+  String get isNotAllowed => 'Non permise';
+
+  @override
+  String get notAtThreeTimes =>
+      'Pas au lever, au zénith ni au coucher du soleil';
+
+  @override
+  String get allFourSchools => 'Les quatre écoles';
+
+  @override
+  String get schoolsButHanafi => 'Écoles malikite, chaféite et hanbalite';
+
+  @override
+  String get schoolHanafi => 'École hanafite';
+
+  @override
+  String get schoolsButShafii => 'Écoles hanafite, malikite et hanbalite';
+
+  @override
+  String get shafiiAndOthers =>
+      'École chaféite, ainsi qu’Ibn Taymiyya, Ibn al-Qayyim, Ibn Baz et Ibn Uthaymin';
+
+  @override
+  String get todaysAsr => 'Le Asr du jour, même au coucher du soleil';
+
+  @override
+  String get todaysAsrNote =>
+      'Qui en prie une rak’a avant le coucher du soleil l’a atteinte. Ne la retardez pas jusque-là.';
+
+  @override
+  String get funeralAfterFajrAsr =>
+      'La prière funéraire après le Fajr et le Asr';
+
+  @override
+  String get funeralNote =>
+      'Au lever, au zénith et au coucher du soleil, les écoles divergent.';
+
+  @override
+  String get missedPrayer => 'Une prière obligatoire manquée';
+
+  @override
+  String get missedPrayerNote =>
+      'Qui oublie une prière la fait dès qu’il s’en souvient.';
+
+  @override
+  String get prayerWithReason => 'Une prière surérogatoire liée à une cause';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Comme deux rak’as en entrant dans une mosquée, ou la prière de l’éclipse.';
+
+  @override
+  String get otherVoluntary => 'Toute autre prière surérogatoire';
+
+  @override
+  String get otherVoluntaryNote => 'Priez-la avant ou après ces moments.';
+
+  @override
+  String get forbiddenExceptions => 'Exceptions';
+
+  @override
+  String get middayMaliki =>
+      'Le zénith n’est pas un moment interdit chez les malikites. Chez les chaféites, il ne l’est pas le vendredi.';
+
+  @override
+  String get meccaExceptions =>
+      'À La Mecque, les chaféites permettent la prière à tout moment. Les hanbalites permettent les deux rak’as après le tour de la Kaaba.';
+
+  @override
+  String get whyForbidden => 'Pourquoi ces moments ?';
+
+  @override
+  String get whyForbiddenText =>
+      'Au lever et au coucher du soleil, ceux qui l’adorent se prosternent devant lui. Au zénith, l’Enfer est attisé. Ainsi l’a expliqué le Prophète ﷺ.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Résumé de l’Encyclopédie koweïtienne du fiqh (volume 7) et de l’encyclopédie de fiqh de dorar.net. Aucun savant n’a relu cette page. Suivez votre école ou demandez à une personne de science.';
 
   @override
   String exportedWithout(String names) {

@@ -2173,7 +2173,96 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig. Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen.';
+      'Das gilt für freiwillige Gebete. Nach den meisten Gelehrten wird ein verspätetes Pflichtgebet auch dann verrichtet. Bei Gebeten mit einem Anlass, wie dem Gruß an die Moschee, sind sie sich uneinig.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Die Minuten bei Sonnenaufgang, Mittag und Sonnenuntergang sind Schätzungen.';
+
+  @override
+  String get whichPrayersAllowed => 'Welche Gebete sind erlaubt?';
+
+  @override
+  String get isAllowed => 'Erlaubt';
+
+  @override
+  String get isNotAllowed => 'Nicht erlaubt';
+
+  @override
+  String get notAtThreeTimes =>
+      'Nicht bei Sonnenaufgang, Mittag und Sonnenuntergang';
+
+  @override
+  String get allFourSchools => 'Alle vier Rechtsschulen';
+
+  @override
+  String get schoolsButHanafi => 'Malikiten, Schafiiten und Hanbaliten';
+
+  @override
+  String get schoolHanafi => 'Hanafiten';
+
+  @override
+  String get schoolsButShafii => 'Hanafiten, Malikiten und Hanbaliten';
+
+  @override
+  String get shafiiAndOthers =>
+      'Schafiiten, dazu Ibn Taimiyya, Ibn al-Qayyim, Ibn Baz und Ibn Uthaimin';
+
+  @override
+  String get todaysAsr => 'Das heutige Asr, auch bei Sonnenuntergang';
+
+  @override
+  String get todaysAsrNote =>
+      'Wer vor Sonnenuntergang eine Rak’a davon betet, hat es erreicht. Schiebe es nicht so weit auf.';
+
+  @override
+  String get funeralAfterFajrAsr => 'Das Totengebet nach Fadschr und Asr';
+
+  @override
+  String get funeralNote =>
+      'Bei Sonnenaufgang, Mittag und Sonnenuntergang sind sich die Schulen uneinig.';
+
+  @override
+  String get missedPrayer => 'Ein versäumtes Pflichtgebet';
+
+  @override
+  String get missedPrayerNote =>
+      'Wer ein Gebet vergisst, betet es, sobald er sich erinnert.';
+
+  @override
+  String get prayerWithReason => 'Ein freiwilliges Gebet mit Anlass';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Etwa zwei Rak’as beim Betreten einer Moschee oder das Gebet bei einer Finsternis.';
+
+  @override
+  String get otherVoluntary => 'Jedes andere freiwillige Gebet';
+
+  @override
+  String get otherVoluntaryNote => 'Bete es vor oder nach diesen Zeiten.';
+
+  @override
+  String get forbiddenExceptions => 'Ausnahmen';
+
+  @override
+  String get middayMaliki =>
+      'Der Mittag ist für die Malikiten keine verbotene Zeit, für die Schafiiten freitags nicht.';
+
+  @override
+  String get meccaExceptions =>
+      'In Mekka erlauben die Schafiiten das Gebet jederzeit. Die Hanbaliten erlauben die zwei Rak’as nach dem Umrunden der Kaaba.';
+
+  @override
+  String get whyForbidden => 'Warum diese Zeiten?';
+
+  @override
+  String get whyForbiddenText =>
+      'Wenn die Sonne auf- und untergeht, werfen sich ihre Anbeter vor ihr nieder. Mittags wird die Hölle angefacht. So erklärte es der Prophet ﷺ.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Eine kurze Zusammenfassung der kuwaitischen Enzyklopädie des Fiqh (Band 7) und der Fiqh-Enzyklopädie von dorar.net. Kein Gelehrter hat diese Seite geprüft. Folge deiner Rechtsschule oder frage jemanden mit Wissen.';
 
   @override
   String exportedWithout(String names) {

@@ -2147,7 +2147,94 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'এটি নফল নামাজের জন্য। অধিকাংশ আলেমের মতে দেরি হওয়া ফরজ নামাজ তখনও পড়া হয়। কারণযুক্ত নামাজ, যেমন তাহিয়্যাতুল মসজিদ, নিয়ে তাঁদের মতভেদ আছে। সূর্যোদয়, দুপুর ও সূর্যাস্তের মিনিটগুলো আনুমানিক।';
+      'এটি নফল নামাজের জন্য। অধিকাংশ আলেমের মতে দেরি হওয়া ফরজ নামাজ তখনও পড়া হয়। কারণযুক্ত নামাজ, যেমন তাহিয়্যাতুল মসজিদ, নিয়ে তাঁদের মতভেদ আছে।';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'সূর্যোদয়, দুপুর ও সূর্যাস্তের মিনিটগুলো আনুমানিক।';
+
+  @override
+  String get whichPrayersAllowed => 'কোন নামাজ পড়া যায়?';
+
+  @override
+  String get isAllowed => 'জায়েজ';
+
+  @override
+  String get isNotAllowed => 'জায়েজ নয়';
+
+  @override
+  String get notAtThreeTimes => 'সূর্যোদয়, দুপুর ও সূর্যাস্তে নয়';
+
+  @override
+  String get allFourSchools => 'চার মাজহাবই';
+
+  @override
+  String get schoolsButHanafi => 'মালিকি, শাফেয়ি ও হাম্বলি মাজহাব';
+
+  @override
+  String get schoolHanafi => 'হানাফি মাজহাব';
+
+  @override
+  String get schoolsButShafii => 'হানাফি, মালিকি ও হাম্বলি মাজহাব';
+
+  @override
+  String get shafiiAndOthers =>
+      'শাফেয়ি মাজহাব, এবং ইবনে তাইমিয়া, ইবনুল কাইয়িম, ইবনে বায ও ইবনে উসাইমিন';
+
+  @override
+  String get todaysAsr => 'আজকের আসর, সূর্য ডোবার সময়ও';
+
+  @override
+  String get todaysAsrNote =>
+      'সূর্যাস্তের আগে যে এর এক রাকাত পায়, সে আসর পেল। তবে এত দেরি করবেন না।';
+
+  @override
+  String get funeralAfterFajrAsr => 'ফজর ও আসরের পর জানাজার নামাজ';
+
+  @override
+  String get funeralNote =>
+      'সূর্যোদয়, দুপুর ও সূর্যাস্তে মাজহাবগুলোর মত ভিন্ন।';
+
+  @override
+  String get missedPrayer => 'ছুটে যাওয়া ফরজ নামাজ';
+
+  @override
+  String get missedPrayerNote => 'যে নামাজ ভুলে যায়, সে মনে পড়লেই তা পড়ে।';
+
+  @override
+  String get prayerWithReason => 'কারণযুক্ত নফল নামাজ';
+
+  @override
+  String get prayerWithReasonNote =>
+      'যেমন মসজিদে ঢুকে দুই রাকাত, বা গ্রহণের নামাজ।';
+
+  @override
+  String get otherVoluntary => 'অন্য যেকোনো নফল নামাজ';
+
+  @override
+  String get otherVoluntaryNote => 'এই সময়ের আগে বা পরে পড়ুন।';
+
+  @override
+  String get forbiddenExceptions => 'ব্যতিক্রম';
+
+  @override
+  String get middayMaliki =>
+      'মালিকি মাজহাবে দুপুর নিষিদ্ধ সময় নয়। শাফেয়ি মাজহাবে শুক্রবারে নয়।';
+
+  @override
+  String get meccaExceptions =>
+      'মক্কায় শাফেয়ি মাজহাবে সব সময় নামাজ জায়েজ। হাম্বলি মাজহাবে তাওয়াফের পর দুই রাকাত জায়েজ।';
+
+  @override
+  String get whyForbidden => 'কেন এই সময়গুলো?';
+
+  @override
+  String get whyForbiddenText =>
+      'সূর্য ওঠা ও ডোবার সময় তার পূজারিরা তাকে সিজদা করে। দুপুরে জাহান্নাম উত্তপ্ত করা হয়। নবী ﷺ এভাবেই বুঝিয়েছেন।';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'কুয়েতি ফিকহ বিশ্বকোষ (খণ্ড ৭) ও dorar.net-এর ফিকহ বিশ্বকোষের সংক্ষিপ্তসার। কোনো আলেম এই পাতা দেখেননি। নিজের মাজহাব মানুন বা জ্ঞানী কাউকে জিজ্ঞাসা করুন।';
 
   @override
   String exportedWithout(String names) {

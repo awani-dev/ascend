@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/providers.dart';
@@ -6,6 +8,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The forbidden time that is passing now, if any, and when voluntary prayers
@@ -24,7 +27,7 @@ final _forbiddenNowProvider =
     });
 
 /// Says so while a forbidden time lasts, and when voluntary prayers are allowed
-/// again.
+/// again. A tap explains which prayers are.
 class ForbiddenTimeNotice extends ConsumerWidget {
   const new({super.key});
 
@@ -41,18 +44,20 @@ class ForbiddenTimeNotice extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: Space.sm),
       child: Card(
         color: colors.secondaryContainer,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Space.xl,
-            vertical: Space.sm,
-          ),
-          child: IconTheme.merge(
-            data: IconThemeData(color: colors.onSecondaryContainer),
-            child: DefaultTextStyle.merge(
-              style: text.titleSmall?.copyWith(
-                color: colors.onSecondaryContainer,
-              ),
-              child: MergeSemantics(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => unawaited(context.push('/forbidden-times')),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.xl,
+              vertical: Space.sm,
+            ),
+            child: IconTheme.merge(
+              data: IconThemeData(color: colors.onSecondaryContainer),
+              child: DefaultTextStyle.merge(
+                style: text.titleSmall?.copyWith(
+                  color: colors.onSecondaryContainer,
+                ),
                 child: Row(
                   spacing: Space.lg,
                   children: [
@@ -74,6 +79,7 @@ class ForbiddenTimeNotice extends ConsumerWidget {
                         ],
                       ),
                     ),
+                    const Icon(Icons.chevron_right_outlined),
                   ],
                 ),
               ),
@@ -88,8 +94,11 @@ class ForbiddenTimeNotice extends ConsumerWidget {
 /// The times of [day] without voluntary prayers: the three of Muslim 831, and
 /// the two that begin once Fajr and Asr are prayed.
 class ForbiddenTimesCard extends ConsumerWidget {
-  const new(this.day, {super.key});
+  const new(this.day, {this.leadsToRulings = true, super.key});
   final PrayerDay day;
+
+  /// Not on the page of the rulings itself.
+  final bool leadsToRulings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -108,13 +117,14 @@ class ForbiddenTimesCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 10,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.forbiddenTimes,
-                style: theme.textTheme.titleMedium,
+            if (leadsToRulings)
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.forbiddenTimes,
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
-            ),
             for (final window in day.forbidden)
               _ForbiddenTimeRow(
                 switch (window.time) {
@@ -132,13 +142,20 @@ class ForbiddenTimesCard extends ConsumerWidget {
                 },
                 isNow: window == now,
               ),
-            Text(l10n.forbiddenTimesHint, style: theme.textTheme.bodySmall),
+            if (leadsToRulings)
+              Text(l10n.forbiddenTimesHint, style: theme.textTheme.bodySmall),
+            Text(l10n.forbiddenMinutesHint, style: theme.textTheme.bodySmall),
             HadithSource(
               source: isArabic
                   ? 'مسلم، برقم 831، والبخاري، برقم 586'
                   : 'Sahih Muslim 831, Sahih al-Bukhari 586',
               reference: const HadithReference.muslim(831),
             ),
+            if (leadsToRulings)
+              TextButton(
+                onPressed: () => unawaited(context.push('/forbidden-times')),
+                child: Text(l10n.whichPrayersAllowed),
+              ),
           ],
         ),
       ),

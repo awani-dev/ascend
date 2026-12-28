@@ -3906,8 +3906,164 @@ abstract class AppLocalizations {
   /// No description provided for @forbiddenTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque. The minutes at sunrise, midday and sunset are estimates.'**
+  /// **'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque.'**
   String get forbiddenTimesHint;
+
+  /// No description provided for @forbiddenMinutesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The minutes at sunrise, midday and sunset are estimates.'**
+  String get forbiddenMinutesHint;
+
+  /// No description provided for @whichPrayersAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Which prayers are allowed?'**
+  String get whichPrayersAllowed;
+
+  /// No description provided for @isAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get isAllowed;
+
+  /// No description provided for @isNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get isNotAllowed;
+
+  /// No description provided for @notAtThreeTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at sunrise, midday and sunset'**
+  String get notAtThreeTimes;
+
+  /// No description provided for @allFourSchools.
+  ///
+  /// In en, this message translates to:
+  /// **'All four schools'**
+  String get allFourSchools;
+
+  /// No description provided for @schoolsButHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Maliki, Shafi’i and Hanbali schools'**
+  String get schoolsButHanafi;
+
+  /// No description provided for @schoolHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi school'**
+  String get schoolHanafi;
+
+  /// No description provided for @schoolsButShafii.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi, Maliki and Hanbali schools'**
+  String get schoolsButShafii;
+
+  /// No description provided for @shafiiAndOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Shafi’i school, and Ibn Taymiyya, Ibn al-Qayyim, Ibn Baz and Ibn Uthaymin'**
+  String get shafiiAndOthers;
+
+  /// No description provided for @todaysAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s Asr, even while the sun sets'**
+  String get todaysAsr;
+
+  /// No description provided for @todaysAsrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever prays one rak’a of it before sunset has reached it. Do not put it off until then.'**
+  String get todaysAsrNote;
+
+  /// No description provided for @funeralAfterFajrAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'The funeral prayer after Fajr and Asr'**
+  String get funeralAfterFajrAsr;
+
+  /// No description provided for @funeralNote.
+  ///
+  /// In en, this message translates to:
+  /// **'At sunrise, midday and sunset the schools differ.'**
+  String get funeralNote;
+
+  /// No description provided for @missedPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'A missed obligatory prayer'**
+  String get missedPrayer;
+
+  /// No description provided for @missedPrayerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever forgets a prayer prays it when they remember it.'**
+  String get missedPrayerNote;
+
+  /// No description provided for @prayerWithReason.
+  ///
+  /// In en, this message translates to:
+  /// **'A voluntary prayer with a reason'**
+  String get prayerWithReason;
+
+  /// No description provided for @prayerWithReasonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as two rak’as on entering a mosque, or the eclipse prayer.'**
+  String get prayerWithReasonNote;
+
+  /// No description provided for @otherVoluntary.
+  ///
+  /// In en, this message translates to:
+  /// **'Any other voluntary prayer'**
+  String get otherVoluntary;
+
+  /// No description provided for @otherVoluntaryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pray it before or after these times.'**
+  String get otherVoluntaryNote;
+
+  /// No description provided for @forbiddenExceptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptions'**
+  String get forbiddenExceptions;
+
+  /// No description provided for @middayMaliki.
+  ///
+  /// In en, this message translates to:
+  /// **'Midday is not a forbidden time in the Maliki school. In the Shafi’i school it is not one on Fridays.'**
+  String get middayMaliki;
+
+  /// No description provided for @meccaExceptions.
+  ///
+  /// In en, this message translates to:
+  /// **'In Mecca the Shafi’i school allows prayer at any time. The Hanbali school allows the two rak’as after circling the Kaaba.'**
+  String get meccaExceptions;
+
+  /// No description provided for @whyForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Why these times?'**
+  String get whyForbidden;
+
+  /// No description provided for @whyForbiddenText.
+  ///
+  /// In en, this message translates to:
+  /// **'When the sun rises and sets, people who worship it bow down to it. At midday Hell is stoked. So the Prophet ﷺ explained it.'**
+  String get whyForbiddenText;
+
+  /// No description provided for @forbiddenSummaryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A short summary of the Kuwaiti Encyclopedia of Fiqh (volume 7) and the fiqh encyclopedia of dorar.net. No scholar has reviewed this page. Follow your school, or ask someone with knowledge.'**
+  String get forbiddenSummaryNote;
 
   /// No description provided for @exportedWithout.
   ///

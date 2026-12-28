@@ -947,6 +947,7 @@ void main() {
           '/fasting',
           '/moon',
           '/month',
+          '/forbidden-times',
           '/qibla',
           '/location',
           '/reliability',

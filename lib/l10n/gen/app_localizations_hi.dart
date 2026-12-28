@@ -2155,7 +2155,94 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'यह नफ़्ल नमाज़ों के बारे में है। ज़्यादातर उलमा के अनुसार छूटी हुई फ़र्ज़ नमाज़ तब भी पढ़ी जाती है। किसी वजह वाली नमाज़ों पर, जैसे तहिय्यतुल मस्जिद, उनकी राय अलग है। सूर्योदय, दोपहर और सूर्यास्त के मिनट अनुमानित हैं।';
+      'यह नफ़्ल नमाज़ों के बारे में है। ज़्यादातर उलमा के अनुसार छूटी हुई फ़र्ज़ नमाज़ तब भी पढ़ी जाती है। किसी वजह वाली नमाज़ों पर, जैसे तहिय्यतुल मस्जिद, उनकी राय अलग है।';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'सूर्योदय, दोपहर और सूर्यास्त के मिनट अनुमानित हैं।';
+
+  @override
+  String get whichPrayersAllowed => 'कौन सी नमाज़ें जायज़ हैं?';
+
+  @override
+  String get isAllowed => 'जायज़';
+
+  @override
+  String get isNotAllowed => 'जायज़ नहीं';
+
+  @override
+  String get notAtThreeTimes => 'सूर्योदय, दोपहर और सूर्यास्त के समय नहीं';
+
+  @override
+  String get allFourSchools => 'चारों मसलक';
+
+  @override
+  String get schoolsButHanafi => 'मालिकी, शाफ़िई और हंबली मसलक';
+
+  @override
+  String get schoolHanafi => 'हनफ़ी मसलक';
+
+  @override
+  String get schoolsButShafii => 'हनफ़ी, मालिकी और हंबली मसलक';
+
+  @override
+  String get shafiiAndOthers =>
+      'शाफ़िई मसलक, और इब्न तैमिया, इब्न अल-क़य्यिम, इब्न बाज़ और इब्न उसैमीन';
+
+  @override
+  String get todaysAsr => 'आज की अस्र, सूरज डूबते समय भी';
+
+  @override
+  String get todaysAsrNote =>
+      'जो सूर्यास्त से पहले इसकी एक रकअत पा ले, उसने अस्र पा ली। इतनी देर न करें।';
+
+  @override
+  String get funeralAfterFajrAsr => 'फ़ज्र और अस्र के बाद जनाज़े की नमाज़';
+
+  @override
+  String get funeralNote =>
+      'सूर्योदय, दोपहर और सूर्यास्त के समय मसलकों में मतभेद है।';
+
+  @override
+  String get missedPrayer => 'छूटी हुई फ़र्ज़ नमाज़';
+
+  @override
+  String get missedPrayerNote => 'जो नमाज़ भूल जाए, वह याद आते ही पढ़े।';
+
+  @override
+  String get prayerWithReason => 'किसी वजह वाली नफ़्ल नमाज़';
+
+  @override
+  String get prayerWithReasonNote =>
+      'जैसे मस्जिद में दाख़िल होने पर दो रकअत, या ग्रहण की नमाज़।';
+
+  @override
+  String get otherVoluntary => 'कोई और नफ़्ल नमाज़';
+
+  @override
+  String get otherVoluntaryNote => 'इसे इन वक़्तों से पहले या बाद में पढ़ें।';
+
+  @override
+  String get forbiddenExceptions => 'अपवाद';
+
+  @override
+  String get middayMaliki =>
+      'मालिकी मसलक में दोपहर मना वक़्त नहीं है। शाफ़िई मसलक में जुमे के दिन नहीं है।';
+
+  @override
+  String get meccaExceptions =>
+      'मक्का में शाफ़िई मसलक हर वक़्त नमाज़ जायज़ कहता है। हंबली मसलक तवाफ़ के बाद की दो रकअत जायज़ कहता है।';
+
+  @override
+  String get whyForbidden => 'ये वक़्त क्यों?';
+
+  @override
+  String get whyForbiddenText =>
+      'सूरज निकलते और डूबते समय उसे पूजने वाले उसे सजदा करते हैं। दोपहर को जहन्नम भड़काई जाती है। नबी ﷺ ने यही बताया।';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'कुवैती फ़िक़्ह विश्वकोश (खंड 7) और dorar.net के फ़िक़्ह विश्वकोश का छोटा सार। किसी आलिम ने यह पन्ना नहीं जाँचा। अपने मसलक पर चलें या किसी जानकार से पूछें।';
 
   @override
   String exportedWithout(String names) {

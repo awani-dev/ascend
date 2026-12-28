@@ -47,6 +47,7 @@ final _pages = [
     '/fasting',
     '/day',
     '/month',
+    '/forbidden-times',
   ],
   ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/beforeSleep'],
   ...['/location', '/reliability'],

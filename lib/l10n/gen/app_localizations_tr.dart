@@ -2157,7 +2157,95 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır. Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.';
+      'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Gün doğumu, öğle ve gün batımı dakikaları tahminîdir.';
+
+  @override
+  String get whichPrayersAllowed => 'Hangi namazlar kılınabilir?';
+
+  @override
+  String get isAllowed => 'Kılınır';
+
+  @override
+  String get isNotAllowed => 'Kılınmaz';
+
+  @override
+  String get notAtThreeTimes =>
+      'Güneş doğarken, tepedeyken ve batarken kılınmaz';
+
+  @override
+  String get allFourSchools => 'Dört mezhep';
+
+  @override
+  String get schoolsButHanafi => 'Maliki, Şafii ve Hanbeli mezhepleri';
+
+  @override
+  String get schoolHanafi => 'Hanefi mezhebi';
+
+  @override
+  String get schoolsButShafii => 'Hanefi, Maliki ve Hanbeli mezhepleri';
+
+  @override
+  String get shafiiAndOthers =>
+      'Şafii mezhebi; İbn Teymiyye, İbnü’l-Kayyim, İbn Baz ve İbn Useymin de bu görüştedir';
+
+  @override
+  String get todaysAsr => 'Bugünün ikindisi, güneş batarken bile';
+
+  @override
+  String get todaysAsrNote =>
+      'Güneş batmadan bir rekâtına yetişen ikindiye yetişmiştir. O vakte kadar geciktirmeyin.';
+
+  @override
+  String get funeralAfterFajrAsr => 'Sabah ve ikindiden sonra cenaze namazı';
+
+  @override
+  String get funeralNote =>
+      'Güneş doğarken, tepedeyken ve batarken mezhepler farklı görüştedir.';
+
+  @override
+  String get missedPrayer => 'Kaçırılmış farz namaz';
+
+  @override
+  String get missedPrayerNote => 'Bir namazı unutan, hatırlayınca kılar.';
+
+  @override
+  String get prayerWithReason => 'Sebebi olan nafile namaz';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Camiye girince kılınan iki rekât veya tutulma namazı gibi.';
+
+  @override
+  String get otherVoluntary => 'Diğer nafile namazlar';
+
+  @override
+  String get otherVoluntaryNote => 'Bu vakitlerden önce veya sonra kılın.';
+
+  @override
+  String get forbiddenExceptions => 'İstisnalar';
+
+  @override
+  String get middayMaliki =>
+      'Maliki mezhebinde güneşin tepede olduğu vakit yasak vakit değildir. Şafii mezhebinde cuma günleri değildir.';
+
+  @override
+  String get meccaExceptions =>
+      'Mekke’de Şafii mezhebi her vakit namaza izin verir. Hanbeli mezhebi tavaftan sonraki iki rekâta izin verir.';
+
+  @override
+  String get whyForbidden => 'Neden bu vakitler?';
+
+  @override
+  String get whyForbiddenText =>
+      'Güneş doğarken ve batarken ona tapanlar secde eder. Tam tepedeyken Cehennem kızıştırılır. Peygamber ﷺ böyle açıkladı.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Kuveyt Fıkıh Ansiklopedisi (7. cilt) ile dorar.net fıkıh ansiklopedisinin kısa bir özeti. Bu sayfayı hiçbir âlim incelemedi. Mezhebinize uyun veya bilen birine sorun.';
 
   @override
   String exportedWithout(String names) {

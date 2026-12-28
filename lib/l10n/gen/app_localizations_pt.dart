@@ -2166,7 +2166,96 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita. Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas.';
+      'Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Os minutos do nascer do sol, do meio-dia e do pôr do sol são estimativas.';
+
+  @override
+  String get whichPrayersAllowed => 'Quais orações são permitidas?';
+
+  @override
+  String get isAllowed => 'Permitida';
+
+  @override
+  String get isNotAllowed => 'Não permitida';
+
+  @override
+  String get notAtThreeTimes =>
+      'Não ao nascer do sol, ao meio-dia e ao pôr do sol';
+
+  @override
+  String get allFourSchools => 'As quatro escolas';
+
+  @override
+  String get schoolsButHanafi => 'Escolas maliquita, xafiita e hambalita';
+
+  @override
+  String get schoolHanafi => 'Escola hanafita';
+
+  @override
+  String get schoolsButShafii => 'Escolas hanafita, maliquita e hambalita';
+
+  @override
+  String get shafiiAndOthers =>
+      'Escola xafiita, e também Ibn Taymiyya, Ibn al-Qayyim, Ibn Baz e Ibn Uthaymin';
+
+  @override
+  String get todaysAsr => 'O Asr de hoje, mesmo ao pôr do sol';
+
+  @override
+  String get todaysAsrNote =>
+      'Quem reza um rak’a antes do pôr do sol a alcançou. Não a deixe para essa hora.';
+
+  @override
+  String get funeralAfterFajrAsr => 'A oração fúnebre depois do Fajr e do Asr';
+
+  @override
+  String get funeralNote =>
+      'Ao nascer do sol, ao meio-dia e ao pôr do sol, as escolas divergem.';
+
+  @override
+  String get missedPrayer => 'Uma oração obrigatória perdida';
+
+  @override
+  String get missedPrayerNote =>
+      'Quem esquece uma oração a faz quando se lembra.';
+
+  @override
+  String get prayerWithReason => 'Uma oração voluntária com motivo';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Como dois rak’as ao entrar numa mesquita, ou a oração do eclipse.';
+
+  @override
+  String get otherVoluntary => 'Qualquer outra oração voluntária';
+
+  @override
+  String get otherVoluntaryNote => 'Faça-a antes ou depois desses horários.';
+
+  @override
+  String get forbiddenExceptions => 'Exceções';
+
+  @override
+  String get middayMaliki =>
+      'O meio-dia não é horário proibido na escola maliquita. Na xafiita, não o é às sextas-feiras.';
+
+  @override
+  String get meccaExceptions =>
+      'Em Meca, a escola xafiita permite rezar a qualquer hora. A hambalita permite os dois rak’as após circundar a Caaba.';
+
+  @override
+  String get whyForbidden => 'Por que esses horários?';
+
+  @override
+  String get whyForbiddenText =>
+      'Quando o sol nasce e se põe, quem o adora se prostra diante dele. Ao meio-dia, o Inferno é atiçado. Assim explicou o Profeta ﷺ.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Um breve resumo da Enciclopédia Kuwaitiana de Fiqh (volume 7) e da enciclopédia de fiqh de dorar.net. Nenhum sábio revisou esta página. Siga sua escola ou pergunte a alguém com conhecimento.';
 
   @override
   String exportedWithout(String names) {

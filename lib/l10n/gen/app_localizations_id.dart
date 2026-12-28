@@ -2158,7 +2158,97 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid. Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan.';
+      'Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Menit saat matahari terbit, tengah hari, dan terbenam adalah perkiraan.';
+
+  @override
+  String get whichPrayersAllowed => 'Salat apa yang boleh?';
+
+  @override
+  String get isAllowed => 'Boleh';
+
+  @override
+  String get isNotAllowed => 'Tidak boleh';
+
+  @override
+  String get notAtThreeTimes =>
+      'Tidak saat matahari terbit, di puncak dan terbenam';
+
+  @override
+  String get allFourSchools => 'Keempat mazhab';
+
+  @override
+  String get schoolsButHanafi => 'Mazhab Maliki, Syafii, dan Hanbali';
+
+  @override
+  String get schoolHanafi => 'Mazhab Hanafi';
+
+  @override
+  String get schoolsButShafii => 'Mazhab Hanafi, Maliki, dan Hanbali';
+
+  @override
+  String get shafiiAndOthers =>
+      'Mazhab Syafii, juga Ibnu Taimiyah, Ibnul Qayyim, Ibnu Baz, dan Ibnu Utsaimin';
+
+  @override
+  String get todaysAsr => 'Asar hari ini, juga saat matahari terbenam';
+
+  @override
+  String get todaysAsrNote =>
+      'Siapa mendapat satu rakaat sebelum terbenam, ia mendapat Asar. Jangan menundanya sampai saat itu.';
+
+  @override
+  String get funeralAfterFajrAsr => 'Salat jenazah setelah Subuh dan Asar';
+
+  @override
+  String get funeralNote =>
+      'Saat matahari terbit, di puncak, dan terbenam, mazhab berbeda pendapat.';
+
+  @override
+  String get missedPrayer => 'Salat wajib yang terlewat';
+
+  @override
+  String get missedPrayerNote =>
+      'Siapa lupa salat, ia mengerjakannya saat ingat.';
+
+  @override
+  String get prayerWithReason => 'Salat sunah yang punya sebab';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Seperti dua rakaat saat masuk masjid, atau salat gerhana.';
+
+  @override
+  String get otherVoluntary => 'Salat sunah lainnya';
+
+  @override
+  String get otherVoluntaryNote =>
+      'Kerjakan sebelum atau sesudah waktu-waktu ini.';
+
+  @override
+  String get forbiddenExceptions => 'Pengecualian';
+
+  @override
+  String get middayMaliki =>
+      'Tengah hari bukan waktu terlarang dalam mazhab Maliki. Dalam mazhab Syafii, bukan pada hari Jumat.';
+
+  @override
+  String get meccaExceptions =>
+      'Di Makkah, mazhab Syafii membolehkan salat kapan saja. Mazhab Hanbali membolehkan dua rakaat setelah tawaf.';
+
+  @override
+  String get whyForbidden => 'Mengapa waktu-waktu ini?';
+
+  @override
+  String get whyForbiddenText =>
+      'Saat matahari terbit dan terbenam, para penyembahnya bersujud kepadanya. Di tengah hari, Jahanam dinyalakan. Demikian Nabi ﷺ menjelaskannya.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Ringkasan singkat Ensiklopedia Fikih Kuwait (jilid 7) dan ensiklopedia fikih dorar.net. Belum ada ulama yang memeriksa halaman ini. Ikuti mazhab Anda atau tanyakan kepada orang berilmu.';
 
   @override
   String exportedWithout(String names) {

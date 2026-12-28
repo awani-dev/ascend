@@ -2189,7 +2189,97 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'Это касается добровольных молитв. По мнению большинства учёных, опоздавшую обязательную молитву совершают и тогда. О молитвах с причиной, например приветствии мечети, мнения расходятся. Минуты на восходе, в полдень и на закате приблизительны.';
+      'Это касается добровольных молитв. По мнению большинства учёных, опоздавшую обязательную молитву совершают и тогда. О молитвах с причиной, например приветствии мечети, мнения расходятся.';
+
+  @override
+  String get forbiddenMinutesHint =>
+      'Минуты на восходе, в полдень и на закате приблизительны.';
+
+  @override
+  String get whichPrayersAllowed => 'Какие молитвы разрешены?';
+
+  @override
+  String get isAllowed => 'Разрешена';
+
+  @override
+  String get isNotAllowed => 'Не разрешена';
+
+  @override
+  String get notAtThreeTimes => 'Не на восходе, в зените и на закате';
+
+  @override
+  String get allFourSchools => 'Все четыре мазхаба';
+
+  @override
+  String get schoolsButHanafi =>
+      'Маликитский, шафиитский и ханбалитский мазхабы';
+
+  @override
+  String get schoolHanafi => 'Ханафитский мазхаб';
+
+  @override
+  String get schoolsButShafii =>
+      'Ханафитский, маликитский и ханбалитский мазхабы';
+
+  @override
+  String get shafiiAndOthers =>
+      'Шафиитский мазхаб, а также Ибн Таймия, Ибн аль-Кайим, Ибн Баз и Ибн Усаймин';
+
+  @override
+  String get todaysAsr => 'Сегодняшний Аср, даже на закате';
+
+  @override
+  String get todaysAsrNote =>
+      'Кто успел совершить один ракат до заката, тот успел на Аср. Не откладывайте его до этого времени.';
+
+  @override
+  String get funeralAfterFajrAsr => 'Погребальная молитва после Фаджра и Асра';
+
+  @override
+  String get funeralNote =>
+      'На восходе, в зените и на закате мазхабы расходятся.';
+
+  @override
+  String get missedPrayer => 'Пропущенная обязательная молитва';
+
+  @override
+  String get missedPrayerNote =>
+      'Кто забыл молитву, совершает её, когда вспомнит.';
+
+  @override
+  String get prayerWithReason => 'Добровольная молитва по причине';
+
+  @override
+  String get prayerWithReasonNote =>
+      'Например, два раката при входе в мечеть или молитва при затмении.';
+
+  @override
+  String get otherVoluntary => 'Любая другая добровольная молитва';
+
+  @override
+  String get otherVoluntaryNote => 'Совершайте её до или после этого времени.';
+
+  @override
+  String get forbiddenExceptions => 'Исключения';
+
+  @override
+  String get middayMaliki =>
+      'В маликитском мазхабе полдень не запретное время, в шафиитском — не по пятницам.';
+
+  @override
+  String get meccaExceptions =>
+      'В Мекке шафиитский мазхаб разрешает молитву в любое время. Ханбалитский разрешает два раката после обхода Каабы.';
+
+  @override
+  String get whyForbidden => 'Почему это время?';
+
+  @override
+  String get whyForbiddenText =>
+      'Когда солнце восходит и заходит, те, кто ему поклоняется, падают перед ним ниц. В полдень разжигают Ад. Так объяснил Пророк ﷺ.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'Краткое изложение Кувейтской энциклопедии фикха (том 7) и энциклопедии фикха dorar.net. Учёные эту страницу не проверяли. Следуйте своему мазхабу или спросите знающего.';
 
   @override
   String exportedWithout(String names) {

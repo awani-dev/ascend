@@ -363,6 +363,16 @@ void main() {
     );
     expect(find.text('No voluntary prayers until 12:59'), findsOneWidget);
     expect(find.text('After the Asr prayer'), findsNothing);
+    // It leads to what is allowed, and who says so.
+    await tester.tap(find.text('No voluntary prayers until 12:59'));
+    await tester.settle();
+    expect(find.text('Forbidden prayer times'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('A missed obligatory prayer'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Hanafi school'), findsOneWidget);
     await tester.leave();
     // From Asr on, not only while the sun sinks.
     for (final (hour, minute) in [(16, 30), (18, 40)]) {

@@ -16,6 +16,7 @@ import 'package:ascend/features/notifications/presentation/home_widget_settings_
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/forbidden_times_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
@@ -94,6 +95,10 @@ GoRouter createRouter({required bool Function() onboarded}) {
       GoRoute(path: '/moon', builder: (_, _) => const MoonScreen()),
       GoRoute(path: '/day', builder: (_, _) => const DayScreen()),
       GoRoute(path: '/month', builder: (_, _) => const MonthScreen()),
+      GoRoute(
+        path: '/forbidden-times',
+        builder: (_, _) => const ForbiddenTimesScreen(),
+      ),
       GoRoute(path: '/location', builder: (_, _) => const LocationScreen()),
       GoRoute(
         path: '/reliability',

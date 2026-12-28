@@ -67,7 +67,10 @@ final class Formatter {
     }
     final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;
     final period = value.hour < 12 ? l10n.am : l10n.pm;
-    return digits('$hour:$minute $period');
+    final time = digits('$hour:$minute $period');
+    // Urdu writes AM and PM in Latin letters, which would trade places with the
+    // number. Marked as one piece from left to right, they stay together.
+    return display.language == AppLanguage.urdu ? '\u2066$time\u2069' : time;
   }
 
   /// `1:23:45`, or `23:45` under an hour.

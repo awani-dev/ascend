@@ -2185,7 +2185,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get forbiddenTimesHint =>
-      'هذا في صلاة النافلة. وأكثر العلماء على أن الفريضة الفائتة تُصلّى في هذه الأوقات. واختلفوا في ذوات الأسباب كتحية المسجد. ودقائق الشروق والزوال والغروب تقديرية.';
+      'هذا في صلاة النافلة. وأكثر العلماء على أن الفريضة الفائتة تُصلّى في هذه الأوقات. واختلفوا في ذوات الأسباب كتحية المسجد.';
+
+  @override
+  String get forbiddenMinutesHint => 'ودقائق الشروق والزوال والغروب تقديرية.';
+
+  @override
+  String get whichPrayersAllowed => 'ما الصلوات الجائزة؟';
+
+  @override
+  String get isAllowed => 'جائزة';
+
+  @override
+  String get isNotAllowed => 'غير جائزة';
+
+  @override
+  String get notAtThreeTimes => 'لا تجوز عند الشروق وقائم الظهيرة والغروب';
+
+  @override
+  String get allFourSchools => 'المذاهب الأربعة';
+
+  @override
+  String get schoolsButHanafi => 'المالكية والشافعية والحنابلة';
+
+  @override
+  String get schoolHanafi => 'الحنفية';
+
+  @override
+  String get schoolsButShafii => 'الحنفية والمالكية والحنابلة';
+
+  @override
+  String get shafiiAndOthers =>
+      'الشافعية، واختاره ابن تيمية وابن القيم وابن باز وابن عثيمين';
+
+  @override
+  String get todaysAsr => 'عصر اليوم، ولو عند الغروب';
+
+  @override
+  String get todaysAsrNote =>
+      'من أدرك منه ركعة قبل الغروب فقد أدركه. ولا يُؤخَّر إلى ذلك الوقت.';
+
+  @override
+  String get funeralAfterFajrAsr => 'صلاة الجنازة بعد الفجر والعصر';
+
+  @override
+  String get funeralNote => 'واختلفوا فيها عند الشروق وقائم الظهيرة والغروب.';
+
+  @override
+  String get missedPrayer => 'قضاء الفريضة الفائتة';
+
+  @override
+  String get missedPrayerNote => 'من نسي صلاة صلّاها إذا ذكرها.';
+
+  @override
+  String get prayerWithReason => 'النافلة ذات السبب';
+
+  @override
+  String get prayerWithReasonNote => 'كتحية المسجد عند دخوله، وصلاة الكسوف.';
+
+  @override
+  String get otherVoluntary => 'النافلة المطلقة';
+
+  @override
+  String get otherVoluntaryNote => 'تُصلّى قبل هذه الأوقات أو بعدها.';
+
+  @override
+  String get forbiddenExceptions => 'استثناءات';
+
+  @override
+  String get middayMaliki =>
+      'وقت الاستواء ليس من أوقات النهي عند المالكية، ولا يوم الجمعة عند الشافعية.';
+
+  @override
+  String get meccaExceptions =>
+      'في مكة تجوز الصلاة في كل وقت عند الشافعية، وأجاز الحنابلة ركعتي الطواف.';
+
+  @override
+  String get whyForbidden => 'لماذا هذه الأوقات؟';
+
+  @override
+  String get whyForbiddenText =>
+      'عند طلوع الشمس وغروبها يسجد لها الكفار، وعند قائم الظهيرة تُسجَر جهنم. كذا بيّنه النبي ﷺ.';
+
+  @override
+  String get forbiddenSummaryNote =>
+      'ملخص موجز من الموسوعة الفقهية الكويتية (الجزء 7) والموسوعة الفقهية بموقع dorar.net. ولم يراجع هذه الصفحة عالم، فاتبع مذهبك أو اسأل أهل العلم.';
 
   @override
   String exportedWithout(String names) {
