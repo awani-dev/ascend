@@ -50,8 +50,8 @@ void main() {
       await tester.go('/read/1/2');
       expect(verse, some(translation.$1));
       await tester.go('/read-athkar/morning');
-      expect(words('Allah! There is none worthy'), some(translation.$2));
-      expect(words('minash-shaytanir-rajim'), some(transliteration.$1));
+      expect(words('I am pleased with Allah'), some(translation.$2));
+      expect(words('Raditu billahi rabba'), some(transliteration.$1));
       expect(find.byIcon(Icons.lightbulb_outlined), some(reward.$1));
       await tester.go('/tasbeeh/tahlil');
       expect(words('None has the right to be'), some(translation.$3));

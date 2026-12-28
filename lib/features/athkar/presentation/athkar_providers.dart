@@ -33,6 +33,7 @@ final athkarItemsProvider = FutureProvider.autoDispose
           ? ref.watch(_athkarPrayerProvider)?.prayer
           : null;
       final items = await ref.watch(servicesProvider).athkar.items(id);
+      if (AthkarCategory.withoutOrder.contains(id)) return shortestFirst(items);
       if (prayer == null) return items;
       return [
         for (final dhikr in items)

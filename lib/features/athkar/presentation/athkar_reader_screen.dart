@@ -231,7 +231,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
             ConstrainedBox(
               // Very large text must leave the dhikr its room.
               constraints: isLow
-                  ? const BoxConstraints(maxWidth: 256)
+                  ? const BoxConstraints(maxWidth: 304)
                   : BoxConstraints(maxHeight: area.maxHeight * 0.6),
               child: AthkarReaderDock(
                 dhikr: items[_index],

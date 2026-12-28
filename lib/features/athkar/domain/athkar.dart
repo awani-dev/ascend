@@ -1,3 +1,4 @@
+import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
@@ -38,7 +39,11 @@ final class Dhikr {
   final bool virtueIsNote;
 
   String? virtueIn(String language) =>
-      language == 'ar' ? virtue : virtueEnglish;
+      switch (language == 'ar' ? virtue : virtueEnglish) {
+        // The source writes nothing where there is none.
+        '' => null,
+        final text => text,
+      };
 
   /// The prayers it is said after, or empty for all of them.
   final Set<Prayer> prayers;
@@ -62,6 +67,10 @@ final class AthkarCategory {
   /// Whether the athkar of [id] have a time, and home offers them then.
   static bool hasTime(String id) =>
       id == morningId || id == eveningId || id == afterPrayerId;
+
+  /// Sets without an order of their own. After prayer and before sleep the
+  /// hadiths say what comes first or last, and the book lists steps in turn.
+  static const withoutOrder = {morningId, eveningId, 'ch134', 'ch135'};
 
   static const wakingUpId = 'ch1';
   static const afterPrayerId = 'ch25';
@@ -279,6 +288,15 @@ final class AthkarWindows {
     final isNight = fajr != null && now.isBefore(fajr);
     return isNight ? today.addDays(-1) : today;
   }
+}
+
+/// [items] with those first that are said the quickest, repetitions included.
+List<Dhikr> shortestFirst(List<Dhikr> items) {
+  int length(Dhikr dhikr) => foldArabic(dhikr.arabic).length * dhikr.repeat;
+  return [...items]..sort((a, b) {
+    final byLength = length(a).compareTo(length(b));
+    return byLength == 0 ? a.id.compareTo(b.id) : byLength;
+  });
 }
 
 /// Where to go on in [items]: the first one not yet repeated often enough, or

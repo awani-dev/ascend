@@ -180,6 +180,28 @@ void main() {
       expect(after(Prayer.dhuhr), items.length - 2);
     });
 
+    test(
+      'the quickest come first, what is said a hundred times last',
+      () async {
+        final athkar = SqliteAthkarRepository(
+          assets,
+          openInMemoryUserDatabase(),
+        );
+        final morning = await athkar.items(AthkarCategory.morningId);
+        final sorted = shortestFirst(morning);
+        expect(
+          sorted.map((d) => d.id).toSet(),
+          morning.map((d) => d.id).toSet(),
+        );
+        // "Raditu billahi rabba", then the hundreds, the longest at the end.
+        expect(sorted.first.id, 313);
+        expect(sorted.skip(17).map((d) => d.id), [26, 25, 24]);
+        for (final id in AthkarCategory.withoutOrder) {
+          expect(await athkar.items(id), isNotEmpty, reason: id);
+        }
+      },
+    );
+
     test('every entry has a text, a source and a sane count', () async {
       final athkar = SqliteAthkarRepository(assets, openInMemoryUserDatabase());
       final categories = await athkar.categories();

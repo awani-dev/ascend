@@ -78,9 +78,9 @@ void main() {
     final dhikr = (await tester.runAsync(
       () => app.services.athkar.items('ch97'),
     ))!.first;
-    await tester.drag(find.byType(ListView), const Offset(0, -3000));
-    await tester.load();
-    await tester.tap(find.byTooltip('Share'));
+    // In reach on every page, however long the text.
+    expect(find.byTooltip('Share or save as an image').hitTestable(), findsOne);
+    await tester.tap(find.byTooltip('Share').hitTestable());
     expect(shared.single, startsWith(dhikr.arabic));
     expect(shared.single, contains(dhikr.translation));
     expect(shared.single, endsWith(dhikr.sourceEnglish ?? dhikr.source));

@@ -1,17 +1,23 @@
+import 'dart:async';
+
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/share.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
+import 'package:ascend/features/athkar/presentation/dhikr_text.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
+import 'package:ascend/features/sharing/presentation/image_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What to do with the dhikr in view: count it, take one back, turn the page,
-/// or start the set again.
+/// share it, or start the set again.
 /// It stays in place while the pages turn, so a finger, a key or a screen
 /// reader can go on from one dhikr to the next.
-class AthkarReaderDock extends StatelessWidget {
+class AthkarReaderDock extends ConsumerWidget {
   const new({
     required this.dhikr,
     required this.count,
@@ -42,8 +48,17 @@ class AthkarReaderDock extends StatelessWidget {
   final VoidCallback? onDone;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final said = ref.wordsOf(context, dhikr);
+    // The text as published, with its source.
+    final shared = [
+      said.arabic,
+      if (ref.shows(context, Words.transliteration, TextPlace.athkar))
+        ?said.latin,
+      if (ref.shows(context, Words.translation, TextPlace.athkar)) ?said.words,
+      said.source,
+    ].join('\n\n');
     final pages = MaterialLocalizations.of(context);
     return SafeArea(
       top: false,
@@ -71,22 +86,43 @@ class AthkarReaderDock extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 4,
-              children: [
-                _DockButton(
-                  icon: Icons.chevron_left_outlined,
-                  tooltip: pages.previousPageTooltip,
-                  onPressed: onPrevious,
-                ),
-                Flexible(child: ValuePill(position)),
-                _DockButton(
-                  icon: Icons.chevron_right_outlined,
-                  tooltip: pages.nextPageTooltip,
-                  onPressed: onNext,
-                ),
-              ],
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 400),
+              // Sharing stands at the edges, away from a thumb that counts.
+              child: Row(
+                children: [
+                  _DockButton(
+                    icon: Icons.share_outlined,
+                    tooltip: l10n.share,
+                    onPressed: () => unawaited(shareText(shared)),
+                  ),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _DockButton(
+                          icon: Icons.chevron_left_outlined,
+                          tooltip: pages.previousPageTooltip,
+                          onPressed: onPrevious,
+                        ),
+                        // On one line, also in large text.
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: ValuePill(position),
+                          ),
+                        ),
+                        _DockButton(
+                          icon: Icons.chevron_right_outlined,
+                          tooltip: pages.nextPageTooltip,
+                          onPressed: onNext,
+                        ),
+                      ],
+                    ),
+                  ),
+                  ImageButton(said, place: TextPlace.athkar),
+                ],
+              ),
             ),
           ],
         ),
@@ -225,9 +261,15 @@ class _CountRing extends ConsumerWidget {
                             size: 40,
                             color: theme.colorScheme.primary,
                           )
-                        : Text(
-                            format.digits(total - count),
-                            style: theme.textTheme.headlineMedium,
+                        : Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                format.digits(total - count),
+                                style: theme.textTheme.headlineMedium,
+                              ),
+                            ),
                           ),
                   ),
                 ),
