@@ -2,9 +2,8 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/hadith.dart';
-import 'package:ascend/core/messages.dart';
+import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,7 +42,8 @@ class HadithSource extends ConsumerWidget {
             Tooltip(
               message: context.l10n.openSource,
               child: TextButton.icon(
-                onPressed: () => unawaited(openSource(context, ref, reference)),
+                onPressed: () =>
+                    unawaited(openLink(context, ref, reference.link)),
                 icon: const Icon(Icons.open_in_new_outlined, size: 18),
                 label: Text(reference.link.split('/').first),
               ),
@@ -70,18 +70,3 @@ String gradeText(BuildContext context, HadithReference reference) => [
   },
   if (context.readsArabic) reference.by.arabic else reference.by.latin,
 ].join(' · ');
-
-/// Leaves for the browser. The app itself never goes online.
-Future<void> openSource(
-  BuildContext context,
-  WidgetRef ref,
-  HadithReference reference,
-) async {
-  final messenger = ScaffoldMessenger.of(context);
-  final noBrowser = context.l10n.noBrowser;
-  try {
-    await ref.read(servicesProvider).device.openLink(reference.link);
-  } on PlatformException {
-    messenger.say(noBrowser);
-  }
-}

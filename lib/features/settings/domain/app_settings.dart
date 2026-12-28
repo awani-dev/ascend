@@ -15,6 +15,7 @@ import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/settings_migration.dart';
+import 'package:ascend/features/support/domain/support_ask.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
 
 /// The complete, immutable user configuration.
@@ -37,6 +38,7 @@ final class AppSettings {
     this.fasting = const FastingSettings(),
     this.widget = const HomeWidgetSettings(),
     this.doNotDisturb = const DoNotDisturbSettings(),
+    this.support = const SupportAsk(),
     this.customSounds = const {},
   });
 
@@ -144,6 +146,12 @@ final class AppSettings {
         const DoNotDisturbSettings(),
         isNew: true,
       ),
+      support: section(
+        'support',
+        SupportAsk.fromJson,
+        const SupportAsk(),
+        isNew: true,
+      ),
       customSounds: section(
         'customSounds',
         (sounds) => {
@@ -215,6 +223,7 @@ final class AppSettings {
   final FastingSettings fasting;
   final HomeWidgetSettings widget;
   final DoNotDisturbSettings doNotDisturb;
+  final SupportAsk support;
 
   /// User-picked audio: sound id to display name.
   final Map<String, String> customSounds;
@@ -246,6 +255,7 @@ final class AppSettings {
     FastingSettings? fasting,
     HomeWidgetSettings? widget,
     DoNotDisturbSettings? doNotDisturb,
+    SupportAsk? support,
     Map<String, String>? customSounds,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
@@ -265,6 +275,7 @@ final class AppSettings {
     fasting: fasting ?? this.fasting,
     widget: widget ?? this.widget,
     doNotDisturb: doNotDisturb ?? this.doNotDisturb,
+    support: support ?? this.support,
     customSounds: customSounds ?? this.customSounds,
   );
 
@@ -287,6 +298,7 @@ final class AppSettings {
     'fasting': fasting.toJson(),
     'widget': widget.toJson(),
     'doNotDisturb': doNotDisturb.toJson(),
+    'support': support.toJson(),
     'customSounds': customSounds,
   };
 }

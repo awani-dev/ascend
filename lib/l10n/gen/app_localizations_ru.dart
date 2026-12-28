@@ -1239,6 +1239,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get about => 'О приложении';
 
   @override
+  String get support => 'Поддержать разработку';
+
+  @override
+  String get supportHint => 'Добровольный взнос · откроется patreon.com';
+
+  @override
+  String get supportMission =>
+      'Ascend бесплатен для всех, без рекламы и без учётной записи. Если он вам помогает, вы можете поддержать его разработку.';
+
+  @override
+  String get supportFree =>
+      'Все функции бесплатны. Взнос доброволен и ничего не открывает в приложении.';
+
+  @override
+  String get openPatreon => 'Открыть Patreon';
+
+  @override
+  String get supportThanks => 'Рады, что сегодня это помогло';
+
+  @override
+  String get supportAsk =>
+      'Ascend бесплатен для всех. Если хотите, вы можете помочь ему таким и остаться.';
+
+  @override
+  String get maybeLater => 'Может быть, позже';
+
+  @override
+  String get supportLater =>
+      'Мы больше не спросим. Это всегда можно найти в настройках.';
+
+  @override
   String get version => 'Версия';
 
   @override

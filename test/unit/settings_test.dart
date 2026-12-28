@@ -27,6 +27,7 @@ import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/features/support/domain/support_ask.dart';
 import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -199,6 +200,7 @@ final _custom = AppSettings(
     tarawihLength: 90,
     exceptions: DoNotDisturbExceptions.alarmsOnly,
   ),
+  support: SupportAsk(days: 3, last: CivilDate(2026, 3, 10), isAnswered: true),
   customSounds: {'custom_1.mp3': 'My adhan'},
 );
 

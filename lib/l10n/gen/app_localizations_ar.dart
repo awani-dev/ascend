@@ -1238,6 +1238,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get about => 'حول التطبيق';
 
   @override
+  String get support => 'ادعم التطوير';
+
+  @override
+  String get supportHint => 'مساهمة طوعية · يفتح patreon.com';
+
+  @override
+  String get supportMission =>
+      'تطبيق Ascend مجاني للجميع، بلا إعلانات وبلا حساب. إن كان ينفعك، يمكنك المساهمة في تكاليف تطويره.';
+
+  @override
+  String get supportFree =>
+      'كل الميزات مجانية. المساهمة طوعية ولا تفتح أي شيء إضافي في التطبيق.';
+
+  @override
+  String get openPatreon => 'افتح Patreon';
+
+  @override
+  String get supportThanks => 'يسعدنا أن التطبيق أفادك اليوم';
+
+  @override
+  String get supportAsk =>
+      'تطبيق Ascend مجاني للجميع. إن أحببت، يمكنك المساعدة في إبقائه كذلك.';
+
+  @override
+  String get maybeLater => 'ربما لاحقًا';
+
+  @override
+  String get supportLater => 'لن نسألك مرة أخرى. ستجده دائمًا في الإعدادات.';
+
+  @override
   String get version => 'الإصدار';
 
   @override

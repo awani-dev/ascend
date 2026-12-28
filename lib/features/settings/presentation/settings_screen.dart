@@ -227,6 +227,14 @@ List<_Entry> _entries(
     contents: [l.exportSettings, l.importSettings, l.resetSettings],
     path: SettingsSection.data.path,
   ),
+  if (isAndroid)
+    (
+      group: 4,
+      icon: const Icon(Icons.volunteer_activism_outlined),
+      title: l.support,
+      contents: [l.supportHint],
+      path: SettingsSection.support.path,
+    ),
   (
     group: 4,
     icon: const Icon(Icons.info_outlined),

@@ -1219,6 +1219,36 @@ class AppLocalizationsBn extends AppLocalizations {
   String get about => 'পরিচিতি';
 
   @override
+  String get support => 'উন্নয়নে সহায়তা করুন';
+
+  @override
+  String get supportHint => 'স্বেচ্ছায় অবদান · patreon.com খোলে';
+
+  @override
+  String get supportMission =>
+      'Ascend সবার জন্য বিনামূল্যে, বিজ্ঞাপন ও অ্যাকাউন্ট ছাড়া। এটি আপনার কাজে লাগলে এর উন্নয়নের খরচে সহায়তা করতে পারেন।';
+
+  @override
+  String get supportFree =>
+      'সব সুবিধা বিনামূল্যে। অবদান সম্পূর্ণ স্বেচ্ছায়, এতে অ্যাপে বাড়তি কিছু খোলে না।';
+
+  @override
+  String get openPatreon => 'Patreon খুলুন';
+
+  @override
+  String get supportThanks => 'আজ এটি কাজে লেগেছে জেনে ভালো লাগল';
+
+  @override
+  String get supportAsk =>
+      'Ascend সবার জন্য বিনামূল্যে। চাইলে এটিকে এভাবেই রাখতে সাহায্য করতে পারেন।';
+
+  @override
+  String get maybeLater => 'হয়তো পরে';
+
+  @override
+  String get supportLater => 'আর জিজ্ঞেস করা হবে না। সেটিংসে এটি সবসময় পাবেন।';
+
+  @override
   String get version => 'সংস্করণ';
 
   @override

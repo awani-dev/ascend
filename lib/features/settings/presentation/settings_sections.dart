@@ -14,6 +14,7 @@ import 'package:ascend/features/settings/presentation/data_settings_view.dart';
 import 'package:ascend/features/settings/presentation/display_settings_view.dart';
 import 'package:ascend/features/settings/presentation/hijri_settings_view.dart';
 import 'package:ascend/features/settings/presentation/quran_settings_view.dart';
+import 'package:ascend/features/support/presentation/support_view.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,7 @@ enum SettingsSection {
   quran,
   hijri,
   data,
+  support,
   about;
 
   /// Where the page of this section is.
@@ -56,6 +58,7 @@ enum SettingsSection {
     quran => l.navQuran,
     hijri => l.hijriCalendar,
     data => l.data,
+    support => l.support,
     about => l.about,
   };
 
@@ -76,6 +79,7 @@ enum SettingsSection {
     quran => const QuranSettingsView(),
     hijri => const HijriSettingsView(),
     data => const DataSettingsView(),
+    support => const SupportSettingsView(),
     about => const AboutSettingsView(),
   };
 }

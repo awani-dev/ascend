@@ -5,6 +5,7 @@ import 'package:ascend/core/format.dart';
 import 'package:ascend/core/hadith.dart';
 import 'package:ascend/core/hadith_source.dart';
 import 'package:ascend/core/messages.dart';
+import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -228,7 +229,7 @@ class _SourceTile extends ConsumerWidget {
       Icons.open_in_new_outlined,
       semanticLabel: context.l10n.openSource,
     ),
-    onTap: () => unawaited(openSource(context, ref, source.reference)),
+    onTap: () => unawaited(openLink(context, ref, source.reference.link)),
   );
 }
 

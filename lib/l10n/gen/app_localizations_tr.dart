@@ -1225,6 +1225,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get about => 'Hakkında';
 
   @override
+  String get support => 'Geliştirmeyi destekle';
+
+  @override
+  String get supportHint => 'Gönüllü katkı · patreon.com açılır';
+
+  @override
+  String get supportMission =>
+      'Ascend herkes için ücretsizdir; reklam ve hesap yoktur. Size faydası oluyorsa geliştirme masraflarına katkıda bulunabilirsiniz.';
+
+  @override
+  String get supportFree =>
+      'Tüm özellikler ücretsizdir. Katkı gönüllüdür ve uygulamada hiçbir şeyin kilidini açmaz.';
+
+  @override
+  String get openPatreon => 'Patreon’u aç';
+
+  @override
+  String get supportThanks => 'Bugün faydalı olmasına sevindik';
+
+  @override
+  String get supportAsk =>
+      'Ascend herkes için ücretsizdir. İsterseniz böyle kalmasına yardımcı olabilirsiniz.';
+
+  @override
+  String get maybeLater => 'Belki sonra';
+
+  @override
+  String get supportLater =>
+      'Bir daha sormayacağız. Bunu her zaman ayarlarda bulabilirsiniz.';
+
+  @override
   String get version => 'Sürüm';
 
   @override

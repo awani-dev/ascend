@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/hadith.dart';
-import 'package:ascend/core/hadith_source.dart';
+import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
@@ -170,7 +170,7 @@ class _Hadith extends ConsumerWidget {
     message: context.l10n.openSource,
     child: TextButton.icon(
       style: TextButton.styleFrom(padding: EdgeInsets.zero),
-      onPressed: () => unawaited(openSource(context, ref, reference)),
+      onPressed: () => unawaited(openLink(context, ref, reference.link)),
       icon: const Icon(Icons.verified_outlined, size: 20),
       label: Text(
         ref

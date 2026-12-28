@@ -1224,6 +1224,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String get about => 'تعارف';
 
   @override
+  String get support => 'ترقی میں تعاون کریں';
+
+  @override
+  String get supportHint => 'رضاکارانہ تعاون · patreon.com کھلتا ہے';
+
+  @override
+  String get supportMission =>
+      'Ascend سب کے لیے مفت ہے، بغیر اشتہارات اور بغیر اکاؤنٹ کے۔ اگر یہ آپ کے کام آتا ہے تو آپ اس کی ترقی کے اخراجات میں تعاون کر سکتے ہیں۔';
+
+  @override
+  String get supportFree =>
+      'تمام سہولتیں مفت ہیں۔ تعاون رضاکارانہ ہے اور اس سے ایپ میں کچھ اضافی نہیں کھلتا۔';
+
+  @override
+  String get openPatreon => 'Patreon کھولیں';
+
+  @override
+  String get supportThanks => 'خوشی ہے کہ آج یہ کام آیا';
+
+  @override
+  String get supportAsk =>
+      'Ascend سب کے لیے مفت ہے۔ چاہیں تو اسے ایسا ہی رکھنے میں مدد کر سکتے ہیں۔';
+
+  @override
+  String get maybeLater => 'شاید بعد میں';
+
+  @override
+  String get supportLater =>
+      'ہم دوبارہ نہیں پوچھیں گے۔ یہ آپ کو ترتیبات میں ہمیشہ ملے گا۔';
+
+  @override
   String get version => 'ورژن';
 
   @override

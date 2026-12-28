@@ -11,6 +11,7 @@ import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/support/presentation/support_view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -104,6 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
                           ArrangedCards(hasTimes: hasTimes),
+                          if (hasTimes && !isArranging) const SupportCard(),
                         ],
                       ),
                     ),

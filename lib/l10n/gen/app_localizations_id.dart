@@ -1224,6 +1224,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get about => 'Tentang';
 
   @override
+  String get support => 'Dukung pengembangan';
+
+  @override
+  String get supportHint => 'Kontribusi sukarela · membuka patreon.com';
+
+  @override
+  String get supportMission =>
+      'Ascend gratis untuk semua orang, tanpa iklan dan tanpa akun. Jika bermanfaat bagi Anda, Anda dapat membantu membiayai pengembangannya.';
+
+  @override
+  String get supportFree =>
+      'Semua fitur gratis. Kontribusi bersifat sukarela dan tidak membuka apa pun di aplikasi.';
+
+  @override
+  String get openPatreon => 'Buka Patreon';
+
+  @override
+  String get supportThanks => 'Senang ini membantu Anda hari ini';
+
+  @override
+  String get supportAsk =>
+      'Ascend gratis untuk semua orang. Jika berkenan, Anda dapat membantu agar tetap demikian.';
+
+  @override
+  String get maybeLater => 'Mungkin nanti';
+
+  @override
+  String get supportLater =>
+      'Kami tidak akan bertanya lagi. Anda selalu dapat menemukannya di Setelan.';
+
+  @override
   String get version => 'Versi';
 
   @override

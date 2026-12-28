@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
@@ -19,6 +21,7 @@ class ZadDaysController extends AsyncNotifier<ZadDays> {
 
   /// Ticks [step] off for today.
   Future<void> finish(ZadStep step) async {
+    _countForSupport();
     await ref.read(servicesProvider).zad.finish(step, ref.read(zadDayProvider));
     ref.invalidateSelf();
     if (step == ZadStep.review) ref.planZadReminder();
@@ -51,7 +54,19 @@ class ZadDaysController extends AsyncNotifier<ZadDays> {
   /// A round of dhikr or a set of athkar was finished. It counts once the user
   /// has made it a step.
   Future<void> finishDhikr() async {
+    _countForSupport();
     if (ref.read(settingsProvider).zad.withDhikr) await finish(ZadStep.dhikr);
+  }
+
+  void _countForSupport() {
+    final support = ref.read(settingsProvider).support;
+    final counted = support.finishedOn(ref.read(zadDayProvider));
+    if (identical(counted, support)) return;
+    unawaited(
+      ref
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(support: counted)),
+    );
   }
 }
 

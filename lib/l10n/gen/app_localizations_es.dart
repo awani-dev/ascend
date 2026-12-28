@@ -1231,6 +1231,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get about => 'Acerca de';
 
   @override
+  String get support => 'Apoyar el desarrollo';
+
+  @override
+  String get supportHint => 'Aportación voluntaria · abre patreon.com';
+
+  @override
+  String get supportMission =>
+      'Ascend es gratis para todos, sin anuncios y sin cuenta. Si te ayuda, puedes contribuir a pagar su desarrollo.';
+
+  @override
+  String get supportFree =>
+      'Todas las funciones son gratis. La aportación es voluntaria y no desbloquea nada en la aplicación.';
+
+  @override
+  String get openPatreon => 'Abrir Patreon';
+
+  @override
+  String get supportThanks => 'Nos alegra que hoy te haya ayudado';
+
+  @override
+  String get supportAsk =>
+      'Ascend es gratis para todos. Si quieres, puedes ayudar a que siga siéndolo.';
+
+  @override
+  String get maybeLater => 'Quizá más tarde';
+
+  @override
+  String get supportLater =>
+      'No volveremos a preguntar. Siempre lo encontrarás en los ajustes.';
+
+  @override
   String get version => 'Versión';
 
   @override

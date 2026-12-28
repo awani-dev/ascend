@@ -72,7 +72,8 @@ class BackupController {
   }
 
   /// Puts the settings back to their defaults, apart from the place, the
-  /// language and the sounds, and keeps the old ones for [undo].
+  /// language, the sounds and the answer about support, and keeps the old ones
+  /// for [undo].
   Future<void> reset() async {
     await _keepBefore();
     await _ref
@@ -84,6 +85,7 @@ class BackupController {
             display: DisplaySettings(language: s.display.language),
             calculation: CalculationSettings.suggestedFor(s.place?.countryCode),
             customSounds: s.customSounds,
+            support: s.support,
           ),
         );
   }
@@ -125,6 +127,8 @@ class BackupController {
           (s) => settings.copyWith(
             onboarded: true,
             place: settings.place ?? s.place,
+            // Whoever has answered is not asked again.
+            support: s.support.isAnswered ? s.support : null,
             customSounds: {
               ...s.customSounds,
               for (final id in saved) id: ?settings.customSounds[id],

@@ -1174,6 +1174,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get about => '关于';
 
   @override
+  String get support => '支持开发';
+
+  @override
+  String get supportHint => '自愿支持 · 打开 patreon.com';
+
+  @override
+  String get supportMission => 'Ascend 对所有人免费，没有广告，也无需账户。如果它对您有帮助，您可以资助它的开发。';
+
+  @override
+  String get supportFree => '所有功能均免费。支持完全自愿，不会在应用中解锁任何内容。';
+
+  @override
+  String get openPatreon => '打开 Patreon';
+
+  @override
+  String get supportThanks => '很高兴今天帮到了您';
+
+  @override
+  String get supportAsk => 'Ascend 对所有人免费。如果您愿意，可以帮助它一直免费下去。';
+
+  @override
+  String get maybeLater => '以后再说';
+
+  @override
+  String get supportLater => '我们不会再询问。您随时可以在设置中找到它。';
+
+  @override
   String get version => '版本';
 
   @override

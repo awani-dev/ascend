@@ -2265,6 +2265,60 @@ abstract class AppLocalizations {
   /// **'About'**
   String get about;
 
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support development'**
+  String get support;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary contribution · opens patreon.com'**
+  String get supportHint;
+
+  /// No description provided for @supportMission.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend is free for everyone, without ads and without an account. If it helps you, you can help pay for its development.'**
+  String get supportMission;
+
+  /// No description provided for @supportFree.
+  ///
+  /// In en, this message translates to:
+  /// **'All features are free. A contribution is voluntary and unlocks nothing in the app.'**
+  String get supportFree;
+
+  /// No description provided for @openPatreon.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Patreon'**
+  String get openPatreon;
+
+  /// No description provided for @supportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad this helped today'**
+  String get supportThanks;
+
+  /// No description provided for @supportAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend is free for everyone. If you like, you can help keep it that way.'**
+  String get supportAsk;
+
+  /// No description provided for @maybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get maybeLater;
+
+  /// No description provided for @supportLater.
+  ///
+  /// In en, this message translates to:
+  /// **'We will not ask again. You can always find it in the settings.'**
+  String get supportLater;
+
   /// No description provided for @version.
   ///
   /// In en, this message translates to:

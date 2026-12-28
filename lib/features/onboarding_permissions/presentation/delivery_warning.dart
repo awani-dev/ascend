@@ -6,6 +6,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What keeps reminders or alarms from arriving, if anything does.
+({IconData icon, String title, String? why})? deliveryProblem(
+  BuildContext context,
+  WidgetRef ref, {
+  bool onlyAlarms = false,
+}) {
+  final l10n = context.l10n;
+  final status = ref.watch(deviceStatusProvider).value;
+  final hasReminders = ref.watch(
+    settingsProvider.select((s) => s.notifications.enabled),
+  );
+  final hasAlarms =
+      ref.watch(alarmsProvider).value?.any((alarm) => alarm.enabled) ?? false;
+  final isAndroid = ref.watch(servicesProvider).device.isAndroid;
+  final hasFailed = ref.watch(planFailedProvider);
+  return hasFailed
+      ? (
+          icon: Icons.sync_problem_outlined,
+          title: l10n.planFailed,
+          why: l10n.planFailedHint,
+        )
+      : status == null
+      ? null
+      : onlyAlarms
+      ? (hasAlarms ? alarmProblem(l10n, status, isAndroid: isAndroid) : null)
+      : !hasAlarms && !hasReminders
+      ? null
+      : reminderProblem(l10n, status, isAndroid: isAndroid);
+}
+
 /// Shown only while something keeps reminders or alarms from arriving, with
 /// the way to fix it.
 class DeliveryWarning extends ConsumerStatefulWidget {
@@ -38,28 +68,12 @@ class _DeliveryWarningState extends ConsumerState<DeliveryWarning> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final status = ref.watch(deviceStatusProvider).value;
-    final hasReminders = ref.watch(
-      settingsProvider.select((s) => s.notifications.enabled),
-    );
-    final hasAlarms =
-        ref.watch(alarmsProvider).value?.any((alarm) => alarm.enabled) ?? false;
-    final isAndroid = ref.watch(servicesProvider).device.isAndroid;
     final hasFailed = ref.watch(planFailedProvider);
-    final problem = hasFailed
-        ? (
-            icon: Icons.sync_problem_outlined,
-            title: l10n.planFailed,
-            why: l10n.planFailedHint,
-          )
-        : status == null
-        ? null
-        : widget.onlyAlarms
-        ? (hasAlarms ? alarmProblem(l10n, status, isAndroid: isAndroid) : null)
-        : !hasAlarms && !hasReminders
-        ? null
-        : reminderProblem(l10n, status, isAndroid: isAndroid);
+    final problem = deliveryProblem(
+      context,
+      ref,
+      onlyAlarms: widget.onlyAlarms,
+    );
     if (problem == null) return const SizedBox.shrink();
     final colors = Theme.of(context).colorScheme;
     return Padding(
