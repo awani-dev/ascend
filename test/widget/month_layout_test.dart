@@ -2,10 +2,13 @@ import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
 import '../support/tester.dart';
@@ -26,6 +29,10 @@ void main() {
       roboto.addFont(file.readAsBytes().then(ByteData.sublistView));
     }
     await roboto.load();
+    final inter = File('assets/fonts/Inter-Variable.ttf').readAsBytes();
+    await (FontLoader(
+      'Inter',
+    )..addFont(inter.then(ByteData.sublistView))).load();
   });
 
   // March 2026 lies in two Hijri months, so its table names the columns twice.
@@ -85,5 +92,70 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.leave();
     }
+  });
+
+  testWidgets('a day number stands on one line', (tester) async {
+    // In this font some digits are wider than others.
+    final app = TestApp(
+      now: local('Africa/Algiers', 2026, 3, 10, 13),
+      settings: const AppSettings(
+        onboarded: true,
+        place: algiers,
+        appearance: AppearanceSettings(interfaceFont: .inter),
+      ),
+    );
+    await tester.open(app, '/month', size: const Size(412, 9000));
+    final heights = {
+      for (var day = 1; day <= 31; day++)
+        for (final text in find.text('$day').evaluate())
+          if ((text.widget as Text).textAlign == TextAlign.center)
+            tester.getSize(find.byWidget(text.widget)).height,
+    };
+    expect(heights, hasLength(1));
+    for (final day in ['20', '24', '26', '29', '30']) {
+      final number = tester.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.text(day).first,
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(
+        number.getMaxIntrinsicWidth(double.infinity),
+        lessThanOrEqualTo(number.size.width),
+      );
+    }
+    await tester.leave();
+  });
+
+  testWidgets('today and the top are one tap away', (tester) async {
+    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 28, 13));
+    await tester.open(app, '/month', size: const Size(412, 800));
+    final today = find.byWidgetPredicate(
+      (w) => w is Semantics && (w.properties.selected ?? false),
+    );
+    final row = find.ancestor(of: find.text('28'), matching: today);
+    double middle() => tester.getCenter(row).dy;
+    final arrow = find.byTooltip('Back to top');
+    expect(arrow, findsNothing);
+
+    await tester.tap(find.text('Today'));
+    await tester.load();
+    expect(middle(), inInclusiveRange(100, 700));
+
+    await tester.tap(arrow);
+    await tester.load();
+    expect(arrow, findsNothing);
+    expect(find.text('March 2026').hitTestable(), findsWidgets);
+
+    // Also from another month.
+    await tester.tap(find.byTooltip('Next month'));
+    await tester.load();
+    expect(row, findsNothing);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.load();
+    await tester.tap(find.text('Today').hitTestable());
+    await tester.load();
+    expect(middle(), inInclusiveRange(100, 700));
+    await tester.leave();
   });
 }

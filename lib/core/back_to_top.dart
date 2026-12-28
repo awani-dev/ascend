@@ -11,12 +11,16 @@ class BackToTopButton extends StatelessWidget {
     required this.visible,
     required this.tooltip,
     required this.onPressed,
+    this.beside,
     super.key,
   });
 
   final bool visible;
   final String tooltip;
   final VoidCallback onPressed;
+
+  /// Another button, which comes and goes with the arrow.
+  final Widget? beside;
 
   @override
   Widget build(BuildContext context) {
@@ -35,15 +39,22 @@ class BackToTopButton extends StatelessWidget {
           ),
           child: !visible
               ? const SizedBox.shrink()
-              : FloatingActionButton.small(
-                  // Several pages may show one at the same time.
-                  heroTag: null,
-                  tooltip: tooltip,
-                  elevation: 2,
-                  backgroundColor: colors.secondaryContainer,
-                  foregroundColor: colors.onSecondaryContainer,
-                  onPressed: onPressed,
-                  child: const Icon(Icons.arrow_upward_outlined),
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [
+                    ?beside,
+                    FloatingActionButton.small(
+                      // Several pages may show one at the same time.
+                      heroTag: null,
+                      tooltip: tooltip,
+                      elevation: 2,
+                      backgroundColor: colors.secondaryContainer,
+                      foregroundColor: colors.onSecondaryContainer,
+                      onPressed: onPressed,
+                      child: const Icon(Icons.arrow_upward_outlined),
+                    ),
+                  ],
                 ),
         ),
       ),
@@ -79,12 +90,14 @@ class BackToTop extends StatefulWidget {
   const new({
     required this.child,
     this.after = 400,
+    this.beside,
     this.isNested = false,
     super.key,
   });
 
   final Widget child;
   final double after;
+  final Widget? beside;
 
   /// For a [NestedScrollView]. Its header scrolls away first, and may be
   /// shorter than [after].
@@ -136,6 +149,7 @@ class _BackToTopState extends State<BackToTop> {
         visible: _isFar,
         tooltip: context.l10n.backToTop,
         onPressed: _return,
+        beside: widget.beside,
       ),
     ],
   );

@@ -20,6 +20,7 @@ class MonthDays extends ConsumerWidget {
     required this.days,
     required this.zone,
     required this.isHijri,
+    required this.todayKey,
     super.key,
   });
 
@@ -27,9 +28,13 @@ class MonthDays extends ConsumerWidget {
   final String zone;
   final bool isHijri;
 
+  /// Finds the row of today, to scroll to it.
+  final GlobalKey todayKey;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
+    final today = ref.watch(todayProvider);
     final text = Theme.of(context).textTheme;
     final hijri = {
       for (final day in days) day.date: ref.watch(hijriOfDayProvider(day.date)),
@@ -62,7 +67,11 @@ class MonthDays extends ConsumerWidget {
           ],
         ].reduce(math.max) +
         4;
-    final number = width(format.digits(28), text.titleLarge);
+    // In many fonts a 1 is narrower than the other digits, and a 4 wider.
+    final number = [
+      for (var day = 1; day <= 31; day++)
+        width(format.digits(day), text.titleLarge),
+    ].reduce(math.max);
     final date =
         [
           for (var weekday = 1; weekday <= 7; weekday++)
@@ -104,6 +113,7 @@ class MonthDays extends ConsumerWidget {
                         if (perLine == null) _Names(dateWidth: date),
                         for (final (index, day) in part.indexed)
                           _DayRow(
+                            key: day.date == today ? todayKey : null,
                             day: day,
                             hijri: hijri[day.date],
                             isHijri: isHijri,
@@ -198,6 +208,7 @@ class _DayRow extends ConsumerWidget {
     required this.numberWidth,
     required this.perLine,
     required this.time,
+    super.key,
   });
 
   final PrayerDay day;
@@ -382,6 +393,8 @@ class _DateCell extends ConsumerWidget {
             width: numberWidth,
             child: Text(
               format.digits((isHijri ? other : date.day) ?? date.day),
+              maxLines: 1,
+              softWrap: false,
               textAlign: TextAlign.center,
               style: text.titleLarge?.copyWith(color: ink, height: 1.1),
             ),

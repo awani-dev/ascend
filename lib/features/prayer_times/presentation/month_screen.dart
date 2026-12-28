@@ -28,6 +28,10 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
   /// A day of the month shown, or null for today's.
   CivilDate? _at;
 
+  /// A new one for each month, because the old one is still there while it
+  /// leaves.
+  var _todayKey = GlobalKey();
+
   MonthSpan? _span(CivilDate date) => _isHijri
       ? MonthSpan.hijri(date, (day) => ref.read(hijriOfDayProvider(day)))
       : MonthSpan.gregorian(date);
@@ -35,7 +39,41 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
   void _show(CivilDate? date, {required bool forward}) => setState(() {
     _at = date;
     _forward = forward;
+    _todayKey = GlobalKey();
   });
+
+  /// Brings the row of today to the middle, from any month.
+  void _goToToday({required bool isShown, required bool forward}) {
+    if (isShown) return _scrollToToday();
+    _show(null, forward: forward);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToToday());
+  }
+
+  void _scrollToToday() {
+    final row = _todayKey.currentContext;
+    if (!mounted || row == null) return;
+    // Not `ensureVisible`, which would move the table sideways too.
+    final page = Scrollable.of(row, axis: Axis.vertical);
+    final area = page.context.findRenderObject()! as RenderBox;
+    final box = row.findRenderObject()! as RenderBox;
+    final middle = box.localToGlobal(
+      box.size.center(Offset.zero),
+      ancestor: area,
+    );
+    final position = page.position;
+    final target = (position.pixels + middle.dy - area.size.height / 2).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+    final duration = Motion.of(context, Motion.long);
+    if (duration == Duration.zero) {
+      position.jumpTo(target);
+    } else {
+      unawaited(
+        position.animateTo(target, duration: duration, curve: Motion.curve),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +88,38 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
       by > 0 ? span.last.addDays(1) : span.first.addDays(-1),
       forward: by > 0,
     );
+    void goToToday() => _goToToday(
+      isShown: showsToday,
+      forward: today.differenceInDays(span.first) > 0,
+    );
     return ScrollPage(
       title: l10n.monthTitle,
+      returnsToTop: true,
+      besideArrow: schedule == null
+          ? null
+          : FilledButton.tonal(
+              // As high and as round as the arrow.
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                elevation: 2,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+              ),
+              onPressed: goToToday,
+              child: Text(l10n.today),
+            ),
       actions: [
-        if (!showsToday)
-          TextButton(
-            onPressed: () =>
-                _show(null, forward: today.differenceInDays(span.first) > 0),
-            child: Text(l10n.today),
-          ),
+        if (schedule != null || !showsToday)
+          // In large text a long word leaves the bar.
+          if (context.hasLargeText)
+            IconButton(
+              tooltip: l10n.today,
+              onPressed: goToToday,
+              icon: const Icon(Icons.today_outlined),
+            )
+          else
+            TextButton(onPressed: goToToday, child: Text(l10n.today)),
         if (schedule != null)
           IconButton(
             tooltip: l10n.downloadTimes,
@@ -75,7 +136,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
       ],
       slivers: [
         pageList(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 80),
           children: [
             Center(
               child: SegmentedButton<bool>(
@@ -99,6 +160,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                   // Stays near the days on screen.
                   _at = showsToday ? null : span.first.addDays(14);
                   _isHijri = picked.first;
+                  _todayKey = GlobalKey();
                 }),
               ),
             ),
@@ -123,6 +185,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                     days: schedule.days(span.first, span.length).toList(),
                     zone: schedule.place.zoneId,
                     isHijri: _isHijri,
+                    todayKey: _todayKey,
                   ),
                 ),
               ),

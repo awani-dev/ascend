@@ -477,6 +477,9 @@ void main() {
       expect(find.text('Shawwal 1447'), findsOneWidget);
       await tester.tap(find.text('Today'));
       await tester.load();
+      // It went on to the row of today.
+      await tester.tap(find.byTooltip('Back to top'));
+      await tester.load();
       expect(find.text('Ramadan 1447'), findsOneWidget);
       await tester.leave(6);
     });

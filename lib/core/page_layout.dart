@@ -315,6 +315,7 @@ class ScrollPage extends StatelessWidget {
     this.controller,
     this.floatingActionButton,
     this.returnsToTop = false,
+    this.besideArrow,
     super.key,
   });
 
@@ -326,6 +327,9 @@ class ScrollPage extends StatelessWidget {
 
   /// Whether an arrow back to the top appears after scrolling down.
   final bool returnsToTop;
+
+  /// Another button, which comes and goes with that arrow.
+  final Widget? besideArrow;
 
   @override
   Widget build(BuildContext context) {
@@ -352,7 +356,7 @@ class ScrollPage extends StatelessWidget {
     );
     return PageFrame(
       floatingActionButton: floatingActionButton,
-      body: returnsToTop ? BackToTop(child: page) : page,
+      body: returnsToTop ? BackToTop(beside: besideArrow, child: page) : page,
     );
   }
 }
