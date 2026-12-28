@@ -130,7 +130,11 @@ Each of these needs a declaration in Play Console, and Google decides on it:
 
 ### Release signing
 
-Release builds are signed with the debug key, which Play does not accept. Create your own key and follow [Flutter's signing guide](https://docs.flutter.dev/deployment/android#sign-the-app). Keep the key out of the repository.
+`flutter build appbundle` makes the bundle for Play, in `build/app/outputs/bundle/release/`. It is signed with the upload key, whose file and passwords are named in `android/key.properties`, as in [Flutter's signing guide](https://docs.flutter.dev/deployment/android#sign-the-app). Without that file it does not build. Keep the key and the file out of the repository, and a copy of both somewhere safe.
+
+APKs are signed with the debug key and are for testing only. The two cannot replace each other on a phone: export a backup, uninstall, and install the other.
+
+Raise the number after `+` in `version` in `pubspec.yaml` for every upload.
 
 ## iOS setup in Xcode
 

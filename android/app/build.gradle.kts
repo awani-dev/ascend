@@ -1,8 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// The key for Google Play. It is not in the repository, see the README.
+val uploadKey = rootProject.file("key.properties").takeIf { it.exists() }?.let { file ->
+    Properties().apply { file.inputStream().use { load(it) } }
+}
+val isBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
 
 android {
     namespace = "app.ascend.ascend"
@@ -28,11 +36,23 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (uploadKey != null) {
+            create("upload") {
+                storeFile = file(uploadKey.getProperty("storeFile"))
+                storePassword = uploadKey.getProperty("storePassword")
+                keyAlias = uploadKey.getProperty("keyAlias")
+                keyPassword = uploadKey.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Debug keys, so `flutter run --release` works. The README explains how
-            // to add a release key before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            // Only the bundle for Google Play has the upload key, and it is not built
+            // without one. An APK keeps the debug key, or it could not update the app
+            // on a phone that has it already.
+            signingConfig = signingConfigs.getByName(if (isBundle) "upload" else "debug")
             // The copy that tool/measure installs beside the real app.
             if (project.hasProperty("measure")) applicationIdSuffix = ".measure"
         }
