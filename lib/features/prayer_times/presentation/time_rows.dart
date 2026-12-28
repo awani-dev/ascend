@@ -1,7 +1,6 @@
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -32,7 +31,7 @@ class PrayerRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
+    final schedule = ref.watch(prayerScheduleProvider)!;
     final current = ref.watch(prayerPositionProvider.select((p) => p?.current));
     final isCurrent = current?.prayer == prayer && current?.day == day.date;
     final next = ref.watch(prayerPositionProvider.select((p) => p?.next));
@@ -41,7 +40,14 @@ class PrayerRow extends ConsumerWidget {
       settingsProvider.select((s) => s.notifications),
     );
     final today = ref.watch(todayProvider);
-    final iqama = notifications.iqamaOffsets[prayer];
+    final atMosque = switch (notifications.congregation(
+      prayer,
+      day,
+      schedule,
+    )) {
+      final at? => format.time(at, schedule.place.zoneId),
+      null => null,
+    };
     final hasPassed = !ref.watch(
       nowProvider.select((now) => now.isBefore(day[prayer])),
     );
@@ -53,13 +59,13 @@ class PrayerRow extends ConsumerWidget {
         : null;
     return _TimeRow(
       moment: DayMoment.ofPrayer(prayer),
-      name: format.prayer(prayer),
+      name: format.prayer(prayer, weekday: day.date.weekday),
       at: day[prayer],
-      note: iqama == null
+      note: atMosque == null
           ? null
-          : l10n.iqamaAt(
-              format.time(day[prayer].add(Minutes(iqama).duration), zone),
-            ),
+          : notifications.isJumuah(prayer, day.date)
+          ? l10n.sermonAt(atMosque)
+          : l10n.iqamaAt(atMosque),
       isCurrent: isCurrent,
       isNext: isNext && isOnLine,
       isLow: !isOnLine,

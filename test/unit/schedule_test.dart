@@ -286,6 +286,40 @@ void main() {
       expect(result, isNotEmpty);
     });
 
+    test('Friday has reminders of its own, counted to the sermon', () {
+      String at(PlannedReminder reminder) {
+        final clock = zones.wallClock(reminder.at, algiers.zoneId);
+        return '${clock.hour}:${clock.minute}';
+      }
+
+      List<String> dhuhr(NotificationSettings settings, int day) => [
+        for (final reminder in plan(settings))
+          if (reminder.id.startsWith('2026-03-$day|dhuhr|'))
+            '${reminder.id.split('|').last} ${at(reminder)}',
+      ];
+      const settings = NotificationSettings(
+        jumuahRule: ReminderRule(before: {45}),
+        dhuhrAt: MinuteOfDay(12 * 60),
+        jumuahAt: MinuteOfDay(13 * 60),
+      );
+      // The adhan comes when the time begins, at 12:30.
+      expect(dhuhr(settings, 13), ['b45 12:15', 'at 12:30']);
+      // Dhuhr has not begun at noon, so its fixed iqama does not count.
+      expect(dhuhr(settings, 12), ['b15 12:15', 'at 12:30']);
+      expect(
+        dhuhr(
+          settings.copyWith(dhuhrAt: () => const MinuteOfDay(13 * 60 + 30)),
+          12,
+        ),
+        ['at 12:30', 'b15 13:15'],
+      );
+      // At home it is Dhuhr as on any day.
+      expect(dhuhr(settings.copyWith(hasJumuah: false), 13), [
+        'b15 12:15',
+        'at 12:30',
+      ]);
+    });
+
     test('a bell covers one prayer on one day', () {
       final today = CivilDate(2026, 3, 10);
       final tomorrow = today.addDays(1);

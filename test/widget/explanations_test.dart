@@ -63,11 +63,14 @@ void main() {
         tester,
         base.copyWith(customSounds: {'custom_1.mp3': 'Mine'}),
       );
-      expect(find.text('Silence the adhan'), findsOneWidget);
-      expect(find.text('Volume of your own sounds'), findsOneWidget);
       await tester.tap(find.text('How it alerts'));
       await tester.load();
       expect(find.text('Full adhan'), findsOneWidget);
+      await tester.tap(find.text('Full adhan'));
+      await tester.load();
+      await tester.goBack();
+      expect(find.text('Silence the adhan'), findsOneWidget);
+      expect(find.text('Volume of your own sounds'), findsOneWidget);
       await tester.leave(3);
     });
 
@@ -75,6 +78,7 @@ void main() {
       await openRule(tester, adhan);
       expect(find.text('Full adhan'), findsOneWidget);
       expect(find.textContaining('Until then a short tone'), findsOneWidget);
+      await tester.goBack();
       expect(find.text('Silence the adhan'), findsOneWidget);
       await tester.leave(3);
     });

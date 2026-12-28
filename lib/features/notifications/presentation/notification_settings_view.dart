@@ -67,13 +67,12 @@ class NotificationSettingsView extends ConsumerWidget {
             },
           ),
         SettingsHeading(l10n.dndPrayers),
-        ReminderRuleTile(
-          title: l10n.defaultForAll,
-          rule: settings.defaults,
-          onChanged: (rule) => set(settings.copyWith(defaults: rule)),
-        ),
-        for (final prayer in Prayer.obligatory)
-          _PrayerRule(prayer, settings: settings, onChanged: set),
+        const ReminderRuleTile('all'),
+        for (final prayer in Prayer.obligatory) ...[
+          ReminderRuleTile(prayer.name),
+          if (prayer == Prayer.dhuhr && settings.hasJumuah)
+            const ReminderRuleTile('jumuah'),
+        ],
         const SettingsBreak(),
         SettingsLink(
           title: l10n.otherTimes,
@@ -134,31 +133,4 @@ class NotificationSettingsView extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// How one prayer differs from the rule for all.
-class _PrayerRule extends ConsumerWidget {
-  const new(this.prayer, {required this.settings, required this.onChanged});
-
-  final Prayer prayer;
-  final NotificationSettings settings;
-  final ValueChanged<NotificationSettings> onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ReminderRuleTile(
-    title: ref.formatter(context).prayer(prayer),
-    rule: settings.ruleFor(prayer),
-    isOverride: settings.overrides.containsKey(prayer),
-    onChanged: (rule) => onChanged(
-      settings.copyWith(overrides: {...settings.overrides, prayer: rule}),
-    ),
-    onReset: () => onChanged(
-      settings.copyWith(
-        overrides: {
-          for (final e in settings.overrides.entries)
-            if (e.key != prayer) e.key: e.value,
-        },
-      ),
-    ),
-  );
 }

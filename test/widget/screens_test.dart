@@ -959,6 +959,7 @@ void main() {
           for (final item in tasbeehList) '/tasbeeh/${item.id}',
           for (final section in SettingsSection.values)
             if (section != SettingsSection.about) '/section/${section.name}',
+          '/reminder/jumuah',
         ]) {
           router.go(path);
           await tester.settle();

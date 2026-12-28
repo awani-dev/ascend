@@ -52,6 +52,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get isha => 'عشاء';
 
   @override
+  String get jumuah => 'جمعہ';
+
+  @override
   String get midnight => 'آدھی رات';
 
   @override
@@ -613,6 +616,35 @@ class AppLocalizationsUr extends AppLocalizations {
       'ہوم پیج پر ہر نماز کے نیچے آپ کی مسجد کی اقامت دکھاتا ہے، اذان سے گن کر۔ یہ یاد نہیں دلاتا۔';
 
   @override
+  String sermonAt(String time) {
+    return 'خطبہ $time';
+  }
+
+  @override
+  String get hasJumuah => 'جمعہ کے دن نمازِ جمعہ';
+
+  @override
+  String get hasJumuahHint =>
+      'جمعہ کے دن ظہر کی جگہ جمعہ ہوتا ہے، اپنی یاد دہانیوں کے ساتھ۔ گھر پر ظہر پڑھتے ہوں تو اسے بند کریں۔';
+
+  @override
+  String get sermonFixed => 'خطبہ مقررہ وقت پر';
+
+  @override
+  String get dhuhrFixed => 'ظہر کی اقامت مقررہ وقت پر';
+
+  @override
+  String get fixedTime => 'مقررہ وقت';
+
+  @override
+  String get fixedTimeHint =>
+      'پہلے اور بعد کی یاد دہانیاں اسی سے گنی جاتی ہیں۔ نماز کے وقت والی ظہر شروع ہونے پر ہی آتی ہے۔';
+
+  @override
+  String get dhuhrFixedHint =>
+      'جن دنوں ظہر اس کے بعد شروع ہو، یہ استعمال نہیں ہوتا۔';
+
+  @override
   String get off => 'بند';
 
   @override
@@ -704,10 +736,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get defaultForAll => 'تمام نمازیں';
 
   @override
-  String get usesDefault => '”تمام نمازیں“ جیسا';
+  String usesRuleOf(String name) {
+    return '”$name“ جیسا';
+  }
 
   @override
-  String get useDefault => '”تمام نمازیں“ کی ترتیبات استعمال کریں';
+  String useRuleOf(String name) {
+    return '”$name“ کی ترتیبات استعمال کریں';
+  }
 
   @override
   String get enabled => 'یاد دلائیں';
@@ -1539,20 +1575,40 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dndPrayers => 'نمازیں';
 
   @override
-  String get dndTimes => 'اوقات';
-
-  @override
   String get dndStart => 'اذان کے کتنی دیر بعد';
 
   @override
   String get dndLength => 'دورانیہ';
 
   @override
-  String get dndFriday => 'نمازِ جمعہ کا دورانیہ';
+  String dndFromAdhan(String length) {
+    return 'اذان سے، $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return 'اذان کے $minutes بعد، $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'اقامت سے، $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'خطبے سے، $length';
+  }
+
+  @override
+  String get dndTarawih => 'تراویح کے ساتھ عشاء کا دورانیہ';
+
+  @override
+  String get dndTarawihHint => 'صرف رمضان میں۔ بند ہو تو باقی دنوں جتنا۔';
 
   @override
   String get dndTimesHint =>
-      'اقامت کا وقت مقرر ہو تو اقامت سے شروع ہوتا ہے۔ جمعہ کو ظہر سے۔';
+      'اقامت کا وقت مقرر ہو تو اسی وقت شروع ہوتا ہے۔ کسی نماز کو اپنا وقت دینے کے لیے اس پر ٹیپ کریں۔';
 
   @override
   String get dndAllows => 'پھر بھی کیا آئے';

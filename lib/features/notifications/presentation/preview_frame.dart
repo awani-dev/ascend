@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
   final place = ref.watch(settingsProvider.select((s) => s.place));
   if (next == null || place == null) return null;
   return (
-    name: format.prayer(next.prayer),
+    name: format.prayer(next.prayer, weekday: next.day.weekday),
     time: format.time(next.at, place.zoneId),
     countdown: format.countdown(next.at.difference(ref.watch(nowProvider))),
   );

@@ -1,4 +1,5 @@
 import 'package:ascend/core/format.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -40,11 +41,11 @@ String triggerLabel(
       key.startsWith('suhoor') ? format.prayer(Prayer.fajr) : name,
     );
   }
-  if (parts case [_, final name, final key] when key.isNotEmpty) {
+  if (parts case [final day, final name, final key] when key.isNotEmpty) {
     final prayer = Prayer.values.asNameMap()[name];
     final extra = ExtraTime.values.asNameMap()[name];
     final label = prayer != null
-        ? format.prayer(prayer)
+        ? format.prayer(prayer, weekday: CivilDate.parse(day).weekday)
         : extra != null
         ? format.extra(extra)
         : null;

@@ -33,6 +33,8 @@ class NextPrayerPanel extends ConsumerWidget {
     final next = position.next;
     final remaining = next.at.difference(now);
     final zone = schedule.place.zoneId;
+    String nameOf(PrayerInstant at) =>
+        format.prayer(at.prayer, weekday: at.day.weekday);
 
     // While the sun is dragged, the page shows that moment instead of now.
     final preview = ref.watch(skyPreviewProvider);
@@ -102,8 +104,8 @@ class NextPrayerPanel extends ConsumerWidget {
                     : isDuha
                     ? l10n.duha
                     : preview != null
-                    ? format.prayer(shown.prayer)
-                    : l10n.untilNext(format.prayer(next.prayer)),
+                    ? nameOf(shown)
+                    : l10n.untilNext(nameOf(next)),
                 style: text.bodyLarge?.copyWith(color: Sky.foreground),
               ),
             ),
@@ -117,7 +119,7 @@ class NextPrayerPanel extends ConsumerWidget {
       span: skySpan(
         schedule,
         now,
-        format.prayer,
+        (prayer, day) => format.prayer(prayer, weekday: day.weekday),
         duhaName: hasMorning ? l10n.duha : null,
       ),
       now: now,
@@ -126,7 +128,7 @@ class NextPrayerPanel extends ConsumerWidget {
       skyAt: (at) => Sky.at(schedule, at),
       spoken: format.digits(
         l10n.nextPrayerSpoken(
-          format.prayer(next.prayer),
+          nameOf(next),
           format.spokenDuration(remaining),
           format.time(next.at, zone),
         ),

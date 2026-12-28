@@ -52,6 +52,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get isha => 'Yatsı';
 
   @override
+  String get jumuah => 'Cuma';
+
+  @override
   String get midnight => 'Gece yarısı';
 
   @override
@@ -612,6 +615,35 @@ class AppLocalizationsTr extends AppLocalizations {
       'Caminizin kametini ana sayfada her namazın altında, ezandan itibaren gösterir. Hatırlatma yapmaz.';
 
   @override
+  String sermonAt(String time) {
+    return 'Hutbe $time';
+  }
+
+  @override
+  String get hasJumuah => 'Cuma günleri Cuma namazı';
+
+  @override
+  String get hasJumuahHint =>
+      'Cuma günleri öğlenin yerini Cuma alır ve kendi hatırlatmaları olur. Öğleyi evde kılıyorsanız kapatın.';
+
+  @override
+  String get sermonFixed => 'Hutbe sabit saatte';
+
+  @override
+  String get dhuhrFixed => 'Öğle kameti sabit saatte';
+
+  @override
+  String get fixedTime => 'Sabit saat';
+
+  @override
+  String get fixedTimeHint =>
+      'Öncesi ve sonrası için hatırlatmalar buna göre sayılır. Namaz vaktindeki hatırlatma yine öğle girince gelir.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'Öğlenin bundan sonra girdiği günlerde kullanılmaz.';
+
+  @override
   String get off => 'Kapalı';
 
   @override
@@ -703,10 +735,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get defaultForAll => 'Tüm namazlar';
 
   @override
-  String get usesDefault => '“Tüm namazlar” ile aynı';
+  String usesRuleOf(String name) {
+    return '“$name” ile aynı';
+  }
 
   @override
-  String get useDefault => '“Tüm namazlar” ayarlarını kullan';
+  String useRuleOf(String name) {
+    return '“$name” ayarlarını kullan';
+  }
 
   @override
   String get enabled => 'Hatırlat';
@@ -1538,20 +1574,41 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dndPrayers => 'Namazlar';
 
   @override
-  String get dndTimes => 'Süreler';
-
-  @override
   String get dndStart => 'Ezandan sonra başlar';
 
   @override
   String get dndLength => 'Sürer';
 
   @override
-  String get dndFriday => 'Cuma namazı sürer';
+  String dndFromAdhan(String length) {
+    return 'Ezandan itibaren, $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return 'Ezandan $minutes sonra, $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'Kametten itibaren, $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'Hutbeden itibaren, $length';
+  }
+
+  @override
+  String get dndTarawih => 'Teravihle yatsı sürer';
+
+  @override
+  String get dndTarawihHint =>
+      'Yalnızca Ramazan’da. Kapalı: diğer günlerdeki kadar.';
 
   @override
   String get dndTimesHint =>
-      'Kamet saati ayarladıysanız kametle başlar. Cuma günü öğle vaktinde başlar.';
+      'Kamet saati varsa onunla başlar. Kendi süresini vermek için bir namaza dokunun.';
 
   @override
   String get dndAllows => 'Yine de gelenler';

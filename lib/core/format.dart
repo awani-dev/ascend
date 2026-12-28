@@ -18,6 +18,7 @@ final class Formatter {
     this.display,
     this._zones, {
     required this.phoneUses24Hours,
+    this.hasJumuah = true,
   });
 
   final AppLocalizations l10n;
@@ -25,6 +26,9 @@ final class Formatter {
 
   /// How the phone writes times, for whoever left the choice to it.
   final bool phoneUses24Hours;
+
+  /// Whether Dhuhr is called Jumu'ah on Fridays.
+  final bool hasJumuah;
   final ZoneService _zones;
 
   String get _locale => display.language.code;
@@ -187,7 +191,10 @@ final class Formatter {
       ? l10n.ownAngles
       : method.nameFor(display.language.code);
 
-  String prayer(Prayer prayer) => switch (prayer) {
+  /// The name of [prayer], or its own name on [weekday] if that is known.
+  String prayer(Prayer prayer, {int? weekday}) => switch (prayer) {
+    _ when hasJumuah && weekday != null && prayer.isJumuahOn(weekday) =>
+      l10n.jumuah,
     Prayer.fajr => l10n.fajr,
     Prayer.sunrise => l10n.sunrise,
     Prayer.dhuhr => l10n.dhuhr,
@@ -196,8 +203,8 @@ final class Formatter {
     Prayer.isha => l10n.isha,
   };
 
-  String anchor(AlarmAnchor anchor) => switch (anchor) {
-    PrayerAnchor(prayer: final p) => prayer(p),
+  String anchor(AlarmAnchor anchor, {int? weekday}) => switch (anchor) {
+    PrayerAnchor(prayer: final p) => prayer(p, weekday: weekday),
     MidnightAnchor() => l10n.midnight,
     LastThirdAnchor() => l10n.lastThird,
     DuhaAnchor() => l10n.duha,
@@ -212,16 +219,19 @@ final class Formatter {
   };
 
   String alarmRule(Alarm alarm) => alarm.dayTimes.isEmpty
-      ? _rule(alarm.anchor, alarm.baseTime)
+      ? _rule(alarm.anchor, alarm.baseTime, switch (alarm.repeat) {
+          WeeklyRepeat(:final weekdays) => weekdays.singleOrNull,
+          _ => null,
+        })
       : '${anchor(alarm.anchor)} · ${l10n.differentTimes}';
 
   /// The rule in effect on one [weekday].
   String alarmRuleOn(Alarm alarm, int weekday) =>
-      _rule(alarm.anchor, alarm.timeOn(weekday));
+      _rule(alarm.anchor, alarm.timeOn(weekday), weekday);
 
-  String _rule(AlarmAnchor from, int time) {
+  String _rule(AlarmAnchor from, int time, int? weekday) {
     if (from is ClockAnchor) return minuteOfDay(MinuteOfDay(time));
-    final name = anchor(from);
+    final name = anchor(from, weekday: weekday);
     return switch (time) {
       // The other moments of the day are names in themselves.
       0 => from is PrayerAnchor ? l10n.atTimeOf(name) : name,

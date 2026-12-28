@@ -11,29 +11,26 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
   String zone,
 ) {
   final l10n = format.l10n;
+  String name(PrayerSubject subject) =>
+      subject.isJumuah ? l10n.jumuah : format.prayer(subject.prayer);
+  String at(PrayerSubject subject) {
+    final time = format.time(subject.prayerAt, zone);
+    return !subject.isFixed
+        ? time
+        : subject.isJumuah
+        ? l10n.sermonAt(time)
+        : l10n.iqamaAt(time);
+  }
+
   return switch (subject) {
-    PrayerSubject(
-      :final prayer,
-      trigger: BeforePrayer(:final offset),
-      :final prayerAt,
-    ) =>
-      (
-        l10n.beforeTime(format.timeLeft(offset.value), format.prayer(prayer)),
-        format.time(prayerAt, zone),
-      ),
-    PrayerSubject(
-      :final prayer,
-      trigger: AtPrayer(),
-      :final prayerAt,
-      :final breaksFast,
-    ) =>
-      (
-        l10n.prayerNow(format.prayer(prayer)),
-        [
-          if (breaksFast) l10n.breakFast,
-          format.time(prayerAt, zone),
-        ].join(' · '),
-      ),
+    PrayerSubject(trigger: BeforePrayer(:final offset)) => (
+      l10n.beforeTime(format.timeLeft(offset.value), name(subject)),
+      at(subject),
+    ),
+    PrayerSubject(trigger: AtPrayer(), :final breaksFast) => (
+      l10n.prayerNow(name(subject)),
+      [if (breaksFast) l10n.breakFast, at(subject)].join(' · '),
+    ),
     FastingSubject(:final prayer, :final prayerAt, :final offset) => (
       switch (offset) {
         null => l10n.breakFast,
@@ -44,15 +41,10 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
       },
       '${format.prayer(prayer)} · ${format.time(prayerAt, zone)}',
     ),
-    PrayerSubject(
-      :final prayer,
-      trigger: AfterPrayer(:final offset),
-      :final prayerAt,
-    ) =>
-      (
-        l10n.afterTime(format.timeLeft(offset.value), format.prayer(prayer)),
-        format.time(prayerAt, zone),
-      ),
+    PrayerSubject(trigger: AfterPrayer(:final offset)) => (
+      l10n.afterTime(format.timeLeft(offset.value), name(subject)),
+      at(subject),
+    ),
     ExtraTimeSubject(:final time, :final trigger, :final timeAt) => (
       switch (trigger) {
         BeforePrayer(:final offset) => l10n.beforeTime(

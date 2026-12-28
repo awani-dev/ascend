@@ -5,6 +5,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/presentation/notification_previews.dart';
 import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -12,32 +13,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Reminders for times that are no prayers.
-class OtherTimesView extends ConsumerWidget {
+class OtherTimesView extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final settings = ref.watch(settingsProvider.select((s) => s.notifications));
-    void set(NotificationSettings value) =>
-        ref.change((s) => s.copyWith(notifications: value));
-    final format = ref.formatter(context);
-    return SettingsColumn(
-      children: [
-        for (final time in ExtraTime.values)
-          ReminderRuleTile(
-            title: format.extra(time),
-            atTime: format.extra(time),
-            rule: settings.extraRule(time),
-            hasAdhan: false,
-            onChanged: (rule) => set(
-              settings.copyWith(extras: {...settings.extras, time: rule}),
-            ),
-          ),
-        Text(l10n.duhaHint),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => SettingsColumn(
+    children: [
+      for (final time in ExtraTime.values) ReminderRuleTile('at-${time.name}'),
+      Text(context.l10n.duhaHint),
+    ],
+  );
 }
 
 /// The hours in which no reminder sounds.
@@ -285,6 +270,7 @@ class _TryButton extends ConsumerWidget {
           await services.scheduler.showNow(
             PlannedReminder.sample(
               prayer: next.prayer,
+              day: next.day,
               prayerAt: next.at,
               now: now,
               settings: settings.notifications,

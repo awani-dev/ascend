@@ -201,6 +201,12 @@ abstract class AppLocalizations {
   /// **'Isha'**
   String get isha;
 
+  /// No description provided for @jumuah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu’ah'**
+  String get jumuah;
+
   /// No description provided for @midnight.
   ///
   /// In en, this message translates to:
@@ -1167,6 +1173,54 @@ abstract class AppLocalizations {
   /// **'Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you.'**
   String get iqamaHint;
 
+  /// No description provided for @sermonAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sermon {time}'**
+  String sermonAt(String time);
+
+  /// No description provided for @hasJumuah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu’ah on Fridays'**
+  String get hasJumuah;
+
+  /// No description provided for @hasJumuahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Fridays, Jumu’ah takes the place of Dhuhr, with its own reminders. Turn it off if you pray Dhuhr at home.'**
+  String get hasJumuahHint;
+
+  /// No description provided for @sermonFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sermon at a fixed time'**
+  String get sermonFixed;
+
+  /// No description provided for @dhuhrFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqama of Dhuhr at a fixed time'**
+  String get dhuhrFixed;
+
+  /// No description provided for @fixedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed time'**
+  String get fixedTime;
+
+  /// No description provided for @fixedTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before and after count from it. The one at prayer time still comes when Dhuhr begins.'**
+  String get fixedTimeHint;
+
+  /// No description provided for @dhuhrFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On days when Dhuhr begins later than this, it is not used.'**
+  String get dhuhrFixedHint;
+
   /// No description provided for @off.
   ///
   /// In en, this message translates to:
@@ -1341,17 +1395,17 @@ abstract class AppLocalizations {
   /// **'All prayers'**
   String get defaultForAll;
 
-  /// No description provided for @usesDefault.
+  /// No description provided for @usesRuleOf.
   ///
   /// In en, this message translates to:
-  /// **'Same as “All prayers”'**
-  String get usesDefault;
+  /// **'Same as “{name}”'**
+  String usesRuleOf(String name);
 
-  /// No description provided for @useDefault.
+  /// No description provided for @useRuleOf.
   ///
   /// In en, this message translates to:
-  /// **'Use the settings of “All prayers”'**
-  String get useDefault;
+  /// **'Use the settings of “{name}”'**
+  String useRuleOf(String name);
 
   /// No description provided for @enabled.
   ///
@@ -2799,12 +2853,6 @@ abstract class AppLocalizations {
   /// **'Prayers'**
   String get dndPrayers;
 
-  /// No description provided for @dndTimes.
-  ///
-  /// In en, this message translates to:
-  /// **'Times'**
-  String get dndTimes;
-
   /// No description provided for @dndStart.
   ///
   /// In en, this message translates to:
@@ -2817,16 +2865,46 @@ abstract class AppLocalizations {
   /// **'Lasts'**
   String get dndLength;
 
-  /// No description provided for @dndFriday.
+  /// No description provided for @dndFromAdhan.
   ///
   /// In en, this message translates to:
-  /// **'Friday prayer lasts'**
-  String get dndFriday;
+  /// **'From the adhan, for {length}'**
+  String dndFromAdhan(String length);
+
+  /// No description provided for @dndAfterAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} after the adhan, for {length}'**
+  String dndAfterAdhan(String minutes, String length);
+
+  /// No description provided for @dndFromIqama.
+  ///
+  /// In en, this message translates to:
+  /// **'From the iqama, for {length}'**
+  String dndFromIqama(String length);
+
+  /// No description provided for @dndFromSermon.
+  ///
+  /// In en, this message translates to:
+  /// **'From the sermon, for {length}'**
+  String dndFromSermon(String length);
+
+  /// No description provided for @dndTarawih.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha with Tarawih lasts'**
+  String get dndTarawih;
+
+  /// No description provided for @dndTarawihHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In Ramadan only. Off: as long as on other days.'**
+  String get dndTarawihHint;
 
   /// No description provided for @dndTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'If you set an iqama time for a prayer, it starts at the iqama. On Friday it starts at Dhuhr.'**
+  /// **'With an iqama time, it starts then. Tap a prayer to give it times of its own.'**
   String get dndTimesHint;
 
   /// No description provided for @dndAllows.

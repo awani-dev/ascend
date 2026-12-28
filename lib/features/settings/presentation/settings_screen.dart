@@ -45,7 +45,16 @@ List<_Entry> _entries(
     group: 0,
     icon: const Icon(Icons.calculate_outlined),
     title: l.calculation,
-    contents: [l.method, l.madhab, l.highLatitude, l.adjustments, l.iqama],
+    contents: [
+      l.method,
+      l.madhab,
+      l.highLatitude,
+      l.adjustments,
+      l.jumuah,
+      l.sermonFixed,
+      l.iqama,
+      l.dhuhrFixed,
+    ],
     path: SettingsSection.calculation.path,
   ),
   (
@@ -128,7 +137,13 @@ List<_Entry> _entries(
       group: 2,
       icon: const Icon(Icons.do_not_disturb_on_outlined),
       title: l.dnd,
-      contents: [l.dndSwitch, l.dndPrayers, l.dndTimes, l.dndAllows],
+      contents: [
+        l.dndSwitch,
+        l.dndPrayers,
+        l.jumuah,
+        l.dndTarawih,
+        l.dndAllows,
+      ],
       path: SettingsSection.doNotDisturb.path,
     ),
   // iOS draws its widgets in its own style.

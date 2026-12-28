@@ -52,6 +52,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get isha => 'Иша';
 
   @override
+  String get jumuah => 'Джума';
+
+  @override
   String get midnight => 'Полночь';
 
   @override
@@ -625,6 +628,35 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывает икамат вашей мечети под каждым намазом на главной, считая от азана. Не напоминает.';
 
   @override
+  String sermonAt(String time) {
+    return 'Хутба $time';
+  }
+
+  @override
+  String get hasJumuah => 'Джума по пятницам';
+
+  @override
+  String get hasJumuahHint =>
+      'По пятницам вместо зухра стоит джума со своими напоминаниями. Выключите, если читаете зухр дома.';
+
+  @override
+  String get sermonFixed => 'Хутба в постоянное время';
+
+  @override
+  String get dhuhrFixed => 'Икамат зухра в постоянное время';
+
+  @override
+  String get fixedTime => 'Постоянное время';
+
+  @override
+  String get fixedTimeHint =>
+      'Напоминания до и после считаются от него. Напоминание ко времени намаза по-прежнему приходит с началом зухра.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'Не действует в дни, когда зухр начинается позже.';
+
+  @override
   String get off => 'Выкл.';
 
   @override
@@ -716,10 +748,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get defaultForAll => 'Все намазы';
 
   @override
-  String get usesDefault => 'Как «Все намазы»';
+  String usesRuleOf(String name) {
+    return 'Как «$name»';
+  }
 
   @override
-  String get useDefault => 'Использовать настройки «Все намазы»';
+  String useRuleOf(String name) {
+    return 'Использовать настройки «$name»';
+  }
 
   @override
   String get enabled => 'Напоминать';
@@ -1562,20 +1598,40 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dndPrayers => 'Намазы';
 
   @override
-  String get dndTimes => 'Время';
-
-  @override
   String get dndStart => 'Начинается после азана';
 
   @override
   String get dndLength => 'Длится';
 
   @override
-  String get dndFriday => 'Пятничный намаз длится';
+  String dndFromAdhan(String length) {
+    return 'С азана, $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return 'Через $minutes после азана, $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'С икамата, $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'С хутбы, $length';
+  }
+
+  @override
+  String get dndTarawih => 'Иша с таравихом длится';
+
+  @override
+  String get dndTarawihHint => 'Только в Рамадан. Выключено: как в другие дни.';
 
   @override
   String get dndTimesHint =>
-      'Если задано время икамата, начинается с икамата. В пятницу начинается с зухра.';
+      'Если задано время икамата, начинается с него. Нажмите на намаз, чтобы задать ему своё время.';
 
   @override
   String get dndAllows => 'Что будет слышно';

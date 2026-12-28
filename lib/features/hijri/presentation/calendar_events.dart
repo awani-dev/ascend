@@ -69,7 +69,11 @@ class CalendarDayDetails extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Row(
                       children: [
-                        Expanded(child: Text(format.prayer(prayer))),
+                        Expanded(
+                          child: Text(
+                            format.prayer(prayer, weekday: day.date.weekday),
+                          ),
+                        ),
                         Text(format.time(day[prayer], schedule!.place.zoneId)),
                       ],
                     ),

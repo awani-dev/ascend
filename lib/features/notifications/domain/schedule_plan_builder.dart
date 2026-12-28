@@ -67,7 +67,11 @@ final class SchedulePlanBuilder {
         for (final day in days)
           for (final window in settings.doNotDisturb.windows(
             day,
-            settings.notifications.iqamaOffsets,
+            (prayer) =>
+                settings.notifications.congregation(prayer, day, schedule),
+            hasJumuah: settings.notifications.hasJumuah,
+            // Its nights begin at sunset, a day before.
+            isRamadan: hijriOf(day.date.addDays(1))?.month == 9,
           ))
             if (window.end.isAfter(now)) window,
       ],

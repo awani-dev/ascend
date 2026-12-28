@@ -248,6 +248,8 @@ class _DayRow extends ConsumerWidget {
       numberWidth: numberWidth,
     );
     final name = text.labelSmall?.copyWith(color: soft);
+    String nameOf(Prayer prayer) =>
+        format.prayer(prayer, weekday: date.weekday);
     Widget timeOf(Prayer prayer) => Text(
       time(prayer),
       textAlign: TextAlign.center,
@@ -266,7 +268,7 @@ class _DayRow extends ConsumerWidget {
         if (hijri case final day?) format.hijri(day),
         if (named != null) format.event(named),
         for (final prayer in Prayer.values)
-          '${format.prayer(prayer)} ${time(prayer).replaceFirst('\n', ' ')}',
+          '${nameOf(prayer)} ${time(prayer).replaceFirst('\n', ' ')}',
       ].join(', '),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -303,7 +305,7 @@ class _DayRow extends ConsumerWidget {
                 ),
               ),
             if (perLine case final perLine?)
-              ..._timesBelow(perLine, format, name, timeOf),
+              ..._timesBelow(perLine, nameOf, name, timeOf),
           ],
         ),
       ),
@@ -313,7 +315,7 @@ class _DayRow extends ConsumerWidget {
   /// Each time below or beside the name of its prayer.
   static List<Widget> _timesBelow(
     int perLine,
-    Formatter format,
+    String Function(Prayer) nameOf,
     TextStyle? name,
     Widget Function(Prayer) timeOf,
   ) => perLine == 1
@@ -324,7 +326,7 @@ class _DayRow extends ConsumerWidget {
               child: Row(
                 spacing: Space.sm,
                 children: [
-                  Expanded(child: Text(format.prayer(prayer), style: name)),
+                  Expanded(child: Text(nameOf(prayer), style: name)),
                   timeOf(prayer),
                 ],
               ),
@@ -342,7 +344,7 @@ class _DayRow extends ConsumerWidget {
                       child: Column(
                         children: [
                           Text(
-                            format.prayer(prayer),
+                            nameOf(prayer),
                             maxLines: 1,
                             softWrap: false,
                             style: name,

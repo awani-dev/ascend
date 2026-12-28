@@ -12,6 +12,10 @@ enum Prayer {
   /// Sunrise ends Fajr's window; it is not itself a prayer.
   final bool isObligatory;
 
+  /// On Friday the sermon and two rak'ahs in the mosque take the place of
+  /// Dhuhr.
+  bool isJumuahOn(int weekday) => this == dhuhr && weekday == DateTime.friday;
+
   static final List<Prayer> obligatory = List.unmodifiable(
     values.where((p) => p.isObligatory),
   );

@@ -23,7 +23,7 @@ void main() {
             lastThird: noon,
           ),
         ],
-        name: (prayer) => 'صلاة ' * 12 + prayer.name,
+        name: (prayer, _) => 'صلاة ' * 12 + prayer.name,
         title: 'Times; Algiers',
         place: 'Algiers, Algeria',
         madeAt: noon,

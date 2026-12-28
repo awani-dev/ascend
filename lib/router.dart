@@ -13,6 +13,7 @@ import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
+import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
@@ -108,6 +109,15 @@ GoRouter createRouter({required bool Function() onboarded}) {
         path: '/section/:name',
         redirect: (_, state) => _section(state) == null ? '/settings' : null,
         builder: (_, state) => SettingsSectionScreen(section: _section(state)!),
+      ),
+      GoRoute(
+        path: '/reminder/:name',
+        redirect: (_, state) =>
+            reminderRuleNames.contains(state.pathParameters['name'])
+            ? null
+            : SettingsSection.notifications.path,
+        builder: (_, state) =>
+            ReminderRuleScreen(state.pathParameters['name']!),
       ),
       GoRoute(
         path: '/tasbeeh/:id',

@@ -302,15 +302,11 @@ void main() {
       router.go('/zad/milestones');
       await settle();
       check('the milestones');
-      // What only a tap brings up: a reminder's choices and a new alarm.
-      router.go('/section/notifications');
-      await settle();
-      final rule = find.byType(ExpansionTile).first;
-      await tester.ensureVisible(rule);
-      await settle();
-      await tester.tap(rule);
-      await settle();
-      check('the choices of a reminder');
+      for (final name in ['all', 'jumuah', 'at-duha']) {
+        router.go('/reminder/$name');
+        await settle();
+        check('the reminders of $name');
+      }
       router.go('/alarms');
       await settle();
       await tester.tap(find.byType(FloatingActionButton));

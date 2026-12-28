@@ -1,6 +1,6 @@
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
-import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:material_ui/material_ui.dart';
 

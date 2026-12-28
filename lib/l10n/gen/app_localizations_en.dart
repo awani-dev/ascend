@@ -52,6 +52,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get isha => 'Isha';
 
   @override
+  String get jumuah => 'Jumu’ah';
+
+  @override
   String get midnight => 'Midnight';
 
   @override
@@ -615,6 +618,35 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you.';
 
   @override
+  String sermonAt(String time) {
+    return 'Sermon $time';
+  }
+
+  @override
+  String get hasJumuah => 'Jumu’ah on Fridays';
+
+  @override
+  String get hasJumuahHint =>
+      'On Fridays, Jumu’ah takes the place of Dhuhr, with its own reminders. Turn it off if you pray Dhuhr at home.';
+
+  @override
+  String get sermonFixed => 'Sermon at a fixed time';
+
+  @override
+  String get dhuhrFixed => 'Iqama of Dhuhr at a fixed time';
+
+  @override
+  String get fixedTime => 'Fixed time';
+
+  @override
+  String get fixedTimeHint =>
+      'Reminders before and after count from it. The one at prayer time still comes when Dhuhr begins.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'On days when Dhuhr begins later than this, it is not used.';
+
+  @override
   String get off => 'Off';
 
   @override
@@ -706,10 +738,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultForAll => 'All prayers';
 
   @override
-  String get usesDefault => 'Same as “All prayers”';
+  String usesRuleOf(String name) {
+    return 'Same as “$name”';
+  }
 
   @override
-  String get useDefault => 'Use the settings of “All prayers”';
+  String useRuleOf(String name) {
+    return 'Use the settings of “$name”';
+  }
 
   @override
   String get enabled => 'Remind me';
@@ -1542,20 +1578,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dndPrayers => 'Prayers';
 
   @override
-  String get dndTimes => 'Times';
-
-  @override
   String get dndStart => 'Starts after the adhan';
 
   @override
   String get dndLength => 'Lasts';
 
   @override
-  String get dndFriday => 'Friday prayer lasts';
+  String dndFromAdhan(String length) {
+    return 'From the adhan, for $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return '$minutes after the adhan, for $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'From the iqama, for $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'From the sermon, for $length';
+  }
+
+  @override
+  String get dndTarawih => 'Isha with Tarawih lasts';
+
+  @override
+  String get dndTarawihHint =>
+      'In Ramadan only. Off: as long as on other days.';
 
   @override
   String get dndTimesHint =>
-      'If you set an iqama time for a prayer, it starts at the iqama. On Friday it starts at Dhuhr.';
+      'With an iqama time, it starts then. Tap a prayer to give it times of its own.';
 
   @override
   String get dndAllows => 'What still comes through';

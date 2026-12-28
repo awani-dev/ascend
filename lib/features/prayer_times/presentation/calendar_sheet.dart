@@ -116,7 +116,7 @@ class _CalendarSheetState extends ConsumerState<_CalendarSheet> {
         type: 'text/calendar',
         bytes: prayerCalendar(
           widget.schedule.days(span.first, span.length),
-          name: format.prayer,
+          name: (prayer, day) => format.prayer(prayer, weekday: day.weekday),
           title: '${l10n.prayerTimes} · $placeName',
           place: placeName,
           madeAt: ref.read(servicesProvider).clock.nowUtc(),

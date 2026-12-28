@@ -52,6 +52,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get isha => 'Isha';
 
   @override
+  String get jumuah => 'Joumou’a';
+
+  @override
   String get midnight => 'Milieu de la nuit';
 
   @override
@@ -622,6 +625,35 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affiche l’iqama de votre mosquée sous chaque prière sur l’accueil, comptée depuis l’adhan. Sans rappel.';
 
   @override
+  String sermonAt(String time) {
+    return 'Sermon $time';
+  }
+
+  @override
+  String get hasJumuah => 'Joumou’a le vendredi';
+
+  @override
+  String get hasJumuahHint =>
+      'Le vendredi, la Joumou’a prend la place du Dhuhr, avec ses propres rappels. Désactivez-le si vous priez le Dhuhr chez vous.';
+
+  @override
+  String get sermonFixed => 'Sermon à heure fixe';
+
+  @override
+  String get dhuhrFixed => 'Iqama du Dhuhr à heure fixe';
+
+  @override
+  String get fixedTime => 'Heure fixe';
+
+  @override
+  String get fixedTimeHint =>
+      'Les rappels avant et après se comptent à partir d’elle. Celui de l’heure de la prière arrive toujours quand le Dhuhr commence.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'Elle ne sert pas les jours où le Dhuhr commence plus tard.';
+
+  @override
   String get off => 'Désactivé';
 
   @override
@@ -713,10 +745,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get defaultForAll => 'Toutes les prières';
 
   @override
-  String get usesDefault => 'Comme « Toutes les prières »';
+  String usesRuleOf(String name) {
+    return 'Comme « $name »';
+  }
 
   @override
-  String get useDefault => 'Utiliser les réglages de « Toutes les prières »';
+  String useRuleOf(String name) {
+    return 'Utiliser les réglages de « $name »';
+  }
 
   @override
   String get enabled => 'Me rappeler';
@@ -1554,20 +1590,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dndPrayers => 'Prières';
 
   @override
-  String get dndTimes => 'Horaires';
-
-  @override
   String get dndStart => 'Commence après l’adhan';
 
   @override
   String get dndLength => 'Durée';
 
   @override
-  String get dndFriday => 'Durée de la prière du vendredi';
+  String dndFromAdhan(String length) {
+    return 'Dès l’adhan, $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return '$minutes après l’adhan, $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'Dès l’iqama, $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'Dès le sermon, $length';
+  }
+
+  @override
+  String get dndTarawih => 'Durée du Isha avec Tarawih';
+
+  @override
+  String get dndTarawihHint =>
+      'Pendant le Ramadan seulement. Désactivé : comme les autres jours.';
 
   @override
   String get dndTimesHint =>
-      'Si vous avez défini l’iqama d’une prière, il commence à l’iqama. Le vendredi, il commence au Dhuhr.';
+      'Avec une heure d’iqama, il commence à ce moment. Touchez une prière pour lui donner ses propres durées.';
 
   @override
   String get dndAllows => 'Ce qui reste autorisé';

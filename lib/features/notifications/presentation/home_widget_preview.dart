@@ -85,7 +85,7 @@ TextStyle _style(double size, Color color, {bool isBold = false}) => TextStyle(
   final format = ref.formatter(context);
   final next = ref.watch(prayerPositionProvider)!.next;
   final isFasting = ref.watch(fastingStatusProvider) == FastingStatus.fasting;
-  final name = format.prayer(next.prayer);
+  final name = format.prayer(next.prayer, weekday: next.day.weekday);
   if (!isFasting) return (title: name, iftarAt: null);
   if (next.prayer == Prayer.maghrib) {
     return (title: '${format.l10n.iftar} · $name', iftarAt: null);
@@ -234,7 +234,7 @@ class _Prayers extends ConsumerWidget {
       for (final prayer in Prayer.obligatory)
         (
           prayer: prayer,
-          name: format.prayer(prayer),
+          name: format.prayer(prayer, weekday: day.date.weekday),
           time: format.time(day[prayer], schedule.place.zoneId),
         ),
     ];

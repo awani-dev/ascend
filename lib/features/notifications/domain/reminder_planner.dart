@@ -42,6 +42,7 @@ final class ReminderPlanner {
       for (final prayer in Prayer.obligatory) {
         final rule = notifications.ruleOn(day.date, prayer);
         final bell = notifications.changedBell(day.date, prayer);
+        final fixed = notifications.fixedTime(prayer, day, schedule);
         for (final trigger in rule.triggers) {
           final beforeIftar = fasted && prayer == Prayer.maghrib;
           // The iftar reminder says the same at the same moment.
@@ -55,7 +56,11 @@ final class ReminderPlanner {
               trigger is AtPrayer &&
               settings.fasting.remindAtIftar;
           iftarAnnounced |= breaksFast;
-          final at = trigger.resolve(day[prayer]);
+          // The adhan is called when the time begins. The way to the mosque is
+          // counted to when it begins there.
+          final isFixed = fixed != null && trigger is! AtPrayer;
+          final prayerAt = isFixed ? fixed : day[prayer];
+          final at = trigger.resolve(prayerAt);
           add(
             PlannedReminder(
               id: '${day.date}|${prayer.name}|${trigger.key}',
@@ -63,8 +68,10 @@ final class ReminderPlanner {
               subject: PrayerSubject(
                 prayer,
                 trigger,
-                day[prayer],
+                prayerAt,
                 breaksFast: breaksFast,
+                isJumuah: notifications.isJumuah(prayer, day.date),
+                isFixed: isFixed,
               ),
               delivery: _delivery(
                 trigger is AtPrayer

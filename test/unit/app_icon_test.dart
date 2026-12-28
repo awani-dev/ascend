@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:flutter_test/flutter_test.dart';
 

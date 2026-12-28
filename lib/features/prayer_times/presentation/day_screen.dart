@@ -42,7 +42,10 @@ class _DayScreenState extends ConsumerState<DayScreen> {
       if (hijri != null) format.hijri(hijri),
       '',
       for (final prayer in Prayer.values)
-        '${format.prayer(prayer)}: ${format.time(day[prayer], place.zoneId)}',
+        [
+          format.prayer(prayer, weekday: day.date.weekday),
+          format.time(day[prayer], place.zoneId),
+        ].join(': '),
     ].join('\n');
   }
 

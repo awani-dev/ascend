@@ -52,6 +52,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get isha => 'Isya';
 
   @override
+  String get jumuah => 'Jumat';
+
+  @override
   String get midnight => 'Tengah malam';
 
   @override
@@ -611,6 +614,35 @@ class AppLocalizationsId extends AppLocalizations {
       'Menampilkan ikamah masjid Anda di bawah tiap salat di beranda, dihitung dari azan. Tanpa pengingat.';
 
   @override
+  String sermonAt(String time) {
+    return 'Khotbah $time';
+  }
+
+  @override
+  String get hasJumuah => 'Salat Jumat pada hari Jumat';
+
+  @override
+  String get hasJumuahHint =>
+      'Pada hari Jumat, salat Jumat menggantikan Zuhur, dengan pengingatnya sendiri. Matikan jika Anda salat Zuhur di rumah.';
+
+  @override
+  String get sermonFixed => 'Khotbah pada jam tetap';
+
+  @override
+  String get dhuhrFixed => 'Ikamah Zuhur pada jam tetap';
+
+  @override
+  String get fixedTime => 'Jam tetap';
+
+  @override
+  String get fixedTimeHint =>
+      'Pengingat sebelum dan sesudahnya dihitung dari jam ini. Pengingat saat waktu salat tetap datang ketika Zuhur masuk.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'Tidak dipakai pada hari ketika Zuhur masuk lebih lambat.';
+
+  @override
   String get off => 'Nonaktif';
 
   @override
@@ -702,10 +734,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get defaultForAll => 'Semua salat';
 
   @override
-  String get usesDefault => 'Sama dengan “Semua salat”';
+  String usesRuleOf(String name) {
+    return 'Sama dengan “$name”';
+  }
 
   @override
-  String get useDefault => 'Gunakan setelan “Semua salat”';
+  String useRuleOf(String name) {
+    return 'Gunakan setelan “$name”';
+  }
 
   @override
   String get enabled => 'Ingatkan saya';
@@ -1537,20 +1573,41 @@ class AppLocalizationsId extends AppLocalizations {
   String get dndPrayers => 'Salat';
 
   @override
-  String get dndTimes => 'Waktu';
-
-  @override
   String get dndStart => 'Dimulai setelah azan';
 
   @override
   String get dndLength => 'Berlangsung';
 
   @override
-  String get dndFriday => 'Salat Jumat berlangsung';
+  String dndFromAdhan(String length) {
+    return 'Sejak azan, selama $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return '$minutes setelah azan, selama $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'Sejak ikamah, selama $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'Sejak khotbah, selama $length';
+  }
+
+  @override
+  String get dndTarawih => 'Isya dengan Tarawih berlangsung';
+
+  @override
+  String get dndTarawihHint =>
+      'Hanya di bulan Ramadan. Mati: sama seperti hari lain.';
 
   @override
   String get dndTimesHint =>
-      'Jika Anda mengatur waktu ikamah, dimulai saat ikamah. Pada hari Jumat dimulai saat Zuhur.';
+      'Dengan waktu ikamah, dimulai saat itu. Ketuk satu salat untuk memberinya waktu sendiri.';
 
   @override
   String get dndAllows => 'Yang tetap masuk';

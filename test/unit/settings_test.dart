@@ -16,6 +16,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
@@ -105,6 +106,10 @@ final _custom = AppSettings(
     vibrateOnly: true,
     bells: {'2026-03-10|asr': BellMode.vibrate},
     iqamaOffsets: {Prayer.dhuhr: 15},
+    hasJumuah: false,
+    jumuahRule: ReminderRule(before: {30}, atTime: false),
+    dhuhrAt: MinuteOfDay(810),
+    jumuahAt: MinuteOfDay(780),
     icon: NotificationIcon.prayer,
     color: NotificationColor.neutral,
     look: ReminderLook(
@@ -187,7 +192,11 @@ final _custom = AppSettings(
     prayers: {Prayer.isha},
     startAfter: 5,
     length: 30,
+    own: {Prayer.isha: (start: 0, length: 40)},
+    silencesJumuah: false,
+    fridayStart: 15,
     fridayLength: 45,
+    tarawihLength: 90,
     exceptions: DoNotDisturbExceptions.alarmsOnly,
   ),
   customSounds: {'custom_1.mp3': 'My adhan'},

@@ -16,13 +16,19 @@ final class PrayerSubject extends ReminderSubject {
     this.trigger,
     this.prayerAt, {
     this.breaksFast = false,
+    this.isJumuah = false,
+    this.isFixed = false,
   });
   final Prayer prayer;
   final ReminderTrigger trigger;
+
+  /// The beginning of its time, or of the prayer in the mosque if [isFixed].
   final DateTime prayerAt;
 
   /// Maghrib on a day of fasting: the same reminder announces iftar.
   final bool breaksFast;
+  final bool isJumuah;
+  final bool isFixed;
 }
 
 /// Sunrise, Duha, midnight or the last third of the night.
@@ -69,16 +75,22 @@ final class PlannedReminder {
   /// A reminder for a prayer still to come, as if it were due [now].
   factory sample({
     required Prayer prayer,
+    required CivilDate day,
     required DateTime prayerAt,
     required DateTime now,
     required NotificationSettings settings,
   }) {
-    final rule = settings.ruleFor(prayer);
+    final rule = settings.usualRule(day, prayer);
     final left = Minutes(prayerAt.difference(now).startedMinutes);
     return PlannedReminder(
       id: 'sample',
       at: now,
-      subject: PrayerSubject(prayer, BeforePrayer(left), prayerAt),
+      subject: PrayerSubject(
+        prayer,
+        BeforePrayer(left),
+        prayerAt,
+        isJumuah: settings.isJumuah(prayer, day),
+      ),
       delivery: settings.applied(rule.delivery),
       vibration: rule.vibration,
       soundId: rule.soundId,

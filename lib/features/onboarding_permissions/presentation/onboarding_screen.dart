@@ -394,7 +394,11 @@ class _MethodStep extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
                 children: [
-                  Expanded(child: Text(format.prayer(prayer))),
+                  Expanded(
+                    child: Text(
+                      format.prayer(prayer, weekday: day.date.weekday),
+                    ),
+                  ),
                   Text(format.time(day[prayer], schedule!.place.zoneId)),
                 ],
               ),

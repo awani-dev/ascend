@@ -3,6 +3,7 @@ import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,9 +21,23 @@ void main() {
   final thursday = schedule.days(CivilDate(2026, 3, 12), 1).single;
   final friday = schedule.days(CivilDate(2026, 3, 13), 1).single;
 
+  List<DoNotDisturbWindow> windows(
+    DoNotDisturbSettings settings,
+    PrayerDay day, {
+    NotificationSettings mosque = const NotificationSettings(),
+    bool isRamadan = false,
+  }) => settings
+      .windows(
+        day,
+        (prayer) => mosque.congregation(prayer, day, schedule),
+        hasJumuah: mosque.hasJumuah,
+        isRamadan: isRamadan,
+      )
+      .toList();
+
   group('Do Not Disturb', () {
     test('is off until the user turns it on', () {
-      expect(const DoNotDisturbSettings().windows(thursday, const {}), isEmpty);
+      expect(windows(const DoNotDisturbSettings(), thursday), isEmpty);
     });
 
     test('covers each chosen prayer', () {
@@ -32,7 +47,7 @@ void main() {
         startAfter: 5,
         length: 15,
       );
-      expect(settings.windows(thursday, const {}), [
+      expect(windows(settings, thursday), [
         (
           start: local(_zone, 2026, 3, 12, 15, 50),
           end: local(_zone, 2026, 3, 12, 16, 5),
@@ -50,7 +65,11 @@ void main() {
         prayers: {Prayer.asr},
       );
       expect(
-        settings.windows(thursday, const {Prayer.asr: 25}).single.start,
+        windows(
+          settings,
+          thursday,
+          mosque: const NotificationSettings(iqamaOffsets: {Prayer.asr: 25}),
+        ).single.start,
         local(_zone, 2026, 3, 12, 16, 10),
       );
     });
@@ -61,10 +80,72 @@ void main() {
         prayers: {Prayer.dhuhr},
         fridayLength: 50,
       );
-      expect(settings.windows(friday, const {Prayer.dhuhr: 20}).single, (
+      // The iqama of Dhuhr says nothing about Friday.
+      const iqama = NotificationSettings(iqamaOffsets: {Prayer.dhuhr: 20});
+      expect(windows(settings, friday, mosque: iqama).single, (
         start: local(_zone, 2026, 3, 13, 12, 30),
         end: local(_zone, 2026, 3, 13, 13, 20),
       ));
+      // Nor does Friday differ for whoever prays at home.
+      expect(
+        windows(
+          settings,
+          friday,
+          mosque: iqama.copyWith(hasJumuah: false),
+        ).single,
+        (
+          start: local(_zone, 2026, 3, 13, 12, 50),
+          end: local(_zone, 2026, 3, 13, 13, 10),
+        ),
+      );
+      // Only on Friday, from the fixed time of the sermon.
+      final onlyFriday = settings.copyWith(prayers: const {});
+      expect(windows(onlyFriday, thursday), isEmpty);
+      expect(
+        windows(
+          onlyFriday,
+          friday,
+          mosque: const NotificationSettings(jumuahAt: MinuteOfDay(13 * 60)),
+        ).single.start,
+        local(_zone, 2026, 3, 13, 13),
+      );
+    });
+
+    test('a prayer can have times of its own, and Ramadan longer nights', () {
+      const settings = DoNotDisturbSettings(
+        enabled: true,
+        prayers: {Prayer.asr, Prayer.isha},
+        own: {Prayer.asr: (start: 0, length: 5)},
+        tarawihLength: 90,
+      );
+      final [asr, isha] = windows(
+        settings,
+        thursday,
+        mosque: const NotificationSettings(iqamaOffsets: {Prayer.asr: 25}),
+      );
+      expect(asr, (
+        start: local(_zone, 2026, 3, 12, 15, 45),
+        end: local(_zone, 2026, 3, 12, 15, 50),
+      ));
+      expect(isha.end.difference(isha.start).inMinutes, 20);
+      final night = windows(settings, thursday, isRamadan: true).last;
+      expect(night.end.difference(night.start).inMinutes, 90);
+    });
+
+    test("settings from before Jumu'ah was apart go on as they were", () {
+      for (final prayers in [
+        {Prayer.dhuhr},
+        {Prayer.asr},
+      ]) {
+        final json = DoNotDisturbSettings(prayers: prayers).toJson()
+          ..remove('jumuah')
+          ..remove('own')
+          ..remove('fridayStart')
+          ..remove('tarawih');
+        final read = DoNotDisturbSettings.fromJson(json);
+        expect(read.silencesJumuah, prayers.contains(Prayer.dhuhr));
+        expect((read.fridayStart, read.tarawihLength), (0, 0));
+      }
     });
 
     test('is saved and read back', () {
@@ -73,7 +154,11 @@ void main() {
         prayers: {Prayer.isha},
         startAfter: 3,
         length: 35,
+        own: {Prayer.fajr: (start: 15, length: 10)},
+        silencesJumuah: false,
+        fridayStart: 5,
         fridayLength: 70,
+        tarawihLength: 100,
         exceptions: DoNotDisturbExceptions.alarmsOnly,
       );
       expect(

@@ -52,6 +52,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get isha => 'العشاء';
 
   @override
+  String get jumuah => 'الجمعة';
+
+  @override
   String get midnight => 'منتصف الليل';
 
   @override
@@ -629,6 +632,35 @@ class AppLocalizationsAr extends AppLocalizations {
       'يعرض إقامة مسجدك تحت كل صلاة في الشاشة الرئيسية، محسوبةً من الأذان، من دون تذكير.';
 
   @override
+  String sermonAt(String time) {
+    return 'الخطبة $time';
+  }
+
+  @override
+  String get hasJumuah => 'الجمعة يوم الجمعة';
+
+  @override
+  String get hasJumuahHint =>
+      'يوم الجمعة تحل الجمعة محل الظهر، ولها تذكيراتها. أوقفه إن كنت تصلي الظهر في البيت.';
+
+  @override
+  String get sermonFixed => 'الخطبة في وقت ثابت';
+
+  @override
+  String get dhuhrFixed => 'إقامة الظهر في وقت ثابت';
+
+  @override
+  String get fixedTime => 'الوقت الثابت';
+
+  @override
+  String get fixedTimeHint =>
+      'التذكيرات قبله وبعده تُحسب منه. أما تذكير وقت الصلاة فيبقى عند دخول الظهر.';
+
+  @override
+  String get dhuhrFixedHint =>
+      'لا يُستعمل في الأيام التي يدخل فيها الظهر بعده.';
+
+  @override
   String get off => 'متوقف';
 
   @override
@@ -719,10 +751,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get defaultForAll => 'كل الصلوات';
 
   @override
-  String get usesDefault => 'مثل «كل الصلوات»';
+  String usesRuleOf(String name) {
+    return 'مثل «$name»';
+  }
 
   @override
-  String get useDefault => 'استخدام إعدادات «كل الصلوات»';
+  String useRuleOf(String name) {
+    return 'استخدام إعدادات «$name»';
+  }
 
   @override
   String get enabled => 'ذكّرني';
@@ -1561,20 +1597,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dndPrayers => 'الصلوات';
 
   @override
-  String get dndTimes => 'الأوقات';
-
-  @override
   String get dndStart => 'يبدأ بعد الأذان';
 
   @override
   String get dndLength => 'المدة';
 
   @override
-  String get dndFriday => 'مدة صلاة الجمعة';
+  String dndFromAdhan(String length) {
+    return 'من الأذان، لمدة $length';
+  }
+
+  @override
+  String dndAfterAdhan(String minutes, String length) {
+    return 'بعد الأذان بـ $minutes، لمدة $length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return 'من الإقامة، لمدة $length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return 'من الخطبة، لمدة $length';
+  }
+
+  @override
+  String get dndTarawih => 'مدة العشاء مع التراويح';
+
+  @override
+  String get dndTarawihHint => 'في رمضان فقط. عند إيقافه: كبقية الأيام.';
 
   @override
   String get dndTimesHint =>
-      'إذا حددت وقت الإقامة لصلاة فسيبدأ عند الإقامة. ويوم الجمعة يبدأ عند الظهر.';
+      'إذا حددت وقت الإقامة فسيبدأ عندها. اضغط على صلاة لتجعل لها وقتها الخاص.';
 
   @override
   String get dndAllows => 'ما يُسمح به';

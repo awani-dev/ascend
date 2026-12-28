@@ -5,6 +5,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -223,6 +224,7 @@ void main() {
     PlannedReminder sample(NotificationSettings settings) =>
         PlannedReminder.sample(
           prayer: Prayer.maghrib,
+          day: CivilDate(2026, 3, 10),
           prayerAt: prayerAt,
           now: prayerAt.subtract(const Duration(minutes: 40)),
           settings: settings,

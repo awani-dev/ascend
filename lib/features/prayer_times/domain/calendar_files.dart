@@ -2,13 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 
 /// The prayers of [days] as entries for any calendar app (RFC 5545).
 Uint8List prayerCalendar(
   Iterable<PrayerDay> days, {
-  required String Function(Prayer prayer) name,
+  required String Function(Prayer prayer, CivilDate day) name,
   required String title,
   required String place,
   required DateTime madeAt,
@@ -26,7 +27,7 @@ Uint8List prayerCalendar(
           'UID:${day.date}-${prayer.name}@app.ascend',
           'DTSTAMP:${_utc(madeAt)}',
           'DTSTART:${_utc(at)}',
-          'SUMMARY:${_escaped(name(prayer))}',
+          'SUMMARY:${_escaped(name(prayer, day.date))}',
           'LOCATION:${_escaped(place)}',
           // Does not mark the user as busy.
           'TRANSP:TRANSPARENT',

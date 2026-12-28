@@ -34,7 +34,7 @@ class PrayerBell extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final daysAway = date.differenceInDays(today);
     return _BellButton(
-      name: format.prayer(prayer),
+      name: format.prayer(prayer, weekday: date.weekday),
       when: daysAway <= 1
           ? context.l10n.inDays(daysAway)
           : format.shortDate(date),
@@ -42,7 +42,7 @@ class PrayerBell extends ConsumerWidget {
         settingsProvider.select((s) => s.notifications.bell(date, prayer)),
       ),
       silentName: context.l10n.deliverySilent,
-      vibration: (settings) => settings.ruleFor(prayer).vibration,
+      vibration: (settings) => settings.usualRule(date, prayer).vibration,
       change: (settings, mode) =>
           settings.withBell(date, prayer, mode, today: today),
       note: (settings) => settings.changedBell(date, prayer) == null

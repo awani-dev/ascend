@@ -52,6 +52,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get isha => '宵礼';
 
   @override
+  String get jumuah => '主麻';
+
+  @override
   String get midnight => '午夜';
 
   @override
@@ -595,6 +598,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iqamaHint => '在首页每次礼拜下方显示您清真寺的成拜时间，从宣礼算起。不会发出提醒。';
 
   @override
+  String sermonAt(String time) {
+    return '呼图白 $time';
+  }
+
+  @override
+  String get hasJumuah => '周五为主麻';
+
+  @override
+  String get hasJumuahHint => '周五以主麻代替晌礼，并有自己的提醒。如果您在家礼晌礼，请关闭。';
+
+  @override
+  String get sermonFixed => '呼图白时间固定';
+
+  @override
+  String get dhuhrFixed => '晌礼成拜时间固定';
+
+  @override
+  String get fixedTime => '固定时间';
+
+  @override
+  String get fixedTimeHint => '之前和之后的提醒以此计算。礼拜时间的提醒仍在晌礼开始时发出。';
+
+  @override
+  String get dhuhrFixedHint => '晌礼晚于此时间开始的日子不使用。';
+
+  @override
   String get off => '关闭';
 
   @override
@@ -683,10 +712,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get defaultForAll => '所有礼拜';
 
   @override
-  String get usesDefault => '与“所有礼拜”相同';
+  String usesRuleOf(String name) {
+    return '与“$name”相同';
+  }
 
   @override
-  String get useDefault => '使用“所有礼拜”的设置';
+  String useRuleOf(String name) {
+    return '使用“$name”的设置';
+  }
 
   @override
   String get enabled => '提醒我';
@@ -1478,19 +1511,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dndPrayers => '礼拜';
 
   @override
-  String get dndTimes => '时间';
-
-  @override
   String get dndStart => '宣礼后多久开始';
 
   @override
   String get dndLength => '持续';
 
   @override
-  String get dndFriday => '主麻拜持续';
+  String dndFromAdhan(String length) {
+    return '从宣礼起，$length';
+  }
 
   @override
-  String get dndTimesHint => '如果设置了成拜时间，则从成拜开始。周五从晌礼开始。';
+  String dndAfterAdhan(String minutes, String length) {
+    return '宣礼后 $minutes，$length';
+  }
+
+  @override
+  String dndFromIqama(String length) {
+    return '从成拜起，$length';
+  }
+
+  @override
+  String dndFromSermon(String length) {
+    return '从呼图白起，$length';
+  }
+
+  @override
+  String get dndTarawih => '霄礼连同间歇拜持续';
+
+  @override
+  String get dndTarawihHint => '仅在斋月。关闭时与平日相同。';
+
+  @override
+  String get dndTimesHint => '设置了成拜时间时从那时开始。点按某个礼拜可单独设置时间。';
 
   @override
   String get dndAllows => '仍可打扰的内容';

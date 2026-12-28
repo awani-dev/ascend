@@ -1,82 +1,8 @@
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-
-/// The small icon of every notification.
-enum NotificationIcon {
-  /// Tonight's phase.
-  moon,
-
-  /// The sun or moon of the next prayer.
-  prayer,
-
-  /// The symbol of the app icon.
-  app,
-}
-
-/// The accent of a notification: its icon, countdown and highlights.
-enum NotificationColor { amber, accent, neutral }
-
-/// What reminders show and how they behave. Everything but the two details
-/// is Android only: iOS decides the rest itself.
-final class ReminderLook {
-  const new({
-    this.countdown = true,
-    this.showHijri = false,
-    this.showPlace = false,
-    this.popUp = true,
-    this.onLockScreen = true,
-    this.minutes = 0,
-  });
-
-  factory fromJson(Map<String, Object?> json) => ReminderLook(
-    countdown: json['countdown']! as bool,
-    showHijri: json['hijri']! as bool,
-    showPlace: json['place']! as bool,
-    popUp: json['popUp']! as bool,
-    onLockScreen: json['lockScreen']! as bool,
-    minutes: (json['minutes']! as int).clamp(0, maxMinutes),
-  );
-
-  static const maxMinutes = 120;
-
-  /// The time left, live, on reminders in advance.
-  final bool countdown;
-  final bool showHijri;
-  final bool showPlace;
-
-  /// Whether reminders appear over other apps.
-  final bool popUp;
-  final bool onLockScreen;
-
-  /// How long a reminder stays. 0 keeps it until it is dismissed.
-  final int minutes;
-
-  ReminderLook copyWith({
-    bool? countdown,
-    bool? showHijri,
-    bool? showPlace,
-    bool? popUp,
-    bool? onLockScreen,
-    int? minutes,
-  }) => ReminderLook(
-    countdown: countdown ?? this.countdown,
-    showHijri: showHijri ?? this.showHijri,
-    showPlace: showPlace ?? this.showPlace,
-    popUp: popUp ?? this.popUp,
-    onLockScreen: onLockScreen ?? this.onLockScreen,
-    minutes: minutes ?? this.minutes,
-  );
-
-  Map<String, Object?> toJson() => {
-    'countdown': countdown,
-    'hijri': showHijri,
-    'place': showPlace,
-    'popUp': popUp,
-    'lockScreen': onLockScreen,
-    'minutes': minutes,
-  };
-}
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 
 final class PersistentSettings {
   const new({
@@ -167,6 +93,10 @@ final class NotificationSettings {
     this.vibrateOnly = false,
     this.bells = const {},
     this.iqamaOffsets = const {},
+    this.hasJumuah = true,
+    this.jumuahRule,
+    this.dhuhrAt,
+    this.jumuahAt,
     this.icon = NotificationIcon.moon,
     this.color = NotificationColor.amber,
     this.look = const ReminderLook(),
@@ -220,6 +150,13 @@ final class NotificationSettings {
         Prayer.values.byName(key): value! as int,
     },
     // Missing in settings saved by earlier versions.
+    hasJumuah: json['hasJumuah'] as bool? ?? true,
+    jumuahRule: switch (json['jumuah']) {
+      final Map<String, Object?> rule => ReminderRule.fromJson(rule),
+      _ => null,
+    },
+    dhuhrAt: _minute(json['dhuhrAt']),
+    jumuahAt: _minute(json['jumuahAt']),
     icon: switch (json['icon']) {
       // Its name when the app icon was an arch.
       'arch' => NotificationIcon.app,
@@ -232,6 +169,9 @@ final class NotificationSettings {
     },
     adhanVolume: (json['adhanVolume']! as int).clamp(minAdhanVolume, 100),
   );
+
+  static MinuteOfDay? _minute(Object? json) =>
+      json is int ? MinuteOfDay(json.clamp(0, 24 * 60 - 1)) : null;
 
   static const minAdhanVolume = 10;
 
@@ -257,6 +197,17 @@ final class NotificationSettings {
   /// Minutes from adhan to iqama, by prayer. Missing means not shown.
   final Map<Prayer, int> iqamaOffsets;
 
+  /// Whether Dhuhr is Jumu'ah on Fridays. Off for whoever prays at home.
+  final bool hasJumuah;
+
+  /// Null while Jumu'ah has the reminders of Dhuhr.
+  final ReminderRule? jumuahRule;
+
+  /// The iqama of Dhuhr and the sermon on Friday, where the mosque keeps to
+  /// the clock and not to the sun.
+  final MinuteOfDay? dhuhrAt;
+  final MinuteOfDay? jumuahAt;
+
   /// Both for every notification. Android only.
   final NotificationIcon icon;
   final NotificationColor color;
@@ -265,7 +216,42 @@ final class NotificationSettings {
   /// Percent of the phone's own ringtone volume. Android only.
   final int adhanVolume;
 
+  bool isJumuah(Prayer prayer, CivilDate day) =>
+      hasJumuah && prayer.isJumuahOn(day.weekday);
+
+  /// The time of the clock at which the mosque begins, if it has one.
+  DateTime? fixedTime(Prayer prayer, PrayerDay day, PrayerSchedule schedule) {
+    if (prayer != Prayer.dhuhr) return null;
+    final isFriday = isJumuah(prayer, day.date);
+    final minute = isFriday ? jumuahAt : dhuhrAt;
+    if (minute == null) return null;
+    final at = schedule.instantAt(day.date, minute);
+    // Some mosques begin the sermon before midday, but nobody can pray Dhuhr
+    // before its time.
+    return isFriday || !at.isBefore(day[prayer]) ? at : null;
+  }
+
+  /// The sermon on Friday, else the iqama. Null where neither is known.
+  DateTime? congregation(
+    Prayer prayer,
+    PrayerDay day,
+    PrayerSchedule schedule,
+  ) =>
+      fixedTime(prayer, day, schedule) ??
+      switch (iqamaOffsets[prayer]) {
+        final minutes? when !isJumuah(prayer, day.date) => day[prayer].add(
+          Duration(minutes: minutes),
+        ),
+        _ => null,
+      };
+
   ReminderRule ruleFor(Prayer prayer) => overrides[prayer] ?? defaults;
+
+  ReminderRule get _jumuahRule => jumuahRule ?? ruleFor(Prayer.dhuhr);
+
+  /// The usual rule of [prayer] on [day], before any change of its bell.
+  ReminderRule usualRule(CivilDate day, Prayer prayer) =>
+      isJumuah(prayer, day) ? _jumuahRule : ruleFor(prayer);
 
   ReminderRule extraRule(ExtraTime time) =>
       extras[time] ?? const ReminderRule(enabled: false, before: {});
@@ -304,10 +290,10 @@ final class NotificationSettings {
       bells[_bellKey(date, prayer)];
 
   BellMode bell(CivilDate date, Prayer prayer) =>
-      changedBell(date, prayer) ?? _usualBell(prayer);
+      changedBell(date, prayer) ?? _usualBell(date, prayer);
 
-  BellMode _usualBell(Prayer prayer) {
-    final rule = ruleFor(prayer);
+  BellMode _usualBell(CivilDate date, Prayer prayer) {
+    final rule = usualRule(date, prayer);
     return rule.triggers.isEmpty ? BellMode.silent : _bellModeOf(rule);
   }
 
@@ -326,13 +312,13 @@ final class NotificationSettings {
         }..removeWhere(
           // What the settings say anyway is no change, and follows them later.
           (key, mode) =>
-              key == _bellKey(date, prayer) && mode == _usualBell(prayer),
+              key == _bellKey(date, prayer) && mode == _usualBell(date, prayer),
         ),
   );
 
   /// The rule of [prayer] on [date], with its bell applied.
   ReminderRule ruleOn(CivilDate date, Prayer prayer) {
-    final rule = ruleFor(prayer);
+    final rule = usualRule(date, prayer);
     final mode = changedBell(date, prayer);
     if (mode == null) return rule;
     final changed = rule.copyWith(delivery: _deliveryFor(mode, rule.delivery));
@@ -377,6 +363,10 @@ final class NotificationSettings {
     bool? vibrateOnly,
     Map<String, BellMode>? bells,
     Map<Prayer, int>? iqamaOffsets,
+    bool? hasJumuah,
+    ReminderRule? Function()? jumuahRule,
+    MinuteOfDay? Function()? dhuhrAt,
+    MinuteOfDay? Function()? jumuahAt,
     NotificationIcon? icon,
     NotificationColor? color,
     ReminderLook? look,
@@ -392,6 +382,10 @@ final class NotificationSettings {
     vibrateOnly: vibrateOnly ?? this.vibrateOnly,
     bells: bells ?? this.bells,
     iqamaOffsets: iqamaOffsets ?? this.iqamaOffsets,
+    hasJumuah: hasJumuah ?? this.hasJumuah,
+    jumuahRule: jumuahRule == null ? this.jumuahRule : jumuahRule(),
+    dhuhrAt: dhuhrAt == null ? this.dhuhrAt : dhuhrAt(),
+    jumuahAt: jumuahAt == null ? this.jumuahAt : jumuahAt(),
     icon: icon ?? this.icon,
     color: color ?? this.color,
     look: look ?? this.look,
@@ -423,6 +417,10 @@ final class NotificationSettings {
       for (final MapEntry(:key, :value) in iqamaOffsets.entries)
         key.name: value,
     },
+    'hasJumuah': hasJumuah,
+    'jumuah': jumuahRule?.toJson(),
+    'dhuhrAt': dhuhrAt?.value,
+    'jumuahAt': jumuahAt?.value,
     'icon': icon.name,
     'color': color.name,
     'look': look.toJson(),

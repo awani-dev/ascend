@@ -240,6 +240,7 @@ extension FormatterContext on WidgetRef {
     watch(settingsProvider.select((s) => s.display)),
     watch(servicesProvider).zones,
     phoneUses24Hours: watch(phoneClockProvider),
+    hasJumuah: watch(settingsProvider.select((s) => s.notifications.hasJumuah)),
   );
 }
 

@@ -11,6 +11,9 @@ enum DoNotDisturbExceptions {
 /// A stretch of time in which the phone does not disturb.
 typedef DoNotDisturbWindow = ({DateTime start, DateTime end});
 
+/// Minutes from the adhan, and how many of them.
+typedef SilenceTimes = ({int start, int length});
+
 /// Silences the phone during prayer. Android only: iOS lets no app do this.
 final class DoNotDisturbSettings {
   const new({
@@ -24,7 +27,11 @@ final class DoNotDisturbSettings {
     },
     this.startAfter = defaultStart,
     this.length = defaultLength,
+    this.own = const {},
+    this.silencesJumuah = true,
+    this.fridayStart = 0,
     this.fridayLength = defaultFridayLength,
+    this.tarawihLength = 0,
     this.exceptions = DoNotDisturbExceptions.phone,
   });
 
@@ -37,6 +44,21 @@ final class DoNotDisturbSettings {
     startAfter: (json['start']! as int).clamp(0, maxStart),
     length: (json['length']! as int).clamp(minLength, maxLength),
     fridayLength: (json['friday']! as int).clamp(minLength, maxLength),
+    // Missing in settings saved by earlier versions. Friday went with Dhuhr.
+    own: {
+      for (final MapEntry(:key, :value)
+          in (json['own'] as Map<String, Object?>? ?? const {}).entries)
+        if (value case [final int start, final int length])
+          Prayer.values.byName(key): (
+            start: start.clamp(0, maxStart),
+            length: length.clamp(minLength, maxLength),
+          ),
+    },
+    silencesJumuah:
+        json['jumuah'] as bool? ??
+        (json['prayers']! as List<Object?>).contains(Prayer.dhuhr.name),
+    fridayStart: (json['fridayStart'] as int? ?? 0).clamp(0, maxStart),
+    tarawihLength: (json['tarawih'] as int? ?? 0).clamp(0, maxTarawih),
     exceptions: DoNotDisturbExceptions.values.byName(
       json['exceptions']! as String,
     ),
@@ -48,6 +70,7 @@ final class DoNotDisturbSettings {
   static const maxStart = 60;
   static const minLength = 5;
   static const maxLength = 90;
+  static const maxTarawih = 180;
 
   final bool enabled;
   final Set<Prayer> prayers;
@@ -56,28 +79,48 @@ final class DoNotDisturbSettings {
   final int startAfter;
   final int length;
 
-  /// For Dhuhr on Friday, which includes the sermon.
+  /// Prayers with times of their own, which go before the iqama too.
+  final Map<Prayer, SilenceTimes> own;
+
+  final bool silencesJumuah;
+
+  /// Minutes from the adhan, where the sermon has no fixed time.
+  final int fridayStart;
+
+  /// Includes the sermon.
   final int fridayLength;
+
+  /// For Isha in Ramadan. 0 means as long as always.
+  final int tarawihLength;
   final DoNotDisturbExceptions exceptions;
 
-  /// The windows of one day. [iqama] holds minutes after the adhan.
+  /// The windows of one day. [congregation] says when the mosque begins, where
+  /// that is known.
   Iterable<DoNotDisturbWindow> windows(
     PrayerDay day,
-    Map<Prayer, int> iqama,
-  ) sync* {
+    DateTime? Function(Prayer) congregation, {
+    required bool hasJumuah,
+    required bool isRamadan,
+  }) sync* {
     if (!enabled) return;
     for (final prayer in Prayer.obligatory) {
-      if (!prayers.contains(prayer)) continue;
-      final isFriday =
-          prayer == Prayer.dhuhr && day.date.weekday == DateTime.friday;
-      final start = day[prayer].add(
-        // The Friday sermon begins at once.
-        Duration(minutes: isFriday ? 0 : iqama[prayer] ?? startAfter),
-      );
-      yield (
-        start: start,
-        end: start.add(Duration(minutes: isFriday ? fridayLength : length)),
-      );
+      final isJumuah = hasJumuah && prayer.isJumuahOn(day.date.weekday);
+      if (!(isJumuah ? silencesJumuah : prayers.contains(prayer))) continue;
+      final own = isJumuah ? null : this.own[prayer];
+      final atMosque = own == null ? congregation(prayer) : null;
+      final start =
+          atMosque ??
+          day[prayer].add(
+            Duration(
+              minutes: isJumuah ? fridayStart : own?.start ?? startAfter,
+            ),
+          );
+      final minutes = isJumuah
+          ? fridayLength
+          : prayer == Prayer.isha && isRamadan && tarawihLength > 0
+          ? tarawihLength
+          : own?.length ?? length;
+      yield (start: start, end: start.add(Duration(minutes: minutes)));
     }
   }
 
@@ -86,14 +129,22 @@ final class DoNotDisturbSettings {
     Set<Prayer>? prayers,
     int? startAfter,
     int? length,
+    Map<Prayer, SilenceTimes>? own,
+    bool? silencesJumuah,
+    int? fridayStart,
     int? fridayLength,
+    int? tarawihLength,
     DoNotDisturbExceptions? exceptions,
   }) => DoNotDisturbSettings(
     enabled: enabled ?? this.enabled,
     prayers: prayers ?? this.prayers,
     startAfter: startAfter ?? this.startAfter,
     length: length ?? this.length,
+    own: own ?? this.own,
+    silencesJumuah: silencesJumuah ?? this.silencesJumuah,
+    fridayStart: fridayStart ?? this.fridayStart,
     fridayLength: fridayLength ?? this.fridayLength,
+    tarawihLength: tarawihLength ?? this.tarawihLength,
     exceptions: exceptions ?? this.exceptions,
   );
 
@@ -106,6 +157,13 @@ final class DoNotDisturbSettings {
     'start': startAfter,
     'length': length,
     'friday': fridayLength,
+    'own': {
+      for (final MapEntry(:key, :value) in own.entries)
+        key.name: [value.start, value.length],
+    },
+    'jumuah': silencesJumuah,
+    'fridayStart': fridayStart,
+    'tarawih': tarawihLength,
     'exceptions': exceptions.name,
   };
 }

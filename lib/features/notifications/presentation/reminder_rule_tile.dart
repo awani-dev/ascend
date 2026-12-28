@@ -1,41 +1,100 @@
+import 'dart:async';
+
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/format.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/presentation/number_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// When a reminder arrives and how it alerts. Unfolds for its choices.
+/// A rule for reminders, by the name in the address of its page: `all`, a
+/// prayer, `jumuah`, or `at-` and another time.
+typedef _Named = ({
+  String title,
+  ReminderRule rule,
+
+  /// What it follows until it has a rule of its own.
+  String? follows,
+  bool isOwn,
+
+  /// Null goes back to what it follows.
+  NotificationSettings Function(ReminderRule?) change,
+});
+
+List<String> get reminderRuleNames => [
+  'all',
+  for (final prayer in Prayer.obligatory) prayer.name,
+  'jumuah',
+  for (final time in ExtraTime.values) 'at-${time.name}',
+];
+
+_Named _named(String name, NotificationSettings settings, Formatter format) {
+  if (name == 'jumuah') {
+    return (
+      title: format.l10n.jumuah,
+      rule: settings.jumuahRule ?? settings.ruleFor(Prayer.dhuhr),
+      follows: format.prayer(Prayer.dhuhr),
+      isOwn: settings.jumuahRule != null,
+      change: (rule) => settings.copyWith(jumuahRule: () => rule),
+    );
+  }
+  if (Prayer.values.asNameMap()[name] case final prayer?) {
+    return (
+      title: format.prayer(prayer),
+      rule: settings.ruleFor(prayer),
+      follows: format.l10n.defaultForAll,
+      isOwn: settings.overrides.containsKey(prayer),
+      change: (rule) => settings.copyWith(
+        overrides: {
+          for (final e in settings.overrides.entries)
+            if (e.key != prayer) e.key: e.value,
+          prayer: ?rule,
+        },
+      ),
+    );
+  }
+  for (final time in ExtraTime.values) {
+    if (name == 'at-${time.name}') {
+      return (
+        title: format.extra(time),
+        rule: settings.extraRule(time),
+        follows: null,
+        isOwn: true,
+        change: (rule) =>
+            settings.copyWith(extras: {...settings.extras, time: ?rule}),
+      );
+    }
+  }
+  return (
+    title: format.l10n.defaultForAll,
+    rule: settings.defaults,
+    follows: null,
+    isOwn: true,
+    change: (rule) => settings.copyWith(defaults: rule),
+  );
+}
+
+/// When a reminder arrives, in one row that leads to its page.
 class ReminderRuleTile extends ConsumerWidget {
-  const new({
-    required this.title,
-    required this.rule,
-    required this.onChanged,
-    this.isOverride = false,
-    this.hasAdhan = true,
-    this.atTime,
-    this.onReset,
-    super.key,
-  });
-
-  final String title;
-
-  /// Names the moment itself, unless it is a prayer.
-  final String? atTime;
-  final ReminderRule rule;
-  final bool isOverride;
-
-  /// False for times that no adhan announces.
-  final bool hasAdhan;
-  final ValueChanged<ReminderRule> onChanged;
-  final VoidCallback? onReset;
+  const new(this.name, {super.key});
+  final String name;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final atTime = this.atTime ?? l10n.atTime;
+    final settings = ref.watch(settingsProvider.select((s) => s.notifications));
+    final (:title, :rule, :follows, :isOwn, change: _) = _named(
+      name,
+      settings,
+      format,
+    );
     String minutes(int count) => format.digits(l10n.minutesShort(count));
     final summary = [
       if (!rule.enabled)
@@ -43,56 +102,99 @@ class ReminderRuleTile extends ConsumerWidget {
       else ...[
         for (final m in rule.before.toList()..sort((a, b) => b - a))
           l10n.offsetBefore(minutes(m)),
-        if (rule.atTime) atTime,
+        if (rule.atTime && name.startsWith('at-'))
+          title
+        else if (rule.atTime)
+          l10n.atTime,
         for (final m in rule.after.toList()..sort())
           l10n.offsetAfter(minutes(m)),
       ],
     ].join(' · ');
-    return ExpansionTile(
-      tilePadding: EdgeInsets.zero,
-      childrenPadding: const EdgeInsets.only(bottom: 12),
-      shape: const Border(),
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
       title: Text(title),
-      subtitle: Text(
-        onReset != null && !isOverride ? l10n.usesDefault : summary,
-      ),
-      children: [
-        SettingSwitch(
-          title: l10n.enabled,
-          value: rule.enabled,
-          onChanged: (v) => onChanged(rule.copyWith(enabled: v)),
+      subtitle: Text(isOwn ? summary : l10n.usesRuleOf(follows!)),
+      trailing: const Icon(Icons.chevron_right_outlined),
+      onTap: () => unawaited(context.push('/reminder/$name')),
+    );
+  }
+}
+
+/// When one reminder arrives and how it alerts.
+class ReminderRuleScreen extends ConsumerWidget {
+  const new(this.name, {super.key});
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(settingsProvider.select((s) => s.notifications));
+    final (:title, :rule, :follows, :isOwn, :change) = _named(
+      name,
+      settings,
+      ref.formatter(context),
+    );
+    void set(ReminderRule? value) =>
+        ref.change((s) => s.copyWith(notifications: change(value)));
+    // Sunrise and the like name the moment themselves, and have no adhan.
+    final isPrayer = !name.startsWith('at-');
+    return ScrollPage(
+      title: title,
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          sliver: SliverToBoxAdapter(
+            child: SettingsColumn(
+              children: [
+                SettingSwitch(
+                  title: l10n.enabled,
+                  value: rule.enabled,
+                  onChanged: (v) => set(rule.copyWith(enabled: v)),
+                ),
+                if (rule.enabled) ...[
+                  SettingsHeading(l10n.before),
+                  _Offsets(
+                    label: l10n.before,
+                    values: rule.before,
+                    onChanged: (v) => set(rule.copyWith(before: v)),
+                  ),
+                  const SettingsBreak(),
+                  SettingSwitch(
+                    title: isPrayer ? l10n.atTime : title,
+                    value: rule.atTime,
+                    onChanged: (v) => set(rule.copyWith(atTime: v)),
+                  ),
+                  SettingsHeading(l10n.after),
+                  _Offsets(
+                    label: l10n.after,
+                    values: rule.after,
+                    onChanged: (v) => set(rule.copyWith(after: v)),
+                  ),
+                  const SettingsBreak(),
+                  AlertTiles(
+                    delivery: rule.delivery,
+                    vibration: rule.vibration,
+                    soundId: rule.soundId,
+                    hasAdhan: isPrayer,
+                    onDelivery: (v) => set(rule.copyWith(delivery: v)),
+                    onVibration: (v) => set(rule.copyWith(vibration: v)),
+                    onSound: (id) => set(rule.copyWith(soundId: id)),
+                  ),
+                ],
+                if (follows != null && isOwn) ...[
+                  const SettingsBreak(),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.useRuleOf(follows)),
+                    trailing: const Icon(Icons.restart_alt_outlined),
+                    onTap: () => set(null),
+                  ),
+                ] else if (follows != null)
+                  Text(l10n.usesRuleOf(follows)),
+              ],
+            ),
+          ),
         ),
-        if (rule.enabled) ...[
-          _Offsets(
-            label: l10n.before,
-            values: rule.before,
-            onChanged: (v) => onChanged(rule.copyWith(before: v)),
-          ),
-          SettingSwitch(
-            title: atTime,
-            value: rule.atTime,
-            onChanged: (v) => onChanged(rule.copyWith(atTime: v)),
-          ),
-          _Offsets(
-            label: l10n.after,
-            values: rule.after,
-            onChanged: (v) => onChanged(rule.copyWith(after: v)),
-          ),
-          AlertTiles(
-            delivery: rule.delivery,
-            vibration: rule.vibration,
-            soundId: rule.soundId,
-            hasAdhan: hasAdhan,
-            onDelivery: (v) => onChanged(rule.copyWith(delivery: v)),
-            onVibration: (v) => onChanged(rule.copyWith(vibration: v)),
-            onSound: (id) => onChanged(rule.copyWith(soundId: id)),
-          ),
-        ],
-        if (isOverride)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(onPressed: onReset, child: Text(l10n.useDefault)),
-          ),
       ],
     );
   }
@@ -117,9 +219,6 @@ class _Offsets extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 8),
-        Text(label, style: Theme.of(context).textTheme.bodyLarge),
-        const SizedBox(height: 6),
         Wrap(
           spacing: 8,
           runSpacing: 4,

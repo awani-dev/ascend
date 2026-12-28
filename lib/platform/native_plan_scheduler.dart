@@ -107,6 +107,7 @@ final class NativePlanScheduler implements PlanScheduler {
       settings.display,
       _zones,
       phoneUses24Hours: phoneUses24Hours,
+      hasJumuah: settings.notifications.hasJumuah,
     );
     final zone = settings.place?.zoneId ?? 'UTC';
     final look = settings.notifications.look;
@@ -131,7 +132,7 @@ final class NativePlanScheduler implements PlanScheduler {
         for (final item in plan.timeline)
           NativeTimelineEntry(
             prayerId: item.prayer.name,
-            name: format.prayer(item.prayer),
+            name: format.prayer(item.prayer, weekday: item.day.weekday),
             timeText: format.time(item.at, zone),
             atMs: item.at.millisecondsSinceEpoch,
             day: '${item.day}',
@@ -236,9 +237,10 @@ final class NativePlanScheduler implements PlanScheduler {
     String zone,
   ) {
     if (alarm.anchor is ClockAnchor) return null;
-    final time = alarm.timeOn(_zones.dateAt(at, zone).weekday);
+    final weekday = _zones.dateAt(at, zone).weekday;
+    final time = alarm.timeOn(weekday);
     final moment = at.subtract(Duration(minutes: time));
-    final name = format.anchor(alarm.anchor);
+    final name = format.anchor(alarm.anchor, weekday: weekday);
     final clock = format.time(moment, zone);
     final text = '$name \u00B7 $clock';
     return NativeMoment(

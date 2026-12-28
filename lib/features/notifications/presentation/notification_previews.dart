@@ -4,7 +4,7 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/moon/presentation/moon_providers.dart';
-import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
@@ -38,7 +38,7 @@ class CountdownPreview extends ConsumerWidget {
     final endsFast = isFasting && prayer == Prayer.maghrib;
     final maghrib = !isFasting || endsFast ? null : day?[Prayer.maghrib];
     final separator = endsFast ? ' ' : ' · ';
-    final name = '${format.prayer(prayer)}$separator${next.time}';
+    final name = '${next.name}$separator${next.time}';
     return _Notification(
       time: shown.showCountdown || endsFast ? next.countdown : null,
       title: endsFast ? '${format.l10n.iftar} · $name' : name,
@@ -80,10 +80,7 @@ class ReminderPreview extends ConsumerWidget {
     final early = Minutes(notifications.defaults.before.firstOrNull ?? 15);
     return _Notification(
       time: look.countdown ? format.countdown(early.duration) : null,
-      title: format.l10n.beforeTime(
-        format.timeLeft(early.value),
-        format.prayer(position.next.prayer),
-      ),
+      title: format.l10n.beforeTime(format.timeLeft(early.value), next.name),
       body: [
         next.time,
         ...surfaceDetails(
@@ -322,13 +319,16 @@ class _DayTimes extends ConsumerWidget {
         if (prayer != Prayer.sunrise || showSunrise) prayer,
     ];
     // The same limits as in the notification itself.
-    final letters = prayers.fold(0, (sum, p) => sum + format.prayer(p).length);
+    String name(Prayer prayer) =>
+        format.prayer(prayer, weekday: next.day.weekday);
+    final letters = prayers.fold(0, (sum, p) => sum + name(p).length);
     final sideBySide =
         letters <= 34 && MediaQuery.textScalerOf(context).scale(1) <= 1.2;
     final items = [
       for (final prayer in prayers)
         _DayItem(
           prayer: prayer,
+          name: name(prayer),
           time: format.time(day[prayer], schedule!.place.zoneId),
           isNext: prayer == next.prayer,
           accent: accent,
@@ -345,9 +345,10 @@ class _DayTimes extends ConsumerWidget {
   }
 }
 
-class _DayItem extends ConsumerWidget {
+class _DayItem extends StatelessWidget {
   const new({
     required this.prayer,
+    required this.name,
     required this.time,
     required this.isNext,
     required this.accent,
@@ -355,13 +356,14 @@ class _DayItem extends ConsumerWidget {
   });
 
   final Prayer prayer;
+  final String name;
   final String time;
   final bool isNext;
   final Color accent;
   final bool sideBySide;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final color = isNext
         ? accent
         : Theme.of(context).colorScheme.onSurfaceVariant;
@@ -374,11 +376,7 @@ class _DayItem extends ConsumerWidget {
       data: IconThemeData(size: sideBySide ? 18 : 16, color: color),
       child: DayMoment.ofPrayer(prayer).icon,
     );
-    final name = Text(
-      ref.formatter(context).prayer(prayer),
-      maxLines: 1,
-      style: style,
-    );
+    final nameText = Text(name, maxLines: 1, style: style);
     final timeText = sideBySide
         ? Text.rich(timeBesideOthers(time, style), maxLines: 1)
         : Text(time, maxLines: 1, style: style);
@@ -391,13 +389,15 @@ class _DayItem extends ConsumerWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: sideBySide
-          ? Column(children: [icon, const SizedBox(height: 4), name, timeText])
+          ? Column(
+              children: [icon, const SizedBox(height: 4), nameText, timeText],
+            )
           : Row(
               children: [
                 icon,
                 const SizedBox(width: 8),
                 Expanded(
-                  child: PreviewEnds(start: name, end: timeText),
+                  child: PreviewEnds(start: nameText, end: timeText),
                 ),
               ],
             ),

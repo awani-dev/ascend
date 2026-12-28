@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:ascend/core/page_layout.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -25,7 +26,7 @@ typedef SkySpan = ({
 SkySpan? skySpan(
   PrayerSchedule schedule,
   DateTime now,
-  String Function(Prayer) name, {
+  String Function(Prayer, CivilDate) name, {
   String? duhaName,
 }) {
   final today = schedule.dateAt(now);
@@ -47,7 +48,7 @@ SkySpan? skySpan(
       marks: [
         for (final prayer in Prayer.values)
           if (prayer.isObligatory || duhaName != null)
-            (at: day[prayer], name: name(prayer)),
+            (at: day[prayer], name: name(prayer, date)),
       ],
       duha: switch (day.duha) {
         (:final start, :final end) when duhaName != null => (
