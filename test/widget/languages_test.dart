@@ -316,15 +316,15 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await settle();
       check('a new alarm');
-      final prayer = find.descendant(
+      final rows = find.descendant(
         of: find.byType(BottomSheet),
-        matching: find.byType(ChoiceChip),
+        matching: find.byIcon(Icons.unfold_more_outlined),
       );
-      await tester.ensureVisible(prayer.at(1));
+      await tester.ensureVisible(rows.first);
       await settle();
-      await tester.tap(prayer.at(1));
+      await tester.tap(rows.first);
       await settle();
-      check('an alarm around a prayer');
+      check('how an alarm repeats');
       await tester.leave(6);
       expect(problems, isEmpty);
     });

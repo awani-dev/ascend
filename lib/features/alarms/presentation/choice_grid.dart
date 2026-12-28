@@ -2,7 +2,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Short choices in rows of seven, like the days of a calendar.
+/// Short choices in rows, of seven like the days of a calendar.
 class ChoiceGrid extends StatelessWidget {
   const new({
     required this.values,
@@ -10,6 +10,7 @@ class ChoiceGrid extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.name,
+    this.columns = 7,
     super.key,
   });
 
@@ -20,14 +21,15 @@ class ChoiceGrid extends StatelessWidget {
   /// What is read aloud where the label is short for something.
   final String Function(int value)? name;
   final ValueChanged<int> onTap;
+  final int columns;
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      for (var row = 0; row < values.length; row += 7)
+      for (var row = 0; row < values.length; row += columns)
         Row(
           children: [
-            for (var i = row; i < row + 7; i++)
+            for (var i = row; i < row + columns; i++)
               Expanded(
                 child: i < values.length
                     ? _cell(context, values[i])

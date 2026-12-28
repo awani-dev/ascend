@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:ascend/core/messages.dart';
+import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
@@ -10,7 +11,6 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
-import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
@@ -136,7 +136,12 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
     final neverRings = schedule != null && next == null;
     final isSaved = _isSaved(ref.watch(alarmsProvider).value);
     final isLarge = MediaQuery.textScalerOf(context).scale(10) > 14;
-    final header = _Header(isNew: _isNew, next: next, neverRings: neverRings);
+    final header = _Header(
+      isNew: _isNew,
+      isClock: _alarm.anchor is ClockAnchor,
+      next: next,
+      neverRings: neverRings,
+    );
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
@@ -156,18 +161,13 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                       spacing: 12,
                       children: [
                         _Section(
-                          title: l10n.anchor,
                           child: AlarmTimeEditor(
                             alarm: _alarm,
                             onChanged: _set,
                           ),
                         ),
                         _Section(
-                          title: l10n.repeat,
-                          child: AlarmRepeatEditor(
-                            alarm: _alarm,
-                            onChanged: _set,
-                          ),
+                          child: AlarmRepeatRow(alarm: _alarm, onChanged: _set),
                         ),
                         _Section(
                           child: AlarmDetailsEditor(
@@ -222,11 +222,13 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
 class _Header extends StatelessWidget {
   const new({
     required this.isNew,
+    required this.isClock,
     required this.next,
     required this.neverRings,
   });
 
   final bool isNew;
+  final bool isClock;
   final DateTime? next;
   final bool neverRings;
 
@@ -235,35 +237,41 @@ class _Header extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 8, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 20, 4),
         child: Row(
+          spacing: 4,
           children: [
-            Expanded(
-              child: SectionHeading(
-                isNew ? context.l10n.newAlarm : context.l10n.editAlarm,
-              ),
-            ),
             IconButton(
               tooltip: context.l10n.close,
               onPressed: () => Navigator.of(context).pop(),
               icon: const Icon(Icons.close_outlined),
             ),
+            Expanded(
+              child: SectionHeading(
+                isNew ? context.l10n.newAlarm : context.l10n.editAlarm,
+              ),
+            ),
           ],
         ),
       ),
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: _NextRing(next, neverRings: neverRings),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: EaseSize(
+          alignment: Alignment.topCenter,
+          child: _NextRing(next, isClock: isClock, neverRings: neverRings),
+        ),
       ),
     ],
   );
 }
 
-/// When the alarm rings next, as large as on the clock.
+/// When the alarm rings next. The time stands here only for an alarm that
+/// follows a prayer: that of a clock is on its wheels.
 class _NextRing extends ConsumerWidget {
-  const new(this.next, {required this.neverRings});
+  const new(this.next, {required this.isClock, required this.neverRings});
 
   final DateTime? next;
+  final bool isClock;
   final bool neverRings;
 
   @override
@@ -272,69 +280,44 @@ class _NextRing extends ConsumerWidget {
     final format = ref.formatter(context);
     final text = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
-    final schedule = ref.watch(prayerScheduleProvider);
-    final color = colors.onPrimaryContainer;
-    return Card(
-      color: colors.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        // Room for three lines, so that a longer text does not move the page.
-        child: Container(
-          constraints: const BoxConstraints(
-            minWidth: double.infinity,
-            minHeight: 60,
-          ),
-          alignment: AlignmentDirectional.centerStart,
-          child: switch ((next, schedule)) {
-            (final next?, final schedule?) => () {
-              final date = format.shortDate(schedule.dateAt(next));
-              final time = format.time(next, schedule.place.zoneId);
-              final clock = Semantics(
-                liveRegion: true,
-                label: l10n.nextRings(date, time),
-                excludeSemantics: true,
-                child: Text(
-                  time,
-                  style: titleStyle(text.displaySmall)?.copyWith(color: color),
-                ),
-              );
-              final day = Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ExcludeSemantics(
-                    child: Text(
-                      date,
-                      style: text.titleSmall?.copyWith(color: color),
-                    ),
+    final quiet = text.bodyMedium?.copyWith(color: colors.onSurfaceVariant);
+    if ((next, ref.watch(prayerScheduleProvider)) case (
+      final next?,
+      final schedule?,
+    )) {
+      final date = format.shortDate(schedule.dateAt(next));
+      final time = format.time(next, schedule.place.zoneId);
+      return Column(
+        children: [
+          Semantics(
+            liveRegion: true,
+            label: l10n.nextRings(date, time),
+            excludeSemantics: true,
+            child: isClock
+                ? const SizedBox(width: double.infinity)
+                : Text(
+                    time,
+                    style: titleStyle(text.displaySmall)
+                        ?.copyWith(color: colors.primary),
                   ),
-                  RingsIn(next, style: text.bodyMedium?.copyWith(color: color)),
-                ],
-              );
-              return MediaQuery.textScalerOf(context).scale(10) > 14
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [clock, day],
-                    )
-                  : Row(
-                      spacing: 16,
-                      children: [
-                        Flexible(
-                          flex: 4,
-                          child: FittedBox(fit: BoxFit.scaleDown, child: clock),
-                        ),
-                        Expanded(flex: 5, child: day),
-                      ],
-                    );
-            }(),
-            _ => Semantics(
-              liveRegion: true,
-              child: Text(
-                neverRings ? l10n.noUpcoming : l10n.noNextRing,
-                style: text.titleMedium?.copyWith(color: color),
-              ),
-            ),
-          },
-        ),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              ExcludeSemantics(child: Text(date, style: quiet)),
+              RingsIn(next, style: quiet),
+            ],
+          ),
+        ],
+      );
+    }
+    return Semantics(
+      liveRegion: true,
+      child: Text(
+        neverRings ? l10n.noUpcoming : l10n.noNextRing,
+        textAlign: TextAlign.center,
+        style: quiet,
       ),
     );
   }
@@ -342,31 +325,15 @@ class _NextRing extends ConsumerWidget {
 
 /// Choices that belong together.
 class _Section extends StatelessWidget {
-  const new({required this.child, this.title});
+  const new({required this.child});
 
-  final String? title;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Card(
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (title case final title?) ...[
-            Semantics(
-              header: true,
-              child: Text(
-                title,
-                style: titleStyle(Theme.of(context).textTheme.titleMedium),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          child,
-        ],
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: child,
     ),
   );
 }

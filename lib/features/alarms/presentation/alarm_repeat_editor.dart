@@ -1,5 +1,5 @@
-import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -9,9 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum _RepeatKind {
+  once,
   everyDay,
   weekly,
-  once,
   ramadan,
   monthly,
   yearly,
@@ -32,8 +32,7 @@ enum _RepeatKind {
     DatesRepeat() => dates,
   };
 
-  /// The others wait behind "More".
-  bool get isCommon => index <= ramadan.index;
+  bool get hasDetails => this != once && this != everyDay;
 }
 
 const _ramadanMonth = 9;
@@ -53,7 +52,6 @@ class _AlarmRepeatEditorState extends ConsumerState<AlarmRepeatEditor> {
   // Kept, so that choosing all seven days, or Ramadan from the months, does
   // not change the page under the finger.
   late _RepeatKind _kind = .of(widget.alarm);
-  late bool _showsAll = !_kind.isCommon;
 
   void _set(AlarmRepeat repeat) {
     // Only chosen weekdays can have a time of their own.
@@ -95,48 +93,40 @@ class _AlarmRepeatEditorState extends ConsumerState<AlarmRepeatEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        EaseSize(
-          alignment: AlignmentDirectional.topStart,
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 4,
+        SectionHeading(l10n.repeat),
+        const SizedBox(height: 8),
+        RadioGroup<_RepeatKind>(
+          groupValue: _kind,
+          onChanged: (kind) => _choose(kind ?? _kind),
+          child: Column(
             children: [
-              for (final kind in _RepeatKind.values)
-                if (_showsAll || kind.isCommon)
-                  ChoiceChip(
-                    label: Text(switch (kind) {
-                      .everyDay => l10n.everyDay,
-                      .weekly => l10n.repeatWeekly,
-                      .once => l10n.once,
-                      .ramadan => format.hijriMonth(_ramadanMonth),
-                      .monthly => l10n.repeatMonthly,
-                      .yearly => l10n.repeatYearly,
-                      .interval => l10n.repeatInterval,
-                      .dates => l10n.repeatDates,
-                    }),
-                    selected: _kind == kind,
-                    onSelected: (_) => _choose(kind),
-                  ),
-              if (!_showsAll)
-                ActionChip(
-                  avatar: const Icon(Icons.expand_more_outlined),
-                  label: Text(l10n.more),
-                  onPressed: () => setState(() => _showsAll = true),
+              for (final kind in _RepeatKind.values) ...[
+                RadioListTile<_RepeatKind>(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.trailing,
+                  value: kind,
+                  title: Text(switch (kind) {
+                    .once => l10n.once,
+                    .everyDay => l10n.everyDay,
+                    .weekly => l10n.repeatWeekly,
+                    .ramadan => format.hijriMonth(_ramadanMonth),
+                    .monthly => l10n.repeatMonthly,
+                    .yearly => l10n.repeatYearly,
+                    .interval => l10n.repeatInterval,
+                    .dates => l10n.repeatDates,
+                  }),
                 ),
+                EaseSize(
+                  alignment: Alignment.topCenter,
+                  child: kind == _kind && kind.hasDetails
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _details(today),
+                        )
+                      : const SizedBox(width: double.infinity),
+                ),
+              ],
             ],
-          ),
-        ),
-        FadeSwitcher(
-          alignment: Alignment.topCenter,
-          child: SizedBox(
-            key: ValueKey(_kind),
-            width: double.infinity,
-            child: _kind == .everyDay
-                ? null
-                : Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: _details(today),
-                  ),
           ),
         ),
       ],
@@ -144,7 +134,7 @@ class _AlarmRepeatEditorState extends ConsumerState<AlarmRepeatEditor> {
   }
 
   Widget _details(CivilDate today) => switch (widget.alarm.repeat) {
-    OnceRepeat() => HintText(context.l10n.ringsOnce),
+    OnceRepeat() => const SizedBox.shrink(),
     final WeeklyRepeat weekly => WeeklyDays(
       alarm: widget.alarm,
       repeat: weekly,

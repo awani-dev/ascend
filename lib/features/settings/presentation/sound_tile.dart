@@ -26,16 +26,26 @@ class SoundTile extends ConsumerWidget {
       subtitle: Text(soundName(context, custom, soundId)),
       trailing: choiceIcon,
       onTap: () async {
-        final device = ref.read(servicesProvider).device;
-        final picked = await showDialog<String>(
-          context: context,
-          builder: (_) => _SoundDialog(initial: soundId),
-        );
-        await device.stopPreview();
+        final picked = await pickAlarmSound(context, ref, soundId);
         if (picked != null) onChanged(picked);
       },
     );
   }
+}
+
+/// Lets the user listen to the sounds and choose one.
+Future<String?> pickAlarmSound(
+  BuildContext context,
+  WidgetRef ref,
+  String current,
+) async {
+  final device = ref.read(servicesProvider).device;
+  final picked = await showDialog<String>(
+    context: context,
+    builder: (_) => _SoundDialog(initial: current),
+  );
+  await device.stopPreview();
+  return picked;
 }
 
 String soundName(BuildContext context, Map<String, String> custom, String id) =>

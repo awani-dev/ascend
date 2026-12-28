@@ -30,14 +30,13 @@ void main() {
     await tapText('Alarms');
     await tester.tap(find.byType(FloatingActionButton));
     await tester.settle();
-    await tapText('More');
+    await tapText('Repeat');
     await tapText('Yearly');
     // It begins with today, 21 Ramadan.
     await tester.tap(
-      find.descendant(
-        of: find.byType(ListTile),
-        matching: find.text('Ramadan'),
-      ),
+      find
+          .descendant(of: find.byType(ListTile), matching: find.text('Ramadan'))
+          .last,
     );
     await tester.settle();
     await tapText('Muharram');
@@ -48,14 +47,17 @@ void main() {
     await tapText('30');
     expect(find.textContaining('has no such day'), findsOneWidget);
     await tapText('30');
+    await tapText('Done');
     await tapText('Save');
     expect(find.text('Yearly · 9, 10 Muharram'), findsOneWidget);
     final saved = (await a.services.alarms.all()).single.repeat;
     expect((saved as YearlyRepeat).days, {9, 10});
 
     await tapText('Yearly · 9, 10 Muharram');
+    await tapText('Repeat');
     await tapText('Use Hijri months');
     expect(find.text('March'), findsOneWidget);
+    await tapText('Done');
     await tapText('Save');
     expect(find.text('Yearly · Mar 10'), findsOneWidget);
     await tester.leave();

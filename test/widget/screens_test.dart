@@ -6,7 +6,10 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
+import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
+import 'package:ascend/features/alarms/presentation/choice_grid.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
@@ -967,20 +970,39 @@ void main() {
         await tester.settle();
         expect(tester.takeException(), isNull, reason: 'alarm editor');
         // Every kind of time and repeat, then a time for each day.
-        final chips = find.descendant(
-          of: find.byType(BottomSheet),
-          matching: find.byType(ChoiceChip),
+        await tapIn(
+          find.descendant(
+            of: find.byType(AlarmTimeEditor),
+            matching: find.byWidgetPredicate((w) => w is SegmentedButton),
+          ),
+          'clock time',
         );
-        for (final index in [0, 3, 9, 11, 12]) {
-          await tapIn(chips.at(index), 'alarm option $index');
+        Finder rows(Type editor) => find.descendant(
+          of: find.byType(editor),
+          matching: find.byIcon(Icons.unfold_more_outlined),
+        );
+        for (final (index, name) in ['name', 'snooze'].indexed) {
+          await tapIn(rows(AlarmDetailsEditor).at(index + 1), name);
+          await tapIn(find.byType(FilledButton).last, 'back from $name');
         }
-        await tapIn(find.byType(ActionChip), 'more days');
+        await tapIn(rows(AlarmRepeatRow), 'repeat');
+        // Every kind of repeat, then a time for each day.
+        final kinds = find.descendant(
+          of: find.byType(AlarmRepeatEditor),
+          matching: find.byWidgetPredicate((w) => w is RadioListTile),
+        );
+        for (final index in [7, 6, 5, 4, 3, 2]) {
+          await tapIn(kinds.at(index), 'repeat $index');
+        }
         final days = find.descendant(
           of: find.byType(AlarmRepeatEditor),
-          matching: find.byType(ChoiceChip),
+          matching: find.byType(ChoiceGrid),
         );
-        for (final index in [4, 5, 6, 7, 3, 1]) {
-          await tapIn(days.at(index), 'days $index');
+        for (final index in [0, 2]) {
+          await tapIn(
+            find.descendant(of: days, matching: find.byType(InkWell)).at(index),
+            'day $index',
+          );
         }
         await tapIn(
           find.descendant(
@@ -1078,7 +1100,7 @@ void main() {
 
     await tapText('Clock time');
     expect(find.text('Wed, Mar 11'), findsOneWidget);
-    expect(find.text('06:00'), findsNWidgets(2));
+    await tapText('Repeat');
     await tapText('Weekly');
     await tester.tap(find.byTooltip('Increase How often'));
     await tester.settle();
@@ -1086,13 +1108,16 @@ void main() {
     // It begins with the day of today. With no day chosen it could never ring,
     // so it cannot be saved.
     await tapText('Tue');
+    await tapText('Done');
     expect(
       tester
           .widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'))
           .onPressed,
       isNull,
     );
+    await tapText('Repeat');
     await tapText('Fri');
+    await tapText('Done');
     await tapText('Save');
     final saved = (await a.services.alarms.all()).single;
     expect(saved.anchor, const ClockAnchor(MinuteOfDay(360)));

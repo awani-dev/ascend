@@ -78,12 +78,12 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
 
     await tester.tapOn(find.byType(FloatingActionButton));
-    await tester.ensureVisible(find.byType(TextField));
+    await tester.tapOn(find.text('Name'));
     await tester.enterText(find.byType(TextField), 'Suhoor');
-    await tester.load();
+    await tester.tapOn(find.text('Done'));
     await tester.binding.handlePopRoute();
     await tester.load();
-    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Suhoor'), findsNothing);
     await tester.tapOn(find.text('Keep editing'));
     expect(find.text('Suhoor'), findsOneWidget);
     await tester.tapOn(find.text('Save'));

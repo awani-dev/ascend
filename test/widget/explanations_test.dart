@@ -174,9 +174,9 @@ void main() {
     await tester.load();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.load();
-    await tester.ensureVisible(find.text('More').last);
+    await tester.ensureVisible(find.text('Snooze').last);
     await tester.load();
-    await tester.tap(find.text('More').last);
+    await tester.tap(find.text('Snooze').last);
     await tester.load();
     expect(find.text('Snooze length'), findsOneWidget);
     expect(find.text('Snoozes allowed'), findsNothing);

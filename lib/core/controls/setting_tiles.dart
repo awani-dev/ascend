@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -266,19 +267,27 @@ class TimeTile extends ConsumerWidget {
         children: [Text(format.minuteOfDay(value)), choiceIcon],
       ),
       onTap: () async {
-        final picked = await showTimePicker(
-          context: context,
-          initialTime: TimeOfDay(hour: value.hour, minute: value.minute),
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(alwaysUse24HourFormat: format.uses24Hours),
-            child: child!,
-          ),
-        );
-        if (picked != null) {
-          onChanged(MinuteOfDay(picked.hour * 60 + picked.minute));
-        }
+        final picked = await pickTime(context, format, value);
+        if (picked != null) onChanged(picked);
       },
     );
   }
+}
+
+/// Opens the time picker of the system, with the clock the user picked.
+Future<MinuteOfDay?> pickTime(
+  BuildContext context,
+  Formatter format,
+  MinuteOfDay current,
+) async {
+  final picked = await showTimePicker(
+    context: context,
+    initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(alwaysUse24HourFormat: format.uses24Hours),
+      child: child!,
+    ),
+  );
+  return picked == null ? null : MinuteOfDay(picked.hour * 60 + picked.minute);
 }
