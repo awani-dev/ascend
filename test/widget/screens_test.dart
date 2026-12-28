@@ -590,6 +590,20 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('Appearance opens with the choice of app icons', (tester) async {
+    final a = app();
+    a.device.iconDelay = const Duration(milliseconds: 100);
+    await tester.open(a, '/settings');
+    await tester.settle();
+    await tester.tap(find.text('Appearance'));
+    // The first frame of the page, before anything could still load.
+    while (find.text('Accent color').evaluate().isEmpty) {
+      await tester.pump(const Duration(milliseconds: 1));
+    }
+    expect(find.text('App icon'), findsOneWidget);
+    await tester.leave();
+  });
+
   testWidgets('the countdown preview shows iftar without a fast today', (
     tester,
   ) async {

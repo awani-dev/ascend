@@ -12,19 +12,10 @@ import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
-import 'package:dynamic_color/dynamic_color.dart';
+import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Whether the phone offers the colours of its wallpaper.
-final _hasWallpaperColorsProvider = FutureProvider<bool>((ref) async {
-  try {
-    return await DynamicColorPlugin.getCorePalette() != null;
-  } on Exception {
-    return false;
-  }
-});
 
 class AppearanceSettingsView extends ConsumerWidget {
   const new({super.key});
@@ -37,7 +28,7 @@ class AppearanceSettingsView extends ConsumerWidget {
     void set(AppearanceSettings value) =>
         ref.change((s) => s.copyWith(appearance: value));
     final hasWallpaperColors =
-        ref.watch(_hasWallpaperColorsProvider).value ?? false;
+        ref.watch(hasWallpaperColorsProvider).value ?? false;
     // Without those colours, the accent shows even while they are on.
     final showsAccent = !(appearance.dynamicColor && hasWallpaperColors);
     return SettingsColumn(

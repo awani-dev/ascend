@@ -254,6 +254,16 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   String _query = '';
 
+  @override
+  void initState() {
+    super.initState();
+    // Appearance needs these at once: a page opens as a still picture, and
+    // what comes later pushes the rest down when it ends.
+    ref
+      ..read(appIconProvider)
+      ..read(hasWallpaperColorsProvider);
+  }
+
   /// What is chosen now on each page, by its path. A page of actions has none.
   Map<String, String> _values(BuildContext context) {
     final l10n = context.l10n;

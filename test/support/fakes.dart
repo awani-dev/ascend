@@ -308,8 +308,15 @@ final class FakeDevice implements DevicePlatform {
   @override
   Future<void> stopPreview() async {}
   AppIcon? icon = AppIcon.values.first;
+
+  /// How long the phone takes to find the icon.
+  Duration iconDelay = Duration.zero;
   @override
-  Future<AppIcon?> appIcon() async => icon;
+  Future<AppIcon?> appIcon() async {
+    if (iconDelay > Duration.zero) await Future<void>.delayed(iconDelay);
+    return icon;
+  }
+
   @override
   Future<void> setAppIcon(AppIcon icon) async => this.icon = icon;
   @override
