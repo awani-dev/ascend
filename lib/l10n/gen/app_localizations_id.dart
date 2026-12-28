@@ -1268,6 +1268,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Ascend bekerja sepenuhnya di ponsel Anda. Ia tidak pernah terhubung ke internet.';
 
   @override
+  String get privacyPolicy => 'Kebijakan privasi';
+
+  @override
+  String get privacyPolicyHint => 'Dalam bahasa Inggris · terbuka di browser';
+
+  @override
   String get welcome => 'Selamat datang di Ascend';
 
   @override

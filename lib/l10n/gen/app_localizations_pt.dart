@@ -1274,6 +1274,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'O Ascend funciona inteiramente no seu celular. Ele nunca se conecta à internet.';
 
   @override
+  String get privacyPolicy => 'Política de privacidade';
+
+  @override
+  String get privacyPolicyHint => 'Em inglês · abre no navegador';
+
+  @override
   String get welcome => 'Boas-vindas ao Ascend';
 
   @override

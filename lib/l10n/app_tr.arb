@@ -371,6 +371,8 @@
   "licenses": "Lisanslar",
   "credits": "Emeği geçenler",
   "offlinePromise": "Ascend tamamen telefonunuzda çalışır. İnternete asla bağlanmaz.",
+  "privacyPolicy": "Gizlilik politikası",
+  "privacyPolicyHint": "İngilizce · tarayıcıda açılır",
   "welcome": "Ascend’e hoş geldiniz",
   "whereAreYou": "Neredesiniz?",
   "locationReason": "Namaz vakitleri konumunuza bağlıdır. Konum bu telefonda kalır.",

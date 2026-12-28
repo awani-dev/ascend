@@ -1269,6 +1269,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ascend tamamen telefonunuzda çalışır. İnternete asla bağlanmaz.';
 
   @override
+  String get privacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get privacyPolicyHint => 'İngilizce · tarayıcıda açılır';
+
+  @override
   String get welcome => 'Ascend’e hoş geldiniz';
 
   @override

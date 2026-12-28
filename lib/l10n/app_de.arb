@@ -371,6 +371,8 @@
   "licenses": "Lizenzen",
   "credits": "Mitwirkende",
   "offlinePromise": "Ascend arbeitet vollständig auf deinem Handy. Es verbindet sich nie mit dem Internet.",
+  "privacyPolicy": "Datenschutz",
+  "privacyPolicyHint": "Auf Englisch · öffnet im Browser",
   "welcome": "Willkommen bei Ascend",
   "whereAreYou": "Wo bist du?",
   "locationReason": "Gebetszeiten hängen von deinem Standort ab. Er bleibt auf diesem Handy.",

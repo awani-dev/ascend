@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +22,16 @@ class AboutSettingsView extends ConsumerWidget {
           subtitle: Text(version),
         ),
         Text(l10n.offlinePromise),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.privacyPolicy),
+          subtitle: Text(l10n.privacyPolicyHint),
+          trailing: const Icon(Icons.open_in_new_outlined),
+          // Google Play asks for this link. The page is on the branch gh-pages.
+          onTap: () => unawaited(
+            openLink(context, ref, 'awani-dev.github.io/ascend/privacy/'),
+          ),
+        ),
         SettingsHeading(l10n.credits),
         // Proper names and license titles, the same in every language.
         for (final (name, detail) in const [

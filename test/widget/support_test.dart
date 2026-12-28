@@ -99,6 +99,19 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('the privacy policy is found by search and opens', (
+    tester,
+  ) async {
+    final a = app(const SupportAsk());
+    await tester.open(a, '/settings');
+    await tester.enterText(find.byType(TextField), 'privacy');
+    await tester.load();
+    await tester.tapOn(find.text('About'));
+    await tester.tapOn(find.text('Privacy policy'));
+    expect(a.device.links, ['awani-dev.github.io/ascend/privacy/']);
+    await tester.leave();
+  });
+
   testWidgets('the settings always lead there', (tester) async {
     final a = app(const SupportAsk(isAnswered: true));
     await tester.open(a, '/settings', size: const Size(412, 2400));

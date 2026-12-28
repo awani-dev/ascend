@@ -1266,6 +1266,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'Ascend पूरी तरह आपके फ़ोन पर चलता है। यह कभी इंटरनेट से नहीं जुड़ता।';
 
   @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get privacyPolicyHint => 'अंग्रेज़ी में · ब्राउज़र में खुलती है';
+
+  @override
   String get welcome => 'Ascend में आपका स्वागत है';
 
   @override

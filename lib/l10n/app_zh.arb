@@ -371,6 +371,8 @@
   "licenses": "许可",
   "credits": "致谢",
   "offlinePromise": "Ascend 完全在您的手机上运行，从不连接互联网。",
+  "privacyPolicy": "隐私政策",
+  "privacyPolicyHint": "英文 · 在浏览器中打开",
   "welcome": "欢迎使用 Ascend",
   "whereAreYou": "您在哪里？",
   "locationReason": "礼拜时间取决于您的位置。位置信息只保留在这部手机上。",

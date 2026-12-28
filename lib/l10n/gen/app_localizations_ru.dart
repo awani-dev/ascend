@@ -1283,6 +1283,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ascend работает только на вашем телефоне и никогда не подключается к интернету.';
 
   @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get privacyPolicyHint => 'На английском · откроется в браузере';
+
+  @override
   String get welcome => 'Добро пожаловать в Ascend';
 
   @override

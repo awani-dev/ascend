@@ -1268,6 +1268,12 @@ class AppLocalizationsUr extends AppLocalizations {
       'Ascend مکمل طور پر آپ کے فون پر چلتا ہے۔ یہ کبھی انٹرنیٹ سے نہیں جڑتا۔';
 
   @override
+  String get privacyPolicy => 'رازداری کی پالیسی';
+
+  @override
+  String get privacyPolicyHint => 'انگریزی میں · براؤزر میں کھلتی ہے';
+
+  @override
   String get welcome => 'Ascend میں خوش آمدید';
 
   @override

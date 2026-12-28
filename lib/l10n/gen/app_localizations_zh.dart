@@ -1213,6 +1213,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get offlinePromise => 'Ascend 完全在您的手机上运行，从不连接互联网。';
 
   @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get privacyPolicyHint => '英文 · 在浏览器中打开';
+
+  @override
   String get welcome => '欢迎使用 Ascend';
 
   @override

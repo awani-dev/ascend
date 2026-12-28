@@ -371,6 +371,8 @@
   "licenses": "Lisensi",
   "credits": "Kredit",
   "offlinePromise": "Ascend bekerja sepenuhnya di ponsel Anda. Ia tidak pernah terhubung ke internet.",
+  "privacyPolicy": "Kebijakan privasi",
+  "privacyPolicyHint": "Dalam bahasa Inggris · terbuka di browser",
   "welcome": "Selamat datang di Ascend",
   "whereAreYou": "Di mana Anda?",
   "locationReason": "Waktu salat bergantung pada posisi Anda. Posisi itu tetap di ponsel ini.",

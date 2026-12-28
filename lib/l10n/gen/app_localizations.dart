@@ -2343,6 +2343,18 @@ abstract class AppLocalizations {
   /// **'Ascend works entirely on your phone. It never connects to the internet.'**
   String get offlinePromise;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In English · opens in the browser'**
+  String get privacyPolicyHint;
+
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:

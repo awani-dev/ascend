@@ -125,6 +125,7 @@ Each of these needs a declaration in Play Console, and Google decides on it:
 - **Full-screen intent.** Granted automatically only to alarm and calling apps. Otherwise users allow it in system settings, and the Reliability screen links there. Without it, an alarm still rings, with a normal notification.
 - **`specialUse` foreground service.** The reason is written in the plugin manifest. Play asks for the same explanation and a short video.
 - **Location.** Describe it as foreground use, processed on the device.
+- **Privacy policy.** It is at https://awani-dev.github.io/ascend/privacy/, published from the branch `gh-pages`, and About links to it. Change it, and the Data safety form, whenever the app handles data differently.
 - **The link to Patreon.** Google's [payments policy](https://support.google.com/googleplay/android-developer/answer/10281818) allows tips outside its own billing only if all of the money goes to the creator and gives no digital content or services. So the tiers on Patreon must offer no perks. If Google refuses the link all the same, remove `SupportCard` and the entry in the settings.
 
 ### Release signing

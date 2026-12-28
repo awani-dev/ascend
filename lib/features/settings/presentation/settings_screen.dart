@@ -239,7 +239,7 @@ List<_Entry> _entries(
     group: 4,
     icon: const Icon(Icons.info_outlined),
     title: l.about,
-    contents: [l.version, l.licenses, l.credits],
+    contents: [l.version, l.privacyPolicy, l.licenses, l.credits],
     path: SettingsSection.about.path,
   ),
 ];

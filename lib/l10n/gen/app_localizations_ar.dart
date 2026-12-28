@@ -1281,6 +1281,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'يعمل Ascend بالكامل على هاتفك، ولا يتصل بالإنترنت أبدًا.';
 
   @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyPolicyHint => 'بالإنجليزية · تُفتح في المتصفح';
+
+  @override
   String get welcome => 'مرحبًا بك في Ascend';
 
   @override
