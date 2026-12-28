@@ -95,7 +95,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Shows the user-enabled ongoing countdown to the next prayer time." />
+                android:value="Shows an ongoing countdown to the next prayer time. The user can turn it off in the settings of the app." />
         </service>
 
         <service

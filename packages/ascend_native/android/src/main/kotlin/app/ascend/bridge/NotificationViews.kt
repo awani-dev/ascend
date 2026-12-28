@@ -128,8 +128,10 @@ class NotificationViews(private val context: Context, private val plan: NativePl
             cell.setTextViewText(R.id.ascend_cell_name, entry.name)
             cell.setTextViewText(
                 R.id.ascend_cell_time,
-                if (sideBySide) withSmallMarker(entry.timeText) else entry.timeText,
+                // Six times with AM or PM do not fit. The name tells which.
+                if (sideBySide) clockOf(entry.timeText) else entry.timeText,
             )
+            cell.setContentDescription(R.id.ascend_cell, "${entry.name} ${entry.timeText}")
             if (entry === next) {
                 cell.setInt(
                     R.id.ascend_cell,

@@ -107,11 +107,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
                     child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: Text(
-                        context.l10n.locationNeeded,
-                        textAlign: TextAlign.end,
-                      ),
+                      alignment: AlignmentDirectional.centerStart,
+                      child: HintText(context.l10n.locationNeeded),
                     ),
                   ),
                 _Buttons(
@@ -285,10 +282,14 @@ class _LocationStep extends ConsumerWidget {
               subtitle: Text(zoneLabel(context.l10n, place.zoneId)),
             ),
           ),
-        LocationPicker(
-          onPicked: (place) => ref
-              .read(settingsProvider.notifier)
-              .setPlace(place, suggestMethod: true),
+        SettingsColumn(
+          children: [
+            LocationPicker(
+              onPicked: (place) => ref
+                  .read(settingsProvider.notifier)
+                  .setPlace(place, suggestMethod: true),
+            ),
+          ],
         ),
       ],
     );

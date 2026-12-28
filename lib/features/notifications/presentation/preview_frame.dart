@@ -18,10 +18,17 @@ import 'package:material_ui/material_ui.dart';
   );
 }
 
-/// [time] with AM or PM in small letters, as the widgets and notifications
-/// write the times of a day side by side.
+/// The hours and minutes in any digits, without AM or PM.
+final _clock = RegExp(r'\p{Nd}+\P{Nd}\p{Nd}+', unicode: true);
+
+/// [time] without AM or PM, as the notification writes the times of a day side
+/// by side.
+String clockOf(String time) => _clock.stringMatch(time) ?? time;
+
+/// [time] with AM or PM in small letters, as the widgets write the times of a
+/// day side by side.
 TextSpan timeBesideOthers(String time, TextStyle style) {
-  final clock = RegExp(r'\p{Nd}+\P{Nd}\p{Nd}+', unicode: true).firstMatch(time);
+  final clock = _clock.firstMatch(time);
   if (clock == null) return TextSpan(text: time, style: style);
   final marker = TextStyle(fontSize: style.fontSize! * 0.7);
   return TextSpan(

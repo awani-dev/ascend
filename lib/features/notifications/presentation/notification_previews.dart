@@ -336,10 +336,19 @@ class _DayTimes extends ConsumerWidget {
         ),
     ];
     return sideBySide
-        // Longer names get wider columns.
-        ? Table(
-            defaultColumnWidth: const IntrinsicColumnWidth(flex: 1),
-            children: [TableRow(children: items)],
+        // The app's letters can be wider than those of the notification.
+        ? LayoutBuilder(
+            builder: (context, constraints) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                // Longer names get wider columns.
+                child: Table(
+                  defaultColumnWidth: const IntrinsicColumnWidth(flex: 1),
+                  children: [TableRow(children: items)],
+                ),
+              ),
+            ),
           )
         : Column(children: items);
   }
@@ -377,9 +386,11 @@ class _DayItem extends StatelessWidget {
       child: DayMoment.ofPrayer(prayer).icon,
     );
     final nameText = Text(name, maxLines: 1, style: style);
-    final timeText = sideBySide
-        ? Text.rich(timeBesideOthers(time, style), maxLines: 1)
-        : Text(time, maxLines: 1, style: style);
+    final timeText = Text(
+      sideBySide ? clockOf(time) : time,
+      maxLines: 1,
+      style: style,
+    );
     return Container(
       padding: sideBySide
           ? const EdgeInsets.symmetric(vertical: 8, horizontal: 2)

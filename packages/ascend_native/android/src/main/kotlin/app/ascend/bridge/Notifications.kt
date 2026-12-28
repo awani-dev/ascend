@@ -222,7 +222,9 @@ class Notifications(private val context: Context) {
         val channel = channel(
             PERSISTENT_CHANNEL,
             plan.strings.channelPersistent,
-            NotificationManager.IMPORTANCE_LOW,
+            // Android keeps anything lower off the lock screen. Without a sound
+            // or a vibration it is just as quiet.
+            NotificationManager.IMPORTANCE_DEFAULT,
         )
         val repost = PendingIntent.getBroadcast(
             context,
@@ -235,10 +237,8 @@ class Notifications(private val context: Context) {
             .setCard(views.next(plan, now, next))
             .setCustomBigContentView(views.day(plan, now, next))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setSilent(true)
             .setShowWhen(false)
             .setContentIntent(TriggerScheduler.openAppIntent(context))
             // Android 14+ lets people swipe this away; put it back while on.
@@ -309,8 +309,8 @@ class Notifications(private val context: Context) {
     )
 
     /**
-     * Removes the channels of reminders that no reminder of [plan] uses. They
-     * all have the same name in the phone's settings. Android remembers what
+     * Removes the channels of reminders that no reminder of [plan] uses, and
+     * the one the countdown had before. Those of reminders all have the same name in the phone's settings. Android remembers what
      * the user changed about one, should it be needed again.
      */
     fun removeUnusedChannels(plan: NativePlan) {
@@ -320,7 +320,7 @@ class Notifications(private val context: Context) {
         val shown = system.activeNotifications.map { it.notification.channelId }
         val used = plan.reminders.map { Signal(it, plan.style).channelId } + shown
         system.notificationChannels.map { it.id }
-            .filter { it.startsWith(REMINDER_CHANNEL) && it !in used }
+            .filter { (it.startsWith(REMINDER_CHANNEL) || it == OLD_PERSISTENT_CHANNEL) && it !in used }
             .forEach(system::deleteNotificationChannel)
     }
 
@@ -351,7 +351,8 @@ class Notifications(private val context: Context) {
         private const val REMINDER_VERSION = 2
         private const val REMINDER_CHANNEL = "reminder_"
         const val ALARM_CHANNEL = "alarms_v$VERSION"
-        const val PERSISTENT_CHANNEL = "persistent_v$VERSION"
+        const val PERSISTENT_CHANNEL = "persistent_v2"
+        private const val OLD_PERSISTENT_CHANNEL = "persistent_v1"
         const val PERSISTENT_ID = 1001
         const val RING_ID = 1002
         private const val REMINDER_ID = 1003
