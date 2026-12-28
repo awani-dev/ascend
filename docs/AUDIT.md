@@ -1,7 +1,7 @@
 # Ascend: production audit
 
 Phase 0 of the production-quality work. **No app code was changed.** Audited at
-commit `4caff13` on branch `production-quality`, 24 December 2026.
+commit `5b561df` on branch `production-quality`, 24 December 2026.
 
 How each finding was checked:
 

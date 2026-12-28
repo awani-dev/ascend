@@ -1,6 +1,6 @@
 # Translations to review
 
-Every text that is new or changed since version `4caff13`,
+Every text that is new or changed since version `5b561df`,
 beside its English original. They were written without a native speaker, so each
 list **needs a check by someone who grew up with the language**.
 

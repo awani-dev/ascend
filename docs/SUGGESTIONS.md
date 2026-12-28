@@ -96,7 +96,7 @@ is in the app already.
 ## 4. Translations read by native speakers
 
 - **Problem:** the ten languages added last were never reviewed, and about 150
-  texts in each of the 12 translations are new since version `4caff13`.
+  texts in each of the 12 translations are new since version `5b561df`.
 - **Value:** high for everyone who does not use English. A wrong word in a
   prayer app costs trust.
 - **Effort:** S for the app, since `TRANSLATIONS.md` is ready to hand out. The
