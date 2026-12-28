@@ -221,7 +221,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'الضحى ومنتصف الليل والثلث الأخير من الليل، في صفحة اليوم الكامل.';
+      'الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، في صفحة اليوم الكامل.';
 
   @override
   String get remindersStay => 'تذكيراتها ما زالت تصل';

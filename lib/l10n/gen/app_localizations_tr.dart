@@ -206,7 +206,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Bütün günün sayfasında kuşluk, gece yarısı ve gecenin son üçte biri.';
+      'Bütün günün sayfasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
 
   @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';

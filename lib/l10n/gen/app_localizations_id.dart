@@ -206,7 +206,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
+      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
 
   @override
   String get remindersStay => 'Pengingatnya tetap datang';

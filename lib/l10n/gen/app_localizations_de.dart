@@ -209,7 +209,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Duha, Mitternacht und das letzte Drittel der Nacht, auf der Seite des ganzen Tages.';
+      'Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, auf der Seite des ganzen Tages.';
 
   @override
   String get remindersStay => 'Ihre Erinnerungen kommen weiterhin';

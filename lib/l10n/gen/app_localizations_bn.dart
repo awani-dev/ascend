@@ -206,7 +206,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
+      'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
 
   @override
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';

@@ -209,7 +209,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
+      'Nascer do sol, Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
 
   @override
   String get remindersStay => 'Os lembretes deles continuam a chegar';

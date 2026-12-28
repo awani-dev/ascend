@@ -1042,6 +1042,7 @@ void main() {
 
     // Out of sight, the other times keep their reminders.
     await tester.tapOn(find.text('Only the prayers'));
+    expect(find.byTooltip('Sunrise · Sound · Every day'), findsNothing);
     expect(find.text('Duha'), findsNothing);
     expect(find.text('Midnight'), findsNothing);
     expect(find.text('Their reminders still arrive'), findsOne);
@@ -1055,6 +1056,7 @@ void main() {
     await tester.tapOn(find.widgetWithText(SwitchListTile, 'Other times'));
     await tester.go('/day');
     expect(find.text('Midnight'), findsOne);
+    expect(find.byTooltip('Sunrise · Sound · Every day'), findsOne);
     await tester.leave(6);
   });
 

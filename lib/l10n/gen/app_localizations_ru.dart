@@ -215,7 +215,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Духа, полночь и последняя треть ночи на странице всего дня.';
+      'Восход, Духа, полночь и последняя треть ночи на странице всего дня.';
 
   @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';

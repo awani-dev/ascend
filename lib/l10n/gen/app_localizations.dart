@@ -444,7 +444,7 @@ abstract class AppLocalizations {
   /// No description provided for @otherTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'Duha, midnight and the last third of the night, on the page of the whole day.'**
+  /// **'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.'**
   String get otherTimesHint;
 
   /// No description provided for @remindersStay.

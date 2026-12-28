@@ -205,7 +205,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onlyPrayers => '仅显示礼拜';
 
   @override
-  String get otherTimesHint => '全天页面上的上午拜、午夜和夜晚最后三分之一。';
+  String get otherTimesHint => '全天页面上的日出、上午拜、午夜和夜晚最后三分之一。';
 
   @override
   String get remindersStay => '其提醒仍会照常发送';

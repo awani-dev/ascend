@@ -220,11 +220,7 @@ class _Times extends ConsumerWidget {
     final notifications = ref.read(settingsProvider).notifications;
     if (!others &&
         notifications.enabled &&
-        const [
-          ExtraTime.duha,
-          ExtraTime.midnight,
-          ExtraTime.lastThird,
-        ].any(notifications.hasReminder)) {
+        ExtraTime.values.any(notifications.hasReminder)) {
       ScaffoldMessenger.of(context).say(context.l10n.remindersStay);
     }
   }
@@ -240,11 +236,12 @@ class _Times extends ConsumerWidget {
       child: Column(
         children: [
           for (final prayer in Prayer.values) ...[
-            PrayerRow(
-              day: day,
-              prayer: prayer,
-              isLast: !hasOthers && prayer == Prayer.isha,
-            ),
+            if (hasOthers || prayer.isObligatory)
+              PrayerRow(
+                day: day,
+                prayer: prayer,
+                isLast: !hasOthers && prayer == Prayer.isha,
+              ),
             if (hasOthers && prayer == Prayer.sunrise)
               if (day.duha case (:final start, :final end))
                 ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
@@ -262,11 +259,7 @@ class _Times extends ConsumerWidget {
                     ? Icons.expand_less_outlined
                     : Icons.expand_more_outlined,
               ),
-              label: Text(
-                hasOthers
-                    ? l10n.onlyPrayers
-                    : [l10n.duha, l10n.midnight, l10n.lastThird].join(' · '),
-              ),
+              label: Text(hasOthers ? l10n.onlyPrayers : l10n.otherTimes),
             ),
           ),
         ],

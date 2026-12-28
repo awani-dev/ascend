@@ -207,7 +207,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'چاشت، آدھی رات اور رات کا آخری تہائی حصہ، پورے دن کے صفحے پر۔';
+      'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، پورے دن کے صفحے پر۔';
 
   @override
   String get remindersStay => 'ان کی یاد دہانیاں آتی رہیں گی';

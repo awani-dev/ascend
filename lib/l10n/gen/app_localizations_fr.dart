@@ -212,7 +212,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get otherTimesHint =>
-      'Duha, milieu de la nuit et dernier tiers de la nuit, sur la page de la journée entière.';
+      'Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, sur la page de la journée entière.';
 
   @override
   String get remindersStay => 'Leurs rappels arrivent toujours';
