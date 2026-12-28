@@ -1,7 +1,7 @@
 name: ascend
 description: Offline prayer times, Quran, athkar and prayer-relative alarms.
 publish_to: none
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.14.0

@@ -590,6 +590,20 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('the countdown preview shows iftar without a fast today', (
+    tester,
+  ) async {
+    // Before Maghrib, and after it, when the next one is tomorrow's.
+    for (final hour in [9, 19]) {
+      final a = app(hour: hour);
+      await tester.open(a, '/section/countdown');
+      expect(a.scheduler.plans.last.fasts, isEmpty);
+      expect(find.textContaining('Iftar · '), findsOneWidget);
+      expect(find.textContaining('-'), findsNothing);
+      await tester.leave();
+    }
+  });
+
   testWidgets('widget and notification previews follow their options', (
     tester,
   ) async {

@@ -1,8 +1,6 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
@@ -30,13 +28,15 @@ class CountdownPreview extends ConsumerWidget {
       settingsProvider.select((s) => s.notifications.persistent),
     );
     final schedule = ref.watch(prayerScheduleProvider);
-    final day = schedule?.day(position.next.day).valueOrNull;
-    final prayer = position.next.prayer;
-    final isFasting =
-        shown.showFasting &&
-        ref.watch(fastingStatusProvider) == FastingStatus.fasting;
-    final endsFast = isFasting && prayer == Prayer.maghrib;
-    final maghrib = !isFasting || endsFast ? null : day?[Prayer.maghrib];
+    final (:day, :prayer, at: _) = position.next;
+    // As on a day of fasting, whatever today is, so that the switch shows what
+    // it does.
+    final endsFast = shown.showFasting && prayer == Prayer.maghrib;
+    final maghrib = !shown.showFasting || endsFast
+        ? null
+        : schedule
+              ?.day(prayer == Prayer.isha ? day.addDays(1) : day)
+              .valueOrNull?[Prayer.maghrib];
     final separator = endsFast ? ' ' : ' · ';
     final name = '${next.name}$separator${next.time}';
     return _Notification(
