@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
@@ -87,6 +88,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
               appBar: AppBar(),
               body: Unread(
                 hasFailed: hasFailed,
+                skeleton: const Skeleton.text(),
                 onRetry: () => ref
                   ..invalidate(segmentsProvider)
                   ..invalidate(surahsProvider)

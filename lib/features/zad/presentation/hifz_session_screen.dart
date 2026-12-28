@@ -6,6 +6,7 @@ import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
@@ -207,6 +208,7 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
             child: _verses == null
                 ? Unread(
                     hasFailed: loaded.hasError || surahs.hasError,
+                    skeleton: const Skeleton.text(),
                     onRetry: () => ref
                       ..invalidate(surahsProvider)
                       ..invalidate(letterCountsProvider)
@@ -279,6 +281,7 @@ class _HifzSessionScreenState extends ConsumerState<HifzSessionScreen> {
           child: ayah == null
               ? Unread(
                   hasFailed: loaded.hasError,
+                  skeleton: const Skeleton.text(),
                   onRetry: () => ref.invalidate(ayahProvider(at)),
                 )
               : _VerseText(

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -8,6 +10,7 @@ import 'package:ascend/features/quran/presentation/quran_lists.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:skeletonizer/skeletonizer.dart' show Skeletonizer;
 
 import '../support/fakes.dart';
 import '../support/tester.dart';
@@ -45,6 +48,12 @@ final class _FailingQuran extends EmptyQuran {
         footnotes: '',
       ),
   ]);
+}
+
+/// Never answers.
+final class _WaitingQuran extends EmptyQuran {
+  @override
+  Future<List<Surah>> surahs() => Completer<List<Surah>>().future;
 }
 
 final class _FailingAthkar extends EmptyAthkar {
@@ -104,6 +113,27 @@ void main() {
     }
     expect(find.textContaining('first 100 verses'), findsOneWidget);
     await tester.leave(30);
+  });
+
+  testWidgets('a page that waits shows its outline, but not at once', (
+    tester,
+  ) async {
+    for (final path in ['/quran', '/read']) {
+      await tester.open(TestApp(now: now, quran: _WaitingQuran()), path);
+      expect(find.bySubtype<Skeletonizer>(), findsWidgets, reason: path);
+      expect(find.text(_failed), findsNothing);
+      await tester.leave(30);
+    }
+
+    await tester.pumpWidget(
+      const MaterialApp(home: Material(child: Skeleton())),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.bySubtype<Skeletonizer>(), findsNothing);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.bySubtype<Skeletonizer>(), findsOneWidget);
+    // It has nothing to tell a screen reader.
+    expect(find.semantics.byLabel(RegExp('.')), findsNothing);
   });
 
   testWidgets('athkar that cannot be read say so', (tester) async {

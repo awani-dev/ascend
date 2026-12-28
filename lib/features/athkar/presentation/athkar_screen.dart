@@ -314,12 +314,10 @@ class _Results extends ConsumerWidget {
     final hits = results.value;
     if (hits == null) {
       return SliverToBoxAdapter(
-        child: !results.hasError
-            ? null
-            : Unread(
-                hasFailed: true,
-                onRetry: () => ref.invalidate(athkarSearchProvider(query)),
-              ),
+        child: Unread(
+          hasFailed: results.hasError,
+          onRetry: () => ref.invalidate(athkarSearchProvider(query)),
+        ),
       );
     }
     if (hits.isEmpty) {

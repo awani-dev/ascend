@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -61,7 +62,7 @@ class AlarmsScreen extends ConsumerWidget {
             ),
           )
         else if (!saved.hasValue)
-          const SliverToBoxAdapter()
+          const SliverToBoxAdapter(child: Skeleton())
         else if (alarms.isEmpty)
           pageList(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 128),

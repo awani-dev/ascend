@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -115,6 +116,7 @@ class _AyahPageState extends ConsumerState<AyahPage> {
     if (ayah == null) {
       return Unread(
         hasFailed: loaded.hasError,
+        skeleton: const Skeleton.text(),
         onRetry: () => ref.invalidate(segmentAyahsProvider(widget.segment)),
       );
     }

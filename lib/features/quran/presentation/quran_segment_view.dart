@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
@@ -116,9 +117,9 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
         children: [
           if (widget.startsPage) _PageBreak(page: widget.segment.page),
           if (opening) _SurahHeading(surah: widget.surah),
-          if (!loaded.hasValue)
+          if (loaded.hasError && !loaded.hasValue)
             Unread.row(
-              hasFailed: loaded.hasError,
+              hasFailed: true,
               onRetry: () =>
                   ref.invalidate(segmentAyahsProvider(widget.segment)),
             ),
@@ -131,7 +132,10 @@ class _QuranSegmentViewState extends ConsumerState<QuranSegmentView> {
             ),
           if (ayahs.isEmpty)
             // Holds roughly the right space until the verses arrive.
-            SizedBox(height: quran.fontSize * 20)
+            SizedBox(
+              height: quran.fontSize * 20,
+              child: loaded.isLoading ? const Skeleton.text() : null,
+            )
           else if (quran.layout == QuranLayout.flowing)
             Text.rich(
               TextSpan(

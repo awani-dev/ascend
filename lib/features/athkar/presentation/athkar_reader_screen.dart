@@ -7,6 +7,7 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
+import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
@@ -137,6 +138,7 @@ class _AthkarReaderScreenState extends ConsumerState<AthkarReaderScreen> {
         child: pages == null
             ? Unread(
                 hasFailed: loaded.hasError,
+                skeleton: const Skeleton.text(),
                 onRetry: () => ref
                   ..invalidate(athkarItemsProvider(widget.categoryId))
                   ..invalidate(athkarCategoriesProvider),
