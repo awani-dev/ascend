@@ -1164,6 +1164,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fastCompleted => 'रोज़ा पूरा हुआ';
 
   @override
+  String get notFasting => 'रोज़ा नहीं';
+
+  @override
   String get nextHolidays => 'अगले इस्लामी दिन';
 
   @override

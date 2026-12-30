@@ -2169,6 +2169,12 @@ abstract class AppLocalizations {
   /// **'Fast completed'**
   String get fastCompleted;
 
+  /// No description provided for @notFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fasting'**
+  String get notFasting;
+
   /// No description provided for @nextHolidays.
   ///
   /// In en, this message translates to:

@@ -153,7 +153,7 @@ class SkyPath {
     double width,
   ) {
     if (width < 600 && !isLowWindow(context)) {
-      return (figure: 88 + _extraHeight(context), way: width * 0.265);
+      return (figure: 88 + _extraHeight(context), way: width * 0.22);
     }
     final all =
         [

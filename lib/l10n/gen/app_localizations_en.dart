@@ -1169,6 +1169,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fastCompleted => 'Fast completed';
 
   @override
+  String get notFasting => 'Not fasting';
+
+  @override
   String get nextHolidays => 'Next holidays';
 
   @override

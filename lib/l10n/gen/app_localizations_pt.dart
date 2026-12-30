@@ -1172,6 +1172,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fastCompleted => 'Jejum concluído';
 
   @override
+  String get notFasting => 'Sem jejum';
+
+  @override
   String get nextHolidays => 'Próximas datas';
 
   @override

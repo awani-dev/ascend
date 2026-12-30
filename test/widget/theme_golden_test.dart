@@ -110,7 +110,7 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('fasting pill and calendar', (tester) async {
+  testWidgets('fasting card and calendar', (tester) async {
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: AppSettings(

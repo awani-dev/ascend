@@ -342,6 +342,7 @@
   "breakFast": "Waktunya berbuka puasa",
   "remindersOff": "Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang.",
   "fastCompleted": "Puasa selesai",
+  "notFasting": "Tidak berpuasa",
   "nextHolidays": "Hari besar berikutnya",
   "holidaysHint": "Tanggal hasil perhitungan. Rukyat setempat dapat menggesernya satu atau dua hari.",
   "inDays": "{days, plural, =0{Hari ini} =1{Besok} other{{days} hari lagi}}",

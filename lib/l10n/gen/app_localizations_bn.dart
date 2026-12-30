@@ -1161,6 +1161,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fastCompleted => 'রোজা সম্পূর্ণ';
 
   @override
+  String get notFasting => 'রোজা নেই';
+
+  @override
   String get nextHolidays => 'পরবর্তী বিশেষ দিন';
 
   @override

@@ -372,6 +372,7 @@
   "breakFast": "Time to break your fast",
   "remindersOff": "Reminders are off in the notification settings, so these will not arrive.",
   "fastCompleted": "Fast completed",
+  "notFasting": "Not fasting",
   "nextHolidays": "Next holidays",
   "holidaysHint": "Dates are calculated. Local moon sighting may move them by a day or two.",
   "inDays": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",

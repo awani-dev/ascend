@@ -1166,6 +1166,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get fastCompleted => 'Puasa selesai';
 
   @override
+  String get notFasting => 'Tidak berpuasa';
+
+  @override
   String get nextHolidays => 'Hari besar berikutnya';
 
   @override

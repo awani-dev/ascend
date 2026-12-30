@@ -4,7 +4,6 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
@@ -106,7 +105,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           const DeliveryWarning(),
                           const ForbiddenTimeNotice(),
-                          const FastingPill(),
                           ArrangedCards(hasTimes: hasTimes),
                           if (hasTimes && !isArranging) const SupportCard(),
                         ],

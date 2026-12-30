@@ -1173,6 +1173,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fastCompleted => 'Fasten vollendet';
 
   @override
+  String get notFasting => 'Kein Fasten';
+
+  @override
   String get nextHolidays => 'Nächste Feiertage';
 
   @override

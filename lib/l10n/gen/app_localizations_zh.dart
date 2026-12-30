@@ -1120,6 +1120,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fastCompleted => '斋戒完成';
 
   @override
+  String get notFasting => '未封斋';
+
+  @override
   String get nextHolidays => '接下来的节日';
 
   @override

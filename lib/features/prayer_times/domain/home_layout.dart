@@ -1,5 +1,7 @@
 /// The cards of home that the user can move and hide.
 enum HomeCard {
+  /// The fast of today, while there is something to say about it.
+  fasting,
   date,
   times,
   quran,
@@ -10,7 +12,7 @@ enum HomeCard {
 
   /// Whether its words fit in half of the width.
   bool get canBeNarrow => switch (this) {
-    date || times => false,
+    fasting || date || times => false,
     quran || memorize || dhikr => true,
   };
 }
@@ -32,9 +34,14 @@ final class HomeLayout {
         HomeCard.values.byName(name! as String),
     };
     return HomeLayout(
-      // A card that came with a later version stands at the end.
+      // A card that came with a later version stands at the end. The fast stood
+      // above all of them before.
       order: [
-        ...{...cards('order'), ...HomeCard.values},
+        ...{
+          if (!cards('order').contains(HomeCard.fasting)) HomeCard.fasting,
+          ...cards('order'),
+          ...HomeCard.values,
+        },
       ],
       hidden: cards('hidden'),
       narrow: cards('narrow'),

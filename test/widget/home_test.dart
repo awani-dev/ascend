@@ -6,7 +6,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/location/domain/location.dart';
@@ -265,11 +265,11 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the fasting pill asks, then counts down either way', (
+  testWidgets('the fasting card asks, then counts down either way', (
     tester,
   ) async {
     Finder inPill(Finder what) =>
-        find.descendant(of: find.byType(FastingPill), matching: what);
+        find.descendant(of: find.byType(FastingCard), matching: what);
     for (final (hour, left) in [(13, '5 h 10 min'), (17, '1 h 10 min')]) {
       await start(tester, hour: hour, scale: 0.8);
       expect(
@@ -298,7 +298,7 @@ void main() {
     }
   });
 
-  testWidgets('from Maghrib on the fasting pill counts down to Fajr', (
+  testWidgets('from Maghrib on the fasting card counts down to Fajr', (
     tester,
   ) async {
     await start(tester, hour: 21);
@@ -336,12 +336,20 @@ void main() {
         .position
         .maxScrollExtent;
     double sky() => tester.getSize(find.byType(SkyStage)).height;
+    // With the bars of the phone.
+    tester.view.padding = tester.view.viewPadding = const FakeViewPadding(
+      top: 36,
+      bottom: 20,
+    );
+    addTearDown(tester.view.reset);
     for (final size in const [Size(377, 831), Size(412, 915)]) {
       // With the question, the forbidden time and the athkar all at once.
       await start(
         tester,
         hour: 17,
         size: size,
+        // The letters of the test font are wider than real ones.
+        scale: 0.7,
         calculator: const AdhanDartCalculator(),
       );
       expect(find.text('Yes'), findsOneWidget);
@@ -352,7 +360,7 @@ void main() {
       expect(overflow(), 0, reason: '$size');
       expect(
         tester.getRect(find.byType(DhikrTile)).bottom,
-        lessThanOrEqualTo(size.height - 80),
+        lessThanOrEqualTo(size.height - 100),
         reason: '$size',
       );
       final before = sky();

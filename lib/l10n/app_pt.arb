@@ -342,6 +342,7 @@
   "breakFast": "Hora de quebrar o jejum",
   "remindersOff": "Os lembretes estão desligados nas configurações de notificação, então estes não chegarão.",
   "fastCompleted": "Jejum concluído",
+  "notFasting": "Sem jejum",
   "nextHolidays": "Próximas datas",
   "holidaysHint": "As datas são calculadas. A observação local da lua pode mudá-las em um ou dois dias.",
   "inDays": "{days, plural, =0{Hoje} =1{Amanhã} other{Em {days} dias}}",

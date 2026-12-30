@@ -342,6 +342,7 @@
   "breakFast": "可以开斋了",
   "remindersOff": "通知设置中的提醒已关闭，因此这些提醒不会送达。",
   "fastCompleted": "斋戒完成",
+  "notFasting": "未封斋",
   "nextHolidays": "接下来的节日",
   "holidaysHint": "日期由计算得出。当地见月可能使其相差一两天。",
   "inDays": "{days, plural, =0{今天} =1{明天} other{{days} 天后}}",

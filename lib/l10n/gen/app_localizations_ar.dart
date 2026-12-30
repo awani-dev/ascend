@@ -1177,6 +1177,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fastCompleted => 'اكتمل الصيام';
 
   @override
+  String get notFasting => 'بلا صيام';
+
+  @override
   String get nextHolidays => 'المناسبات القادمة';
 
   @override

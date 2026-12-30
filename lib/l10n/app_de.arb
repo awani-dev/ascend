@@ -342,6 +342,7 @@
   "breakFast": "Zeit zum Fastenbrechen",
   "remindersOff": "Erinnerungen sind in den Einstellungen der Benachrichtigungen aus, daher kommen diese nicht.",
   "fastCompleted": "Fasten vollendet",
+  "notFasting": "Kein Fasten",
   "nextHolidays": "Nächste Feiertage",
   "holidaysHint": "Die Daten sind berechnet. Die örtliche Mondsichtung kann sie um ein bis zwei Tage verschieben.",
   "inDays": "{days, plural, =0{Heute} =1{Morgen} other{In {days} Tagen}}",

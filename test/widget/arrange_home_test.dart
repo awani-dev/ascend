@@ -1,3 +1,5 @@
+import 'package:ascend/features/fasting/domain/fasting.dart';
+import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
@@ -27,6 +29,7 @@ void main() {
     HomeLayout home = const HomeLayout(),
     AppLanguage language = AppLanguage.english,
     double scale = 1,
+    FastingSettings fasting = const FastingSettings(),
   }) async {
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
@@ -34,6 +37,7 @@ void main() {
         onboarded: true,
         place: algiers,
         home: home,
+        fasting: fasting,
         display: DisplaySettings(language: language),
       ),
     );
@@ -60,7 +64,11 @@ void main() {
   ) async {
     final app = await start(tester);
     await drag(tester, times, date);
-    expect(app.store.value.home.order.take(2), [HomeCard.times, HomeCard.date]);
+    expect(app.store.value.home.order.take(3), [
+      HomeCard.fasting,
+      HomeCard.times,
+      HomeCard.date,
+    ]);
     expect(tester.getTopLeft(times).dy, lessThan(tester.getTopLeft(date).dy));
     // While they are arranged, a tap opens nothing.
     await tester.tapAt(tester.getCenter(date));
@@ -78,7 +86,7 @@ void main() {
   testWidgets('a card leaves its row for another one', (tester) async {
     final app = await start(tester);
     await drag(tester, quran, date);
-    expect(app.store.value.home.order.first, HomeCard.quran);
+    expect(app.store.value.home.order[1], HomeCard.quran);
     expect(tester.getTopLeft(quran).dy, lessThan(tester.getTopLeft(date).dy));
     // Alone it fills the row once everything is in its place.
     expect(tester.getSize(quran).width, lessThan(200));
@@ -90,7 +98,10 @@ void main() {
   });
 
   testWidgets('a hidden card can be brought back', (tester) async {
-    final app = await start(tester);
+    final app = await start(
+      tester,
+      fasting: const FastingSettings(plan: FastingPlan(days: {})),
+    );
     await tester.longPress(date);
     await tester.settle();
     for (final name in ['Dhikr counter', 'Memorize']) {
@@ -106,7 +117,37 @@ void main() {
     }
     expect(dhikr, findsOneWidget);
     expect(memorize, findsOneWidget);
+    // The fast has a card of its own once home asks about it.
+    expect(app.store.value.fasting.askOnHome, isFalse);
+    await tester.tapOn(find.widgetWithText(ActionChip, 'Fasting'));
+    expect(app.store.value.fasting.askOnHome, isTrue);
+    expect(find.byType(FastingCard), findsOneWidget);
     expect(find.text('Hidden cards'), findsNothing);
+    await tester.leave();
+  });
+
+  testWidgets('the card of the fast can be moved and hidden', (tester) async {
+    final app = await start(
+      tester,
+      fasting: const FastingSettings(
+        askOnHome: true,
+        plan: FastingPlan(days: {}),
+      ),
+    );
+    final fast = find.byType(FastingCard);
+    expect(tester.getSize(fast), tester.getSize(date));
+    expect(tester.getTopLeft(fast).dy, lessThan(tester.getTopLeft(date).dy));
+    await drag(tester, fast, date);
+    expect(tester.getTopLeft(fast).dy, greaterThan(tester.getTopLeft(date).dy));
+    await tester.tapOn(find.byTooltip('Hide Fasting'));
+    expect(fast, findsNothing);
+    // To be asked again brings it back.
+    await tester.tap(find.text('Done'));
+    await tester.settle();
+    await tester.go('/section/fasting');
+    await tester.tapOn(find.text('Ask if I am fasting'));
+    await tester.tapOn(find.text('Ask if I am fasting'));
+    expect(app.store.value.home.hidden, isEmpty);
     await tester.leave();
   });
 
@@ -162,7 +203,10 @@ void main() {
       node,
       matchesSemantics(
         label: 'Hijri date',
-        customActions: [const CustomSemanticsAction(label: 'Move down')],
+        customActions: const [
+          CustomSemanticsAction(label: 'Move up'),
+          CustomSemanticsAction(label: 'Move down'),
+        ],
       ),
     );
     tester.binding.performSemanticsAction(
@@ -176,7 +220,7 @@ void main() {
       ),
     );
     await tester.settle();
-    expect(app.store.value.home.order.first, HomeCard.times);
+    expect(app.store.value.home.order[1], HomeCard.times);
     semantics.dispose();
     await tester.leave();
   });
@@ -190,16 +234,18 @@ void main() {
         await tester.ensureVisible(date);
         await tester.longPress(date);
         await tester.settle();
-        expect(find.byIcon(Icons.close_outlined), findsNWidgets(5));
+        expect(find.byIcon(Icons.close_outlined), findsNWidgets(6));
         expect(tester.takeException(), isNull, reason: '$language $scale');
         await tester.leave();
       }
     }
   });
 
-  test('a card that is not in saved settings yet comes last', () {
+  test('a card that is not in saved settings yet comes last, but the fast '
+      'first', () {
     final json = const HomeLayout().toJson()..['order'] = ['dhikr', 'date'];
     expect(HomeLayout.fromJson(json).order, [
+      HomeCard.fasting,
       HomeCard.dhikr,
       HomeCard.date,
       HomeCard.times,

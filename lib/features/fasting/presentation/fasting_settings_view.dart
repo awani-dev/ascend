@@ -6,6 +6,7 @@ import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/notifications/presentation/alert_tiles.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/notifications/presentation/timed_reminder_tile.dart';
+import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,7 +27,17 @@ class FastingSettingsView extends ConsumerWidget {
           title: l10n.askOnHome,
           subtitle: l10n.askOnHomeHint,
           value: fasting.askOnHome,
-          onChanged: (v) => set(fasting.copyWith(askOnHome: v)),
+          onChanged: (v) {
+            set(fasting.copyWith(askOnHome: v));
+            // The card may have been hidden on home.
+            if (v) {
+              ref.change(
+                (s) => s.copyWith(
+                  home: s.home.withHidden(HomeCard.fasting, isHidden: false),
+                ),
+              );
+            }
+          },
         ),
         SettingsHeading(l10n.reminders),
         const RemindersOffNotice(),

@@ -14,7 +14,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
+import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -948,7 +948,7 @@ void main() {
         bar.onDestinationSelected!(2);
         await tester.settle();
         Finder answer(int index) => find.descendant(
-          of: find.byType(FastingPill),
+          of: find.byType(FastingCard),
           matching: find.byType(FilledButton).at(index),
         );
         Future<void> tapIn(Finder target, String step) async {
@@ -961,14 +961,14 @@ void main() {
 
         await tapIn(answer(1), 'fasting countdown');
         final card = find.descendant(
-          of: find.byType(FastingPill),
+          of: find.byType(FastingCard),
           matching: find.byType(InkWell),
         );
         await tapIn(card, 'changing the answer');
         await tapIn(answer(0), 'not fasting');
         expect(
           find.descendant(
-            of: find.byType(FastingPill),
+            of: find.byType(FastingCard),
             matching: find.byType(FilledButton),
           ),
           findsNothing,

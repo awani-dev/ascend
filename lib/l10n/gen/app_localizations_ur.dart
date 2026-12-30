@@ -1166,6 +1166,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get fastCompleted => 'روزہ مکمل';
 
   @override
+  String get notFasting => 'روزہ نہیں';
+
+  @override
   String get nextHolidays => 'اگلے اسلامی دن';
 
   @override

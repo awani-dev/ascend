@@ -184,7 +184,7 @@ class HomeRow extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final ink = isNow ? colors.onPrimaryContainer : colors.onSurface;
     Widget button = Semantics(
-      button: true,
+      button: onTap != null,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

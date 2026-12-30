@@ -1167,6 +1167,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fastCompleted => 'Oruç tamamlandı';
 
   @override
+  String get notFasting => 'Oruçlu değil';
+
+  @override
   String get nextHolidays => 'Yaklaşan dinî günler';
 
   @override

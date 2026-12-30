@@ -145,8 +145,7 @@ void main() {
     ]) {
       expect(card(text).height, 56, reason: text);
     }
-    // The time until iftar is a lower pill of its own.
-    expect(card('Iftar in').height, 48);
+    expect(card('Iftar in').height, 56);
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);

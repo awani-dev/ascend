@@ -1173,6 +1173,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fastCompleted => 'Ayuno completado';
 
   @override
+  String get notFasting => 'Sin ayuno';
+
+  @override
   String get nextHolidays => 'Próximas festividades';
 
   @override

@@ -1179,6 +1179,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fastCompleted => 'Пост завершён';
 
   @override
+  String get notFasting => 'Без поста';
+
+  @override
   String get nextHolidays => 'Ближайшие праздники';
 
   @override

@@ -342,6 +342,7 @@
   "breakFast": "Es hora de romper el ayuno",
   "remindersOff": "Los recordatorios están desactivados en los ajustes de notificaciones, así que estos no llegarán.",
   "fastCompleted": "Ayuno completado",
+  "notFasting": "Sin ayuno",
   "nextHolidays": "Próximas festividades",
   "holidaysHint": "Las fechas son calculadas. El avistamiento local de la luna puede moverlas uno o dos días.",
   "inDays": "{days, plural, =0{Hoy} =1{Mañana} other{En {days} días}}",

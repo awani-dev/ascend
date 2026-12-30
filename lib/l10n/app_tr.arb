@@ -342,6 +342,7 @@
   "breakFast": "İftar vakti",
   "remindersOff": "Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez.",
   "fastCompleted": "Oruç tamamlandı",
+  "notFasting": "Oruçlu değil",
   "nextHolidays": "Yaklaşan dinî günler",
   "holidaysHint": "Tarihler hesaplanmıştır. Hilalin görülmesine göre bir iki gün değişebilir.",
   "inDays": "{days, plural, =0{Bugün} =1{Yarın} other{{days} gün sonra}}",
