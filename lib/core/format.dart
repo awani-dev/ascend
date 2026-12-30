@@ -90,12 +90,6 @@ final class Formatter {
     );
   }
 
-  /// `1:23:45`, or `23 min` under an hour, where `23:45` would look like a time
-  /// of day. Started minutes count, so it never says 0 too early.
-  String untilNext(Duration remaining) => remaining.inHours > 0
-      ? countdown(remaining)
-      : shortDuration(remaining.startedMinutes.clamp(0, 60));
-
   /// Spoken form of a countdown, to the minute.
   String spokenDuration(Duration remaining) {
     final minutes = remaining.isNegative ? 0 : remaining.inMinutes;

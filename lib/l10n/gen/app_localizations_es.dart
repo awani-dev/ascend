@@ -215,13 +215,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Amanecer, Duha, medianoche y el último tercio de la noche, en la página del día completo.';
 
   @override
-  String get allTimesInSky => 'Todos los horarios en el cielo';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Amanecer, Duha, medianoche y último tercio en el recorrido del sol, arriba en el inicio.';
-
-  @override
   String get remindersStay => 'Sus recordatorios siguen llegando';
 
   @override
@@ -2065,6 +2058,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'hasta $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'en $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Empieza a las $time';
   }
 
   @override

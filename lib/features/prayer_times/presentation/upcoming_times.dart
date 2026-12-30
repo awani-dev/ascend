@@ -4,14 +4,15 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/time_bells.dart';
 import 'package:ascend/features/prayer_times/presentation/time_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The five prayers, with the next one marked. After Isha they are tomorrow's.
-/// A tap opens the page with the whole day, which has the bells.
+/// The five prayers with their bells, and the next one marked. After Isha they
+/// are tomorrow's. A tap opens the page with the whole day.
 class UpcomingTimes extends ConsumerWidget {
   const new({super.key});
 
@@ -27,6 +28,7 @@ class UpcomingTimes extends ConsumerWidget {
       for (final prayer in Prayer.values)
         if (prayer.isObligatory)
           _Row(
+            day: day,
             prayer: prayer,
             name: format.prayer(prayer, weekday: next.day.weekday),
             time: format.time(day[prayer], schedule.place.zoneId),
@@ -39,9 +41,6 @@ class UpcomingTimes extends ConsumerWidget {
       message: context.l10n.wholeDay,
       child: Semantics(
         button: true,
-        excludeSemantics: true,
-        label: [for (final row in rows) '${row.name}, ${row.time}'].join('\n'),
-        onTap: open,
         child: Card(
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -59,6 +58,7 @@ class UpcomingTimes extends ConsumerWidget {
 
 class _Row extends StatelessWidget {
   const new({
+    required this.day,
     required this.prayer,
     required this.name,
     required this.time,
@@ -66,6 +66,7 @@ class _Row extends StatelessWidget {
     required this.hasPassed,
   });
 
+  final PrayerDay day;
   final Prayer prayer;
   final String name;
   final String time;
@@ -80,32 +81,28 @@ class _Row extends StatelessWidget {
         : hasPassed
         ? colors.onSurfaceVariant
         : colors.onSurface;
-    final style = Theme.of(context).textTheme.titleSmall?.copyWith(
+    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
       color: ink,
       fontWeight: isNext ? FontWeight.w700 : null,
       fontFeatures: tabularFigures,
     );
     return Container(
-      // Low, because all of home has to be in view.
-      constraints: const BoxConstraints(minHeight: 32),
-      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      padding: const EdgeInsetsDirectional.only(start: Space.lg),
       decoration: BoxDecoration(
         color: isNext ? colors.primaryContainer : null,
         borderRadius: Corners.inner,
       ),
       child: Row(
-        spacing: Space.md,
+        spacing: Space.xs,
         children: [
-          IconTheme.merge(
-            data: IconThemeData(size: 20, color: ink),
-            child: DayMoment.ofPrayer(prayer).icon,
-          ),
           Expanded(
             child: NameAndTime(
-              name: Text(name, style: style),
-              time: Text(time, style: style),
+              // One thing to a screen reader.
+              name: Text(name, semanticsLabel: '$name, $time', style: style),
+              time: ExcludeSemantics(child: Text(time, style: style)),
             ),
           ),
+          PrayerBell(prayer: prayer, day: day, color: ink),
         ],
       ),
     );

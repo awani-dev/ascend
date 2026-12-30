@@ -69,7 +69,6 @@ List<_Entry> _entries(
       l.arabicDigits,
       l.firstWeekday,
       l.otherTimes,
-      l.allTimesInSky,
       l.duha,
       l.midnight,
       l.lastThird,

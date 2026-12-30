@@ -1,6 +1,5 @@
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The colours of the sky, from overhead down to the horizon. Every one is
@@ -134,19 +133,6 @@ class Sky {
 
   @override
   int get hashCode => Object.hash(top, middle, horizon);
-}
-
-/// A moment picked by dragging the sun along its path, or null for now.
-final skyPreviewProvider = NotifierProvider.autoDispose<SkyPreview, DateTime?>(
-  SkyPreview.new,
-);
-
-final class SkyPreview extends Notifier<DateTime?> {
-  @override
-  DateTime? build() => null;
-
-  DateTime? get moment => state;
-  set moment(DateTime? at) => state = at;
 }
 
 const sunColor = Color(0xFFFFD27A);

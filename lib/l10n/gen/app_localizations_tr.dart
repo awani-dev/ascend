@@ -212,13 +212,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bütün günün sayfasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
 
   @override
-  String get allTimesInSky => 'Gökyüzünde tüm vakitler';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Ana sayfanın üstünde güneşin yolunda güneş, kuşluk, gece yarısı ve son üçte bir.';
-
-  @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';
 
   @override
@@ -2055,6 +2048,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return '$prayer vaktine kadar';
+  }
+
+  @override
+  String inTime(String time) {
+    return '$time sonra';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Başlangıç: $time';
   }
 
   @override

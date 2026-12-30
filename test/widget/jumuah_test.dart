@@ -31,7 +31,8 @@ void main() {
     expect(find.text('Dhuhr'), findsNothing);
     expect(find.text('Sermon 13:00'), findsOneWidget);
     await tester.go('/');
-    expect(find.text('until Jumu’ah'), findsOneWidget);
+    // The next prayer, and its row in the list.
+    expect(find.text('Jumu’ah'), findsNWidgets(2));
     await tester.leave();
   });
 

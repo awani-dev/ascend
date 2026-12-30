@@ -5,8 +5,8 @@ import 'dart:ui' as ui;
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_span.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The sky an alarm will ring under, behind its words. It has the air, stars

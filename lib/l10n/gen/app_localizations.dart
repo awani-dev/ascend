@@ -453,18 +453,6 @@ abstract class AppLocalizations {
   /// **'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.'**
   String get otherTimesHint;
 
-  /// No description provided for @allTimesInSky.
-  ///
-  /// In en, this message translates to:
-  /// **'All times in the sky'**
-  String get allTimesInSky;
-
-  /// No description provided for @allTimesInSkyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise, Duha, midnight and the last third on the sun’s path at the top of home.'**
-  String get allTimesInSkyHint;
-
   /// No description provided for @remindersStay.
   ///
   /// In en, this message translates to:
@@ -3686,6 +3674,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'until {prayer}'**
   String untilNext(String prayer);
+
+  /// No description provided for @inTime.
+  ///
+  /// In en, this message translates to:
+  /// **'in {time}'**
+  String inTime(String time);
+
+  /// No description provided for @beginsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Begins at {time}'**
+  String beginsAt(String time);
 
   /// No description provided for @widgetNextHint.
   ///

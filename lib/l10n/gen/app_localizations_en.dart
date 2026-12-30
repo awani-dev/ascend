@@ -215,13 +215,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.';
 
   @override
-  String get allTimesInSky => 'All times in the sky';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Sunrise, Duha, midnight and the last third on the sun’s path at the top of home.';
-
-  @override
   String get remindersStay => 'Their reminders still arrive';
 
   @override
@@ -2056,6 +2049,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'until $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'in $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Begins at $time';
   }
 
   @override

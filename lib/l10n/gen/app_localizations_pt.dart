@@ -215,13 +215,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nascer do sol, Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
 
   @override
-  String get allTimesInSky => 'Todos os horários no céu';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Nascer do sol, Duha, meia-noite e último terço no percurso do sol, no topo do início.';
-
-  @override
   String get remindersStay => 'Os lembretes deles continuam a chegar';
 
   @override
@@ -2062,6 +2055,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'até $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'em $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Começa às $time';
   }
 
   @override

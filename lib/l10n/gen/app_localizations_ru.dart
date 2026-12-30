@@ -221,13 +221,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Восход, Духа, полночь и последняя треть ночи на странице всего дня.';
 
   @override
-  String get allTimesInSky => 'Все времена на небе';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Восход, Духа, полночь и последняя треть на пути солнца вверху главной страницы.';
-
-  @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';
 
   @override
@@ -2084,6 +2077,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'до: $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'через $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Начало в $time';
   }
 
   @override

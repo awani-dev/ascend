@@ -47,13 +47,11 @@ class FastingCard extends ConsumerWidget {
         icon: const Icon(Icons.nightlight_outlined),
         title: Text(l10n.fasting),
         tooltip: l10n.changeAnswer,
-        isNow: true,
         onTap: change,
       ),
       FastingStatus.completed => HomeRow(
         icon: const Icon(Icons.check_circle_outlined),
         title: Text(l10n.fastCompleted),
-        isNow: true,
         onTap: null,
       ),
       FastingStatus.forbidden => HomeRow(
@@ -150,7 +148,6 @@ class _Iftar extends ConsumerWidget {
       ),
       trailing: Text(format.time(maghrib, zone)),
       tooltip: l10n.changeAnswer,
-      isNow: true,
       onTap: onTap,
     );
   }

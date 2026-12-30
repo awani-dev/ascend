@@ -16,7 +16,6 @@ import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
@@ -74,15 +73,15 @@ void main() {
       final a = app();
       await tester.start(a);
       expect(find.text('Algiers'), findsOneWidget);
-      expect(find.textContaining('2:45:00'), findsOneWidget);
+      expect(find.text('in 2 h 45 min'), findsOneWidget);
       await tester.openWholeDay();
       for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
       await tester.goBack();
-      a.clock.now = a.clock.now.add(const Duration(seconds: 1));
+      a.clock.now = a.clock.now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('2:44:59'), findsOneWidget);
+      expect(find.text('in 2 h 44 min'), findsOneWidget);
       await tester.leave();
     });
 
@@ -947,10 +946,12 @@ void main() {
         }
         bar.onDestinationSelected!(2);
         await tester.settle();
-        Finder answer(int index) => find.descendant(
-          of: find.byType(FastingCard),
-          matching: find.byType(FilledButton).at(index),
-        );
+        Finder answer(int index) => find
+            .descendant(
+              of: find.byType(FastingCard),
+              matching: find.byType(FilledButton),
+            )
+            .at(index);
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
           await tester.settle();
@@ -976,11 +977,11 @@ void main() {
         await tapIn(find.byType(UpcomingTimes), 'day');
         expect(find.byType(DayScreen), findsOneWidget);
         await tester.goBack();
-        final date = find.descendant(
-          of: find.byType(HijriDateCard),
-          matching: find.byIcon(Icons.chevron_right_outlined),
+        // The date stands first on the page.
+        await tapIn(
+          find.byIcon(Icons.chevron_right_outlined).first,
+          'calendar',
         );
-        await tapIn(date, 'calendar');
         expect(find.byType(CalendarScreen), findsOneWidget);
 
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));

@@ -1,7 +1,6 @@
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -141,7 +140,7 @@ void main() {
     const size = Size(376, 830);
     await open(tester, '/', size: size, settings: settings);
     for (final text in [
-      ...['21 Ramadan', 'Quran', 'Memorize', 'After-prayer athkar'],
+      ...['Quran', 'Memorize', 'After-prayer athkar'],
     ]) {
       expect(card(text).height, 56, reason: text);
     }
@@ -153,24 +152,14 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('on its side the sky leaves half the height to the rest', (
+  testWidgets('home fits a phone on its side, also with large text', (
     tester,
   ) async {
-    await open(tester, '/', size: const Size(800, 360));
-    expect(tester.getSize(find.byType(SkyStage)).height, lessThan(180));
-    await tester.leave();
-    // Neither large text nor another moment of the day breaks the line.
-    await open(tester, '/', size: const Size(800, 360), scale: 2);
-    final drag = await tester.startGesture(
-      tester.getCenter(find.byType(SkyStage)) + const Offset(0, 30),
-    );
-    await drag.moveBy(const Offset(60, 0));
-    await drag.moveBy(const Offset(60, 0));
-    await tester.pump();
-    await drag.up();
-    await tester.settle();
-    expect(tester.takeException(), isNull);
-    await tester.leave();
+    for (final scale in [1.0, 2.0]) {
+      await open(tester, '/', size: const Size(800, 360), scale: scale);
+      expect(tester.takeException(), isNull);
+      await tester.leave();
+    }
   });
 
   testWidgets('in a wide window the buttons stay at the content', (

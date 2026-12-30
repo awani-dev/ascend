@@ -211,12 +211,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get otherTimesHint => '全天页面上的日出、上午拜、午夜和夜晚最后三分之一。';
 
   @override
-  String get allTimesInSky => '天空中的所有时间';
-
-  @override
-  String get allTimesInSkyHint => '主页顶部的太阳轨迹上显示日出、上午拜、午夜和最后三分之一。';
-
-  @override
   String get remindersStay => '其提醒仍会照常发送';
 
   @override
@@ -1971,6 +1965,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return '距$prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return '还有$time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return '$time 开始';
   }
 
   @override

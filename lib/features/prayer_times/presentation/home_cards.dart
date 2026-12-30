@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/home_tile.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -13,7 +12,6 @@ import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
-import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,10 +59,9 @@ class DhikrTile extends ConsumerWidget {
   }
 }
 
-/// The sky with a message and one button, where the countdown would be.
-class SkyMessage extends StatelessWidget {
+/// A message with one button, where the next prayer would be.
+class HomeMessage extends StatelessWidget {
   const new({
-    required this.bar,
     required this.icon,
     required this.title,
     required this.button,
@@ -73,8 +70,6 @@ class SkyMessage extends StatelessWidget {
     super.key,
   });
 
-  /// The buttons at the top of the sky.
-  final Widget bar;
   final IconData icon;
   final String title;
   final String? detail;
@@ -84,43 +79,30 @@ class SkyMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(gradient: Sky.night.gradient),
-      child: Column(
-        children: [
-          bar,
-          ReadableWidth(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 32, 24, 40),
-              child: Column(
-                children: [
-                  Icon(icon, size: 56, color: Sky.foreground),
-                  const SizedBox(height: 20),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: titleStyle(text.headlineSmall)
-                        ?.copyWith(color: Sky.foreground),
-                  ),
-                  if (detail != null) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      detail!,
-                      textAlign: TextAlign.center,
-                      style: text.bodyLarge?.copyWith(color: Sky.foreground),
-                    ),
-                  ],
-                  const SizedBox(height: 28),
-                  FilledButton(
-                    style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
-                    onPressed: onPressed,
-                    child: Text(button),
-                  ),
-                ],
-              ),
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Space.xl),
+        child: Column(
+          children: [
+            Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(height: Space.lg),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: titleStyle(text.headlineSmall),
             ),
-          ),
-        ],
+            if (detail != null) ...[
+              const SizedBox(height: Space.md),
+              Text(detail!, textAlign: TextAlign.center, style: text.bodyLarge),
+            ],
+            const SizedBox(height: Space.xl),
+            FilledButton(
+              style: FilledButton.styleFrom(minimumSize: ButtonSize.main),
+              onPressed: onPressed,
+              child: Text(button),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -128,12 +110,10 @@ class SkyMessage extends StatelessWidget {
 
 /// Before there is a city: why it is needed and how to choose it.
 class NoLocationMessage extends StatelessWidget {
-  const new({required this.bar, super.key});
-  final Widget bar;
+  const new({super.key});
 
   @override
-  Widget build(BuildContext context) => SkyMessage(
-    bar: bar,
+  Widget build(BuildContext context) => HomeMessage(
     icon: Icons.add_location_alt_outlined,
     title: context.l10n.locationNeeded,
     detail: context.l10n.locationReason,
@@ -146,8 +126,7 @@ class NoLocationMessage extends StatelessWidget {
 /// is offered only where it could help: the automatic one already finds the
 /// most days.
 class NoTimesMessage extends ConsumerWidget {
-  const new({required this.bar, super.key});
-  final Widget bar;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -158,8 +137,7 @@ class NoTimesMessage extends ConsumerWidget {
       HighLatitudeMode.middleOfNight || HighLatitudeMode.twilightAngle => true,
       HighLatitudeMode.automatic || HighLatitudeMode.seventhOfNight => false,
     };
-    return SkyMessage(
-      bar: bar,
+    return HomeMessage(
       icon: Icons.schedule_outlined,
       title: l10n.timesUnavailable,
       detail: canHelp ? l10n.highLatitudeHint : null,

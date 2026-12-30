@@ -40,7 +40,7 @@ final _custom = AppSettings(
   autoUpdateLocation: true,
   alarmOrder: const AlarmOrder(by: AlarmSort.name, descending: true),
   home: const HomeLayout()
-      .move(HomeCard.dhikr, HomeCard.date)
+      .move(HomeCard.memorize, HomeCard.times)
       .copyWith(hidden: {HomeCard.times}, narrow: {HomeCard.dhikr}),
   calculation: const CalculationSettings(
     method: PrayerMethod.algerian,
@@ -56,7 +56,6 @@ final _custom = AppSettings(
     arabicDigits: true,
     firstWeekday: DateTime.monday,
     showsOtherTimes: false,
-    showsAllTimesInSky: false,
   ),
   appearance: const AppearanceSettings(
     themeMode: AppThemeMode.dark,

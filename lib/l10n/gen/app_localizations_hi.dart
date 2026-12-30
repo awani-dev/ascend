@@ -213,13 +213,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, पूरे दिन के पृष्ठ पर।';
 
   @override
-  String get allTimesInSky => 'आसमान में सभी समय';
-
-  @override
-  String get allTimesInSkyHint =>
-      'होम के ऊपर सूरज के रास्ते पर सूर्योदय, चाश्त, आधी रात और आख़िरी तिहाई।';
-
-  @override
   String get remindersStay => 'इनके रिमाइंडर आते रहेंगे';
 
   @override
@@ -2052,6 +2045,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return '$prayer तक';
+  }
+
+  @override
+  String inTime(String time) {
+    return '$time में';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return '$time बजे शुरू';
   }
 
   @override

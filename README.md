@@ -208,16 +208,16 @@ On both platforms:
 - [ ] Android: turn the alarm volume all the way down, or Do Not Disturb on without alarms. The Alarms settings name it, and the button opens the right page.
 - [ ] Android: hold a widget and choose its settings. The widget page of the app opens on that widget, and a change shows on the home screen.
 - [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
-- [ ] Watch the sky on home at different times of day. The clouds drift smoothly, words stay easy to read, and scrolling does not stutter.
+- [ ] Open home before a prayer, after Asr and at night. The next prayer, the time left and the marked row agree, and everything fits without scrolling on a usual phone.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
-- [ ] Drag the sun along the line, from one night to the next. The sky and time follow, and return on letting go. The page still scrolls from there.
+- [ ] Tap a bell on home. It changes, says so, and does not open the page of the day. A tap beside it does.
 - [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
 - [ ] Scroll down on the Quran and athkar pages and tap the arrow. The page returns to the top. In a surah it returns to the first verse, and "Return" goes back.
 - [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
 - [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
 - [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
-- [ ] Scroll home. The clock and battery stay readable over the sky and over the page, in light and dark.
+- [ ] Scroll home on a small phone or with large text. The clock and battery stay readable, in light and dark.
 - [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
 - [ ] On an athkar page, tap the button for text and turn off the translation. It leaves no gap, TalkBack does not read it, and the Quran still has its own.
 - [ ] Turn off touch vibration in the system settings. Counting still vibrates, unless it is set to follow the phone. In silent mode it never does.
@@ -225,7 +225,7 @@ On both platforms:
 - [ ] Turn on Do Not Disturb during prayer. It goes on and off on time, stays on if you had turned it on yourself, and stays off if you end it early.
 - [ ] Android: set the alarm volume to 40% and let an alarm ring, with and without the volume rise. It is quieter than at 100%, and still audible.
 - [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
-- [ ] Compare the moon page with the sky.
+- [ ] Compare the moon page with the real moon.
 - [ ] Turn slowly on the Qibla page. The ground, the path and the Kaaba follow without trailing or stuttering, and the phone buzzes once when the Kaaba is under the mark. The view is there as the page opens, and the direction and accuracy fade in together.
 - [ ] On the Qibla page, away from metal, turn once around with the phone. The direction agrees with a map or a landmark, and the degrees of accuracy get smaller. Hold a magnet or a speaker close: the direction stays for a while, then the page warns instead of pointing wrong. It recovers soon after the magnet is gone.
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.

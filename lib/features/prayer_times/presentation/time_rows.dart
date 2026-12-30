@@ -35,7 +35,6 @@ class PrayerRow extends ConsumerWidget {
     final notifications = ref.watch(
       settingsProvider.select((s) => s.notifications),
     );
-    final today = ref.watch(todayProvider);
     final atMosque = switch (notifications.congregation(
       prayer,
       day,
@@ -44,15 +43,6 @@ class PrayerRow extends ConsumerWidget {
       final at? => format.time(at, schedule.place.zoneId),
       null => null,
     };
-    final hasPassed = !ref.watch(
-      nowProvider.select((now) => now.isBefore(day[prayer])),
-    );
-    // Once a prayer has passed today, its bell is for tomorrow's.
-    final bellDate = !hasPassed
-        ? day.date
-        : day.date == today
-        ? today.addDays(1)
-        : null;
     return _TimeRow(
       moment: DayMoment.ofPrayer(prayer),
       name: format.prayer(prayer, weekday: day.date.weekday),
@@ -69,9 +59,7 @@ class PrayerRow extends ConsumerWidget {
       isLast: isLast,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
-          : bellDate != null
-          ? PrayerBell(prayer: prayer, date: bellDate, color: color)
-          : const SizedBox(width: 48),
+          : PrayerBell(prayer: prayer, day: day, color: color),
     );
   }
 }

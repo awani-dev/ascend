@@ -57,12 +57,6 @@ class DisplaySettingsView extends ConsumerWidget {
           value: display.showsOtherTimes,
           onChanged: (v) => set(display.copyWith(showsOtherTimes: v)),
         ),
-        SettingSwitch(
-          title: l10n.allTimesInSky,
-          subtitle: l10n.allTimesInSkyHint,
-          value: display.showsAllTimesInSky,
-          onChanged: (v) => set(display.copyWith(showsAllTimesInSky: v)),
-        ),
       ],
     );
   }

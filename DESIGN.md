@@ -1,6 +1,6 @@
 ---
 name: Ascend
-description: The real sky of the moment above a calm, flat page
+description: What comes next, then what to do now, on calm flat pages
 colors:
   primary: "#006b5e"
   on-primary: "#ffffff"
@@ -119,14 +119,14 @@ Recorded from the code on 25 December 2026. px means Flutter's logical pixels (d
 
 ## Overview
 
-**Creative North Star: "The Living Sky"**
+**Creative North Star: "What comes next"**
 
-The sky of this moment, at this place, leads. It is drawn from the prayer times: its colours, the sun on its way over and under the horizon all say what time it is before a word is read. It is information first and beauty second.
+Home answers two questions at a glance, also for the oldest user: when is the next prayer, and what is there to do now. The next prayer is always the first and the largest thing, every button has a word, and nothing has to be learned first.
 
-Everything below it stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star that divides the Quran, and thin outlined icons.
+Everything else stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star that divides the Quran, and thin outlined icons.
 
 **Key Characteristics:**
-- One living picture, then quiet pages
+- The next prayer first, then what to do now
 - Depth from tone, never from shadow
 - One font for the whole app, which the user can choose
 - Outlined icons only
@@ -139,8 +139,8 @@ A deep green-teal by default, on surfaces tinted faintly towards it.
 The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, red, green, purple, black and white, pink, yellow, orange, brown or olive, any other hue from a line of 72 (`AccentWheel`), use the wallpaper's colour, or pure black (`#000000`) backgrounds.
 
 ### Primary
-- **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item and progress.
-- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and on home what matters now: the time left of a fast, and athkar that are due.
+- **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item, progress, and the card of the next prayer on home.
+- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and on home the athkar that are due.
 
 ### Neutral
 - **Surface** (`#f4fbf8`, dark `#0e1513`): page, app bar and navigation bar.
@@ -159,7 +159,7 @@ The Quran can be read on the app's colours, on sepia (`#f7efdf` with `#2b2117`) 
 
 **The Same Sky Rule.** The sky, pictures and notifications keep their colours with every accent, black and white too.
 
-**The Few Skies Rule.** The sky shows at the top of home, on the morning and evening athkar, and on alarms. Other pages use icons.
+**The Few Skies Rule.** The sky shows on the morning and evening athkar, on alarms and with the moon. Other pages use icons.
 
 ## Typography
 
@@ -169,7 +169,7 @@ The Quran can be read on the app's colours, on sepia (`#f7efdf` with `#2b2117`) 
 Sizes follow Material's type scale and grow with the system's text size.
 
 ### Hierarchy
-- **Display** (400, 57px, 1.12): the countdown on the sky. It says what it counts to, and shows minutes without seconds in the last hour (5 min), so it never looks like a time of day. It grows to 1.3 times with large text, and the sky grows with it.
+- **Headline large** (32px, bold through `titleStyle`): the next prayer on home, with the time left beside it in 22px. Hours and minutes with their units, so it never looks like a time of day.
 - **Page title** (700, 24px, 1.35): the title of every page.
 - **Section heading** (700, 19px, 1.35): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
 - **Title large** (400, 22px, 1.27): important values.
@@ -189,8 +189,8 @@ Sizes follow Material's type scale and grow with the system's text size.
 - Cards sit 16px from the edges. Gaps are mostly 4, 8, 12, 16 and 24px, and padding inside cards is mostly 16 or 20px.
 - Content is at most 720px wide and centred (`ReadableWidth`, `ScrollPage`).
 - Below 600px wide, five destinations are in a bottom bar, with Prayers in the middle. From 600px they move to a rail at the side.
-- In a wide window the buttons of a bar, the plus and the arrow to the top stay at the content (`pageBar`, `AlignedBar`). The sky alone fills the width.
-- In a window lower than 480px (`isLowWindow`) things stand beside each other, and the sky takes half the height at most.
+- In a wide window the buttons of a bar, the plus and the arrow to the top stay at the content (`pageBar`, `AlignedBar`).
+- In a window lower than 480px (`isLowWindow`) things stand beside each other.
 - A title that does not fit goes on in a second line.
 - A table that does not fit with large text becomes a list, where each entry names its own values (`MonthDays`).
 - Titles scroll away with the page. The status bar leaves on scrolling down and returns on scrolling up, but stays for screen readers.
@@ -222,15 +222,14 @@ Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A ro
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-On the sky: the city, which can be changed there, and at the other end the compass, which opens the Qibla. The sky has one size on a phone, low enough for everything below it to fit on most of them. Under it, cards that are all 56 high as long as their words fit (`HomeRow`), in this order:
+At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: its name, the time left, how much of the wait has passed, and the city, which can be changed there. Its last line says when the prayer begins, or in a forbidden time until when there are no voluntary prayers. The card has the same height either way. These two always stand first. Then come the cards, in this order:
 
-- the fast of today (`FastingCard`): a question with two buttons, then the time left until iftar in the accent colour, or until the end of the day or night, with seconds
-- the Hijri date with the moon, which opens the calendar.
-- the five prayers as a list of rows 32 high, with the next one marked. A tap opens `/day`
+- the five prayers in rows 48 high, each with its bell, and the next one marked. A tap opens `/day`
+- one row that is the athkar of the morning or evening, or after prayer, while they are due (`NowCard`), and the dhikr counter otherwise
+- the fast of today (`FastingCard`): a question with two buttons, then the time left until iftar, or until the end of the day or night, with seconds
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
-- one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
 
-Above the cards stands what is about now: a line 36 high in a forbidden time.
+All but the list are 56 high as long as their words fit (`HomeRow`). Only what is to do now has a colour.
 
 Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 
@@ -259,9 +258,7 @@ Outlined icons with labels. The marker behind the icon shows the open page. Icon
 `EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
-A shader (`shaders/sky.frag`) with drifting clouds, stars and hills. One line across the whole width is the day, from the middle of one night to the middle of the next: over the horizon while the sun is up, and under it by night. The five prayers stand on it by name. The land, the line and the countdown above them keep their places day and night. Only the light changes and the sun moves, and it can be dragged to look at another time. A name steps aside for the sun, and is left out for a while where there is no room (`placeSkyNames`). The sun looks the same all day and night; words alone say when voluntary prayer is forbidden. Clouds are decoration, not weather.
-
-Each alarm that is on has the sky it will ring under (`AlarmSky`): the same air, stars and hills, standing still and without the line. The light is always at the end of the card, around the switch, and higher the nearer to noon. The words have the rest, where the sky stays dark enough for them. An alarm that is off is a plain card.
+A shader (`shaders/sky.frag`) with clouds, stars and hills. Each alarm that is on has the sky it will ring under (`AlarmSky`), standing still. The light is always at the end of the card, around the switch, and higher the nearer to noon. The words have the rest, where the sky stays dark enough for them. An alarm that is off is a plain card.
 
 ### Motion
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.

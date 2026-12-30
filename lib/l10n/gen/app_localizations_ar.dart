@@ -227,13 +227,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، في صفحة اليوم الكامل.';
 
   @override
-  String get allTimesInSky => 'كل الأوقات في السماء';
-
-  @override
-  String get allTimesInSkyHint =>
-      'الشروق والضحى ومنتصف الليل والثلث الأخير على مسار الشمس أعلى الصفحة الرئيسية.';
-
-  @override
   String get remindersStay => 'تذكيراتها ما زالت تصل';
 
   @override
@@ -2082,6 +2075,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'حتى $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'بعد $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'يدخل وقتها عند $time';
   }
 
   @override

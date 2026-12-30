@@ -8,7 +8,6 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/presentation/glide.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
@@ -192,7 +191,6 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
     );
     final content = switch (card) {
       HomeCard.fasting => const FastingCard(),
-      HomeCard.date => const HijriDateCard(),
       HomeCard.times => const UpcomingTimes(),
       HomeCard.quran => const ContinueReadingButton(),
       HomeCard.memorize => const MemorizeTile(),
@@ -254,7 +252,6 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
 
 String _nameOf(BuildContext context, HomeCard card) => switch (card) {
   HomeCard.fasting => context.l10n.fasting,
-  HomeCard.date => context.l10n.showHijriDate,
   HomeCard.times => context.l10n.prayerTimes,
   HomeCard.quran => context.l10n.navQuran,
   HomeCard.memorize => context.l10n.memorize,

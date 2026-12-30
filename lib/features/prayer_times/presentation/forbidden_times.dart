@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// The forbidden time that is passing now, if any, and when voluntary prayers
 /// are allowed again.
-final _forbiddenNowProvider =
+final forbiddenNowProvider =
     Provider.autoDispose<({ForbiddenWindow window, DateTime until})?>((ref) {
       final day = ref
           .watch(prayerScheduleProvider)
@@ -27,18 +27,18 @@ final _forbiddenNowProvider =
     });
 
 /// Says so while a forbidden time lasts, and when voluntary prayers are allowed
-/// again. A tap explains which prayers are.
+/// again. A tap explains which prayers are. A line of the next prayer's card.
 class ForbiddenTimeNotice extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final now = ref.watch(_forbiddenNowProvider);
+    final now = ref.watch(forbiddenNowProvider);
     final schedule = ref.watch(prayerScheduleProvider);
     if (now == null || schedule == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final colors = Theme.of(context).colorScheme;
+    final ink = Theme.of(context).colorScheme.onPrimary;
     final until = format.time(now.until, schedule.place.zoneId);
     final after = now.window.time.after;
     void open() => unawaited(context.push('/forbidden-times'));
@@ -54,44 +54,32 @@ class ForbiddenTimeNotice extends ConsumerWidget {
             l10n.afterAsrPrayer,
         l10n.noVoluntaryUntil(until),
       ].join(', '),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: Space.sm),
-        child: Card(
-          color: colors.secondaryContainer,
-          shape: const StadiumBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: open,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 36),
-              padding: const EdgeInsets.symmetric(horizontal: Space.xl),
-              child: Row(
-                spacing: Space.md,
-                children: [
-                  Icon(
-                    Icons.block_outlined,
-                    size: 20,
-                    color: colors.onSecondaryContainer,
+      child: InkWell(
+        onTap: open,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: Space.xl,
+            end: Space.md,
+          ),
+          child: Row(
+            spacing: Space.sm,
+            children: [
+              Icon(Icons.block_outlined, size: 20, color: ink),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    after == null
+                        ? l10n.noVoluntaryUntil(until)
+                        : l10n.noVoluntaryAfter(format.prayer(after), until),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: ink),
                   ),
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        after == null
-                            ? l10n.noVoluntaryUntil(until)
-                            : l10n.noVoluntaryAfter(
-                                format.prayer(after),
-                                until,
-                              ),
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(color: colors.onSecondaryContainer),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
+              Icon(Icons.chevron_right_outlined, color: ink),
+            ],
           ),
         ),
       ),
@@ -113,7 +101,7 @@ class ForbiddenTimesCard extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final theme = Theme.of(context);
-    final now = ref.watch(_forbiddenNowProvider)?.window;
+    final now = ref.watch(forbiddenNowProvider)?.window;
     final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     String time(DateTime at) => format.time(at, zone);
     final isArabic = context.languageCode == 'ar';

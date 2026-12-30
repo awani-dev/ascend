@@ -218,13 +218,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, sur la page de la journée entière.';
 
   @override
-  String get allTimesInSky => 'Tous les horaires dans le ciel';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Lever du soleil, Duha, milieu de la nuit et dernier tiers sur la course du soleil en haut de l’accueil.';
-
-  @override
   String get remindersStay => 'Leurs rappels arrivent toujours';
 
   @override
@@ -2074,6 +2067,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'avant $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'dans $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Commence à $time';
   }
 
   @override

@@ -212,13 +212,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
 
   @override
-  String get allTimesInSky => 'Semua waktu di langit';
-
-  @override
-  String get allTimesInSkyHint =>
-      'Terbit, Duha, tengah malam, dan sepertiga terakhir di lintasan matahari di atas beranda.';
-
-  @override
   String get remindersStay => 'Pengingatnya tetap datang';
 
   @override
@@ -2055,6 +2048,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return 'menuju $prayer';
+  }
+
+  @override
+  String inTime(String time) {
+    return 'dalam $time';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'Mulai pukul $time';
   }
 
   @override

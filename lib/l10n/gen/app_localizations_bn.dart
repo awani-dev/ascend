@@ -212,13 +212,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
 
   @override
-  String get allTimesInSky => 'আকাশে সব সময়';
-
-  @override
-  String get allTimesInSkyHint =>
-      'হোমের উপরে সূর্যের পথে সূর্যোদয়, চাশত, মধ্যরাত ও শেষ তৃতীয়াংশ।';
-
-  @override
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';
 
   @override
@@ -2044,6 +2037,16 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String untilNext(String prayer) {
     return '$prayer পর্যন্ত';
+  }
+
+  @override
+  String inTime(String time) {
+    return '$time পর';
+  }
+
+  @override
+  String beginsAt(String time) {
+    return 'শুরু $time';
   }
 
   @override

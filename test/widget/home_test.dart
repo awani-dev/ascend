@@ -8,7 +8,6 @@ import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart'
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
-import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
@@ -17,8 +16,8 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
+import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
 import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/quran/domain/quran_repository.dart';
@@ -78,6 +77,11 @@ void main() {
 
   Finder onHome(String text) => find.descendant(
     of: find.byType(UpcomingTimes),
+    matching: find.text(text),
+  );
+
+  Finder inCard(String text) => find.descendant(
+    of: find.byType(NextPrayerCard),
     matching: find.text(text),
   );
 
@@ -160,19 +164,18 @@ void main() {
     }
   });
 
-  testWidgets('the countdown says what it counts to, unlike a time of day', (
-    tester,
-  ) async {
+  testWidgets('the first card says what comes next, and when', (tester) async {
     // Maghrib is at 18:10.
     for (final (hour, minute, shown) in [
-      (17, 0, '1:10:00'),
-      (17, 10, '1:00:00'),
-      (17, 11, '59 min'),
-      (18, 5, '5 min'),
+      (17, 0, 'in 1 h 10 min'),
+      (17, 10, 'in 1 h'),
+      (17, 11, 'in 59 min'),
+      (18, 5, 'in 5 min'),
     ]) {
       await start(tester, hour: hour, minute: minute);
-      expect(find.text(shown), findsOneWidget);
-      expect(find.text('until Maghrib'), findsOneWidget);
+      expect(inCard(shown), findsOneWidget);
+      expect(inCard('Maghrib'), findsOneWidget);
+      expect(inCard('Begins at 18:10'), findsOneWidget);
       await tester.leave();
     }
   });
@@ -215,15 +218,13 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the sky says what it counts to once', (tester) async {
-    await start(tester, hour: 17);
-    Finder inSky(String text) =>
-        find.descendant(of: find.byType(SkyStage), matching: find.text(text));
-    expect(inSky('Maghrib'), findsNothing);
-    expect(inSky('المغرب'), findsNothing);
-    expect(inSky('until Maghrib'), findsOneWidget);
-    expect(find.text('18:10'), findsOneWidget);
-    expect(onHome('18:10'), findsOneWidget);
+  testWidgets('each prayer on home has its bell', (tester) async {
+    await start(tester);
+    await tester.tapOn(find.byTooltip('Asr · Sound · Today'));
+    expect(find.byTooltip('Asr · Vibrate only · Today'), findsOneWidget);
+    expect(find.byType(DayScreen), findsNothing);
+    // What has passed today is for tomorrow.
+    expect(find.byTooltip('Fajr · Sound · Tomorrow'), findsOneWidget);
     await tester.leave();
   });
 
@@ -233,7 +234,7 @@ void main() {
     await tester.settle(10);
     expect(find.byType(LocationScreen), findsOneWidget);
     await tester.goBack();
-    await tester.tap(find.byTooltip('Qibla'));
+    await tester.tap(find.text('Qibla'));
     await tester.settle(10);
     expect(find.byType(QiblaScreen), findsOneWidget);
     await tester.leave();
@@ -259,7 +260,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await start(tester);
     expect(find.text('21 Ramadan 1447 AH'), findsOneWidget);
-    await tester.tapOn(find.byType(HijriDateCard));
+    await tester.tapOn(find.byTooltip('Calendar'));
     expect(find.byType(CalendarScreen), findsOneWidget);
     semantics.dispose();
     await tester.leave();
@@ -272,13 +273,6 @@ void main() {
         find.descendant(of: find.byType(FastingCard), matching: what);
     for (final (hour, left) in [(13, '5 h 10 min'), (17, '1 h 10 min')]) {
       await start(tester, hour: hour, scale: 0.8);
-      expect(
-        find.descendant(
-          of: find.byType(HijriDateCard),
-          matching: find.byType(FilledButton),
-        ),
-        findsNothing,
-      );
       await tester.tap(find.text('Yes'));
       await tester.settle(10);
       final countdown = inPill(find.text('Iftar in $left'));
@@ -307,35 +301,27 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the words in the sky grow with the text of the phone', (
+  testWidgets('the first card grows with the text of the phone', (
     tester,
   ) async {
-    // On screen, after anything that makes them fit.
-    double heightOf(String text) =>
-        tester.getRect(find.text(text).first).height;
-    for (final (size, hour) in [
-      (const Size(412, 915), 17),
-      (const Size(599, 900), 17),
-      (const Size(599, 900), 22),
-    ]) {
-      final words = hour == 17 ? 'until Maghrib' : 'until Fajr';
-      await start(tester, hour: hour, size: size, scale: 0.7);
-      final small = heightOf(words);
-      await tester.leave();
-      await start(tester, hour: hour, size: size, scale: 1.4);
-      expect(heightOf(words), greaterThan(small * 1.5), reason: '$size $hour');
-      await tester.leave();
-    }
+    // On screen, after anything that makes it fit.
+    double height() => tester.getRect(inCard('in 1 h 10 min')).height;
+    await start(tester, hour: 17, scale: 0.7);
+    final small = height();
+    await tester.leave();
+    await start(tester, hour: 17, scale: 1.4);
+    expect(height(), greaterThan(small * 1.5));
+    await tester.leave();
   });
 
-  testWidgets('home fits a phone, under a sky that keeps its size', (
+  testWidgets('home fits a phone, and its first card keeps its size', (
     tester,
   ) async {
     double overflow() => tester
         .state<ScrollableState>(find.byType(Scrollable).first)
         .position
         .maxScrollExtent;
-    double sky() => tester.getSize(find.byType(SkyStage)).height;
+    double card() => tester.getSize(find.byType(NextPrayerCard)).height;
     // With the bars of the phone.
     tester.view.padding = tester.view.viewPadding = const FakeViewPadding(
       top: 36,
@@ -359,14 +345,16 @@ void main() {
       );
       expect(overflow(), 0, reason: '$size');
       expect(
-        tester.getRect(find.byType(DhikrTile)).bottom,
+        tester.getRect(find.byType(ContinueReadingButton)).bottom,
         lessThanOrEqualTo(size.height - 100),
         reason: '$size',
       );
-      final before = sky();
-      await tester.tap(find.text('No'));
-      await tester.settle(10);
-      expect(sky(), before);
+      final before = card();
+      await tester.leave();
+      // Without a forbidden time.
+      await start(tester, size: size, scale: 0.7);
+      // The wide letters of the test font shrink by a hair.
+      expect(card(), closeTo(before, 2));
       await tester.leave();
     }
     // Nothing is cut off with large text.

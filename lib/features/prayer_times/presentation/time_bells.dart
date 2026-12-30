@@ -6,32 +6,37 @@ import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/reminders_off_notice.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The bell of [prayer] on [date] only. After that day the settings count
-/// again.
+/// The bell of [prayer] on [day] only. After that day the settings count again.
+/// Once the prayer has passed today, it is the bell of tomorrow's.
 class PrayerBell extends ConsumerWidget {
   const new({
     required this.prayer,
-    required this.date,
+    required this.day,
     required this.color,
     super.key,
   });
 
   final Prayer prayer;
-  final CivilDate date;
+  final PrayerDay day;
   final Color color;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
     final today = ref.watch(todayProvider);
+    final hasPassed = !ref.watch(
+      nowProvider.select((now) => now.isBefore(day[prayer])),
+    );
+    if (hasPassed && day.date != today) return const SizedBox(width: 48);
+    final date = hasPassed ? today.addDays(1) : day.date;
     final daysAway = date.differenceInDays(today);
     return _BellButton(
       name: format.prayer(prayer, weekday: date.weekday),
