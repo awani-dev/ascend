@@ -2,6 +2,8 @@
 
 Prayer times, Quran, athkar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
 
+The Android app is under [Releases](https://github.com/awani-dev/ascend/releases).
+
 | Document | Holds |
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | The structure of the code, and the conventions that keep it tidy |
@@ -132,7 +134,9 @@ Each of these needs a declaration in Play Console, and Google decides on it:
 
 `flutter build appbundle` makes the bundle for Play, in `build/app/outputs/bundle/release/`. It is signed with the upload key, whose file and passwords are named in `android/key.properties`, as in [Flutter's signing guide](https://docs.flutter.dev/deployment/android#sign-the-app). Without that file it does not build. Keep the key and the file out of the repository, and a copy of both somewhere safe.
 
-APKs are signed with the debug key and are for testing only. The two cannot replace each other on a phone: export a backup, uninstall, and install the other.
+`flutter build apk --release -P publish=true` makes the APK for a release on GitHub, for all phones, with the same key. Any other APK is signed with the debug key and is for testing only. Google Play signs the app again with a key of its own. So these three cannot replace each other on a phone: export a backup, uninstall, and install the other.
+
+The path of the project folder ends up in the app. If it holds a name, build from a drive letter of its own: `subst R: <the folder above ascend>`, then build in `R:\ascend`, for an APK also with `-P kotlin.incremental=false`.
 
 Raise the number after `+` in `version` in `pubspec.yaml` for every upload.
 

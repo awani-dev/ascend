@@ -6,11 +6,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The key for Google Play. It is not in the repository, see the README.
+// The key for what is published. It is not in the repository, see the README.
 val uploadKey = rootProject.file("key.properties").takeIf { it.exists() }?.let { file ->
     Properties().apply { file.inputStream().use { load(it) } }
 }
-val isBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+val isPublished = project.hasProperty("publish") ||
+    gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
 
 android {
     namespace = "app.ascend.ascend"
@@ -49,10 +50,10 @@ android {
 
     buildTypes {
         release {
-            // Only the bundle for Google Play has the upload key, and it is not built
-            // without one. An APK keeps the debug key, or it could not update the app
-            // on a phone that has it already.
-            signingConfig = signingConfigs.getByName(if (isBundle) "upload" else "debug")
+            // Only the bundle for Google Play and the APK for GitHub have the upload key,
+            // and they are not built without one. Any other APK keeps the debug key, or
+            // it could not update the app on a phone that has it already.
+            signingConfig = signingConfigs.getByName(if (isPublished) "upload" else "debug")
             // The copy that tool/measure installs beside the real app.
             if (project.hasProperty("measure")) applicationIdSuffix = ".measure"
         }
