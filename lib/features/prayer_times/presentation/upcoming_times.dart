@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/roomy_column.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -47,7 +48,7 @@ class UpcomingTimes extends ConsumerWidget {
             onTap: open,
             child: Padding(
               padding: const EdgeInsets.all(Space.xs),
-              child: Column(children: rows),
+              child: RoomyColumn(children: rows),
             ),
           ),
         ),
@@ -82,6 +83,8 @@ class _Row extends StatelessWidget {
         ? colors.onSurfaceVariant
         : colors.onSurface;
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
+      // Read from further away than any other list.
+      fontSize: 18,
       color: ink,
       fontWeight: isNext ? FontWeight.w700 : null,
       fontFeatures: tabularFigures,

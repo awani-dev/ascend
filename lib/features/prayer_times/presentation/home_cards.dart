@@ -83,6 +83,7 @@ class HomeMessage extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(Space.xl),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: Space.lg),

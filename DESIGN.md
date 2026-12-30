@@ -224,12 +224,12 @@ Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 ### Home
 At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: its name, the time left, how much of the wait has passed, and the city, which can be changed there. Its last line says when the prayer begins, or in a forbidden time until when there are no voluntary prayers. The card has the same height either way. These two always stand first. Then come the cards, in this order:
 
-- the five prayers in rows 48 high, each with its bell, and the next one marked. A tap opens `/day`
+- the five prayers in rows at least 48 high, each with its bell, and the next one marked. A tap opens `/day`
 - one row that is the athkar of the morning or evening, or after prayer, while they are due (`NowCard`), and the dhikr counter otherwise
 - the fast of today (`FastingCard`): a question with two buttons, then the time left until iftar, or until the end of the day or night, with seconds
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 
-All but the list are 56 high as long as their words fit (`HomeRow`). Only what is to do now has a colour.
+All but the list are at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.35 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only what is to do now has a colour.
 
 Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 

@@ -38,6 +38,7 @@ class NextPrayerCard extends ConsumerWidget {
       child: DefaultTextStyle.merge(
         style: TextStyle(color: ink),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(

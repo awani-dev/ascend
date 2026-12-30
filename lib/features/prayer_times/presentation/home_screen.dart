@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/roomy_column.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
@@ -37,29 +39,44 @@ class HomeScreen extends ConsumerWidget {
                 label: Text(context.l10n.done),
               )
             : null,
-        body: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            Space.lg,
-            MediaQuery.paddingOf(context).top,
-            Space.lg,
-            Space.sm,
-          ),
-          child: ReadableWidth(
-            child: Column(
-              children: [
-                const _Header(),
-                const SizedBox(height: Space.xs),
-                if (hasTimes)
-                  const NextPrayerCard()
-                else if (hasPlace)
-                  const NoTimesMessage()
-                else
-                  const NoLocationMessage(),
-                const SizedBox(height: Space.sm),
-                const DeliveryWarning(),
-                ArrangedCards(hasTimes: hasTimes),
-                if (hasTimes && !isArranging) const SupportCard(),
-              ],
+        body: LayoutBuilder(
+          builder: (context, window) => SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              Space.lg,
+              MediaQuery.paddingOf(context).top,
+              Space.lg,
+              Space.sm,
+            ),
+            child: ReadableWidth(
+              child: ConstrainedBox(
+                // As high as the window, so that no part of it stays empty.
+                constraints: BoxConstraints(
+                  minHeight: math.max(
+                    0,
+                    window.maxHeight -
+                        MediaQuery.paddingOf(context).top -
+                        Space.sm,
+                  ),
+                ),
+                child: RoomyColumn(
+                  // Cards must not change under the finger that moves them.
+                  keepsScale: isArranging,
+                  children: [
+                    const _Header(),
+                    const SizedBox(height: Space.sm),
+                    if (hasTimes)
+                      const NextPrayerCard()
+                    else if (hasPlace)
+                      const NoTimesMessage()
+                    else
+                      const NoLocationMessage(),
+                    const SizedBox(height: Space.sm),
+                    const DeliveryWarning(),
+                    ArrangedCards(hasTimes: hasTimes),
+                    if (hasTimes && !isArranging) const SupportCard(),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

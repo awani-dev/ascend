@@ -64,6 +64,7 @@ class FastingCard extends ConsumerWidget {
       FastingStatus.hidden => const SizedBox.shrink(),
     };
     return FadeSwitcher(
+      fit: StackFit.passthrough,
       child: KeyedSubtree(key: ValueKey(content.runtimeType), child: content),
     );
   }

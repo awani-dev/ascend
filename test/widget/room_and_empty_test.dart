@@ -142,14 +142,44 @@ void main() {
     for (final text in [
       ...['Quran', 'Memorize', 'After-prayer athkar'],
     ]) {
-      expect(card(text).height, 56, reason: text);
+      expect(card(text).height, card('Iftar in').height, reason: text);
     }
-    expect(card('Iftar in').height, 56);
+    expect(card('Iftar in').height, greaterThanOrEqualTo(56));
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);
     expect(card('Quran').width, card('After-prayer athkar').width);
     await tester.leave();
+  });
+
+  testWidgets('home fills the screen, with more or fewer cards', (
+    tester,
+  ) async {
+    for (final asks in [true, false]) {
+      await open(
+        tester,
+        '/',
+        size: const Size(376, 830),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          appearance: const AppearanceSettings(
+            interfaceFont: InterfaceFont.figtree,
+          ),
+          fasting: FastingSettings(
+            askOnHome: asks,
+            plan: const FastingPlan(days: {}),
+          ),
+        ),
+      );
+      final last = find.ancestor(
+        of: find.text('Memorize'),
+        matching: find.byType(Card),
+      );
+      final bar = tester.getRect(find.byType(NavigationBar));
+      expect(tester.getRect(last).bottom, closeTo(bar.top - 8, 1));
+      await tester.leave();
+    }
   });
 
   testWidgets('home fits a phone on its side, also with large text', (

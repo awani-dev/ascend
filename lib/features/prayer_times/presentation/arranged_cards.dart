@@ -4,6 +4,7 @@ import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/roomy_column.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/fasting/presentation/fasting_card.dart';
@@ -139,11 +140,11 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
       }
     }
 
-    return Column(
+    return RoomyColumn(
       children: [
         // Measures where the cards are, whatever is above them.
         RepaintBoundary(
-          child: Column(
+          child: RoomyColumn(
             spacing: Space.sm,
             children: [
               for (final row in rows)
