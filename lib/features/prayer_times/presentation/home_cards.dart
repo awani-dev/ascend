@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/home_tile.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -10,7 +11,6 @@ import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,25 +30,29 @@ class DhikrTile extends ConsumerWidget {
       final counts = ref.watch(tasbeehProvider).value;
       return HomeTile(
         icon: const Icon(Icons.touch_app_outlined),
+        hue: Hue.teal,
         title: l10n.tasbeeh,
         detail: tasbeehName(context, counts?.current ?? tasbeehList.first),
         onTap: () => openCounter(context, counts),
       );
     }
     final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
-    final (icon, title) = switch (due.categoryId) {
+    final (icon, hue, title) = switch (due.categoryId) {
       AthkarCategory.morningId => (
-        DayMoment.ofPrayer(Prayer.sunrise).icon,
+        DayMoment.sunrise.icon,
+        DayMoment.sunrise.hue,
         l10n.morningAthkar,
       ),
       AthkarCategory.eveningId => (
-        DayMoment.ofPrayer(Prayer.maghrib).icon,
+        DayMoment.maghrib.icon,
+        DayMoment.maghrib.hue,
         l10n.eveningAthkar,
       ),
-      _ => (const DrawnIcon(Glyph.heart), l10n.afterPrayerAthkar),
+      _ => (const DrawnIcon(Glyph.heart), Hue.rose, l10n.afterPrayerAthkar),
     };
     return NowCard(
       icon: icon,
+      hue: hue,
       title: title,
       detail: zone == null
           ? null
@@ -63,6 +67,7 @@ class DhikrTile extends ConsumerWidget {
 class HomeMessage extends StatelessWidget {
   const new({
     required this.icon,
+    required this.hue,
     required this.title,
     required this.button,
     required this.onPressed,
@@ -71,6 +76,7 @@ class HomeMessage extends StatelessWidget {
   });
 
   final IconData icon;
+  final Hue hue;
   final String title;
   final String? detail;
   final String button;
@@ -85,7 +91,7 @@ class HomeMessage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
+            Icon(icon, size: 56, color: hue.of(context).ink),
             const SizedBox(height: Space.lg),
             Text(
               title,
@@ -116,6 +122,7 @@ class NoLocationMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HomeMessage(
     icon: Icons.add_location_alt_outlined,
+    hue: Hue.rose,
     title: context.l10n.locationNeeded,
     detail: context.l10n.locationReason,
     button: context.l10n.chooseLocation,
@@ -140,6 +147,7 @@ class NoTimesMessage extends ConsumerWidget {
     };
     return HomeMessage(
       icon: Icons.schedule_outlined,
+      hue: Hue.teal,
       title: l10n.timesUnavailable,
       detail: canHelp ? l10n.highLatitudeHint : null,
       button: canHelp ? l10n.openCalculation : l10n.chooseLocation,

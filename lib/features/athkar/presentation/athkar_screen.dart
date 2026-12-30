@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
@@ -78,7 +79,10 @@ class _AthkarScreenState extends ConsumerState<AthkarScreen> {
                     children: [
                       ListTile(
                         contentPadding: _rowPadding,
-                        leading: const IconBadge(Icons.touch_app_outlined),
+                        leading: const IconBadge(
+                          Icons.touch_app_outlined,
+                          hue: Hue.teal,
+                        ),
                         title: Text(l10n.tasbeeh),
                         subtitle: Text(l10n.tasbeehHint),
                         trailing: const Icon(Icons.chevron_right_outlined),
@@ -239,9 +243,15 @@ class _FeaturedRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: _rowPadding,
     leading: switch (category.id) {
-      AthkarCategory.beforeSleepId => const IconBadge(Icons.bedtime_outlined),
-      AthkarCategory.wakingUpId => const IconBadge(Icons.light_mode_outlined),
-      _ => const IconBadge.art(DrawnIcon(Glyph.heart)),
+      AthkarCategory.beforeSleepId => const IconBadge(
+        Icons.bedtime_outlined,
+        hue: Hue.violet,
+      ),
+      AthkarCategory.wakingUpId => const IconBadge(
+        Icons.light_mode_outlined,
+        hue: Hue.amber,
+      ),
+      _ => const IconBadge.art(DrawnIcon(Glyph.heart), hue: Hue.rose),
     },
     title: Text(category.title(context)),
     subtitle: Text(
@@ -263,25 +273,53 @@ class _Topic extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final (icon, title) = switch (topic) {
-      AthkarTopic.daily => (Icons.home_outlined, l10n.topicDaily),
-      AthkarTopic.prayer => (Icons.mosque_outlined, l10n.topicPrayer),
-      AthkarTopic.sleep => (Icons.bedtime_outlined, l10n.topicSleep),
-      AthkarTopic.hardship => (Icons.shield_outlined, l10n.topicHardship),
-      AthkarTopic.praise => (Icons.auto_awesome_outlined, l10n.topicPraise),
-      AthkarTopic.people => (Icons.people_outlined, l10n.topicPeople),
-      AthkarTopic.food => (Icons.restaurant_outlined, l10n.topicFood),
-      AthkarTopic.travel => (Icons.luggage_outlined, l10n.topicTravel),
-      AthkarTopic.hajj => (Icons.landscape_outlined, l10n.topicHajj),
-      AthkarTopic.weather => (Icons.cloud_outlined, l10n.topicWeather),
-      AthkarTopic.illness => (Icons.healing_outlined, l10n.topicIllness),
+    final (icon, hue, title) = switch (topic) {
+      AthkarTopic.daily => (Icons.home_outlined, Hue.green, l10n.topicDaily),
+      AthkarTopic.prayer => (Icons.mosque_outlined, Hue.teal, l10n.topicPrayer),
+      AthkarTopic.sleep => (
+        Icons.bedtime_outlined,
+        Hue.violet,
+        l10n.topicSleep,
+      ),
+      AthkarTopic.hardship => (
+        Icons.shield_outlined,
+        Hue.blue,
+        l10n.topicHardship,
+      ),
+      AthkarTopic.praise => (
+        Icons.auto_awesome_outlined,
+        Hue.amber,
+        l10n.topicPraise,
+      ),
+      AthkarTopic.people => (Icons.people_outlined, Hue.rose, l10n.topicPeople),
+      AthkarTopic.food => (
+        Icons.restaurant_outlined,
+        Hue.orange,
+        l10n.topicFood,
+      ),
+      AthkarTopic.travel => (
+        Icons.luggage_outlined,
+        Hue.green,
+        l10n.topicTravel,
+      ),
+      AthkarTopic.hajj => (Icons.landscape_outlined, Hue.amber, l10n.topicHajj),
+      AthkarTopic.weather => (
+        Icons.cloud_outlined,
+        Hue.blue,
+        l10n.topicWeather,
+      ),
+      AthkarTopic.illness => (
+        Icons.healing_outlined,
+        Hue.rose,
+        l10n.topicIllness,
+      ),
     };
     return ExpansionTile(
       key: PageStorageKey(topic),
       tilePadding: _rowPadding,
       // The card around it is the frame.
       shape: const Border(),
-      leading: IconBadge(icon),
+      leading: IconBadge(icon, hue: hue),
       title: Text(title),
       children: [
         for (final category in topic.of(categories))

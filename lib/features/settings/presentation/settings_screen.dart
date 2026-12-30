@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
@@ -23,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 typedef _Entry = ({
   int group,
   Widget icon,
+  Hue hue,
   String title,
   List<String> contents,
   String path,
@@ -36,6 +38,7 @@ List<_Entry> _entries(
   (
     group: 0,
     icon: const Icon(Icons.place_outlined),
+    hue: Hue.rose,
     title: l.location,
     contents: [l.useGps, l.searchCity, l.coordinates, l.timeZone],
     path: '/location',
@@ -43,6 +46,7 @@ List<_Entry> _entries(
   (
     group: 0,
     icon: const Icon(Icons.calculate_outlined),
+    hue: Hue.blue,
     title: l.calculation,
     contents: [
       l.method,
@@ -59,6 +63,7 @@ List<_Entry> _entries(
   (
     group: 1,
     icon: const Icon(Icons.translate_outlined),
+    hue: Hue.teal,
     title: l.display,
     contents: [
       l.language,
@@ -77,6 +82,7 @@ List<_Entry> _entries(
   (
     group: 1,
     icon: const Icon(Icons.palette_outlined),
+    hue: Hue.violet,
     title: l.appearance,
     contents: [
       l.theme,
@@ -100,6 +106,7 @@ List<_Entry> _entries(
   (
     group: 2,
     icon: const Icon(Icons.notifications_outlined),
+    hue: Hue.amber,
     title: l.notifications,
     contents: [
       l.reminders,
@@ -120,6 +127,7 @@ List<_Entry> _entries(
   (
     group: 2,
     icon: const Icon(Icons.alarm_outlined),
+    hue: Hue.orange,
     title: l.navAlarms,
     contents: [
       l.sound,
@@ -134,6 +142,7 @@ List<_Entry> _entries(
     (
       group: 2,
       icon: const Icon(Icons.do_not_disturb_on_outlined),
+      hue: Hue.violet,
       title: l.dnd,
       contents: [
         l.dndSwitch,
@@ -149,6 +158,7 @@ List<_Entry> _entries(
     (
       group: 2,
       icon: const Icon(Icons.widgets_outlined),
+      hue: Hue.blue,
       title: l.homeWidget,
       contents: [l.background, l.opacity, l.textSize, l.addWidget],
       path: SettingsSection.widget.path,
@@ -156,6 +166,7 @@ List<_Entry> _entries(
   (
     group: 3,
     icon: const DrawnIcon(Glyph.heart),
+    hue: Hue.rose,
     title: l.navAthkar,
     contents: [
       l.morningEnds,
@@ -178,6 +189,7 @@ List<_Entry> _entries(
   (
     group: 3,
     icon: const DrawnIcon(Glyph.book),
+    hue: Hue.green,
     title: l.navQuran,
     contents: [
       l.textSize,
@@ -200,6 +212,7 @@ List<_Entry> _entries(
   (
     group: 1,
     icon: const Icon(Icons.calendar_month_outlined),
+    hue: Hue.teal,
     title: l.hijriCalendar,
     contents: [l.calendarSystem, l.dayAdjustment],
     path: SettingsSection.hijri.path,
@@ -207,6 +220,7 @@ List<_Entry> _entries(
   (
     group: 2,
     icon: const Icon(Icons.health_and_safety_outlined),
+    hue: Hue.green,
     title: l.reliability,
     contents: [l.permissions, l.battery, l.rescheduleNow, l.diagnostics],
     path: '/reliability',
@@ -214,6 +228,7 @@ List<_Entry> _entries(
   (
     group: 4,
     icon: const Icon(Icons.import_export_outlined),
+    hue: Hue.blue,
     title: l.data,
     contents: [l.exportSettings, l.importSettings, l.resetSettings],
     path: SettingsSection.data.path,
@@ -222,6 +237,7 @@ List<_Entry> _entries(
     (
       group: 4,
       icon: const Icon(Icons.volunteer_activism_outlined),
+      hue: Hue.rose,
       title: l.support,
       contents: [l.supportHint],
       path: SettingsSection.support.path,
@@ -229,6 +245,7 @@ List<_Entry> _entries(
   (
     group: 4,
     icon: const Icon(Icons.info_outlined),
+    hue: Hue.violet,
     title: l.about,
     contents: [l.version, l.privacyPolicy, l.licenses, l.credits],
     path: SettingsSection.about.path,
@@ -368,7 +385,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             horizontal: 16,
                             vertical: 4,
                           ),
-                          leading: IconBadge.art(entry.icon),
+                          leading: IconBadge.art(entry.icon, hue: entry.hue),
                           title: Text(entry.title),
                           subtitle: Text(
                             // While searching, show which option matched.

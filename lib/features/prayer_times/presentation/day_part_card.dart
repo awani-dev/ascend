@@ -57,7 +57,7 @@ class DayPartCard extends ConsumerWidget {
     );
     return HomeRow(
       icon: SizedBox.square(
-        dimension: 56,
+        dimension: 48,
         child: Stack(
           alignment: Alignment.center,
           fit: StackFit.expand,
@@ -68,7 +68,7 @@ class DayPartCard extends ConsumerWidget {
                 value:
                     now.difference(part.start).inSeconds /
                     part.end.difference(part.start).inSeconds,
-                strokeWidth: 6,
+                strokeWidth: 5,
                 strokeCap: StrokeCap.round,
                 color: ink,
                 backgroundColor: ground,
@@ -77,7 +77,7 @@ class DayPartCard extends ConsumerWidget {
             Icon(
               isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
               color: ink,
-              size: 24,
+              size: 22,
             ),
           ],
         ),

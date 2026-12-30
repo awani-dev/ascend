@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/skeleton.dart';
@@ -273,15 +274,19 @@ class _AyahMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    Widget action(IconData icon, String title, Future<void> Function() onTap) =>
-        ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          onTap: () async {
-            Navigator.of(context).pop();
-            await onTap();
-          },
-        );
+    Widget action(
+      IconData icon,
+      Hue hue,
+      String title,
+      Future<void> Function() onTap,
+    ) => ListTile(
+      leading: IconBadge(icon, hue: hue),
+      title: Text(title),
+      onTap: () async {
+        Navigator.of(context).pop();
+        await onTap();
+      },
+    );
     return SheetBody(
       padding: EdgeInsets.zero,
       child: Column(
@@ -298,19 +303,30 @@ class _AyahMenu extends ConsumerWidget {
               ),
             ),
           ),
-          action(Icons.menu_book_outlined, l10n.meaningAndTafsir, onMeaning),
+          action(
+            Icons.menu_book_outlined,
+            Hue.green,
+            l10n.meaningAndTafsir,
+            onMeaning,
+          ),
           action(
             isMarked
                 ? Icons.bookmark_remove_outlined
                 : Icons.bookmark_add_outlined,
+            Hue.amber,
             isMarked ? l10n.removeBookmark : l10n.addBookmark,
             onBookmark,
           ),
           if (onMemorize case final onMemorize?)
-            action(Icons.school_outlined, l10n.memorizeFromHere, onMemorize),
-          action(Icons.copy_outlined, l10n.copyVerse, onCopy),
-          action(Icons.share_outlined, l10n.share, onShare),
-          action(Icons.image_outlined, l10n.asImage, onImage),
+            action(
+              Icons.school_outlined,
+              Hue.blue,
+              l10n.memorizeFromHere,
+              onMemorize,
+            ),
+          action(Icons.copy_outlined, Hue.violet, l10n.copyVerse, onCopy),
+          action(Icons.share_outlined, Hue.teal, l10n.share, onShare),
+          action(Icons.image_outlined, Hue.rose, l10n.asImage, onImage),
           const SizedBox(height: 12),
         ],
       ),

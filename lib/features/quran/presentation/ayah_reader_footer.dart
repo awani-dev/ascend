@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -76,7 +77,7 @@ class AyahReaderFooter extends ConsumerWidget {
                             Icon(
                               Icons.local_fire_department_outlined,
                               size: 20,
-                              color: colors.primary,
+                              color: Hue.orange.of(context).ink,
                             ),
                             const SizedBox(width: 4),
                             Text(format.digits(streak), style: style),

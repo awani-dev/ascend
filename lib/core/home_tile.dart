@@ -1,3 +1,5 @@
+import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,6 +50,7 @@ class _SideBySide extends InheritedWidget {
 class HomeTile extends StatelessWidget {
   const new({
     required this.icon,
+    required this.hue,
     required this.title,
     required this.detail,
     required this.onTap,
@@ -55,6 +58,7 @@ class HomeTile extends StatelessWidget {
   });
 
   final Widget icon;
+  final Hue hue;
   final String title;
 
   /// Null while it is not known yet. A bar keeps its place.
@@ -85,10 +89,7 @@ class HomeTile extends StatelessWidget {
       ),
     };
     return HomeRow(
-      icon: IconTheme.merge(
-        data: IconThemeData(color: colors.primary),
-        child: icon,
-      ),
+      icon: IconBadge.art(icon, hue: hue, size: isNarrow ? 40 : 48),
       title: _Title(title, isNarrow: isNarrow),
       detail: detail,
       trailing: isNarrow
@@ -104,6 +105,7 @@ class HomeTile extends StatelessWidget {
 class NowCard extends StatelessWidget {
   const new({
     required this.icon,
+    required this.hue,
     required this.title,
     required this.detail,
     required this.trailing,
@@ -112,6 +114,7 @@ class NowCard extends StatelessWidget {
   });
 
   final Widget icon;
+  final Hue hue;
   final String title;
   final String? detail;
   final Widget trailing;
@@ -123,7 +126,7 @@ class NowCard extends StatelessWidget {
     return HomeRow(
       isNow: true,
       isNarrow: isNarrow,
-      icon: icon,
+      icon: IconBadge.art(icon, hue: hue, size: isNarrow ? 40 : 48),
       title: _Title(title, isNarrow: isNarrow),
       detail: detail == null ? null : Text(detail!),
       trailing: isNarrow ? null : trailing,
@@ -191,7 +194,7 @@ class HomeRow extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 56),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isNarrow ? Space.lg : Space.xl,
+              horizontal: isNarrow ? Space.md : Space.lg,
               vertical: Space.xs,
             ),
             child: IconTheme.merge(
@@ -199,10 +202,7 @@ class HomeRow extends StatelessWidget {
               child: Row(
                 spacing: isNarrow ? Space.md : Space.lg,
                 children: [
-                  IconTheme.merge(
-                    data: const IconThemeData(size: 28),
-                    child: icon,
-                  ),
+                  icon,
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
@@ -304,7 +305,7 @@ class DaysInARow extends ConsumerWidget {
         Icon(
           Icons.local_fire_department_outlined,
           size: 18,
-          color: colors.primary,
+          color: Hue.orange.of(context).ink,
         ),
         Flexible(
           child: Text(

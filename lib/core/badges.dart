@@ -1,36 +1,32 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An icon on a soft tonal square, used at the start of rows.
 class IconBadge extends StatelessWidget {
-  const new(IconData this.icon, {this.highlighted = false, super.key})
+  const new(IconData this.icon, {required this.hue, this.size = 40, super.key})
     : art = null;
 
   /// Shows [art], which follows the [IconTheme], in place of an icon.
-  const new art(Widget this.art, {this.highlighted = false, super.key})
+  const new art(Widget this.art, {required this.hue, this.size = 40, super.key})
     : icon = null;
 
   final IconData? icon;
   final Widget? art;
-  final bool highlighted;
+  final Hue hue;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final (:ink, :ground) = hue.of(context);
     return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: highlighted ? colors.primary : colors.secondaryContainer,
-        borderRadius: Corners.badge,
-      ),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: ground, borderRadius: Corners.badge),
       child: IconTheme.merge(
-        data: IconThemeData(
-          size: 22,
-          color: highlighted ? colors.onPrimary : colors.onSecondaryContainer,
-        ),
+        data: IconThemeData(size: size * 0.6, color: ink),
         child: Center(child: art ?? Icon(icon)),
       ),
     );

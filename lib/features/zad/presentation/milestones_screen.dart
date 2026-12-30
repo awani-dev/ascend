@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
@@ -49,6 +50,7 @@ class MilestonesScreen extends ConsumerWidget {
             hasScrollBody: false,
             child: EmptyState(
               icon: Icons.flag_outlined,
+              hue: Hue.orange,
               text: l10n.noMilestones,
               action: FilledButton(
                 onPressed: () => unawaited(context.push('/zad/hifz')),

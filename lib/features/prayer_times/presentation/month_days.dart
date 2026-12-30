@@ -179,7 +179,10 @@ class _Names extends ConsumerWidget {
                   spacing: 4,
                   children: [
                     IconTheme.merge(
-                      data: IconThemeData(size: 22, color: color),
+                      data: IconThemeData(
+                        size: 22,
+                        color: DayMoment.ofPrayer(prayer).hue.of(context).ink,
+                      ),
                       child: DayMoment.ofPrayer(prayer).icon,
                     ),
                     Text(

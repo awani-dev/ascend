@@ -96,13 +96,8 @@ components:
     padding: "10px 16px"
     height: "64px"
   icon-badge:
-    backgroundColor: "{colors.secondary-container}"
-    textColor: "{colors.on-secondary-container}"
-    rounded: "{rounded.badge}"
-    size: "40px"
-  icon-badge-highlighted:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "the ground of its Hue"
+    textColor: "the ink of its Hue"
     rounded: "{rounded.badge}"
     size: "40px"
   value-pill:
@@ -129,7 +124,7 @@ Everything else stays calm. Pages are flat, standard Material components on soft
 - The next prayer first, then what to do now
 - Depth from tone, never from shadow
 - One font for the whole app, which the user can choose
-- Outlined icons only
+- Outlined icons only, and those that name a thing have its colour
 - The user picks accent, font, page colour and animation speed; the design must hold with all of them
 
 ## Colors
@@ -229,7 +224,7 @@ At the top today in both calendars, which opens the calendar, and the Qibla. Bel
 - the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 
-All but the list are at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.35 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only what is to do now has a colour.
+All but the list are at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.35 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only what is to do now has a coloured card.
 
 Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 
@@ -243,8 +238,11 @@ On top, and always in view unless the text is very large, is what comes out of i
 
 The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
 
+### Icons
+An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): Quran green, athkar rose, prayers teal, alarms orange, settings violet, reminders amber, memorizing blue. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
+
 ### Badges
-- **IconBadge:** a 40px tonal square with a 22px icon, at the start of rows. Primary when highlighted.
+- **IconBadge:** a 40px square with a 24px icon, at the start of rows; 48px on the wide cards of home. Its colour is a `Hue`: a strong ink on a soft ground of the same colour.
 - **StarBadge:** a 44px star with a number. Primary when finished.
 - **ValuePill:** a short value, such as a count. A number alone needs its word: "19 athkar".
 
@@ -252,10 +250,10 @@ The common choices are chips and the rare ones wait behind a chip called "More".
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-Outlined icons with labels. The marker behind the icon shows the open page. Icons never switch to filled ones.
+Outlined icons with labels. Each has its own `Hue`, and the marker behind the icon of the open page has its ground. Icons never switch to filled ones.
 
 ### Empty pages
-`EmptyState`: an 88px circle with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
+`EmptyState`: an 88px circle in a `Hue` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
 A shader (`shaders/sky.frag`) with clouds, stars and hills. Each alarm that is on has the sky it will ring under (`AlarmSky`), standing still. The light is always at the end of the card, around the switch, and higher the nearer to noon. The words have the rest, where the sky stays dark enough for them. An alarm that is off is a plain card.

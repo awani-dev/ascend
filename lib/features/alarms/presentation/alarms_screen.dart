@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -177,7 +178,10 @@ class _Suggestions extends ConsumerWidget {
           ),
           for (final alarm in suggestions)
             ListTile(
-              leading: const IconBadge(Icons.alarm_add_outlined),
+              leading: const IconBadge(
+                Icons.alarm_add_outlined,
+                hue: Hue.orange,
+              ),
               title: Text(format.alarmRule(alarm)),
               subtitle: Text(format.repeat(alarm.repeat)),
               trailing: const Icon(Icons.chevron_right_outlined),

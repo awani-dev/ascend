@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/confirm.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/data/user_backup.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -22,21 +24,21 @@ class DataSettingsView extends ConsumerWidget {
       children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.upload_file_outlined),
+          leading: const IconBadge(Icons.upload_file_outlined, hue: Hue.blue),
           title: Text(l10n.exportSettings),
           subtitle: Text('${l10n.exportHint}\n${l10n.backupPrivate}'),
           onTap: () => unawaited(_export(context, ref)),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.download_outlined),
+          leading: const IconBadge(Icons.download_outlined, hue: Hue.green),
           title: Text(l10n.importSettings),
           subtitle: Text(l10n.importHint),
           onTap: () => unawaited(_restore(context, ref)),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.restart_alt_outlined),
+          leading: const IconBadge(Icons.restart_alt_outlined, hue: Hue.orange),
           title: Text(l10n.resetSettings),
           subtitle: Text(l10n.resetHint),
           onTap: () => unawaited(_reset(context, ref)),
@@ -44,7 +46,7 @@ class DataSettingsView extends ConsumerWidget {
         if (replacedAt != null)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.undo_outlined),
+            leading: const IconBadge(Icons.undo_outlined, hue: Hue.violet),
             title: Text(l10n.undoReplace),
             subtitle: Text(l10n.backFrom(_date(context, ref, replacedAt))),
             onTap: () async {

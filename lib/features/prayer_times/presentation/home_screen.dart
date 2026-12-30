@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/roomy_column.dart';
@@ -98,7 +99,10 @@ class _Header extends ConsumerWidget {
     // Without a city nobody knows when the day begins.
     final hijri = ref.watch(hijriTodayProvider);
     void openQibla() => unawaited(context.push('/qibla'));
-    const compass = Icon(Icons.explore_outlined);
+    final compass = Icon(
+      Icons.explore_outlined,
+      color: Hue.orange.of(context).ink,
+    );
     return Row(
       spacing: Space.sm,
       children: [

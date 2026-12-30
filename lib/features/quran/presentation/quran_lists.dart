@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/fonts.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -221,6 +222,7 @@ class BookmarkList extends ConsumerWidget {
     if (bookmarks.isEmpty || surahs.isEmpty) {
       return EmptyState(
         icon: Icons.bookmark_border_outlined,
+        hue: Hue.amber,
         text: l10n.noBookmarks,
       );
     }

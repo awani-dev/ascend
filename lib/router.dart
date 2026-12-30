@@ -1,4 +1,5 @@
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
@@ -198,12 +199,13 @@ class _Shell extends StatelessWidget {
     // In the order of the branches. The icons keep their style; the marker
     // behind one shows which page is open.
     final pages = [
-      (Glyph.book, l10n.navQuran),
-      (Glyph.heart, l10n.navAthkar),
-      (Glyph.clock, l10n.navPrayers),
-      (Glyph.alarm, l10n.navAlarms),
-      (Glyph.gear, l10n.navSettings),
+      (Glyph.book, Hue.green, l10n.navQuran),
+      (Glyph.heart, Hue.rose, l10n.navAthkar),
+      (Glyph.clock, Hue.teal, l10n.navPrayers),
+      (Glyph.alarm, Hue.orange, l10n.navAlarms),
+      (Glyph.gear, Hue.violet, l10n.navSettings),
     ];
+    final marker = pages[current].$2.of(context).ground;
     void open(int index) =>
         shell.goBranch(index, initialLocation: index == current);
     // Tablets, unfolded phones and landscape: the width has room for the
@@ -225,11 +227,16 @@ class _Shell extends StatelessWidget {
                     scrollable: true,
                     labelType: NavigationRailLabelType.all,
                     selectedIndex: current,
+                    indicatorColor: marker,
                     onDestinationSelected: open,
                     destinations: [
-                      for (final (index, (glyph, label)) in pages.indexed)
+                      for (final (index, (glyph, hue, label)) in pages.indexed)
                         NavigationRailDestination(
-                          icon: NavIcon(glyph, selected: index == current),
+                          icon: NavIcon(
+                            glyph,
+                            hue: hue,
+                            selected: index == current,
+                          ),
                           label: Text(label),
                         ),
                     ],
@@ -250,11 +257,16 @@ class _Shell extends StatelessWidget {
               body: body,
               bottomNavigationBar: NavigationBar(
                 selectedIndex: current,
+                indicatorColor: marker,
                 onDestinationSelected: open,
                 destinations: [
-                  for (final (index, (glyph, label)) in pages.indexed)
+                  for (final (index, (glyph, hue, label)) in pages.indexed)
                     NavigationDestination(
-                      icon: NavIcon(glyph, selected: index == current),
+                      icon: NavIcon(
+                        glyph,
+                        hue: hue,
+                        selected: index == current,
+                      ),
                       label: label,
                     ),
                 ],

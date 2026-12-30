@@ -1,5 +1,6 @@
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/home_tile.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
@@ -59,6 +60,7 @@ class _Shape extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HomeTile(
     icon: const DrawnIcon(Glyph.book),
+    hue: Hue.green,
     title: context.l10n.navQuran,
     detail: detail,
     onTap: onTap,

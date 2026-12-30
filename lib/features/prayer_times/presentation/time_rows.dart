@@ -124,7 +124,7 @@ class _TimeRow extends ConsumerWidget {
     );
     return CustomPaint(
       painter: _LinePainter(
-        start: _start + 3 + _Symbol.size / 2,
+        start: _start + _Symbol.size / 2,
         rightToLeft: Directionality.of(context) == TextDirection.rtl,
         above: isFirst
             ? null
@@ -148,7 +148,7 @@ class _TimeRow extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            _Symbol(moment, color: foreground, hasRim: !isNext),
+            _Symbol(moment),
             const SizedBox(width: 12),
             Expanded(
               child: NameAndTime(
@@ -186,35 +186,24 @@ class _TimeRow extends ConsumerWidget {
 
 /// The sky at one time of the day, on the line.
 class _Symbol extends StatelessWidget {
-  const new(this.moment, {required this.color, required this.hasRim});
+  const new(this.moment);
 
-  static const size = 34.0;
+  static const size = 40.0;
 
   final DayMoment moment;
-  final Color color;
-
-  /// A rim in the card's colour, so the line stops short of it.
-  final bool hasRim;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: hasRim ? Theme.of(context).colorScheme.surfaceContainer : null,
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(3),
-      child: SizedBox.square(
-        dimension: size,
-        child: Center(
-          child: IconTheme.merge(
-            data: IconThemeData(size: 24, color: color),
-            child: moment.icon,
-          ),
-        ),
+  Widget build(BuildContext context) {
+    final (:ink, :ground) = moment.hue.of(context);
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: ground,
+      child: IconTheme.merge(
+        data: IconThemeData(size: 24, color: ink),
+        child: moment.icon,
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// The line that joins one time to the next, bright as far as the day has come.

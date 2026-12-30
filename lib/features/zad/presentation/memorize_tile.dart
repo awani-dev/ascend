@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/home_tile.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/zad/domain/hifz_due.dart';
@@ -30,6 +31,7 @@ class MemorizeTile extends ConsumerWidget {
     final due = isKnown ? HifzDue.of(plan, surahs) : null;
     return HomeTile(
       icon: const Icon(Icons.school_outlined),
+      hue: Hue.blue,
       title: l10n.memorize,
       detail: due != null
           ? format.places(due) ??

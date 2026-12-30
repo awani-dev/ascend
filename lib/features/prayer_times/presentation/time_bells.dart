@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/haptic_player.dart';
+import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
@@ -186,7 +187,10 @@ class _BellIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconTheme.merge(
-    data: IconThemeData(color: color),
+    // A bell that is silent has no colour.
+    data: IconThemeData(
+      color: mode == BellMode.silent ? color : Hue.amber.of(context).ink,
+    ),
     child: AnimatedSwitcher(
       duration: Motion.of(context, Motion.medium),
       // The new icon swings and comes to rest.
