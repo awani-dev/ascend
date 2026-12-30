@@ -948,9 +948,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fasting => 'Fasting';
 
   @override
-  String get notFasting => 'Not fasting';
-
-  @override
   String get changeAnswer => 'Change answer';
 
   @override
@@ -1149,6 +1146,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String iftarIn(String time) {
     return 'Iftar in $time';
+  }
+
+  @override
+  String dayEndsIn(String time) {
+    return 'Day ends in $time';
+  }
+
+  @override
+  String nightEndsIn(String time) {
+    return 'Night ends in $time';
   }
 
   @override
@@ -1716,6 +1723,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String minutesShort(int count) {
     return '$count min';
+  }
+
+  @override
+  String secondsShort(int count) {
+    return '$count s';
   }
 
   @override

@@ -113,7 +113,7 @@ void main() {
     await tester.settle();
     await tester.tap(find.text('No'));
     await tester.settle();
-    expect(find.text('Not fasting'), findsOneWidget);
+    expect(find.textContaining('Day ends in '), findsOneWidget);
     await tester.leave();
   });
 
@@ -128,7 +128,7 @@ void main() {
     await tester.settle();
     await tester.tap(find.text('No'));
     await tester.settle();
-    await tester.tap(find.text('Undo'));
+    await tester.tap(find.textContaining('Day ends in '));
     await tester.settle();
     await tester.tap(find.text('Yes'));
     await tester.settle();
@@ -146,6 +146,10 @@ void main() {
     await tester.start(app());
     expect(find.text('Fasting today?'), findsNothing);
     expect(find.textContaining('Iftar in'), findsNothing);
+    await tester.leave();
+    // Nor does it count down to the end of the night.
+    await tester.start(app()..clock.now = local(_zone, 2026, 5, 7, 21));
+    expect(find.textContaining('ends in'), findsNothing);
     await tester.leave();
   });
 

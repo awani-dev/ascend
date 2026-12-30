@@ -130,6 +130,18 @@ final class Formatter {
     ].join(' '),
   );
 
+  /// `5 h 4 min 5 s`
+  String shortCountdown(Duration remaining) {
+    final left = remaining.isNegative ? Duration.zero : remaining;
+    return digits(
+      [
+        if (left.inHours > 0) l10n.hoursShort(left.inHours),
+        if (left.inMinutes > 0) l10n.minutesShort(left.inMinutes % 60),
+        l10n.secondsShort(left.inSeconds % 60),
+      ].join(' '),
+    );
+  }
+
   /// `45 minutes`, or `1 hour 30 minutes`: nobody counts 90 minutes.
   String minutes(int count) =>
       count < 60 ? digits(l10n.minutes(count)) : timeLeft(count);

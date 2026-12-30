@@ -90,7 +90,9 @@ final fastingStatusProvider = Provider.autoDispose<FastingStatus>((ref) {
     maghrib: day[Prayer.maghrib],
   );
   final asks = ref.watch(settingsProvider.select((s) => s.fasting.askOnHome));
-  return status == FastingStatus.unanswered && !asks
-      ? FastingStatus.hidden
-      : status;
+  return switch (status) {
+    FastingStatus.unanswered ||
+    FastingStatus.dayOver when !asks => FastingStatus.hidden,
+    _ => status,
+  };
 });

@@ -959,9 +959,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fasting => 'Пост';
 
   @override
-  String get notFasting => 'Без поста';
-
-  @override
   String get changeAnswer => 'Изменить ответ';
 
   @override
@@ -1159,6 +1156,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String iftarIn(String time) {
     return 'Ифтар через $time';
+  }
+
+  @override
+  String dayEndsIn(String time) {
+    return 'До конца дня $time';
+  }
+
+  @override
+  String nightEndsIn(String time) {
+    return 'До конца ночи $time';
   }
 
   @override
@@ -1737,6 +1744,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String minutesShort(int count) {
     return '$count мин';
+  }
+
+  @override
+  String secondsShort(int count) {
+    return '$count с';
   }
 
   @override

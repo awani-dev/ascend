@@ -1767,12 +1767,6 @@ abstract class AppLocalizations {
   /// **'Fasting'**
   String get fasting;
 
-  /// No description provided for @notFasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Not fasting'**
-  String get notFasting;
-
   /// No description provided for @changeAnswer.
   ///
   /// In en, this message translates to:
@@ -2144,6 +2138,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Iftar in {time}'**
   String iftarIn(String time);
+
+  /// No description provided for @dayEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Day ends in {time}'**
+  String dayEndsIn(String time);
+
+  /// No description provided for @nightEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Night ends in {time}'**
+  String nightEndsIn(String time);
 
   /// No description provided for @breakFast.
   ///
@@ -3098,6 +3104,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} min'**
   String minutesShort(int count);
+
+  /// No description provided for @secondsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} s'**
+  String secondsShort(int count);
 
   /// No description provided for @firstReading.
   ///

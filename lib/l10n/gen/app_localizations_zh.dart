@@ -910,9 +910,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fasting => '封斋中';
 
   @override
-  String get notFasting => '未封斋';
-
-  @override
   String get changeAnswer => '更改回答';
 
   @override
@@ -1101,6 +1098,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String iftarIn(String time) {
     return '距开斋 $time';
+  }
+
+  @override
+  String dayEndsIn(String time) {
+    return '距白天结束 $time';
+  }
+
+  @override
+  String nightEndsIn(String time) {
+    return '距夜晚结束 $time';
   }
 
   @override
@@ -1643,6 +1650,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String minutesShort(int count) {
     return '$count 分';
+  }
+
+  @override
+  String secondsShort(int count) {
+    return '$count 秒';
   }
 
   @override

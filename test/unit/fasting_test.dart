@@ -52,8 +52,8 @@ void main() {
 
     test('completes at Maghrib exactly, and otherwise stops asking', () {
       expect(at(maghrib, fasting: true), FastingStatus.completed);
-      expect(at(maghrib, fasting: false), FastingStatus.hidden);
-      expect(at(maghrib), FastingStatus.hidden);
+      expect(at(maghrib, fasting: false), FastingStatus.dayOver);
+      expect(at(maghrib), FastingStatus.dayOver);
     });
 
     test("yesterday's answer does not count today", () {

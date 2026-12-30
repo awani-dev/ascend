@@ -944,9 +944,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fasting => 'रोज़ा है';
 
   @override
-  String get notFasting => 'रोज़ा नहीं';
-
-  @override
   String get changeAnswer => 'जवाब बदलें';
 
   @override
@@ -1144,6 +1141,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String iftarIn(String time) {
     return 'इफ़्तार में $time';
+  }
+
+  @override
+  String dayEndsIn(String time) {
+    return 'दिन ख़त्म होने में $time';
+  }
+
+  @override
+  String nightEndsIn(String time) {
+    return 'रात ख़त्म होने में $time';
   }
 
   @override
@@ -1713,6 +1720,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String minutesShort(int count) {
     return '$count मि';
+  }
+
+  @override
+  String secondsShort(int count) {
+    return '$count से';
   }
 
   @override

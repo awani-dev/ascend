@@ -29,6 +29,9 @@ enum FastingStatus {
   forbidden,
 
   /// Maghrib has passed on a day without fasting, so there is nothing to ask.
+  dayOver,
+
+  /// Not known yet, or the user does not want to be asked.
   hidden;
 
   static FastingStatus resolve({
@@ -40,12 +43,12 @@ enum FastingStatus {
     bool isPlanned = false,
     bool isForbidden = false,
   }) {
-    if (isForbidden) return now.isBefore(maghrib) ? forbidden : hidden;
+    if (isForbidden) return now.isBefore(maghrib) ? forbidden : dayOver;
     // A planned day needs no answer. A no still wins.
     final fasting = answer?.day == today
         ? answer!.fasting
         : (isPlanned ? true : null);
-    if (!now.isBefore(maghrib)) return fasting ?? false ? completed : hidden;
+    if (!now.isBefore(maghrib)) return fasting ?? false ? completed : dayOver;
     return switch (fasting) {
       null => unanswered,
       true => now.isBefore(fajr) ? beforeFajr : FastingStatus.fasting,

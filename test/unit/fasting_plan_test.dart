@@ -208,7 +208,7 @@ void main() {
       isForbidden: true,
     );
     expect(at(noon), FastingStatus.forbidden);
-    expect(at(noon.add(const Duration(hours: 7))), FastingStatus.hidden);
+    expect(at(noon.add(const Duration(hours: 7))), FastingStatus.dayOver);
     final days = FastingDays(
       plan: const FastingPlan(),
       hijriOf: _hijri,

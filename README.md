@@ -191,7 +191,7 @@ On both platforms:
 - [ ] Refuse the location permission and open the app a few times. It does not ask again.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
-- [ ] Turn on **Ask on the home screen** in the fasting settings and answer yes on home. It counts down to Maghrib, then shows the fast as completed. It asks again the next day.
+- [ ] Turn on **Ask on the home screen** in the fasting settings and answer yes on home. It counts down to Maghrib, then shows the fast as completed. It asks again the next day. After a no it counts down to the end of the day, then of the night.
 - [ ] Turn on the system's reduced motion setting. Screens change without animation.
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.

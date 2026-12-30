@@ -229,7 +229,7 @@ On the sky: the city, which can be changed there, and at the other end the compa
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 - one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
 
-Above the cards stands what is about now: a line 36 high in a forbidden time, and the pill of the fast (`FastingPill`), 48 high. It asks, and from Fajr to Maghrib on a day of fasting it has the time left until iftar in the accent colour. After a no it is gone.
+Above the cards stands what is about now: a line 36 high in a forbidden time, and the pill of the fast (`FastingPill`), 48 high. It asks, and from Fajr to Maghrib on a day of fasting it has the time left until iftar in the accent colour. After a no it has the colour of the other cards and counts down to Maghrib, and in the evening to Fajr, with seconds.
 
 Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 

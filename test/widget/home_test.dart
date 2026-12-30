@@ -266,7 +266,7 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the fasting pill asks, then counts down or is gone', (
+  testWidgets('the fasting pill asks, then counts down either way', (
     tester,
   ) async {
     Finder inPill(Finder what) =>
@@ -288,16 +288,24 @@ void main() {
       await tester.tapOn(countdown);
       await tester.tap(find.text('No'));
       await tester.settle(10);
-      expect(inPill(find.byType(Text)), findsNothing);
-      expect(tester.getSize(find.byType(FastingPill)).height, 0);
-      // As long as the message stands, a wrong tap can be taken back.
-      await tester.tap(find.text('Undo'));
-      await tester.settle(10);
+      final day = inPill(find.textContaining('Day ends in $left'));
+      expect(day, findsOneWidget);
+      expect(tester.widget<Text>(day).data, endsWith(' s'));
+      await tester.tapOn(day);
       await tester.tap(find.text('Yes'));
       await tester.settle(10);
       expect(countdown, findsOneWidget);
       await tester.leave();
     }
+  });
+
+  testWidgets('from Maghrib on the fasting pill counts down to Fajr', (
+    tester,
+  ) async {
+    await start(tester, hour: 21);
+    expect(find.text('Yes'), findsNothing);
+    expect(find.textContaining('Night ends in '), findsOneWidget);
+    await tester.leave();
   });
 
   testWidgets('the words in the sky grow with the text of the phone', (

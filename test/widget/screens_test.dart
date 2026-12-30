@@ -137,7 +137,7 @@ void main() {
       await tester.tap(find.text('No'));
       await tester.settle();
       expect(find.text('Fasting today?'), findsNothing);
-      await tester.tap(find.text('Undo'));
+      await tester.tap(find.textContaining('Day ends in '));
       await tester.settle();
       await tester.tap(find.text('Yes'));
       await tester.settle();
@@ -146,7 +146,7 @@ void main() {
       await tester.settle();
       await tester.tap(find.text('No'));
       await tester.settle();
-      expect(find.text('Not fasting'), findsOneWidget);
+      expect(find.textContaining('Day ends in '), findsOneWidget);
       expect((await a.services.fasting.latest())?.fasting, isFalse);
       await tester.leave();
     });

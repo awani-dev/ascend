@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
@@ -25,7 +25,8 @@ final class _ChangingAnswer extends Notifier<bool> {
 }
 
 /// The fast of today. It asks once a day if the user wants that. After a yes,
-/// and on a day of the plan, it counts down to iftar. After a no it is gone.
+/// and on a day of the plan, it counts down to iftar, and after a no to the end
+/// of the day. From Maghrib on, without a fast, it counts down to Fajr.
 class FastingPill extends ConsumerWidget {
   const new({super.key});
 
@@ -51,7 +52,9 @@ class FastingPill extends ConsumerWidget {
         icon: Icons.info_outlined,
         text: Text(context.l10n.noFastingDay),
       ),
-      FastingStatus.notFasting || FastingStatus.hidden => null,
+      FastingStatus.notFasting => const _DayPart(isDay: true),
+      FastingStatus.dayOver => const _DayPart(isDay: false),
+      FastingStatus.hidden => null,
     };
     return FadeSwitcher(
       child: content == null
@@ -116,15 +119,8 @@ class _AnswerButton extends ConsumerWidget {
     ),
     onPressed: () {
       unawaited(HapticFeedback.selectionClick());
-      final changing = ref.read(_changingAnswerProvider.notifier)..stop();
+      ref.read(_changingAnswerProvider.notifier).stop();
       unawaited(ref.read(fastingProvider.notifier).answer(fasting: fasting));
-      // The pill is gone after a no, so this is the way back.
-      if (!fasting) {
-        ScaffoldMessenger.of(context).say(
-          context.l10n.notFasting,
-          action: (label: context.l10n.undo, onTap: changing.start),
-        );
-      }
     },
     child: Text(label),
   );
@@ -141,7 +137,6 @@ class _Countdown extends ConsumerWidget {
     if (maghrib == null || zone == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    // Only the countdown in the sky has seconds.
     final minutes = ref.watch(
       nowProvider.select((now) => maghrib.difference(now).startedMinutes),
     );
@@ -157,12 +152,46 @@ class _Countdown extends ConsumerWidget {
   }
 }
 
+/// The time left of a day without a fast, or of the night after it.
+class _DayPart extends ConsumerWidget {
+  const new({required this.isDay});
+
+  /// From midnight to Maghrib. The night ends at the next Fajr.
+  final bool isDay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final times = ref
+        .watch(prayerScheduleProvider)
+        ?.day(isDay ? today : today.addDays(1))
+        .valueOrNull;
+    if (times == null) return const SizedBox.shrink();
+    final end = times[isDay ? Prayer.maghrib : Prayer.fajr];
+    final l10n = context.l10n;
+    final format = ref.formatter(context);
+    final endsIn = isDay ? l10n.dayEndsIn : l10n.nightEndsIn;
+    final left = end.difference(ref.watch(nowProvider));
+    return _Line(
+      icon: isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+      text: Text(
+        endsIn(format.shortCountdown(left)),
+        semanticsLabel: endsIn(format.timeLeft(left.startedMinutes)),
+        style: const TextStyle(fontFeatures: tabularFigures),
+      ),
+      isQuiet: true,
+      canChange: isDay,
+    );
+  }
+}
+
 /// The fast in a few words.
 class _Line extends ConsumerWidget {
   const new({
     required this.icon,
     required this.text,
     this.end,
+    this.isQuiet = false,
     this.canChange = false,
   });
 
@@ -170,18 +199,23 @@ class _Line extends ConsumerWidget {
   final Widget text;
   final String? end;
 
+  /// Without the color that marks a fast.
+  final bool isQuiet;
+
   /// Whether a tap changes the answer.
   final bool canChange;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final ink = theme.colorScheme.onPrimaryContainer;
+    final ink = isQuiet
+        ? theme.colorScheme.onSurface
+        : theme.colorScheme.onPrimaryContainer;
     return Semantics(
       button: canChange,
       hint: canChange ? context.l10n.changeAnswer : null,
       child: Card(
-        color: theme.colorScheme.primaryContainer,
+        color: isQuiet ? null : theme.colorScheme.primaryContainer,
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

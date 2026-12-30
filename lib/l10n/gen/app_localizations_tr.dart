@@ -945,9 +945,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fasting => 'Oruçlu';
 
   @override
-  String get notFasting => 'Oruçlu değil';
-
-  @override
   String get changeAnswer => 'Yanıtı değiştir';
 
   @override
@@ -1147,6 +1144,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String iftarIn(String time) {
     return 'İftara $time';
+  }
+
+  @override
+  String dayEndsIn(String time) {
+    return 'Günün bitmesine $time';
+  }
+
+  @override
+  String nightEndsIn(String time) {
+    return 'Gecenin bitmesine $time';
   }
 
   @override
@@ -1714,6 +1721,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String minutesShort(int count) {
     return '$count dk';
+  }
+
+  @override
+  String secondsShort(int count) {
+    return '$count sn';
   }
 
   @override
