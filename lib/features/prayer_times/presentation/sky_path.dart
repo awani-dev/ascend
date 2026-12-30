@@ -151,11 +151,28 @@ class SkyPath {
   final double sunset;
   final bool rightToLeft;
 
-  /// The room for the countdown, and below it the room for the way.
-  static ({double figure, double way}) heightsFor(
+  /// The buttons above the countdown.
+  static const barHeight = 48.0;
+
+  /// The height of the whole sky where nothing else asks for room, and the
+  /// least it needs.
+  static ({double usual, double least}) skyHeights(
     BuildContext context,
     double width,
   ) {
+    final bar = MediaQuery.paddingOf(context).top + barHeight;
+    final (:figure, :way) = heightsFor(context, width);
+    return (usual: bar + figure + way, least: bar + (figure + way) * 0.66);
+  }
+
+  /// The room for the countdown, and below it the room for the way. Both share
+  /// a [room] of another height. A way that is too high would be a steep hill,
+  /// so the rest is air around the countdown.
+  static ({double figure, double way}) heightsFor(
+    BuildContext context,
+    double width, {
+    double? room,
+  }) {
     final all =
         [
           width * 0.43,
@@ -166,7 +183,9 @@ class SkyPath {
         (isLowWindow(context) ? 14 : 52);
     // Half of it above the countdown and half below.
     final air = isLowWindow(context) ? 0 : 24;
-    return (figure: all * 0.41 + air + _extraHeight(context), way: all * 0.59);
+    final usual = all + air + _extraHeight(context);
+    final way = all * 0.59 * math.min((room ?? usual) / usual, 1.25);
+    return (figure: (room ?? usual) - way, way: way);
   }
 
   /// The countdown is the largest text of the app already, so it grows less

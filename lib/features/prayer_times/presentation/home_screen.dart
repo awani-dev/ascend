@@ -4,6 +4,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/tokens.dart';
+import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
@@ -11,6 +12,8 @@ import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_panel.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_over_cards.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/support/presentation/support_view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +30,9 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scroll = ScrollController();
   final _skyKey = GlobalKey();
+
+  /// Keeps the cards still under the finger while they are arranged.
+  double? _skyWhileArranging;
 
   /// The part of the sky that is under the status bar, from 0 (overhead) to 1.
   final _behindStatusBar = ValueNotifier<({double from, double to})>((
@@ -58,13 +64,56 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
+  /// On a phone the page scrolls only where the cards leave the sky too little
+  /// room, as with large text.
+  Widget _skyOver(Widget cards, BoxConstraints window) {
+    final (:usual, :least) = SkyPath.skyHeights(context, window.maxWidth);
+    final fixed = _skyWhileArranging ?? (window.maxWidth < 600 ? null : usual);
+    return SkyOverCards(
+      window: window.maxHeight,
+      leastSky: fixed ?? least,
+      mostSky: fixed ?? double.infinity,
+      // The key marks the sky, so the page can tell when it has scrolled away.
+      sky: NextPrayerPanel(skyKey: _skyKey, bar: const _Bar()),
+      cards: cards,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final schedule = ref.watch(prayerScheduleProvider);
-    const bar = _Bar();
     final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     final isArranging = ref.watch(isArrangingHomeProvider);
     final stopArranging = ref.read(isArrangingHomeProvider.notifier).stop;
+    if (!isArranging) {
+      _skyWhileArranging = null;
+    } else if (_skyKey.currentContext?.findRenderObject() case RenderBox(
+      hasSize: true,
+      :final size,
+    )) {
+      _skyWhileArranging ??= size.height;
+    }
+    final cards = ReadableWidth(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          Space.lg,
+          Space.md,
+          Space.lg,
+          Space.lg,
+        ),
+        child: Column(
+          children: [
+            const DeliveryWarning(),
+            const ForbiddenTimeNotice(),
+            const FastingPill(),
+            ArrangedCards(hasTimes: hasTimes),
+            if (hasTimes && !isArranging) const SupportCard(),
+            // For the button that floats above the page.
+            if (isArranging) const SizedBox(height: 72),
+          ],
+        ),
+      ),
+    );
     final page = Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: isArranging
@@ -77,40 +126,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: Stack(
         children: [
           HidesStatusBar(
-            child: SingleChildScrollView(
-              controller: _scroll,
-              child: Column(
-                children: [
-                  // The key marks the sky, so the page can tell when it has
-                  // scrolled away.
-                  if (hasTimes)
-                    NextPrayerPanel(skyKey: _skyKey, bar: bar)
-                  else
-                    KeyedSubtree(
-                      key: _skyKey,
-                      child: schedule == null
-                          ? const NoLocationMessage(bar: bar)
-                          : const NoTimesMessage(bar: bar),
-                    ),
-                  ReadableWidth(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        Space.lg,
-                        Space.md,
-                        Space.lg,
-                        Space.lg,
-                      ),
-                      child: Column(
+            child: LayoutBuilder(
+              builder: (context, window) => SingleChildScrollView(
+                controller: _scroll,
+                child: hasTimes
+                    ? _skyOver(cards, window)
+                    : Column(
                         children: [
-                          const DeliveryWarning(),
-                          const ForbiddenTimeNotice(),
-                          ArrangedCards(hasTimes: hasTimes),
-                          if (hasTimes && !isArranging) const SupportCard(),
+                          KeyedSubtree(
+                            key: _skyKey,
+                            child: schedule == null
+                                ? const NoLocationMessage(bar: _Bar())
+                                : const NoTimesMessage(bar: _Bar()),
+                          ),
+                          cards,
                         ],
                       ),
-                    ),
-                  ),
-                ],
               ),
             ),
           ),
@@ -157,8 +188,6 @@ class _StatusStrip extends StatelessWidget {
 class _Bar extends ConsumerWidget {
   const new();
 
-  static const _height = 48.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -166,10 +195,10 @@ class _Bar extends ConsumerWidget {
     return Padding(
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
       child: SizedBox(
-        height: _height,
+        height: SkyPath.barHeight,
         child: AppBar(
           primary: false,
-          toolbarHeight: _height,
+          toolbarHeight: SkyPath.barHeight,
           backgroundColor: Colors.transparent,
           foregroundColor: Sky.foreground,
           systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(

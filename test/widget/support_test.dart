@@ -76,6 +76,8 @@ void main() {
     expect(find.textContaining('No app on this phone'), findsOneWidget);
     expect(a.store.value.support.isAnswered, isFalse);
     a.device.hasBrowser = true;
+    // The message lies over the button until it leaves.
+    await tester.settle(40);
     await tester.tapOn(find.text('Open Patreon'));
     expect(a.device.links, ['www.patreon.com/cw/ascendapp/membership']);
     expect(find.text(_title), findsNothing);

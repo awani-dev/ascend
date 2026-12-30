@@ -14,7 +14,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_question.dart';
+import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -131,15 +131,13 @@ void main() {
       await tester.leave();
     });
 
-    testWidgets('no leaves a small way back, and yes can be undone', (
-      tester,
-    ) async {
+    testWidgets('no can be taken back, and yes can be undone', (tester) async {
       final a = app();
       await tester.start(a);
       await tester.tap(find.text('No'));
       await tester.settle();
       expect(find.text('Fasting today?'), findsNothing);
-      await tester.tap(find.text('Not fasting'));
+      await tester.tap(find.text('Undo'));
       await tester.settle();
       await tester.tap(find.text('Yes'));
       await tester.settle();
@@ -205,14 +203,13 @@ void main() {
 
   testWidgets('the top bar scrolls away with the page', (tester) async {
     await tester.start(app(), size: const Size(412, 460));
-    final before = tester.getTopLeft(find.text('Algiers')).dy;
     await tester.drag(
       find.byType(Scrollable).first,
       const Offset(0, -250),
       warnIfMissed: false,
     );
     await tester.settle();
-    expect(tester.getTopLeft(find.text('Algiers')).dy, lessThan(before - 200));
+    expect(tester.getBottomLeft(find.text('Algiers')).dy, lessThan(0));
     await tester.openTab('Settings');
     final title = find.descendant(
       of: find.byType(SliverAppBar),
@@ -951,12 +948,8 @@ void main() {
         bar.onDestinationSelected!(2);
         await tester.settle();
         Finder answer(int index) => find.descendant(
-          of: find.byType(FastingQuestion),
+          of: find.byType(FastingPill),
           matching: find.byType(FilledButton).at(index),
-        );
-        final note = find.descendant(
-          of: find.byType(FastingNote),
-          matching: find.byType(TextButton),
         );
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
@@ -968,17 +961,19 @@ void main() {
 
         await tapIn(answer(1), 'fasting countdown');
         final card = find.descendant(
-          of: find.byType(IftarRow),
+          of: find.byType(FastingPill),
           matching: find.byType(InkWell),
         );
         await tapIn(card, 'changing the answer');
         await tapIn(answer(0), 'not fasting');
-        expect(note, findsOneWidget);
-        final day = find.descendant(
-          of: find.byType(UpcomingTimes),
-          matching: find.byIcon(Icons.chevron_right_outlined),
+        expect(
+          find.descendant(
+            of: find.byType(FastingPill),
+            matching: find.byType(FilledButton),
+          ),
+          findsNothing,
         );
-        await tapIn(day, 'day');
+        await tapIn(find.byType(UpcomingTimes), 'day');
         expect(find.byType(DayScreen), findsOneWidget);
         await tester.goBack();
         final date = find.descendant(

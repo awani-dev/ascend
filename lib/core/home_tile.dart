@@ -157,7 +157,6 @@ class HomeRow extends StatelessWidget {
     required this.onTap,
     this.detail,
     this.trailing,
-    this.below,
     this.tooltip,
     this.isNow = false,
     this.isNarrow = false,
@@ -168,9 +167,6 @@ class HomeRow extends StatelessWidget {
   final Widget title;
   final Widget? detail;
   final Widget? trailing;
-
-  /// Part of the card, but not of the button.
-  final Widget? below;
 
   /// Where the button leads, if its words do not say so.
   final String? tooltip;
@@ -242,7 +238,7 @@ class HomeRow extends StatelessWidget {
     return Card(
       color: isNow ? colors.primaryContainer : null,
       clipBehavior: Clip.antiAlias,
-      child: below == null ? button : Column(children: [button, below!]),
+      child: button,
     );
   }
 }

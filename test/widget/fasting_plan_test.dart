@@ -128,7 +128,7 @@ void main() {
     await tester.settle();
     await tester.tap(find.text('No'));
     await tester.settle();
-    await tester.tap(find.text('Not fasting'));
+    await tester.tap(find.text('Undo'));
     await tester.settle();
     await tester.tap(find.text('Yes'));
     await tester.settle();

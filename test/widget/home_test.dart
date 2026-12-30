@@ -6,7 +6,7 @@ import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_question.dart';
+import 'package:ascend/features/fasting/presentation/fasting_pill.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/hijri/presentation/hijri_date_card.dart';
 import 'package:ascend/features/location/domain/location.dart';
@@ -177,37 +177,49 @@ void main() {
     }
   });
 
-  testWidgets('home shows the next two times, and the rest on a page', (
+  testWidgets('home shows the five prayers in a row, the rest on a page', (
     tester,
   ) async {
-    const names = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    void shows(List<String> next) {
-      for (final name in names) {
-        expect(
-          onHome(name),
-          next.contains(name) ? findsOneWidget : findsNothing,
-          reason: name,
-        );
+    const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    void showsRow() {
+      var before = 0.0;
+      for (final name in prayers) {
+        final at = tester.getCenter(onHome(name));
+        expect(at.dx, greaterThan(before), reason: name);
+        expect(at.dy, tester.getCenter(onHome('Fajr')).dy, reason: name);
+        before = at.dx;
       }
+      expect(onHome('Sunrise'), findsNothing);
     }
 
+    bool isMarked(String name) =>
+        tester.widget<Text>(onHome(name)).style!.fontWeight == FontWeight.w700;
+
     await start(tester);
-    shows(['Asr', 'Maghrib']);
+    showsRow();
+    expect(prayers.where(isMarked), ['Asr']);
     await tester.openWholeDay();
-    for (final name in names) {
+    for (final name in [...prayers, 'Sunrise']) {
       expect(inDay(name), findsOneWidget, reason: name);
     }
     await tester.tapOn(find.byTooltip('Next day'));
     await tester.goBack();
     expect(find.byType(DayScreen), findsNothing);
-    shows(['Asr', 'Maghrib']);
     // It opens on the day of the next prayer again.
     await tester.openWholeDay();
     expect(inDay('Today'), findsOneWidget);
     await tester.leave();
-    // The last prayer of a day is followed by the first of the next.
-    await start(tester, hour: 19);
-    shows(['Isha', 'Fajr']);
+    // After the last prayer of a day comes the first of the next.
+    await start(tester, hour: 21);
+    showsRow();
+    expect(prayers.where(isMarked), ['Fajr']);
+    await tester.leave();
+    // Large words stand below each other.
+    await start(tester, scale: 2);
+    expect(
+      tester.getCenter(onHome('Isha')).dy,
+      greaterThan(tester.getCenter(onHome('Fajr')).dy),
+    );
     await tester.leave();
   });
 
@@ -262,27 +274,36 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the iftar countdown has a card all through the fast', (
+  testWidgets('the fasting pill asks, then counts down or is gone', (
     tester,
   ) async {
+    Finder inPill(Finder what) =>
+        find.descendant(of: find.byType(FastingPill), matching: what);
     for (final (hour, left) in [(13, '5 h 10 min'), (17, '1 h 10 min')]) {
       await start(tester, hour: hour, scale: 0.8);
+      expect(
+        find.descendant(
+          of: find.byType(HijriDateCard),
+          matching: find.byType(FilledButton),
+        ),
+        findsNothing,
+      );
       await tester.tap(find.text('Yes'));
       await tester.settle(10);
-      final card = find.descendant(
-        of: find.byType(IftarRow),
-        matching: find.text('Iftar in $left'),
-      );
-      expect(card, findsOneWidget);
+      final countdown = inPill(find.text('Iftar in $left'));
+      expect(countdown, findsOneWidget);
       // A tap still changes the answer.
-      await tester.tapOn(card);
+      await tester.tapOn(countdown);
       await tester.tap(find.text('No'));
       await tester.settle(10);
-      expect(find.textContaining('Iftar'), findsNothing);
-      expect(
-        tester.getCenter(find.text('Not fasting')).dy,
-        closeTo(tester.getCenter(find.textContaining('21 Ramadan')).dy, 4),
-      );
+      expect(inPill(find.byType(Text)), findsNothing);
+      expect(tester.getSize(find.byType(FastingPill)).height, 0);
+      // As long as the message stands, a wrong tap can be taken back.
+      await tester.tap(find.text('Undo'));
+      await tester.settle(10);
+      await tester.tap(find.text('Yes'));
+      await tester.settle(10);
+      expect(countdown, findsOneWidget);
       await tester.leave();
     }
   });
@@ -308,22 +329,35 @@ void main() {
     }
   });
 
-  testWidgets('all buttons are in view without scrolling', (tester) async {
-    for (final (hour, last) in [
-      (14, 'Dhikr counter'),
-      (17, 'Evening athkar'),
-    ]) {
-      await start(tester, hour: hour, size: const Size(412, 915));
-      expect(tester.getRect(find.text('Yes')).bottom, lessThan(915 - 80));
-      for (final label in ['Start reading', 'Memorize', last]) {
-        expect(
-          tester.getRect(find.text(label)).bottom,
-          lessThan(915 - 80),
-          reason: label,
-        );
-      }
+  testWidgets('home fits a phone, and only scrolls where it cannot', (
+    tester,
+  ) async {
+    double overflow() => tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .maxScrollExtent;
+    // With the question, the forbidden time and the athkar all at once.
+    for (final size in const [Size(360, 740), Size(377, 831), Size(412, 915)]) {
+      await start(
+        tester,
+        hour: 17,
+        size: size,
+        calculator: const AdhanDartCalculator(),
+      );
+      expect(find.text('Yes'), findsOneWidget);
+      expect(find.text('After the Asr prayer'), findsOneWidget);
+      expect(overflow(), 0, reason: '$size');
+      expect(
+        tester.getRect(find.byType(DhikrTile)).bottom,
+        lessThanOrEqualTo(size.height - 80),
+        reason: '$size',
+      );
       await tester.leave();
     }
+    // Nothing is cut off with large text.
+    await start(tester, size: const Size(360, 740), scale: 2);
+    expect(overflow(), greaterThan(0));
+    await tester.leave();
   });
 
   testWidgets('times are written as on the phone', (tester) async {

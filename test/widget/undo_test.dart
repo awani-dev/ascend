@@ -39,6 +39,7 @@ void main() {
     (tester) async {
       final app = TestApp(now: now, settings: off);
       await tester.start(app);
+      await tester.openWholeDay();
       expect(find.byTooltip('Asr · Sound · Today'), findsNothing);
       await tester.tapOn(find.byTooltip('Asr · Reminders are off'));
       expect(app.store.value.notifications.enabled, isFalse);

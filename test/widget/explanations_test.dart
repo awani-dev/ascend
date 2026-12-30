@@ -253,7 +253,7 @@ void main() {
     );
     await tester.leave(3);
 
-    await tester.openAll(TestApp(now: now), '/');
+    await tester.openAll(TestApp(now: now), '/day');
     final bell = tester.getSemantics(find.byTooltip(RegExp('^Asr · Sound')));
     expect(bell.hint, 'Change to Vibrate only');
     expect(bell.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);

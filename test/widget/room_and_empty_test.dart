@@ -141,13 +141,12 @@ void main() {
     const size = Size(376, 830);
     await open(tester, '/', size: size, settings: settings);
     for (final text in [
-      ...['Quran', 'Memorize', 'After-prayer athkar'],
+      ...['21 Ramadan', 'Quran', 'Memorize', 'After-prayer athkar'],
     ]) {
       expect(card(text).height, 64, reason: text);
     }
-    // The time until iftar is a line of the card with the date.
-    expect(card('21 Ramadan').height, 64 + 48);
-    expect(card('Iftar in').height, 64 + 48);
+    // The time until iftar is a lower pill of its own.
+    expect(card('Iftar in').height, 48);
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);

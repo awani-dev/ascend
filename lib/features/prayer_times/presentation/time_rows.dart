@@ -13,7 +13,6 @@ class PrayerRow extends ConsumerWidget {
   const new({
     required this.day,
     required this.prayer,
-    this.isOnLine = true,
     this.isLast = false,
     super.key,
   });
@@ -21,10 +20,7 @@ class PrayerRow extends ConsumerWidget {
   final PrayerDay day;
   final Prayer prayer;
 
-  /// Whether it is a stop on the line of the whole day.
-  final bool isOnLine;
-
-  /// Whether that line ends here.
+  /// Whether the line of the day ends here.
   final bool isLast;
 
   @override
@@ -67,11 +63,10 @@ class PrayerRow extends ConsumerWidget {
           ? l10n.sermonAt(atMosque)
           : l10n.iqamaAt(atMosque),
       isCurrent: isCurrent,
-      isNext: isNext && isOnLine,
-      isLow: !isOnLine,
+      isNext: isNext,
       isMain: prayer.isObligatory,
-      isFirst: prayer == Prayer.fajr || !isOnLine,
-      isLast: isLast || !isOnLine,
+      isFirst: prayer == Prayer.fajr,
+      isLast: isLast,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
           : bellDate != null
@@ -92,7 +87,6 @@ class _TimeRow extends ConsumerWidget {
     this.isCurrent = false,
     this.isNext = false,
     this.isMain = false,
-    this.isLow = false,
     this.isFirst = false,
     this.isLast = false,
   });
@@ -114,8 +108,6 @@ class _TimeRow extends ConsumerWidget {
   /// Whether this is one of the five prayers.
   final bool isMain;
 
-  /// Lower on home, where everything has to be in view.
-  final bool isLow;
   final bool isFirst;
   final bool isLast;
 
@@ -160,13 +152,7 @@ class _TimeRow extends ConsumerWidget {
       child: AnimatedContainer(
         duration: Motion.of(context, Motion.long),
         curve: Motion.curve,
-        constraints: BoxConstraints(
-          minHeight: isLow
-              ? 48
-              : isMain
-              ? 60
-              : 54,
-        ),
+        constraints: BoxConstraints(minHeight: isMain ? 60 : 54),
         padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
         decoration: BoxDecoration(
           color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),

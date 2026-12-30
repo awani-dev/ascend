@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/fasting/presentation/fasting_question.dart';
 import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -11,9 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Today's Hijri date with tonight's moon, and what there is to say or ask
-/// about the fast of the day. Opens the calendar, whose first card leads on to
-/// the moon.
+/// Today's Hijri date with tonight's moon. Opens the calendar, whose first card
+/// leads on to the moon.
 class HijriDateCard extends ConsumerWidget {
   const new({super.key});
 
@@ -37,24 +34,12 @@ class HijriDateCard extends ConsumerWidget {
           shade: Sky.night.horizon,
         ),
       ),
-      title: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: Space.sm,
-        children: [
-          // Without a city nobody knows when the day begins.
-          Text(hijri == null ? l10n.calendar : format.hijri(hijri)),
-          FastingNote(
-            color: colors.onSurfaceVariant,
-            activeColor: colors.primary,
-          ),
-        ],
-      ),
+      // Without a city nobody knows when the day begins.
+      title: Text(hijri == null ? l10n.calendar : format.hijri(hijri)),
       trailing: Icon(
         Icons.chevron_right_outlined,
         color: colors.onSurfaceVariant,
       ),
-      below: const Column(children: [FastingQuestion(), IftarRow()]),
       onTap: () => unawaited(context.push('/calendar')),
     );
   }

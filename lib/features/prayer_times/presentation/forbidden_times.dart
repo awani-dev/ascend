@@ -37,55 +37,37 @@ class ForbiddenTimeNotice extends ConsumerWidget {
     final schedule = ref.watch(prayerScheduleProvider);
     if (now == null || schedule == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-    final time = ref.formatter(context).time(now.until, schedule.place.zoneId);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.sm),
-      child: Card(
-        color: colors.secondaryContainer,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => unawaited(context.push('/forbidden-times')),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.xl,
-              vertical: Space.sm,
+    final format = ref.formatter(context);
+    return FilledButton.tonalIcon(
+      // Low, but as easy to hit as every button.
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, 28),
+        tapTargetSize: MaterialTapTargetSize.padded,
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.xs,
+        ),
+        textStyle: Theme.of(context).textTheme.labelMedium,
+      ),
+      onPressed: () => unawaited(context.push('/forbidden-times')),
+      icon: const Icon(Icons.block_outlined, size: 16),
+      // Two lines where both do not fit beside each other.
+      label: Wrap(
+        spacing: Space.sm,
+        children: [
+          if (now.window.time.after case final prayer?)
+            Text(
+              prayer == Prayer.fajr
+                  ? l10n.afterFajrPrayer
+                  : l10n.afterAsrPrayer,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            child: IconTheme.merge(
-              data: IconThemeData(color: colors.onSecondaryContainer),
-              child: DefaultTextStyle.merge(
-                style: text.titleSmall?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-                child: Row(
-                  spacing: Space.lg,
-                  children: [
-                    const Icon(Icons.block_outlined, size: 28),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (now.window.time.after case final prayer?)
-                            Text(
-                              prayer == Prayer.fajr
-                                  ? l10n.afterFajrPrayer
-                                  : l10n.afterAsrPrayer,
-                              style: text.bodySmall?.copyWith(
-                                color: colors.onSecondaryContainer,
-                              ),
-                            ),
-                          Text(l10n.noVoluntaryUntil(time)),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right_outlined),
-                  ],
-                ),
-              ),
+          Text(
+            l10n.noVoluntaryUntil(
+              format.time(now.until, schedule.place.zoneId),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
