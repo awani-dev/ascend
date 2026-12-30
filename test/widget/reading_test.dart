@@ -276,7 +276,6 @@ void main() {
       // Neither the list nor home points there.
       router.go('/quran');
       await tester.load();
-      expect(find.text('Start reading'), findsWidgets);
       expect(find.text('0 of 10'), findsOneWidget);
       await tester.leave(6);
     });
@@ -361,9 +360,9 @@ void main() {
 
     testWidgets('several readings each keep their place', (tester) async {
       await start(tester);
-      router.go('/quran');
+      router.go('/section/quran');
       await tester.load();
-      await tester.tap(find.text('My reading'));
+      await tester.tapOn(find.text('My reading'));
       await tester.load();
       await tester.tap(find.text('New reading'));
       await tester.load();
@@ -397,9 +396,9 @@ void main() {
       expect(find.text('Al-Mulk 1 · Memorizing'), findsOneWidget);
 
       // The first is where it was.
-      router.go('/quran');
+      router.go('/section/quran');
       await tester.load();
-      await tester.tap(find.text('Memorizing'));
+      await tester.tapOn(find.text('Memorizing'));
       await tester.load();
       await tester.tap(find.text('My reading'));
       await tester.load();
@@ -407,9 +406,9 @@ void main() {
       expect((await current()).id, 1);
 
       // Deleting asks first.
-      router.go('/quran');
+      router.go('/section/quran');
       await tester.load();
-      await tester.tap(find.text('My reading'));
+      await tester.tapOn(find.text('My reading'));
       await tester.load();
       await tester.tap(find.byTooltip('Edit reading').last);
       await tester.load();

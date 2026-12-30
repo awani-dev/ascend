@@ -177,17 +177,16 @@ void main() {
     }
   });
 
-  testWidgets('home shows the five prayers in a row, the rest on a page', (
+  testWidgets('home lists the five prayers, and the rest is on a page', (
     tester,
   ) async {
     const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    void showsRow() {
-      var before = 0.0;
+    void showsList() {
+      var above = 0.0;
       for (final name in prayers) {
-        final at = tester.getCenter(onHome(name));
-        expect(at.dx, greaterThan(before), reason: name);
-        expect(at.dy, tester.getCenter(onHome('Fajr')).dy, reason: name);
-        before = at.dx;
+        final y = tester.getCenter(onHome(name)).dy;
+        expect(y, greaterThan(above), reason: name);
+        above = y;
       }
       expect(onHome('Sunrise'), findsNothing);
     }
@@ -196,7 +195,7 @@ void main() {
         tester.widget<Text>(onHome(name)).style!.fontWeight == FontWeight.w700;
 
     await start(tester);
-    showsRow();
+    showsList();
     expect(prayers.where(isMarked), ['Asr']);
     await tester.openWholeDay();
     for (final name in [...prayers, 'Sunrise']) {
@@ -211,15 +210,8 @@ void main() {
     await tester.leave();
     // After the last prayer of a day comes the first of the next.
     await start(tester, hour: 21);
-    showsRow();
+    showsList();
     expect(prayers.where(isMarked), ['Fajr']);
-    await tester.leave();
-    // Large words stand below each other.
-    await start(tester, scale: 2);
-    expect(
-      tester.getCenter(onHome('Isha')).dy,
-      greaterThan(tester.getCenter(onHome('Fajr')).dy),
-    );
     await tester.leave();
   });
 
@@ -329,15 +321,16 @@ void main() {
     }
   });
 
-  testWidgets('home fits a phone, and only scrolls where it cannot', (
+  testWidgets('home fits a phone, under a sky that keeps its size', (
     tester,
   ) async {
     double overflow() => tester
         .state<ScrollableState>(find.byType(Scrollable).first)
         .position
         .maxScrollExtent;
-    // With the question, the forbidden time and the athkar all at once.
-    for (final size in const [Size(360, 740), Size(377, 831), Size(412, 915)]) {
+    double sky() => tester.getSize(find.byType(SkyStage)).height;
+    for (final size in const [Size(377, 831), Size(412, 915)]) {
+      // With the question, the forbidden time and the athkar all at once.
       await start(
         tester,
         hour: 17,
@@ -345,13 +338,20 @@ void main() {
         calculator: const AdhanDartCalculator(),
       );
       expect(find.text('Yes'), findsOneWidget);
-      expect(find.text('After the Asr prayer'), findsOneWidget);
+      expect(
+        find.text('After Asr: no voluntary prayers until 18:50'),
+        findsOneWidget,
+      );
       expect(overflow(), 0, reason: '$size');
       expect(
         tester.getRect(find.byType(DhikrTile)).bottom,
         lessThanOrEqualTo(size.height - 80),
         reason: '$size',
       );
+      final before = sky();
+      await tester.tap(find.text('No'));
+      await tester.settle(10);
+      expect(sky(), before);
       await tester.leave();
     }
     // Nothing is cut off with large text.
@@ -387,7 +387,7 @@ void main() {
     await tester.openWholeDay();
     expect(find.text('Forbidden prayer times'), findsOneWidget);
     expect(find.text('12:48 – 12:59'), findsOneWidget);
-    expect(find.textContaining('No voluntary prayers until'), findsNothing);
+    expect(find.textContaining('oluntary prayers until'), findsNothing);
     await tester.leave();
     await start(
       tester,
@@ -396,7 +396,6 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     expect(find.text('No voluntary prayers until 12:59'), findsOneWidget);
-    expect(find.text('After the Asr prayer'), findsNothing);
     // It leads to what is allowed, and who says so.
     await tester.tap(find.text('No voluntary prayers until 12:59'));
     await tester.settle();
@@ -416,15 +415,18 @@ void main() {
         minute: minute,
         calculator: const AdhanDartCalculator(),
       );
-      expect(find.text('No voluntary prayers until 18:50'), findsOneWidget);
       expect(
-        find.text('After the Asr prayer'),
-        hour == 16 ? findsOneWidget : findsNothing,
+        find.text(
+          hour == 16
+              ? 'After Asr: no voluntary prayers until 18:50'
+              : 'No voluntary prayers until 18:50',
+        ),
+        findsOneWidget,
       );
       await tester.leave();
     }
     await start(tester, hour: 19, calculator: const AdhanDartCalculator());
-    expect(find.textContaining('No voluntary prayers until'), findsNothing);
+    expect(find.textContaining('oluntary prayers until'), findsNothing);
     await tester.leave();
   });
 

@@ -149,7 +149,6 @@ final _custom = AppSettings(
     belowSize: 90,
     font: QuranFont.scheherazade,
     keepAwake: false,
-    resume: false,
     layout: QuranLayout.verses,
     page: QuranPage.sepia,
     dailyGoal: 25,

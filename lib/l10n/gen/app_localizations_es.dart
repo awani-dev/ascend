@@ -826,13 +826,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepAwake => 'Mantener la pantalla encendida al leer';
 
   @override
-  String get resumeReading => '«Seguir leyendo» en la página del Corán';
-
-  @override
-  String get resumeReadingHint =>
-      'Tu lugar se guarda en ambos casos. La pantalla de inicio siempre tiene el botón.';
-
-  @override
   String get hijriCalendar => 'Calendario hiyri';
 
   @override
@@ -1716,9 +1709,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get copied => 'Copiado';
 
   @override
-  String get continueReading => 'Seguir leyendo';
-
-  @override
   String get highLatitudeHint =>
       'Otra opción para las noches cortas puede ayudar.';
 
@@ -1743,7 +1733,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get readingsHint =>
-      'Solo «Seguir leyendo» guarda tu lugar y cuenta para tu objetivo. Abrir una sura, un marcador o un resultado de búsqueda no cambia nada.';
+      'Abrir el Corán desde el inicio guarda tu lugar y cuenta para tu objetivo. Abrir una sura, un marcador o un resultado de búsqueda no cambia nada.';
 
   @override
   String get newReading => 'Nueva lectura';
@@ -1854,7 +1844,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Cuentan los versículos que lees con «Seguir leyendo», cada uno una vez al día. Solo tú lo ves.';
+      'Cuentan los versículos que lees al abrir el Corán desde el inicio, cada uno una vez al día. Solo tú ves esto.';
 
   @override
   String versesToday(String count, String goal) {
@@ -2259,6 +2249,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String noVoluntaryUntil(String time) {
     return 'Sin oraciones voluntarias hasta las $time';
+  }
+
+  @override
+  String noVoluntaryAfter(String prayer, String time) {
+    return 'Tras $prayer: sin oración voluntaria hasta las $time';
   }
 
   @override

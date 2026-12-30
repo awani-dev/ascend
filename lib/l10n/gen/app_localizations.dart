@@ -1551,18 +1551,6 @@ abstract class AppLocalizations {
   /// **'Keep the screen on while reading'**
   String get keepAwake;
 
-  /// No description provided for @resumeReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue reading on the Quran page'**
-  String get resumeReading;
-
-  /// No description provided for @resumeReadingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your place is kept either way. Home always has the button.'**
-  String get resumeReadingHint;
-
   /// No description provided for @hijriCalendar.
   ///
   /// In en, this message translates to:
@@ -3087,12 +3075,6 @@ abstract class AppLocalizations {
   /// **'Copied'**
   String get copied;
 
-  /// No description provided for @continueReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue reading'**
-  String get continueReading;
-
   /// No description provided for @highLatitudeHint.
   ///
   /// In en, this message translates to:
@@ -3132,7 +3114,7 @@ abstract class AppLocalizations {
   /// No description provided for @readingsHint.
   ///
   /// In en, this message translates to:
-  /// **'Only Continue reading keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.'**
+  /// **'Opening the Quran from home keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.'**
   String get readingsHint;
 
   /// No description provided for @newReading.
@@ -3312,7 +3294,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyGoalHint.
   ///
   /// In en, this message translates to:
-  /// **'Verses you read with Continue reading count, each once a day. Only you see this.'**
+  /// **'Verses you read after opening the Quran from home count, each once a day. Only you see this.'**
   String get dailyGoalHint;
 
   /// No description provided for @versesToday.
@@ -4046,6 +4028,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No voluntary prayers until {time}'**
   String noVoluntaryUntil(String time);
+
+  /// No description provided for @noVoluntaryAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After {prayer}: no voluntary prayers until {time}'**
+  String noVoluntaryAfter(String prayer, String time);
 
   /// No description provided for @forbiddenTimesHint.
   ///

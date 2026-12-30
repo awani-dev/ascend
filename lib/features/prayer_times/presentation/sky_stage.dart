@@ -232,14 +232,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final span = widget.span;
-        final heights = SkyPath.heightsFor(
-          context,
-          width,
-          room:
-              constraints.maxHeight -
-              MediaQuery.paddingOf(context).top -
-              SkyPath.barHeight,
-        );
+        final heights = SkyPath.heightsFor(context, width);
         final path = SkyPath.of(
           span,
           size: Size(width, heights.way),

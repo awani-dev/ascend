@@ -820,13 +820,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get keepAwake => 'Okurken ekranı açık tut';
 
   @override
-  String get resumeReading => 'Kur’an sayfasında “Okumaya devam et”';
-
-  @override
-  String get resumeReadingHint =>
-      'Kaldığınız yer her durumda saklanır. Düğme ana sayfada her zaman vardır.';
-
-  @override
   String get hijriCalendar => 'Hicri takvim';
 
   @override
@@ -1707,9 +1700,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get copied => 'Kopyalandı';
 
   @override
-  String get continueReading => 'Okumaya devam et';
-
-  @override
   String get highLatitudeHint =>
       'Kısa geceler için başka bir seçim yardımcı olabilir.';
 
@@ -1734,7 +1724,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get readingsHint =>
-      'Yalnızca “Okumaya devam et” yerinizi saklar ve hedefinize sayılır. Bir sure, yer işareti veya arama sonucu açmak hiçbir şeyi değiştirmez.';
+      'Kur’an’ı ana ekrandan açmak yerinizi saklar ve hedefinize sayılır. Bir sure, yer işareti veya arama sonucu açmak hiçbir şeyi değiştirmez.';
 
   @override
   String get newReading => 'Yeni okuma';
@@ -1844,7 +1834,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      '“Okumaya devam et” ile okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz.';
+      'Kur’an’ı ana ekrandan açıp okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz.';
 
   @override
   String versesToday(String count, String goal) {
@@ -2247,6 +2237,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String noVoluntaryUntil(String time) {
     return 'Saat $time olana kadar nafile namaz kılınmaz';
+  }
+
+  @override
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer sonrası $time olana kadar nafile yok';
   }
 
   @override

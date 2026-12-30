@@ -7,7 +7,6 @@ import 'package:ascend/core/search_field.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/go_to_sheet.dart';
 import 'package:ascend/features/quran/presentation/quran_lists.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
@@ -31,7 +30,6 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
     final l10n = context.l10n;
     final loaded = ref.watch(surahsProvider);
     final surahs = loaded.value ?? const [];
-    final resume = ref.watch(settingsProvider.select((s) => s.quran.resume));
     final hasZad = ref.watch(settingsProvider.select((s) => s.zad.isShown));
     final reading = ref.watch(readingsProvider).value?.current;
     final query = _query.trim();
@@ -55,10 +53,6 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                   ),
                 ),
                 if (query.isEmpty) ...[
-                  if (resume && reading != null && surahs.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: ContinueCard(surahs: surahs, reading: reading),
-                    ),
                   if (hasZad && surahs.isNotEmpty)
                     SliverToBoxAdapter(
                       child: Padding(

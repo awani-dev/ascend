@@ -818,13 +818,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get keepAwake => 'পড়ার সময় স্ক্রিন চালু রাখুন';
 
   @override
-  String get resumeReading => 'কুরআন পেজে “পড়া চালিয়ে যান”';
-
-  @override
-  String get resumeReadingHint =>
-      'আপনার জায়গা দুই ক্ষেত্রেই মনে রাখা হয়। হোম পেজে বোতামটি সব সময় থাকে।';
-
-  @override
   String get hijriCalendar => 'হিজরি ক্যালেন্ডার';
 
   @override
@@ -1699,9 +1692,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get copied => 'কপি হয়েছে';
 
   @override
-  String get continueReading => 'পড়া চালিয়ে যান';
-
-  @override
   String get highLatitudeHint =>
       'ছোট রাতের জন্য অন্য কোনো বিকল্প সাহায্য করতে পারে।';
 
@@ -1726,7 +1716,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get readingsHint =>
-      'শুধু “পড়া চালিয়ে যান” আপনার স্থান মনে রাখে এবং লক্ষ্যে গণনা হয়। কোনো সূরা, বুকমার্ক বা অনুসন্ধানের ফল খুললে কিছুই বদলায় না।';
+      'হোম থেকে কুরআন খুললে আপনার স্থান মনে রাখা হয় এবং লক্ষ্যে গণনা হয়। কোনো সূরা, বুকমার্ক বা অনুসন্ধানের ফল খুললে কিছুই বদলায় না।';
 
   @override
   String get newReading => 'নতুন পাঠ';
@@ -1836,7 +1826,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      '“পড়া চালিয়ে যান” দিয়ে পড়া আয়াত গোনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনি দেখেন।';
+      'হোম থেকে কুরআন খুলে পড়া আয়াত গণনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনিই দেখেন।';
 
   @override
   String versesToday(String count, String goal) {
@@ -2235,6 +2225,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String noVoluntaryUntil(String time) {
     return '$time পর্যন্ত নফল নামাজ নেই';
+  }
+
+  @override
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer-এর পর $time পর্যন্ত নফল নেই';
   }
 
   @override

@@ -239,8 +239,8 @@ On both platforms:
 - [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] Open home by day and by night. The line, the names and the countdown are in the same places. Drag the sun over the names: they stay easy to read and step aside for it. In the middle of the night the sun leaves on one side and comes back on the other.
-- [ ] Read a few verses, go back to home, and tap Continue reading. It opens the same verse.
-- [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Continue reading still opens the earlier place, and the count for today stays the same.
+- [ ] Read a few verses, go back to home, and tap Quran. It opens the same verse.
+- [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Quran on home still opens the earlier place, and the count for today stays the same.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
@@ -285,7 +285,7 @@ On both platforms:
 - [ ] iPhone: the alarm editor has a Snooze switch, and there is no quiet start.
 - [ ] Use TalkBack and VoiceOver on home, alarms and settings.
 - [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
-- [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Continue reading has not moved.
+- [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Quran on home has not moved.
 - [ ] Turn on TalkBack or VoiceOver in a session. It does not read out covered words.
 - [ ] Switch on Dhikr as a third step and finish one round in the counter. The Today card ticks it off.
 - [ ] Turn on "Remind me" under Settings, Quran, after a prayer. With verses due it arrives 30 minutes after that prayer and names them, and a tap opens them. Finish the reviews before it the next day: it does not come. The alarms and other reminders are unchanged.

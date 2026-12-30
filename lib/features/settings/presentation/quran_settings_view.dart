@@ -1,8 +1,14 @@
+import 'dart:async';
+
 import 'package:ascend/core/controls/reset_page.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
+import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/quran_text_settings.dart';
+import 'package:ascend/features/quran/presentation/reading_controller.dart';
+import 'package:ascend/features/quran/presentation/readings_sheet.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/zad/presentation/zad_settings_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +22,7 @@ class QuranSettingsView extends ConsumerWidget {
     final l10n = context.l10n;
     final quran = ref.watch(settingsProvider.select((s) => s.quran));
     final hasZad = ref.watch(settingsProvider.select((s) => s.zad.isShown));
+    final reading = ref.watch(readingsProvider).value?.current;
     void set(QuranSettings value) =>
         ref.change((s) => s.copyWith(quran: value));
     return SettingsColumn(
@@ -38,11 +45,12 @@ class QuranSettingsView extends ConsumerWidget {
           value: quran.keepAwake,
           onChanged: (v) => set(quran.copyWith(keepAwake: v)),
         ),
-        SettingSwitch(
-          title: l10n.resumeReading,
-          subtitle: l10n.resumeReadingHint,
-          value: quran.resume,
-          onChanged: (v) => set(quran.copyWith(resume: v)),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.readings),
+          subtitle: reading == null ? null : Text(reading.nameIn(context)),
+          trailing: choiceIcon,
+          onTap: () => unawaited(showReadingsSheet(context)),
         ),
         const SettingsBreak(),
         ResetPage(

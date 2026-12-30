@@ -38,36 +38,62 @@ class ForbiddenTimeNotice extends ConsumerWidget {
     if (now == null || schedule == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    return FilledButton.tonalIcon(
-      // Low, but as easy to hit as every button.
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 28),
-        tapTargetSize: MaterialTapTargetSize.padded,
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.md,
-          vertical: Space.xs,
-        ),
-        textStyle: Theme.of(context).textTheme.labelMedium,
-      ),
-      onPressed: () => unawaited(context.push('/forbidden-times')),
-      icon: const Icon(Icons.block_outlined, size: 16),
-      // Two lines where both do not fit beside each other.
-      label: Wrap(
-        spacing: Space.sm,
-        children: [
-          if (now.window.time.after case final prayer?)
-            Text(
-              prayer == Prayer.fajr
-                  ? l10n.afterFajrPrayer
-                  : l10n.afterAsrPrayer,
-              style: const TextStyle(fontWeight: FontWeight.w700),
-            ),
-          Text(
-            l10n.noVoluntaryUntil(
-              format.time(now.until, schedule.place.zoneId),
+    final colors = Theme.of(context).colorScheme;
+    final until = format.time(now.until, schedule.place.zoneId);
+    final after = now.window.time.after;
+    void open() => unawaited(context.push('/forbidden-times'));
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      onTap: open,
+      label: [
+        if (after != null)
+          if (after == Prayer.fajr)
+            l10n.afterFajrPrayer
+          else
+            l10n.afterAsrPrayer,
+        l10n.noVoluntaryUntil(until),
+      ].join(', '),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: Space.sm),
+        child: Card(
+          color: colors.secondaryContainer,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: open,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+              child: Row(
+                spacing: Space.md,
+                children: [
+                  Icon(
+                    Icons.block_outlined,
+                    size: 20,
+                    color: colors.onSecondaryContainer,
+                  ),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        after == null
+                            ? l10n.noVoluntaryUntil(until)
+                            : l10n.noVoluntaryAfter(
+                                format.prayer(after),
+                                until,
+                              ),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: colors.onSecondaryContainer),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

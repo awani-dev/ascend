@@ -143,7 +143,7 @@ void main() {
     for (final text in [
       ...['21 Ramadan', 'Quran', 'Memorize', 'After-prayer athkar'],
     ]) {
-      expect(card(text).height, 64, reason: text);
+      expect(card(text).height, 56, reason: text);
     }
     // The time until iftar is a lower pill of its own.
     expect(card('Iftar in').height, 48);

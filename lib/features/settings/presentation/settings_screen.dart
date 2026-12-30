@@ -201,7 +201,7 @@ List<_Entry> _entries(
       l.dhikrThird,
       l.timePerDay,
       l.keepAwake,
-      l.resumeReading,
+      l.readings,
       l.resetPage,
     ],
     path: SettingsSection.quran.path,

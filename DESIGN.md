@@ -222,14 +222,14 @@ Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A ro
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-On the sky: the city, which can be changed there, and at the other end the compass, which opens the Qibla. The sky takes the room that the cards leave (`SkyOverCards`), so a phone about 740 high or more needs no scrolling. Under it, cards that are all 64 high as long as their words fit (`HomeRow`), in this order:
+On the sky: the city, which can be changed there, and at the other end the compass, which opens the Qibla. The sky has one size on a phone, low enough for everything below it to fit on most of them. Under it, cards that are all 56 high as long as their words fit (`HomeRow`), in this order:
 
 - the Hijri date with the moon, which opens the calendar.
-- the five prayers in a row, with the next one marked. A tap opens `/day`. Large text makes it a list
+- the five prayers as a list of rows 32 high, with the next one marked. A tap opens `/day`
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 - one row that is the athkar of the morning or evening while they are due (`NowCard`), and the dhikr counter otherwise
 
-Above the cards stands what is about now: a small pill in a forbidden time, and the pill of the fast (`FastingPill`), 48 high. It asks, and from Fajr to Maghrib on a day of fasting it has the time left until iftar in the accent colour. After a no it is gone.
+Above the cards stands what is about now: a line 36 high in a forbidden time, and the pill of the fast (`FastingPill`), 48 high. It asks, and from Fajr to Maghrib on a day of fasting it has the time left until iftar in the accent colour. After a no it is gone.
 
 Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 

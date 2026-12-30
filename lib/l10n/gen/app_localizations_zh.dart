@@ -794,12 +794,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keepAwake => '阅读时保持屏幕常亮';
 
   @override
-  String get resumeReading => '在古兰经页面显示“继续阅读”';
-
-  @override
-  String get resumeReadingHint => '无论开关与否，都会保留您的位置。首页始终有此按钮。';
-
-  @override
   String get hijriCalendar => '伊斯兰历';
 
   @override
@@ -1636,9 +1630,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get copied => '已复制';
 
   @override
-  String get continueReading => '继续阅读';
-
-  @override
   String get highLatitudeHint => '换一种短夜选项也许可以解决。';
 
   @override
@@ -1661,7 +1652,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readings => '阅读计划';
 
   @override
-  String get readingsHint => '只有“继续阅读”会记住您的位置并计入目标。打开章节、书签或搜索结果不会改变任何内容。';
+  String get readingsHint => '从首页打开古兰经会记住您的位置并计入目标。打开章节、书签或搜索结果不会改变任何内容。';
 
   @override
   String get newReading => '新建阅读';
@@ -1766,7 +1757,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyGoal => '每日目标';
 
   @override
-  String get dailyGoalHint => '通过“继续阅读”读的经文会计入，每节每天一次。只有您能看到。';
+  String get dailyGoalHint => '从首页打开古兰经后读过的经文会计入，每节每天一次。只有您能看到。';
 
   @override
   String versesToday(String count, String goal) {
@@ -2153,6 +2144,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String noVoluntaryUntil(String time) {
     return '$time 之前不礼副功拜';
+  }
+
+  @override
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer之后，$time 前不礼副功拜';
   }
 
   @override

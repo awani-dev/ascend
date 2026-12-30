@@ -154,6 +154,8 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
               ],
             ),
           ],
+          // For the button that floats above the page.
+          const SizedBox(height: 72),
         ] else if (shown.isEmpty)
           TextButton(
             onPressed: ref.read(isArrangingHomeProvider.notifier).start,

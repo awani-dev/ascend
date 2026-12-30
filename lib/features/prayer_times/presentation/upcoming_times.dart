@@ -1,18 +1,17 @@
 import 'dart:async';
 
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/time_text.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
+import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/time_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The five prayers in a row, with the next one marked. After Isha they are
-/// tomorrow's. A tap opens the page with the whole day.
+/// The five prayers, with the next one marked. After Isha they are tomorrow's.
+/// A tap opens the page with the whole day, which has the bells.
 class UpcomingTimes extends ConsumerWidget {
   const new({super.key});
 
@@ -24,27 +23,16 @@ class UpcomingTimes extends ConsumerWidget {
     final day = schedule.day(next.day).valueOrNull;
     if (day == null) return const SizedBox.shrink();
     final format = ref.formatter(context);
-    final times = [
+    final rows = [
       for (final prayer in Prayer.values)
         if (prayer.isObligatory)
-          (
+          _Row(
+            prayer: prayer,
             name: format.prayer(prayer, weekday: next.day.weekday),
             time: format.time(day[prayer], schedule.place.zoneId),
             isNext: prayer == next.prayer,
             hasPassed: prayer.index < next.prayer.index,
           ),
-    ];
-    // Five columns would have to shrink large words.
-    final isList = context.hasLargeText;
-    final cells = [
-      for (final (:name, :time, :isNext, :hasPassed) in times)
-        _Cell(
-          name: name,
-          time: time,
-          isNext: isNext,
-          hasPassed: hasPassed,
-          isWide: isList,
-        ),
     ];
     void open() => unawaited(context.push('/day'));
     return Tooltip(
@@ -52,10 +40,7 @@ class UpcomingTimes extends ConsumerWidget {
       child: Semantics(
         button: true,
         excludeSemantics: true,
-        label: [
-          for (final (:name, :time, isNext: _, hasPassed: _) in times)
-            '$name, $time',
-        ].join('\n'),
+        label: [for (final row in rows) '${row.name}, ${row.time}'].join('\n'),
         onTap: open,
         child: Card(
           clipBehavior: Clip.antiAlias,
@@ -63,13 +48,7 @@ class UpcomingTimes extends ConsumerWidget {
             onTap: open,
             child: Padding(
               padding: const EdgeInsets.all(Space.xs),
-              child: isList
-                  ? Column(children: cells)
-                  : Row(
-                      children: [
-                        for (final cell in cells) Expanded(child: cell),
-                      ],
-                    ),
+              child: Column(children: rows),
             ),
           ),
         ),
@@ -78,64 +57,56 @@ class UpcomingTimes extends ConsumerWidget {
   }
 }
 
-/// One prayer: its name over its time, or beside it.
-class _Cell extends StatelessWidget {
+class _Row extends StatelessWidget {
   const new({
+    required this.prayer,
     required this.name,
     required this.time,
     required this.isNext,
     required this.hasPassed,
-    required this.isWide,
   });
 
+  final Prayer prayer;
   final String name;
   final String time;
   final bool isNext;
   final bool hasPassed;
-  final bool isWide;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     final ink = isNext
         ? colors.onPrimaryContainer
         : hasPassed
         ? colors.onSurfaceVariant
         : colors.onSurface;
-    final weight = isNext ? FontWeight.w700 : null;
-    final nameText = Text(
-      name,
-      style: text.labelMedium?.copyWith(color: ink, fontWeight: weight),
-    );
-    // Beside each other, times need small letters for AM and PM.
-    final timeStyle = text.titleSmall!.copyWith(
+    final style = Theme.of(context).textTheme.titleSmall?.copyWith(
       color: ink,
-      fontWeight: weight,
+      fontWeight: isNext ? FontWeight.w700 : null,
       fontFeatures: tabularFigures,
     );
-    final timeText = isWide
-        ? Text(time, style: timeStyle)
-        : Text.rich(timeBesideOthers(time, timeStyle));
-    return DecoratedBox(
+    return Container(
+      // Low, because all of home has to be in view.
+      constraints: const BoxConstraints(minHeight: 32),
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       decoration: BoxDecoration(
         color: isNext ? colors.primaryContainer : null,
         borderRadius: Corners.inner,
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: isWide ? Space.lg : 2,
-          vertical: Space.sm,
-        ),
-        child: isWide
-            ? NameAndTime(name: nameText, time: timeText)
-            : Column(
-                spacing: Space.xs,
-                children: [
-                  for (final line in [nameText, timeText])
-                    FittedBox(fit: BoxFit.scaleDown, child: line),
-                ],
-              ),
+      child: Row(
+        spacing: Space.md,
+        children: [
+          IconTheme.merge(
+            data: IconThemeData(size: 20, color: ink),
+            child: DayMoment.ofPrayer(prayer).icon,
+          ),
+          Expanded(
+            child: NameAndTime(
+              name: Text(name, style: style),
+              time: Text(time, style: style),
+            ),
+          ),
+        ],
       ),
     );
   }

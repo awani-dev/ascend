@@ -142,7 +142,6 @@ final class QuranSettings {
     this.belowSize = AppearanceSettings.defaultBelowSize,
     this.font = QuranFont.amiriQuran,
     this.keepAwake = true,
-    this.resume = true,
     this.layout = QuranLayout.ayah,
     this.page = QuranPage.app,
     this.dailyGoal = defaultDailyGoal,
@@ -157,7 +156,6 @@ final class QuranSettings {
     belowSize: AppearanceSettings.belowSizeFrom(json),
     font: QuranFont.values.byName(json['font']! as String),
     keepAwake: json['keepAwake']! as bool,
-    resume: json['resume']! as bool,
     // Saved as layout before verse by verse existed. That value is left
     // behind, so everyone starts with the new way of reading.
     layout: QuranLayout.values.byName(json['view'] as String? ?? 'ayah'),
@@ -181,7 +179,6 @@ final class QuranSettings {
   final int belowSize;
   final QuranFont font;
   final bool keepAwake;
-  final bool resume;
   final QuranLayout layout;
   final QuranPage page;
 
@@ -196,7 +193,6 @@ final class QuranSettings {
     int? belowSize,
     QuranFont? font,
     bool? keepAwake,
-    bool? resume,
     QuranLayout? layout,
     QuranPage? page,
     int? dailyGoal,
@@ -206,7 +202,6 @@ final class QuranSettings {
     belowSize: belowSize ?? this.belowSize,
     font: font ?? this.font,
     keepAwake: keepAwake ?? this.keepAwake,
-    resume: resume ?? this.resume,
     layout: layout ?? this.layout,
     page: page ?? this.page,
     dailyGoal: dailyGoal ?? this.dailyGoal,
@@ -218,7 +213,6 @@ final class QuranSettings {
     'belowSize': belowSize,
     'font': font.name,
     'keepAwake': keepAwake,
-    'resume': resume,
     'view': layout.name,
     'page': page.name,
     'dailyGoal': dailyGoal,

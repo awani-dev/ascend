@@ -834,13 +834,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get keepAwake => 'Не гасить экран при чтении';
 
   @override
-  String get resumeReading => '«Продолжить чтение» на странице Корана';
-
-  @override
-  String get resumeReadingHint =>
-      'Ваше место сохраняется в любом случае. На главной кнопка есть всегда.';
-
-  @override
   String get hijriCalendar => 'Календарь хиджры';
 
   @override
@@ -1730,9 +1723,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get copied => 'Скопировано';
 
   @override
-  String get continueReading => 'Продолжить чтение';
-
-  @override
   String get highLatitudeHint =>
       'Может помочь другой вариант для коротких ночей.';
 
@@ -1757,7 +1747,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readingsHint =>
-      'Только «Продолжить чтение» хранит ваше место и засчитывается в цель. Открытие суры, закладки или результата поиска ничего не меняет.';
+      'Если открыть Коран с главного экрана, ваше место сохраняется и чтение засчитывается в цель. Открытие суры, закладки или результата поиска ничего не меняет.';
 
   @override
   String get newReading => 'Новое чтение';
@@ -1870,7 +1860,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dailyGoalHint =>
-      'Засчитываются аяты, прочитанные через «Продолжить чтение», каждый раз в день. Это видите только вы.';
+      'Засчитываются аяты, прочитанные после открытия Корана с главного экрана, каждый раз в день. Это видите только вы.';
 
   @override
   String versesToday(String count, String goal) {
@@ -2278,6 +2268,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String noVoluntaryUntil(String time) {
     return 'Без добровольных молитв до $time';
+  }
+
+  @override
+  String noVoluntaryAfter(String prayer, String time) {
+    return 'После $prayer: без добровольных молитв до $time';
   }
 
   @override

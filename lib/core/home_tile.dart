@@ -188,11 +188,11 @@ class HomeRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
+          constraints: const BoxConstraints(minHeight: 56),
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: isNarrow ? Space.lg : Space.xl,
-              vertical: Space.sm,
+              vertical: Space.xs,
             ),
             child: IconTheme.merge(
               data: IconThemeData(color: ink),

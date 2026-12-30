@@ -86,35 +86,6 @@ class StarBadge extends StatelessWidget {
   }
 }
 
-/// The same star, large and faint behind [child].
-class StarBackdrop extends StatelessWidget {
-  const new({
-    required this.size,
-    required this.color,
-    required this.child,
-    super.key,
-  });
-
-  final double size;
-  final Color color;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _StarPainter(
-      fill: color.withValues(alpha: 0.1),
-      edge: color.withValues(alpha: 0.4),
-    ),
-    child: SizedBox.square(
-      dimension: size,
-      child: Padding(
-        padding: EdgeInsets.all(size / 6),
-        child: Center(child: child),
-      ),
-    ),
-  );
-}
-
 /// The eight-pointed star in the middle of [size].
 Path starPath(Size size) {
   final center = size.center(Offset.zero);

@@ -9,7 +9,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/continue_card.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -107,7 +106,7 @@ class SurahList extends ConsumerWidget {
           subtitle: surah.about(context, format, isRow: true),
           progress: read / surah.ayahCount,
           isCurrent: surah.number == current,
-          trailing: isArabic ? null : ArabicSurahName(surah.nameArabic),
+          trailing: isArabic ? null : _ArabicSurahName(surah.nameArabic),
           onTap: () => openAyah(context, (surah: surah.number, ayah: 1)),
         );
       },
@@ -386,4 +385,20 @@ class QuranSearchResults extends ConsumerWidget {
       },
     );
   }
+}
+
+/// The name of a surah in Arabic. Large text must leave room for the rest.
+class _ArabicSurahName extends StatelessWidget {
+  const new(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 110),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(name, style: const TextStyle(fontSize: 21)),
+    ),
+  );
 }
