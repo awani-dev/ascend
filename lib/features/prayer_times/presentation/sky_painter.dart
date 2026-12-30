@@ -98,8 +98,7 @@ class SkyPainter extends CustomPainter {
         size.width * figureMargin,
         figureTop,
         size.width * (1 - figureMargin),
-        // The name of Dhuhr, under the top of the way, is in the sky too.
-        size.height - wayHeight * 0.7,
+        size.height - wayHeight,
       ),
     ));
     if (sky.darkness > 0) {
@@ -127,7 +126,7 @@ class SkyPainter extends CustomPainter {
     }
     _drawPage(canvas, size);
     if (span != null) {
-      if (span.duha case (:final start, :final end, name: _)) {
+      if (span.duha case (:final start, :final end)) {
         // As wide and as faint as the ring around a dot.
         canvas.drawPath(
           path.between(span.fraction(start), span.fraction(end)),
@@ -144,7 +143,7 @@ class SkyPainter extends CustomPainter {
       }
       for (final mark in span.marks) {
         // A very late Isha may fall into the next of these days.
-        _drawMark(canvas, path, span.fraction(mark.at) % 1, now);
+        _drawMark(canvas, path, span.fraction(mark) % 1, now);
       }
     }
     canvas.restore();

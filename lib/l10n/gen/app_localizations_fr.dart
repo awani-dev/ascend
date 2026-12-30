@@ -218,11 +218,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, sur la page de la journée entière.';
 
   @override
-  String get sunriseAndDuha => 'Lever du soleil et Duha dans le ciel';
+  String get allTimesInSky => 'Tous les horaires dans le ciel';
 
   @override
-  String get sunriseAndDuhaHint =>
-      'Sur la course du soleil en haut de l’accueil, avec les cinq prières.';
+  String get allTimesInSkyHint =>
+      'Lever du soleil, Duha, milieu de la nuit et dernier tiers sur la course du soleil en haut de l’accueil.';
 
   @override
   String get remindersStay => 'Leurs rappels arrivent toujours';

@@ -11,7 +11,6 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_names.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_stage.dart';
@@ -72,10 +71,7 @@ SkySpan _spanOf(PrayerDay day) {
     end: noon.add(const Duration(hours: 12)),
     sunrise: sunrise,
     sunset: sunset,
-    marks: [
-      for (final prayer in Prayer.values)
-        if (prayer != Prayer.sunrise) (at: day[prayer], name: prayer.name),
-    ],
+    marks: [for (final prayer in Prayer.obligatory) day[prayer]],
     duha: null,
   );
 }
@@ -276,181 +272,6 @@ void main() {
     }
   });
 
-  test('names stay clear of the sun, of each other and of the edges', () {
-    const sizes = [Size(26, 16), Size(38, 16), Size(24, 16), Size(50, 16)];
-    for (final place in [algiers, newYork, _tromso]) {
-      final schedule = scheduleIn(place);
-      for (final month in [1, 3, 6, 9, 12]) {
-        final day = schedule.day(CivilDate(2026, month, 21)).valueOrNull;
-        if (day == null) continue;
-        final span = _spanOf(day);
-        for (final rightToLeft in [false, true]) {
-          final path = SkyPath.of(
-            span,
-            size: const Size(360, 126),
-            height: 126,
-            rightToLeft: rightToLeft,
-          );
-          var shown = 0;
-          for (var step = 0; step <= 200; step++) {
-            final names = [
-              ...placeSkyNames(
-                path,
-                marks: [for (final mark in span.marks) span.fraction(mark.at)],
-                sizes: [...sizes, const Size(26, 16)],
-                now: step / 200,
-              ).nonNulls,
-            ];
-            shown += names.length;
-            final sun = Rect.fromCircle(
-              center: path.at(step / 200),
-              radius: 10,
-            );
-            for (final (index, name) in names.indexed) {
-              expect(name.overlaps(sun), isFalse);
-              expect(name.left, greaterThanOrEqualTo(0));
-              expect(name.right, lessThanOrEqualTo(360));
-              for (final other in names.skip(index + 1)) {
-                expect(name.overlaps(other), isFalse);
-              }
-            }
-          }
-          // The prayer the sun is on always has its name.
-          for (final (index, mark) in span.marks.indexed) {
-            final names = placeSkyNames(
-              path,
-              marks: [for (final mark in span.marks) span.fraction(mark.at)],
-              sizes: [...sizes, const Size(26, 16)],
-              now: span.fraction(mark.at),
-            );
-            if (place == algiers) {
-              expect(names[index], isNotNull, reason: '$month ${mark.name}');
-            }
-          }
-          // Only now and then one finds no room.
-          if (place == algiers) expect(shown, greaterThan(201 * 4.6));
-        }
-      }
-    }
-  });
-
-  testWidgets('the names stand out at every hour', (tester) async {
-    const size = Size(376, 330);
-    final schedule = scheduleIn(algiers);
-    final span = _spanOf(schedule.day(CivilDate(2026, 3, 10)).valueOrNull!);
-    SkyAirRenderer.detail = 0.4;
-    await tester.runAsync(() async {
-      final air = SkyAirRenderer();
-      await air.load();
-      final path = SkyPath.of(
-        span,
-        size: size,
-        height: 126,
-        rightToLeft: false,
-      );
-      await (FontLoader(
-        'Figtree',
-      )..addFont(rootBundle.load('assets/fonts/Figtree-Variable.ttf'))).load();
-      // Only the shade behind the letters.
-      final words = [
-        for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])
-          TextPainter(
-            text: TextSpan(
-              text: name,
-              style: const TextStyle(
-                fontFamily: 'Figtree',
-                fontSize: 12,
-                color: Colors.transparent,
-                shadows: skyNameShadows,
-              ),
-            ),
-            textDirection: TextDirection.ltr,
-          )..layout(),
-      ];
-      for (var minute = 0; minute <= 24 * 60; minute += 15) {
-        final at = span.start.add(Duration(minutes: minute));
-        final recorder = ui.PictureRecorder();
-        final canvas = Canvas(recorder);
-        SkyPainter(
-          frame: () => (
-            sky: Sky.at(schedule, at),
-            seconds: 0,
-            span: span,
-            at: at,
-            scrolled: 0,
-          ),
-          air: air,
-          wayHeight: 126,
-          figureHeight: 88,
-          rightToLeft: false,
-          land: Colors.white,
-          repaint: null,
-        ).paint(canvas, size);
-        final names = placeSkyNames(
-          path,
-          marks: [for (final mark in span.marks) span.fraction(mark.at)],
-          sizes: [for (final word in words) word.size],
-          now: minute / (24 * 60),
-        );
-        for (final (index, name) in names.indexed) {
-          if (name != null) words[index].paint(canvas, name.topLeft);
-        }
-        final image = await recorder.endRecording().toImage(376, 330);
-        final pixels = (await image.toByteData())!;
-        for (final (index, name) in names.indexed) {
-          if (name == null) continue;
-          var sum = 0.0;
-          var count = 0;
-          for (var y = name.top.ceil(); y < name.bottom; y++) {
-            for (var x = name.left.ceil(); x < name.right; x++) {
-              final i = (y * 376 + x) * 4;
-              sum += Color.fromARGB(
-                255,
-                pixels.getUint8(i),
-                pixels.getUint8(i + 1),
-                pixels.getUint8(i + 2),
-              ).computeLuminance();
-              count++;
-            }
-          }
-          expect(
-            1.05 / (sum / count + 0.05),
-            greaterThanOrEqualTo(4.5),
-            reason: 'minute $minute, ${span.marks[index].name}',
-          );
-        }
-        image.dispose();
-      }
-      air.dispose();
-    });
-  });
-
-  testWidgets('home has the same five names by day and by night', (
-    tester,
-  ) async {
-    late List<double> places;
-    for (final hour in [10, 23]) {
-      final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, hour));
-      await tester.pumpWidget(app.wrap(const AscendApp()));
-      await tester.pump(const Duration(seconds: 3));
-      final centers = [
-        for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])
-          tester
-              .getCenter(
-                find.descendant(
-                  of: find.byType(SkyStage),
-                  matching: find.text(name),
-                ),
-              )
-              .dx,
-      ];
-      if (hour == 10) places = centers;
-      expect(centers, places);
-      await tester.leave();
-    }
-    expect(places.first, lessThan(places[1]));
-  });
-
   test('the glow does not jump when the sun sets or rises', () {
     final schedule = scheduleIn(algiers);
     final span = _spanOf(schedule.day(CivilDate(2026, 12, 26)).valueOrNull!);
@@ -571,7 +392,7 @@ void main() {
         end: start.add(day),
         sunrise: start.add(day * 0.25),
         sunset: start.add(day * 0.75),
-        marks: [if (onPrayer) (at: start.add(day * t), name: 'Asr')],
+        marks: [if (onPrayer) start.add(day * t)],
         duha: null,
       );
       final recorder = ui.PictureRecorder();
@@ -652,7 +473,25 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('sunrise and Duha join the way when asked for', (tester) async {
+  test('all times join the way, each within the day it shows', () {
+    final schedule = scheduleIn(algiers);
+    for (final month in [1, 3, 6, 9, 12]) {
+      final now = local('Africa/Algiers', 2026, month, 10, 14, 20);
+      expect(skySpan(schedule, now)!.marks, hasLength(5));
+      final span = skySpan(schedule, now, hasAllTimes: true)!;
+      expect(span.marks, hasLength(8));
+      expect(span.duha, isNotNull);
+      final day = schedule.day(CivilDate(2026, month, 10)).valueOrNull!;
+      expect(span.marks.last.isBefore(day[Prayer.fajr]), isTrue);
+      for (final mark in span.marks) {
+        expect(span.fraction(mark), inInclusiveRange(0, 1));
+      }
+    }
+  });
+
+  testWidgets('the way has no names, but a dragged sun says the time', (
+    tester,
+  ) async {
     for (final shows in [false, true]) {
       final app = TestApp(
         now: local('Africa/Algiers', 2026, 3, 10, 14, 20),
@@ -660,25 +499,29 @@ void main() {
         settings: AppSettings(
           onboarded: true,
           place: algiers,
-          display: DisplaySettings(showsSunriseAndDuha: shows),
+          display: DisplaySettings(showsAllTimesInSky: shows),
         ),
       );
       await tester.pumpWidget(app.wrap(const AscendApp()));
       await tester.settle(16);
       Finder inSky(String text) =>
           find.descendant(of: find.byType(SkyStage), matching: find.text(text));
-      expect(inSky('Sunrise'), shows ? findsOne : findsNothing);
-      expect(inSky('Duha'), shows ? findsOne : findsNothing);
-      for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
-        expect(inSky(name), findsOne, reason: name);
+      final what = shows ? findsOne : findsNothing;
+      for (final name in ['Fajr', 'Sunrise', 'Duha', 'Dhuhr', 'Isha']) {
+        expect(inSky(name), findsNothing, reason: name);
       }
-      // A sun dragged into the morning says so.
       final box = tester.getRect(find.byType(SkyStage));
       final gesture = await tester.startGesture(box.center);
       await gesture.moveBy(const Offset(-30, 0));
-      await gesture.moveTo(Offset(box.left + box.width * 0.38, box.center.dy));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(inSky('Duha'), shows ? findsWidgets : findsNothing);
+      for (final (at, name) in [
+        (0.38, 'Duha'),
+        (0.08, 'Last third of the night'),
+        (0.97, 'Midnight'),
+      ]) {
+        await gesture.moveTo(Offset(box.left + box.width * at, box.center.dy));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(inSky(name), what, reason: name);
+      }
       await gesture.up();
       await tester.leave();
     }
@@ -709,7 +552,7 @@ void main() {
       await gesture.moveTo(box.center + Offset(toEnd * box.width * 0.246, 0));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('1:58:00'), findsNothing);
-      // Just after sunset: Maghrib below the clock, and on the way as ever.
+      // Just after sunset: Maghrib below the clock.
       expect(
         find.descendant(
           of: find.byType(SkyStage),
@@ -717,7 +560,7 @@ void main() {
             language == AppLanguage.arabic ? 'المغرب' : 'Maghrib',
           ),
         ),
-        findsNWidgets(2),
+        findsOneWidget,
       );
       await gesture.up();
       await tester.settle(16);

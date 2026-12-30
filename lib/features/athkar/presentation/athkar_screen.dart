@@ -241,7 +241,7 @@ class _FeaturedRow extends ConsumerWidget {
     leading: switch (category.id) {
       AthkarCategory.beforeSleepId => const IconBadge(Icons.bedtime_outlined),
       AthkarCategory.wakingUpId => const IconBadge(Icons.light_mode_outlined),
-      _ => const IconBadge.art(DrawnIcon(Glyph.hands)),
+      _ => const IconBadge.art(DrawnIcon(Glyph.heart)),
     },
     title: Text(category.title(context)),
     subtitle: Text(

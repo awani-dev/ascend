@@ -1,6 +1,7 @@
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
@@ -45,8 +46,8 @@ class NextPrayerPanel extends ConsumerWidget {
                   .valueOrNull
                   ?.current ??
               next;
-    final hasMorning = ref.watch(
-      settingsProvider.select((s) => s.display.showsSunriseAndDuha),
+    final hasAllTimes = ref.watch(
+      settingsProvider.select((s) => s.display.showsAllTimesInSky),
     );
     // Says so when the sun is dragged to a forbidden time. The hours after Fajr
     // and Asr keep the name of the prayer, because they begin once it is said.
@@ -54,14 +55,15 @@ class NextPrayerPanel extends ConsumerWidget {
         ? null
         : schedule.day(schedule.dateAt(preview)).valueOrNull;
     final window = preview == null ? null : day?.forbiddenAt(preview);
-    final isDuha =
-        hasMorning &&
-        preview != null &&
-        switch (day?.duha) {
-          (:final start, :final end) =>
-            !preview.isBefore(start) && preview.isBefore(end),
-          null => false,
-        };
+    String extraName(ExtraTime time) => switch (time) {
+      ExtraTime.sunrise => l10n.sunrise,
+      ExtraTime.duha => l10n.duha,
+      ExtraTime.midnight => l10n.midnight,
+      ExtraTime.lastThird => l10n.lastThird,
+    };
+    final extra = hasAllTimes && preview != null
+        ? _extraAt(schedule, preview)
+        : null;
     final figure = Center(
       child: Flex(
         // A low window is wide: side by side, the number keeps its size.
@@ -101,8 +103,8 @@ class NextPrayerPanel extends ConsumerWidget {
                           format.time(day!.forbiddenUntil(preview!)!, zone),
                         ),
                       ].join(' · ')
-                    : isDuha
-                    ? l10n.duha
+                    : extra != null
+                    ? extraName(extra)
                     : preview != null
                     ? nameOf(shown)
                     : l10n.untilNext(nameOf(next)),
@@ -116,12 +118,7 @@ class NextPrayerPanel extends ConsumerWidget {
 
     return SkyStage(
       key: skyKey,
-      span: skySpan(
-        schedule,
-        now,
-        (prayer, day) => format.prayer(prayer, weekday: day.weekday),
-        duhaName: hasMorning ? l10n.duha : null,
-      ),
+      span: skySpan(schedule, now, hasAllTimes: hasAllTimes),
       now: now,
       preview: preview,
       onPreview: (at) => ref.read(skyPreviewProvider.notifier).moment = at,
@@ -137,4 +134,26 @@ class NextPrayerPanel extends ConsumerWidget {
       figure: figure,
     );
   }
+}
+
+/// The time beside the five prayers that a sun dragged to [at] shows. Midnight
+/// is a moment, so it has as long as the sun lies on it.
+ExtraTime? _extraAt(PrayerSchedule schedule, DateTime at) {
+  final today = schedule.dateAt(at);
+  for (final date in [today, today.addDays(-1)]) {
+    final day = schedule.day(date).valueOrNull;
+    if (day == null) continue;
+    if (day.duha case (:final start, :final end)
+        when !at.isBefore(start) && at.isBefore(end)) {
+      return ExtraTime.duha;
+    }
+    if (at.difference(day.midnight).abs() < const Duration(minutes: 30)) {
+      return ExtraTime.midnight;
+    }
+    final fajr = schedule.day(date.addDays(1)).valueOrNull?[Prayer.fajr];
+    if (fajr != null && !at.isBefore(day.lastThird) && at.isBefore(fajr)) {
+      return ExtraTime.lastThird;
+    }
+  }
+  return null;
 }

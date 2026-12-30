@@ -221,11 +221,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Восход, Духа, полночь и последняя треть ночи на странице всего дня.';
 
   @override
-  String get sunriseAndDuha => 'Восход и Духа на небе';
+  String get allTimesInSky => 'Все времена на небе';
 
   @override
-  String get sunriseAndDuhaHint =>
-      'На пути солнца вверху главной страницы, рядом с пятью намазами.';
+  String get allTimesInSkyHint =>
+      'Восход, Духа, полночь и последняя треть на пути солнца вверху главной страницы.';
 
   @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';

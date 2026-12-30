@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:ascend/core/page_layout.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -14,20 +13,19 @@ typedef SkySpan = ({
   DateTime sunrise,
   DateTime sunset,
 
-  /// The five prayers, and sunrise for whoever wants it.
-  List<({DateTime at, String name})> marks,
+  /// The moments on the way, as dots.
+  List<DateTime> marks,
 
-  /// Not a moment but a stretch of the way, for whoever wants it.
-  ({DateTime start, DateTime end, String name})? duha,
+  /// Not a moment but a stretch of the way.
+  DuhaWindow? duha,
 });
 
-/// The day around [now], or null where it cannot be calculated. With a
-/// [duhaName] it has sunrise and Duha too.
+/// The day around [now], or null where it cannot be calculated. With
+/// [hasAllTimes] it has the times beside the five prayers too.
 SkySpan? skySpan(
   PrayerSchedule schedule,
-  DateTime now,
-  String Function(Prayer, CivilDate) name, {
-  String? duhaName,
+  DateTime now, {
+  bool hasAllTimes = false,
 }) {
   final today = schedule.dateAt(now);
   const half = Duration(hours: 12);
@@ -47,17 +45,14 @@ SkySpan? skySpan(
       sunset: sunset,
       marks: [
         for (final prayer in Prayer.values)
-          if (prayer.isObligatory || duhaName != null)
-            (at: day[prayer], name: name(prayer, date)),
+          if (prayer.isObligatory || hasAllTimes) day[prayer],
+        if (hasAllTimes) ...[
+          day.midnight,
+          // It falls after the end, so it is the one of the night before.
+          day.lastThird.subtract(half * 2),
+        ],
       ],
-      duha: switch (day.duha) {
-        (:final start, :final end) when duhaName != null => (
-          start: start,
-          end: end,
-          name: duhaName,
-        ),
-        _ => null,
-      },
+      duha: hasAllTimes ? day.duha : null,
     );
   }
   return null;

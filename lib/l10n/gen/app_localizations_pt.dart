@@ -215,11 +215,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nascer do sol, Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
 
   @override
-  String get sunriseAndDuha => 'Nascer do sol e Duha no céu';
+  String get allTimesInSky => 'Todos os horários no céu';
 
   @override
-  String get sunriseAndDuhaHint =>
-      'No percurso do sol, no topo do início, ao lado das cinco orações.';
+  String get allTimesInSkyHint =>
+      'Nascer do sol, Duha, meia-noite e último terço no percurso do sol, no topo do início.';
 
   @override
   String get remindersStay => 'Os lembretes deles continuam a chegar';

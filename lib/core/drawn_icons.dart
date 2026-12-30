@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 enum Glyph {
   clock,
   book,
-  hands,
+  heart,
   alarm,
   gear,
   dawn,
@@ -38,6 +38,11 @@ class DrawnIcon extends StatelessWidget {
     Glyph.alarm => Transform.rotate(
       angle: sin(progress * 6 * pi) * (1 - progress) * 0.35,
       child: const Icon(Icons.alarm_outlined),
+    ),
+    // Beats twice.
+    Glyph.heart => Transform.scale(
+      scale: 1 + sin(progress * 2 * pi).abs() * (1 - progress) * 0.3,
+      child: const Icon(Icons.favorite_border_outlined),
     ),
     _ => _paint(context),
   };
@@ -108,13 +113,6 @@ class _GlyphPainter extends CustomPainter {
   final double progress;
   final Color color;
 
-  /// The left hand in one line: thumb, palm, then the fingers. The thumbs are
-  /// on the outside, as in dua.
-  static final Path _hand = Path()
-    ..moveTo(3, 9.8)
-    ..cubicTo(3.2, 16.4, 5.6, 20.2, 10.2, 20.6)
-    ..cubicTo(10.4, 14.4, 9.6, 8.8, 7.2, 3.8);
-
   /// The eight-pointed star of the app as a gear, with rounded corners.
   static final Path _gear = () {
     Offset corner(int i) =>
@@ -176,16 +174,6 @@ class _GlyphPainter extends CustomPainter {
             ..translate(-12, 0)
             ..drawPath(_page, line);
         });
-      case Glyph.hands:
-        // Rise and open, from side by side.
-        canvas.translate(0, 3 * (1 - eased));
-        _mirrored(canvas, () {
-          canvas
-            ..translate(12, 20)
-            ..rotate(0.12 * (1 - eased))
-            ..translate(-12, -20)
-            ..drawPath(_hand, line);
-        });
       case Glyph.dawn:
         _halfSun(canvas, line);
         _rays(canvas, line, const Offset(12, 17), 8, const [-150, -90, -30]);
@@ -242,7 +230,7 @@ class _GlyphPainter extends CustomPainter {
           ..translate(-12, -12)
           ..drawPath(_gear, line)
           ..drawCircle(const Offset(12, 12), 3, line);
-      case Glyph.clock || Glyph.alarm:
+      case Glyph.clock || Glyph.alarm || Glyph.heart:
         // The long hand goes round once.
         final angle = Curves.easeInOutCubic.transform(progress) * 2 * pi;
         const center = Offset(12, 12);

@@ -201,7 +201,7 @@ class _Shell extends StatelessWidget {
     // behind one shows which page is open.
     final pages = [
       (Glyph.book, l10n.navQuran),
-      (Glyph.hands, l10n.navAthkar),
+      (Glyph.heart, l10n.navAthkar),
       (Glyph.clock, l10n.navPrayers),
       (Glyph.alarm, l10n.navAlarms),
       (Glyph.gear, l10n.navSettings),

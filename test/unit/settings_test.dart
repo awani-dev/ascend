@@ -56,7 +56,7 @@ final _custom = AppSettings(
     arabicDigits: true,
     firstWeekday: DateTime.monday,
     showsOtherTimes: false,
-    showsSunriseAndDuha: true,
+    showsAllTimesInSky: false,
   ),
   appearance: const AppearanceSettings(
     themeMode: AppThemeMode.dark,

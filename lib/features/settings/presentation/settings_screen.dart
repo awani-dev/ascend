@@ -69,7 +69,7 @@ List<_Entry> _entries(
       l.arabicDigits,
       l.firstWeekday,
       l.otherTimes,
-      l.sunriseAndDuha,
+      l.allTimesInSky,
       l.duha,
       l.midnight,
       l.lastThird,
@@ -164,7 +164,7 @@ List<_Entry> _entries(
   ),
   (
     group: 3,
-    icon: const DrawnIcon(Glyph.hands),
+    icon: const DrawnIcon(Glyph.heart),
     title: l.navAthkar,
     contents: [
       l.morningEnds,

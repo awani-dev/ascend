@@ -57,7 +57,7 @@ class _AlarmSkyState extends State<AlarmSky> {
       painter: AlarmSkyPainter(
         air: _air,
         sky: Sky.at(widget.schedule, widget.at),
-        span: skySpan(widget.schedule, widget.at, (prayer, _) => prayer.name),
+        span: skySpan(widget.schedule, widget.at),
         at: widget.at,
         rightToLeft: Directionality.of(context) == TextDirection.rtl,
         repaint: _changes,

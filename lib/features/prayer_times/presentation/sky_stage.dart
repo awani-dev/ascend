@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
-import 'package:ascend/features/prayer_times/presentation/sky_names.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_painter.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_path.dart';
 import 'package:flutter/foundation.dart';
@@ -200,9 +199,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
     );
     // A tick under the finger each time the sun passes a prayer.
     final before = widget.preview ?? widget.now;
-    if (span.marks.any(
-      (mark) => mark.at.isAfter(before) != mark.at.isAfter(at),
-    )) {
+    if (span.marks.any((mark) => mark.isAfter(before) != mark.isAfter(at))) {
       unawaited(HapticFeedback.selectionClick());
     }
     widget.onPreview(at);
@@ -278,17 +275,7 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
                           height: heights.figure,
                           child: widget.figure,
                         ),
-                        SizedBox(
-                          width: width,
-                          height: heights.way,
-                          child: span == null
-                              ? null
-                              : _Names(
-                                  span: span,
-                                  now: widget.preview ?? widget.now,
-                                  path: path,
-                                ),
-                        ),
+                        SizedBox(width: width, height: heights.way),
                       ],
                     ),
                   ),
@@ -298,68 +285,6 @@ class _SkyStageState extends State<SkyStage> with TickerProviderStateMixin {
           ],
         );
       },
-    );
-  }
-}
-
-/// The names of the prayers along the way of the sun.
-class _Names extends StatelessWidget {
-  const new({required this.span, required this.now, required this.path});
-
-  final SkySpan span;
-  final DateTime now;
-  final SkyPath path;
-
-  @override
-  Widget build(BuildContext context) {
-    // The same names stand in the list below, in the size the user picked.
-    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2);
-    final style = Theme.of(context).textTheme.labelMedium
-        ?.copyWith(color: Sky.foreground, shadows: skyNameShadows);
-    Size sizeOf(String name) {
-      final painter = TextPainter(
-        text: TextSpan(text: name, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: scaler,
-        locale: Localizations.maybeLocaleOf(context),
-        maxLines: 1,
-      )..layout();
-      final size = painter.size;
-      painter.dispose();
-      return size;
-    }
-
-    final names = [
-      for (final mark in span.marks)
-        (at: span.fraction(mark.at) % 1, name: mark.name),
-      if (span.duha case (:final start, :final end, :final name))
-        (at: (span.fraction(start) + span.fraction(end)) / 2, name: name),
-    ];
-    final places = placeSkyNames(
-      path,
-      marks: [for (final name in names) name.at],
-      sizes: [for (final name in names) sizeOf(name.name)],
-      now: span.fraction(now).clamp(0, 1),
-    );
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        for (final (index, place) in places.indexed)
-          if (place != null)
-            AnimatedPositioned(
-              key: ValueKey(index),
-              duration: Motion.of(context, Motion.short),
-              left: place.left,
-              top: place.top,
-              child: Text(
-                names[index].name,
-                maxLines: 1,
-                softWrap: false,
-                textScaler: scaler,
-                style: style,
-              ),
-            ),
-      ],
     );
   }
 }

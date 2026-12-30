@@ -47,7 +47,7 @@ class DhikrTile extends ConsumerWidget {
         DayMoment.ofPrayer(Prayer.maghrib).icon,
         l10n.eveningAthkar,
       ),
-      _ => (const DrawnIcon(Glyph.hands), l10n.afterPrayerAthkar),
+      _ => (const DrawnIcon(Glyph.heart), l10n.afterPrayerAthkar),
     };
     return NowCard(
       icon: icon,

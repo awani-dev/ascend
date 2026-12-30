@@ -238,7 +238,7 @@ On both platforms:
 - [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
 - [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
-- [ ] Open home by day and by night. The line, the names and the countdown are in the same places. Drag the sun over the names: they stay easy to read and step aside for it. In the middle of the night the sun leaves on one side and comes back on the other.
+- [ ] Open home by day and by night. The line, its dots and the countdown are in the same places. Drag the sun over the dots: the words below the number say which time it is. In the middle of the night the sun leaves on one side and comes back on the other.
 - [ ] Read a few verses, go back to home, and tap Quran. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Quran on home still opens the earlier place, and the count for today stays the same.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
