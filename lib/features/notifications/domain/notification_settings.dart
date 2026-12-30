@@ -13,7 +13,6 @@ final class PersistentSettings {
     this.showPlace = true,
     this.showSunrise = true,
     this.showCountdown = true,
-    this.showFasting = true,
     this.showMoon = true,
   });
 
@@ -26,7 +25,6 @@ final class PersistentSettings {
     showPlace: json['place'] as bool? ?? true,
     showSunrise: json['sunrise'] as bool? ?? true,
     showCountdown: json['countdown'] as bool? ?? true,
-    showFasting: json['fasting'] as bool? ?? true,
     showMoon: json['moon'] as bool? ?? true,
   );
 
@@ -40,9 +38,6 @@ final class PersistentSettings {
   /// The time left, live. Without it only the time of the prayer shows.
   final bool showCountdown;
 
-  /// During a fast, the time left until iftar.
-  final bool showFasting;
-
   /// Tonight's moon beside the Hijri date.
   final bool showMoon;
 
@@ -54,7 +49,6 @@ final class PersistentSettings {
     bool? showPlace,
     bool? showSunrise,
     bool? showCountdown,
-    bool? showFasting,
     bool? showMoon,
   }) => PersistentSettings(
     enabled: enabled ?? this.enabled,
@@ -64,7 +58,6 @@ final class PersistentSettings {
     showPlace: showPlace ?? this.showPlace,
     showSunrise: showSunrise ?? this.showSunrise,
     showCountdown: showCountdown ?? this.showCountdown,
-    showFasting: showFasting ?? this.showFasting,
     showMoon: showMoon ?? this.showMoon,
   );
 
@@ -76,7 +69,6 @@ final class PersistentSettings {
     'place': showPlace,
     'sunrise': showSunrise,
     'countdown': showCountdown,
-    'fasting': showFasting,
     'moon': showMoon,
   };
 }

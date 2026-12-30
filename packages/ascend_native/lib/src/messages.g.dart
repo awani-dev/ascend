@@ -792,7 +792,6 @@ class NativeStrings {
     required this.chooseCity,
     required this.needsUpdate,
     required this.tapToOpen,
-    required this.iftar,
     required this.channelReminders,
     required this.channelSilent,
     required this.channelAdhan,
@@ -822,8 +821,6 @@ class NativeStrings {
 
   String tapToOpen;
 
-  String iftar;
-
   String channelReminders;
 
   String channelSilent;
@@ -847,7 +844,6 @@ class NativeStrings {
       chooseCity,
       needsUpdate,
       tapToOpen,
-      iftar,
       channelReminders,
       channelSilent,
       channelAdhan,
@@ -873,12 +869,11 @@ class NativeStrings {
       chooseCity: result[8]! as String,
       needsUpdate: result[9]! as String,
       tapToOpen: result[10]! as String,
-      iftar: result[11]! as String,
-      channelReminders: result[12]! as String,
-      channelSilent: result[13]! as String,
-      channelAdhan: result[14]! as String,
-      channelAlarms: result[15]! as String,
-      channelPersistent: result[16]! as String,
+      channelReminders: result[11]! as String,
+      channelSilent: result[12]! as String,
+      channelAdhan: result[13]! as String,
+      channelAlarms: result[14]! as String,
+      channelPersistent: result[15]! as String,
     );
   }
 
@@ -891,7 +886,7 @@ class NativeStrings {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(next, other.next) && _deepEquals(snooze, other.snooze) && _deepEquals(dismiss, other.dismiss) && _deepEquals(stop, other.stop) && _deepEquals(shake, other.shake) && _deepEquals(solve, other.solve) && _deepEquals(wrongAnswer, other.wrongAnswer) && _deepEquals(missedAlarm, other.missedAlarm) && _deepEquals(chooseCity, other.chooseCity) && _deepEquals(needsUpdate, other.needsUpdate) && _deepEquals(tapToOpen, other.tapToOpen) && _deepEquals(iftar, other.iftar) && _deepEquals(channelReminders, other.channelReminders) && _deepEquals(channelSilent, other.channelSilent) && _deepEquals(channelAdhan, other.channelAdhan) && _deepEquals(channelAlarms, other.channelAlarms) && _deepEquals(channelPersistent, other.channelPersistent);
+    return _deepEquals(next, other.next) && _deepEquals(snooze, other.snooze) && _deepEquals(dismiss, other.dismiss) && _deepEquals(stop, other.stop) && _deepEquals(shake, other.shake) && _deepEquals(solve, other.solve) && _deepEquals(wrongAnswer, other.wrongAnswer) && _deepEquals(missedAlarm, other.missedAlarm) && _deepEquals(chooseCity, other.chooseCity) && _deepEquals(needsUpdate, other.needsUpdate) && _deepEquals(tapToOpen, other.tapToOpen) && _deepEquals(channelReminders, other.channelReminders) && _deepEquals(channelSilent, other.channelSilent) && _deepEquals(channelAdhan, other.channelAdhan) && _deepEquals(channelAlarms, other.channelAlarms) && _deepEquals(channelPersistent, other.channelPersistent);
   }
 
   @override
@@ -900,7 +895,7 @@ class NativeStrings {
 
   @override
   String toString() {
-    return 'NativeStrings(next: $next, snooze: $snooze, dismiss: $dismiss, stop: $stop, shake: $shake, solve: $solve, wrongAnswer: $wrongAnswer, missedAlarm: $missedAlarm, chooseCity: $chooseCity, needsUpdate: $needsUpdate, tapToOpen: $tapToOpen, iftar: $iftar, channelReminders: $channelReminders, channelSilent: $channelSilent, channelAdhan: $channelAdhan, channelAlarms: $channelAlarms, channelPersistent: $channelPersistent)';
+    return 'NativeStrings(next: $next, snooze: $snooze, dismiss: $dismiss, stop: $stop, shake: $shake, solve: $solve, wrongAnswer: $wrongAnswer, missedAlarm: $missedAlarm, chooseCity: $chooseCity, needsUpdate: $needsUpdate, tapToOpen: $tapToOpen, channelReminders: $channelReminders, channelSilent: $channelSilent, channelAdhan: $channelAdhan, channelAlarms: $channelAlarms, channelPersistent: $channelPersistent)';
   }
 }
 
@@ -977,7 +972,6 @@ class NativeStyle {
     required this.isSouthern,
     required this.usesWallpaper,
     required this.showCountdown,
-    required this.showFasting,
     required this.showMoon,
     required this.showHijri,
     required this.showPlace,
@@ -1016,9 +1010,6 @@ class NativeStyle {
   bool usesWallpaper;
 
   bool showCountdown;
-
-  /// Counts down to iftar during a fast.
-  bool showFasting;
 
   /// Tonight's moon beside the date.
   bool showMoon;
@@ -1070,7 +1061,6 @@ class NativeStyle {
       isSouthern,
       usesWallpaper,
       showCountdown,
-      showFasting,
       showMoon,
       showHijri,
       showPlace,
@@ -1105,24 +1095,23 @@ class NativeStyle {
       isSouthern: result[5]! as bool,
       usesWallpaper: result[6]! as bool,
       showCountdown: result[7]! as bool,
-      showFasting: result[8]! as bool,
-      showMoon: result[9]! as bool,
-      showHijri: result[10]! as bool,
-      showPlace: result[11]! as bool,
-      showSunrise: result[12]! as bool,
-      widgetTheme: result[13]! as NativeWidgetTheme,
-      widgetInLight: result[14]! as NativePalette,
-      widgetInDark: result[15]! as NativePalette,
-      widgetOpacity: result[16]! as int,
-      widgetTextSize: result[17]! as int,
-      widgetShowCountdown: result[18]! as bool,
-      widgetShowHijri: result[19]! as bool,
-      widgetShowPlace: result[20]! as bool,
-      widgetShowPrayers: result[21]! as bool,
-      reminderCountdown: result[22]! as bool,
-      reminderPopUp: result[23]! as bool,
-      reminderOnLockScreen: result[24]! as bool,
-      reminderMinutes: result[25]! as int,
+      showMoon: result[8]! as bool,
+      showHijri: result[9]! as bool,
+      showPlace: result[10]! as bool,
+      showSunrise: result[11]! as bool,
+      widgetTheme: result[12]! as NativeWidgetTheme,
+      widgetInLight: result[13]! as NativePalette,
+      widgetInDark: result[14]! as NativePalette,
+      widgetOpacity: result[15]! as int,
+      widgetTextSize: result[16]! as int,
+      widgetShowCountdown: result[17]! as bool,
+      widgetShowHijri: result[18]! as bool,
+      widgetShowPlace: result[19]! as bool,
+      widgetShowPrayers: result[20]! as bool,
+      reminderCountdown: result[21]! as bool,
+      reminderPopUp: result[22]! as bool,
+      reminderOnLockScreen: result[23]! as bool,
+      reminderMinutes: result[24]! as int,
     );
   }
 
@@ -1135,7 +1124,7 @@ class NativeStyle {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(color, other.color) && _deepEquals(colorFromWallpaper, other.colorFromWallpaper) && _deepEquals(accentLight, other.accentLight) && _deepEquals(accentDark, other.accentDark) && _deepEquals(icon, other.icon) && _deepEquals(isSouthern, other.isSouthern) && _deepEquals(usesWallpaper, other.usesWallpaper) && _deepEquals(showCountdown, other.showCountdown) && _deepEquals(showFasting, other.showFasting) && _deepEquals(showMoon, other.showMoon) && _deepEquals(showHijri, other.showHijri) && _deepEquals(showPlace, other.showPlace) && _deepEquals(showSunrise, other.showSunrise) && _deepEquals(widgetTheme, other.widgetTheme) && _deepEquals(widgetInLight, other.widgetInLight) && _deepEquals(widgetInDark, other.widgetInDark) && _deepEquals(widgetOpacity, other.widgetOpacity) && _deepEquals(widgetTextSize, other.widgetTextSize) && _deepEquals(widgetShowCountdown, other.widgetShowCountdown) && _deepEquals(widgetShowHijri, other.widgetShowHijri) && _deepEquals(widgetShowPlace, other.widgetShowPlace) && _deepEquals(widgetShowPrayers, other.widgetShowPrayers) && _deepEquals(reminderCountdown, other.reminderCountdown) && _deepEquals(reminderPopUp, other.reminderPopUp) && _deepEquals(reminderOnLockScreen, other.reminderOnLockScreen) && _deepEquals(reminderMinutes, other.reminderMinutes);
+    return _deepEquals(color, other.color) && _deepEquals(colorFromWallpaper, other.colorFromWallpaper) && _deepEquals(accentLight, other.accentLight) && _deepEquals(accentDark, other.accentDark) && _deepEquals(icon, other.icon) && _deepEquals(isSouthern, other.isSouthern) && _deepEquals(usesWallpaper, other.usesWallpaper) && _deepEquals(showCountdown, other.showCountdown) && _deepEquals(showMoon, other.showMoon) && _deepEquals(showHijri, other.showHijri) && _deepEquals(showPlace, other.showPlace) && _deepEquals(showSunrise, other.showSunrise) && _deepEquals(widgetTheme, other.widgetTheme) && _deepEquals(widgetInLight, other.widgetInLight) && _deepEquals(widgetInDark, other.widgetInDark) && _deepEquals(widgetOpacity, other.widgetOpacity) && _deepEquals(widgetTextSize, other.widgetTextSize) && _deepEquals(widgetShowCountdown, other.widgetShowCountdown) && _deepEquals(widgetShowHijri, other.widgetShowHijri) && _deepEquals(widgetShowPlace, other.widgetShowPlace) && _deepEquals(widgetShowPrayers, other.widgetShowPrayers) && _deepEquals(reminderCountdown, other.reminderCountdown) && _deepEquals(reminderPopUp, other.reminderPopUp) && _deepEquals(reminderOnLockScreen, other.reminderOnLockScreen) && _deepEquals(reminderMinutes, other.reminderMinutes);
   }
 
   @override
@@ -1144,58 +1133,7 @@ class NativeStyle {
 
   @override
   String toString() {
-    return 'NativeStyle(color: $color, colorFromWallpaper: $colorFromWallpaper, accentLight: $accentLight, accentDark: $accentDark, icon: $icon, isSouthern: $isSouthern, usesWallpaper: $usesWallpaper, showCountdown: $showCountdown, showFasting: $showFasting, showMoon: $showMoon, showHijri: $showHijri, showPlace: $showPlace, showSunrise: $showSunrise, widgetTheme: $widgetTheme, widgetInLight: $widgetInLight, widgetInDark: $widgetInDark, widgetOpacity: $widgetOpacity, widgetTextSize: $widgetTextSize, widgetShowCountdown: $widgetShowCountdown, widgetShowHijri: $widgetShowHijri, widgetShowPlace: $widgetShowPlace, widgetShowPrayers: $widgetShowPrayers, reminderCountdown: $reminderCountdown, reminderPopUp: $reminderPopUp, reminderOnLockScreen: $reminderOnLockScreen, reminderMinutes: $reminderMinutes)';
-  }
-}
-
-/// A day of fasting, from Fajr to Maghrib.
-class NativeFast {
-  NativeFast({
-    required this.startMs,
-    required this.endMs,
-  });
-
-  int startMs;
-
-  int endMs;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      startMs,
-      endMs,
-    ];
-  }
-
-  Object encode() {
-    return _toList();  }
-
-  static NativeFast decode(Object result) {
-    result as List<Object?>;
-    return NativeFast(
-      startMs: result[0]! as int,
-      endMs: result[1]! as int,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! NativeFast || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(startMs, other.startMs) && _deepEquals(endMs, other.endMs);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'NativeFast(startMs: $startMs, endMs: $endMs)';
+    return 'NativeStyle(color: $color, colorFromWallpaper: $colorFromWallpaper, accentLight: $accentLight, accentDark: $accentDark, icon: $icon, isSouthern: $isSouthern, usesWallpaper: $usesWallpaper, showCountdown: $showCountdown, showMoon: $showMoon, showHijri: $showHijri, showPlace: $showPlace, showSunrise: $showSunrise, widgetTheme: $widgetTheme, widgetInLight: $widgetInLight, widgetInDark: $widgetInDark, widgetOpacity: $widgetOpacity, widgetTextSize: $widgetTextSize, widgetShowCountdown: $widgetShowCountdown, widgetShowHijri: $widgetShowHijri, widgetShowPlace: $widgetShowPlace, widgetShowPrayers: $widgetShowPrayers, reminderCountdown: $reminderCountdown, reminderPopUp: $reminderPopUp, reminderOnLockScreen: $reminderOnLockScreen, reminderMinutes: $reminderMinutes)';
   }
 }
 
@@ -1255,7 +1193,6 @@ class NativePlan {
     required this.reminders,
     required this.alarms,
     required this.timeline,
-    required this.fasts,
     required this.silences,
     required this.silenceAlarmsOnly,
     required this.hijri,
@@ -1273,8 +1210,6 @@ class NativePlan {
   List<NativeAlarm> alarms;
 
   List<NativeTimelineEntry> timeline;
-
-  List<NativeFast> fasts;
 
   List<NativeSilence> silences;
 
@@ -1302,7 +1237,6 @@ class NativePlan {
       reminders,
       alarms,
       timeline,
-      fasts,
       silences,
       silenceAlarmsOnly,
       hijri,
@@ -1325,17 +1259,16 @@ class NativePlan {
       reminders: (result[0]! as List<Object?>).cast<NativeReminder>(),
       alarms: (result[1]! as List<Object?>).cast<NativeAlarm>(),
       timeline: (result[2]! as List<Object?>).cast<NativeTimelineEntry>(),
-      fasts: (result[3]! as List<Object?>).cast<NativeFast>(),
-      silences: (result[4]! as List<Object?>).cast<NativeSilence>(),
-      silenceAlarmsOnly: result[5]! as bool,
-      hijri: (result[6]! as List<Object?>).cast<NativeHijriLabel>(),
-      strings: result[7]! as NativeStrings,
-      placeName: result[8]! as String,
-      persistentEnabled: result[9]! as bool,
-      persistentExpanded: result[10]! as bool,
-      persistentOnLockScreen: result[11]! as bool,
-      rightToLeft: result[12]! as bool,
-      style: result[13]! as NativeStyle,
+      silences: (result[3]! as List<Object?>).cast<NativeSilence>(),
+      silenceAlarmsOnly: result[4]! as bool,
+      hijri: (result[5]! as List<Object?>).cast<NativeHijriLabel>(),
+      strings: result[6]! as NativeStrings,
+      placeName: result[7]! as String,
+      persistentEnabled: result[8]! as bool,
+      persistentExpanded: result[9]! as bool,
+      persistentOnLockScreen: result[10]! as bool,
+      rightToLeft: result[11]! as bool,
+      style: result[12]! as NativeStyle,
     );
   }
 
@@ -1348,7 +1281,7 @@ class NativePlan {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(reminders, other.reminders) && _deepEquals(alarms, other.alarms) && _deepEquals(timeline, other.timeline) && _deepEquals(fasts, other.fasts) && _deepEquals(silences, other.silences) && _deepEquals(silenceAlarmsOnly, other.silenceAlarmsOnly) && _deepEquals(hijri, other.hijri) && _deepEquals(strings, other.strings) && _deepEquals(placeName, other.placeName) && _deepEquals(persistentEnabled, other.persistentEnabled) && _deepEquals(persistentExpanded, other.persistentExpanded) && _deepEquals(persistentOnLockScreen, other.persistentOnLockScreen) && _deepEquals(rightToLeft, other.rightToLeft) && _deepEquals(style, other.style);
+    return _deepEquals(reminders, other.reminders) && _deepEquals(alarms, other.alarms) && _deepEquals(timeline, other.timeline) && _deepEquals(silences, other.silences) && _deepEquals(silenceAlarmsOnly, other.silenceAlarmsOnly) && _deepEquals(hijri, other.hijri) && _deepEquals(strings, other.strings) && _deepEquals(placeName, other.placeName) && _deepEquals(persistentEnabled, other.persistentEnabled) && _deepEquals(persistentExpanded, other.persistentExpanded) && _deepEquals(persistentOnLockScreen, other.persistentOnLockScreen) && _deepEquals(rightToLeft, other.rightToLeft) && _deepEquals(style, other.style);
   }
 
   @override
@@ -1357,7 +1290,7 @@ class NativePlan {
 
   @override
   String toString() {
-    return 'NativePlan(reminders: $reminders, alarms: $alarms, timeline: $timeline, fasts: $fasts, silences: $silences, silenceAlarmsOnly: $silenceAlarmsOnly, hijri: $hijri, strings: $strings, placeName: $placeName, persistentEnabled: $persistentEnabled, persistentExpanded: $persistentExpanded, persistentOnLockScreen: $persistentOnLockScreen, rightToLeft: $rightToLeft, style: $style)';
+    return 'NativePlan(reminders: $reminders, alarms: $alarms, timeline: $timeline, silences: $silences, silenceAlarmsOnly: $silenceAlarmsOnly, hijri: $hijri, strings: $strings, placeName: $placeName, persistentEnabled: $persistentEnabled, persistentExpanded: $persistentExpanded, persistentOnLockScreen: $persistentOnLockScreen, rightToLeft: $rightToLeft, style: $style)';
   }
 }
 
@@ -1860,32 +1793,29 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is NativeStyle) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeFast) {
+    }    else if (value is NativeSilence) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeSilence) {
+    }    else if (value is NativePlan) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    }    else if (value is NativePlan) {
+    }    else if (value is NativeStatus) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeStatus) {
+    }    else if (value is NativePending) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    }    else if (value is NativePending) {
+    }    else if (value is NativeHeading) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeHeading) {
+    }    else if (value is NativeMotion) {
       buffer.putUint8(153);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeMotion) {
+    }    else if (value is NativeSatellites) {
       buffer.putUint8(154);
       writeValue(buffer, value.encode());
-    }    else if (value is NativeSatellites) {
-      buffer.putUint8(155);
-      writeValue(buffer, value.encode());
     }    else if (value is NativeMagneticField) {
-      buffer.putUint8(156);
+      buffer.putUint8(155);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1945,22 +1875,20 @@ class _PigeonCodec extends StandardMessageCodec {
       case 147:
         return NativeStyle.decode(readValue(buffer)!);
       case 148:
-        return NativeFast.decode(readValue(buffer)!);
-      case 149:
         return NativeSilence.decode(readValue(buffer)!);
-      case 150:
+      case 149:
         return NativePlan.decode(readValue(buffer)!);
-      case 151:
+      case 150:
         return NativeStatus.decode(readValue(buffer)!);
-      case 152:
+      case 151:
         return NativePending.decode(readValue(buffer)!);
-      case 153:
+      case 152:
         return NativeHeading.decode(readValue(buffer)!);
-      case 154:
+      case 153:
         return NativeMotion.decode(readValue(buffer)!);
-      case 155:
+      case 154:
         return NativeSatellites.decode(readValue(buffer)!);
-      case 156:
+      case 155:
         return NativeMagneticField.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

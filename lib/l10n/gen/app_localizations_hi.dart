@@ -179,9 +179,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get eventEidAdha => 'ईद-उल-अज़हा';
 
   @override
-  String get eventWhiteDay => 'अय्याम-ए-बीज़';
-
-  @override
   String get today => 'आज';
 
   @override
@@ -925,19 +922,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'आज रोज़ा है?';
-
-  @override
-  String get yes => 'हाँ';
-
-  @override
-  String get no => 'नहीं';
-
-  @override
   String get fasting => 'रोज़ा है';
-
-  @override
-  String get changeAnswer => 'जवाब बदलें';
 
   @override
   String get northShort => 'उ';
@@ -1000,12 +985,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notificationColor => 'सूचना का रंग';
-
-  @override
-  String get iftarCountdown => 'इफ़्तार का काउंटडाउन';
-
-  @override
-  String get iftarCountdownHint => 'रोज़े के दिनों में, फ़ज्र से मग़रिब तक।';
 
   @override
   String get showMoon => 'तारीख़ के साथ चाँद';
@@ -1088,53 +1067,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get opacity => 'पृष्ठभूमि की अपारदर्शिता';
 
   @override
-  String get askOnHome => 'पूछें कि मेरा रोज़ा है या नहीं';
-
-  @override
-  String get askOnHomeHint =>
-      'योजना से बाहर के दिनों में होम पेज आपसे पूछता है। हाँ कहने पर वह इफ़्तार तक गिनता है।';
-
-  @override
-  String get fastingRemindersHint =>
-      'ये आपकी योजना के दिनों में आते हैं। इफ़्तार वाले तब भी आते हैं जब आप होम पेज पर बताएँ कि आपका रोज़ा है।';
-
-  @override
-  String get suhoorReminder => 'सहरी ख़त्म होने से पहले';
-
-  @override
-  String get iftarReminder => 'इफ़्तार से पहले';
-
-  @override
-  String get iftarNowReminder => 'इफ़्तार के समय';
-
-  @override
-  String get fastingDays => 'रोज़ों की योजना';
-
-  @override
-  String get fastingDaysHint =>
-      'इन दिनों Ascend आपको रोज़े से मानता है, जब तक आप होम स्क्रीन पर नहीं न कहें। ईद और तशरीक़ के दिन कभी शामिल नहीं होते।';
-
-  @override
-  String get fastMondayThursday => 'सोमवार और गुरुवार';
-
-  @override
   String get fastWhiteDays => 'अय्याम-ए-बीज़';
-
-  @override
-  String get suhoor => 'सहरी';
-
-  @override
-  String get iftar => 'इफ़्तार';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'सहरी ख़त्म होने में $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'इफ़्तार में $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1147,17 +1080,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'इफ़्तार का समय हो गया';
+  String get dayAndNight => 'दिन और रात';
 
   @override
   String get remindersOff =>
       'सूचना सेटिंग में रिमाइंडर बंद हैं, इसलिए ये नहीं आएँगे।';
-
-  @override
-  String get fastCompleted => 'रोज़ा पूरा हुआ';
-
-  @override
-  String get notFasting => 'रोज़ा नहीं';
 
   @override
   String get nextHolidays => 'अगले इस्लामी दिन';
@@ -1192,7 +1119,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'आपका सब कुछ एक फ़ाइल में सेव करता है: सेटिंग, जगह, अलार्म, रोज़ों की योजना, बुकमार्क, पढ़ने की प्रगति, गिनती, आपकी जोड़ी आवाज़ें और ऐप आइकन।';
+      'आपका सब कुछ एक फ़ाइल में सेव करता है: सेटिंग, जगह, अलार्म, बुकमार्क, पढ़ने की प्रगति, गिनती, आपकी जोड़ी आवाज़ें और ऐप आइकन।';
 
   @override
   String get exported => 'बैकअप सेव हुआ';
@@ -1212,7 +1139,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'आपकी रोज़े की योजना, समय के सुधार, रिमाइंडर और बाक़ी सारी सेटिंग मिटाता है। जगह, भाषा, अलार्म और बुकमार्क बने रहते हैं।';
+      'समय के सुधार, रिमाइंडर और बाक़ी सारी सेटिंग मिटाता है। जगह, भाषा, अलार्म और बुकमार्क बने रहते हैं।';
 
   @override
   String get about => 'परिचय';
@@ -2001,9 +1928,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noBrowser => 'इस फ़ोन का कोई ऐप यह लिंक नहीं खोल सकता।';
 
   @override
-  String get narratedIn => 'कहाँ वर्णित है';
-
-  @override
   String get suggestions => 'सुझाव';
 
   @override
@@ -2177,21 +2101,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get qiblaTooClose => 'काबा के बहुत पास: इससे दिशा तय नहीं हो सकती।';
 
   @override
-  String fastNext(String date) {
-    return 'अगला रोज़ा: $date';
-  }
-
-  @override
-  String get fastNone => 'कोई दिन तय नहीं';
-
-  @override
   String get repeatYearly => 'सालाना';
-
-  @override
-  String get fastDawud => 'दाऊद का रोज़ा';
-
-  @override
-  String get fastDawudHint => 'एक दिन रोज़ा, अगले दिन नहीं';
 
   @override
   String get fastWhiteDaysHint => 'हिजरी महीने की 13, 14 और 15';
@@ -2201,35 +2111,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      '2 से 7 तारीख़ तक तय हैं। आप इन्हें नीचे बदल सकते हैं।';
+      'ईद के बाद महीने के कोई भी छह दिन। यहाँ पहले दिन चिह्नित हैं।';
 
   @override
   String get fastAshura => 'आशूरा और उससे एक दिन पहले';
 
   @override
-  String get fastDayByDay => 'दिन-ब-दिन';
-
-  @override
-  String get fastDayByDayHint =>
-      'आपकी योजना के दिन चिह्नित हैं। जोड़ने या हटाने के लिए दिन पर टैप करें।';
-
-  @override
-  String get fastUndoDays => 'अलग-अलग दिनों के बदलाव हटाएँ';
-
-  @override
-  String get fastFridayHint =>
-      'शुक्रवार का रोज़ा उससे पहले या बाद के दिन के साथ रखा जाता है।';
-
-  @override
   String get noFastingDay => 'इस दिन रोज़ा नहीं रखा जाता';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'रमज़ान से एक-दो दिन पहले रोज़ा नहीं रखा जाता, सिवाय उसके जो आम तौर पर उस दिन रोज़ा रखता हो।';
-
-  @override
-  String get fastEveryDayHint =>
-      'हर दिन रोज़ा रखना पसंद नहीं किया गया। सबसे अच्छा रोज़ा एक दिन छोड़कर एक दिन का है।';
 
   @override
   String get fastArafahHint => 'उनके लिए जो हज पर नहीं हैं';
@@ -2452,7 +2340,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'आपकी रोज़े की योजना, समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती बनी रहेंगी।';
+      'समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती बनी रहेंगी।';
 
   @override
   String get undoReplace => 'बहाली या रीसेट वापस लें';
@@ -2544,9 +2432,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'अलग-अलग दिनों के बदलाव हटा दिए गए';
-
-  @override
   String get settingsReset => 'सेटिंग शुरुआती हाल पर लौट गई';
 
   @override
@@ -2556,7 +2441,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pageReset => 'यह पृष्ठ शुरुआती हाल पर लौट गया';
 
   @override
-  String get remindersOnHint => 'नमाज़, अज़कार, रोज़े और दूसरे समय के लिए।';
+  String get remindersOnHint => 'नमाज़, अज़कार और दूसरे समय के लिए।';
 
   @override
   String get remindersOffHint =>

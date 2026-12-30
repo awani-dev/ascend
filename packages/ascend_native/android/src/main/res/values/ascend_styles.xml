@@ -13,9 +13,6 @@
         <item name="android:textSize">20sp</item>
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
-    <style name="AscendNotificationSmallCountdown" parent="AscendNotificationCountdown">
-        <item name="android:textSize">14sp</item>
-    </style>
     <style name="AscendNotificationCell" parent="AscendNotificationText">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFeatureSettings">tnum</item>

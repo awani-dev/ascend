@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
@@ -24,11 +23,6 @@ void main() {
               settings: AppSettings(notifications: notifications),
               now: now,
               limits: PlatformPlanLimits.android,
-              fastingDays: FastingDays(
-                plan: const FastingPlan(days: {}),
-                hijriOf: (_) => null,
-                answer: null,
-              ),
             )
             .where((r) => r.subject is ExtraTimeSubject)
             .toList();

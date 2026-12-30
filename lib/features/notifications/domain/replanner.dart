@@ -1,6 +1,5 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
@@ -44,7 +43,6 @@ final class Replanner {
   const new({
     required this._settings,
     required this._alarms,
-    required this._fasting,
     required this._zones,
     required this._forecast,
     required this._onForecastError,
@@ -57,7 +55,6 @@ final class Replanner {
 
   final SettingsRepository _settings;
   final AlarmRepository _alarms;
-  final FastingRepository _fasting;
   final ZoneService _zones;
   final HifzForecast _forecast;
   final void Function(Object error, StackTrace stack) _onForecastError;
@@ -91,7 +88,6 @@ final class Replanner {
       alarms: await _refreshOneTime(await _alarms.all(), now),
       now: now,
       limits: _limits,
-      fastingAnswer: await _fasting.latest(),
       hifzDue: await _hifzDue(settings, schedule.dateAt(now).addDays(-1)),
     );
     await _rearmOneTime(plan);

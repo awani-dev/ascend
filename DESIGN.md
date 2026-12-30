@@ -226,7 +226,7 @@ At the top today in both calendars, which opens the calendar, and the Qibla. Bel
 
 - the five prayers in rows at least 48 high, each with its bell, and the next one marked. A tap opens `/day`
 - one row that is the athkar of the morning or evening, or after prayer, while they are due (`NowCard`), and the dhikr counter otherwise
-- the fast of today (`FastingCard`): a question with two buttons, then the time left until iftar, or until the end of the day or night, with seconds
+- the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night
 - Quran and Memorize side by side, or below each other above 1.15 times the text size
 
 All but the list are at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.35 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only what is to do now has a colour.
@@ -236,7 +236,7 @@ Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resi
 A button never says the same as another one beside it.
 
 ### Calendar
-A fasted day is filled with the primary container. Today keeps its own colour, with a ring of that container around it when it is fasted. Holidays and the White Days are small marks below the number. Below the grid is a legend with only the marks that occur in the month on show. A colour never speaks alone: screen readers hear "Fasting" with the date, and the details of the day say it too.
+The days of fasts are filled: Ramadan with the primary container, the recommended ones (`FastDay`) with the tertiary one. Today keeps its own colour, with a ring of that container around it when it is one of them. Holidays are small marks below the number. Below the grid is a legend with only the marks that occur in the month on show. A colour never speaks alone: screen readers hear the name of the fast with the date, and the details of the day say it too, with its hadith.
 
 ### Alarm editor
 On top, and always in view unless the text is very large, is what comes out of it: the time in large digits, the date and how long until then. Below are three cards: when, on which days, and name and sound. What most alarms leave as it is lies folded under "More", which says in one line what is set there.

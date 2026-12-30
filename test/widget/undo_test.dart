@@ -1,7 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -50,7 +48,7 @@ void main() {
     },
   );
 
-  for (final page in ['athkar', 'fasting']) {
+  for (final page in ['athkar']) {
     testWidgets('the $page settings say that reminders are off', (
       tester,
     ) async {
@@ -140,33 +138,6 @@ void main() {
     await press(find.byTooltip('Undo one').hitTestable());
     expect(find.text('Today: 0'), findsOneWidget);
     expect(find.byTooltip('Undo').hitTestable(), findsNothing);
-    await tester.leave(3);
-  });
-
-  testWidgets('single fasting days cleared at once come back', (tester) async {
-    final days = {
-      for (final day in [20, 21]) CivilDate(2026, 5, day): true,
-    };
-    final app = TestApp(
-      now: now,
-      settings: AppSettings(
-        onboarded: true,
-        place: algiers,
-        fasting: FastingSettings(plan: FastingPlan(changes: days)),
-      ),
-    );
-    Map<CivilDate, bool> changes() => app.store.value.fasting.plan.changes;
-    await tester.open(app, '/fasting');
-    final page = find.byType(Scrollable).hitTestable().first;
-    final clear = find.text('Undo changes to single days');
-    for (var i = 0; i < 20 && !tester.any(clear); i++) {
-      await tester.drag(page, const Offset(0, -400));
-      await tester.load(2);
-    }
-    await tester.tapOn(clear);
-    expect(changes(), isEmpty);
-    await tester.tapOn(find.text('Undo'));
-    expect(changes(), days);
     await tester.leave(3);
   });
 

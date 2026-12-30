@@ -7,9 +7,6 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 typedef PlannedAlarm = ({Alarm alarm, DateTime at});
 typedef HijriChange = ({DateTime from, HijriDate date});
 
-/// A day of fasting, from Fajr to Maghrib.
-typedef FastWindow = ({DateTime start, DateTime end});
-
 /// Everything the native side needs for the coming days.
 final class SchedulePlan {
   const new({
@@ -18,7 +15,6 @@ final class SchedulePlan {
     required this.timeline,
     required this.hijriChanges,
     required this.silences,
-    this.fasts = const [],
   });
 
   static const empty = SchedulePlan(
@@ -34,7 +30,6 @@ final class SchedulePlan {
   final List<PrayerInstant> timeline;
   final List<HijriChange> hijriChanges;
   final List<DoNotDisturbWindow> silences;
-  final List<FastWindow> fasts;
 }
 
 /// How far ahead to plan, and how many notifications the OS will hold.

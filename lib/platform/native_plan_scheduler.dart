@@ -139,13 +139,6 @@ final class NativePlanScheduler implements PlanScheduler {
             moonCycle: Moon.lightAt(item.at).cycle,
           ),
       ],
-      fasts: [
-        for (final fast in plan.fasts)
-          NativeFast(
-            startMs: fast.start.millisecondsSinceEpoch,
-            endMs: fast.end.millisecondsSinceEpoch,
-          ),
-      ],
       silences: [
         for (final window in plan.silences)
           NativeSilence(
@@ -221,7 +214,6 @@ final class NativePlanScheduler implements PlanScheduler {
     chooseCity: l10n.chooseCity,
     needsUpdate: l10n.timesNeedUpdate,
     tapToOpen: l10n.tapToOpen,
-    iftar: l10n.iftar,
     channelReminders: l10n.channelReminders,
     channelSilent: l10n.channelSilent,
     channelAdhan: l10n.channelAdhan,
@@ -282,7 +274,6 @@ final class NativePlanScheduler implements PlanScheduler {
       },
       targetMs: switch (reminder.subject) {
         PrayerSubject(trigger: BeforePrayer(), prayerAt: final at) ||
-        FastingSubject(offset: Minutes(), prayerAt: final at) ||
         ExtraTimeSubject(
           trigger: BeforePrayer(),
           timeAt: final at,

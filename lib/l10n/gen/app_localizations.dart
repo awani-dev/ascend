@@ -387,12 +387,6 @@ abstract class AppLocalizations {
   /// **'Eid al-Adha'**
   String get eventEidAdha;
 
-  /// No description provided for @eventWhiteDay.
-  ///
-  /// In en, this message translates to:
-  /// **'White Day'**
-  String get eventWhiteDay;
-
   /// No description provided for @today.
   ///
   /// In en, this message translates to:
@@ -1731,35 +1725,11 @@ abstract class AppLocalizations {
   /// **'{count} set on this phone'**
   String scheduledCount(int count);
 
-  /// No description provided for @fastingToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting today?'**
-  String get fastingToday;
-
-  /// No description provided for @yes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get yes;
-
-  /// No description provided for @no.
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get no;
-
   /// No description provided for @fasting.
   ///
   /// In en, this message translates to:
   /// **'Fasting'**
   String get fasting;
-
-  /// No description provided for @changeAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Change answer'**
-  String get changeAnswer;
 
   /// No description provided for @northShort.
   ///
@@ -1880,18 +1850,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notification color'**
   String get notificationColor;
-
-  /// No description provided for @iftarCountdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Iftar countdown'**
-  String get iftarCountdown;
-
-  /// No description provided for @iftarCountdownHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On days you are fasting, from Fajr to Maghrib.'**
-  String get iftarCountdownHint;
 
   /// No description provided for @showMoon.
   ///
@@ -2043,89 +2001,11 @@ abstract class AppLocalizations {
   /// **'Background opacity'**
   String get opacity;
 
-  /// No description provided for @askOnHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask if I am fasting'**
-  String get askOnHome;
-
-  /// No description provided for @askOnHomeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On days outside your plan, home asks you. After a yes it counts down to iftar.'**
-  String get askOnHomeHint;
-
-  /// No description provided for @fastingRemindersHint.
-  ///
-  /// In en, this message translates to:
-  /// **'They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting.'**
-  String get fastingRemindersHint;
-
-  /// No description provided for @suhoorReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Before suhoor ends'**
-  String get suhoorReminder;
-
-  /// No description provided for @iftarReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Before iftar'**
-  String get iftarReminder;
-
-  /// No description provided for @iftarNowReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'At iftar'**
-  String get iftarNowReminder;
-
-  /// No description provided for @fastingDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting plan'**
-  String get fastingDays;
-
-  /// No description provided for @fastingDaysHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On these days Ascend counts you as fasting, until you say no on the home screen. Eid and the days of Tashriq are never included.'**
-  String get fastingDaysHint;
-
-  /// No description provided for @fastMondayThursday.
-  ///
-  /// In en, this message translates to:
-  /// **'Mondays and Thursdays'**
-  String get fastMondayThursday;
-
   /// No description provided for @fastWhiteDays.
   ///
   /// In en, this message translates to:
   /// **'White Days'**
   String get fastWhiteDays;
-
-  /// No description provided for @suhoor.
-  ///
-  /// In en, this message translates to:
-  /// **'Suhoor'**
-  String get suhoor;
-
-  /// No description provided for @iftar.
-  ///
-  /// In en, this message translates to:
-  /// **'Iftar'**
-  String get iftar;
-
-  /// No description provided for @suhoorEndsIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Suhoor ends in {time}'**
-  String suhoorEndsIn(String time);
-
-  /// No description provided for @iftarIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Iftar in {time}'**
-  String iftarIn(String time);
 
   /// No description provided for @dayEndsIn.
   ///
@@ -2139,29 +2019,17 @@ abstract class AppLocalizations {
   /// **'Night ends in {time}'**
   String nightEndsIn(String time);
 
-  /// No description provided for @breakFast.
+  /// No description provided for @dayAndNight.
   ///
   /// In en, this message translates to:
-  /// **'Time to break your fast'**
-  String get breakFast;
+  /// **'Day and night'**
+  String get dayAndNight;
 
   /// No description provided for @remindersOff.
   ///
   /// In en, this message translates to:
   /// **'Reminders are off in the notification settings, so these will not arrive.'**
   String get remindersOff;
-
-  /// No description provided for @fastCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast completed'**
-  String get fastCompleted;
-
-  /// No description provided for @notFasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Not fasting'**
-  String get notFasting;
 
   /// No description provided for @nextHolidays.
   ///
@@ -2208,7 +2076,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportHint.
   ///
   /// In en, this message translates to:
-  /// **'Saves everything of yours in one file: settings, location, alarms, fasting plan, bookmarks, reading progress, counts, the sounds you added and the app icon.'**
+  /// **'Saves everything of yours in one file: settings, location, alarms, bookmarks, reading progress, counts, the sounds you added and the app icon.'**
   String get exportHint;
 
   /// No description provided for @exported.
@@ -2244,7 +2112,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetHint.
   ///
   /// In en, this message translates to:
-  /// **'Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.'**
+  /// **'Clears your time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.'**
   String get resetHint;
 
   /// No description provided for @about.
@@ -3585,12 +3453,6 @@ abstract class AppLocalizations {
   /// **'No app on this phone can open the link.'**
   String get noBrowser;
 
-  /// No description provided for @narratedIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Where it is narrated'**
-  String get narratedIn;
-
   /// No description provided for @suggestions.
   ///
   /// In en, this message translates to:
@@ -3909,35 +3771,11 @@ abstract class AppLocalizations {
   /// **'Too close to the Kaaba to tell the direction from this.'**
   String get qiblaTooClose;
 
-  /// No description provided for @fastNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next fast: {date}'**
-  String fastNext(String date);
-
-  /// No description provided for @fastNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No days planned'**
-  String get fastNone;
-
   /// No description provided for @repeatYearly.
   ///
   /// In en, this message translates to:
   /// **'Yearly'**
   String get repeatYearly;
-
-  /// No description provided for @fastDawud.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast of Dawud'**
-  String get fastDawud;
-
-  /// No description provided for @fastDawudHint.
-  ///
-  /// In en, this message translates to:
-  /// **'One day fasting, the next day not'**
-  String get fastDawudHint;
 
   /// No description provided for @fastWhiteDaysHint.
   ///
@@ -3954,7 +3792,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastShawwalHint.
   ///
   /// In en, this message translates to:
-  /// **'Planned from the 2nd to the 7th. You can move them below.'**
+  /// **'Any six days of the month after Eid. The first ones are marked.'**
   String get fastShawwalHint;
 
   /// No description provided for @fastAshura.
@@ -3963,47 +3801,11 @@ abstract class AppLocalizations {
   /// **'Ashura and the day before'**
   String get fastAshura;
 
-  /// No description provided for @fastDayByDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day by day'**
-  String get fastDayByDay;
-
-  /// No description provided for @fastDayByDayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan is marked. Tap a day to add it or leave it out.'**
-  String get fastDayByDayHint;
-
-  /// No description provided for @fastUndoDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo changes to single days'**
-  String get fastUndoDays;
-
-  /// No description provided for @fastFridayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A Friday is fasted with the day before or after it.'**
-  String get fastFridayHint;
-
   /// No description provided for @noFastingDay.
   ///
   /// In en, this message translates to:
   /// **'No fasting on this day'**
   String get noFastingDay;
-
-  /// No description provided for @fastBeforeRamadanHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The last day or two before Ramadan are not fasted, except by someone who usually fasts that day.'**
-  String get fastBeforeRamadanHint;
-
-  /// No description provided for @fastEveryDayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting every day is discouraged. The best fast is every other day.'**
-  String get fastEveryDayHint;
 
   /// No description provided for @fastArafahHint.
   ///
@@ -4380,7 +4182,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.'**
+  /// **'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.'**
   String get resetConfirm;
 
   /// No description provided for @undoReplace.
@@ -4545,12 +4347,6 @@ abstract class AppLocalizations {
   /// **'Only the first {count} verses are shown. Add a word to find fewer.'**
   String searchLimited(String count);
 
-  /// No description provided for @fastDaysUndone.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes to single days were removed'**
-  String get fastDaysUndone;
-
   /// No description provided for @settingsReset.
   ///
   /// In en, this message translates to:
@@ -4572,7 +4368,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersOnHint.
   ///
   /// In en, this message translates to:
-  /// **'For prayers, athkar, fasting and other times.'**
+  /// **'For prayers, athkar and other times.'**
   String get remindersOnHint;
 
   /// No description provided for @remindersOffHint.

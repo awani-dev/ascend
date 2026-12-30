@@ -118,6 +118,8 @@ class RenderRoomyColumn extends RenderBox
       );
       y += child.size.height;
     }
+    // Rounding must not leave a hair to scroll.
+    if ((y - constraints.minHeight).abs() < 0.01) y = constraints.minHeight;
     size = constraints.constrain(Size(width, y));
   }
 

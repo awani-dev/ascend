@@ -1,6 +1,6 @@
 import 'package:ascend/core/page_layout.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
+import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/fonts.dart';
@@ -96,7 +96,7 @@ void main() {
 
   testWidgets('the fullest home is in view on a common phone', (tester) async {
     tester.view.padding = const FakeViewPadding(top: 37);
-    // A fast and athkar that are due at the same time.
+    // Athkar that are due at the same time.
     await open(
       tester,
       '/',
@@ -106,12 +106,9 @@ void main() {
         onboarded: true,
         place: algiers,
         appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
-        fasting: FastingSettings(
-          plan: FastingPlan(weekdays: {DateTime.tuesday}),
-        ),
       ),
     );
-    expect(find.text('Iftar in 1 h 10 min'), findsOneWidget);
+    expect(find.textContaining('Day ends in 1 h 10 min'), findsOneWidget);
     final last = find.ancestor(
       of: find.text('Evening athkar'),
       matching: find.byType(Card),
@@ -135,16 +132,15 @@ void main() {
       onboarded: true,
       place: algiers,
       appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
-      fasting: FastingSettings(plan: FastingPlan(weekdays: {DateTime.tuesday})),
     );
     const size = Size(376, 830);
     await open(tester, '/', size: size, settings: settings);
     for (final text in [
-      ...['Quran', 'Memorize', 'After-prayer athkar'],
+      ...['Memorize', 'After-prayer athkar'],
     ]) {
-      expect(card(text).height, card('Iftar in').height, reason: text);
+      expect(card(text).height, card('Quran').height, reason: text);
     }
-    expect(card('Iftar in').height, greaterThanOrEqualTo(56));
+    expect(card('Quran').height, greaterThanOrEqualTo(56));
     expect(card('Quran').width, card('Memorize').width);
     await tester.leave();
     await open(tester, '/', size: size, settings: settings, scale: 1.5);
@@ -155,7 +151,7 @@ void main() {
   testWidgets('home fills the screen, with more or fewer cards', (
     tester,
   ) async {
-    for (final asks in [true, false]) {
+    for (final hasDay in [true, false]) {
       await open(
         tester,
         '/',
@@ -166,10 +162,7 @@ void main() {
           appearance: const AppearanceSettings(
             interfaceFont: InterfaceFont.figtree,
           ),
-          fasting: FastingSettings(
-            askOnHome: asks,
-            plan: const FastingPlan(days: {}),
-          ),
+          home: HomeLayout(hidden: {if (!hasDay) HomeCard.day}),
         ),
       );
       final last = find.ancestor(

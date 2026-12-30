@@ -191,15 +191,12 @@ On both platforms:
 - [ ] Refuse the location permission and open the app a few times. It does not ask again.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
-- [ ] Turn on **Ask on the home screen** in the fasting settings and answer yes on home. It counts down to Maghrib, then shows the fast as completed. It asks again the next day. After a no it counts down to the end of the day, then of the night.
+- [ ] On home, "Day ends in" counts down with seconds and its ring fills. At Maghrib it becomes "Night ends in", until Fajr.
 - [ ] Turn on the system's reduced motion setting. Screens change without animation.
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
-- [ ] Android: on a fasting day the countdown shows the time left until iftar, and stops at Maghrib.
 - [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
 - [ ] Android: turn off **Pop up on screen** and tap **Try a notification**. It arrives in the panel without appearing over the app.
-- [ ] Answer yes to fasting. The iftar reminders arrive before Maghrib and at Maghrib. On a day of the plan, the suhoor reminder arrives before Fajr.
-- [ ] Make a fasting plan of Mondays, Thursdays and one more day. On those days home counts down to iftar without asking, but only from Fajr on, and the reminders arrive. Eid cannot be chosen.
 - [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
 - [ ] Android, with a 12-hour clock: "Today's prayers" over the whole width and one row high shows all five prayers with their times.
@@ -237,7 +234,6 @@ On both platforms:
 - [ ] On home, the last button is the after-prayer athkar for an hour from each prayer time, then the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter. At the next prayer, those after prayer start again.
 - [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
 - [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
-- [ ] Android: on the fasting plan, tap several switches and days quickly. Nothing stutters, and the alarms and reminders are still planned afterwards.
 - [ ] Open home by day and by night. The line, its dots and the countdown are in the same places. Drag the sun over the dots: the words below the number say which time it is. In the middle of the night the sun leaves on one side and comes back on the other.
 - [ ] Read a few verses, go back to home, and tap Quran. It opens the same verse.
 - [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Quran on home still opens the earlier place, and the count for today stays the same.
@@ -246,7 +242,8 @@ On both platforms:
 - [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
 - [ ] Make a yearly alarm for a Hijri date. It says when it rings next, and the date matches the calendar page.
 - [ ] Make an alarm for the last 10 days of Ramadan. The list names it so, and the date of its next ring matches the calendar page.
-- [ ] Make a fasting plan and open the calendar. The days of the plan are filled, the legend names the colour, and Eid is never filled.
+- [ ] Open the calendar in Ramadan and in Shawwal. The days of fasts are filled, the legend names them, and Eid is never filled. A tap on such a day names its hadith.
+- [ ] Update a phone that had a fasting plan. The app opens as before, no suhoor or iftar reminder arrives any more, and all alarms are still there.
 - [ ] Let an alarm before Fajr ring and snooze it. When it rings again, the time until Fajr is shorter by as much, and it runs down each second.
 - [ ] Android: let two alarms ring one minute apart without touching the first. The page changes to the second.
 - [ ] Back up with a sound of your own and another app icon, install Ascend on a second phone and restore. The sound plays, the icon changes once the app is out of sight, and the alarms are registered.

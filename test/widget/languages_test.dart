@@ -44,7 +44,6 @@ final _pages = [
     '/alarms',
     '/settings',
     '/calendar',
-    '/fasting',
     '/day',
     '/month',
     '/forbidden-times',

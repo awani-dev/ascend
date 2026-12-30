@@ -146,11 +146,6 @@ final class Formatter {
   String shortDate(CivilDate date) =>
       digits(DateFormat.MMMEd(_locale).format(date.asUtcMidnight));
 
-  /// `Next fast: Today`
-  String nextFast(CivilDate? next, CivilDate today) => next == null
-      ? l10n.fastNone
-      : l10n.fastNext(next == today ? l10n.today : shortDate(next));
-
   String month(CivilDate date) =>
       digits(DateFormat.yMMMM(_locale).format(date.asUtcMidnight));
 
@@ -381,6 +376,5 @@ final class Formatter {
     IslamicEvent.arafah => l10n.eventArafah,
     IslamicEvent.eidAlFitr => l10n.eventEidFitr,
     IslamicEvent.eidAlAdha => l10n.eventEidAdha,
-    IslamicEvent.whiteDay => l10n.eventWhiteDay,
   };
 }

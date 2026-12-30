@@ -181,9 +181,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventEidAdha => 'Eid al-Adha';
 
   @override
-  String get eventWhiteDay => 'Día Blanco';
-
-  @override
   String get today => 'Hoy';
 
   @override
@@ -932,19 +929,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => '¿Ayunas hoy?';
-
-  @override
-  String get yes => 'Sí';
-
-  @override
-  String get no => 'No';
-
-  @override
   String get fasting => 'Ayunando';
-
-  @override
-  String get changeAnswer => 'Cambiar respuesta';
 
   @override
   String get northShort => 'N';
@@ -1007,12 +992,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationColor => 'Color de notificación';
-
-  @override
-  String get iftarCountdown => 'Cuenta atrás del iftar';
-
-  @override
-  String get iftarCountdownHint => 'Los días que ayunas, de Fajr a Maghrib.';
 
   @override
   String get showMoon => 'Luna junto a la fecha';
@@ -1097,53 +1076,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get opacity => 'Opacidad del fondo';
 
   @override
-  String get askOnHome => 'Preguntar si estoy ayunando';
-
-  @override
-  String get askOnHomeHint =>
-      'Los días fuera de tu plan, la pantalla de inicio te pregunta. Tras un sí, cuenta atrás hasta el iftar.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Llegan los días de tu plan. Los del iftar llegan también cuando dices en la pantalla de inicio que estás ayunando.';
-
-  @override
-  String get suhoorReminder => 'Antes de que acabe el suhur';
-
-  @override
-  String get iftarReminder => 'Antes del iftar';
-
-  @override
-  String get iftarNowReminder => 'A la hora del iftar';
-
-  @override
-  String get fastingDays => 'Plan de ayuno';
-
-  @override
-  String get fastingDaysHint =>
-      'En estos días Ascend cuenta que ayunas, salvo que respondas que no en la pantalla de inicio. Eid y los días de Tashriq nunca se incluyen.';
-
-  @override
-  String get fastMondayThursday => 'Lunes y jueves';
-
-  @override
   String get fastWhiteDays => 'Días Blancos';
-
-  @override
-  String get suhoor => 'Suhur';
-
-  @override
-  String get iftar => 'Iftar';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'El suhur termina en $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Iftar en $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1156,17 +1089,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'Es hora de romper el ayuno';
+  String get dayAndNight => 'Día y noche';
 
   @override
   String get remindersOff =>
       'Los recordatorios están desactivados en los ajustes de notificaciones, así que estos no llegarán.';
-
-  @override
-  String get fastCompleted => 'Ayuno completado';
-
-  @override
-  String get notFasting => 'Sin ayuno';
 
   @override
   String get nextHolidays => 'Próximas festividades';
@@ -1201,7 +1128,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, plan de ayuno, marcadores, progreso de lectura, cuentas, los sonidos que añadiste y el icono de la app.';
+      'Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, marcadores, progreso de lectura, cuentas, los sonidos que añadiste y el icono de la app.';
 
   @override
   String get exported => 'Copia guardada';
@@ -1221,7 +1148,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Borra tu plan de ayuno, las correcciones de horarios, los recordatorios y los demás ajustes. Ubicación, idioma, alarmas y marcadores se quedan.';
+      'Borra las correcciones de horarios, los recordatorios y los demás ajustes. Ubicación, idioma, alarmas y marcadores se quedan.';
 
   @override
   String get about => 'Acerca de';
@@ -2014,9 +1941,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ninguna aplicación de este teléfono puede abrir el enlace.';
 
   @override
-  String get narratedIn => 'Dónde se narra';
-
-  @override
   String get suggestions => 'Sugerencias';
 
   @override
@@ -2192,21 +2116,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Demasiado cerca de la Kaaba para saber la dirección con esto.';
 
   @override
-  String fastNext(String date) {
-    return 'Próximo ayuno: $date';
-  }
-
-  @override
-  String get fastNone => 'Ningún día planeado';
-
-  @override
   String get repeatYearly => 'Anual';
-
-  @override
-  String get fastDawud => 'Ayuno de Dawud';
-
-  @override
-  String get fastDawudHint => 'Un día de ayuno y el siguiente no';
 
   @override
   String get fastWhiteDaysHint => 'Días 13, 14 y 15 del mes hijri';
@@ -2216,35 +2126,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Planeados del 2 al 7. Puedes moverlos más abajo.';
+      'Seis días cualesquiera del mes después del Eid. Están marcados los primeros.';
 
   @override
   String get fastAshura => 'Ashura y el día anterior';
 
   @override
-  String get fastDayByDay => 'Día a día';
-
-  @override
-  String get fastDayByDayHint =>
-      'Tu plan está marcado. Toca un día para añadirlo o quitarlo.';
-
-  @override
-  String get fastUndoDays => 'Deshacer los cambios de días sueltos';
-
-  @override
-  String get fastFridayHint =>
-      'El viernes se ayuna junto con el día anterior o el siguiente.';
-
-  @override
   String get noFastingDay => 'Este día no se ayuna';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'No se ayuna el día o los dos días antes de Ramadán, salvo quien suele ayunar ese día.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Ayunar todos los días está desaconsejado. El mejor ayuno es un día sí y otro no.';
 
   @override
   String get fastArafahHint => 'Para quienes no están en el Hajj';
@@ -2470,7 +2358,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Tu plan de ayuno, las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma, alarmas, marcadores, progreso de lectura y cuentas.';
+      'Las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma, alarmas, marcadores, progreso de lectura y cuentas.';
 
   @override
   String get undoReplace => 'Deshacer la restauración o el restablecimiento';
@@ -2562,9 +2450,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'Se quitaron los cambios de días sueltos';
-
-  @override
   String get settingsReset => 'Ajustes restablecidos';
 
   @override
@@ -2575,7 +2460,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get remindersOnHint =>
-      'Para las oraciones, los adhkar, el ayuno y otros momentos.';
+      'Para las oraciones, los adhkar y otros momentos.';
 
   @override
   String get remindersOffHint =>

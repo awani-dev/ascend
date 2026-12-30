@@ -5,7 +5,6 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/presentation/fasting_plan_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_day_cell.dart';
 import 'package:ascend/features/hijri/presentation/calendar_events.dart';
 import 'package:ascend/features/hijri/presentation/month_grid.dart';
@@ -104,8 +103,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            const _PlanTile(),
-            const SizedBox(height: 16),
             UpcomingEvents(onTap: (date) => _goTo(date, today)),
             const SizedBox(height: 16),
             CalendarDayDetails(date: selected),
@@ -191,13 +188,4 @@ class _MoonCard extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// The way to the fasting plan, with its next day.
-class _PlanTile extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) =>
-      const Card(clipBehavior: Clip.antiAlias, child: FastingPlanTile());
 }

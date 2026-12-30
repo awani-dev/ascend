@@ -13,7 +13,6 @@ import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
 import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/fasting/data/sqlite_fasting_repository.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
@@ -517,7 +516,6 @@ final class TestApp {
       tasbeeh: SqliteTasbeehRepository(db),
       quran: quran ?? EmptyQuran(),
       zad: SqliteZadRepository(db),
-      fasting: SqliteFastingRepository(db),
       cities: cities ?? FakeCities(),
       locator: locator,
       device: device,

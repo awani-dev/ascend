@@ -8,48 +8,6 @@
 
     <include layout="@layout/ascend_card" />
 
-    <!-- Only while fasting. -->
-    <LinearLayout
-        android:id="@+id/ascend_fast"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/ascend_highlight"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp"
-        android:visibility="gone">
-
-        <ImageView
-            android:id="@+id/ascend_fast_icon"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginEnd="8dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ascend_time_maghrib" />
-
-        <TextView
-            android:id="@+id/ascend_fast_text"
-            style="@style/AscendNotificationTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textSize="14sp" />
-
-        <Chronometer
-            android:id="@+id/ascend_fast_countdown"
-            style="@style/AscendNotificationSmallCountdown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:includeFontPadding="false"
-            android:maxLines="1" />
-    </LinearLayout>
-
     <!-- The day side by side, or in lines when the text is large. -->
     <LinearLayout
         android:id="@+id/ascend_strip"

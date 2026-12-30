@@ -138,14 +138,45 @@ final class HijriDateResolver {
   }
 }
 
+/// Days that are fasted. Each rests on a narration, which the calendar names.
+enum FastDay {
+  ramadan,
+
+  /// Six days after Eid al-Fitr. Any will do, and the first are marked.
+  shawwal,
+  arafah,
+
+  /// With the day before it.
+  ashura,
+
+  /// The 13th, 14th and 15th of every month.
+  whiteDays;
+
+  static FastDay? on(HijriDate date) => switch ((date.month, date.day)) {
+    _ when isForbidden(date) => null,
+    (9, _) => ramadan,
+    (10, >= 2 && <= 7) => shawwal,
+    (12, 9) => arafah,
+    (1, 9 || 10) => ashura,
+    (_, >= 13 && <= 15) => whiteDays,
+    _ => null,
+  };
+
+  /// The two Eids and the days of Tashriq, when fasting is not allowed
+  /// (al-Bukhari 1990, Muslim 1141).
+  static bool isForbidden(HijriDate date) => switch ((date.month, date.day)) {
+    (10, 1) || (12, >= 10 && <= 13) => true,
+    _ => false,
+  };
+}
+
 enum IslamicEvent {
   newYear,
   ashura,
   ramadanStart,
   arafah,
   eidAlFitr,
-  eidAlAdha,
-  whiteDay;
+  eidAlAdha;
 
   static IslamicEvent? on(HijriDate date) => switch ((date.month, date.day)) {
     (1, 1) => newYear,
@@ -154,21 +185,15 @@ enum IslamicEvent {
     (10, 1) => eidAlFitr,
     (12, 9) => arafah,
     (12, 10) => eidAlAdha,
-    // Fasting is not kept on 13 Dhu al-Hijja, a day of Tashriq.
-    (12, 13) => null,
-    // Every day of Ramadan is already fasted.
-    (9, _) => null,
-    (_, 13 || 14 || 15) => whiteDay,
     _ => null,
   };
 
   /// The next occurrence of each yearly event, soonest first, from [from] on.
-  /// White Days are left out because they come every month.
   static List<UpcomingEvent> upcoming(CivilDate from, HijriLookup hijriOf) {
     final found = <IslamicEvent, UpcomingEvent>{};
     // A Hijri year has at most 355 days, so every event falls within one.
     var step = 1;
-    for (var i = 0; i <= 355 && found.length < values.length - 1; i += step) {
+    for (var i = 0; i <= 355 && found.length < values.length; i += step) {
       final date = from.addDays(i);
       final hijri = hijriOf(date);
       // Yearly events fall on the 1st, 9th or 10th, so skip the days between.
@@ -178,7 +203,7 @@ enum IslamicEvent {
         _ => 1,
       };
       final event = hijri == null ? null : on(hijri);
-      if (event == null || event == whiteDay) continue;
+      if (event == null) continue;
       found.putIfAbsent(
         event,
         () => (event: event, date: date, hijri: hijri!, daysAway: i),

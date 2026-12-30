@@ -984,7 +984,6 @@ struct NativeStrings: Hashable, CustomStringConvertible {
   var chooseCity: String
   var needsUpdate: String
   var tapToOpen: String
-  var iftar: String
   var channelReminders: String
   var channelSilent: String
   var channelAdhan: String
@@ -1005,12 +1004,11 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     let chooseCity = pigeonVar_list[8] as! String
     let needsUpdate = pigeonVar_list[9] as! String
     let tapToOpen = pigeonVar_list[10] as! String
-    let iftar = pigeonVar_list[11] as! String
-    let channelReminders = pigeonVar_list[12] as! String
-    let channelSilent = pigeonVar_list[13] as! String
-    let channelAdhan = pigeonVar_list[14] as! String
-    let channelAlarms = pigeonVar_list[15] as! String
-    let channelPersistent = pigeonVar_list[16] as! String
+    let channelReminders = pigeonVar_list[11] as! String
+    let channelSilent = pigeonVar_list[12] as! String
+    let channelAdhan = pigeonVar_list[13] as! String
+    let channelAlarms = pigeonVar_list[14] as! String
+    let channelPersistent = pigeonVar_list[15] as! String
 
     return NativeStrings(
       next: next,
@@ -1024,7 +1022,6 @@ struct NativeStrings: Hashable, CustomStringConvertible {
       chooseCity: chooseCity,
       needsUpdate: needsUpdate,
       tapToOpen: tapToOpen,
-      iftar: iftar,
       channelReminders: channelReminders,
       channelSilent: channelSilent,
       channelAdhan: channelAdhan,
@@ -1045,7 +1042,6 @@ struct NativeStrings: Hashable, CustomStringConvertible {
       chooseCity,
       needsUpdate,
       tapToOpen,
-      iftar,
       channelReminders,
       channelSilent,
       channelAdhan,
@@ -1057,7 +1053,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.next, rhs.next) && MessagesPigeonInternal.deepEquals(lhs.snooze, rhs.snooze) && MessagesPigeonInternal.deepEquals(lhs.dismiss, rhs.dismiss) && MessagesPigeonInternal.deepEquals(lhs.stop, rhs.stop) && MessagesPigeonInternal.deepEquals(lhs.shake, rhs.shake) && MessagesPigeonInternal.deepEquals(lhs.solve, rhs.solve) && MessagesPigeonInternal.deepEquals(lhs.wrongAnswer, rhs.wrongAnswer) && MessagesPigeonInternal.deepEquals(lhs.missedAlarm, rhs.missedAlarm) && MessagesPigeonInternal.deepEquals(lhs.chooseCity, rhs.chooseCity) && MessagesPigeonInternal.deepEquals(lhs.needsUpdate, rhs.needsUpdate) && MessagesPigeonInternal.deepEquals(lhs.tapToOpen, rhs.tapToOpen) && MessagesPigeonInternal.deepEquals(lhs.iftar, rhs.iftar) && MessagesPigeonInternal.deepEquals(lhs.channelReminders, rhs.channelReminders) && MessagesPigeonInternal.deepEquals(lhs.channelSilent, rhs.channelSilent) && MessagesPigeonInternal.deepEquals(lhs.channelAdhan, rhs.channelAdhan) && MessagesPigeonInternal.deepEquals(lhs.channelAlarms, rhs.channelAlarms) && MessagesPigeonInternal.deepEquals(lhs.channelPersistent, rhs.channelPersistent)
+    return MessagesPigeonInternal.deepEquals(lhs.next, rhs.next) && MessagesPigeonInternal.deepEquals(lhs.snooze, rhs.snooze) && MessagesPigeonInternal.deepEquals(lhs.dismiss, rhs.dismiss) && MessagesPigeonInternal.deepEquals(lhs.stop, rhs.stop) && MessagesPigeonInternal.deepEquals(lhs.shake, rhs.shake) && MessagesPigeonInternal.deepEquals(lhs.solve, rhs.solve) && MessagesPigeonInternal.deepEquals(lhs.wrongAnswer, rhs.wrongAnswer) && MessagesPigeonInternal.deepEquals(lhs.missedAlarm, rhs.missedAlarm) && MessagesPigeonInternal.deepEquals(lhs.chooseCity, rhs.chooseCity) && MessagesPigeonInternal.deepEquals(lhs.needsUpdate, rhs.needsUpdate) && MessagesPigeonInternal.deepEquals(lhs.tapToOpen, rhs.tapToOpen) && MessagesPigeonInternal.deepEquals(lhs.channelReminders, rhs.channelReminders) && MessagesPigeonInternal.deepEquals(lhs.channelSilent, rhs.channelSilent) && MessagesPigeonInternal.deepEquals(lhs.channelAdhan, rhs.channelAdhan) && MessagesPigeonInternal.deepEquals(lhs.channelAlarms, rhs.channelAlarms) && MessagesPigeonInternal.deepEquals(lhs.channelPersistent, rhs.channelPersistent)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1073,7 +1069,6 @@ struct NativeStrings: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: chooseCity, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: needsUpdate, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: tapToOpen, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: iftar, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: channelReminders, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: channelSilent, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: channelAdhan, hasher: &hasher)
@@ -1082,7 +1077,7 @@ struct NativeStrings: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeStrings(next: \(String(describing: next)), snooze: \(String(describing: snooze)), dismiss: \(String(describing: dismiss)), stop: \(String(describing: stop)), shake: \(String(describing: shake)), solve: \(String(describing: solve)), wrongAnswer: \(String(describing: wrongAnswer)), missedAlarm: \(String(describing: missedAlarm)), chooseCity: \(String(describing: chooseCity)), needsUpdate: \(String(describing: needsUpdate)), tapToOpen: \(String(describing: tapToOpen)), iftar: \(String(describing: iftar)), channelReminders: \(String(describing: channelReminders)), channelSilent: \(String(describing: channelSilent)), channelAdhan: \(String(describing: channelAdhan)), channelAlarms: \(String(describing: channelAlarms)), channelPersistent: \(String(describing: channelPersistent)))"
+    return "NativeStrings(next: \(String(describing: next)), snooze: \(String(describing: snooze)), dismiss: \(String(describing: dismiss)), stop: \(String(describing: stop)), shake: \(String(describing: shake)), solve: \(String(describing: solve)), wrongAnswer: \(String(describing: wrongAnswer)), missedAlarm: \(String(describing: missedAlarm)), chooseCity: \(String(describing: chooseCity)), needsUpdate: \(String(describing: needsUpdate)), tapToOpen: \(String(describing: tapToOpen)), channelReminders: \(String(describing: channelReminders)), channelSilent: \(String(describing: channelSilent)), channelAdhan: \(String(describing: channelAdhan)), channelAlarms: \(String(describing: channelAlarms)), channelPersistent: \(String(describing: channelPersistent)))"
   }
 }
 
@@ -1155,8 +1150,6 @@ struct NativeStyle: Hashable, CustomStringConvertible {
   /// The widget takes its accent from the wallpaper where Android offers it.
   var usesWallpaper: Bool
   var showCountdown: Bool
-  /// Counts down to iftar during a fast.
-  var showFasting: Bool
   /// Tonight's moon beside the date.
   var showMoon: Bool
   var showHijri: Bool
@@ -1192,24 +1185,23 @@ struct NativeStyle: Hashable, CustomStringConvertible {
     let isSouthern = pigeonVar_list[5] as! Bool
     let usesWallpaper = pigeonVar_list[6] as! Bool
     let showCountdown = pigeonVar_list[7] as! Bool
-    let showFasting = pigeonVar_list[8] as! Bool
-    let showMoon = pigeonVar_list[9] as! Bool
-    let showHijri = pigeonVar_list[10] as! Bool
-    let showPlace = pigeonVar_list[11] as! Bool
-    let showSunrise = pigeonVar_list[12] as! Bool
-    let widgetTheme = pigeonVar_list[13] as! NativeWidgetTheme
-    let widgetInLight = pigeonVar_list[14] as! NativePalette
-    let widgetInDark = pigeonVar_list[15] as! NativePalette
-    let widgetOpacity = pigeonVar_list[16] as! Int64
-    let widgetTextSize = pigeonVar_list[17] as! Int64
-    let widgetShowCountdown = pigeonVar_list[18] as! Bool
-    let widgetShowHijri = pigeonVar_list[19] as! Bool
-    let widgetShowPlace = pigeonVar_list[20] as! Bool
-    let widgetShowPrayers = pigeonVar_list[21] as! Bool
-    let reminderCountdown = pigeonVar_list[22] as! Bool
-    let reminderPopUp = pigeonVar_list[23] as! Bool
-    let reminderOnLockScreen = pigeonVar_list[24] as! Bool
-    let reminderMinutes = pigeonVar_list[25] as! Int64
+    let showMoon = pigeonVar_list[8] as! Bool
+    let showHijri = pigeonVar_list[9] as! Bool
+    let showPlace = pigeonVar_list[10] as! Bool
+    let showSunrise = pigeonVar_list[11] as! Bool
+    let widgetTheme = pigeonVar_list[12] as! NativeWidgetTheme
+    let widgetInLight = pigeonVar_list[13] as! NativePalette
+    let widgetInDark = pigeonVar_list[14] as! NativePalette
+    let widgetOpacity = pigeonVar_list[15] as! Int64
+    let widgetTextSize = pigeonVar_list[16] as! Int64
+    let widgetShowCountdown = pigeonVar_list[17] as! Bool
+    let widgetShowHijri = pigeonVar_list[18] as! Bool
+    let widgetShowPlace = pigeonVar_list[19] as! Bool
+    let widgetShowPrayers = pigeonVar_list[20] as! Bool
+    let reminderCountdown = pigeonVar_list[21] as! Bool
+    let reminderPopUp = pigeonVar_list[22] as! Bool
+    let reminderOnLockScreen = pigeonVar_list[23] as! Bool
+    let reminderMinutes = pigeonVar_list[24] as! Int64
 
     return NativeStyle(
       color: color,
@@ -1220,7 +1212,6 @@ struct NativeStyle: Hashable, CustomStringConvertible {
       isSouthern: isSouthern,
       usesWallpaper: usesWallpaper,
       showCountdown: showCountdown,
-      showFasting: showFasting,
       showMoon: showMoon,
       showHijri: showHijri,
       showPlace: showPlace,
@@ -1250,7 +1241,6 @@ struct NativeStyle: Hashable, CustomStringConvertible {
       isSouthern,
       usesWallpaper,
       showCountdown,
-      showFasting,
       showMoon,
       showHijri,
       showPlace,
@@ -1274,7 +1264,7 @@ struct NativeStyle: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.color, rhs.color) && MessagesPigeonInternal.deepEquals(lhs.colorFromWallpaper, rhs.colorFromWallpaper) && MessagesPigeonInternal.deepEquals(lhs.accentLight, rhs.accentLight) && MessagesPigeonInternal.deepEquals(lhs.accentDark, rhs.accentDark) && MessagesPigeonInternal.deepEquals(lhs.icon, rhs.icon) && MessagesPigeonInternal.deepEquals(lhs.isSouthern, rhs.isSouthern) && MessagesPigeonInternal.deepEquals(lhs.usesWallpaper, rhs.usesWallpaper) && MessagesPigeonInternal.deepEquals(lhs.showCountdown, rhs.showCountdown) && MessagesPigeonInternal.deepEquals(lhs.showFasting, rhs.showFasting) && MessagesPigeonInternal.deepEquals(lhs.showMoon, rhs.showMoon) && MessagesPigeonInternal.deepEquals(lhs.showHijri, rhs.showHijri) && MessagesPigeonInternal.deepEquals(lhs.showPlace, rhs.showPlace) && MessagesPigeonInternal.deepEquals(lhs.showSunrise, rhs.showSunrise) && MessagesPigeonInternal.deepEquals(lhs.widgetTheme, rhs.widgetTheme) && MessagesPigeonInternal.deepEquals(lhs.widgetInLight, rhs.widgetInLight) && MessagesPigeonInternal.deepEquals(lhs.widgetInDark, rhs.widgetInDark) && MessagesPigeonInternal.deepEquals(lhs.widgetOpacity, rhs.widgetOpacity) && MessagesPigeonInternal.deepEquals(lhs.widgetTextSize, rhs.widgetTextSize) && MessagesPigeonInternal.deepEquals(lhs.widgetShowCountdown, rhs.widgetShowCountdown) && MessagesPigeonInternal.deepEquals(lhs.widgetShowHijri, rhs.widgetShowHijri) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPlace, rhs.widgetShowPlace) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPrayers, rhs.widgetShowPrayers) && MessagesPigeonInternal.deepEquals(lhs.reminderCountdown, rhs.reminderCountdown) && MessagesPigeonInternal.deepEquals(lhs.reminderPopUp, rhs.reminderPopUp) && MessagesPigeonInternal.deepEquals(lhs.reminderOnLockScreen, rhs.reminderOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.reminderMinutes, rhs.reminderMinutes)
+    return MessagesPigeonInternal.deepEquals(lhs.color, rhs.color) && MessagesPigeonInternal.deepEquals(lhs.colorFromWallpaper, rhs.colorFromWallpaper) && MessagesPigeonInternal.deepEquals(lhs.accentLight, rhs.accentLight) && MessagesPigeonInternal.deepEquals(lhs.accentDark, rhs.accentDark) && MessagesPigeonInternal.deepEquals(lhs.icon, rhs.icon) && MessagesPigeonInternal.deepEquals(lhs.isSouthern, rhs.isSouthern) && MessagesPigeonInternal.deepEquals(lhs.usesWallpaper, rhs.usesWallpaper) && MessagesPigeonInternal.deepEquals(lhs.showCountdown, rhs.showCountdown) && MessagesPigeonInternal.deepEquals(lhs.showMoon, rhs.showMoon) && MessagesPigeonInternal.deepEquals(lhs.showHijri, rhs.showHijri) && MessagesPigeonInternal.deepEquals(lhs.showPlace, rhs.showPlace) && MessagesPigeonInternal.deepEquals(lhs.showSunrise, rhs.showSunrise) && MessagesPigeonInternal.deepEquals(lhs.widgetTheme, rhs.widgetTheme) && MessagesPigeonInternal.deepEquals(lhs.widgetInLight, rhs.widgetInLight) && MessagesPigeonInternal.deepEquals(lhs.widgetInDark, rhs.widgetInDark) && MessagesPigeonInternal.deepEquals(lhs.widgetOpacity, rhs.widgetOpacity) && MessagesPigeonInternal.deepEquals(lhs.widgetTextSize, rhs.widgetTextSize) && MessagesPigeonInternal.deepEquals(lhs.widgetShowCountdown, rhs.widgetShowCountdown) && MessagesPigeonInternal.deepEquals(lhs.widgetShowHijri, rhs.widgetShowHijri) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPlace, rhs.widgetShowPlace) && MessagesPigeonInternal.deepEquals(lhs.widgetShowPrayers, rhs.widgetShowPrayers) && MessagesPigeonInternal.deepEquals(lhs.reminderCountdown, rhs.reminderCountdown) && MessagesPigeonInternal.deepEquals(lhs.reminderPopUp, rhs.reminderPopUp) && MessagesPigeonInternal.deepEquals(lhs.reminderOnLockScreen, rhs.reminderOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.reminderMinutes, rhs.reminderMinutes)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1287,7 +1277,6 @@ struct NativeStyle: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: isSouthern, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: usesWallpaper, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: showCountdown, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: showFasting, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: showMoon, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: showHijri, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: showPlace, hasher: &hasher)
@@ -1308,49 +1297,7 @@ struct NativeStyle: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeStyle(color: \(String(describing: color)), colorFromWallpaper: \(String(describing: colorFromWallpaper)), accentLight: \(String(describing: accentLight)), accentDark: \(String(describing: accentDark)), icon: \(String(describing: icon)), isSouthern: \(String(describing: isSouthern)), usesWallpaper: \(String(describing: usesWallpaper)), showCountdown: \(String(describing: showCountdown)), showFasting: \(String(describing: showFasting)), showMoon: \(String(describing: showMoon)), showHijri: \(String(describing: showHijri)), showPlace: \(String(describing: showPlace)), showSunrise: \(String(describing: showSunrise)), widgetTheme: \(String(describing: widgetTheme)), widgetInLight: \(String(describing: widgetInLight)), widgetInDark: \(String(describing: widgetInDark)), widgetOpacity: \(String(describing: widgetOpacity)), widgetTextSize: \(String(describing: widgetTextSize)), widgetShowCountdown: \(String(describing: widgetShowCountdown)), widgetShowHijri: \(String(describing: widgetShowHijri)), widgetShowPlace: \(String(describing: widgetShowPlace)), widgetShowPrayers: \(String(describing: widgetShowPrayers)), reminderCountdown: \(String(describing: reminderCountdown)), reminderPopUp: \(String(describing: reminderPopUp)), reminderOnLockScreen: \(String(describing: reminderOnLockScreen)), reminderMinutes: \(String(describing: reminderMinutes)))"
-  }
-}
-
-/// A day of fasting, from Fajr to Maghrib.
-///
-/// Generated class from Pigeon that represents data sent in messages.
-struct NativeFast: Hashable, CustomStringConvertible {
-  var startMs: Int64
-  var endMs: Int64
-
-
-  // swift-format-ignore: AlwaysUseLowerCamelCase
-  static func fromList(_ pigeonVar_list: [Any?]) -> NativeFast? {
-    let startMs = pigeonVar_list[0] as! Int64
-    let endMs = pigeonVar_list[1] as! Int64
-
-    return NativeFast(
-      startMs: startMs,
-      endMs: endMs
-    )
-  }
-  func toList() -> [Any?] {
-    return [
-      startMs,
-      endMs,
-    ]
-  }
-  static func == (lhs: NativeFast, rhs: NativeFast) -> Bool {
-    if Swift.type(of: lhs) != Swift.type(of: rhs) {
-      return false
-    }
-    return MessagesPigeonInternal.deepEquals(lhs.startMs, rhs.startMs) && MessagesPigeonInternal.deepEquals(lhs.endMs, rhs.endMs)
-  }
-
-  func hash(into hasher: inout Hasher) {
-    hasher.combine("NativeFast")
-    MessagesPigeonInternal.deepHash(value: startMs, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: endMs, hasher: &hasher)
-  }
-
-  public var description: String {
-    return "NativeFast(startMs: \(String(describing: startMs)), endMs: \(String(describing: endMs)))"
+    return "NativeStyle(color: \(String(describing: color)), colorFromWallpaper: \(String(describing: colorFromWallpaper)), accentLight: \(String(describing: accentLight)), accentDark: \(String(describing: accentDark)), icon: \(String(describing: icon)), isSouthern: \(String(describing: isSouthern)), usesWallpaper: \(String(describing: usesWallpaper)), showCountdown: \(String(describing: showCountdown)), showMoon: \(String(describing: showMoon)), showHijri: \(String(describing: showHijri)), showPlace: \(String(describing: showPlace)), showSunrise: \(String(describing: showSunrise)), widgetTheme: \(String(describing: widgetTheme)), widgetInLight: \(String(describing: widgetInLight)), widgetInDark: \(String(describing: widgetInDark)), widgetOpacity: \(String(describing: widgetOpacity)), widgetTextSize: \(String(describing: widgetTextSize)), widgetShowCountdown: \(String(describing: widgetShowCountdown)), widgetShowHijri: \(String(describing: widgetShowHijri)), widgetShowPlace: \(String(describing: widgetShowPlace)), widgetShowPrayers: \(String(describing: widgetShowPrayers)), reminderCountdown: \(String(describing: reminderCountdown)), reminderPopUp: \(String(describing: reminderPopUp)), reminderOnLockScreen: \(String(describing: reminderOnLockScreen)), reminderMinutes: \(String(describing: reminderMinutes)))"
   }
 }
 
@@ -1401,7 +1348,6 @@ struct NativePlan: Hashable, CustomStringConvertible {
   var reminders: [NativeReminder]
   var alarms: [NativeAlarm]
   var timeline: [NativeTimelineEntry]
-  var fasts: [NativeFast]
   var silences: [NativeSilence]
   /// Lets only alarms through, instead of what the phone itself allows.
   var silenceAlarmsOnly: Bool
@@ -1420,23 +1366,21 @@ struct NativePlan: Hashable, CustomStringConvertible {
     let reminders = pigeonVar_list[0] as! [NativeReminder]
     let alarms = pigeonVar_list[1] as! [NativeAlarm]
     let timeline = pigeonVar_list[2] as! [NativeTimelineEntry]
-    let fasts = pigeonVar_list[3] as! [NativeFast]
-    let silences = pigeonVar_list[4] as! [NativeSilence]
-    let silenceAlarmsOnly = pigeonVar_list[5] as! Bool
-    let hijri = pigeonVar_list[6] as! [NativeHijriLabel]
-    let strings = pigeonVar_list[7] as! NativeStrings
-    let placeName = pigeonVar_list[8] as! String
-    let persistentEnabled = pigeonVar_list[9] as! Bool
-    let persistentExpanded = pigeonVar_list[10] as! Bool
-    let persistentOnLockScreen = pigeonVar_list[11] as! Bool
-    let rightToLeft = pigeonVar_list[12] as! Bool
-    let style = pigeonVar_list[13] as! NativeStyle
+    let silences = pigeonVar_list[3] as! [NativeSilence]
+    let silenceAlarmsOnly = pigeonVar_list[4] as! Bool
+    let hijri = pigeonVar_list[5] as! [NativeHijriLabel]
+    let strings = pigeonVar_list[6] as! NativeStrings
+    let placeName = pigeonVar_list[7] as! String
+    let persistentEnabled = pigeonVar_list[8] as! Bool
+    let persistentExpanded = pigeonVar_list[9] as! Bool
+    let persistentOnLockScreen = pigeonVar_list[10] as! Bool
+    let rightToLeft = pigeonVar_list[11] as! Bool
+    let style = pigeonVar_list[12] as! NativeStyle
 
     return NativePlan(
       reminders: reminders,
       alarms: alarms,
       timeline: timeline,
-      fasts: fasts,
       silences: silences,
       silenceAlarmsOnly: silenceAlarmsOnly,
       hijri: hijri,
@@ -1454,7 +1398,6 @@ struct NativePlan: Hashable, CustomStringConvertible {
       reminders,
       alarms,
       timeline,
-      fasts,
       silences,
       silenceAlarmsOnly,
       hijri,
@@ -1471,7 +1414,7 @@ struct NativePlan: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.reminders, rhs.reminders) && MessagesPigeonInternal.deepEquals(lhs.alarms, rhs.alarms) && MessagesPigeonInternal.deepEquals(lhs.timeline, rhs.timeline) && MessagesPigeonInternal.deepEquals(lhs.fasts, rhs.fasts) && MessagesPigeonInternal.deepEquals(lhs.silences, rhs.silences) && MessagesPigeonInternal.deepEquals(lhs.silenceAlarmsOnly, rhs.silenceAlarmsOnly) && MessagesPigeonInternal.deepEquals(lhs.hijri, rhs.hijri) && MessagesPigeonInternal.deepEquals(lhs.strings, rhs.strings) && MessagesPigeonInternal.deepEquals(lhs.placeName, rhs.placeName) && MessagesPigeonInternal.deepEquals(lhs.persistentEnabled, rhs.persistentEnabled) && MessagesPigeonInternal.deepEquals(lhs.persistentExpanded, rhs.persistentExpanded) && MessagesPigeonInternal.deepEquals(lhs.persistentOnLockScreen, rhs.persistentOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.rightToLeft, rhs.rightToLeft) && MessagesPigeonInternal.deepEquals(lhs.style, rhs.style)
+    return MessagesPigeonInternal.deepEquals(lhs.reminders, rhs.reminders) && MessagesPigeonInternal.deepEquals(lhs.alarms, rhs.alarms) && MessagesPigeonInternal.deepEquals(lhs.timeline, rhs.timeline) && MessagesPigeonInternal.deepEquals(lhs.silences, rhs.silences) && MessagesPigeonInternal.deepEquals(lhs.silenceAlarmsOnly, rhs.silenceAlarmsOnly) && MessagesPigeonInternal.deepEquals(lhs.hijri, rhs.hijri) && MessagesPigeonInternal.deepEquals(lhs.strings, rhs.strings) && MessagesPigeonInternal.deepEquals(lhs.placeName, rhs.placeName) && MessagesPigeonInternal.deepEquals(lhs.persistentEnabled, rhs.persistentEnabled) && MessagesPigeonInternal.deepEquals(lhs.persistentExpanded, rhs.persistentExpanded) && MessagesPigeonInternal.deepEquals(lhs.persistentOnLockScreen, rhs.persistentOnLockScreen) && MessagesPigeonInternal.deepEquals(lhs.rightToLeft, rhs.rightToLeft) && MessagesPigeonInternal.deepEquals(lhs.style, rhs.style)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1479,7 +1422,6 @@ struct NativePlan: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: reminders, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: alarms, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: timeline, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: fasts, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: silences, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: silenceAlarmsOnly, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: hijri, hasher: &hasher)
@@ -1493,7 +1435,7 @@ struct NativePlan: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativePlan(reminders: \(String(describing: reminders)), alarms: \(String(describing: alarms)), timeline: \(String(describing: timeline)), fasts: \(String(describing: fasts)), silences: \(String(describing: silences)), silenceAlarmsOnly: \(String(describing: silenceAlarmsOnly)), hijri: \(String(describing: hijri)), strings: \(String(describing: strings)), placeName: \(String(describing: placeName)), persistentEnabled: \(String(describing: persistentEnabled)), persistentExpanded: \(String(describing: persistentExpanded)), persistentOnLockScreen: \(String(describing: persistentOnLockScreen)), rightToLeft: \(String(describing: rightToLeft)), style: \(String(describing: style)))"
+    return "NativePlan(reminders: \(String(describing: reminders)), alarms: \(String(describing: alarms)), timeline: \(String(describing: timeline)), silences: \(String(describing: silences)), silenceAlarmsOnly: \(String(describing: silenceAlarmsOnly)), hijri: \(String(describing: hijri)), strings: \(String(describing: strings)), placeName: \(String(describing: placeName)), persistentEnabled: \(String(describing: persistentEnabled)), persistentExpanded: \(String(describing: persistentExpanded)), persistentOnLockScreen: \(String(describing: persistentOnLockScreen)), rightToLeft: \(String(describing: rightToLeft)), style: \(String(describing: style)))"
   }
 }
 
@@ -1958,22 +1900,20 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
     case 147:
       return NativeStyle.fromList(self.readValue() as! [Any?])
     case 148:
-      return NativeFast.fromList(self.readValue() as! [Any?])
-    case 149:
       return NativeSilence.fromList(self.readValue() as! [Any?])
-    case 150:
+    case 149:
       return NativePlan.fromList(self.readValue() as! [Any?])
-    case 151:
+    case 150:
       return NativeStatus.fromList(self.readValue() as! [Any?])
-    case 152:
+    case 151:
       return NativePending.fromList(self.readValue() as! [Any?])
-    case 153:
+    case 152:
       return NativeHeading.fromList(self.readValue() as! [Any?])
-    case 154:
+    case 153:
       return NativeMotion.fromList(self.readValue() as! [Any?])
-    case 155:
+    case 154:
       return NativeSatellites.fromList(self.readValue() as! [Any?])
-    case 156:
+    case 155:
       return NativeMagneticField.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -2040,32 +1980,29 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? NativeStyle {
       super.writeByte(147)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeFast {
+    } else if let value = value as? NativeSilence {
       super.writeByte(148)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSilence {
+    } else if let value = value as? NativePlan {
       super.writeByte(149)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePlan {
+    } else if let value = value as? NativeStatus {
       super.writeByte(150)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeStatus {
+    } else if let value = value as? NativePending {
       super.writeByte(151)
       super.writeValue(value.toList())
-    } else if let value = value as? NativePending {
+    } else if let value = value as? NativeHeading {
       super.writeByte(152)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeHeading {
+    } else if let value = value as? NativeMotion {
       super.writeByte(153)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeMotion {
+    } else if let value = value as? NativeSatellites {
       super.writeByte(154)
       super.writeValue(value.toList())
-    } else if let value = value as? NativeSatellites {
-      super.writeByte(155)
-      super.writeValue(value.toList())
     } else if let value = value as? NativeMagneticField {
-      super.writeByte(156)
+      super.writeByte(155)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)

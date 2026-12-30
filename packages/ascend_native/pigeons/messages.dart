@@ -163,7 +163,6 @@ class NativeStrings {
     required this.chooseCity,
     required this.needsUpdate,
     required this.tapToOpen,
-    required this.iftar,
     required this.channelReminders,
     required this.channelSilent,
     required this.channelAdhan,
@@ -181,7 +180,6 @@ class NativeStrings {
   String chooseCity;
   String needsUpdate;
   String tapToOpen;
-  String iftar;
   String channelReminders;
   String channelSilent;
   String channelAdhan;
@@ -216,7 +214,6 @@ class NativeStyle {
     required this.colorFromWallpaper,
     required this.usesWallpaper,
     required this.showCountdown,
-    required this.showFasting,
     required this.showMoon,
     required this.icon,
     required this.accentLight,
@@ -257,9 +254,6 @@ class NativeStyle {
   bool usesWallpaper;
   bool showCountdown;
 
-  /// Counts down to iftar during a fast.
-  bool showFasting;
-
   /// Tonight's moon beside the date.
   bool showMoon;
   bool showHijri;
@@ -289,13 +283,6 @@ class NativeStyle {
   int reminderMinutes;
 }
 
-/// A day of fasting, from Fajr to Maghrib.
-class NativeFast {
-  new({required this.startMs, required this.endMs});
-  int startMs;
-  int endMs;
-}
-
 /// A stretch of time in which the phone does not disturb. Android only.
 class NativeSilence {
   new({required this.startMs, required this.endMs});
@@ -308,7 +295,6 @@ class NativePlan {
     required this.reminders,
     required this.alarms,
     required this.timeline,
-    required this.fasts,
     required this.silences,
     required this.silenceAlarmsOnly,
     required this.hijri,
@@ -323,7 +309,6 @@ class NativePlan {
   List<NativeReminder> reminders;
   List<NativeAlarm> alarms;
   List<NativeTimelineEntry> timeline;
-  List<NativeFast> fasts;
   List<NativeSilence> silences;
 
   /// Lets only alarms through, instead of what the phone itself allows.

@@ -207,7 +207,6 @@ Future<void> _pages() async {
     ('month', '/month'),
     ('calendar', '/calendar'),
     ('moon', '/moon'),
-    ('fasting plan', '/fasting'),
   ]) {
     await measure('$name, opening', () async => router.go(route));
     await measure('$name, scrolling', _scroll);

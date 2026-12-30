@@ -12,8 +12,6 @@ import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
-import 'package:ascend/features/fasting/data/sqlite_fasting_repository.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/data/umm_al_qura_calendar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/data/location_data.dart';
@@ -55,7 +53,6 @@ final class AppServices {
     required this.tasbeeh,
     required this.quran,
     required this.zad,
-    required this.fasting,
     required this.cities,
     required this.locator,
     required this.device,
@@ -66,7 +63,6 @@ final class AppServices {
     replanner = Replanner(
       settings: settings,
       alarms: alarms,
-      fasting: fasting,
       zones: zones,
       forecast: HifzForecast(zad, quran),
       onForecastError: log.add,
@@ -99,7 +95,6 @@ final class AppServices {
       tasbeeh: SqliteTasbeehRepository(user),
       quran: SqliteQuranRepository(assets, user),
       zad: SqliteZadRepository(user),
-      fasting: SqliteFastingRepository(user),
       cities: SqliteCityRepository(assets),
       locator: GeolocatorDeviceLocator(zones),
       device: NativeDevicePlatform(host),
@@ -123,7 +118,6 @@ final class AppServices {
   final TasbeehRepository tasbeeh;
   final QuranRepository quran;
   final ZadRepository zad;
-  final FastingRepository fasting;
   final CityRepository cities;
   final DeviceLocator locator;
   final DevicePlatform device;

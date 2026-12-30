@@ -2,8 +2,8 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/hijri/presentation/fast_days.dart';
 import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
@@ -32,12 +32,11 @@ class CalendarDayCell extends ConsumerWidget {
     final format = ref.formatter(context);
     final hijri = ref.watch(hijriOfDayProvider(date));
     final event = hijri == null ? null : IslamicEvent.on(hijri);
-    final isFasted = ref.watch(fastedDayProvider(date));
+    final fast = hijri == null ? null : FastDay.on(hijri);
+    final fill = fast?.color(colors);
     final foreground = isToday
         ? colors.onPrimary
-        : isFasted
-        ? colors.onPrimaryContainer
-        : colors.onSurface;
+        : fast?.ink(colors) ?? colors.onSurface;
     final moon = ref.watch(moonOfDayProvider(date)).phase;
     return Semantics(
       button: true,
@@ -46,7 +45,7 @@ class CalendarDayCell extends ConsumerWidget {
       label: [
         format.fullDate(date),
         if (hijri != null) format.hijri(hijri),
-        if (isFasted) context.l10n.fasting,
+        if (fast != null) fast.title(context.l10n),
         if (event != null) format.event(event),
         if (moon.isInstant) format.moonPhase(moon),
       ].join(', '),
@@ -54,7 +53,7 @@ class CalendarDayCell extends ConsumerWidget {
         padding: const EdgeInsets.all(2),
         child: Material(
           animationDuration: Motion.of(context, Motion.short),
-          color: colors.primaryContainer.withValues(alpha: isFasted ? 1 : 0),
+          color: fill ?? colors.surface.withValues(alpha: 0),
           shape: RoundedRectangleBorder(
             borderRadius: Corners.badge,
             side: isSelected
@@ -64,15 +63,15 @@ class CalendarDayCell extends ConsumerWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            // Today keeps the colour of a fasted day around its own.
+            // Today keeps the colour of a fast around its own.
             child: Container(
-              margin: EdgeInsets.all(isToday && isFasted ? 5 : 0),
+              margin: EdgeInsets.all(isToday && fast != null ? 5 : 0),
               padding: const EdgeInsets.symmetric(vertical: 4),
               constraints: BoxConstraints(
-                minHeight: isToday && isFasted ? 50 : 60,
+                minHeight: isToday && fast != null ? 50 : 60,
               ),
               decoration: BoxDecoration(
-                borderRadius: isFasted ? Corners.bar : Corners.badge,
+                borderRadius: fast != null ? Corners.bar : Corners.badge,
                 color: isToday ? colors.primary : null,
               ),
               child: Column(
@@ -91,7 +90,7 @@ class CalendarDayCell extends ConsumerWidget {
                         Text(
                           hijri == null ? '' : format.digits(hijri.day),
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: isToday || isFasted
+                            color: isToday || fast != null
                                 ? foreground
                                 : colors.onSurfaceVariant,
                           ),
@@ -127,7 +126,7 @@ class CalendarDayCell extends ConsumerWidget {
   }
 }
 
-/// A dot for White Days, a bar for the days that come once a year.
+/// A bar for the days that come once a year.
 class _EventMark extends StatelessWidget {
   const new(this.event, {required this.color});
 
@@ -138,7 +137,7 @@ class _EventMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     height: 5,
-    width: event == IslamicEvent.whiteDay ? 5 : 16,
+    width: 16,
     decoration: BoxDecoration(
       borderRadius: Corners.bar,
       color: event == null ? null : color,
@@ -159,17 +158,17 @@ class CalendarLegend extends ConsumerWidget {
     final colors = theme.colorScheme;
     final format = ref.formatter(context);
     final events = <IslamicEvent>{};
-    var hasFast = false;
+    final fasts = <FastDay>{};
     for (var date = month; date.month == month.month; date = date.addDays(1)) {
-      hasFast |= ref.watch(fastedDayProvider(date));
       final hijri = ref.watch(hijriOfDayProvider(date));
-      final event = hijri == null ? null : IslamicEvent.on(hijri);
-      if (event != null) events.add(event);
+      if (hijri == null) continue;
+      if (IslamicEvent.on(hijri) case final event?) events.add(event);
+      if (FastDay.on(hijri) case final fast?) fasts.add(fast);
     }
     return EaseSize(
       alignment: Alignment.topCenter,
       child: Padding(
-        padding: hasFast || events.isNotEmpty
+        padding: fasts.isNotEmpty || events.isNotEmpty
             ? const EdgeInsets.fromLTRB(8, 12, 8, 8)
             : EdgeInsets.zero,
         child: Wrap(
@@ -178,24 +177,22 @@ class CalendarLegend extends ConsumerWidget {
           runSpacing: 8,
           children: [
             for (final (mark, name) in [
-              if (hasFast)
+              for (final fast in fasts)
                 (
                   Container(
                     width: 16,
                     height: 16,
                     decoration: BoxDecoration(
-                      color: colors.primaryContainer,
+                      color: fast.color(colors),
                       borderRadius: BorderRadius.circular(5),
                     ),
                   ),
-                  context.l10n.fasting,
+                  fast.title(context.l10n),
                 ),
               for (final event in events)
                 (
                   _EventMark(event, color: colors.tertiary),
-                  event == IslamicEvent.whiteDay
-                      ? context.l10n.fastWhiteDays
-                      : format.event(event),
+                  format.event(event),
                 ),
             ])
               Row(

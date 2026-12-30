@@ -6,7 +6,6 @@ import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/search_field.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
@@ -156,13 +155,6 @@ List<_Entry> _entries(
     ),
   (
     group: 3,
-    icon: const Icon(Icons.dark_mode_outlined),
-    title: l.fasting,
-    contents: [l.suhoorReminder, l.iftarReminder, l.fastingDays, l.askOnHome],
-    path: SettingsSection.fasting.path,
-  ),
-  (
-    group: 3,
     icon: const DrawnIcon(Glyph.heart),
     title: l.navAthkar,
     contents: [
@@ -310,10 +302,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? null
           : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??
                 l10n.noAlarmProblems),
-      SettingsSection.fasting.path: format.nextFast(
-        ref.watch(nextFastProvider),
-        ref.watch(todayProvider),
-      ),
       SettingsSection.athkar.path: [
         l10n.reminders,
         onOff(

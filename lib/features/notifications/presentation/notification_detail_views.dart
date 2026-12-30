@@ -104,13 +104,6 @@ class CountdownSettingsView extends ConsumerWidget {
                 setPersistent(persistent.copyWith(showCountdown: v)),
           ),
           SettingSwitch(
-            title: l10n.iftarCountdown,
-            subtitle: l10n.iftarCountdownHint,
-            value: persistent.showFasting,
-            onChanged: (v) =>
-                setPersistent(persistent.copyWith(showFasting: v)),
-          ),
-          SettingSwitch(
             title: l10n.showHijriDate,
             value: persistent.showHijri,
             onChanged: (v) => setPersistent(persistent.copyWith(showHijri: v)),

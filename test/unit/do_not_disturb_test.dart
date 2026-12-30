@@ -176,7 +176,6 @@ void main() {
     ).toJson()..remove('doNotDisturb');
     for (final (section, keys) in [
       ('quran', ['layout', 'page']),
-      ('fasting', ['delivery', 'vibration']),
     ]) {
       keys.forEach((json[section]! as Map<String, Object?>).remove);
     }
@@ -189,7 +188,6 @@ void main() {
     final read = AppSettings.tryParse(json).valueOrNull!;
     expect(read.notifications.defaults.soundId, 'soft');
     expect(read.notifications.defaults.vibration, ReminderVibration.normal);
-    expect(read.fasting.delivery, ReminderDelivery.standard);
     expect(read.doNotDisturb.enabled, isFalse);
     expect(read.quran.layout, QuranLayout.ayah);
     expect(read.quran.page, QuranPage.app);

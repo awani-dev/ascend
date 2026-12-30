@@ -19,7 +19,7 @@ The jobs that matter most:
 
 ## Product Purpose
 
-Ascend is an offline prayer companion: prayer times, reminders and alarms tied to prayers, Qibla, Quran, athkar, a dhikr counter, a fasting plan, the Hijri calendar, and Zad, which covers memorizing, daily steps, challenges and milestones.
+Ascend is an offline prayer companion: prayer times, reminders and alarms tied to prayers, Qibla, Quran, athkar, a dhikr counter, the Hijri calendar with the days of fasts, and Zad, which covers memorizing, daily steps, challenges and milestones.
 
 It succeeds when the times are right, the alarms ring, and the next thing to do is clear at a glance.
 
@@ -51,7 +51,7 @@ Everything is calculated and stored on the phone. The Android release cannot use
 
 ## Evidence on Hand
 
-- Reference images of home, the calendar and fasting: `test/widget/goldens`.
+- Reference images of home and the calendar: `test/widget/goldens`.
 - Sources of the texts: `tool/sources`, `docs/ZAD-TEXTS.md`, `assets/licenses`.
 - A walkthrough as a first-time user, with findings: section 5 of `docs/AUDIT.md`.
 - There are no testimonials, user numbers or reviews. Do not invent any.

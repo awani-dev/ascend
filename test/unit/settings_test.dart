@@ -10,7 +10,6 @@ import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
@@ -85,7 +84,6 @@ final _custom = AppSettings(
       showPlace: false,
       showSunrise: false,
       showCountdown: false,
-      showFasting: false,
       showMoon: false,
     ),
     defaults: ReminderRule(
@@ -162,21 +160,6 @@ final _custom = AppSettings(
     reminder: ClockAnchor(MinuteOfDay(1230)),
   ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
-  fasting: FastingSettings(
-    askOnHome: true,
-    plan: FastingPlan(
-      days: const {FastDay.whiteDays, FastDay.ashura},
-      weekdays: const {DateTime.monday, DateTime.saturday},
-      everyOtherDay: CivilDate(2026, 3, 11),
-      changes: {CivilDate(2026, 3, 12): true, CivilDate(2026, 3, 14): false},
-    ),
-    suhoorReminder: const Minutes(60),
-    iftarReminder: const Minutes(30),
-    remindAtIftar: false,
-    delivery: ReminderDelivery.vibrate,
-    vibration: ReminderVibration.long,
-    soundId: 'soft',
-  ),
   widget: const HomeWidgetSettings(
     theme: HomeWidgetTheme.accent,
     opacity: 40,

@@ -1,11 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
-import 'package:ascend/features/fasting/data/sqlite_fasting_repository.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/settings/data/preferences_settings_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -162,11 +162,9 @@ void main() {
     });
   });
 
-  test('a damaged answer or count reads as none', () async {
+  test('a damaged count reads as none', () async {
     final db = openInMemoryUserDatabase()
-      ..execute("INSERT INTO value VALUES ('fasting.latest', 'x')")
       ..execute("INSERT INTO value VALUES ('tasbeeh', '{\"day\": 3}')");
-    expect(await SqliteFastingRepository(db).latest(), isNull);
     expect(await SqliteTasbeehRepository(db).load(), isNull);
   });
 
@@ -179,6 +177,41 @@ void main() {
     expect(
       db.select("SELECT name FROM sqlite_master WHERE type = 'table'"),
       hasLength(1),
+    );
+  });
+
+  test('new databases have no prayer tracking table', () {
+    final db = openInMemoryUserDatabase();
+    expect(
+      db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),
+      isEmpty,
+    );
+    expect(db.userVersion, 5);
+  });
+
+  test('upgrading drops prayer tracking and keeps alarms', () {
+    final folder = Directory.systemTemp.createTempSync('ascend_db');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final path = '${folder.path}/user.db';
+    // The tables as version 1 had them.
+    sqlite3.open(path)
+      ..execute('''
+        CREATE TABLE alarm(id TEXT PRIMARY KEY, json TEXT);
+        CREATE TABLE value(key TEXT PRIMARY KEY, text TEXT);
+        CREATE TABLE prayed(day TEXT, prayer TEXT, PRIMARY KEY (day, prayer));
+        INSERT INTO alarm VALUES ('a', '{}');
+        INSERT INTO prayed VALUES ('2026-12-22', 'fajr');
+      ''')
+      ..userVersion = 1
+      ..close();
+
+    final db = openUserDatabase(path);
+    addTearDown(db.close);
+    expect(db.userVersion, 5);
+    expect(db.select('SELECT id FROM alarm').single['id'], 'a');
+    expect(
+      db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),
+      isEmpty,
     );
   });
 }

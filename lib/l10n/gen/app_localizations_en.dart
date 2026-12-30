@@ -181,9 +181,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventEidAdha => 'Eid al-Adha';
 
   @override
-  String get eventWhiteDay => 'White Day';
-
-  @override
   String get today => 'Today';
 
   @override
@@ -929,19 +926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Fasting today?';
-
-  @override
-  String get yes => 'Yes';
-
-  @override
-  String get no => 'No';
-
-  @override
   String get fasting => 'Fasting';
-
-  @override
-  String get changeAnswer => 'Change answer';
 
   @override
   String get northShort => 'N';
@@ -1004,13 +989,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationColor => 'Notification color';
-
-  @override
-  String get iftarCountdown => 'Iftar countdown';
-
-  @override
-  String get iftarCountdownHint =>
-      'On days you are fasting, from Fajr to Maghrib.';
 
   @override
   String get showMoon => 'Moon beside the date';
@@ -1093,53 +1071,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get opacity => 'Background opacity';
 
   @override
-  String get askOnHome => 'Ask if I am fasting';
-
-  @override
-  String get askOnHomeHint =>
-      'On days outside your plan, home asks you. After a yes it counts down to iftar.';
-
-  @override
-  String get fastingRemindersHint =>
-      'They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting.';
-
-  @override
-  String get suhoorReminder => 'Before suhoor ends';
-
-  @override
-  String get iftarReminder => 'Before iftar';
-
-  @override
-  String get iftarNowReminder => 'At iftar';
-
-  @override
-  String get fastingDays => 'Fasting plan';
-
-  @override
-  String get fastingDaysHint =>
-      'On these days Ascend counts you as fasting, until you say no on the home screen. Eid and the days of Tashriq are never included.';
-
-  @override
-  String get fastMondayThursday => 'Mondays and Thursdays';
-
-  @override
   String get fastWhiteDays => 'White Days';
-
-  @override
-  String get suhoor => 'Suhoor';
-
-  @override
-  String get iftar => 'Iftar';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'Suhoor ends in $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Iftar in $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1152,17 +1084,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'Time to break your fast';
+  String get dayAndNight => 'Day and night';
 
   @override
   String get remindersOff =>
       'Reminders are off in the notification settings, so these will not arrive.';
-
-  @override
-  String get fastCompleted => 'Fast completed';
-
-  @override
-  String get notFasting => 'Not fasting';
 
   @override
   String get nextHolidays => 'Next holidays';
@@ -1197,7 +1123,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Saves everything of yours in one file: settings, location, alarms, fasting plan, bookmarks, reading progress, counts, the sounds you added and the app icon.';
+      'Saves everything of yours in one file: settings, location, alarms, bookmarks, reading progress, counts, the sounds you added and the app icon.';
 
   @override
   String get exported => 'Backup saved';
@@ -1217,7 +1143,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.';
+      'Clears your time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.';
 
   @override
   String get about => 'About';
@@ -2005,9 +1931,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noBrowser => 'No app on this phone can open the link.';
 
   @override
-  String get narratedIn => 'Where it is narrated';
-
-  @override
   String get suggestions => 'Suggestions';
 
   @override
@@ -2184,21 +2107,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too close to the Kaaba to tell the direction from this.';
 
   @override
-  String fastNext(String date) {
-    return 'Next fast: $date';
-  }
-
-  @override
-  String get fastNone => 'No days planned';
-
-  @override
   String get repeatYearly => 'Yearly';
-
-  @override
-  String get fastDawud => 'Fast of Dawud';
-
-  @override
-  String get fastDawudHint => 'One day fasting, the next day not';
 
   @override
   String get fastWhiteDaysHint => '13, 14 and 15 of the Hijri month';
@@ -2208,35 +2117,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Planned from the 2nd to the 7th. You can move them below.';
+      'Any six days of the month after Eid. The first ones are marked.';
 
   @override
   String get fastAshura => 'Ashura and the day before';
 
   @override
-  String get fastDayByDay => 'Day by day';
-
-  @override
-  String get fastDayByDayHint =>
-      'Your plan is marked. Tap a day to add it or leave it out.';
-
-  @override
-  String get fastUndoDays => 'Undo changes to single days';
-
-  @override
-  String get fastFridayHint =>
-      'A Friday is fasted with the day before or after it.';
-
-  @override
   String get noFastingDay => 'No fasting on this day';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'The last day or two before Ramadan are not fasted, except by someone who usually fasts that day.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Fasting every day is discouraged. The best fast is every other day.';
 
   @override
   String get fastArafahHint => 'For everyone who is not on Hajj';
@@ -2459,7 +2346,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.';
+      'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.';
 
   @override
   String get undoReplace => 'Undo restore or reset';
@@ -2552,9 +2439,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'Changes to single days were removed';
-
-  @override
   String get settingsReset => 'Settings are back to their defaults';
 
   @override
@@ -2564,7 +2448,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageReset => 'This page is back to its defaults';
 
   @override
-  String get remindersOnHint => 'For prayers, athkar, fasting and other times.';
+  String get remindersOnHint => 'For prayers, athkar and other times.';
 
   @override
   String get remindersOffHint =>

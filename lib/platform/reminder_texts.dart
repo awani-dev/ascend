@@ -27,19 +27,9 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
       l10n.beforeTime(format.timeLeft(offset.value), name(subject)),
       at(subject),
     ),
-    PrayerSubject(trigger: AtPrayer(), :final breaksFast) => (
+    PrayerSubject(trigger: AtPrayer()) => (
       l10n.prayerNow(name(subject)),
-      [if (breaksFast) l10n.breakFast, at(subject)].join(' · '),
-    ),
-    FastingSubject(:final prayer, :final prayerAt, :final offset) => (
-      switch (offset) {
-        null => l10n.breakFast,
-        final m when prayer == Prayer.fajr => l10n.suhoorEndsIn(
-          format.timeLeft(m.value),
-        ),
-        final m => l10n.iftarIn(format.timeLeft(m.value)),
-      },
-      '${format.prayer(prayer)} · ${format.time(prayerAt, zone)}',
+      at(subject),
     ),
     PrayerSubject(trigger: AfterPrayer(:final offset)) => (
       l10n.afterTime(format.timeLeft(offset.value), name(subject)),

@@ -19,13 +19,7 @@ struct SharedPlan: Codable {
         let text: String
     }
 
-    struct Fast: Codable {
-        let start: Double
-        let end: Double
-    }
-
     struct Texts: Codable {
-        let iftar: String
         let chooseCity: String
         let needsUpdate: String
         let tapToOpen: String
@@ -38,7 +32,6 @@ struct SharedPlan: Codable {
     let hijri: [Hijri]
 
     // Missing in plans stored before an update.
-    let fasts: [Fast]?
     let texts: Texts?
 
     static func load() -> SharedPlan? {
@@ -60,14 +53,8 @@ struct PrayerMoment {
     let nextLabel: String
     let hijri: String
     let place: String
-    /// The Maghrib that ends the current fast.
-    let iftar: SharedPlan.Entry?
-    let iftarLabel: String
 
     var nextDate: Date { Date(timeIntervalSince1970: next.at) }
-    /// One countdown is enough when both end at Maghrib.
-    var endsFast: Bool { iftar?.at == next.at }
-    var title: String { endsFast ? "\(iftarLabel) \u{B7} \(next.name)" : next.name }
     var details: String {
         [hijri, place].filter { !$0.isEmpty }.joined(separator: " \u{B7} ")
     }
@@ -81,8 +68,7 @@ struct PrayerMoment {
         ].map { SharedPlan.Entry(id: $0.0, name: $0.1, time: $0.2, at: now + $0.3, day: "") }
         return PrayerMoment(
             next: times[1], since: Date(timeIntervalSince1970: times[0].at), prayers: times,
-            nextLabel: "Next:", hijri: "14 Rajab 1448 AH", place: "Tunis", iftar: nil,
-            iftarLabel: "Iftar")
+            nextLabel: "Next:", hijri: "14 Rajab 1448 AH", place: "Tunis")
     }()
 }
 
@@ -140,7 +126,6 @@ struct PrayerProvider: TimelineProvider {
         guard let next = plan.timeline.first(where: { $0.at > seconds }) else {
             return PrayerEntry(date: date, content: .outOfDate(plan.texts), rtl: plan.rtl)
         }
-        let fast = plan.fasts?.first { $0.start <= seconds && seconds < $0.end }
         let before = plan.timeline.last { $0.at <= seconds }?.at ?? seconds
         let moment = PrayerMoment(
             next: next,
@@ -148,9 +133,7 @@ struct PrayerProvider: TimelineProvider {
             prayers: plan.timeline.filter { $0.day == next.day && $0.id != "sunrise" },
             nextLabel: plan.next,
             hijri: plan.hijri.last { $0.from <= seconds }?.text ?? "",
-            place: plan.place,
-            iftar: fast.flatMap { fast in plan.timeline.first { $0.at == fast.end } },
-            iftarLabel: plan.texts?.iftar ?? "Iftar"
+            place: plan.place
         )
         return PrayerEntry(date: date, content: .prayers(moment), rtl: plan.rtl)
     }
@@ -202,7 +185,7 @@ private struct Header: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(moment.title) \u{B7} \(moment.next.time)").font(.headline)
+                Text("\(moment.next.name) \u{B7} \(moment.next.time)").font(.headline)
                 if !details.isEmpty {
                     Text(details).font(.caption).foregroundStyle(.secondary)
                 }
@@ -348,7 +331,7 @@ struct NextPrayerView: View {
 
     private func rectangle(_ moment: PrayerMoment) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Label("\(moment.title) \(moment.next.time)", systemImage: moment.next.symbol)
+            Label("\(moment.next.name) \(moment.next.time)", systemImage: moment.next.symbol)
                 .font(.headline)
                 .widgetAccentable()
             Countdown(from: entry.date, to: moment.nextDate).font(.body)
@@ -369,7 +352,7 @@ struct NextPrayerView: View {
                 .widgetAccentable()
                 .accessibilityHidden(true)
                 .padding(.bottom, 4)
-            Text(moment.title).font(.headline)
+            Text(moment.next.name).font(.headline)
             Text(moment.next.time).font(.largeTitle).monospacedDigit()
             Countdown(from: entry.date, to: moment.nextDate).font(.headline)
             Spacer(minLength: 2)
@@ -412,10 +395,10 @@ struct DayView: View {
         }
     }
 
-    /// Side by side. During a fast, iftar takes the place of the date.
+    /// Side by side.
     private func medium(_ moment: PrayerMoment) -> some View {
         VStack(spacing: 8) {
-            Header(moment: moment, now: entry.date, details: fastLine(moment) ?? moment.details)
+            Header(moment: moment, now: entry.date, details: moment.details)
             HStack(spacing: 2) {
                 ForEach(moment.prayers, id: \.id) { prayer in
                     let isNext = prayer.at == moment.next.at
@@ -436,11 +419,6 @@ struct DayView: View {
                 }
             }
         }
-    }
-
-    private func fastLine(_ moment: PrayerMoment) -> String? {
-        guard let iftar = moment.iftar, !moment.endsFast else { return nil }
-        return "\(moment.iftarLabel) \u{B7} \(iftar.time)"
     }
 
     private func large(_ moment: PrayerMoment) -> some View {
@@ -466,20 +444,6 @@ struct DayView: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(spoken(prayer, moment))
                 }
-            }
-            if let iftar = moment.iftar, let line = fastLine(moment) {
-                HStack(spacing: 12) {
-                    Image(systemName: "sunset").frame(width: 24)
-                        .foregroundStyle(Color.ascend)
-                    Text(line)
-                    Spacer()
-                    Countdown(from: entry.date, to: Date(timeIntervalSince1970: iftar.at))
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 84, alignment: .trailing)
-                }
-                .font(.callout.weight(.medium))
-                .lineLimit(1)
-                .padding(.horizontal, 12)
             }
         }
     }

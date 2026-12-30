@@ -37,7 +37,6 @@ NativeStyle nativeStyle(AppSettings settings) {
         appearance.dynamicColor,
     usesWallpaper: appearance.dynamicColor,
     showCountdown: notifications.persistent.showCountdown,
-    showFasting: notifications.persistent.showFasting,
     showMoon: notifications.persistent.showMoon,
     icon: switch (notifications.icon) {
       NotificationIcon.moon => NativeNotificationIcon.moon,

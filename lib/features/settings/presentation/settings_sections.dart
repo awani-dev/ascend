@@ -1,6 +1,5 @@
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/fasting/presentation/fasting_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/do_not_disturb_view.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/notification_detail_views.dart';
@@ -30,7 +29,6 @@ enum SettingsSection {
   doNotDisturb,
   widget,
   alarms,
-  fasting,
   athkar,
   quran,
   hijri,
@@ -52,7 +50,6 @@ enum SettingsSection {
     reminderLook => l.reminderLook,
     doNotDisturb => l.dnd,
     widget => l.homeWidget,
-    fasting => l.fasting,
     alarms => l.navAlarms,
     athkar => l.navAthkar,
     quran => l.navQuran,
@@ -73,7 +70,6 @@ enum SettingsSection {
     reminderLook => const ReminderLookView(),
     doNotDisturb => const DoNotDisturbView(),
     widget => const HomeWidgetSettingsView(),
-    fasting => const FastingSettingsView(),
     alarms => const AlarmDefaultsView(),
     athkar => const AthkarSettingsView(),
     quran => const QuranSettingsView(),

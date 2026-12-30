@@ -82,17 +82,12 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         // A large widget is read from further away.
         val large = Pieces(plan, now, next, size + 8)
         val largest = Pieces(plan, now, next, size + 16)
-        // The plain name, where "Iftar" does not fit beside it.
-        val plain = Pieces(plan, now, next, size, callsItIftar = false)
         return when (kind) {
             WidgetKind.NEXT -> listOfNotNull(
                 pieces.column(hasDetails = true),
                 pieces.column(),
                 pieces.column(hasIcon = false),
                 pieces.compact(),
-                plain.column(),
-                plain.column(hasIcon = false),
-                plain.compact(),
                 pieces.header(hasDetails = true),
                 pieces.header(),
                 pieces.header(hasDetails = true, day = Day.STRIP).takeIf { plan.style.widgetShowPrayers },
@@ -102,11 +97,8 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 largest.column(hasDetails = true),
             )
             WidgetKind.DAY -> listOf(
-                pieces.header(hasDetails = true, day = Day.STRIP, hasIftar = true),
-                pieces.header(day = Day.STRIP, hasIftar = true),
                 pieces.header(hasDetails = true, day = Day.STRIP),
                 pieces.header(day = Day.STRIP),
-                pieces.header(hasDetails = true, day = Day.LIST, hasIftar = true),
                 pieces.header(hasDetails = true, day = Day.LIST),
                 pieces.header(day = Day.LIST),
                 pieces.only(Day.STRIP),
@@ -114,7 +106,6 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 pieces.only(Day.LIST),
                 pieces.only(Day.PLAIN),
                 pieces.compact(),
-                plain.compact(),
             ) + smaller(plan, next)
         }.distinctBy { it.size }.take(MOST_CHOICES - 1) + line("${next.name} \u00B7 ${next.timeText}")
     }
@@ -145,17 +136,9 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         private val now: PlanNow,
         private val next: NativeTimelineEntry,
         private val size: Float,
-        callsItIftar: Boolean = true,
     ) {
-        private val iftar = now.iftar
         private val small = size - 3
 
-        // One countdown is enough when both end at Maghrib.
-        private val title = if (iftar === next && callsItIftar) {
-            "${plan.strings.iftar} \u00B7 ${next.name}"
-        } else {
-            next.name
-        }
         private val hijri = now.hijri.takeIf { plan.style.widgetShowHijri }.orEmpty()
         private val place = plan.placeName.takeIf { plan.style.widgetShowPlace }.orEmpty()
 
@@ -167,7 +150,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             val date = hijri.takeIf { hasDetails }.orEmpty()
             val city = place.takeIf { hasDetails }.orEmpty()
             val texts = listOf(
-                views.write(R.id.ascend_name, title, size, colors.text, isBold = true),
+                views.write(R.id.ascend_name, next.name, size, colors.text, isBold = true),
                 views.write(R.id.ascend_time, next.timeText, size + 12, colors.text),
                 views.countDown(R.id.ascend_countdown, next.atMs, size + 1),
                 views.write(R.id.ascend_hijri, date, small, colors.muted),
@@ -185,7 +168,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             val texts = listOf(
                 views.write(
                     R.id.ascend_name,
-                    "$title \u00B7 ${next.timeText}",
+                    "${next.name} \u00B7 ${next.timeText}",
                     size,
                     colors.text,
                     isBold = true,
@@ -198,7 +181,6 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         fun header(
             hasDetails: Boolean = false,
             day: Day? = null,
-            hasIftar: Boolean = false,
         ): Choice {
             val views = views(R.layout.ascend_widget_header)
             // The city and the date share a line.
@@ -206,7 +188,7 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
                 .joinToString(" \u00B7 ").takeIf { hasDetails }.orEmpty()
             val name = views.write(
                 R.id.ascend_name,
-                "$title \u00B7 ${next.timeText}",
+                "${next.name} \u00B7 ${next.timeText}",
                 size + 1,
                 colors.text,
                 isBold = true,
@@ -221,7 +203,6 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             return frame(
                 head,
                 day?.let { prayers(it, isBelow = true) },
-                iftar?.takeIf { hasIftar && it !== next }?.let(::iftarLine),
             )
         }
 
@@ -305,22 +286,6 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
             }
         }
 
-        private fun iftarLine(iftar: NativeTimelineEntry): Part {
-            val views = views(R.layout.ascend_widget_iftar)
-            colors.paint(views, R.id.ascend_icon, "setColorFilter", colors.accent)
-            val name = views.write(
-                R.id.ascend_name,
-                "${plan.strings.iftar} \u00B7 ${iftar.timeText}",
-                size,
-                colors.text,
-            )
-            val countdown = views.countDown(R.id.ascend_countdown, iftar.atMs, size, isKept = true)
-            return Part(
-                views,
-                name.width + countdown.width + 68,
-                8 + maxOf(name.height, countdown.height, 20f),
-            )
-        }
     }
 
     /** Before the app is set up, or once its times have run out. */
@@ -414,14 +379,13 @@ class WidgetViews(private val context: Context, private val plan: NativePlan?) {
         return spaceOf(value, sp, isBold, within, metrics)
     }
 
-    /** The time left until [atMs]. [isKept] shows it even when countdowns are off. */
+    /** The time left until [atMs]. */
     private fun RemoteViews.countDown(
         view: Int,
         atMs: Long,
         sp: Float,
-        isKept: Boolean = false,
     ): SizeF {
-        if (!isKept && style?.widgetShowCountdown == false) {
+        if (style?.widgetShowCountdown == false) {
             show(view, false)
             return SizeF(0f, 0f)
         }

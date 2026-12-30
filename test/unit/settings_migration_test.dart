@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
+import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
@@ -74,15 +74,6 @@ const _version1 = '''
 Map<String, Object?> _saved() => jsonDecode(_version1) as Map<String, Object?>;
 
 void main() {
-  test('the question about fasting is off, also after an update', () {
-    const settings = FastingSettings();
-    expect(settings.askOnHome, isFalse);
-    final saved = settings.toJson()
-      ..remove('askDaily')
-      ..['askOnHome'] = true;
-    expect(FastingSettings.fromJson(saved).askOnHome, isFalse);
-  });
-
   test('version 1 settings keep every choice', () {
     final s = AppSettings.tryParse(_saved()).valueOrNull!;
 
@@ -112,8 +103,22 @@ void main() {
     expect(s.quran.keepAwake, isFalse);
     expect(s.hijri.dayAdjustment, 1);
     expect(s.customSounds, {'custom_1.mp3': 'My adhan'});
-    // Never saved by this file, so the defaults apply.
-    expect(s.fasting.toJson(), const FastingSettings().toJson());
+  });
+
+  test('what was saved about fasting is left out, and the rest is kept', () {
+    final old = _saved()
+      ..['fasting'] = {'askDaily': true, 'suhoor': 45}
+      ..['home'] = {
+        'order': ['dhikr', 'fasting', 'times', 'quran', 'memorize'],
+        'hidden': ['fasting', 'quran'],
+        'narrow': <String>[],
+      };
+    final (:settings, :lost) = AppSettings.recover(old);
+    expect(lost, isEmpty);
+    expect(settings.place?.name, 'Algiers');
+    expect(settings.toJson(), isNot(contains('fasting')));
+    expect(settings.home.order.take(2), [HomeCard.dhikr, HomeCard.day]);
+    expect(settings.home.hidden, {HomeCard.quran});
   });
 
   test('new settings start with the look and sound the app had', () {
@@ -175,7 +180,6 @@ void main() {
     final s = AppSettings.tryParse(old).valueOrNull!;
     expect(s.notifications.color, NotificationColor.amber);
     expect(s.notifications.icon, NotificationIcon.moon);
-    expect(s.notifications.persistent.showFasting, isTrue);
     expect(s.notifications.look.toJson(), const ReminderLook().toJson());
     expect(s.notifications.persistent.showCountdown, isTrue);
     expect(s.widget.toJson(), const HomeWidgetSettings().toJson());

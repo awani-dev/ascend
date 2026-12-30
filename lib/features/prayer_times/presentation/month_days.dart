@@ -235,8 +235,6 @@ class _DayRow extends ConsumerWidget {
       final day? => IslamicEvent.on(day),
       null => null,
     };
-    // White Days come every month and would crowd the table.
-    final named = event == IslamicEvent.whiteDay ? null : event;
     final ink = isToday ? colors.onPrimaryContainer : colors.onSurface;
     final soft = isToday ? colors.onPrimaryContainer : colors.onSurfaceVariant;
     final dateCell = _DateCell(
@@ -266,7 +264,7 @@ class _DayRow extends ConsumerWidget {
       label: [
         format.fullDate(date),
         if (hijri case final day?) format.hijri(day),
-        if (named != null) format.event(named),
+        if (event != null) format.event(event),
         for (final prayer in Prayer.values)
           '${nameOf(prayer)} ${time(prayer).replaceFirst('\n', ' ')}',
       ].join(', '),
@@ -294,11 +292,11 @@ class _DayRow extends ConsumerWidget {
               )
             else
               dateCell,
-            if (named != null)
+            if (event != null)
               Padding(
                 padding: const EdgeInsetsDirectional.only(start: 4, top: 4),
                 child: Text(
-                  format.event(named),
+                  format.event(event),
                   style: text.labelLarge?.copyWith(
                     color: isToday ? ink : colors.primary,
                   ),

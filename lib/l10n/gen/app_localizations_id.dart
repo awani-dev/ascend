@@ -178,9 +178,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get eventEidAdha => 'Iduladha';
 
   @override
-  String get eventWhiteDay => 'Ayyamul Bidh';
-
-  @override
   String get today => 'Hari ini';
 
   @override
@@ -926,19 +923,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Berpuasa hari ini?';
-
-  @override
-  String get yes => 'Ya';
-
-  @override
-  String get no => 'Tidak';
-
-  @override
   String get fasting => 'Berpuasa';
-
-  @override
-  String get changeAnswer => 'Ubah jawaban';
 
   @override
   String get northShort => 'U';
@@ -1001,13 +986,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notificationColor => 'Warna notifikasi';
-
-  @override
-  String get iftarCountdown => 'Hitung mundur buka puasa';
-
-  @override
-  String get iftarCountdownHint =>
-      'Pada hari Anda berpuasa, dari Subuh sampai Magrib.';
 
   @override
   String get showMoon => 'Bulan di samping tanggal';
@@ -1090,53 +1068,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get opacity => 'Opasitas latar';
 
   @override
-  String get askOnHome => 'Tanyakan apakah saya berpuasa';
-
-  @override
-  String get askOnHomeHint =>
-      'Pada hari di luar rencana Anda, beranda bertanya. Setelah menjawab ya, beranda menghitung mundur ke buka puasa.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Pengingat ini datang pada hari-hari rencana Anda. Pengingat buka puasa juga datang saat Anda menyatakan di beranda bahwa Anda berpuasa.';
-
-  @override
-  String get suhoorReminder => 'Sebelum sahur berakhir';
-
-  @override
-  String get iftarReminder => 'Sebelum buka puasa';
-
-  @override
-  String get iftarNowReminder => 'Saat buka puasa';
-
-  @override
-  String get fastingDays => 'Rencana puasa';
-
-  @override
-  String get fastingDaysHint =>
-      'Pada hari-hari ini Ascend menganggap Anda berpuasa, kecuali Anda menjawab tidak di beranda. Hari raya dan hari Tasyrik tidak pernah disertakan.';
-
-  @override
-  String get fastMondayThursday => 'Senin dan Kamis';
-
-  @override
   String get fastWhiteDays => 'Ayyamul Bidh';
-
-  @override
-  String get suhoor => 'Sahur';
-
-  @override
-  String get iftar => 'Buka puasa';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'Sahur berakhir dalam $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Buka puasa dalam $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1149,17 +1081,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'Waktunya berbuka puasa';
+  String get dayAndNight => 'Siang dan malam';
 
   @override
   String get remindersOff =>
       'Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang.';
-
-  @override
-  String get fastCompleted => 'Puasa selesai';
-
-  @override
-  String get notFasting => 'Tidak berpuasa';
 
   @override
   String get nextHolidays => 'Hari besar berikutnya';
@@ -1194,7 +1120,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, rencana puasa, penanda, kemajuan membaca, hitungan, suara yang Anda tambahkan, dan ikon aplikasi.';
+      'Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, penanda, kemajuan membaca, hitungan, suara yang Anda tambahkan, dan ikon aplikasi.';
 
   @override
   String get exported => 'Cadangan disimpan';
@@ -1214,7 +1140,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Menghapus rencana puasa, koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, alarm, dan penanda tetap ada.';
+      'Menghapus koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, alarm, dan penanda tetap ada.';
 
   @override
   String get about => 'Tentang';
@@ -2004,9 +1930,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada aplikasi di ponsel ini yang dapat membuka tautan.';
 
   @override
-  String get narratedIn => 'Sumber riwayat';
-
-  @override
   String get suggestions => 'Saran';
 
   @override
@@ -2181,21 +2104,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Terlalu dekat dengan Kakbah untuk menentukan arah dari ini.';
 
   @override
-  String fastNext(String date) {
-    return 'Puasa berikutnya: $date';
-  }
-
-  @override
-  String get fastNone => 'Belum ada hari yang direncanakan';
-
-  @override
   String get repeatYearly => 'Tahunan';
-
-  @override
-  String get fastDawud => 'Puasa Daud';
-
-  @override
-  String get fastDawudHint => 'Sehari puasa, sehari tidak';
 
   @override
   String get fastWhiteDaysHint => 'Tanggal 13, 14, dan 15 bulan Hijriah';
@@ -2205,35 +2114,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Direncanakan tanggal 2 sampai 7. Anda bisa mengubahnya di bawah.';
+      'Enam hari mana saja di bulan ini setelah Id. Yang ditandai adalah hari-hari pertama.';
 
   @override
   String get fastAshura => 'Asyura dan sehari sebelumnya';
 
   @override
-  String get fastDayByDay => 'Hari demi hari';
-
-  @override
-  String get fastDayByDayHint =>
-      'Rencana Anda ditandai. Ketuk hari untuk menambah atau melewatkannya.';
-
-  @override
-  String get fastUndoDays => 'Urungkan perubahan hari tertentu';
-
-  @override
-  String get fastFridayHint =>
-      'Hari Jumat dipuasai bersama hari sebelum atau sesudahnya.';
-
-  @override
   String get noFastingDay => 'Tidak ada puasa pada hari ini';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'Satu atau dua hari sebelum Ramadan tidak dipuasai, kecuali oleh yang biasa berpuasa pada hari itu.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Berpuasa setiap hari tidak dianjurkan. Puasa terbaik adalah selang sehari.';
 
   @override
   String get fastArafahHint => 'Bagi yang tidak sedang berhaji';
@@ -2459,7 +2346,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Rencana puasa, koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, alarm, penanda, kemajuan bacaan, dan hitungan Anda tetap ada.';
+      'Koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, alarm, penanda, kemajuan bacaan, dan hitungan Anda tetap ada.';
 
   @override
   String get undoReplace => 'Urungkan pemulihan atau reset';
@@ -2551,9 +2438,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'Perubahan hari tertentu dihapus';
-
-  @override
   String get settingsReset => 'Setelan kembali ke bawaan';
 
   @override
@@ -2563,7 +2447,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get pageReset => 'Halaman ini kembali ke bawaan';
 
   @override
-  String get remindersOnHint => 'Untuk salat, zikir, puasa, dan waktu lainnya.';
+  String get remindersOnHint => 'Untuk salat, zikir, dan waktu lainnya.';
 
   @override
   String get remindersOffHint =>

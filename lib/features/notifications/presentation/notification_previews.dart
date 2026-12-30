@@ -27,21 +27,9 @@ class CountdownPreview extends ConsumerWidget {
     final shown = ref.watch(
       settingsProvider.select((s) => s.notifications.persistent),
     );
-    final schedule = ref.watch(prayerScheduleProvider);
-    final (:day, :prayer, at: _) = position.next;
-    // As on a day of fasting, whatever today is, so that the switch shows what
-    // it does.
-    final endsFast = shown.showFasting && prayer == Prayer.maghrib;
-    final maghrib = !shown.showFasting || endsFast
-        ? null
-        : schedule
-              ?.day(prayer == Prayer.isha ? day.addDays(1) : day)
-              .valueOrNull?[Prayer.maghrib];
-    final separator = endsFast ? ' ' : ' · ';
-    final name = '${next.name}$separator${next.time}';
     return _Notification(
-      time: shown.showCountdown || endsFast ? next.countdown : null,
-      title: endsFast ? '${format.l10n.iftar} · $name' : name,
+      time: shown.showCountdown ? next.countdown : null,
+      title: '${next.name} · ${next.time}',
       body: surfaceDetails(
         ref,
         format,
@@ -49,16 +37,7 @@ class CountdownPreview extends ConsumerWidget {
         place: shown.showPlace,
       ).join(' · '),
       hasMoon: shown.showMoon && shown.showHijri,
-      below: [
-        if (maghrib != null)
-          _FastRow(
-            text:
-                '${format.l10n.iftar} · '
-                '${format.time(maghrib, schedule!.place.zoneId)}',
-            time: format.countdown(maghrib.difference(ref.watch(nowProvider))),
-          ),
-        if (shown.expanded) _DayTimes(showSunrise: shown.showSunrise),
-      ],
+      below: [if (shown.expanded) _DayTimes(showSunrise: shown.showSunrise)],
     );
   }
 }
@@ -250,55 +229,6 @@ class _Moon extends ConsumerWidget {
     shade: (rim ?? Colors.white).withValues(alpha: 0.3),
     rim: rim,
   );
-}
-
-/// The time left until iftar.
-class _FastRow extends ConsumerWidget {
-  const new({required this.text, required this.time});
-  final String text;
-  final String time;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final accent = _accent(context, ref);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          IconTheme(
-            data: IconThemeData(size: 18, color: accent),
-            child: DayMoment.maghrib.icon,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: PreviewEnds(
-              start: Text(
-                text,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              end: Text(
-                time,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: accent,
-                  fontFeatures: tabularFigures,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// The day's prayers, with the next one marked.

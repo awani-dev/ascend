@@ -7,11 +7,6 @@ class PlanNow(private val plan: NativePlan) {
     val hijri = plan.hijri.lastOrNull { it.fromMs <= atMs }?.text.orEmpty()
     val moonCycle = plan.timeline.lastOrNull { it.atMs <= atMs }?.moonCycle
 
-    /** The Maghrib at which the current fast ends, or null outside a fast. */
-    val iftar = plan.fasts.firstOrNull { atMs in it.startMs until it.endMs }?.let { fast ->
-        plan.timeline.firstOrNull { it.atMs == fast.endMs }
-    }
-
     /** The prayers of the day that the next one belongs to. */
     fun coming(wanted: (NativeTimelineEntry) -> Boolean) =
         plan.timeline.filter { it.day == next?.day && wanted(it) }

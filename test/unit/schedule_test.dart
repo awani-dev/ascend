@@ -2,8 +2,6 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
@@ -240,11 +238,6 @@ void main() {
       ),
       now: now,
       limits: limits,
-      fastingDays: FastingDays(
-        plan: const FastingPlan(days: {}),
-        hijriOf: (_) => null,
-        answer: null,
-      ),
     );
 
     test('stays inside the iOS limit and keeps the soonest', () {
@@ -566,114 +559,6 @@ void main() {
         (c) => c.from == local(_zone, 2026, 2, 17, 18, 10),
       );
       expect((change.date.month, change.date.day), (9, 1));
-    });
-  });
-
-  group('fasting reminders', () {
-    // 10 March 2026 is a Tuesday in Ramadan; Ramadan ends on the 19th.
-    // 7 April is a Tuesday outside it.
-    Future<List<PlannedReminder>> plan(
-      DateTime now, {
-      FastingSettings fasting = const FastingSettings(),
-      NotificationSettings notifications = const NotificationSettings(),
-      bool? answer,
-    }) async {
-      final app = TestApp(
-        now: now,
-        settings: AppSettings(
-          onboarded: true,
-          place: algiers,
-          fasting: fasting,
-          notifications: notifications,
-        ),
-      );
-      if (answer != null) {
-        final day = scheduleIn(algiers).dateAt(now);
-        await app.services.fasting.save((day: day, fasting: answer));
-      }
-      await app.services.replanner.run();
-      return app.scheduler.plans.single.reminders;
-    }
-
-    List<String> on(String day, List<PlannedReminder> all) => [
-      for (final r in all)
-        if (r.id.startsWith(day) &&
-            (r.id.contains('fasting') || r.id.contains('maghrib')))
-          r.id.substring(day.length + 1),
-    ];
-    final ramadan = local(_zone, 2026, 3, 10, 1);
-    final ordinary = local(_zone, 2026, 4, 7, 9);
-
-    test('come in Ramadan without an answer, once at each moment', () async {
-      final all = await plan(ramadan);
-      expect(on('2026-03-10', all), [
-        'fasting|suhoor45',
-        'fasting|iftar15',
-        'maghrib|at',
-      ]);
-      expect(all.first.at, local(_zone, 2026, 3, 10, 4, 15));
-      final maghrib = all.firstWhere((r) => r.id == '2026-03-10|maghrib|at');
-      expect((maghrib.subject as PrayerSubject).breaksFast, isTrue);
-    });
-
-    test('stop when the answer is no', () async {
-      final all = await plan(ramadan, answer: false);
-      expect(on('2026-03-10', all), ['maghrib|b15', 'maghrib|at']);
-      expect(on('2026-03-11', all), contains('fasting|iftar15'));
-    });
-
-    test('outside Ramadan they need a yes, for that day only', () async {
-      expect(on('2026-04-07', await plan(ordinary)), [
-        'maghrib|b15',
-        'maghrib|at',
-      ]);
-      final all = await plan(ordinary, answer: true);
-      expect(on('2026-04-07', all), ['fasting|iftar15', 'maghrib|at']);
-      expect(on('2026-04-08', all), ['maghrib|b15', 'maghrib|at']);
-    });
-
-    test('suhoor follows the chosen days', () async {
-      final all = await plan(
-        ordinary,
-        fasting: const FastingSettings(
-          plan: FastingPlan(weekdays: FastingPlan.mondayThursday),
-        ),
-      );
-      expect(
-        [
-          for (final r in all)
-            if (r.id.contains('suhoor')) r.id.split('|')[0],
-        ],
-        ['2026-04-09', '2026-04-13', '2026-04-16', '2026-04-20'],
-      );
-    });
-
-    test('iftar is announced even when Maghrib reminders are off', () async {
-      final all = await plan(
-        ordinary,
-        answer: true,
-        notifications: const NotificationSettings(
-          overrides: {Prayer.maghrib: ReminderRule(enabled: false)},
-        ),
-      );
-      expect(on('2026-04-07', all), ['fasting|iftar15', 'fasting|iftar']);
-    });
-
-    test('never expects a fast on Eid or the days of Tashriq', () {
-      FastingDays days(int month, int day) => FastingDays(
-        plan: FastingPlan(
-          days: FastDay.values.toSet(),
-          weekdays: const {1, 2, 3, 4, 5, 6, 7},
-        ),
-        hijriOf: (_) => HijriDate(1447, month, day),
-        answer: null,
-      );
-      final monday = CivilDate(2026, 4, 13);
-      for (final (month, day) in [(10, 1), (12, 10), (12, 11), (12, 13)]) {
-        expect(days(month, day).isFasted(monday), isFalse);
-      }
-      expect(days(12, 14).isFasted(monday), isTrue);
-      expect(days(9, 5).isFasted(monday), isTrue);
     });
   });
 

@@ -179,9 +179,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get eventEidAdha => 'عید الاضحیٰ';
 
   @override
-  String get eventWhiteDay => 'ایامِ بیض';
-
-  @override
   String get today => 'آج';
 
   @override
@@ -928,19 +925,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'آج روزہ ہے؟';
-
-  @override
-  String get yes => 'ہاں';
-
-  @override
-  String get no => 'نہیں';
-
-  @override
   String get fasting => 'روزہ ہے';
-
-  @override
-  String get changeAnswer => 'جواب بدلیں';
 
   @override
   String get northShort => 'ش';
@@ -1003,12 +988,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationColor => 'اطلاع کا رنگ';
-
-  @override
-  String get iftarCountdown => 'افطار کی الٹی گنتی';
-
-  @override
-  String get iftarCountdownHint => 'روزے کے دنوں میں، فجر سے مغرب تک۔';
 
   @override
   String get showMoon => 'تاریخ کے ساتھ چاند';
@@ -1090,53 +1069,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get opacity => 'پس منظر کی دھندلاہٹ';
 
   @override
-  String get askOnHome => 'پوچھیں کہ میرا روزہ ہے یا نہیں';
-
-  @override
-  String get askOnHomeHint =>
-      'منصوبے سے باہر کے دنوں میں ہوم پیج پوچھتا ہے۔ ہاں کہنے پر وہ افطار تک گنتا ہے۔';
-
-  @override
-  String get fastingRemindersHint =>
-      'یہ آپ کے منصوبے کے دنوں میں آتی ہیں۔ افطار کی یاد دہانیاں تب بھی آتی ہیں جب آپ ہوم پیج پر بتائیں کہ آپ کا روزہ ہے۔';
-
-  @override
-  String get suhoorReminder => 'سحری ختم ہونے سے پہلے';
-
-  @override
-  String get iftarReminder => 'افطار سے پہلے';
-
-  @override
-  String get iftarNowReminder => 'افطار کے وقت';
-
-  @override
-  String get fastingDays => 'روزوں کا منصوبہ';
-
-  @override
-  String get fastingDaysHint =>
-      'ان دنوں Ascend آپ کو روزے سے سمجھتا ہے، جب تک آپ ہوم اسکرین پر نہیں نہ کہیں۔ عید اور ایامِ تشریق کبھی شامل نہیں ہوتے۔';
-
-  @override
-  String get fastMondayThursday => 'پیر اور جمعرات';
-
-  @override
   String get fastWhiteDays => 'ایامِ بیض';
-
-  @override
-  String get suhoor => 'سحری';
-
-  @override
-  String get iftar => 'افطار';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'سحری ختم ہونے میں $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'افطار میں $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1149,17 +1082,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'افطار کا وقت ہو گیا';
+  String get dayAndNight => 'دن اور رات';
 
   @override
   String get remindersOff =>
       'اطلاعات کی ترتیبات میں یاد دہانیاں بند ہیں، اس لیے یہ نہیں آئیں گی۔';
-
-  @override
-  String get fastCompleted => 'روزہ مکمل';
-
-  @override
-  String get notFasting => 'روزہ نہیں';
 
   @override
   String get nextHolidays => 'اگلے اسلامی دن';
@@ -1194,7 +1121,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'آپ کا سب کچھ ایک فائل میں محفوظ کرتا ہے: ترتیبات، مقام، الارم، روزوں کا منصوبہ، نشانیاں، پڑھنے کی پیش رفت، گنتی، آپ کی شامل کردہ آوازیں اور ایپ کا آئیکن۔';
+      'آپ کا سب کچھ ایک فائل میں محفوظ کرتا ہے: ترتیبات، مقام، الارم، نشانیاں، پڑھنے کی پیش رفت، گنتی، آپ کی شامل کردہ آوازیں اور ایپ کا آئیکن۔';
 
   @override
   String get exported => 'بیک اپ محفوظ ہو گیا';
@@ -1214,7 +1141,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، یاد دہانیاں اور باقی تمام ترتیبات مٹا دیتا ہے۔ مقام، زبان، الارم اور نشانیاں باقی رہتی ہیں۔';
+      'اوقات کی درستیاں، یاد دہانیاں اور باقی تمام ترتیبات مٹا دیتا ہے۔ مقام، زبان، الارم اور نشانیاں باقی رہتی ہیں۔';
 
   @override
   String get about => 'تعارف';
@@ -2002,9 +1929,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get noBrowser => 'اس فون میں کوئی ایپ یہ لنک نہیں کھول سکتی۔';
 
   @override
-  String get narratedIn => 'کہاں مروی ہے';
-
-  @override
   String get suggestions => 'تجاویز';
 
   @override
@@ -2178,21 +2102,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get qiblaTooClose => 'کعبہ کے بہت قریب: اس سے سمت معلوم نہیں ہو سکتی۔';
 
   @override
-  String fastNext(String date) {
-    return 'اگلا روزہ: $date';
-  }
-
-  @override
-  String get fastNone => 'کوئی دن طے نہیں';
-
-  @override
   String get repeatYearly => 'سالانہ';
-
-  @override
-  String get fastDawud => 'صومِ داؤد';
-
-  @override
-  String get fastDawudHint => 'ایک دن روزہ، اگلے دن نہیں';
 
   @override
   String get fastWhiteDaysHint => 'ہجری مہینے کی 13، 14 اور 15';
@@ -2202,35 +2112,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      '2 سے 7 تاریخ تک طے ہیں۔ آپ انہیں نیچے بدل سکتے ہیں۔';
+      'عید کے بعد مہینے کے کوئی بھی چھ دن۔ یہاں پہلے دن نشان زد ہیں۔';
 
   @override
   String get fastAshura => 'عاشورہ اور اس سے ایک دن پہلے';
 
   @override
-  String get fastDayByDay => 'دن بہ دن';
-
-  @override
-  String get fastDayByDayHint =>
-      'آپ کے منصوبے کے دن نشان زد ہیں۔ شامل کرنے یا نکالنے کے لیے دن پر ٹیپ کریں۔';
-
-  @override
-  String get fastUndoDays => 'الگ الگ دنوں کی تبدیلیاں واپس لیں';
-
-  @override
-  String get fastFridayHint =>
-      'جمعے کا روزہ اس سے پہلے یا بعد کے دن کے ساتھ رکھا جاتا ہے۔';
-
-  @override
   String get noFastingDay => 'اس دن روزہ نہیں رکھا جاتا';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'رمضان سے ایک یا دو دن پہلے روزہ نہیں رکھا جاتا، سوائے اس کے جو عام طور پر اس دن روزہ رکھتا ہو۔';
-
-  @override
-  String get fastEveryDayHint =>
-      'ہر روز روزہ رکھنا ناپسندیدہ ہے۔ بہترین روزہ ایک دن چھوڑ کر ایک دن کا ہے۔';
 
   @override
   String get fastArafahHint => 'ان کے لیے جو حج پر نہیں ہیں';
@@ -2451,7 +2339,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی باقی رہیں گے۔';
+      'اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی باقی رہیں گے۔';
 
   @override
   String get undoReplace => 'بحالی یا ری سیٹ واپس لیں';
@@ -2543,9 +2431,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'الگ دنوں کی تبدیلیاں ہٹا دی گئیں';
-
-  @override
   String get settingsReset => 'ترتیبات ابتدائی حالت پر آ گئیں';
 
   @override
@@ -2555,7 +2440,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pageReset => 'یہ صفحہ ابتدائی حالت پر آ گیا';
 
   @override
-  String get remindersOnHint => 'نماز، اذکار، روزے اور دیگر اوقات کے لیے۔';
+  String get remindersOnHint => 'نماز، اذکار اور دیگر اوقات کے لیے۔';
 
   @override
   String get remindersOffHint =>

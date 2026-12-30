@@ -372,15 +372,7 @@ void main() {
   testWidgets('nothing overflows on its side', (tester) async {
     final router = await start(tester, size: const Size(740, 360));
     for (final path in [
-      ...[
-        '/',
-        '/quran',
-        '/athkar',
-        '/alarms',
-        '/settings',
-        '/calendar',
-        '/fasting',
-      ],
+      ...['/', '/quran', '/athkar', '/alarms', '/settings', '/calendar'],
       ...['/month', '/moon', '/qibla', '/tasbeeh', '/tasbeeh/beforeSleep'],
       ...['/read-athkar/morning', '/read/2/255', '/read'],
       '/section/notifications',

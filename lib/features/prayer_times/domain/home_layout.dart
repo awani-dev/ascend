@@ -5,14 +5,14 @@ enum HomeCard {
   /// The dhikr counter, or the athkar while their time lasts.
   dhikr,
 
-  /// The fast of today, while there is something to say about it.
-  fasting,
+  /// The time left of the day or the night.
+  day,
   quran,
   memorize;
 
   /// Whether its words fit in half of the width.
   bool get canBeNarrow => switch (this) {
-    fasting || times => false,
+    day || times => false,
     quran || memorize || dhikr => true,
   };
 }
@@ -29,21 +29,27 @@ final class HomeLayout {
   });
 
   factory fromJson(Map<String, Object?> json) {
-    // The date was a card before it moved to the top of home.
     Set<HomeCard> cards(String key) => {
       for (final name in json[key]! as List<Object?>)
-        if (name != 'date') HomeCard.values.byName(name! as String),
+        ...switch (name! as String) {
+          // The date was a card before it moved to the top of home.
+          'date' => const {},
+          // The day stands where the fast stood, and shows even if that was
+          // hidden: it asks nothing.
+          'fasting' when key == 'hidden' => const {},
+          'fasting' => const {HomeCard.day},
+          final name => {HomeCard.values.byName(name)},
+        },
     };
     final saved = (json['order']! as List<Object?>).join(' ');
     return HomeLayout(
       order: saved == _formerOrder || saved == 'fasting $_formerOrder'
           ? HomeCard.values
-          // A card that came with a later version stands at the end. The fast
+          // A card that came with a later version stands at the end. The day
           // stood above all of them before.
           : [
               ...{
-                if (!cards('order').contains(HomeCard.fasting))
-                  HomeCard.fasting,
+                if (!cards('order').contains(HomeCard.day)) HomeCard.day,
                 ...cards('order'),
                 ...HomeCard.values,
               },

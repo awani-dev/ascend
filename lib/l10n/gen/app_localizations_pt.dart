@@ -181,9 +181,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get eventEidAdha => 'Eid al-Adha';
 
   @override
-  String get eventWhiteDay => 'Dia Branco';
-
-  @override
   String get today => 'Hoje';
 
   @override
@@ -932,19 +929,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Jejuando hoje?';
-
-  @override
-  String get yes => 'Sim';
-
-  @override
-  String get no => 'Não';
-
-  @override
   String get fasting => 'Em jejum';
-
-  @override
-  String get changeAnswer => 'Mudar resposta';
 
   @override
   String get northShort => 'N';
@@ -1006,13 +991,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationColor => 'Cor da notificação';
-
-  @override
-  String get iftarCountdown => 'Contagem para o iftar';
-
-  @override
-  String get iftarCountdownHint =>
-      'Nos dias em que você jejua, de Fajr a Maghrib.';
 
   @override
   String get showMoon => 'Lua ao lado da data';
@@ -1096,53 +1074,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get opacity => 'Opacidade do fundo';
 
   @override
-  String get askOnHome => 'Perguntar se estou jejuando';
-
-  @override
-  String get askOnHomeHint =>
-      'Nos dias fora do seu plano, a tela inicial pergunta. Depois de um sim, ela faz a contagem até o iftar.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Chegam nos dias do seu plano. Os do iftar chegam também quando você diz na tela inicial que está jejuando.';
-
-  @override
-  String get suhoorReminder => 'Antes do fim do suhur';
-
-  @override
-  String get iftarReminder => 'Antes do iftar';
-
-  @override
-  String get iftarNowReminder => 'Na hora do iftar';
-
-  @override
-  String get fastingDays => 'Plano de jejum';
-
-  @override
-  String get fastingDaysHint =>
-      'Nesses dias, o Ascend considera que você jejua, a menos que responda não na tela inicial. O Eid e os dias de Tashriq nunca são incluídos.';
-
-  @override
-  String get fastMondayThursday => 'Segundas e quintas';
-
-  @override
   String get fastWhiteDays => 'Dias Brancos';
-
-  @override
-  String get suhoor => 'Suhur';
-
-  @override
-  String get iftar => 'Iftar';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'O suhur termina em $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Iftar em $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1155,17 +1087,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'Hora de quebrar o jejum';
+  String get dayAndNight => 'Dia e noite';
 
   @override
   String get remindersOff =>
       'Os lembretes estão desligados nas configurações de notificação, então estes não chegarão.';
-
-  @override
-  String get fastCompleted => 'Jejum concluído';
-
-  @override
-  String get notFasting => 'Sem jejum';
 
   @override
   String get nextHolidays => 'Próximas datas';
@@ -1200,7 +1126,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Salva tudo o que é seu em um arquivo: ajustes, localização, alarmes, plano de jejum, marcadores, progresso de leitura, contagens, os sons adicionados e o ícone do app.';
+      'Salva tudo o que é seu em um arquivo: ajustes, localização, alarmes, marcadores, progresso de leitura, contagens, os sons adicionados e o ícone do app.';
 
   @override
   String get exported => 'Backup salvo';
@@ -1220,7 +1146,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Apaga seu plano de jejum, as correções de horário, os lembretes e todas as outras configurações. Localização, idioma, alarmes e marcadores ficam.';
+      'Apaga as correções de horário, os lembretes e todas as outras configurações. Localização, idioma, alarmes e marcadores ficam.';
 
   @override
   String get about => 'Sobre';
@@ -2011,9 +1937,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhum aplicativo deste telefone consegue abrir o link.';
 
   @override
-  String get narratedIn => 'Onde é narrado';
-
-  @override
   String get suggestions => 'Sugestões';
 
   @override
@@ -2188,21 +2111,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Perto demais da Kaaba para saber a direção com isto.';
 
   @override
-  String fastNext(String date) {
-    return 'Próximo jejum: $date';
-  }
-
-  @override
-  String get fastNone => 'Nenhum dia planejado';
-
-  @override
   String get repeatYearly => 'Anual';
-
-  @override
-  String get fastDawud => 'Jejum de Dawud';
-
-  @override
-  String get fastDawudHint => 'Um dia de jejum, o seguinte não';
 
   @override
   String get fastWhiteDaysHint => 'Dias 13, 14 e 15 do mês hijri';
@@ -2212,35 +2121,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Planejados do dia 2 ao 7. Você pode mudá-los abaixo.';
+      'Quaisquer seis dias do mês depois do Eid. Os primeiros estão marcados.';
 
   @override
   String get fastAshura => 'Ashura e o dia anterior';
 
   @override
-  String get fastDayByDay => 'Dia a dia';
-
-  @override
-  String get fastDayByDayHint =>
-      'Seu plano está marcado. Toque em um dia para adicioná-lo ou tirá-lo.';
-
-  @override
-  String get fastUndoDays => 'Desfazer mudanças em dias avulsos';
-
-  @override
-  String get fastFridayHint =>
-      'A sexta-feira é jejuada com o dia anterior ou o seguinte.';
-
-  @override
   String get noFastingDay => 'Neste dia não se jejua';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'Não se jejua um ou dois dias antes do Ramadã, exceto quem costuma jejuar nesse dia.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Jejuar todos os dias é desaconselhado. O melhor jejum é dia sim, dia não.';
 
   @override
   String get fastArafahHint => 'Para quem não está no Hajj';
@@ -2464,7 +2351,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Seu plano de jejum, as correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma, alarmes, marcadores, progresso de leitura e contagens ficam.';
+      'As correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma, alarmes, marcadores, progresso de leitura e contagens ficam.';
 
   @override
   String get undoReplace => 'Desfazer restauração ou redefinição';
@@ -2557,9 +2444,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'As mudanças de dias avulsos foram removidas';
-
-  @override
   String get settingsReset => 'Ajustes redefinidos';
 
   @override
@@ -2569,8 +2453,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pageReset => 'Página redefinida';
 
   @override
-  String get remindersOnHint =>
-      'Para as orações, os adhkar, o jejum e outros horários.';
+  String get remindersOnHint => 'Para as orações, os adhkar e outros horários.';
 
   @override
   String get remindersOffHint =>

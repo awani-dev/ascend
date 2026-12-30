@@ -178,9 +178,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get eventEidAdha => 'Kurban Bayramı';
 
   @override
-  String get eventWhiteDay => 'Eyyâm-ı bîd günü';
-
-  @override
   String get today => 'Bugün';
 
   @override
@@ -926,19 +923,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Bugün oruçlu musunuz?';
-
-  @override
-  String get yes => 'Evet';
-
-  @override
-  String get no => 'Hayır';
-
-  @override
   String get fasting => 'Oruçlu';
-
-  @override
-  String get changeAnswer => 'Yanıtı değiştir';
 
   @override
   String get northShort => 'K';
@@ -1001,13 +986,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationColor => 'Bildirim rengi';
-
-  @override
-  String get iftarCountdown => 'İftara geri sayım';
-
-  @override
-  String get iftarCountdownHint =>
-      'Oruç tuttuğunuz günlerde, imsaktan akşama kadar.';
 
   @override
   String get showMoon => 'Tarihin yanında ay';
@@ -1091,53 +1069,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get opacity => 'Arka plan opaklığı';
 
   @override
-  String get askOnHome => 'Oruçlu olup olmadığımı sor';
-
-  @override
-  String get askOnHomeHint =>
-      'Planınız dışındaki günlerde ana sayfa sorar. Evet derseniz iftara geri sayar.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Planınızdaki günlerde gelirler. İftar hatırlatmaları, ana sayfada oruçlu olduğunuzu söylediğinizde de gelir.';
-
-  @override
-  String get suhoorReminder => 'Sahur bitmeden önce';
-
-  @override
-  String get iftarReminder => 'İftardan önce';
-
-  @override
-  String get iftarNowReminder => 'İftar vaktinde';
-
-  @override
-  String get fastingDays => 'Oruç planı';
-
-  @override
-  String get fastingDaysHint =>
-      'Ascend bu günlerde, ana ekranda hayır demedikçe sizi oruçlu sayar. Bayram ve teşrik günleri hiçbir zaman dahil edilmez.';
-
-  @override
-  String get fastMondayThursday => 'Pazartesi ve perşembe';
-
-  @override
   String get fastWhiteDays => 'Eyyâm-ı bîd';
-
-  @override
-  String get suhoor => 'Sahur';
-
-  @override
-  String get iftar => 'İftar';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'Sahurun bitmesine $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'İftara $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1150,17 +1082,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'İftar vakti';
+  String get dayAndNight => 'Gündüz ve gece';
 
   @override
   String get remindersOff =>
       'Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez.';
-
-  @override
-  String get fastCompleted => 'Oruç tamamlandı';
-
-  @override
-  String get notFasting => 'Oruçlu değil';
 
   @override
   String get nextHolidays => 'Yaklaşan dinî günler';
@@ -1195,7 +1121,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, oruç planı, yer imleri, okuma ilerlemesi, sayılar, eklediğiniz sesler ve uygulama simgesi.';
+      'Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, yer imleri, okuma ilerlemesi, sayılar, eklediğiniz sesler ve uygulama simgesi.';
 
   @override
   String get exported => 'Yedek kaydedildi';
@@ -1215,7 +1141,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Oruç planınızı, vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil, alarmlar ve yer imleri kalır.';
+      'Vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil, alarmlar ve yer imleri kalır.';
 
   @override
   String get about => 'Hakkında';
@@ -2004,9 +1930,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu telefonda bağlantıyı açabilecek bir uygulama yok.';
 
   @override
-  String get narratedIn => 'Nerede rivayet edildiği';
-
-  @override
   String get suggestions => 'Öneriler';
 
   @override
@@ -2180,21 +2103,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get qiblaTooClose => 'Kâbe’ye çok yakın: yön bundan belirlenemez.';
 
   @override
-  String fastNext(String date) {
-    return 'Sonraki oruç: $date';
-  }
-
-  @override
-  String get fastNone => 'Planlanmış gün yok';
-
-  @override
   String get repeatYearly => 'Yıllık';
-
-  @override
-  String get fastDawud => 'Davud orucu';
-
-  @override
-  String get fastDawudHint => 'Bir gün oruç, ertesi gün değil';
 
   @override
   String get fastWhiteDaysHint => 'Hicri ayın 13, 14 ve 15’i';
@@ -2204,35 +2113,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Ayın 2’sinden 7’sine kadar planlanır. Aşağıda değiştirebilirsiniz.';
+      'Bayramdan sonra ayın herhangi altı günü. İlk günler işaretlidir.';
 
   @override
   String get fastAshura => 'Aşure ve bir gün öncesi';
 
   @override
-  String get fastDayByDay => 'Gün gün';
-
-  @override
-  String get fastDayByDayHint =>
-      'Planınız işaretli. Eklemek veya çıkarmak için bir güne dokunun.';
-
-  @override
-  String get fastUndoDays => 'Tek gün değişikliklerini geri al';
-
-  @override
-  String get fastFridayHint =>
-      'Cuma, bir önceki veya sonraki günle birlikte tutulur.';
-
-  @override
   String get noFastingDay => 'Bu gün oruç tutulmaz';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'Ramazan’dan bir iki gün önce oruç tutulmaz; o gün oruç tutmayı alışkanlık edinen hariç.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Her gün oruç tutmak hoş görülmez. En faziletli oruç gün aşırı tutulandır.';
 
   @override
   String get fastArafahHint => 'Hacda olmayanlar için';
@@ -2455,7 +2342,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Oruç planın, vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin, alarmların, yer imlerin, okuma ilerlemen ve sayıların kalır.';
+      'Vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin, alarmların, yer imlerin, okuma ilerlemen ve sayıların kalır.';
 
   @override
   String get undoReplace => 'Geri yüklemeyi veya sıfırlamayı geri al';
@@ -2547,9 +2434,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'Tek günlük değişiklikler kaldırıldı';
-
-  @override
   String get settingsReset => 'Ayarlar varsayılana döndü';
 
   @override
@@ -2559,8 +2443,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pageReset => 'Bu sayfa varsayılana döndü';
 
   @override
-  String get remindersOnHint =>
-      'Namazlar, zikirler, oruç ve diğer vakitler için.';
+  String get remindersOnHint => 'Namazlar, zikirler ve diğer vakitler için.';
 
   @override
   String get remindersOffHint =>

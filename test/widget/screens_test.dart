@@ -13,8 +13,6 @@ import 'package:ascend/features/alarms/presentation/choice_grid.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
@@ -61,7 +59,6 @@ void main() {
       onboarded: true,
       place: algiers,
       // This day is in Ramadan, so a plan with it would not ask.
-      fasting: FastingSettings(askOnHome: true, plan: FastingPlan(days: {})),
     ),
     int hour = 13,
     int minute = 0,
@@ -104,49 +101,6 @@ void main() {
         find.text('Choose your location to see prayer times.'),
         findsOneWidget,
       );
-      await tester.leave();
-    });
-  });
-
-  group('fasting', () {
-    testWidgets('one tap answers, then it counts down to Maghrib', (
-      tester,
-    ) async {
-      final a = app(hour: 17);
-      await tester.start(a);
-      expect(find.text('Fasting today?'), findsOneWidget);
-      await tester.tap(find.text('Yes'));
-      await tester.settle();
-      expect(find.text('Iftar in 1 h 10 min'), findsOneWidget);
-      a.clock.now = a.clock.now.add(const Duration(minutes: 1));
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Iftar in 1 h 9 min'), findsOneWidget);
-      expect((await a.services.fasting.latest())?.fasting, isTrue);
-
-      a.clock.now = local(_zone, 2026, 3, 10, 18, 10);
-      await tester.pump(const Duration(seconds: 1));
-      await tester.settle();
-      expect(find.text('Fast completed'), findsOneWidget);
-      await tester.leave();
-    });
-
-    testWidgets('no can be taken back, and yes can be undone', (tester) async {
-      final a = app();
-      await tester.start(a);
-      await tester.tap(find.text('No'));
-      await tester.settle();
-      expect(find.text('Fasting today?'), findsNothing);
-      await tester.tap(find.textContaining('Day ends in '));
-      await tester.settle();
-      await tester.tap(find.text('Yes'));
-      await tester.settle();
-      expect(find.text('Iftar in 5 h 10 min'), findsOneWidget);
-      await tester.tap(find.text('Iftar in 5 h 10 min'));
-      await tester.settle();
-      await tester.tap(find.text('No'));
-      await tester.settle();
-      expect(find.textContaining('Day ends in '), findsOneWidget);
-      expect((await a.services.fasting.latest())?.fasting, isFalse);
       await tester.leave();
     });
   });
@@ -552,40 +506,6 @@ void main() {
     }
   });
 
-  testWidgets('answering the fasting question plans the reminders', (
-    tester,
-  ) async {
-    final a = app(hour: 9);
-    await tester.start(a);
-    final before = a.scheduler.plans.length;
-    await tester.tap(find.text('No'));
-    await tester.settle();
-    expect(a.scheduler.plans.length, greaterThan(before));
-    expect(
-      a.scheduler.plans.last.reminders.map((r) => r.id),
-      isNot(contains('2026-03-10|fasting|iftar15')),
-    );
-    await tester.leave();
-  });
-
-  testWidgets('the countdown preview shows iftar while fasting', (
-    tester,
-  ) async {
-    final a = app(hour: 9);
-    await tester.start(a);
-    await tester.tap(find.text('Yes'));
-    await tester.settle();
-    expect(a.scheduler.plans.last.fasts, isNotEmpty);
-    await tester.go('/section/countdown');
-    expect(find.textContaining('Iftar · '), findsOneWidget);
-    await tester.ensureVisible(find.text('Iftar countdown'));
-    await tester.settle();
-    await tester.tap(find.text('Iftar countdown'));
-    await tester.settle();
-    expect(find.textContaining('Iftar · '), findsNothing);
-    await tester.leave();
-  });
-
   testWidgets('a page shows what it loads while it still opens', (
     tester,
   ) async {
@@ -601,6 +521,40 @@ void main() {
     await tester.leave();
   });
 
+  testWidgets('the calendar marks and explains the days of fasts', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    // March 2026 has the end of Ramadan, Eid and the first days of Shawwal.
+    await tester.open(app(), '/calendar');
+    for (final (date, mark) in [
+      ('Tuesday, March 10, 2026', 'Fasting · Ramadan'),
+      ('Friday, March 20, 2026', 'Eid al-Fitr'),
+      ('Saturday, March 21, 2026', 'Fasting · Six days of Shawwal'),
+      ('Thursday, March 26, 2026', 'Fasting · Six days of Shawwal'),
+    ]) {
+      expect(
+        find.bySemanticsLabel(RegExp('^$date.*, $mark')),
+        findsOneWidget,
+        reason: date,
+      );
+    }
+    expect(
+      find.bySemanticsLabel(RegExp('^Friday, March 27, 2026.*Fasting')),
+      findsNothing,
+    );
+    expect(find.text('Fasting · Six days of Shawwal'), findsOneWidget);
+    await tester.tapOn(find.bySemanticsLabel(RegExp('^Saturday, March 21')));
+    await tester.dragUntilVisible(
+      find.text('Sahih Muslim 1164'),
+      find.byType(CalendarScreen),
+      const Offset(0, -200),
+    );
+    expect(find.textContaining('Any six days'), findsOneWidget);
+    await tester.leave();
+    semantics.dispose();
+  });
+
   testWidgets('Appearance opens with the choice of app icons', (tester) async {
     final a = app();
     a.device.iconDelay = const Duration(milliseconds: 100);
@@ -613,20 +567,6 @@ void main() {
     }
     expect(find.text('App icon'), findsOneWidget);
     await tester.leave();
-  });
-
-  testWidgets('the countdown preview shows iftar without a fast today', (
-    tester,
-  ) async {
-    // Before Maghrib, and after it, when the next one is tomorrow's.
-    for (final hour in [9, 19]) {
-      final a = app(hour: hour);
-      await tester.open(a, '/section/countdown');
-      expect(a.scheduler.plans.last.fasts, isEmpty);
-      expect(find.textContaining('Iftar · '), findsOneWidget);
-      expect(find.textContaining('-'), findsNothing);
-      await tester.leave();
-    }
   });
 
   testWidgets('widget and notification previews follow their options', (
@@ -927,14 +867,7 @@ void main() {
         in variants.entries) {
       testWidgets(name, (tester) async {
         await tester.start(
-          app(
-            settings: settings.copyWith(
-              fasting: const FastingSettings(
-                askOnHome: true,
-                plan: FastingPlan(days: {}),
-              ),
-            ),
-          ),
+          app(settings: settings),
           size: size,
           textScale: scale,
         );
@@ -946,12 +879,6 @@ void main() {
         }
         bar.onDestinationSelected!(2);
         await tester.settle();
-        Finder answer(int index) => find
-            .descendant(
-              of: find.byType(FastingCard),
-              matching: find.byType(FilledButton),
-            )
-            .at(index);
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
           await tester.settle();
@@ -960,20 +887,6 @@ void main() {
           expect(tester.takeException(), isNull, reason: step);
         }
 
-        await tapIn(answer(1), 'fasting countdown');
-        final card = find.descendant(
-          of: find.byType(FastingCard),
-          matching: find.byType(InkWell),
-        );
-        await tapIn(card, 'changing the answer');
-        await tapIn(answer(0), 'not fasting');
-        expect(
-          find.descendant(
-            of: find.byType(FastingCard),
-            matching: find.byType(FilledButton),
-          ),
-          findsNothing,
-        );
         await tapIn(find.byType(UpcomingTimes), 'day');
         expect(find.byType(DayScreen), findsOneWidget);
         await tester.goBack();
@@ -986,7 +899,6 @@ void main() {
 
         final router = GoRouter.of(tester.element(find.byType(CalendarScreen)));
         for (final path in [
-          '/fasting',
           '/moon',
           '/month',
           '/forbidden-times',

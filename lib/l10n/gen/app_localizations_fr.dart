@@ -184,9 +184,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventEidAdha => 'Aïd al-Adha';
 
   @override
-  String get eventWhiteDay => 'Jour blanc';
-
-  @override
   String get today => 'Aujourd’hui';
 
   @override
@@ -938,19 +935,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Jeûne aujourd’hui ?';
-
-  @override
-  String get yes => 'Oui';
-
-  @override
-  String get no => 'Non';
-
-  @override
   String get fasting => 'Jeûne';
-
-  @override
-  String get changeAnswer => 'Modifier la réponse';
 
   @override
   String get northShort => 'N';
@@ -1013,13 +998,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationColor => 'Couleur des notifications';
-
-  @override
-  String get iftarCountdown => 'Compte à rebours de l’iftar';
-
-  @override
-  String get iftarCountdownHint =>
-      'Les jours où vous jeûnez, du Fajr au Maghrib.';
 
   @override
   String get showMoon => 'Lune à côté de la date';
@@ -1104,53 +1082,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get opacity => 'Opacité de l’arrière-plan';
 
   @override
-  String get askOnHome => 'Demander si je jeûne';
-
-  @override
-  String get askOnHomeHint =>
-      'Les jours hors de votre plan, l’accueil vous le demande. Après un oui, il décompte jusqu’à l’iftar.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Ils arrivent les jours de votre plan. Ceux de l’iftar arrivent aussi quand vous indiquez sur l’accueil que vous jeûnez.';
-
-  @override
-  String get suhoorReminder => 'Avant la fin du souhour';
-
-  @override
-  String get iftarReminder => 'Avant l’iftar';
-
-  @override
-  String get iftarNowReminder => 'À l’iftar';
-
-  @override
-  String get fastingDays => 'Plan de jeûne';
-
-  @override
-  String get fastingDaysHint =>
-      'Ces jours-là, Ascend considère que vous jeûnez, sauf si vous répondez non sur l’accueil. L’Aïd et les jours de Tachriq ne sont jamais inclus.';
-
-  @override
-  String get fastMondayThursday => 'Lundis et jeudis';
-
-  @override
   String get fastWhiteDays => 'Jours blancs';
-
-  @override
-  String get suhoor => 'Souhour';
-
-  @override
-  String get iftar => 'Iftar';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'Fin du souhour dans $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Iftar dans $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1163,17 +1095,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'C’est l’heure de rompre le jeûne';
+  String get dayAndNight => 'Jour et nuit';
 
   @override
   String get remindersOff =>
       'Les rappels sont désactivés dans les réglages de notification. Ceux-ci n’arriveront donc pas.';
-
-  @override
-  String get fastCompleted => 'Jeûne terminé';
-
-  @override
-  String get notFasting => 'Pas de jeûne';
 
   @override
   String get nextHolidays => 'Prochaines fêtes';
@@ -1208,7 +1134,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Enregistre tout dans un seul fichier : réglages, lieu, alarmes, plan de jeûne, signets, progrès de lecture, compteurs, sons ajoutés et icône de l’application.';
+      'Enregistre tout dans un seul fichier : réglages, lieu, alarmes, signets, progrès de lecture, compteurs, sons ajoutés et icône de l’application.';
 
   @override
   String get exported => 'Sauvegarde enregistrée';
@@ -1228,7 +1154,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Efface votre plan de jeûne, les corrections d’horaires, les rappels et tous les autres réglages. Lieu, langue, alarmes et signets restent.';
+      'Efface les corrections d’horaires, les rappels et tous les autres réglages. Lieu, langue, alarmes et signets restent.';
 
   @override
   String get about => 'À propos';
@@ -2023,9 +1949,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune application de ce téléphone ne peut ouvrir le lien.';
 
   @override
-  String get narratedIn => 'Où c’est rapporté';
-
-  @override
   String get suggestions => 'Suggestions';
 
   @override
@@ -2202,21 +2125,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Trop près de la Kaaba pour en déduire la direction.';
 
   @override
-  String fastNext(String date) {
-    return 'Prochain jeûne : $date';
-  }
-
-  @override
-  String get fastNone => 'Aucun jour prévu';
-
-  @override
   String get repeatYearly => 'Chaque année';
-
-  @override
-  String get fastDawud => 'Jeûne de Dawoud';
-
-  @override
-  String get fastDawudHint => 'Un jour de jeûne, le lendemain sans jeûne';
 
   @override
   String get fastWhiteDaysHint => 'Les 13, 14 et 15 du mois hégirien';
@@ -2226,35 +2135,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Prévus du 2 au 7. Vous pouvez les déplacer plus bas.';
+      'Six jours au choix du mois, après l’Aïd. Les premiers sont marqués.';
 
   @override
   String get fastAshura => 'Achoura et la veille';
 
   @override
-  String get fastDayByDay => 'Jour par jour';
-
-  @override
-  String get fastDayByDayHint =>
-      'Votre plan est marqué. Touchez un jour pour l’ajouter ou le retirer.';
-
-  @override
-  String get fastUndoDays => 'Annuler les changements de jours isolés';
-
-  @override
-  String get fastFridayHint =>
-      'Le vendredi se jeûne avec la veille ou le lendemain.';
-
-  @override
   String get noFastingDay => 'Pas de jeûne ce jour-là';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'On ne jeûne pas le jour ou les deux jours avant Ramadan, sauf si l’on a l’habitude de jeûner ce jour-là.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Jeûner tous les jours est déconseillé. Le meilleur jeûne est un jour sur deux.';
 
   @override
   String get fastArafahHint => 'Pour ceux qui ne sont pas au Hajj';
@@ -2481,7 +2368,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Votre plan de jeûne, les corrections d\'horaires, les heures d\'iqama, les rappels, l\'apparence de l\'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue, les alarmes, les signets, la progression de lecture et les compteurs restent.';
+      'Les corrections d\'horaires, les heures d\'iqama, les rappels, l\'apparence de l\'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue, les alarmes, les signets, la progression de lecture et les compteurs restent.';
 
   @override
   String get undoReplace => 'Annuler la restauration ou la réinitialisation';
@@ -2575,10 +2462,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone =>
-      'Les changements de jours isolés ont été retirés';
-
-  @override
   String get settingsReset => 'Réglages réinitialisés';
 
   @override
@@ -2589,7 +2472,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get remindersOnHint =>
-      'Pour les prières, les athkar, le jeûne et les autres moments.';
+      'Pour les prières, les athkar et les autres moments.';
 
   @override
   String get remindersOffHint =>

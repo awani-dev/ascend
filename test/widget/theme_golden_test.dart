@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -11,7 +9,6 @@ import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../support/contrast.dart';
 import '../support/fakes.dart';
@@ -89,28 +86,7 @@ void main() {
     });
   }
 
-  testWidgets('the fasting question fits one line on a narrow phone', (
-    tester,
-  ) async {
-    final app = TestApp(
-      now: local('Africa/Algiers', 2026, 3, 10, 13),
-      settings: const AppSettings(
-        onboarded: true,
-        place: algiers,
-        fasting: FastingSettings(askOnHome: true, plan: FastingPlan(days: {})),
-      ),
-    );
-    // A little larger, as some phone makers' fonts are wider than Roboto.
-    await tester.start(app, size: const Size(360, 800), textScale: 1.08);
-    // The question is one line, beside the answers.
-    final question = tester.getRect(find.text('Fasting today?'));
-    final yes = tester.getRect(find.widgetWithText(FilledButton, 'Yes'));
-    expect(question.height, lessThan(30));
-    expect(question.center.dy, inInclusiveRange(yes.top, yes.bottom));
-    await tester.leave();
-  });
-
-  testWidgets('fasting card and calendar', (tester) async {
+  testWidgets('calendar', (tester) async {
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, 13),
       settings: AppSettings(
@@ -119,16 +95,7 @@ void main() {
         appearance: _themes['oled']!,
       ),
     );
-    await app.services.fasting.save((
-      day: CivilDate(2026, 3, 10),
-      fasting: true,
-    ));
-
     await tester.start(app);
-    await expectLater(
-      find.byType(AscendApp),
-      matchesGoldenFile('goldens/fasting.png'),
-    );
     await tester.tap(find.byTooltip('Calendar'));
     await tester.settle();
     await expectLater(

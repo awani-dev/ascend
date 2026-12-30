@@ -5,8 +5,6 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_card.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
@@ -14,6 +12,7 @@ import 'package:ascend/features/onboarding_permissions/presentation/delivery_war
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
@@ -61,11 +60,6 @@ void main() {
         place: hasPlace ? algiers : null,
         calculation: calculation,
         athkar: athkar,
-        // This day is in Ramadan, so a plan with it would not ask.
-        fasting: const FastingSettings(
-          askOnHome: true,
-          plan: FastingPlan(days: {}),
-        ),
       ),
     );
     app.device
@@ -266,39 +260,26 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the fasting card asks, then counts down either way', (
+  testWidgets('the ring fills until the day ends, and then the night', (
     tester,
   ) async {
-    Finder inPill(Finder what) =>
-        find.descendant(of: find.byType(FastingCard), matching: what);
-    for (final (hour, left) in [(13, '5 h 10 min'), (17, '1 h 10 min')]) {
-      await start(tester, hour: hour, scale: 0.8);
-      await tester.tap(find.text('Yes'));
-      await tester.settle(10);
-      final countdown = inPill(find.text('Iftar in $left'));
-      expect(countdown, findsOneWidget);
-      // A tap still changes the answer.
-      await tester.tapOn(countdown);
-      await tester.tap(find.text('No'));
-      await tester.settle(10);
-      final day = inPill(find.textContaining('Day ends in $left'));
-      expect(day, findsOneWidget);
-      expect(tester.widget<Text>(day).data, endsWith(' s'));
-      await tester.tapOn(day);
-      await tester.tap(find.text('Yes'));
-      await tester.settle(10);
-      expect(countdown, findsOneWidget);
+    // Fajr is at 5:00 and Maghrib at 18:10.
+    for (final (hour, words, share) in [
+      (3, 'Night ends in 2 h 0 min 0 s', 0.8),
+      (13, 'Day ends in 5 h 10 min 0 s', 0.6),
+      (21, 'Night ends in ', 0.25),
+    ]) {
+      await start(tester, hour: hour);
+      expect(find.textContaining(words), findsOneWidget);
+      final ring = tester.widget<CircularProgressIndicator>(
+        find.descendant(
+          of: find.byType(DayPartCard),
+          matching: find.byType(CircularProgressIndicator),
+        ),
+      );
+      expect(ring.value, closeTo(share, 0.03), reason: words);
       await tester.leave();
     }
-  });
-
-  testWidgets('from Maghrib on the fasting card counts down to Fajr', (
-    tester,
-  ) async {
-    await start(tester, hour: 21);
-    expect(find.text('Yes'), findsNothing);
-    expect(find.textContaining('Night ends in '), findsOneWidget);
-    await tester.leave();
   });
 
   testWidgets('the first card grows with the text of the phone', (
@@ -329,7 +310,7 @@ void main() {
     );
     addTearDown(tester.view.reset);
     for (final size in const [Size(377, 831), Size(412, 915)]) {
-      // With the question, the forbidden time and the athkar all at once.
+      // With the day, the forbidden time and the athkar all at once.
       await start(
         tester,
         hour: 17,
@@ -338,7 +319,7 @@ void main() {
         scale: 0.7,
         calculator: const AdhanDartCalculator(),
       );
-      expect(find.text('Yes'), findsOneWidget);
+      expect(find.byType(DayPartCard), findsOneWidget);
       expect(
         find.text('After Asr: no voluntary prayers until 18:50'),
         findsOneWidget,

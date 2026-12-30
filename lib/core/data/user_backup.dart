@@ -307,6 +307,7 @@ final class UserBackup {
 
   /// What the shared values look like. The rest is JSON.
   static final _shapes = {
+    // Only in backups from before the fasting feature was removed.
     'fasting.latest': RegExp(r'^\d{4}-\d\d-\d\d\|(yes|no)$'),
     'quran.reading': RegExp(r'^\d+$'),
   };

@@ -57,13 +57,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | يستطيع هاتفك أيضًا كتم كل نوع من الإشعارات أو إخفاءه. |
 | shownDetails | What the widgets show | ما تعرضه الأداتان |
 | showCountdown | Time left | الوقت المتبقي |
-| askOnHome | Ask if I am fasting | السؤال هل أنا صائم |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | في الأيام خارج خطتك تسألك الشاشة الرئيسية، وبعد الإجابة بنعم يبدأ العدّ إلى الإفطار. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | تصل في أيام خطتك، وتصل تذكيرات الإفطار أيضًا عندما تذكر في الشاشة الرئيسية أنك صائم. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | التذكيرات متوقفة في إعدادات الإشعارات، لذلك لن تصل هذه. |
 | nothingScheduled | Nothing is set. | لا يوجد شيء مضبوط. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | لا يمكن استعادة هذا الملف. اختر ملفًا أنشأته بخيار «نسخة احتياطية». وإن كان من إصدار أحدث من Ascend فحدّث التطبيق أولًا. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | يمسح خطة الصيام وتصحيحات الأوقات والتذكيرات وكل الإعدادات الأخرى. ويبقى الموقع واللغة والمنبّهات والعلامات. |
 | channelReminders | Reminders | التذكيرات |
 | adhanVolume | Volume of your own sounds | مستوى أصواتك الخاصة |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% تساوي مستوى صوت المنبّه في هاتفك. |
@@ -94,7 +90,6 @@ run `flutter gen-l10n`.
 | restore | Restore | استعادة |
 | backupFrom | This backup is from {date}. | هذه النسخة من {date}. |
 | undoForDays | You can undo this here for 7 days. | يمكنك التراجع من هنا خلال 7 أيام. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | تعود خطة الصيام وتعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك وعلاماتك وتقدّمك في القراءة وعدّاداتك. |
 | undoReplace | Undo restore or reset | التراجع عن الاستعادة أو إعادة الضبط |
 | backFrom | Everything goes back to how it was on {date}. | يعود كل شيء كما كان في {date}. |
 | undone | Everything is back as it was | عاد كل شيء كما كان |
@@ -112,9 +107,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | برتقالي |
 | colorOlive | Olive | زيتوني |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث. |
-| fastDaysUndone | Changes to single days were removed | أُزيلت تغييرات الأيام المفردة |
 | settingsReset | Settings are back to their defaults | عادت الإعدادات إلى الأصل |
-| remindersOnHint | For prayers, athkar, fasting and other times. | للصلوات والأذكار والصيام والأوقات الأخرى. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | لا يصل أي تذكير. أما المنبّهات فترنّ، ويبقى العدّ التنازلي. |
 | offsetBefore | {offset} before | قبلها بـ {offset} |
 | offsetAfter | {offset} after | بعدها بـ {offset} |
@@ -411,13 +404,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Votre téléphone peut aussi couper le son de chaque type de notification ou le masquer. |
 | shownDetails | What the widgets show | Ce que les widgets affichent |
 | showCountdown | Time left | Temps restant |
-| askOnHome | Ask if I am fasting | Demander si je jeûne |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Les jours hors de votre plan, l’accueil vous le demande. Après un oui, il décompte jusqu’à l’iftar. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Ils arrivent les jours de votre plan. Ceux de l’iftar arrivent aussi quand vous indiquez sur l’accueil que vous jeûnez. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Les rappels sont désactivés dans les réglages de notification. Ceux-ci n’arriveront donc pas. |
 | nothingScheduled | Nothing is set. | Rien n’est en place. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Ce fichier ne peut pas être restauré. Choisissez-en un créé avec « Sauvegarder ». S’il vient d’un Ascend plus récent, mettez d’abord à jour. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Efface votre plan de jeûne, les corrections d’horaires, les rappels et tous les autres réglages. Lieu, langue, alarmes et signets restent. |
 | channelReminders | Reminders | Rappels |
 | adhanVolume | Volume of your own sounds | Volume de vos propres sons |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % correspond au volume des alarmes du téléphone. |
@@ -448,7 +437,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Restaurer |
 | backupFrom | This backup is from {date}. | Cette sauvegarde date du {date}. |
 | undoForDays | You can undo this here for 7 days. | Vous pouvez annuler ici pendant 7 jours. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Votre plan de jeûne, les corrections d'horaires, les heures d'iqama, les rappels, l'apparence de l'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue, les alarmes, les signets, la progression de lecture et les compteurs restent. |
 | undoReplace | Undo restore or reset | Annuler la restauration ou la réinitialisation |
 | backFrom | Everything goes back to how it was on {date}. | Tout redevient comme le {date}. |
 | undone | Everything is back as it was | Tout est redevenu comme avant |
@@ -466,9 +454,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Olive |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser. |
-| fastDaysUndone | Changes to single days were removed | Les changements de jours isolés ont été retirés |
 | settingsReset | Settings are back to their defaults | Réglages réinitialisés |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Pour les prières, les athkar, le jeûne et les autres moments. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Aucun rappel n’arrive. Les alarmes sonnent toujours et le compte à rebours reste. |
 | offsetBefore | {offset} before | {offset} avant |
 | offsetAfter | {offset} after | {offset} après |
@@ -766,13 +752,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Tu teléfono también puede silenciar u ocultar cada tipo de notificación. |
 | shownDetails | What the widgets show | Lo que muestran los widgets |
 | showCountdown | Time left | Tiempo restante |
-| askOnHome | Ask if I am fasting | Preguntar si estoy ayunando |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Los días fuera de tu plan, la pantalla de inicio te pregunta. Tras un sí, cuenta atrás hasta el iftar. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Llegan los días de tu plan. Los del iftar llegan también cuando dices en la pantalla de inicio que estás ayunando. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Los recordatorios están desactivados en los ajustes de notificaciones, así que estos no llegarán. |
 | nothingScheduled | Nothing is set. | No hay nada puesto. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Este archivo no se puede restaurar. Elige uno hecho con «Hacer copia de seguridad». Si viene de un Ascend más nuevo, actualiza primero. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Borra tu plan de ayuno, las correcciones de horarios, los recordatorios y los demás ajustes. Ubicación, idioma, alarmas y marcadores se quedan. |
 | channelReminders | Reminders | Recordatorios |
 | adhanVolume | Volume of your own sounds | Volumen de tus propios sonidos |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | El 100 % suena tan alto como el volumen de alarma del teléfono. |
@@ -803,7 +785,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Restaurar |
 | backupFrom | This backup is from {date}. | Esta copia es del {date}. |
 | undoForDays | You can undo this here for 7 days. | Puedes deshacerlo aquí durante 7 días. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Tu plan de ayuno, las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma, alarmas, marcadores, progreso de lectura y cuentas. |
 | undoReplace | Undo restore or reset | Deshacer la restauración o el restablecimiento |
 | backFrom | Everything goes back to how it was on {date}. | Todo vuelve a como estaba el {date}. |
 | undone | Everything is back as it was | Todo está como antes |
@@ -821,9 +802,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Naranja |
 | colorOlive | Olive | Oliva |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Solo se muestran los primeros {count} versículos. Añade una palabra para afinar. |
-| fastDaysUndone | Changes to single days were removed | Se quitaron los cambios de días sueltos |
 | settingsReset | Settings are back to their defaults | Ajustes restablecidos |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Para las oraciones, los adhkar, el ayuno y otros momentos. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | No llega ningún recordatorio. Las alarmas siguen sonando y la cuenta atrás se mantiene. |
 | offsetBefore | {offset} before | {offset} antes |
 | offsetAfter | {offset} after | {offset} después |
@@ -1120,13 +1099,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Seu celular também pode silenciar ou ocultar cada tipo de notificação. |
 | shownDetails | What the widgets show | O que os widgets mostram |
 | showCountdown | Time left | Tempo restante |
-| askOnHome | Ask if I am fasting | Perguntar se estou jejuando |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Nos dias fora do seu plano, a tela inicial pergunta. Depois de um sim, ela faz a contagem até o iftar. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Chegam nos dias do seu plano. Os do iftar chegam também quando você diz na tela inicial que está jejuando. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Os lembretes estão desligados nas configurações de notificação, então estes não chegarão. |
 | nothingScheduled | Nothing is set. | Nada definido. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Este arquivo não pode ser restaurado. Escolha um feito com “Fazer backup”. Se veio de um Ascend mais novo, atualize primeiro. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Apaga seu plano de jejum, as correções de horário, os lembretes e todas as outras configurações. Localização, idioma, alarmes e marcadores ficam. |
 | channelReminders | Reminders | Lembretes |
 | adhanVolume | Volume of your own sounds | Volume dos seus próprios sons |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% é tão alto quanto o volume de alarme do celular. |
@@ -1157,7 +1132,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Restaurar |
 | backupFrom | This backup is from {date}. | Este backup é de {date}. |
 | undoForDays | You can undo this here for 7 days. | Você pode desfazer aqui por 7 dias. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Seu plano de jejum, as correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma, alarmes, marcadores, progresso de leitura e contagens ficam. |
 | undoReplace | Undo restore or reset | Desfazer restauração ou redefinição |
 | backFrom | Everything goes back to how it was on {date}. | Tudo volta a como estava em {date}. |
 | undone | Everything is back as it was | Tudo voltou a ser como antes |
@@ -1175,9 +1149,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Laranja |
 | colorOlive | Olive | Oliva |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar. |
-| fastDaysUndone | Changes to single days were removed | As mudanças de dias avulsos foram removidas |
 | settingsReset | Settings are back to their defaults | Ajustes redefinidos |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Para as orações, os adhkar, o jejum e outros horários. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Nenhum lembrete chega. Os alarmes continuam tocando e a contagem permanece. |
 | offsetBefore | {offset} before | {offset} antes |
 | offsetAfter | {offset} after | {offset} depois |
@@ -1473,13 +1445,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Dein Handy kann auch einzelne Arten von Benachrichtigungen stummschalten oder ausblenden. |
 | shownDetails | What the widgets show | Was die Widgets zeigen |
 | showCountdown | Time left | Verbleibende Zeit |
-| askOnHome | Ask if I am fasting | Fragen, ob ich faste |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | An Tagen außerhalb deines Plans fragt die Startseite. Nach einem Ja zählt sie bis zum Iftar herunter. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Sie kommen an den Tagen deines Plans. Die zum Iftar kommen auch, wenn du auf der Startseite sagst, dass du fastest. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Erinnerungen sind in den Einstellungen der Benachrichtigungen aus, daher kommen diese nicht. |
 | nothingScheduled | Nothing is set. | Nichts ist gestellt. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Diese Datei kann nicht wiederhergestellt werden. Wähle eine, die mit „Sichern“ erstellt wurde. Stammt sie aus einem neueren Ascend, aktualisiere zuerst. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Löscht deinen Fastenplan, Zeitkorrekturen, Erinnerungen und alle anderen Einstellungen. Ort, Sprache, Wecker und Lesezeichen bleiben. |
 | channelReminders | Reminders | Erinnerungen |
 | adhanVolume | Volume of your own sounds | Lautstärke deiner eigenen Töne |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % ist so laut wie die Wecker-Lautstärke deines Handys. |
@@ -1510,7 +1478,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Wiederherstellen |
 | backupFrom | This backup is from {date}. | Diese Sicherung ist vom {date}. |
 | undoForDays | You can undo this here for 7 days. | Du kannst das hier 7 Tage lang rückgängig machen. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Dein Fastenplan, Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache, Wecker, Lesezeichen, Lesefortschritt und Zählstände bleiben. |
 | undoReplace | Undo restore or reset | Wiederherstellen oder Zurücksetzen rückgängig machen |
 | backFrom | Everything goes back to how it was on {date}. | Alles wird wieder so, wie es am {date} war. |
 | undone | Everything is back as it was | Alles ist wieder wie vorher |
@@ -1528,9 +1495,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Oliv |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer. |
-| fastDaysUndone | Changes to single days were removed | Änderungen einzelner Tage wurden entfernt |
 | settingsReset | Settings are back to their defaults | Einstellungen sind wieder auf Standard |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Für Gebete, Adhkar, Fasten und andere Zeiten. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Es kommt keine Erinnerung. Wecker klingeln weiterhin, und der Countdown bleibt. |
 | offsetBefore | {offset} before | {offset} vorher |
 | offsetAfter | {offset} after | {offset} danach |
@@ -1828,13 +1793,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Telefonunuz da her bildirim türünü sessize alabilir veya gizleyebilir. |
 | shownDetails | What the widgets show | Araç takımlarının gösterdikleri |
 | showCountdown | Time left | Kalan süre |
-| askOnHome | Ask if I am fasting | Oruçlu olup olmadığımı sor |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Planınız dışındaki günlerde ana sayfa sorar. Evet derseniz iftara geri sayar. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Planınızdaki günlerde gelirler. İftar hatırlatmaları, ana sayfada oruçlu olduğunuzu söylediğinizde de gelir. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez. |
 | nothingScheduled | Nothing is set. | Kurulu bir şey yok. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Bu dosya geri yüklenemez. “Yedekle” ile oluşturulmuş birini seçin. Daha yeni bir Ascend’den geliyorsa önce güncelleyin. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Oruç planınızı, vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil, alarmlar ve yer imleri kalır. |
 | channelReminders | Reminders | Hatırlatmalar |
 | adhanVolume | Volume of your own sounds | Kendi seslerinizin düzeyi |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | %100, telefonunuzun alarm sesi kadar yüksektir. |
@@ -1865,7 +1826,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Geri yükle |
 | backupFrom | This backup is from {date}. | Bu yedeğin tarihi: {date}. |
 | undoForDays | You can undo this here for 7 days. | Bunu 7 gün boyunca buradan geri alabilirsin. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Oruç planın, vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin, alarmların, yer imlerin, okuma ilerlemen ve sayıların kalır. |
 | undoReplace | Undo restore or reset | Geri yüklemeyi veya sıfırlamayı geri al |
 | backFrom | Everything goes back to how it was on {date}. | Her şey {date} tarihindeki hâline döner. |
 | undone | Everything is back as it was | Her şey eski hâline döndü |
@@ -1883,9 +1843,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Turuncu |
 | colorOlive | Olive | Zeytin yeşili |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle. |
-| fastDaysUndone | Changes to single days were removed | Tek günlük değişiklikler kaldırıldı |
 | settingsReset | Settings are back to their defaults | Ayarlar varsayılana döndü |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Namazlar, zikirler, oruç ve diğer vakitler için. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Hiçbir hatırlatma gelmez. Alarmlar yine çalar, geri sayım da kalır. |
 | offsetBefore | {offset} before | {offset} önce |
 | offsetAfter | {offset} after | {offset} sonra |
@@ -2183,13 +2141,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Ponsel Anda juga dapat membisukan atau menyembunyikan tiap jenis notifikasi. |
 | shownDetails | What the widgets show | Yang ditampilkan widget |
 | showCountdown | Time left | Sisa waktu |
-| askOnHome | Ask if I am fasting | Tanyakan apakah saya berpuasa |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | Pada hari di luar rencana Anda, beranda bertanya. Setelah menjawab ya, beranda menghitung mundur ke buka puasa. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Pengingat ini datang pada hari-hari rencana Anda. Pengingat buka puasa juga datang saat Anda menyatakan di beranda bahwa Anda berpuasa. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang. |
 | nothingScheduled | Nothing is set. | Tidak ada yang diatur. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Berkas ini tidak dapat dipulihkan. Pilih berkas yang dibuat dengan “Cadangkan”. Jika berasal dari Ascend yang lebih baru, perbarui dulu. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Menghapus rencana puasa, koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, alarm, dan penanda tetap ada. |
 | channelReminders | Reminders | Pengingat |
 | adhanVolume | Volume of your own sounds | Volume suara Anda sendiri |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% sekeras volume alarm ponsel Anda. |
@@ -2220,7 +2174,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Pulihkan |
 | backupFrom | This backup is from {date}. | Cadangan ini dari {date}. |
 | undoForDays | You can undo this here for 7 days. | Anda dapat mengurungkannya di sini selama 7 hari. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | Rencana puasa, koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, alarm, penanda, kemajuan bacaan, dan hitungan Anda tetap ada. |
 | undoReplace | Undo restore or reset | Urungkan pemulihan atau reset |
 | backFrom | Everything goes back to how it was on {date}. | Semuanya kembali seperti pada {date}. |
 | undone | Everything is back as it was | Semuanya kembali seperti semula |
@@ -2238,9 +2191,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Oranye |
 | colorOlive | Olive | Zaitun |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit. |
-| fastDaysUndone | Changes to single days were removed | Perubahan hari tertentu dihapus |
 | settingsReset | Settings are back to their defaults | Setelan kembali ke bawaan |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Untuk salat, zikir, puasa, dan waktu lainnya. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Tidak ada pengingat yang datang. Alarm tetap berbunyi dan hitung mundur tetap ada. |
 | offsetBefore | {offset} before | {offset} sebelumnya |
 | offsetAfter | {offset} after | {offset} sesudahnya |
@@ -2537,13 +2488,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | Телефон тоже может отключить звук или скрыть отдельные виды уведомлений. |
 | shownDetails | What the widgets show | Что показывают виджеты |
 | showCountdown | Time left | Оставшееся время |
-| askOnHome | Ask if I am fasting | Спрашивать, держу ли я пост |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | В дни вне вашего плана главная страница спрашивает. После «Да» идёт отсчёт до ифтара. |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | Они приходят в дни вашего плана. Об ифтаре — и тогда, когда вы отметили на главной, что держите пост. |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | Напоминания выключены в настройках уведомлений, поэтому эти не придут. |
 | nothingScheduled | Nothing is set. | Ничего не поставлено. |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | Этот файл нельзя восстановить. Выберите файл, созданный через «Создать копию». Если он из более новой версии Ascend, сначала обновите приложение. |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | Стирает план поста, поправки времени, напоминания и все остальные настройки. Место, язык, будильники и закладки остаются. |
 | channelReminders | Reminders | Напоминания |
 | adhanVolume | Volume of your own sounds | Громкость ваших звуков |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % — громкость будильника в телефоне. |
@@ -2573,7 +2520,6 @@ run `flutter gen-l10n`.
 | restore | Restore | Восстановить |
 | backupFrom | This backup is from {date}. | Дата этой копии: {date}. |
 | undoForDays | You can undo this here for 7 days. | Это можно отменить здесь в течение 7 дней. |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | План поста, поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык, будильники, закладки, прогресс чтения и счёт останутся. |
 | undoReplace | Undo restore or reset | Отменить восстановление или сброс |
 | backFrom | Everything goes back to how it was on {date}. | Всё станет таким, каким было на дату: {date}. |
 | undone | Everything is back as it was | Всё снова как было |
@@ -2591,9 +2537,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | Оранжевый |
 | colorOlive | Olive | Оливковый |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Показаны только первые аяты ({count}). Добавьте слово, чтобы уточнить поиск. |
-| fastDaysUndone | Changes to single days were removed | Изменения отдельных дней удалены |
 | settingsReset | Settings are back to their defaults | Настройки сброшены |
-| remindersOnHint | For prayers, athkar, fasting and other times. | Для намазов, азкаров, поста и других времён. |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Напоминания не приходят. Будильники звонят, и отсчёт остаётся. |
 | offsetBefore | {offset} before | за {offset} |
 | offsetAfter | {offset} after | спустя {offset} |
@@ -2890,13 +2834,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | 手机也可以分别静音或隐藏每类通知。 |
 | shownDetails | What the widgets show | 小组件显示的内容 |
 | showCountdown | Time left | 剩余时间 |
-| askOnHome | Ask if I am fasting | 询问我是否封斋 |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | 在计划以外的日子，首页会询问您。回答“是”后，会显示到开斋的倒计时。 |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | 它们会在计划中的日子送达。您在首页表示正在封斋时，也会收到开斋提醒。 |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | 通知设置中的提醒已关闭，因此这些提醒不会送达。 |
 | nothingScheduled | Nothing is set. | 没有任何设置。 |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | 无法恢复此文件。请选择用“备份”创建的文件。如果它来自更新版本的 Ascend，请先更新应用。 |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | 清除您的封斋计划、时间校正、提醒和所有其他设置。位置、语言、闹钟和书签会保留。 |
 | channelReminders | Reminders | 提醒 |
 | adhanVolume | Volume of your own sounds | 您添加的声音的音量 |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% 与手机的闹钟音量一样响。 |
@@ -2926,7 +2866,6 @@ run `flutter gen-l10n`.
 | restore | Restore | 恢复 |
 | backupFrom | This backup is from {date}. | 此备份的日期是{date}。 |
 | undoForDays | You can undo this here for 7 days. | 7 天内可以在这里撤销。 |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | 斋戒计划、时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。 |
 | undoReplace | Undo restore or reset | 撤销恢复或重置 |
 | backFrom | Everything goes back to how it was on {date}. | 一切会回到{date}时的状态。 |
 | undone | Everything is back as it was | 一切已恢复原样 |
@@ -2944,9 +2883,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | 橙色 |
 | colorOlive | Olive | 橄榄色 |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | 仅显示前 {count} 节经文。再加一个词可缩小范围。 |
-| fastDaysUndone | Changes to single days were removed | 单日更改已移除 |
 | settingsReset | Settings are back to their defaults | 设置已恢复默认 |
-| remindersOnHint | For prayers, athkar, fasting and other times. | 用于礼拜、记主词、封斋和其他时间。 |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | 不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。 |
 | offsetBefore | {offset} before | 提前 {offset} |
 | offsetAfter | {offset} after | {offset}后 |
@@ -3243,13 +3180,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | आपका फ़ोन भी हर तरह की सूचना को मौन कर या छिपा सकता है। |
 | shownDetails | What the widgets show | विजेट क्या दिखाते हैं |
 | showCountdown | Time left | बचा हुआ समय |
-| askOnHome | Ask if I am fasting | पूछें कि मेरा रोज़ा है या नहीं |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | योजना से बाहर के दिनों में होम पेज आपसे पूछता है। हाँ कहने पर वह इफ़्तार तक गिनता है। |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | ये आपकी योजना के दिनों में आते हैं। इफ़्तार वाले तब भी आते हैं जब आप होम पेज पर बताएँ कि आपका रोज़ा है। |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | सूचना सेटिंग में रिमाइंडर बंद हैं, इसलिए ये नहीं आएँगे। |
 | nothingScheduled | Nothing is set. | कुछ सेट नहीं है। |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | यह फ़ाइल बहाल नहीं की जा सकती। “बैकअप लें” से बनी फ़ाइल चुनें। अगर वह नए Ascend की है तो पहले ऐप अपडेट करें। |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | आपकी रोज़े की योजना, समय के सुधार, रिमाइंडर और बाक़ी सारी सेटिंग मिटाता है। जगह, भाषा, अलार्म और बुकमार्क बने रहते हैं। |
 | channelReminders | Reminders | रिमाइंडर |
 | adhanVolume | Volume of your own sounds | आपकी अपनी आवाज़ों का वॉल्यूम |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% यानी फ़ोन के अलार्म वॉल्यूम जितनी तेज़। |
@@ -3280,7 +3213,6 @@ run `flutter gen-l10n`.
 | restore | Restore | बहाल करें |
 | backupFrom | This backup is from {date}. | यह बैकअप {date} का है। |
 | undoForDays | You can undo this here for 7 days. | आप इसे 7 दिन तक यहाँ से वापस ला सकते हैं। |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | आपकी रोज़े की योजना, समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा, अलार्म, बुकमार्क, पढ़ने की प्रगति और गिनती बनी रहेंगी। |
 | undoReplace | Undo restore or reset | बहाली या रीसेट वापस लें |
 | backFrom | Everything goes back to how it was on {date}. | सब कुछ वैसा हो जाएगा जैसा {date} को था। |
 | undone | Everything is back as it was | सब कुछ पहले जैसा हो गया |
@@ -3298,9 +3230,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | नारंगी |
 | colorOlive | Olive | ज़ैतूनी |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | सिर्फ़ पहली {count} आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें। |
-| fastDaysUndone | Changes to single days were removed | अलग-अलग दिनों के बदलाव हटा दिए गए |
 | settingsReset | Settings are back to their defaults | सेटिंग शुरुआती हाल पर लौट गई |
-| remindersOnHint | For prayers, athkar, fasting and other times. | नमाज़, अज़कार, रोज़े और दूसरे समय के लिए। |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | कोई रिमाइंडर नहीं आता। अलार्म फिर भी बजते हैं और काउंटडाउन बना रहता है। |
 | offsetBefore | {offset} before | {offset} पहले |
 | offsetAfter | {offset} after | {offset} बाद |
@@ -3597,13 +3527,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | আপনার ফোনও প্রতিটি ধরনের নোটিফিকেশন নীরব বা আড়াল করতে পারে। |
 | shownDetails | What the widgets show | উইজেটে যা দেখা যায় |
 | showCountdown | Time left | বাকি সময় |
-| askOnHome | Ask if I am fasting | রোজা রেখেছি কি না জিজ্ঞেস করুন |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | পরিকল্পনার বাইরের দিনে হোম পেজ জিজ্ঞেস করে। হ্যাঁ বললে ইফতার পর্যন্ত কাউন্টডাউন চলে। |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | এগুলো আপনার পরিকল্পনার দিনে আসে। হোম পেজে রোজা রেখেছেন জানালে ইফতারের রিমাইন্ডারও আসে। |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | নোটিফিকেশন সেটিংসে রিমাইন্ডার বন্ধ, তাই এগুলো আসবে না। |
 | nothingScheduled | Nothing is set. | কিছুই সেট নেই। |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | এই ফাইল ফিরিয়ে আনা যাবে না। “ব্যাকআপ নিন” দিয়ে তৈরি একটি ফাইল বেছে নিন। এটি নতুন Ascend-এর হলে আগে অ্যাপ আপডেট করুন। |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা, অ্যালার্ম ও বুকমার্ক থাকে। |
 | channelReminders | Reminders | রিমাইন্ডার |
 | adhanVolume | Volume of your own sounds | আপনার নিজের শব্দের ভলিউম |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% মানে ফোনের অ্যালার্ম ভলিউমের সমান জোরে। |
@@ -3634,7 +3560,6 @@ run `flutter gen-l10n`.
 | restore | Restore | ফিরিয়ে আনুন |
 | backupFrom | This backup is from {date}. | এই ব্যাকআপটি {date} তারিখের। |
 | undoForDays | You can undo this here for 7 days. | ৭ দিন পর্যন্ত এখান থেকে এটি বাতিল করা যাবে। |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | আপনার রোজার পরিকল্পনা, সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি ও গণনা থাকবে। |
 | undoReplace | Undo restore or reset | ফিরিয়ে আনা বা রিসেট বাতিল করুন |
 | backFrom | Everything goes back to how it was on {date}. | সবকিছু {date} তারিখের অবস্থায় ফিরে যাবে। |
 | undone | Everything is back as it was | সবকিছু আগের মতো হয়েছে |
@@ -3652,9 +3577,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | কমলা |
 | colorOlive | Olive | জলপাই |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | শুধু প্রথম {count}টি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন। |
-| fastDaysUndone | Changes to single days were removed | আলাদা দিনের পরিবর্তনগুলো সরানো হয়েছে |
 | settingsReset | Settings are back to their defaults | সেটিংস শুরুর অবস্থায় ফিরেছে |
-| remindersOnHint | For prayers, athkar, fasting and other times. | নামাজ, জিকির, রোজা ও অন্যান্য সময়ের জন্য। |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | কোনো রিমাইন্ডার আসে না। অ্যালার্ম তবু বাজে, কাউন্টডাউনও থাকে। |
 | offsetBefore | {offset} before | {offset} আগে |
 | offsetAfter | {offset} after | {offset} পরে |
@@ -3951,13 +3874,9 @@ run `flutter gen-l10n`.
 | phoneNotificationSettingsHint | Your phone can also silence or hide each kind of notification. | آپ کا فون بھی ہر قسم کی اطلاع کو خاموش یا پوشیدہ کر سکتا ہے۔ |
 | shownDetails | What the widgets show | ویجیٹس کیا دکھاتے ہیں |
 | showCountdown | Time left | باقی وقت |
-| askOnHome | Ask if I am fasting | پوچھیں کہ میرا روزہ ہے یا نہیں |
-| askOnHomeHint | On days outside your plan, home asks you. After a yes it counts down to iftar. | منصوبے سے باہر کے دنوں میں ہوم پیج پوچھتا ہے۔ ہاں کہنے پر وہ افطار تک گنتا ہے۔ |
-| fastingRemindersHint | They arrive on the days of your plan. The iftar reminders also arrive when you say on home that you are fasting. | یہ آپ کے منصوبے کے دنوں میں آتی ہیں۔ افطار کی یاد دہانیاں تب بھی آتی ہیں جب آپ ہوم پیج پر بتائیں کہ آپ کا روزہ ہے۔ |
 | remindersOff | Reminders are off in the notification settings, so these will not arrive. | اطلاعات کی ترتیبات میں یاد دہانیاں بند ہیں، اس لیے یہ نہیں آئیں گی۔ |
 | nothingScheduled | Nothing is set. | کچھ سیٹ نہیں ہے۔ |
 | importFailed | This file cannot be restored. Choose one made with Back up. If it comes from a newer Ascend, update first. | یہ فائل بحال نہیں ہو سکتی۔ ”بیک اپ لیں“ سے بنی فائل منتخب کریں۔ اگر وہ نئے Ascend کی ہے تو پہلے ایپ اپ ڈیٹ کریں۔ |
-| resetHint | Clears your fasting plan, time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay. | آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، یاد دہانیاں اور باقی تمام ترتیبات مٹا دیتا ہے۔ مقام، زبان، الارم اور نشانیاں باقی رہتی ہیں۔ |
 | channelReminders | Reminders | یاد دہانیاں |
 | adhanVolume | Volume of your own sounds | آپ کی اپنی آوازوں کی سطح |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% فون کے الارم کی آواز جتنی بلند ہے۔ |
@@ -3988,7 +3907,6 @@ run `flutter gen-l10n`.
 | restore | Restore | بحال کریں |
 | backupFrom | This backup is from {date}. | یہ بیک اپ {date} کا ہے۔ |
 | undoForDays | You can undo this here for 7 days. | آپ 7 دن تک یہیں سے اسے واپس لا سکتے ہیں۔ |
-| resetConfirm | Your fasting plan, time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay. | آپ کا روزوں کا منصوبہ، اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان، الارم، نشانیاں، پڑھنے کی پیش رفت اور گنتی باقی رہیں گے۔ |
 | undoReplace | Undo restore or reset | بحالی یا ری سیٹ واپس لیں |
 | backFrom | Everything goes back to how it was on {date}. | سب کچھ ویسا ہو جائے گا جیسا {date} کو تھا۔ |
 | undone | Everything is back as it was | سب کچھ پہلے جیسا ہو گیا |
@@ -4006,9 +3924,7 @@ run `flutter gen-l10n`.
 | colorOrange | Orange | نارنجی |
 | colorOlive | Olive | زیتونی |
 | searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | صرف پہلی {count} آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔ |
-| fastDaysUndone | Changes to single days were removed | الگ دنوں کی تبدیلیاں ہٹا دی گئیں |
 | settingsReset | Settings are back to their defaults | ترتیبات ابتدائی حالت پر آ گئیں |
-| remindersOnHint | For prayers, athkar, fasting and other times. | نماز، اذکار، روزے اور دیگر اوقات کے لیے۔ |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | کوئی یاد دہانی نہیں آتی۔ الارم پھر بھی بجتے ہیں اور الٹی گنتی باقی رہتی ہے۔ |
 | offsetBefore | {offset} before | {offset} پہلے |
 | offsetAfter | {offset} after | {offset} بعد |

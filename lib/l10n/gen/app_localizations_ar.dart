@@ -193,9 +193,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventEidAdha => 'عيد الأضحى';
 
   @override
-  String get eventWhiteDay => 'من الأيام البيض';
-
-  @override
   String get today => 'اليوم';
 
   @override
@@ -938,19 +935,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'صيام اليوم؟';
-
-  @override
-  String get yes => 'نعم';
-
-  @override
-  String get no => 'لا';
-
-  @override
   String get fasting => 'صيام';
-
-  @override
-  String get changeAnswer => 'تغيير الإجابة';
 
   @override
   String get northShort => 'ش';
@@ -1013,12 +998,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationColor => 'لون الإشعار';
-
-  @override
-  String get iftarCountdown => 'العد التنازلي للإفطار';
-
-  @override
-  String get iftarCountdownHint => 'في أيام صيامك، من الفجر إلى المغرب.';
 
   @override
   String get showMoon => 'القمر بجانب التاريخ';
@@ -1101,53 +1080,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get opacity => 'عتامة الخلفية';
 
   @override
-  String get askOnHome => 'السؤال هل أنا صائم';
-
-  @override
-  String get askOnHomeHint =>
-      'في الأيام خارج خطتك تسألك الشاشة الرئيسية، وبعد الإجابة بنعم يبدأ العدّ إلى الإفطار.';
-
-  @override
-  String get fastingRemindersHint =>
-      'تصل في أيام خطتك، وتصل تذكيرات الإفطار أيضًا عندما تذكر في الشاشة الرئيسية أنك صائم.';
-
-  @override
-  String get suhoorReminder => 'قبل انتهاء السحور';
-
-  @override
-  String get iftarReminder => 'قبل الإفطار';
-
-  @override
-  String get iftarNowReminder => 'عند الإفطار';
-
-  @override
-  String get fastingDays => 'خطة الصيام';
-
-  @override
-  String get fastingDaysHint =>
-      'في هذه الأيام يعدّك Ascend صائمًا حتى تجيب بلا في الشاشة الرئيسية. ولا يشمل ذلك العيدين وأيام التشريق أبدًا.';
-
-  @override
-  String get fastMondayThursday => 'الاثنين والخميس';
-
-  @override
   String get fastWhiteDays => 'الأيام البيض';
-
-  @override
-  String get suhoor => 'السحور';
-
-  @override
-  String get iftar => 'الإفطار';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'ينتهي السحور بعد $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'الإفطار بعد $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1160,17 +1093,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'حان وقت الإفطار';
+  String get dayAndNight => 'النهار والليل';
 
   @override
   String get remindersOff =>
       'التذكيرات متوقفة في إعدادات الإشعارات، لذلك لن تصل هذه.';
-
-  @override
-  String get fastCompleted => 'اكتمل الصيام';
-
-  @override
-  String get notFasting => 'بلا صيام';
 
   @override
   String get nextHolidays => 'المناسبات القادمة';
@@ -1208,7 +1135,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'يحفظ كل ما يخصّك في ملف واحد: الإعدادات والموقع والمنبّهات وخطة الصيام والعلامات وتقدّم القراءة والعدّادات والأصوات التي أضفتها وأيقونة التطبيق.';
+      'يحفظ كل ما يخصّك في ملف واحد: الإعدادات والموقع والمنبّهات والعلامات وتقدّم القراءة والعدّادات والأصوات التي أضفتها وأيقونة التطبيق.';
 
   @override
   String get exported => 'حُفظت النسخة الاحتياطية';
@@ -1228,7 +1155,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'يمسح خطة الصيام وتصحيحات الأوقات والتذكيرات وكل الإعدادات الأخرى. ويبقى الموقع واللغة والمنبّهات والعلامات.';
+      'يمسح تصحيحات الأوقات والتذكيرات وكل الإعدادات الأخرى. ويبقى الموقع واللغة والمنبّهات والعلامات.';
 
   @override
   String get about => 'حول التطبيق';
@@ -2031,9 +1958,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noBrowser => 'لا يوجد في هاتفك تطبيق يفتح هذا الرابط.';
 
   @override
-  String get narratedIn => 'مصادر الأحاديث';
-
-  @override
   String get suggestions => 'اقتراحات';
 
   @override
@@ -2208,21 +2132,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'أنت قريب جدًا من الكعبة، فلا يكفي هذا لتحديد الاتجاه.';
 
   @override
-  String fastNext(String date) {
-    return 'الصيام القادم: $date';
-  }
-
-  @override
-  String get fastNone => 'لا أيام مخططة';
-
-  @override
   String get repeatYearly => 'سنويًا';
-
-  @override
-  String get fastDawud => 'صيام داود';
-
-  @override
-  String get fastDawudHint => 'صيام يوم وإفطار يوم';
 
   @override
   String get fastWhiteDaysHint => '13 و14 و15 من الشهر الهجري';
@@ -2231,34 +2141,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fastShawwal => 'ست من شوال';
 
   @override
-  String get fastShawwalHint => 'من 2 إلى 7. ويمكنك تغييرها في الأسفل.';
+  String get fastShawwalHint =>
+      'أي ستة أيام من الشهر بعد العيد. والمعلَّم هنا أولها.';
 
   @override
   String get fastAshura => 'عاشوراء ويوم قبله';
 
   @override
-  String get fastDayByDay => 'يومًا بيوم';
-
-  @override
-  String get fastDayByDayHint =>
-      'أيام خطتك مميّزة. اضغط على يوم لإضافته أو استثنائه.';
-
-  @override
-  String get fastUndoDays => 'إلغاء تغييرات الأيام المفردة';
-
-  @override
-  String get fastFridayHint => 'يُصام يوم الجمعة مع يوم قبله أو بعده.';
-
-  @override
   String get noFastingDay => 'لا يُصام هذا اليوم';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'لا يُتقدَّم رمضان بصوم يوم أو يومين، إلا لمن وافق ذلك صومًا اعتاده.';
-
-  @override
-  String get fastEveryDayHint =>
-      'يُنهى عن صيام الدهر، وأفضل الصيام صيام يوم وإفطار يوم.';
 
   @override
   String get fastArafahHint => 'لغير الحاج';
@@ -2475,7 +2365,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'تعود خطة الصيام وتعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك وعلاماتك وتقدّمك في القراءة وعدّاداتك.';
+      'تعود تعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك وعلاماتك وتقدّمك في القراءة وعدّاداتك.';
 
   @override
   String get undoReplace => 'التراجع عن الاستعادة أو إعادة الضبط';
@@ -2566,9 +2456,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'أُزيلت تغييرات الأيام المفردة';
-
-  @override
   String get settingsReset => 'عادت الإعدادات إلى الأصل';
 
   @override
@@ -2578,7 +2465,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pageReset => 'عادت هذه الصفحة إلى الأصل';
 
   @override
-  String get remindersOnHint => 'للصلوات والأذكار والصيام والأوقات الأخرى.';
+  String get remindersOnHint => 'للصلوات والأذكار والأوقات الأخرى.';
 
   @override
   String get remindersOffHint =>

@@ -127,11 +127,6 @@ void main() {
     );
     expect(IslamicEvent.on(const HijriDate(1447, 12, 9)), IslamicEvent.arafah);
     expect(IslamicEvent.on(const HijriDate(1448, 1, 10)), IslamicEvent.ashura);
-    expect(
-      IslamicEvent.on(const HijriDate(1448, 2, 14)),
-      IslamicEvent.whiteDay,
-    );
-    expect(IslamicEvent.on(const HijriDate(1447, 12, 13)), isNull);
     expect(IslamicEvent.on(const HijriDate(1447, 9, 14)), isNull);
   });
 
@@ -153,5 +148,72 @@ void main() {
     final february = MonthSpan.gregorian(CivilDate(2028, 2, 10));
     expect(february.last, CivilDate(2028, 2, 29));
     expect(february.contains(CivilDate(2028, 3, 1)), isFalse);
+  });
+
+  test('each fast has its own days, and none is on a forbidden day', () {
+    final days = <FastDay, List<String>>{};
+    for (var month = 1; month <= 12; month++) {
+      for (var day = 1; day <= 30; day++) {
+        final date = HijriDate(1448, month, day);
+        final fast = FastDay.on(date);
+        if (fast != null) (days[fast] ??= []).add('$month-$day');
+        if (FastDay.isForbidden(date)) expect(fast, isNull, reason: '$date');
+      }
+    }
+    expect(days[FastDay.ramadan], [for (var d = 1; d <= 30; d++) '9-$d']);
+    expect(days[FastDay.shawwal], [for (var d = 2; d <= 7; d++) '10-$d']);
+    expect(days[FastDay.arafah], ['12-9']);
+    expect(days[FastDay.ashura], ['1-9', '1-10']);
+    // Not in Ramadan, nor on 13 Dhu al-Hijjah, a day of Tashriq.
+    expect(days[FastDay.whiteDays], [
+      for (var month = 1; month <= 12; month++)
+        for (var day = 13; day <= 15; day++)
+          if (month != 9 && (month, day) != (12, 13)) '$month-$day',
+    ]);
+    for (final (month, day) in [(10, 1), (12, 10), (12, 13)]) {
+      expect(FastDay.isForbidden(HijriDate(1447, month, day)), isTrue);
+    }
+  });
+
+  group('upcoming holidays', () {
+    HijriDate? hijri(CivilDate date) =>
+        hijriCalendarFor(HijriSystem.ummAlQura).fromCivil(date).valueOrNull;
+
+    test('lists each yearly event once, soonest first', () {
+      final events = IslamicEvent.upcoming(CivilDate(2026, 3, 10), hijri);
+      expect(events.map((e) => e.event), [
+        IslamicEvent.eidAlFitr,
+        IslamicEvent.arafah,
+        IslamicEvent.eidAlAdha,
+        IslamicEvent.newYear,
+        IslamicEvent.ashura,
+        IslamicEvent.ramadanStart,
+      ]);
+      // 1 Ramadan 1447 was 18 February, and the month had 30 days.
+      expect(events.first.date, CivilDate(2026, 3, 20));
+      expect(events.first.daysAway, 10);
+    });
+
+    test('skipping days finds the same dates as checking every day', () {
+      for (var start = 0; start < 400; start += 7) {
+        final from = CivilDate(2026, 1, 1).addDays(start);
+        final expected = <IslamicEvent, CivilDate>{};
+        for (var i = 0; i <= 355; i++) {
+          final date = from.addDays(i);
+          final event = IslamicEvent.on(hijri(date)!);
+          if (event == null) continue;
+          expected.putIfAbsent(event, () => date);
+        }
+        final events = IslamicEvent.upcoming(from, hijri);
+        expect({for (final e in events) e.event: e.date}, expected);
+      }
+    });
+
+    test('an event today counts, and is not repeated', () {
+      final events = IslamicEvent.upcoming(CivilDate(2026, 3, 20), hijri);
+      expect(events.first.event, IslamicEvent.eidAlFitr);
+      expect(events.first.daysAway, 0);
+      expect(events, hasLength(6));
+    });
   });
 }

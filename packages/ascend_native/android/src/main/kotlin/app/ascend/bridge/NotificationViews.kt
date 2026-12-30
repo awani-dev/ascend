@@ -27,7 +27,6 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         val title: String,
         val details: String = "",
         val countTo: Long? = null,
-        val iftarAt: Long? = null,
         val hasMoon: Boolean = false,
     )
 
@@ -44,38 +43,15 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         show(R.id.ascend_moon, moon != null)
         if (moon != null) setImageViewBitmap(R.id.ascend_moon, moon)
         countDown(R.id.ascend_countdown, message.countTo)
-        countDown(R.id.ascend_iftar_countdown, message.iftarAt)
     }
 
     /** The countdown notification, closed. */
-    fun next(plan: NativePlan, now: PlanNow, next: NativeTimelineEntry): Message {
-        val countTo = next.atMs.takeIf { plan.style.showCountdown }
-        val iftar = iftar(now)
-        return when {
-            iftar == null -> Message(
-                title = "${next.name} \u00B7 ${next.timeText}",
-                details = details(plan, now),
-                countTo = countTo,
-                hasMoon = plan.style.showMoon && plan.style.showHijri,
-            )
-            // One countdown is enough when both end at Maghrib.
-            iftar === next -> Message(
-                title = "${plan.strings.iftar} \u00B7 ${next.name} ${next.timeText}",
-                details = details(plan, now),
-                countTo = next.atMs,
-                hasMoon = plan.style.showMoon && plan.style.showHijri,
-            )
-            else -> Message(
-                title = "${next.name} \u00B7 ${next.timeText}",
-                details = "${plan.strings.iftar} \u00B7 ${iftar.timeText}",
-                countTo = countTo,
-                iftarAt = iftar.atMs,
-            )
-        }
-    }
-
-    /** The Maghrib that ends the current fast. */
-    private fun iftar(now: PlanNow) = now.iftar?.takeIf { style?.showFasting != false }
+    fun next(plan: NativePlan, now: PlanNow, next: NativeTimelineEntry) = Message(
+        title = "${next.name} \u00B7 ${next.timeText}",
+        details = details(plan, now),
+        countTo = next.atMs.takeIf { plan.style.showCountdown },
+        hasMoon = plan.style.showMoon && plan.style.showHijri,
+    )
 
     /** The date and the city, on one line. */
     private fun details(plan: NativePlan, now: PlanNow) = listOfNotNull(
@@ -83,35 +59,12 @@ class NotificationViews(private val context: Context, private val plan: NativePl
         plan.placeName.takeIf { plan.style.showPlace },
     ).filter { it.isNotEmpty() }.joinToString(" \u00B7 ")
 
-    /** The countdown notification, open: the fast and the whole day. */
-    fun day(plan: NativePlan, now: PlanNow, next: NativeTimelineEntry): RemoteViews {
-        val iftar = iftar(now)?.takeIf { it !== next }
-        // The fast has a row of its own here, so the date can stay.
-        val message = if (iftar == null) {
-            next(plan, now, next)
-        } else {
-            Message(
-                title = "${next.name} \u00B7 ${next.timeText}",
-                details = details(plan, now),
-                countTo = next.atMs.takeIf { plan.style.showCountdown },
-                hasMoon = plan.style.showMoon && plan.style.showHijri,
-            )
-        }
-        return views(R.layout.ascend_day).apply {
-            fill(message)
-            show(R.id.ascend_fast, iftar != null)
-            if (iftar != null) {
-                setTextViewText(
-                    R.id.ascend_fast_text,
-                    "${plan.strings.iftar} \u00B7 ${iftar.timeText}",
-                )
-                countDown(R.id.ascend_fast_countdown, iftar.atMs)
-                tint(R.id.ascend_fast_icon, "setColorFilter")
-                highlight(R.id.ascend_fast)
-            }
+    /** The countdown notification, open: the whole day. */
+    fun day(plan: NativePlan, now: PlanNow, next: NativeTimelineEntry): RemoteViews =
+        views(R.layout.ascend_day).apply {
+            fill(next(plan, now, next))
             if (plan.persistentExpanded) addDay(plan, now, next)
         }
-    }
 
     private fun RemoteViews.addDay(plan: NativePlan, now: PlanNow, next: NativeTimelineEntry) {
         val day = now.coming { it.prayerId != "sunrise" || plan.style.showSunrise }

@@ -178,9 +178,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get eventEidAdha => '宰牲节';
 
   @override
-  String get eventWhiteDay => '白日斋';
-
-  @override
   String get today => '今天';
 
   @override
@@ -892,19 +889,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => '今天封斋吗？';
-
-  @override
-  String get yes => '是';
-
-  @override
-  String get no => '否';
-
-  @override
   String get fasting => '封斋中';
-
-  @override
-  String get changeAnswer => '更改回答';
 
   @override
   String get northShort => '北';
@@ -965,12 +950,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationColor => '通知颜色';
-
-  @override
-  String get iftarCountdown => '开斋倒计时';
-
-  @override
-  String get iftarCountdownHint => '在您封斋的日子，从晨礼到昏礼。';
 
   @override
   String get showMoon => '日期旁的月亮';
@@ -1048,51 +1027,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get opacity => '背景不透明度';
 
   @override
-  String get askOnHome => '询问我是否封斋';
-
-  @override
-  String get askOnHomeHint => '在计划以外的日子，首页会询问您。回答“是”后，会显示到开斋的倒计时。';
-
-  @override
-  String get fastingRemindersHint => '它们会在计划中的日子送达。您在首页表示正在封斋时，也会收到开斋提醒。';
-
-  @override
-  String get suhoorReminder => '封斋饭结束前';
-
-  @override
-  String get iftarReminder => '开斋前';
-
-  @override
-  String get iftarNowReminder => '开斋时';
-
-  @override
-  String get fastingDays => '封斋计划';
-
-  @override
-  String get fastingDaysHint =>
-      '在这些日子，Ascend 默认您封斋，除非您在主屏幕回答“否”。节日和晒肉日永远不包含在内。';
-
-  @override
-  String get fastMondayThursday => '周一和周四';
-
-  @override
   String get fastWhiteDays => '白日斋';
-
-  @override
-  String get suhoor => '封斋饭';
-
-  @override
-  String get iftar => '开斋';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return '封斋饭还有 $time 结束';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return '距开斋 $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1105,16 +1040,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get breakFast => '可以开斋了';
+  String get dayAndNight => '白天与夜晚';
 
   @override
   String get remindersOff => '通知设置中的提醒已关闭，因此这些提醒不会送达。';
-
-  @override
-  String get fastCompleted => '斋戒完成';
-
-  @override
-  String get notFasting => '未封斋';
 
   @override
   String get nextHolidays => '接下来的节日';
@@ -1147,8 +1076,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportSettings => '备份';
 
   @override
-  String get exportHint =>
-      '将您的全部内容保存为一个文件：设置、位置、闹钟、封斋计划、书签、阅读进度、计数、您添加的声音和应用图标。';
+  String get exportHint => '将您的全部内容保存为一个文件：设置、位置、闹钟、书签、阅读进度、计数、您添加的声音和应用图标。';
 
   @override
   String get exported => '备份已保存';
@@ -1166,7 +1094,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resetSettings => '重置设置';
 
   @override
-  String get resetHint => '清除您的封斋计划、时间校正、提醒和所有其他设置。位置、语言、闹钟和书签会保留。';
+  String get resetHint => '清除您的时间校正、提醒和所有其他设置。位置、语言、闹钟和书签会保留。';
 
   @override
   String get about => '关于';
@@ -1921,9 +1849,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noBrowser => '此手机上没有可打开该链接的应用。';
 
   @override
-  String get narratedIn => '圣训出处';
-
-  @override
   String get suggestions => '建议';
 
   @override
@@ -2093,21 +2018,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qiblaTooClose => '离克尔白太近，无法据此确定方向。';
 
   @override
-  String fastNext(String date) {
-    return '下次封斋：$date';
-  }
-
-  @override
-  String get fastNone => '没有计划的日子';
-
-  @override
   String get repeatYearly => '每年';
-
-  @override
-  String get fastDawud => '达乌德斋';
-
-  @override
-  String get fastDawudHint => '封斋一天，停一天';
 
   @override
   String get fastWhiteDaysHint => '伊历每月 13、14、15 日';
@@ -2116,31 +2027,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fastShawwal => '闪瓦鲁月六日斋';
 
   @override
-  String get fastShawwalHint => '计划在 2 日至 7 日，可在下方调整。';
+  String get fastShawwalHint => '开斋节后本月的任意六天。此处标出最前面的几天。';
 
   @override
   String get fastAshura => '阿舒拉日及其前一天';
 
   @override
-  String get fastDayByDay => '逐日选择';
-
-  @override
-  String get fastDayByDayHint => '计划中的日子已标出。点按某天即可添加或移除。';
-
-  @override
-  String get fastUndoDays => '撤销对单日的更改';
-
-  @override
-  String get fastFridayHint => '周五封斋时，连同前一天或后一天一起封。';
-
-  @override
   String get noFastingDay => '这一天不封斋';
-
-  @override
-  String get fastBeforeRamadanHint => '斋月前一两天不封斋，平时习惯在那天封斋的人除外。';
-
-  @override
-  String get fastEveryDayHint => '不宜天天封斋。最好的斋戒是隔日封斋。';
 
   @override
   String get fastArafahHint => '适用于未在朝觐的人';
@@ -2347,7 +2240,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      '斋戒计划、时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。';
+      '时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。';
 
   @override
   String get undoReplace => '撤销恢复或重置';
@@ -2437,9 +2330,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => '单日更改已移除';
-
-  @override
   String get settingsReset => '设置已恢复默认';
 
   @override
@@ -2449,7 +2339,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pageReset => '此页已恢复默认';
 
   @override
-  String get remindersOnHint => '用于礼拜、记主词、封斋和其他时间。';
+  String get remindersOnHint => '用于礼拜、记主词和其他时间。';
 
   @override
   String get remindersOffHint => '不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。';

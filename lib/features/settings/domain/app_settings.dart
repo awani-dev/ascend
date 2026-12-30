@@ -2,7 +2,6 @@ import 'package:ascend/core/result.dart';
 import 'package:ascend/features/alarms/domain/alarm_defaults.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
@@ -35,7 +34,6 @@ final class AppSettings {
     this.quran = const QuranSettings(),
     this.zad = const ZadSettings(),
     this.hijri = const HijriSettings(),
-    this.fasting = const FastingSettings(),
     this.widget = const HomeWidgetSettings(),
     this.doNotDisturb = const DoNotDisturbSettings(),
     this.support = const SupportAsk(),
@@ -128,12 +126,6 @@ final class AppSettings {
         const HomeLayout(),
         isNew: true,
       ),
-      fasting: section(
-        'fasting',
-        FastingSettings.fromJson,
-        const FastingSettings(),
-        isNew: true,
-      ),
       widget: section(
         'widget',
         HomeWidgetSettings.fromJson,
@@ -220,7 +212,6 @@ final class AppSettings {
   final QuranSettings quran;
   final ZadSettings zad;
   final HijriSettings hijri;
-  final FastingSettings fasting;
   final HomeWidgetSettings widget;
   final DoNotDisturbSettings doNotDisturb;
   final SupportAsk support;
@@ -252,7 +243,6 @@ final class AppSettings {
     QuranSettings? quran,
     ZadSettings? zad,
     HijriSettings? hijri,
-    FastingSettings? fasting,
     HomeWidgetSettings? widget,
     DoNotDisturbSettings? doNotDisturb,
     SupportAsk? support,
@@ -272,7 +262,6 @@ final class AppSettings {
     quran: quran ?? this.quran,
     zad: zad ?? this.zad,
     hijri: hijri ?? this.hijri,
-    fasting: fasting ?? this.fasting,
     widget: widget ?? this.widget,
     doNotDisturb: doNotDisturb ?? this.doNotDisturb,
     support: support ?? this.support,
@@ -295,7 +284,6 @@ final class AppSettings {
     'quran': quran.toJson(),
     'zad': zad.toJson(),
     'hijri': hijri.toJson(),
-    'fasting': fasting.toJson(),
     'widget': widget.toJson(),
     'doNotDisturb': doNotDisturb.toJson(),
     'support': support.toJson(),

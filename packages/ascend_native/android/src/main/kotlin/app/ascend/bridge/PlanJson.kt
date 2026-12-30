@@ -82,10 +82,6 @@ internal object PlanJson {
             },
         )
         .put(
-            "fasts",
-            p.fasts.toJson { JSONObject().put("start", it.startMs).put("end", it.endMs) },
-        )
-        .put(
             "silences",
             p.silences.toJson { JSONObject().put("start", it.startMs).put("end", it.endMs) },
         )
@@ -116,9 +112,6 @@ internal object PlanJson {
         silences = o.optJSONArray("silences")?.objects().orEmpty().map {
             NativeSilence(startMs = it.getLong("start"), endMs = it.getLong("end"))
         },
-        fasts = o.optJSONArray("fasts")?.objects().orEmpty().map {
-            NativeFast(startMs = it.getLong("start"), endMs = it.getLong("end"))
-        },
         silenceAlarmsOnly = o.optBoolean("silenceAlarmsOnly", false),
         hijri = o.getJSONArray("hijri").objects().map {
             NativeHijriLabel(fromMs = it.getLong("from"), text = it.getString("text"))
@@ -135,7 +128,7 @@ internal object PlanJson {
 
     private fun encodeStyle(s: NativeStyle) = JSONObject()
         .putOpt("color", s.color).put("colorWallpaper", s.colorFromWallpaper)
-        .put("countdown", s.showCountdown).put("fasting", s.showFasting)
+        .put("countdown", s.showCountdown)
         .put("moon", s.showMoon).put("icon", s.icon.name).put("southern", s.isSouthern)
         .put("accentLight", s.accentLight).put("accentDark", s.accentDark)
         .put("hijri", s.showHijri).put("place", s.showPlace).put("sunrise", s.showSunrise)
@@ -153,7 +146,6 @@ internal object PlanJson {
         colorFromWallpaper = o.optBoolean("colorWallpaper", false),
         usesWallpaper = o.optBoolean("wWallpaper", false),
         showCountdown = o.optBoolean("countdown", true),
-        showFasting = o.optBoolean("fasting", true),
         showMoon = o.optBoolean("moon", true),
         icon = NativeNotificationIcon.entries
             .firstOrNull { it.name == o.optString("icon") } ?: NativeNotificationIcon.APP,
@@ -198,7 +190,7 @@ internal object PlanJson {
         .put("update", s.needsUpdate).put("tap", s.tapToOpen)
         .put("chReminders", s.channelReminders).put("chSilent", s.channelSilent)
         .put("chAdhan", s.channelAdhan).put("chAlarms", s.channelAlarms)
-        .put("chPersistent", s.channelPersistent).put("iftar", s.iftar)
+        .put("chPersistent", s.channelPersistent)
 
     private fun decodeStrings(o: JSONObject) = NativeStrings(
         next = o.getString("next"),
@@ -218,7 +210,6 @@ internal object PlanJson {
         channelAdhan = o.getString("chAdhan"),
         channelAlarms = o.getString("chAlarms"),
         channelPersistent = o.getString("chPersistent"),
-        iftar = o.optString("iftar", "Iftar"),
     )
 
     private fun <T> List<T>.toJson(encode: (T) -> JSONObject) =

@@ -1,7 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -24,7 +23,6 @@ final class ReminderPlanner {
     required AppSettings settings,
     required DateTime now,
     required PlanLimits limits,
-    required FastingDays fastingDays,
     Map<CivilDate, HifzDue> hifzDue = const {},
   }) {
     final notifications = settings.notifications;
@@ -37,25 +35,11 @@ final class ReminderPlanner {
     // One day back: "after Isha" can land on the next civil day.
     final first = schedule.dateAt(now).addDays(-1);
     for (final day in schedule.days(first, limits.days + 1)) {
-      final fasted = fastingDays.isFasted(day.date);
-      var iftarAnnounced = false;
       for (final prayer in Prayer.obligatory) {
         final rule = notifications.ruleOn(day.date, prayer);
         final bell = notifications.changedBell(day.date, prayer);
         final fixed = notifications.fixedTime(prayer, day, schedule);
         for (final trigger in rule.triggers) {
-          final beforeIftar = fasted && prayer == Prayer.maghrib;
-          // The iftar reminder says the same at the same moment.
-          if (beforeIftar &&
-              trigger is BeforePrayer &&
-              trigger.offset == settings.fasting.iftarReminder) {
-            continue;
-          }
-          final breaksFast =
-              beforeIftar &&
-              trigger is AtPrayer &&
-              settings.fasting.remindAtIftar;
-          iftarAnnounced |= breaksFast;
           // The adhan is called when the time begins. The way to the mosque is
           // counted to when it begins there.
           final isFixed = fixed != null && trigger is! AtPrayer;
@@ -69,7 +53,6 @@ final class ReminderPlanner {
                 prayer,
                 trigger,
                 prayerAt,
-                breaksFast: breaksFast,
                 isJumuah: notifications.isJumuah(prayer, day.date),
                 isFixed: isFixed,
               ),
@@ -94,13 +77,6 @@ final class ReminderPlanner {
       }
       _extras(day, notifications, schedule.place.zoneId).forEach(add);
       _athkar(day, settings, schedule.place.zoneId).forEach(add);
-      _fasting(
-        day,
-        settings,
-        schedule.place.zoneId,
-        fasted: fasted,
-        atIftar: fasted && !iftarAnnounced,
-      ).forEach(add);
       if (_hifzMoment(day, settings.zad, schedule) case final at?) {
         // After midnight the day before still goes on.
         final zadDay = _windows.dayAt(schedule, at);
@@ -182,51 +158,6 @@ final class ReminderPlanner {
         ),
         vibration: alert.vibration,
         soundId: _withoutRecording(alert, settings),
-      );
-    }
-  }
-
-  Iterable<PlannedReminder> _fasting(
-    PrayerDay day,
-    AppSettings settings,
-    String zoneId, {
-    required bool fasted,
-    required bool atIftar,
-  }) sync* {
-    final fasting = settings.fasting;
-    for (final (wanted, key, prayer, offset) in [
-      (
-        fasted && fasting.suhoorReminder != null,
-        'suhoor',
-        Prayer.fajr,
-        fasting.suhoorReminder,
-      ),
-      (
-        fasted && fasting.iftarReminder != null,
-        'iftar',
-        Prayer.maghrib,
-        fasting.iftarReminder,
-      ),
-      (atIftar && fasting.remindAtIftar, 'iftar', Prayer.maghrib, null),
-    ]) {
-      if (!wanted) continue;
-      final at = day[prayer].subtract(offset?.duration ?? Duration.zero);
-      yield PlannedReminder(
-        id: '${day.date}|fasting|$key${offset?.value ?? ''}',
-        at: at,
-        subject: FastingSubject(
-          prayer: prayer,
-          prayerAt: day[prayer],
-          offset: offset,
-        ),
-        delivery: _delivery(
-          _withoutAdhan(fasting.delivery),
-          at,
-          zoneId,
-          settings.notifications,
-        ),
-        vibration: fasting.vibration,
-        soundId: fasting.soundId,
       );
     }
   }

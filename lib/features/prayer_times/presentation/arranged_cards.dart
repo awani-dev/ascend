@@ -6,10 +6,8 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/roomy_column.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_card.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
+import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
 import 'package:ascend/features/prayer_times/presentation/glide.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
@@ -86,16 +84,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
       return;
     }
     _change((home) => home.withHidden(card, isHidden: !isShown));
-    // Without a fast today the card has nothing to show unless it asks.
-    if (card == HomeCard.fasting && isShown && !_hasFasting) {
-      ref.change(
-        (s) => s.copyWith(fasting: s.fasting.copyWith(askOnHome: true)),
-      );
-    }
   }
-
-  bool get _hasFasting =>
-      ref.read(fastingStatusProvider) != FastingStatus.hidden;
 
   void _move(HomeCard card, HomeCard target) {
     unawaited(HapticFeedback.selectionClick());
@@ -108,21 +97,17 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
     final isArranging = ref.watch(isArrangingHomeProvider);
     final layout = ref.watch(settingsProvider.select((s) => s.home));
     final hasMemorize = ref.watch(hasMemorizeTileProvider);
-    final hasFasting = ref.watch(
-      fastingStatusProvider.select((status) => status != FastingStatus.hidden),
-    );
     final isZadShown = ref.watch(settingsProvider.select((s) => s.zad.isShown));
 
     final shown = <HomeCard>[];
     final hidden = <HomeCard>[];
     for (final card in layout.order) {
-      final needsTimes = card == HomeCard.times || card == HomeCard.fasting;
+      final needsTimes = card == HomeCard.times || card == HomeCard.day;
       if (needsTimes && !widget.hasTimes) continue;
       if (card == HomeCard.memorize && !isZadShown) continue;
       final isShown = card == HomeCard.memorize
           ? hasMemorize
-          : !layout.hidden.contains(card) &&
-                (card != HomeCard.fasting || hasFasting);
+          : !layout.hidden.contains(card);
       (isShown ? shown : hidden).add(card);
     }
 
@@ -191,7 +176,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
       settingsProvider.select((s) => s.home.narrow.contains(card)),
     );
     final content = switch (card) {
-      HomeCard.fasting => const FastingCard(),
+      HomeCard.day => const DayPartCard(),
       HomeCard.times => const UpcomingTimes(),
       HomeCard.quran => const ContinueReadingButton(),
       HomeCard.memorize => const MemorizeTile(),
@@ -252,7 +237,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
 }
 
 String _nameOf(BuildContext context, HomeCard card) => switch (card) {
-  HomeCard.fasting => context.l10n.fasting,
+  HomeCard.day => context.l10n.dayAndNight,
   HomeCard.times => context.l10n.prayerTimes,
   HomeCard.quran => context.l10n.navQuran,
   HomeCard.memorize => context.l10n.memorize,

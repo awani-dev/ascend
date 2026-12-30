@@ -250,8 +250,7 @@ void main() {
     );
   });
 
-  test('fasts, the moon and the look reach the phone', () {
-    final fajr = local('Africa/Algiers', 2026, 3, 10, 5, 40);
+  test('the moon and the look reach the phone', () {
     // A full moon, during the total eclipse of 3 March 2026.
     final eclipse = DateTime.utc(2026, 3, 3, 11, 38);
     final plan = scheduler.toNative(
@@ -263,13 +262,10 @@ void main() {
         ],
         hijriChanges: const [],
         silences: const [],
-        fasts: [(start: fajr, end: prayerAt)],
       ),
       const AppSettings(place: algiers),
       phoneUses24Hours: true,
     );
-    expect(plan.fasts.single.startMs, fajr.millisecondsSinceEpoch);
-    expect(plan.fasts.single.endMs, prayerAt.millisecondsSinceEpoch);
     expect(plan.timeline.single.moonCycle, closeTo(0.5, 0.01));
     expect(plan.style.icon, NativeNotificationIcon.moon);
     expect(plan.style.isSouthern, isFalse);

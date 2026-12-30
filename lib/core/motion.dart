@@ -86,15 +86,11 @@ class FadeSwitcher extends StatelessWidget {
   const new({
     required this.child,
     this.alignment = AlignmentDirectional.topStart,
-    this.fit = StackFit.loose,
     super.key,
   });
 
   final Widget child;
   final AlignmentGeometry alignment;
-
-  /// Whether the child has to fill the room it gets.
-  final StackFit fit;
 
   @override
   Widget build(BuildContext context) => EaseSize(
@@ -105,7 +101,6 @@ class FadeSwitcher extends StatelessWidget {
       switchOutCurve: Curves.easeInCubic,
       layoutBuilder: (current, previous) => Stack(
         alignment: alignment,
-        fit: fit,
         children: [
           // Only the new child sets the size, so the old one cannot stretch it.
           for (final child in previous)

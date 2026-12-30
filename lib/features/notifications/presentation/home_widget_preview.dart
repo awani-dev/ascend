@@ -1,10 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/format.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -77,21 +76,9 @@ TextStyle _style(double size, Color color, {bool isBold = false}) => TextStyle(
   fontFeatures: tabularFigures,
 );
 
-/// What the widgets call the next prayer: during a fast, Maghrib is iftar.
-({String title, DateTime? iftarAt}) _title(
-  WidgetRef ref,
-  BuildContext context,
-) {
-  final format = ref.formatter(context);
+String _name(WidgetRef ref, Formatter format) {
   final next = ref.watch(prayerPositionProvider)!.next;
-  final isFasting = ref.watch(fastingStatusProvider) == FastingStatus.fasting;
-  final name = format.prayer(next.prayer, weekday: next.day.weekday);
-  if (!isFasting) return (title: name, iftarAt: null);
-  if (next.prayer == Prayer.maghrib) {
-    return (title: '${format.l10n.iftar} · $name', iftarAt: null);
-  }
-  final day = ref.watch(prayerScheduleProvider)?.day(next.day).valueOrNull;
-  return (title: name, iftarAt: day?[Prayer.maghrib]);
+  return format.prayer(next.prayer, weekday: next.day.weekday);
 }
 
 class _Next extends ConsumerWidget {
@@ -119,7 +106,7 @@ class _Next extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            _title(ref, context).title,
+            _name(ref, format),
             style: _style(size, palette.text, isBold: true),
           ),
           Text(next.time, style: _style(size + 12, palette.text)),
@@ -157,21 +144,19 @@ class _DayWidget extends ConsumerWidget {
     if (next == null || position == null) return _Empty(palette);
     final widget = ref.watch(settingsProvider.select((s) => s.widget));
     final size = widget.textSize.toDouble();
-    final (:title, :iftarAt) = _title(ref, context);
     final details = surfaceDetails(
       ref,
       format,
       hijri: widget.showHijri,
       place: widget.showPlace,
     ).join(' · ');
-    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PreviewEnds(
           start: Text(
-            '$title · ${next.time}',
+            '${_name(ref, format)} · ${next.time}',
             style: _style(size + 1, palette.text, isBold: true),
           ),
           end: widget.showCountdown
@@ -185,34 +170,6 @@ class _DayWidget extends ConsumerWidget {
           Text(details, style: _style(size - 3, palette.muted)),
         const SizedBox(height: 8),
         _Prayers(palette: palette, size: size),
-        if (iftarAt != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-            child: Row(
-              children: [
-                IconTheme(
-                  data: IconThemeData(size: 20, color: palette.accent),
-                  child: DayMoment.maghrib.icon,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: PreviewEnds(
-                    start: Text(
-                      '${format.l10n.iftar} · '
-                      '${format.time(iftarAt, zone)}',
-                      style: _style(size, palette.text),
-                    ),
-                    end: Text(
-                      format.countdown(
-                        iftarAt.difference(ref.watch(nowProvider)),
-                      ),
-                      style: _style(size, palette.accent, isBold: true),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
       ],
     );
   }

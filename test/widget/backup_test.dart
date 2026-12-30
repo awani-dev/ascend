@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -49,12 +48,6 @@ void main() {
         onboarded: true,
         place: algiers,
         customSounds: const {'custom_1.mp3': 'Birds', 'custom_2.mp3': 'Gone'},
-        fasting: const FastingSettings(
-          plan: FastingPlan(
-            days: {FastDay.whiteDays},
-            weekdays: {DateTime.monday},
-          ),
-        ),
         notifications: const NotificationSettings().withBell(
           day,
           Prayer.asr,
@@ -74,7 +67,6 @@ void main() {
           repeat: YearlyRepeat(1, {9, 10}, isHijri: true),
         ),
       );
-      await old.services.fasting.save((day: day, fasting: true));
     });
     await tester.tapOnData(old, 'Back up');
     expect(find.text('Backup saved'), findsOneWidget);
@@ -96,7 +88,6 @@ void main() {
     expect(File(other.files.soundPath(alarm.soundId)).readAsBytesSync(), [
       ...[1, 2, 3],
     ]);
-    expect((await other.services.fasting.latest())?.fasting, isTrue);
     // The sounds that were on this phone stay. One without a file is dropped.
     expect(other.store.value.customSounds, {
       'custom_9.mp3': 'Mine',
@@ -176,18 +167,16 @@ void main() {
     const settings = AppSettings(
       onboarded: true,
       place: algiers,
-      fasting: FastingSettings(plan: FastingPlan(weekdays: {DateTime.monday})),
       notifications: NotificationSettings(vibrateOnly: true),
     );
     final app = TestApp(now: now, settings: settings);
     Future<void> reset() async {
       await tester.tap(find.text('Reset settings'));
       await tester.load();
-      expect(find.textContaining('Your fasting plan'), findsOneWidget);
+      expect(find.textContaining('Your time corrections'), findsOneWidget);
       await tester.tapAndWait(
         find.widgetWithText(FilledButton, 'Reset settings'),
       );
-      expect(app.store.value.fasting.plan.weekdays, isEmpty);
       expect(app.store.value.notifications.vibrateOnly, isFalse);
       expect(app.store.value.place, algiers);
     }

@@ -187,9 +187,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get eventEidAdha => 'Ид аль-Адха';
 
   @override
-  String get eventWhiteDay => 'Белый день';
-
-  @override
   String get today => 'Сегодня';
 
   @override
@@ -940,19 +937,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fastingToday => 'Вы сегодня поститесь?';
-
-  @override
-  String get yes => 'Да';
-
-  @override
-  String get no => 'Нет';
-
-  @override
   String get fasting => 'Пост';
-
-  @override
-  String get changeAnswer => 'Изменить ответ';
 
   @override
   String get northShort => 'С';
@@ -1015,12 +1000,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationColor => 'Цвет уведомления';
-
-  @override
-  String get iftarCountdown => 'Отсчёт до ифтара';
-
-  @override
-  String get iftarCountdownHint => 'В дни поста, от фаджра до магриба.';
 
   @override
   String get showMoon => 'Луна рядом с датой';
@@ -1103,53 +1082,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get opacity => 'Непрозрачность фона';
 
   @override
-  String get askOnHome => 'Спрашивать, держу ли я пост';
-
-  @override
-  String get askOnHomeHint =>
-      'В дни вне вашего плана главная страница спрашивает. После «Да» идёт отсчёт до ифтара.';
-
-  @override
-  String get fastingRemindersHint =>
-      'Они приходят в дни вашего плана. Об ифтаре — и тогда, когда вы отметили на главной, что держите пост.';
-
-  @override
-  String get suhoorReminder => 'До конца сухура';
-
-  @override
-  String get iftarReminder => 'До ифтара';
-
-  @override
-  String get iftarNowReminder => 'Во время ифтара';
-
-  @override
-  String get fastingDays => 'План поста';
-
-  @override
-  String get fastingDaysHint =>
-      'В эти дни Ascend считает, что вы поститесь, пока вы не ответите «Нет» на главном экране. Праздники и дни ташрика никогда не включаются.';
-
-  @override
-  String get fastMondayThursday => 'Понедельник и четверг';
-
-  @override
   String get fastWhiteDays => 'Белые дни';
-
-  @override
-  String get suhoor => 'Сухур';
-
-  @override
-  String get iftar => 'Ифтар';
-
-  @override
-  String suhoorEndsIn(String time) {
-    return 'Сухур закончится через $time';
-  }
-
-  @override
-  String iftarIn(String time) {
-    return 'Ифтар через $time';
-  }
 
   @override
   String dayEndsIn(String time) {
@@ -1162,17 +1095,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get breakFast => 'Время разговения';
+  String get dayAndNight => 'День и ночь';
 
   @override
   String get remindersOff =>
       'Напоминания выключены в настройках уведомлений, поэтому эти не придут.';
-
-  @override
-  String get fastCompleted => 'Пост завершён';
-
-  @override
-  String get notFasting => 'Без поста';
 
   @override
   String get nextHolidays => 'Ближайшие праздники';
@@ -1209,7 +1136,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Сохраняет всё ваше в один файл: настройки, место, будильники, план поста, закладки, прогресс чтения, счётчики, добавленные звуки и значок приложения.';
+      'Сохраняет всё ваше в один файл: настройки, место, будильники, закладки, прогресс чтения, счётчики, добавленные звуки и значок приложения.';
 
   @override
   String get exported => 'Копия сохранена';
@@ -1229,7 +1156,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Стирает план поста, поправки времени, напоминания и все остальные настройки. Место, язык, будильники и закладки остаются.';
+      'Стирает поправки времени, напоминания и все остальные настройки. Место, язык, будильники и закладки остаются.';
 
   @override
   String get about => 'О приложении';
@@ -2033,9 +1960,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'На этом телефоне нет приложения, которое откроет ссылку.';
 
   @override
-  String get narratedIn => 'Где это передано';
-
-  @override
   String get suggestions => 'Предложения';
 
   @override
@@ -2211,21 +2135,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Слишком близко к Каабе, чтобы определить направление.';
 
   @override
-  String fastNext(String date) {
-    return 'Следующий пост: $date';
-  }
-
-  @override
-  String get fastNone => 'Дни не запланированы';
-
-  @override
   String get repeatYearly => 'Ежегодно';
-
-  @override
-  String get fastDawud => 'Пост Давуда';
-
-  @override
-  String get fastDawudHint => 'День поста, день без поста';
 
   @override
   String get fastWhiteDaysHint => '13, 14 и 15 числа месяца хиджры';
@@ -2235,35 +2145,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fastShawwalHint =>
-      'Запланированы со 2 по 7 число. Их можно изменить ниже.';
+      'Любые шесть дней месяца после праздника. Отмечены первые.';
 
   @override
   String get fastAshura => 'Ашура и день до неё';
 
   @override
-  String get fastDayByDay => 'По дням';
-
-  @override
-  String get fastDayByDayHint =>
-      'Ваш план отмечен. Нажмите на день, чтобы добавить или убрать его.';
-
-  @override
-  String get fastUndoDays => 'Отменить изменения отдельных дней';
-
-  @override
-  String get fastFridayHint =>
-      'В пятницу постятся вместе с днём до или после неё.';
-
-  @override
   String get noFastingDay => 'В этот день не постятся';
-
-  @override
-  String get fastBeforeRamadanHint =>
-      'За день или два до Рамадана не постятся, кроме тех, кто обычно постится в этот день.';
-
-  @override
-  String get fastEveryDayHint =>
-      'Поститься каждый день не рекомендуется. Лучший пост — через день.';
 
   @override
   String get fastArafahHint => 'Для тех, кто не совершает хадж';
@@ -2489,7 +2377,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'План поста, поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык, будильники, закладки, прогресс чтения и счёт останутся.';
+      'Поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык, будильники, закладки, прогресс чтения и счёт останутся.';
 
   @override
   String get undoReplace => 'Отменить восстановление или сброс';
@@ -2582,9 +2470,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fastDaysUndone => 'Изменения отдельных дней удалены';
-
-  @override
   String get settingsReset => 'Настройки сброшены';
 
   @override
@@ -2594,7 +2479,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pageReset => 'Страница сброшена';
 
   @override
-  String get remindersOnHint => 'Для намазов, азкаров, поста и других времён.';
+  String get remindersOnHint => 'Для намазов, азкаров и других времён.';
 
   @override
   String get remindersOffHint =>

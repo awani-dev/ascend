@@ -2,9 +2,8 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/fasting/domain/fasting.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
+import 'package:ascend/features/hijri/presentation/fast_days.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,10 +47,6 @@ class CalendarDayDetails extends ConsumerWidget {
             children: [
               Text(format.fullDate(date), style: theme.textTheme.titleMedium),
               if (hijri != null) Text(format.hijri(hijri)),
-              if (FastingPlan.isForbidden(hijri))
-                Text(context.l10n.noFastingDay)
-              else if (ref.watch(fastedDayProvider(date)))
-                Text(context.l10n.fasting),
               if (event != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
@@ -62,6 +57,7 @@ class CalendarDayDetails extends ConsumerWidget {
                     ),
                   ),
                 ),
+              if (hijri != null) FastNote(hijri),
               if (day != null) ...[
                 const SizedBox(height: 12),
                 for (final prayer in Prayer.values)

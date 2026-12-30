@@ -15,7 +15,6 @@ final class PrayerSubject extends ReminderSubject {
     this.prayer,
     this.trigger,
     this.prayerAt, {
-    this.breaksFast = false,
     this.isJumuah = false,
     this.isFixed = false,
   });
@@ -25,8 +24,6 @@ final class PrayerSubject extends ReminderSubject {
   /// The beginning of its time, or of the prayer in the mosque if [isFixed].
   final DateTime prayerAt;
 
-  /// Maghrib on a day of fasting: the same reminder announces iftar.
-  final bool breaksFast;
   final bool isJumuah;
   final bool isFixed;
 }
@@ -42,18 +39,6 @@ final class ExtraTimeSubject extends ReminderSubject {
 final class AthkarSubject extends ReminderSubject {
   const new(this.period);
   final AthkarPeriod period;
-}
-
-/// Before Fajr, before Maghrib, or at Maghrib when [offset] is null.
-final class FastingSubject extends ReminderSubject {
-  const new({
-    required this.prayer,
-    required this.prayerAt,
-    required this.offset,
-  });
-  final Prayer prayer;
-  final DateTime prayerAt;
-  final Minutes? offset;
 }
 
 /// The verses that are due on a day.

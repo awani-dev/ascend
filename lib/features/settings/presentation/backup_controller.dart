@@ -3,7 +3,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
 import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
-import 'package:ascend/features/fasting/presentation/fasting_providers.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/quran/presentation/quran_providers.dart';
 import 'package:ascend/features/quran/presentation/reading_controller.dart';
@@ -151,7 +150,6 @@ class BackupController {
     hifzProvider,
     zadDaysProvider,
     tasbeehProvider,
-    fastingProvider,
     savedAthkarProvider,
     athkarProgressProvider,
   ];
