@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:flutter/services.dart';
@@ -118,19 +117,19 @@ void main() {
       );
       await tester.binding.handlePopRoute();
       await tester.load();
-      expect(find.byType(FloatingBar).hitTestable(), findsOneWidget);
+      expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
       expect(find.text('Asr'), findsWidgets);
     }
     // A link that leads nowhere shows the prayers and no error page.
     await tester.binding.handlePushRoute('ascend://open/nowhere');
     await tester.load();
-    expect(find.byType(FloatingBar).hitTestable(), findsOneWidget);
+    expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
     await tester.leave(6);
   });
 
   testWidgets('wide windows have the pages beside the content', (tester) async {
     final router = await start(tester, size: const Size(1000, 700));
-    expect(find.byType(FloatingBar), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
     final rail = find.byType(NavigationRail);
     for (final (label, path) in [
       ('Alarms', '/alarms'),

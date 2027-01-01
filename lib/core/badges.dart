@@ -15,19 +15,15 @@ class IconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: colors.secondaryContainer,
-        shape: BoxShape.circle,
-      ),
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: colors.secondaryContainer,
       child: IconTheme.merge(
         data: IconThemeData(
           size: size * 0.6,
           color: colors.onSecondaryContainer,
         ),
-        child: Center(child: art ?? Icon(icon)),
+        child: art ?? Icon(icon),
       ),
     );
   }

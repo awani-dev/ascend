@@ -167,7 +167,12 @@ class _AlarmEditorState extends ConsumerState<_AlarmEditor> {
                         _Section(
                           child: AlarmRepeatRow(alarm: _alarm, onChanged: _set),
                         ),
-                        AlarmDetailsEditor(alarm: _alarm, onChanged: _set),
+                        _Section(
+                          child: AlarmDetailsEditor(
+                            alarm: _alarm,
+                            onChanged: _set,
+                          ),
+                        ),
                       ],
                     ),
                   ),

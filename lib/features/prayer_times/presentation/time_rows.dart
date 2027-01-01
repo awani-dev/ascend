@@ -115,15 +115,19 @@ class _TimeRow extends ConsumerWidget {
       duration: Motion.of(context, Motion.long),
       curve: Motion.curve,
       constraints: BoxConstraints(minHeight: isMain ? 52 : 48),
-      color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
+        borderRadius: Corners.inner,
+      ),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
+          borderRadius: Corners.inner,
           onTap: () => unawaited(context.push('/prayer/$subject')),
           child: Padding(
             padding: const EdgeInsetsDirectional.only(
-              start: Space.lg,
-              end: Space.sm,
+              start: Space.sm,
+              end: Space.xs,
             ),
             child: Row(
               children: [
@@ -173,7 +177,7 @@ class _TimeRow extends ConsumerWidget {
 class _Symbol extends StatelessWidget {
   const new(this.moment, {required this.isNext});
 
-  static const size = 40.0;
+  static const size = 36.0;
 
   final DayMoment moment;
   final bool isNext;

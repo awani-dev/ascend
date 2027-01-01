@@ -1,4 +1,3 @@
-import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
@@ -269,7 +268,7 @@ void main() {
       expect(inDay('Duha'), findsOneWidget);
       expect(
         tester.getRect(inDay('Isha')).bottom,
-        lessThan(tester.getRect(find.byType(FloatingBar)).top),
+        lessThan(tester.getRect(find.byType(NavigationBar)).top),
         reason: '$size',
       );
       await tester.drag(inDay('Asr'), const Offset(0, -600));
@@ -277,7 +276,7 @@ void main() {
       // Nothing ends below the floating bar.
       expect(
         tester.getRect(find.text('Share')).bottom,
-        lessThan(tester.getRect(find.byType(FloatingBar)).top),
+        lessThan(tester.getRect(find.byType(NavigationBar)).top),
       );
       await tester.leave();
     }

@@ -32,8 +32,9 @@ class BackToTopButton extends StatelessWidget {
       child: _ContentEnd(
         child: AnimatedSwitcher(
           duration: Motion.of(context, Motion.short),
+          switchInCurve: Motion.curve,
           transitionBuilder: (child, animation) => ScaleTransition(
-            scale: CurvedAnimation(parent: animation, curve: Motion.spring),
+            scale: animation,
             child: FadeTransition(opacity: animation, child: child),
           ),
           child: !visible

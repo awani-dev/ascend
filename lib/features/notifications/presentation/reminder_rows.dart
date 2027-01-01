@@ -48,9 +48,7 @@ List<Widget> reminderRows(BuildContext context, WidgetRef ref, String name) {
         onTap: () =>
             unawaited(showSheet<void>(context, (_) => _WhenSheet(name))),
       ),
-      ...alertTiles(
-        context,
-        ref,
+      AlertTiles(
         delivery: rule.delivery,
         vibration: rule.vibration,
         soundId: rule.soundId,

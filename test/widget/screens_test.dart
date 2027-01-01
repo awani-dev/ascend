@@ -1,6 +1,5 @@
 import 'package:ascend/core/controls/choice_grid.dart';
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -34,8 +33,8 @@ extension on WidgetTester {
   Future<void> openTab(String label) async {
     await tap(
       find.descendant(
-        of: find.byType(FloatingBar),
-        matching: find.byTooltip(label),
+        of: find.byType(NavigationBar),
+        matching: find.text(label),
       ),
     );
     await settle();
@@ -106,7 +105,7 @@ void main() {
     addTearDown(tester.view.reset);
     final a = app();
     await tester.start(a, size: const Size(412, 700));
-    final router = GoRouter.of(tester.element(find.byType(FloatingBar)));
+    final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
     for (final (path, anchor) in [
       ('/', 'Asr'),
       ('/section/appearance', 'Accent color'),
@@ -362,7 +361,7 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
-    final router = GoRouter.of(tester.element(find.byType(FloatingBar)))
+    final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
       ..go('/section/widget');
     await tester.settle();
     expect(find.text('Algiers'), findsOneWidget);
@@ -616,7 +615,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.settle();
     expect(a.store.value.onboarded, isTrue);
-    expect(find.byType(FloatingBar), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
     await tester.leave();
   });
 
@@ -656,13 +655,13 @@ void main() {
           size: size,
           textScale: scale,
         );
-        final bar = tester.widget<FloatingBar>(find.byType(FloatingBar));
+        final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
         for (var i = 0; i < bar.destinations.length; i++) {
-          bar.onDestinationSelected(i);
+          bar.onDestinationSelected!(i);
           await tester.settle();
           expect(tester.takeException(), isNull, reason: 'tab $i');
         }
-        bar.onDestinationSelected(0);
+        bar.onDestinationSelected!(0);
         await tester.settle();
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);

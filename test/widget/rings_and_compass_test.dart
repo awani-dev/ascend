@@ -1,6 +1,5 @@
 import 'package:ascend/app.dart';
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
@@ -48,7 +47,7 @@ void main() {
     }
     await tester.pumpWidget(app.wrap(const AscendApp()));
     await tester.pump(const Duration(seconds: 1));
-    GoRouter.of(tester.element(find.byType(FloatingBar))).go(path);
+    GoRouter.of(tester.element(find.byType(NavigationBar))).go(path);
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
@@ -296,7 +295,7 @@ void main() {
       final app = await open(tester, '/', heard: found(algiers.point));
       final device = app.device;
       expect(device.satelliteStarts, 0);
-      final router = GoRouter.of(tester.element(find.byType(FloatingBar)))
+      final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
         ..go('/qibla');
       await tester.pumpAndSettle();
       expect((device.satelliteStarts, device.satelliteStops), (1, 0));
@@ -443,24 +442,17 @@ void main() {
     double progress(Glyph glyph) => tester
         .widgetList<DrawnIcon>(
           find.descendant(
-            of: find.byType(FloatingBar),
+            of: find.byType(NavigationBar),
             matching: find.byType(DrawnIcon),
           ),
         )
         .firstWhere((icon) => icon.glyph == glyph)
         .progress;
     int current() =>
-        tester.widget<FloatingBar>(find.byType(FloatingBar)).selectedIndex;
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
     expect(current(), 0);
     for (final (index, glyph) in [(1, Glyph.alarm)]) {
-      await tester.tap(
-        find
-            .descendant(
-              of: find.byType(FloatingBar),
-              matching: find.byType(InkWell),
-            )
-            .at(index),
-      );
+      await tester.tap(find.byType(NavigationDestination).at(index));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(current(), index);

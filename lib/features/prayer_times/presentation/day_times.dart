@@ -4,7 +4,6 @@ import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
@@ -111,17 +110,22 @@ class _DayTimesState extends ConsumerState<DayTimes> {
             child: Column(
               key: ValueKey(date),
               children: [
-                RowGroup(
-                  children: [
-                    if (day == null)
-                      Padding(
-                        padding: const EdgeInsets.all(Space.xl),
-                        child: Center(child: Text(l10n.timesUnavailable)),
-                      )
-                    else
-                      for (final prayer in Prayer.obligatory)
-                        PrayerRow(day: day, prayer: prayer),
-                  ],
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.sm),
+                    child: Column(
+                      children: [
+                        if (day == null)
+                          Padding(
+                            padding: const EdgeInsets.all(Space.xl),
+                            child: Center(child: Text(l10n.timesUnavailable)),
+                          )
+                        else
+                          for (final prayer in Prayer.obligatory)
+                            PrayerRow(day: day, prayer: prayer),
+                      ],
+                    ),
+                  ),
                 ),
                 if (day != null && hasOthers) ...[_OtherTimes(day)],
                 SizedBox(
@@ -247,14 +251,19 @@ class _OtherTimes extends StatelessWidget {
           Space.sm,
         ),
       ),
-      RowGroup(
-        children: [
-          PrayerRow(day: day, prayer: Prayer.sunrise),
-          if (day.duha case (:final start, :final end))
-            ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
-          ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
-          ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
-        ],
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(Space.sm),
+          child: Column(
+            children: [
+              PrayerRow(day: day, prayer: Prayer.sunrise),
+              if (day.duha case (:final start, :final end))
+                ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
+              ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
+              ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
+            ],
+          ),
+        ),
       ),
     ],
   );

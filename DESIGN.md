@@ -216,9 +216,6 @@ A control that needs room never stands on the page itself: sliders (`SliderTile`
 ### Sheets
 `showSheet` with a `PartSheet`: a title, one line that explains it, the choice, and "Done" over the whole width. A change counts at once, so "Done" only closes it. A sheet holds one part of a page. What has several parts is a page.
 
-### Groups of rows
-`RowGroup`: each row has a ground of its own, with a gap of 2px to the next. The corners are 24px around the group and 6px where two rows meet. `SettingsColumn` makes them by itself, and a hint stays with the row above it. No lines between rows.
-
 ### Cards
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
@@ -227,7 +224,7 @@ At the top stands today in both calendars, in a tonal card with a calendar icon 
 
 Then comes the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds and a ring that fills.
 
-Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one group of rows, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
+Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one card, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
 
 On a phone 831 high everything up to Isha is in view without scrolling.
 
@@ -255,7 +252,7 @@ Icons take their colour from the accent, by what they do and not by what they ar
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-The bar floats (`FloatingBar`): a pill on `surfaceContainerHighest` with Material's shadow, as wide as it needs to be, with the page visible around it. The open page has a pill in `primary` with its icon and name, which grows with a spring. The others show only their icon; a long press and screen readers tell their names. Icons are outlined and never switch to filled ones. Pages scroll below the bar and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.3 times. From 600 wide a rail at the side with all names takes its place, with the same colours.
+Outlined icons with labels, in Material's own colours. Icons never switch to filled ones. The bar is Material's `NavigationBar`, lifted off the edge in a pill on `surfaceContainerHighest`, at most 380 wide, with the page visible around it. Pages scroll below it and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.1 times, as three of them have to fit. From 600 wide a rail at the side takes its place.
 
 ### Empty pages
 `EmptyState`: an 88px scalloped shape (`MaterialShapes.cookie9Sided`) of `secondaryContainer` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
@@ -264,8 +261,6 @@ The bar floats (`FloatingBar`): a pill on `surfaceContainerHighest` with Materia
 A shader (`shaders/sky.frag`) with clouds, stars and hills, drawn by `SkyView` and standing still. Home has the sky of this minute, with the sun on its way across. Each alarm that is on has the sky it will ring under, with the light at the end of the card, around the switch, and higher the nearer to noon. Where there are words the sky stays dark enough for them, which a test checks for every half hour. An alarm that is off is a plain card.
 
 ### Motion
-What moves goes a little too far and settles (`Motion.spring`), such as another day or month. Colours and fading never do.
-
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
 
 ## Do's and Don'ts
