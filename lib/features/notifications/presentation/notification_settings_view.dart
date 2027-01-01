@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
-import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';

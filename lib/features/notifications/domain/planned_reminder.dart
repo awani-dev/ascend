@@ -1,9 +1,7 @@
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/zad/domain/hifz_due.dart';
 
 /// Why a planned reminder exists. Presentation turns this into words.
 sealed class ReminderSubject {
@@ -34,17 +32,6 @@ final class ExtraTimeSubject extends ReminderSubject {
   final ExtraTime time;
   final ReminderTrigger trigger;
   final DateTime timeAt;
-}
-
-final class AthkarSubject extends ReminderSubject {
-  const new(this.period);
-  final AthkarPeriod period;
-}
-
-/// The verses that are due on a day.
-final class HifzSubject extends ReminderSubject {
-  const new(this.due);
-  final HifzDue due;
 }
 
 final class PlannedReminder {

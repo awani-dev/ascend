@@ -7,12 +7,10 @@ import 'package:ascend/features/notifications/presentation/notification_settings
 import 'package:ascend/features/settings/presentation/about_settings_view.dart';
 import 'package:ascend/features/settings/presentation/alarm_defaults_view.dart';
 import 'package:ascend/features/settings/presentation/appearance_settings_view.dart';
-import 'package:ascend/features/settings/presentation/athkar_settings_view.dart';
 import 'package:ascend/features/settings/presentation/calculation_settings_view.dart';
 import 'package:ascend/features/settings/presentation/data_settings_view.dart';
 import 'package:ascend/features/settings/presentation/display_settings_view.dart';
 import 'package:ascend/features/settings/presentation/hijri_settings_view.dart';
-import 'package:ascend/features/settings/presentation/quran_settings_view.dart';
 import 'package:ascend/features/support/presentation/support_view.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,8 +27,6 @@ enum SettingsSection {
   doNotDisturb,
   widget,
   alarms,
-  athkar,
-  quran,
   hijri,
   data,
   support,
@@ -51,8 +47,6 @@ enum SettingsSection {
     doNotDisturb => l.dnd,
     widget => l.homeWidget,
     alarms => l.navAlarms,
-    athkar => l.navAthkar,
-    quran => l.navQuran,
     hijri => l.hijriCalendar,
     data => l.data,
     support => l.support,
@@ -71,8 +65,6 @@ enum SettingsSection {
     doNotDisturb => const DoNotDisturbView(),
     widget => const HomeWidgetSettingsView(),
     alarms => const AlarmDefaultsView(),
-    athkar => const AthkarSettingsView(),
-    quran => const QuranSettingsView(),
     hijri => const HijriSettingsView(),
     data => const DataSettingsView(),
     support => const SupportSettingsView(),

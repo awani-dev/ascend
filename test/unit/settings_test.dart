@@ -8,8 +8,6 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_defaults.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
@@ -21,13 +19,10 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/support/domain/support_ask.dart';
-import 'package:ascend/features/zad/domain/zad_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart';
@@ -39,8 +34,8 @@ final _custom = AppSettings(
   autoUpdateLocation: true,
   alarmOrder: const AlarmOrder(by: AlarmSort.name, descending: true),
   home: const HomeLayout()
-      .move(HomeCard.memorize, HomeCard.times)
-      .copyWith(hidden: {HomeCard.times}, narrow: {HomeCard.dhikr}),
+      .move(HomeCard.day, HomeCard.times)
+      .withHidden(HomeCard.times, isHidden: true),
   calculation: const CalculationSettings(
     method: PrayerMethod.algerian,
     madhab: AsrMadhab.hanafi,
@@ -61,18 +56,8 @@ final _custom = AppSettings(
     pureBlack: false,
     dynamicColor: false,
     seedColor: 0xFF123456,
-    athkarFontSize: 30,
-    words: {
-      (Words.translation, TextPlace.quran): false,
-      (Words.translation, TextPlace.athkar): true,
-      (Words.transliteration, TextPlace.counter): true,
-      (Words.reward, TextPlace.athkar): false,
-    },
-    belowSize: 130,
-    arabicFont: ArabicFont.lateef,
-    interfaceFont: InterfaceFont.lora,
+    font: 'custom_2.ttf',
     animationSpeed: 150,
-    progressThickness: 70,
   ),
   notifications: const NotificationSettings(
     enabled: false,
@@ -127,38 +112,6 @@ final _custom = AppSettings(
     rampSeconds: 60,
     volume: 55,
   ),
-  athkar: const AthkarSettings(
-    morningEnd: MorningEnd.asr,
-    eveningStart: EveningStart.maghrib,
-    eveningEnd: EveningEnd.midnight,
-    haptics: HapticSettings(
-      enabled: false,
-      intensity: 25,
-      milestonesOnly: true,
-      followSystem: true,
-    ),
-    dailyReset: false,
-    morningReminder: Minutes(20),
-    eveningReminder: Minutes(25),
-  ),
-  quran: const QuranSettings(
-    fontSize: 40,
-    belowSize: 90,
-    font: QuranFont.scheherazade,
-    keepAwake: false,
-    layout: QuranLayout.verses,
-    page: QuranPage.sepia,
-    dailyGoal: 25,
-    meaning: QuranMeaning.mukhtasar,
-  ),
-  zad: const ZadSettings(
-    isShown: false,
-    withDhikr: true,
-    minutes: 25,
-    longestGap: 60,
-    isOnHome: false,
-    reminder: ClockAnchor(MinuteOfDay(1230)),
-  ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   widget: const HomeWidgetSettings(
     theme: HomeWidgetTheme.accent,
@@ -183,6 +136,7 @@ final _custom = AppSettings(
   ),
   support: SupportAsk(days: 3, last: CivilDate(2026, 3, 10), isAnswered: true),
   customSounds: {'custom_1.mp3': 'My adhan'},
+  customFonts: {'custom_2.ttf': 'My font'},
 );
 
 void main() {
@@ -223,7 +177,7 @@ void main() {
     });
 
     test('rejects foreign, damaged and future files', () {
-      final damaged = _custom.toJson()..remove('quran');
+      final damaged = _custom.toJson()..remove('hijri');
       for (final json in <Object?>[
         null,
         'text',
@@ -241,12 +195,6 @@ void main() {
     });
   });
 
-  test('an evening window can never be empty', () {
-    final settings = const AthkarSettings(eveningEnd: EveningEnd.maghrib)
-        .copyWith(eveningStart: EveningStart.maghrib);
-    expect(settings.eveningEnd, EveningEnd.isha);
-  });
-
   test('coordinates are validated', () {
     expect(GeoPoint.tryCreate(90, 180), isA<Ok<GeoPoint>>());
     for (final (lat, lon) in [(90.1, 0.0), (0.0, -181.0), (double.nan, 0.0)]) {
@@ -257,41 +205,9 @@ void main() {
     }
   });
 
-  test('one choice for the whole app becomes that of every place', () {
-    final before = const AppearanceSettings().toJson()..remove('words');
-    expect(AppearanceSettings.fromJson(before).words, isEmpty);
-    final chosen = AppearanceSettings.fromJson({
-      ...before,
-      'showsTranslation': false,
-      'showsTransliteration': null,
-    });
-    expect(chosen.words, {
-      for (final place in TextPlace.values) (Words.translation, place): false,
-    });
-    // From then on each place has its own.
-    final changed = chosen.show(Words.translation, [
-      TextPlace.athkar,
-    ], isShown: true);
-    expect(AppearanceSettings.fromJson(changed.toJson()).words, {
-      (Words.translation, TextPlace.quran): false,
-      (Words.translation, TextPlace.athkar): true,
-      (Words.translation, TextPlace.counter): false,
-    });
-  });
-
   test('the other times show in settings from before they could be hidden', () {
     final display = const DisplaySettings().toJson()..remove('showsOtherTimes');
     expect(DisplaySettings.fromJson(display).showsOtherTimes, isTrue);
-  });
-
-  test('settings from before a commentary or a size was picked still load', () {
-    final quran = const QuranSettings().toJson()
-      ..remove('meaning')
-      ..remove('belowSize');
-    expect(QuranSettings.fromJson(quran).meaning, isNull);
-    expect(QuranSettings.fromJson(quran).belowSize, 100);
-    final appearance = const AppearanceSettings().toJson()..remove('belowSize');
-    expect(AppearanceSettings.fromJson(appearance).belowSize, 100);
   });
 
   group('local storage', () {

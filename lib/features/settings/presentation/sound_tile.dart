@@ -74,7 +74,7 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
     unawaited(
       services.device.previewSound(
         id,
-        customPath: isCustom ? services.files.soundPath(id) : null,
+        customPath: isCustom ? services.files.sounds.path(id) : null,
       ),
     );
   }
@@ -83,7 +83,7 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
     final services = ref.read(servicesProvider);
     final messenger = ScaffoldMessenger.of(context);
     final failed = context.l10n.soundFailed;
-    final PickedSound? picked;
+    final PickedFile? picked;
     try {
       picked = await services.files.pickSound();
     } on Exception catch (error, stack) {
@@ -119,7 +119,7 @@ class _SoundDialogState extends ConsumerState<_SoundDialog> {
         .change(
           (s) => s.copyWith(customSounds: {...s.customSounds}..remove(id)),
         );
-    await services.files.deleteSound(id);
+    await services.files.sounds.delete(id);
   }
 
   @override

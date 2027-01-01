@@ -29,24 +29,10 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <data android:scheme="ascend" android:host="open"/>
                 <data android:path="/"/>
-                <data android:path="/quran"/>
-                <data android:path="/tasbeeh"/>
                 <data android:path="/qibla"/>
                 <data android:path="/alarms"/>
-                <data android:path="/athkar/morning"/>
-                <data android:path="/athkar/evening"/>
-                <data android:path="/zad/hifz"/>
                 <data android:path="/widget/next"/>
                 <data android:path="/widget/day"/>
-            </intent-filter>
-            <!-- A challenge that someone shared. It only opens its page, so it may come from
-                 anywhere. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="ascend" android:host="open"/>
-                <data android:pathPrefix="/zad/challenge/"/>
             </intent-filter>
         </activity>
         <!-- One entry in the launcher for each icon, of which AppIcons.kt keeps one enabled. The

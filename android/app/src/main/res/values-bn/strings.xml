@@ -1,6 +1,4 @@
 <resources>
     <string name="shortcut_qibla">কিবলা</string>
-    <string name="shortcut_tasbeeh">জিকির কাউন্টার</string>
-    <string name="shortcut_quran">কুরআন</string>
     <string name="shortcut_alarms">অ্যালার্ম</string>
 </resources>

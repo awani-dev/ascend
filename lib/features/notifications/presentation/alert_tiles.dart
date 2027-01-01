@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/setting_tiles.dart';
-import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/settings/presentation/sound_tile.dart';

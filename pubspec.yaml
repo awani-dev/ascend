@@ -1,5 +1,5 @@
 name: ascend
-description: Offline prayer times, Quran, athkar and prayer-relative alarms.
+description: Offline prayer times, Qibla, Hijri calendar and prayer-relative alarms.
 publish_to: none
 version: 1.0.0+6
 
@@ -46,63 +46,9 @@ flutter:
   shaders:
     - shaders/sky.frag
   fonts:
-    - family: Amiri
-      fonts:
-        - asset: assets/fonts/Amiri-Regular.ttf
-        - asset: assets/fonts/Amiri-Bold.ttf
-          weight: 700
-    - family: AmiriQuran
-      fonts:
-        - asset: assets/fonts/AmiriQuran-Regular.ttf
-    - family: ScheherazadeNew
-      fonts:
-        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
-    - family: NotoNaskhArabic
-      fonts:
-        - asset: assets/fonts/NotoNaskhArabic-Variable.ttf
-    - family: Lateef
-      fonts:
-        - asset: assets/fonts/Lateef-Regular.ttf
-    - family: Harmattan
-      fonts:
-        - asset: assets/fonts/Harmattan-Regular.ttf
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo-Variable.ttf
-    - family: Figtree
-      fonts:
-        - asset: assets/fonts/Figtree-Variable.ttf
-    - family: AtkinsonHyperlegible
-      fonts:
-        - asset: assets/fonts/AtkinsonHyperlegible-Regular.ttf
-        - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
-          weight: 700
-    - family: Lora
-      fonts:
-        - asset: assets/fonts/Lora-Variable.ttf
-    - family: MarkaziText
-      fonts:
-        - asset: assets/fonts/MarkaziText-Variable.ttf
-    - family: NotoKufiArabic
-      fonts:
-        - asset: assets/fonts/NotoKufiArabic-Variable.ttf
-    - family: IBMPlexSansArabic
-      fonts:
-        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
-    - family: Tajawal
-      fonts:
-        - asset: assets/fonts/Tajawal-Regular.ttf
-        - asset: assets/fonts/Tajawal-Bold.ttf
-          weight: 700
-    - family: ArefRuqaa
-      fonts:
-        - asset: assets/fonts/ArefRuqaa-Regular.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Variable.ttf
-    - family: Nunito
-      fonts:
-        - asset: assets/fonts/Nunito-Variable.ttf
-    - family: Lexend
-      fonts:
-        - asset: assets/fonts/Lexend-Variable.ttf

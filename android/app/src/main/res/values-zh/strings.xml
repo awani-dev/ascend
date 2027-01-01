@@ -1,6 +1,4 @@
 <resources>
     <string name="shortcut_qibla">朝向</string>
-    <string name="shortcut_tasbeeh">记主词计数器</string>
-    <string name="shortcut_quran">古兰经</string>
     <string name="shortcut_alarms">闹钟</string>
 </resources>

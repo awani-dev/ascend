@@ -1,67 +1,13 @@
 import 'dart:async';
 
-import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// The athkar after prayer, or of the morning or evening, while their time
-/// lasts and until they are said. Otherwise the dhikr counter, with the dhikr
-/// it goes on with.
-class DhikrTile extends ConsumerWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final due = ref.watch(dueAthkarProvider);
-    if (due == null) {
-      final counts = ref.watch(tasbeehProvider).value;
-      return HomeTile(
-        icon: const Icon(Icons.touch_app_outlined),
-        hue: Hue.teal,
-        title: l10n.tasbeeh,
-        detail: tasbeehName(context, counts?.current ?? tasbeehList.first),
-        onTap: () => openCounter(context, counts),
-      );
-    }
-    final zone = ref.watch(prayerScheduleProvider)?.place.zoneId;
-    final (icon, hue, title) = switch (due.categoryId) {
-      AthkarCategory.morningId => (
-        DayMoment.sunrise.icon,
-        DayMoment.sunrise.hue,
-        l10n.morningAthkar,
-      ),
-      AthkarCategory.eveningId => (
-        DayMoment.maghrib.icon,
-        DayMoment.maghrib.hue,
-        l10n.eveningAthkar,
-      ),
-      _ => (const DrawnIcon(Glyph.heart), Hue.rose, l10n.afterPrayerAthkar),
-    };
-    return NowCard(
-      icon: icon,
-      hue: hue,
-      title: title,
-      detail: zone == null
-          ? null
-          : l10n.untilTime(ref.formatter(context).time(due.end, zone)),
-      trailing: const Icon(Icons.chevron_right_outlined),
-      onTap: () => unawaited(context.push('/read-athkar/${due.categoryId}')),
-    );
-  }
-}
 
 /// A message with one button, where the next prayer would be.
 class HomeMessage extends StatelessWidget {

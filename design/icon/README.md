@@ -7,7 +7,7 @@ Four shapes, each in six colours. The user picks both in Settings, Appearance. T
 | Dome (default) | The dome of a mosque: round, with a slight point, on its base |
 | Crescent | The moon holding the sun: night and day, which set the times of prayer |
 | Gateway | A mihrab arch with a lit doorway |
-| Star | The eight-pointed star of the Quran pages, with an arch cut out |
+| Star | The eight-pointed star, with an arch cut out |
 
 | Colour | Background | Symbol | Accent |
 |---|---|---|---|

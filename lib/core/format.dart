@@ -5,9 +5,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/moon/domain/moon.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
-import 'package:ascend/features/zad/domain/hifz_due.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
@@ -317,27 +315,6 @@ final class Formatter {
             : digits(l10n.datesChosen(dates.length)),
     };
   }
-
-  /// "Al-Mulk 1–5", or only the name for the whole surah.
-  String ayahs(Surah surah, int first, int last) {
-    final name = display.language.isRightToLeft
-        ? surah.nameArabic
-        : surah.nameLatin;
-    if (first == 1 && last == surah.ayahCount) return name;
-    return digits(first == last ? '$name $first' : '$name $first–$last');
-  }
-
-  /// The places of [due] in one line. Null when there are too many of them.
-  String? places(HifzDue due) => due.places.length > 2
-      ? null
-      : [
-          for (final (:surah, :first, :last) in due.places)
-            ayahs(surah, first, last),
-        ].join(listSeparator);
-
-  /// Rounded up, as a session that ends early is no disappointment.
-  String aboutMinutes(Duration time) =>
-      digits(l10n.aboutMinutes(time.startedMinutes));
 
   /// Some scripts have a comma of their own.
   String get listSeparator => switch (display.language) {

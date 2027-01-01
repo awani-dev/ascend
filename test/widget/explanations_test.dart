@@ -114,7 +114,7 @@ void main() {
 
   testWidgets('the main switch says what being off means', (tester) async {
     await tester.openAll(TestApp(now: now), '/section/notifications');
-    expect(find.textContaining('For prayers, athkar'), findsOneWidget);
+    expect(find.textContaining('For prayers and other times'), findsOneWidget);
     await tester.tap(find.text('Reminders'));
     await tester.load();
     expect(find.textContaining('No reminder arrives.'), findsOneWidget);

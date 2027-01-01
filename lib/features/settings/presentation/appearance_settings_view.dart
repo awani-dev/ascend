@@ -2,15 +2,11 @@ import 'package:ascend/core/controls/reset_page.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
-import 'package:ascend/core/controls/words_switches.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
-import 'package:ascend/features/settings/presentation/athkar_text_settings.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,37 +72,8 @@ class AppearanceSettingsView extends ConsumerWidget {
             context.go('/');
           },
         ),
-        SettingsHeading(l10n.font),
-        FontTile<InterfaceFont>(
-          label: l10n.interfaceFont,
-          value: appearance.interfaceFont.forLanguage(context.languageCode),
-          fonts: [
-            for (final font in InterfaceFont.values)
-              if (font.forLanguage(context.languageCode) == font) font,
-          ],
-          sample: l10n.fontSample,
-          isArabic: false,
-          hint: l10n.interfaceFontHint,
-          onChanged: (v) => set(appearance.copyWith(interfaceFont: v)),
-        ),
-        SettingsHeading(l10n.belowArabic),
-        for (final words in Words.values) WordsEverywhere(words),
-        SettingsHeading('${l10n.textSize} (${l10n.navAthkar})'),
-        const AthkarTextSettings(),
-        SettingsHeading(l10n.motionAndProgress),
-        const _ProgressPreview(),
-        SliderTile(
-          label: l10n.progressThickness,
-          hint: l10n.thicknessHint,
-          value: appearance.progressThickness.toDouble(),
-          format: (v) => format.percent(v / 100),
-          min: AppearanceSettings.minThickness.toDouble(),
-          max: AppearanceSettings.maxThickness.toDouble(),
-          step: 5,
-          defaultValue: 100,
-          onChanged: (v) =>
-              set(appearance.copyWith(progressThickness: v.round())),
-        ),
+        const SettingsBreak(),
+        const FontTile(),
         SliderTile(
           label: l10n.animationSpeed,
           hint: l10n.animationSpeedHint,
@@ -123,43 +90,4 @@ class AppearanceSettingsView extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// A counter to tap, which shows the thickness and the speed as they are set.
-class _ProgressPreview extends ConsumerStatefulWidget {
-  const new();
-
-  @override
-  ConsumerState<_ProgressPreview> createState() => _ProgressPreviewState();
-}
-
-class _ProgressPreviewState extends ConsumerState<_ProgressPreview> {
-  static const _round = 5;
-  int _count = 3;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-    child: Column(
-      children: [
-        CountButton(
-          isSmall: true,
-          label: context.l10n.preview,
-          count: ref.formatter(context).digits(_count),
-          target: null,
-          isDone: _count == _round,
-          onTap: () => setState(() => _count = _count % _round + 1),
-        ),
-        const SizedBox(height: 14),
-        CountBar([_count / _round]),
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.tapToTry,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-        ),
-      ],
-    ),
-  );
 }

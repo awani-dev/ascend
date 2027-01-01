@@ -1,14 +1,13 @@
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/platform/device_platform.dart';
 
 /// What a scheduled item is for, in words.
 ///
-/// Reminder ids are made by `ReminderPlanner`: `day|prayer|b15`,
-/// `day|duha|at` or `day|athkar|morning`.
+/// Reminder ids are made by `ReminderPlanner`: `day|prayer|b15` or
+/// `day|duha|at`.
 /// Alarm ids start with the id of their alarm.
 String triggerLabel(
   PendingTrigger trigger,
@@ -26,11 +25,6 @@ String triggerLabel(
     final alarm = alarms.where((a) => a.id.value == parts.first).firstOrNull;
     if (alarm == null) return l10n.navAlarms;
     return alarm.label.isEmpty ? format.alarmRule(alarm) : alarm.label;
-  }
-  if (parts case [_, 'athkar', final period]) {
-    return period == AthkarPeriod.morning.name
-        ? l10n.morningAthkar
-        : l10n.eveningAthkar;
   }
   if (parts case [final day, final name, final key] when key.isNotEmpty) {
     final prayer = Prayer.values.asNameMap()[name];

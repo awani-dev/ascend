@@ -92,7 +92,7 @@ void main() {
       app.device.whileAsked = () => answer.future;
       await tester.open(app, page, size: const Size(412, 5000));
       await tester.tapOn(find.text(button).first);
-      await tester.go('/quran');
+      await tester.go('/alarms');
       answer.complete();
       await tester.load();
       expect(tester.takeException(), isNull);

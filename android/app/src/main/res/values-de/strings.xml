@@ -1,6 +1,4 @@
 <resources>
     <string name="shortcut_qibla">Qibla</string>
-    <string name="shortcut_tasbeeh">Dhikr-Zähler</string>
-    <string name="shortcut_quran">Koran</string>
     <string name="shortcut_alarms">Wecker</string>
 </resources>

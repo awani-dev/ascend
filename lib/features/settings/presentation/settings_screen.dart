@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
-import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -89,15 +88,8 @@ List<_Entry> _entries(
       l.pureBlack,
       l.dynamicColor,
       l.accentColor,
-      l.interfaceFont,
-      l.arabicFont,
-      l.textSize,
-      l.belowArabic,
-      l.sizeBelowArabic,
-      l.translation,
-      l.transliteration,
-      l.reward,
-      l.progressThickness,
+      l.font,
+      l.addFont,
       l.animationSpeed,
       l.resetPage,
     ],
@@ -164,52 +156,6 @@ List<_Entry> _entries(
       path: SettingsSection.widget.path,
     ),
   (
-    group: 3,
-    icon: const DrawnIcon(Glyph.heart),
-    hue: Hue.rose,
-    title: l.navAthkar,
-    contents: [
-      l.morningEnds,
-      l.eveningStarts,
-      l.textSize,
-      l.arabicFont,
-      l.belowArabic,
-      l.sizeBelowArabic,
-      l.translation,
-      l.transliteration,
-      l.reward,
-      l.haptics,
-      l.hapticStrength,
-      l.hapticMilestones,
-      l.dailyReset,
-      l.resetPage,
-    ],
-    path: SettingsSection.athkar.path,
-  ),
-  (
-    group: 3,
-    icon: const DrawnIcon(Glyph.book),
-    hue: Hue.green,
-    title: l.navQuran,
-    contents: [
-      l.textSize,
-      l.font,
-      l.readingLayout,
-      l.belowArabic,
-      l.sizeBelowArabic,
-      l.translation,
-      l.pageColor,
-      l.showZad,
-      l.dailyGoal,
-      l.dhikrThird,
-      l.timePerDay,
-      l.keepAwake,
-      l.readings,
-      l.resetPage,
-    ],
-    path: SettingsSection.quran.path,
-  ),
-  (
     group: 1,
     icon: const Icon(Icons.calendar_month_outlined),
     hue: Hue.teal,
@@ -226,7 +172,7 @@ List<_Entry> _entries(
     path: '/reliability',
   ),
   (
-    group: 4,
+    group: 3,
     icon: const Icon(Icons.import_export_outlined),
     hue: Hue.blue,
     title: l.data,
@@ -235,7 +181,7 @@ List<_Entry> _entries(
   ),
   if (isAndroid)
     (
-      group: 4,
+      group: 3,
       icon: const Icon(Icons.volunteer_activism_outlined),
       hue: Hue.rose,
       title: l.support,
@@ -243,7 +189,7 @@ List<_Entry> _entries(
       path: SettingsSection.support.path,
     ),
   (
-    group: 4,
+    group: 3,
     icon: const Icon(Icons.info_outlined),
     hue: Hue.violet,
     title: l.about,
@@ -319,21 +265,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? null
           : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??
                 l10n.noAlarmProblems),
-      SettingsSection.athkar.path: [
-        l10n.reminders,
-        onOff(
-          isOn:
-              settings.athkar.morningReminder != null ||
-              settings.athkar.eveningReminder != null,
-        ),
-      ].join(' · '),
-      SettingsSection.quran.path:
-          settings.zad.isShown && settings.quran.dailyGoal > 0
-          ? format.digits(l10n.readVerses(settings.quran.dailyGoal))
-          : [
-              l10n.textSize,
-              format.digits(settings.quran.fontSize.round()),
-            ].join(' · '),
       SettingsSection.about.path: ?(version == null
           ? null
           : '${l10n.version} $version'),
@@ -371,7 +302,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
-            for (var group = 0; group < 5; group++)
+            for (var group = 0; group < 4; group++)
               if (entries.where((e) => e.group == group).toList()
                   case final items when items.isNotEmpty)
                 Card(

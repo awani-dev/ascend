@@ -22,8 +22,13 @@ Future<void> main() async {
 Future<void> _start(ErrorLog log) async {
   try {
     final services = await AppServices.create(log);
-    final settings = await services.settings.load();
-    final uses24Hours = await services.device.uses24Hours();
+    final (settings, uses24Hours) = await (
+      services.settings.load(),
+      services.device.uses24Hours(),
+    ).wait;
+    if (settings.appearance.font case final font?) {
+      await services.files.loadFont(font);
+    }
     if (backgroundReplanHandle() case final handle?) {
       await services.device.registerBackground(handle);
     }

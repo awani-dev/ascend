@@ -7,7 +7,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/support/domain/support_ask.dart';
-import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,7 +57,7 @@ class SupportCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final today = ref.watch(zadDayProvider);
+    final today = ref.watch(todayProvider);
     final isDue = ref.watch(
       settingsProvider.select((s) => s.support.isDue(today)),
     );

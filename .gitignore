@@ -49,6 +49,3 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
-
-# Second athkar source, used for checking only. It has no license.
-/tool/sources/athkar/witness.json

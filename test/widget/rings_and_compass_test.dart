@@ -450,8 +450,8 @@ void main() {
         .progress;
     int current() =>
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
-    expect(current(), 2);
-    for (final (index, glyph) in [(0, Glyph.book), (3, Glyph.alarm)]) {
+    expect(current(), 0);
+    for (final (index, glyph) in [(1, Glyph.alarm)]) {
       await tester.tap(find.byType(NavigationDestination).at(index));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -462,7 +462,7 @@ void main() {
     }
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(seconds: 1));
-    expect(current(), 2);
+    expect(current(), 0);
     await tester.leave();
   });
 }

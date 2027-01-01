@@ -1,155 +1,5 @@
-import 'package:ascend/core/badges.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Buttons of the same size beside each other. Large words need the whole
-/// width, and so does a button alone, so then they are below each other.
-class HomeTiles extends StatelessWidget {
-  const new({required this.children, this.leavesRoom = false, super.key});
-  final List<Widget> children;
-
-  /// Whether a button alone keeps its half, to show the room beside it.
-  final bool leavesRoom;
-
-  /// Whether the words are small enough for two buttons in a row.
-  static bool fitBeside(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(14) <= 14 * 1.15;
-
-  @override
-  Widget build(BuildContext context) =>
-      (children.length > 1 || leavesRoom) && fitBeside(context)
-      ? _SideBySide(
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Space.sm,
-              children: [
-                for (final child in children) Expanded(child: child),
-                if (children.length == 1) const Spacer(),
-              ],
-            ),
-          ),
-        )
-      : Column(spacing: Space.sm, children: children);
-}
-
-/// Tells a [HomeTile] that it shares the width with another one.
-class _SideBySide extends InheritedWidget {
-  const new({required super.child});
-
-  static bool of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_SideBySide>() != null;
-
-  @override
-  bool updateShouldNotify(_SideBySide old) => false;
-}
-
-/// Something to go on with: an icon, its name, and one line for where it
-/// stands.
-class HomeTile extends StatelessWidget {
-  const new({
-    required this.icon,
-    required this.hue,
-    required this.title,
-    required this.detail,
-    required this.onTap,
-    super.key,
-  });
-
-  final Widget icon;
-  final Hue hue;
-  final String title;
-
-  /// Null while it is not known yet. A bar keeps its place.
-  final String? detail;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final isNarrow = _SideBySide.of(context);
-    final small =
-        (isNarrow ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium)
-            ?.copyWith(color: colors.onSurfaceVariant);
-    final detail = switch (this.detail) {
-      final detail? => Text(
-        detail,
-        style: small,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      null => DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.secondaryContainer,
-          borderRadius: Corners.bar,
-        ),
-        child: Text(' ' * 16, style: small, maxLines: 1),
-      ),
-    };
-    return HomeRow(
-      icon: IconBadge.art(icon, hue: hue, size: isNarrow ? 40 : 48),
-      title: _Title(title, isNarrow: isNarrow),
-      detail: detail,
-      trailing: isNarrow
-          ? null
-          : Icon(Icons.chevron_right_outlined, color: colors.onSurfaceVariant),
-      isNarrow: isNarrow,
-      onTap: onTap,
-    );
-  }
-}
-
-/// Something that matters now, in the accent colour.
-class NowCard extends StatelessWidget {
-  const new({
-    required this.icon,
-    required this.hue,
-    required this.title,
-    required this.detail,
-    required this.trailing,
-    required this.onTap,
-    super.key,
-  });
-
-  final Widget icon;
-  final Hue hue;
-  final String title;
-  final String? detail;
-  final Widget trailing;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final isNarrow = _SideBySide.of(context);
-    return HomeRow(
-      isNow: true,
-      isNarrow: isNarrow,
-      icon: IconBadge.art(icon, hue: hue, size: isNarrow ? 40 : 48),
-      title: _Title(title, isNarrow: isNarrow),
-      detail: detail == null ? null : Text(detail!),
-      trailing: isNarrow ? null : trailing,
-      onTap: onTap,
-    );
-  }
-}
-
-/// Shrinks rather than going on in a second line where there is little room.
-class _Title extends StatelessWidget {
-  const new(this.text, {required this.isNarrow});
-
-  final String text;
-  final bool isNarrow;
-
-  @override
-  Widget build(BuildContext context) => isNarrow
-      ? FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(text, maxLines: 1, softWrap: false),
-        )
-      : Text(text);
-}
 
 /// The cards of home. All of them have the same height as long as their words
 /// fit.
@@ -161,8 +11,6 @@ class HomeRow extends StatelessWidget {
     this.detail,
     this.trailing,
     this.tooltip,
-    this.isNow = false,
-    this.isNarrow = false,
     super.key,
   });
 
@@ -175,17 +23,10 @@ class HomeRow extends StatelessWidget {
   final String? tooltip;
   final VoidCallback? onTap;
 
-  /// Whether this matters now, in the accent colour.
-  final bool isNow;
-
-  /// Whether this has only a part of the width.
-  final bool isNarrow;
-
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-    final ink = isNow ? colors.onPrimaryContainer : colors.onSurface;
+    final ink = Theme.of(context).colorScheme.onSurface;
     Widget button = Semantics(
       button: onTap != null,
       child: InkWell(
@@ -193,14 +34,14 @@ class HomeRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
           child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isNarrow ? Space.md : Space.lg,
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.lg,
               vertical: Space.xs,
             ),
             child: IconTheme.merge(
               data: IconThemeData(color: ink),
               child: Row(
-                spacing: isNarrow ? Space.md : Space.lg,
+                spacing: Space.lg,
                 children: [
                   icon,
                   Expanded(
@@ -235,10 +76,6 @@ class HomeRow extends StatelessWidget {
     if (tooltip case final tooltip?) {
       button = Tooltip(message: tooltip, child: button);
     }
-    return Card(
-      color: isNow ? colors.primaryContainer : null,
-      clipBehavior: Clip.antiAlias,
-      child: button,
-    );
+    return Card(clipBehavior: Clip.antiAlias, child: button);
   }
 }

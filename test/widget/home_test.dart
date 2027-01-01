@@ -1,10 +1,5 @@
-import 'dart:async';
-
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
@@ -14,14 +9,9 @@ import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
 import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/domain/quran_repository.dart';
-import 'package:ascend/features/quran/domain/reading.dart';
-import 'package:ascend/features/quran/presentation/continue_button.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -46,20 +36,16 @@ void main() {
       'Africa/Algiers',
     ),
     CalculationSettings calculation = const CalculationSettings(),
-    QuranRepository? quran,
-    AthkarSettings athkar = const AthkarSettings(),
     // The test font is wider than a real one. From 600 on, tabs move aside.
     Size size = const Size(599, 900),
   }) async {
     final app = TestApp(
       now: local('Africa/Algiers', 2026, 3, 10, hour, minute),
       calculator: calculator,
-      quran: quran,
       settings: AppSettings(
         onboarded: true,
         place: hasPlace ? algiers : null,
         calculation: calculation,
-        athkar: athkar,
       ),
     );
     app.device
@@ -121,41 +107,6 @@ void main() {
     await tester.tapOn(inDay('Thursday, March 12, 2026'));
     expect(inDay('Today'), findsOneWidget);
     await tester.leave();
-  });
-
-  testWidgets('one button has the athkar in their time, else the counter', (
-    tester,
-  ) async {
-    const labels = {
-      8: 'Morning athkar',
-      13: 'After-prayer athkar',
-      14: null,
-      17: 'Evening athkar',
-    };
-    for (final scale in [1.0, 2.0]) {
-      for (final MapEntry(key: hour, value: due) in labels.entries) {
-        await start(tester, hour: hour, scale: scale);
-        for (final label in labels.values.nonNulls) {
-          expect(
-            find.text(label),
-            label == due ? findsOneWidget : findsNothing,
-            reason: '$label at $hour',
-          );
-        }
-        if (due != null) {
-          // It is the same button as the counter.
-          expect(find.text('Dhikr counter'), findsNothing);
-          await tester.tapOn(find.text(due));
-          expect(find.byType(AthkarReaderScreen), findsOneWidget);
-          await tester.tap(find.byType(BackButton));
-          await tester.settle(10);
-        } else {
-          await tester.tapOn(find.text('Dhikr counter'));
-          expect(find.byType(TasbeehCounterScreen), findsOneWidget);
-        }
-        await tester.leave();
-      }
-    }
   });
 
   testWidgets('the first card says what comes next, and when', (tester) async {
@@ -310,7 +261,7 @@ void main() {
     );
     addTearDown(tester.view.reset);
     for (final size in const [Size(377, 831), Size(412, 915)]) {
-      // With the day, the forbidden time and the athkar all at once.
+      // With the day and the forbidden time at once.
       await start(
         tester,
         hour: 17,
@@ -326,7 +277,7 @@ void main() {
       );
       expect(overflow(), 0, reason: '$size');
       expect(
-        tester.getRect(find.byType(ContinueReadingButton)).bottom,
+        tester.getRect(find.byType(DayPartCard)).bottom,
         lessThanOrEqualTo(size.height - 100),
         reason: '$size',
       );
@@ -449,60 +400,12 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the counter tile shows its dhikr, without a number', (
-    tester,
-  ) async {
-    await start(tester, hour: 14);
-    final tile = find.byType(DhikrTile);
-    Finder on(Finder what) => find.descendant(of: tile, matching: what);
-    expect(on(find.text('Subhan Allahi wa bihamdih')), findsOneWidget);
-    await tester.tapOn(tile);
-    await tester.tap(find.byKey(const ValueKey('tasbeeh-tap')));
-    await tester.settle(10);
-    await tester.binding.handlePopRoute();
-    await tester.settle(10);
-    expect(on(find.textContaining(RegExp('[0-9]'))), findsNothing);
-    await tester.leave();
-  });
-
-  testWidgets('without a city, it asks for one and the counter works', (
-    tester,
-  ) async {
+  testWidgets('without a city, it asks for one', (tester) async {
     await start(tester, hasPlace: false);
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
-    expect(find.text('Start reading'), findsOneWidget);
-    expect(find.text('Dhikr counter'), findsOneWidget);
     // Nobody knows the Hijri day yet, but the calendar can be opened.
     expect(find.byTooltip('Calendar'), findsOneWidget);
     expect(find.byType(UpcomingTimes), findsNothing);
-    await tester.leave();
-  });
-
-  testWidgets('the main button starts the Quran, then goes on in it', (
-    tester,
-  ) async {
-    final quran = _OneSurah();
-    await start(tester, quran: quran);
-    expect(find.text('Start reading'), findsOneWidget);
-    await tester.leave();
-    quran.last = (surah: 1, ayah: 5);
-    await start(tester, quran: quran);
-    expect(find.text('Start reading'), findsNothing);
-    expect(find.text('Al-Fatihah 5'), findsOneWidget);
-    await tester.leave();
-  });
-
-  testWidgets('nothing moves when the place in the Quran is found', (
-    tester,
-  ) async {
-    final quran = _OneSurah()..wait = Completer();
-    await start(tester, quran: quran);
-    final before = tester.getRect(find.byType(ContinueReadingButton));
-    expect(find.text('Start reading'), findsNothing);
-    quran.wait!.complete();
-    await tester.settle(10);
-    expect(find.text('Start reading'), findsOneWidget);
-    expect(tester.getRect(find.byType(ContinueReadingButton)), before);
     await tester.leave();
   });
 
@@ -516,7 +419,6 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
     expect(find.textContaining('high latitudes'), findsNothing);
     expect(find.byType(UpcomingTimes), findsNothing);
-    expect(find.text('Start reading'), findsOneWidget);
     await tester.leave();
     await start(
       tester,
@@ -542,27 +444,4 @@ final class _NoTimesCalculator implements PrayerTimesCalculator {
     required GeoPoint point,
     required CalculationSettings settings,
   }) => const Err(PrayerTimesUnavailable());
-}
-
-final class _OneSurah extends EmptyQuran {
-  AyahRef? last;
-  Completer<void>? wait;
-
-  @override
-  Future<List<Surah>> surahs() async => const [
-    Surah(
-      number: 1,
-      nameArabic: 'الفاتحة',
-      nameLatin: 'Al-Fatihah',
-      meaning: 'The Opening',
-      ayahCount: 7,
-      isMeccan: true,
-    ),
-  ];
-
-  @override
-  Future<Readings> readings() async {
-    await wait?.future;
-    return Readings([Reading(id: 1, last: last)]);
-  }
 }

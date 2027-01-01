@@ -29,9 +29,6 @@ enum NativeSettingsTarget {
   alarmChannel,
 }
 
-/// What a short vibration while counting stands for.
-enum NativePulse { count, change, milestone, complete }
-
 enum NativeTriggerKind { reminder, alarm, snooze, refresh, silence }
 
 class NativeReminder {
@@ -46,17 +43,12 @@ class NativeReminder {
     required this.volume,
     this.customSoundPath,
     this.targetMs,
-    this.page,
   });
   String id;
   int atMs;
   String title;
   String body;
   NativeDelivery delivery;
-
-  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
-  /// its icon does. Android only.
-  String? page;
 
   /// The time a reminder in advance is about. Android counts down to it.
   int? targetMs;
@@ -504,9 +496,8 @@ abstract class AscendHostApi {
   void previewSound(String soundId, String? customSoundPath, int volume);
   void stopPreview();
 
-  /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-  /// only while touch vibration is on in the system settings.
-  void vibrate(NativePulse pulse, int strength, bool followSystem);
+  /// Gives a short vibration, unless the phone is silent.
+  void vibrate();
 
   /// Lets the user feel a reminder vibration. Android only.
   void previewVibration(NativeVibration vibration);
@@ -521,8 +512,6 @@ abstract class AscendHostApi {
 
   @asyncCallback
   void setAppIcon(String name);
-
-  void setKeepScreenOn(bool enabled);
 
   /// Android only: Flutter's own calls are ignored since Android 16.
   void showStatusBar(bool visible);

@@ -590,22 +590,6 @@ enum class NativeSettingsTarget(val raw: Int) {
   }
 }
 
-/** What a short vibration while counting stands for. */
-enum class NativePulse(val raw: Int) {
-  COUNT(0),
-  CHANGE(1),
-  MILESTONE(2),
-  COMPLETE(3);
-
-  companion object {
-    private val pigeonValues = values()
-
-    fun ofRaw(raw: Int): NativePulse? {
-      return pigeonValues.getOrNull(raw)
-    }
-  }
-}
-
 enum class NativeTriggerKind(val raw: Int) {
   REMINDER(0),
   ALARM(1),
@@ -701,11 +685,6 @@ data class NativeReminder (
   val title: String,
   val body: String,
   val delivery: NativeDelivery,
-  /**
-   * The page a tap opens, such as "/athkar/morning". Null opens the app as
-   * its icon does. Android only.
-   */
-  val page: String? = null,
   /** The time a reminder in advance is about. Android counts down to it. */
   val targetMs: Long? = null,
   /** Android only. */
@@ -723,13 +702,12 @@ data class NativeReminder (
       val title = pigeonVar_list[2] as String
       val body = pigeonVar_list[3] as String
       val delivery = pigeonVar_list[4] as NativeDelivery
-      val page = pigeonVar_list[5] as String?
-      val targetMs = pigeonVar_list[6] as Long?
-      val vibration = pigeonVar_list[7] as NativeVibration
-      val soundId = pigeonVar_list[8] as String
-      val volume = pigeonVar_list[9] as Long
-      val customSoundPath = pigeonVar_list[10] as String?
-      return NativeReminder(id, atMs, title, body, delivery, page, targetMs, vibration, soundId, volume, customSoundPath)
+      val targetMs = pigeonVar_list[5] as Long?
+      val vibration = pigeonVar_list[6] as NativeVibration
+      val soundId = pigeonVar_list[7] as String
+      val volume = pigeonVar_list[8] as Long
+      val customSoundPath = pigeonVar_list[9] as String?
+      return NativeReminder(id, atMs, title, body, delivery, targetMs, vibration, soundId, volume, customSoundPath)
     }
   }
   fun toList(): List<Any?> {
@@ -739,7 +717,6 @@ data class NativeReminder (
       title,
       body,
       delivery,
-      page,
       targetMs,
       vibration,
       soundId,
@@ -755,7 +732,7 @@ data class NativeReminder (
       return true
     }
     val other = other as NativeReminder
-    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.delivery, other.delivery) && MessagesPigeonUtils.deepEquals(this.page, other.page) && MessagesPigeonUtils.deepEquals(this.targetMs, other.targetMs) && MessagesPigeonUtils.deepEquals(this.vibration, other.vibration) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath)
+    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.atMs, other.atMs) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.body, other.body) && MessagesPigeonUtils.deepEquals(this.delivery, other.delivery) && MessagesPigeonUtils.deepEquals(this.targetMs, other.targetMs) && MessagesPigeonUtils.deepEquals(this.vibration, other.vibration) && MessagesPigeonUtils.deepEquals(this.soundId, other.soundId) && MessagesPigeonUtils.deepEquals(this.volume, other.volume) && MessagesPigeonUtils.deepEquals(this.customSoundPath, other.customSoundPath)
   }
 
   override fun hashCode(): Int {
@@ -765,7 +742,6 @@ data class NativeReminder (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.title)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.body)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.delivery)
-    result = 31 * result + MessagesPigeonUtils.deepHash(this.page)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.targetMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.vibration)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.soundId)
@@ -774,7 +750,7 @@ data class NativeReminder (
     return result
   }
   override fun toString(): String {
-    return "NativeReminder(id=$id, atMs=$atMs, title=$title, body=$body, delivery=$delivery, page=$page, targetMs=$targetMs, vibration=$vibration, soundId=$soundId, volume=$volume, customSoundPath=$customSoundPath)"
+    return "NativeReminder(id=$id, atMs=$atMs, title=$title, body=$body, delivery=$delivery, targetMs=$targetMs, vibration=$vibration, soundId=$soundId, volume=$volume, customSoundPath=$customSoundPath)"
   }
 }
 
@@ -1851,115 +1827,110 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
       }
       133.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativePulse.ofRaw(it.toInt())
+          NativeTriggerKind.ofRaw(it.toInt())
         }
       }
       134.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeTriggerKind.ofRaw(it.toInt())
+          NativeNotificationIcon.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeNotificationIcon.ofRaw(it.toInt())
+          NativeWidgetKind.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeWidgetKind.ofRaw(it.toInt())
+          NativeWidgetTheme.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeWidgetTheme.ofRaw(it.toInt())
+          NativeCalibration.ofRaw(it.toInt())
         }
       }
       138.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          NativeCalibration.ofRaw(it.toInt())
-        }
-      }
-      139.toByte() -> {
-        (readValue(buffer) as Long?)?.let {
           NativeSatelliteState.ofRaw(it.toInt())
         }
       }
-      140.toByte() -> {
+      139.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeReminder.fromList(it)
         }
       }
-      141.toByte() -> {
+      140.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeAlarm.fromList(it)
         }
       }
-      142.toByte() -> {
+      141.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMoment.fromList(it)
         }
       }
-      143.toByte() -> {
+      142.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeTimelineEntry.fromList(it)
         }
       }
-      144.toByte() -> {
+      143.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeHijriLabel.fromList(it)
         }
       }
-      145.toByte() -> {
+      144.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeStrings.fromList(it)
         }
       }
-      146.toByte() -> {
+      145.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativePalette.fromList(it)
         }
       }
-      147.toByte() -> {
+      146.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeStyle.fromList(it)
         }
       }
-      148.toByte() -> {
+      147.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeSilence.fromList(it)
         }
       }
-      149.toByte() -> {
+      148.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativePlan.fromList(it)
         }
       }
-      150.toByte() -> {
+      149.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeStatus.fromList(it)
         }
       }
-      151.toByte() -> {
+      150.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativePending.fromList(it)
         }
       }
-      152.toByte() -> {
+      151.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeHeading.fromList(it)
         }
       }
-      153.toByte() -> {
+      152.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMotion.fromList(it)
         }
       }
-      154.toByte() -> {
+      153.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeSatellites.fromList(it)
         }
       }
-      155.toByte() -> {
+      154.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeMagneticField.fromList(it)
         }
@@ -1985,96 +1956,92 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(132)
         writeValue(stream, value.raw.toLong())
       }
-      is NativePulse -> {
+      is NativeTriggerKind -> {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeTriggerKind -> {
+      is NativeNotificationIcon -> {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeNotificationIcon -> {
+      is NativeWidgetKind -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeWidgetKind -> {
+      is NativeWidgetTheme -> {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeWidgetTheme -> {
+      is NativeCalibration -> {
         stream.write(137)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeCalibration -> {
+      is NativeSatelliteState -> {
         stream.write(138)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeSatelliteState -> {
-        stream.write(139)
-        writeValue(stream, value.raw.toLong())
-      }
       is NativeReminder -> {
-        stream.write(140)
+        stream.write(139)
         writeValue(stream, value.toList())
       }
       is NativeAlarm -> {
-        stream.write(141)
+        stream.write(140)
         writeValue(stream, value.toList())
       }
       is NativeMoment -> {
-        stream.write(142)
+        stream.write(141)
         writeValue(stream, value.toList())
       }
       is NativeTimelineEntry -> {
-        stream.write(143)
+        stream.write(142)
         writeValue(stream, value.toList())
       }
       is NativeHijriLabel -> {
-        stream.write(144)
+        stream.write(143)
         writeValue(stream, value.toList())
       }
       is NativeStrings -> {
-        stream.write(145)
+        stream.write(144)
         writeValue(stream, value.toList())
       }
       is NativePalette -> {
-        stream.write(146)
+        stream.write(145)
         writeValue(stream, value.toList())
       }
       is NativeStyle -> {
-        stream.write(147)
+        stream.write(146)
         writeValue(stream, value.toList())
       }
       is NativeSilence -> {
-        stream.write(148)
+        stream.write(147)
         writeValue(stream, value.toList())
       }
       is NativePlan -> {
-        stream.write(149)
+        stream.write(148)
         writeValue(stream, value.toList())
       }
       is NativeStatus -> {
-        stream.write(150)
+        stream.write(149)
         writeValue(stream, value.toList())
       }
       is NativePending -> {
-        stream.write(151)
+        stream.write(150)
         writeValue(stream, value.toList())
       }
       is NativeHeading -> {
-        stream.write(152)
+        stream.write(151)
         writeValue(stream, value.toList())
       }
       is NativeMotion -> {
-        stream.write(153)
+        stream.write(152)
         writeValue(stream, value.toList())
       }
       is NativeSatellites -> {
-        stream.write(154)
+        stream.write(153)
         writeValue(stream, value.toList())
       }
       is NativeMagneticField -> {
-        stream.write(155)
+        stream.write(154)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -2111,11 +2078,8 @@ interface AscendHostApi {
   fun shareFile(name: String, mimeType: String, bytes: ByteArray)
   fun previewSound(soundId: String, customSoundPath: String?, volume: Long)
   fun stopPreview()
-  /**
-   * Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-   * only while touch vibration is on in the system settings.
-   */
-  fun vibrate(pulse: NativePulse, strength: Long, followSystem: Boolean)
+  /** Gives a short vibration, unless the phone is silent. */
+  fun vibrate()
   /** Lets the user feel a reminder vibration. Android only. */
   fun previewVibration(vibration: NativeVibration)
   fun canVibrate(): Boolean
@@ -2127,7 +2091,6 @@ interface AscendHostApi {
    */
   fun appIcon(): String?
   fun setAppIcon(name: String, callback: (Result<Unit>) -> Unit)
-  fun setKeepScreenOn(enabled: Boolean)
   /** Android only: Flutter's own calls are ignored since Android 16. */
   fun showStatusBar(visible: Boolean)
   /** Android: asks the launcher to add the widget. False when it cannot. */
@@ -2421,13 +2384,9 @@ interface AscendHostApi {
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.vibrate$separatedMessageChannelSuffix", codec)
         if (api != null) {
-          channel.setMessageHandler { message, reply ->
-            val args = message as List<Any?>
-            val pulseArg = args[0] as NativePulse
-            val strengthArg = args[1] as Long
-            val followSystemArg = args[2] as Boolean
+          channel.setMessageHandler { _, reply ->
             val wrapped: List<Any?> = try {
-              api.vibrate(pulseArg, strengthArg, followSystemArg)
+              api.vibrate()
               listOf(null)
             } catch (exception: Throwable) {
               MessagesPigeonUtils.wrapError(exception)
@@ -2518,24 +2477,6 @@ interface AscendHostApi {
                 reply.reply(MessagesPigeonUtils.wrapResult(null))
               }
             }
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { message, reply ->
-            val args = message as List<Any?>
-            val enabledArg = args[0] as Boolean
-            val wrapped: List<Any?> = try {
-              api.setKeepScreenOn(enabledArg)
-              listOf(null)
-            } catch (exception: Throwable) {
-              MessagesPigeonUtils.wrapError(exception)
-            }
-            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

@@ -3,14 +3,12 @@ import 'dart:async';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,6 +39,11 @@ final class PhoneClock extends Notifier<bool> {
     if (ref.mounted) state = uses24Hours;
   }
 }
+
+/// False on devices without a vibration motor.
+final canVibrateProvider = FutureProvider<bool>(
+  (ref) => ref.watch(servicesProvider).device.canVibrate(),
+);
 
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
   SettingsController.new,
@@ -89,7 +92,6 @@ final class PlanFailedNotifier extends Notifier<bool> {
 /// Runs [Replanner], merging bursts of requests into one.
 final class ReplanController extends Notifier<ReplanReport?> {
   static const _debounce = Duration(milliseconds: 400);
-  static const _later = Duration(seconds: 30);
 
   /// Long enough for the background isolate to let go of the database.
   static const _retryAfter = Duration(seconds: 2);
@@ -104,13 +106,6 @@ final class ReplanController extends Notifier<ReplanReport?> {
   void request() {
     _timer?.cancel();
     _timer = Timer(_debounce, () => unawaited(runNow()));
-  }
-
-  /// For changes that come one after the other for minutes, such as answers
-  /// while reviewing. A request that is waiting already goes first.
-  void requestLater() {
-    if (_timer?.isActive ?? false) return;
-    _timer = Timer(_later, () => unawaited(runNow()));
   }
 
   /// Null when it failed, also at the second attempt.
@@ -224,16 +219,6 @@ final hijriOfDayProvider = Provider.autoDispose.family<HijriDate?, CivilDate>((
       .valueOrNull;
 });
 
-final activeAthkarProvider = Provider.autoDispose<AthkarWindow?>((ref) {
-  final schedule = ref.watch(prayerScheduleProvider);
-  if (schedule == null) return null;
-  return const AthkarWindows().active(
-    schedule,
-    ref.watch(settingsProvider.select((s) => s.athkar)),
-    ref.watch(nowProvider),
-  );
-});
-
 extension FormatterContext on WidgetRef {
   Formatter formatter(BuildContext context) => Formatter(
     AppLocalizations.of(context),
@@ -244,22 +229,12 @@ extension FormatterContext on WidgetRef {
   );
 }
 
-extension WordsUnderArabic on WidgetRef {
-  /// Whether [words] stand under the Arabic at [place]. Until the user decides
-  /// all of them do, but in Arabic only the reward does.
-  bool shows(BuildContext context, Words words, TextPlace place) =>
-      watch(
-        settingsProvider.select((s) => s.appearance.words[(words, place)]),
-      ) ??
-      (words == Words.reward || context.languageCode != 'ar');
-}
-
 extension LocalizedContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 
   /// The app's language, as a two letter code.
   String get languageCode => Localizations.localeOf(this).languageCode;
 
-  /// Whether Arabic names of prayers and surahs need no Latin beside them.
+  /// Whether Arabic names of prayers need no Latin beside them.
   bool get readsArabic => const {'ar', 'ur'}.contains(languageCode);
 }

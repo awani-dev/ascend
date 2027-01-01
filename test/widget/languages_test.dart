@@ -1,46 +1,23 @@
-import 'dart:async';
-
 import 'package:ascend/app.dart';
-import 'package:ascend/core/data/databases.dart';
-import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
-import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
-import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
-import 'package:ascend/features/zad/domain/challenge.dart';
-import 'package:ascend/features/zad/domain/hifz.dart';
-import 'package:ascend/features/zad/domain/zad_settings.dart';
-import 'package:ascend/features/zad/presentation/challenge_card.dart';
-import 'package:ascend/features/zad/presentation/challenge_providers.dart';
-import 'package:ascend/features/zad/presentation/covered_ayahs.dart';
-import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/hifz_session_end.dart';
-import 'package:ascend/features/zad/presentation/narration.dart';
-import 'package:ascend/features/zad/presentation/pause_tile.dart';
-import 'package:ascend/features/zad/presentation/zad_providers.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../support/assets.dart';
 import '../support/fakes.dart';
 import '../support/tester.dart';
 
 final _pages = [
   ...[
     '/',
-    '/quran',
-    '/athkar',
     '/alarms',
     '/settings',
     '/calendar',
@@ -48,21 +25,14 @@ final _pages = [
     '/month',
     '/forbidden-times',
   ],
-  ...['/moon', '/qibla', '/tasbeeh', '/tasbeeh/beforeSleep'],
+  ...['/moon', '/qibla'],
   ...['/location', '/reliability'],
-  ...['/read-athkar/morning', '/read/2/255', '/read'],
-  '/zad',
-  '/zad/hifz',
-  '/zad/milestones',
-  '/zad/challenge/later',
-  for (final challenge in Challenge.values) '/zad/challenge/${challenge.name}',
 ];
 
 /// Every page in every language, on a small phone with larger text. Words
 /// that do not fit show up as an overflow, which fails the test.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final assets = shippedDatabases();
 
   setUpAll(initializeDateFormatting);
 
@@ -150,8 +120,6 @@ void main() {
           // Shows everything about the full adhan.
           customSounds: const {'mine.mp3': 'Adhan'},
         ),
-        quran: SqliteQuranRepository(assets, openInMemoryUserDatabase()),
-        athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
       );
       await app.services.alarms.save(
         const Alarm(id: AlarmId('a'), repeat: WeeklyRepeat({1, 4}, every: 2)),
@@ -174,7 +142,7 @@ void main() {
         check(path);
         // What starts below the screen is only laid out once it is near.
         final list = find.byType(Scrollable).hitTestable();
-        if (path == '/qibla' || path.startsWith('/read')) continue;
+        if (path == '/qibla') continue;
         if (list.evaluate().isEmpty) continue;
         for (var i = 0; i < 3; i++) {
           await tester.drag(
@@ -187,120 +155,6 @@ void main() {
         await settle();
         check('$path, further down');
       }
-      // A session with every step: a verse to review, one to learn, the end.
-      final day = CivilDate(2026, 3, 10);
-      await app.services.zad.save([
-        HifzAyah(
-          ref: (surah: 112, ayah: 1),
-          place: 0,
-          memory: Memory(step: 2, due: day, last: day.addDays(-4)),
-          slips: const {1: 2},
-        ),
-        const HifzAyah(ref: (surah: 112, ayah: 2), place: 1),
-      ]);
-      router.go('/');
-      await settle();
-      final scope = ProviderScope.containerOf(
-        tester.element(find.byType(Scaffold).first),
-      )..invalidate(hifzProvider);
-      await scope
-          .read(settingsProvider.notifier)
-          .change(
-            (s) => s.copyWith(
-              zad: const ZadSettings(
-                withDhikr: true,
-                reminder: PrayerAnchor(Prayer.isha),
-              ),
-              notifications: s.notifications.copyWith(
-                quietHours: () => (
-                  start: const MinuteOfDay(18 * 60),
-                  end: const MinuteOfDay(4 * 60),
-                ),
-              ),
-            ),
-          );
-      for (final path in ['/', '/section/quran']) {
-        router.go(path);
-        await settle();
-        check('$path, with a reminder');
-      }
-      expect(find.byType(PauseTile, skipOffstage: false), findsOne);
-      await tester.ensureVisible(find.byType(PauseTile, skipOffstage: false));
-      await settle();
-      check('the settings of Zad');
-      await tester.tap(find.byType(PauseTile));
-      await settle();
-      expect(find.byType(Narration), findsOne);
-      check('the choices of a pause');
-      await tester.binding.handlePopRoute();
-      await settle();
-      unawaited(scope.read(zadDaysProvider.notifier).pause(last: day));
-      await settle();
-      expect(find.byType(PausedNotice), findsOne);
-      check('a pause in the settings');
-      for (final path in ['/quran', '/zad', '/zad/hifz']) {
-        router.go(path);
-        await settle();
-        expect(find.byType(PausedNotice), findsOne);
-        check('$path, during a pause');
-      }
-      unawaited(scope.read(zadDaysProvider.notifier).resume());
-      await settle();
-      for (final path in ['/quran', '/zad', '/zad/hifz', '/zad/session']) {
-        router.go(path);
-        await settle();
-        check('$path, with verses');
-      }
-      expect(find.byType(CoveredAyahs), findsOne);
-      for (var i = 0; i < 20; i++) {
-        final next = find.byType(FilledButton).hitTestable();
-        if (find.byType(CoveredAyahs).evaluate().isEmpty) break;
-        await tester.ensureVisible(next.first);
-        await tester.tap(next.first, warnIfMissed: false);
-        await settle();
-        check('step ${i + 1} of a session');
-      }
-      expect(find.byType(HifzSessionEnd), findsOne);
-      // The challenges to choose from, one that runs, one whose days are over
-      // and one that is complete. The session left milestones behind.
-      router.go('/zad');
-      await settle();
-      final card = find.byType(ChallengeCard);
-      await tester.scrollUntilVisible(
-        card,
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(card);
-      await settle();
-      await tester.tap(card);
-      await settle();
-      expect(find.byType(BottomSheet), findsOne);
-      check('the challenges to choose from');
-      await tester.binding.handlePopRoute();
-      await settle();
-      for (final run in [
-        ChallengeRun(challenge: Challenge.mulk, first: day, days: 30),
-        ChallengeRun(
-          challenge: Challenge.kahf,
-          first: day.addDays(-20),
-          days: 7,
-        ),
-        ChallengeRun(challenge: Challenge.firm, first: day, surahs: const [1]),
-      ]) {
-        await app.services.zad.saveChallenge(run);
-        scope.invalidate(challengeProvider);
-        await settle();
-        check('${run.challenge.name} on the Zad page');
-        router.go('/zad/challenge/${run.challenge.name}');
-        await settle();
-        check('${run.challenge.name}, running');
-        router.go('/zad');
-        await settle();
-      }
-      router.go('/zad/milestones');
-      await settle();
-      check('the milestones');
       for (final name in ['all', 'jumuah', 'at-duha']) {
         router.go('/reminder/$name');
         await settle();
@@ -324,27 +178,4 @@ void main() {
       expect(problems, isEmpty);
     });
   }
-
-  testWidgets('the digits of the athkar follow the settings', (tester) async {
-    for (final hasArabicDigits in [false, true]) {
-      final app = TestApp(
-        now: local('Africa/Algiers', 2026, 3, 10, 13),
-        athkar: SqliteAthkarRepository(assets, openInMemoryUserDatabase()),
-        settings: AppSettings(
-          onboarded: true,
-          place: algiers,
-          display: DisplaySettings(
-            language: AppLanguage.arabic,
-            arabicDigits: hasArabicDigits,
-          ),
-        ),
-      );
-      await tester.open(app, '/read-athkar/morning');
-      final latin = find.textContaining(RegExp('[0-9]'));
-      final arabic = find.textContaining(RegExp('[٠-٩]'));
-      expect(hasArabicDigits ? arabic : latin, findsWidgets);
-      expect(hasArabicDigits ? latin : arabic, findsNothing);
-      await tester.leave();
-    }
-  });
 }

@@ -577,14 +577,6 @@ enum NativeSettingsTarget: Int, CaseIterable {
   case alarmChannel = 9
 }
 
-/// What a short vibration while counting stands for.
-enum NativePulse: Int, CaseIterable {
-  case count = 0
-  case change = 1
-  case milestone = 2
-  case complete = 3
-}
-
 enum NativeTriggerKind: Int, CaseIterable {
   case reminder = 0
   case alarm = 1
@@ -632,9 +624,6 @@ struct NativeReminder: Hashable, CustomStringConvertible {
   var title: String
   var body: String
   var delivery: NativeDelivery
-  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
-  /// its icon does. Android only.
-  var page: String? = nil
   /// The time a reminder in advance is about. Android counts down to it.
   var targetMs: Int64? = nil
   /// Android only.
@@ -652,12 +641,11 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     let title = pigeonVar_list[2] as! String
     let body = pigeonVar_list[3] as! String
     let delivery = pigeonVar_list[4] as! NativeDelivery
-    let page: String? = nilOrValue(pigeonVar_list[5])
-    let targetMs: Int64? = nilOrValue(pigeonVar_list[6])
-    let vibration = pigeonVar_list[7] as! NativeVibration
-    let soundId = pigeonVar_list[8] as! String
-    let volume = pigeonVar_list[9] as! Int64
-    let customSoundPath: String? = nilOrValue(pigeonVar_list[10])
+    let targetMs: Int64? = nilOrValue(pigeonVar_list[5])
+    let vibration = pigeonVar_list[6] as! NativeVibration
+    let soundId = pigeonVar_list[7] as! String
+    let volume = pigeonVar_list[8] as! Int64
+    let customSoundPath: String? = nilOrValue(pigeonVar_list[9])
 
     return NativeReminder(
       id: id,
@@ -665,7 +653,6 @@ struct NativeReminder: Hashable, CustomStringConvertible {
       title: title,
       body: body,
       delivery: delivery,
-      page: page,
       targetMs: targetMs,
       vibration: vibration,
       soundId: soundId,
@@ -680,7 +667,6 @@ struct NativeReminder: Hashable, CustomStringConvertible {
       title,
       body,
       delivery,
-      page,
       targetMs,
       vibration,
       soundId,
@@ -692,7 +678,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.delivery, rhs.delivery) && MessagesPigeonInternal.deepEquals(lhs.page, rhs.page) && MessagesPigeonInternal.deepEquals(lhs.targetMs, rhs.targetMs) && MessagesPigeonInternal.deepEquals(lhs.vibration, rhs.vibration) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath)
+    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.atMs, rhs.atMs) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.body, rhs.body) && MessagesPigeonInternal.deepEquals(lhs.delivery, rhs.delivery) && MessagesPigeonInternal.deepEquals(lhs.targetMs, rhs.targetMs) && MessagesPigeonInternal.deepEquals(lhs.vibration, rhs.vibration) && MessagesPigeonInternal.deepEquals(lhs.soundId, rhs.soundId) && MessagesPigeonInternal.deepEquals(lhs.volume, rhs.volume) && MessagesPigeonInternal.deepEquals(lhs.customSoundPath, rhs.customSoundPath)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -702,7 +688,6 @@ struct NativeReminder: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: title, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: body, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: delivery, hasher: &hasher)
-    MessagesPigeonInternal.deepHash(value: page, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: targetMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: vibration, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: soundId, hasher: &hasher)
@@ -711,7 +696,7 @@ struct NativeReminder: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "NativeReminder(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), delivery: \(String(describing: delivery)), page: \(String(describing: page)), targetMs: \(String(describing: targetMs)), vibration: \(String(describing: vibration)), soundId: \(String(describing: soundId)), volume: \(String(describing: volume)), customSoundPath: \(String(describing: customSoundPath)))"
+    return "NativeReminder(id: \(String(describing: id)), atMs: \(String(describing: atMs)), title: \(String(describing: title)), body: \(String(describing: body)), delivery: \(String(describing: delivery)), targetMs: \(String(describing: targetMs)), vibration: \(String(describing: vibration)), soundId: \(String(describing: soundId)), volume: \(String(describing: volume)), customSoundPath: \(String(describing: customSoundPath)))"
   }
 }
 
@@ -1844,76 +1829,70 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
     case 133:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativePulse(rawValue: enumResultAsInt)
+        return NativeTriggerKind(rawValue: enumResultAsInt)
       }
       return nil
     case 134:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativeTriggerKind(rawValue: enumResultAsInt)
+        return NativeNotificationIcon(rawValue: enumResultAsInt)
       }
       return nil
     case 135:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativeNotificationIcon(rawValue: enumResultAsInt)
+        return NativeWidgetKind(rawValue: enumResultAsInt)
       }
       return nil
     case 136:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativeWidgetKind(rawValue: enumResultAsInt)
+        return NativeWidgetTheme(rawValue: enumResultAsInt)
       }
       return nil
     case 137:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativeWidgetTheme(rawValue: enumResultAsInt)
+        return NativeCalibration(rawValue: enumResultAsInt)
       }
       return nil
     case 138:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return NativeCalibration(rawValue: enumResultAsInt)
-      }
-      return nil
-    case 139:
-      let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
-      if let enumResultAsInt = enumResultAsInt {
         return NativeSatelliteState(rawValue: enumResultAsInt)
       }
       return nil
-    case 140:
+    case 139:
       return NativeReminder.fromList(self.readValue() as! [Any?])
-    case 141:
+    case 140:
       return NativeAlarm.fromList(self.readValue() as! [Any?])
-    case 142:
+    case 141:
       return NativeMoment.fromList(self.readValue() as! [Any?])
-    case 143:
+    case 142:
       return NativeTimelineEntry.fromList(self.readValue() as! [Any?])
-    case 144:
+    case 143:
       return NativeHijriLabel.fromList(self.readValue() as! [Any?])
-    case 145:
+    case 144:
       return NativeStrings.fromList(self.readValue() as! [Any?])
-    case 146:
+    case 145:
       return NativePalette.fromList(self.readValue() as! [Any?])
-    case 147:
+    case 146:
       return NativeStyle.fromList(self.readValue() as! [Any?])
-    case 148:
+    case 147:
       return NativeSilence.fromList(self.readValue() as! [Any?])
-    case 149:
+    case 148:
       return NativePlan.fromList(self.readValue() as! [Any?])
-    case 150:
+    case 149:
       return NativeStatus.fromList(self.readValue() as! [Any?])
-    case 151:
+    case 150:
       return NativePending.fromList(self.readValue() as! [Any?])
-    case 152:
+    case 151:
       return NativeHeading.fromList(self.readValue() as! [Any?])
-    case 153:
+    case 152:
       return NativeMotion.fromList(self.readValue() as! [Any?])
-    case 154:
+    case 153:
       return NativeSatellites.fromList(self.readValue() as! [Any?])
-    case 155:
+    case 154:
       return NativeMagneticField.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -1935,74 +1914,71 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? NativeSettingsTarget {
       super.writeByte(132)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativePulse {
+    } else if let value = value as? NativeTriggerKind {
       super.writeByte(133)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeTriggerKind {
+    } else if let value = value as? NativeNotificationIcon {
       super.writeByte(134)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeNotificationIcon {
+    } else if let value = value as? NativeWidgetKind {
       super.writeByte(135)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeWidgetKind {
+    } else if let value = value as? NativeWidgetTheme {
       super.writeByte(136)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeWidgetTheme {
+    } else if let value = value as? NativeCalibration {
       super.writeByte(137)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeCalibration {
+    } else if let value = value as? NativeSatelliteState {
       super.writeByte(138)
       super.writeValue(value.rawValue)
-    } else if let value = value as? NativeSatelliteState {
-      super.writeByte(139)
-      super.writeValue(value.rawValue)
     } else if let value = value as? NativeReminder {
-      super.writeByte(140)
+      super.writeByte(139)
       super.writeValue(value.toList())
     } else if let value = value as? NativeAlarm {
-      super.writeByte(141)
+      super.writeByte(140)
       super.writeValue(value.toList())
     } else if let value = value as? NativeMoment {
-      super.writeByte(142)
+      super.writeByte(141)
       super.writeValue(value.toList())
     } else if let value = value as? NativeTimelineEntry {
-      super.writeByte(143)
+      super.writeByte(142)
       super.writeValue(value.toList())
     } else if let value = value as? NativeHijriLabel {
-      super.writeByte(144)
+      super.writeByte(143)
       super.writeValue(value.toList())
     } else if let value = value as? NativeStrings {
-      super.writeByte(145)
+      super.writeByte(144)
       super.writeValue(value.toList())
     } else if let value = value as? NativePalette {
-      super.writeByte(146)
+      super.writeByte(145)
       super.writeValue(value.toList())
     } else if let value = value as? NativeStyle {
-      super.writeByte(147)
+      super.writeByte(146)
       super.writeValue(value.toList())
     } else if let value = value as? NativeSilence {
-      super.writeByte(148)
+      super.writeByte(147)
       super.writeValue(value.toList())
     } else if let value = value as? NativePlan {
-      super.writeByte(149)
+      super.writeByte(148)
       super.writeValue(value.toList())
     } else if let value = value as? NativeStatus {
-      super.writeByte(150)
+      super.writeByte(149)
       super.writeValue(value.toList())
     } else if let value = value as? NativePending {
-      super.writeByte(151)
+      super.writeByte(150)
       super.writeValue(value.toList())
     } else if let value = value as? NativeHeading {
-      super.writeByte(152)
+      super.writeByte(151)
       super.writeValue(value.toList())
     } else if let value = value as? NativeMotion {
-      super.writeByte(153)
+      super.writeByte(152)
       super.writeValue(value.toList())
     } else if let value = value as? NativeSatellites {
-      super.writeByte(154)
+      super.writeByte(153)
       super.writeValue(value.toList())
     } else if let value = value as? NativeMagneticField {
-      super.writeByte(155)
+      super.writeByte(154)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)
@@ -2051,9 +2027,8 @@ protocol AscendHostApi {
   func shareFile(name: String, mimeType: String, bytes: FlutterStandardTypedData) throws
   func previewSound(soundId: String, customSoundPath: String?, volume: Int64) throws
   func stopPreview() throws
-  /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-  /// only while touch vibration is on in the system settings.
-  func vibrate(pulse: NativePulse, strength: Int64, followSystem: Bool) throws
+  /// Gives a short vibration, unless the phone is silent.
+  func vibrate() throws
   /// Lets the user feel a reminder vibration. Android only.
   func previewVibration(vibration: NativeVibration) throws
   func canVibrate() throws -> Bool
@@ -2063,7 +2038,6 @@ protocol AscendHostApi {
   /// changes it once the app is out of sight.
   func appIcon() throws -> String?
   func setAppIcon(name: String, completion: @escaping (Result<Void, Error>) -> Void)
-  func setKeepScreenOn(enabled: Bool) throws
   /// Android only: Flutter's own calls are ignored since Android 16.
   func showStatusBar(visible: Bool) throws
   /// Android: asks the launcher to add the widget. False when it cannot.
@@ -2316,17 +2290,12 @@ class AscendHostApiSetup {
     } else {
       stopPreviewChannel.setMessageHandler(nil)
     }
-    /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-    /// only while touch vibration is on in the system settings.
+    /// Gives a short vibration, unless the phone is silent.
     let vibrateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.vibrate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
-      vibrateChannel.setMessageHandler { message, reply in
-        let args = message as! [Any?]
-        let pulseArg = args[0] as! NativePulse
-        let strengthArg = args[1] as! Int64
-        let followSystemArg = args[2] as! Bool
+      vibrateChannel.setMessageHandler { _, reply in
         do {
-          try api.vibrate(pulse: pulseArg, strength: strengthArg, followSystem: followSystemArg)
+          try api.vibrate()
           reply(wrapResult(nil))
         } catch {
           reply(wrapError(error))
@@ -2411,21 +2380,6 @@ class AscendHostApiSetup {
       }
     } else {
       setAppIconChannel.setMessageHandler(nil)
-    }
-    let setKeepScreenOnChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
-    if let api = api {
-      setKeepScreenOnChannel.setMessageHandler { message, reply in
-        let args = message as! [Any?]
-        let enabledArg = args[0] as! Bool
-        do {
-          try api.setKeepScreenOn(enabled: enabledArg)
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
-        }
-      }
-    } else {
-      setKeepScreenOnChannel.setMessageHandler(nil)
     }
     /// Android only: Flutter's own calls are ignored since Android 16.
     let showStatusBarChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.showStatusBar\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)

@@ -1,4 +1,3 @@
-import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -68,18 +67,12 @@ abstract interface class DevicePlatform {
   });
   Future<void> stopPreview();
 
-  /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-  /// only while touch vibration is on in the system settings.
-  Future<void> vibrate(
-    HapticCue cue,
-    int strength, {
-    required bool followSystem,
-  });
+  /// Gives a short vibration, unless the phone is silent.
+  Future<void> vibrate();
 
   /// Lets the user feel how a reminder vibrates.
   Future<void> previewVibration(ReminderVibration vibration);
   Future<bool> canVibrate();
-  Future<void> keepScreenOn({required bool enabled});
 
   /// The app icon in use. Null where the user cannot choose one.
   Future<AppIcon?> appIcon();
@@ -192,20 +185,7 @@ final class NativeDevicePlatform implements DevicePlatform {
       _host.previewVibration(vibration.native);
 
   @override
-  Future<void> vibrate(
-    HapticCue cue,
-    int strength, {
-    required bool followSystem,
-  }) => _host.vibrate(
-    switch (cue) {
-      HapticCue.count => native.NativePulse.count,
-      HapticCue.change => native.NativePulse.change,
-      HapticCue.milestone => native.NativePulse.milestone,
-      HapticCue.complete => native.NativePulse.complete,
-    },
-    strength,
-    followSystem,
-  );
+  Future<void> vibrate() => _host.vibrate();
 
   @override
   Future<bool> canVibrate() => _host.canVibrate();
@@ -218,10 +198,6 @@ final class NativeDevicePlatform implements DevicePlatform {
 
   @override
   Future<void> setAppIcon(AppIcon icon) => _host.setAppIcon(icon.name);
-
-  @override
-  Future<void> keepScreenOn({required bool enabled}) =>
-      _host.setKeepScreenOn(enabled);
 
   @override
   Future<void> showStatusBar({required bool visible}) => isAndroid

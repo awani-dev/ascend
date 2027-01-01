@@ -116,7 +116,7 @@ class Notifications(private val context: Context) {
                 },
             )
             .setVisibility(reminderVisibility())
-            .setContentIntent(TriggerScheduler.openAppIntent(context, reminder.page))
+            .setContentIntent(TriggerScheduler.openAppIntent(context))
             .setAutoCancel(true)
             .setShowWhen(true)
             .setWhen(reminder.atMs)
@@ -155,7 +155,7 @@ class Notifications(private val context: Context) {
             .setMessage(reminder.title, reminder.body)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(reminderVisibility())
-            .setContentIntent(TriggerScheduler.openAppIntent(context, reminder.page))
+            .setContentIntent(TriggerScheduler.openAppIntent(context))
             .setDeleteIntent(stop)
             .addAction(0, strings?.stop ?: "Stop", stop)
             .build()

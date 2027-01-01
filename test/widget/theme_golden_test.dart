@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:ascend/app.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:flutter/services.dart';
@@ -41,23 +38,14 @@ void main() {
   setUpAll(() async {
     await initializeDateFormatting();
     // Real fonts, so the images are readable.
-    final amiri = FontLoader('Amiri')
-      ..addFont(rootBundle.load('assets/fonts/Amiri-Regular.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Amiri-Bold.ttf'));
-    await amiri.load();
+    for (final font in ['Inter', 'Cairo']) {
+      await (FontLoader(
+        font,
+      )..addFont(rootBundle.load('assets/fonts/$font-Variable.ttf'))).load();
+    }
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
-    // Android's own font, from the copy that comes with the Flutter SDK.
-    final sdk = Platform.environment['FLUTTER_ROOT']!;
-    final roboto = FontLoader('Roboto');
-    for (final weight in ['Light', 'Regular', 'Medium', 'Bold']) {
-      final file = File(
-        '$sdk/bin/cache/artifacts/material_fonts/Roboto-$weight.ttf',
-      );
-      roboto.addFont(file.readAsBytes().then(ByteData.sublistView));
-    }
-    await roboto.load();
   });
 
   for (final MapEntry(key: name, value: appearance) in _themes.entries) {
@@ -118,32 +106,6 @@ void main() {
     ].map((c) => c.computeLuminance()).toList();
     for (var i = 1; i < tones.length; i++) {
       expect(tones[i], greaterThan(tones[i - 1]));
-    }
-  });
-
-  test('every page colour of the Quran meets WCAG AA', () {
-    for (final settings in _themes.values) {
-      final app = settings.themeMode == AppThemeMode.light
-          ? AscendTheme.light(settings)
-          : AscendTheme.dark(settings);
-      for (final page in QuranPage.values) {
-        final c = AscendTheme.page(app, settings, page).colorScheme;
-        for (final (front, back) in [
-          (c.onSurface, c.surface),
-          (c.onSurface, c.surfaceContainer),
-          (c.onSurfaceVariant, c.surface),
-          (c.onSurfaceVariant, c.surfaceContainer),
-          (c.primary, c.surface),
-          (c.onPrimaryContainer, c.primaryContainer),
-          (c.onTertiaryContainer, c.tertiaryContainer),
-        ]) {
-          expect(
-            contrast(front, back),
-            greaterThanOrEqualTo(4.5),
-            reason: page.name,
-          );
-        }
-      }
     }
   });
 

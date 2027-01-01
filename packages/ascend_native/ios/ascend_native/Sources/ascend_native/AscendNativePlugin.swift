@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreHaptics
 import CoreLocation
 import Flutter
 import UIKit
@@ -8,7 +9,6 @@ import WidgetKit
 public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     private var preview: AVAudioPlayer?
     private var strings: NativeStrings?
-    private lazy var haptics = Haptics()
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         let plugin = AscendNativePlugin()
@@ -130,8 +130,8 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     }
 
     /// iOS always applies its own haptics setting.
-    func vibrate(pulse: NativePulse, strength: Int64, followSystem: Bool) throws {
-        haptics.play(pulse, strength: strength)
+    func vibrate() throws {
+        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
     }
 
     /// iOS alone decides how notifications vibrate.
@@ -140,7 +140,9 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
     /// Only the Android settings offer this.
     func showReminder(reminder: NativeReminder) throws {}
 
-    func canVibrate() throws -> Bool { Haptics.supported }
+    func canVibrate() throws -> Bool {
+        CHHapticEngine.capabilitiesForHardware().supportsHaptics
+    }
 
     /// The pattern for the hour has an "a" where AM and PM are written.
     func uses24Hours() throws -> Bool {
@@ -163,10 +165,6 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
                 completion(error.map { .failure($0) } ?? .success(()))
             }
         }
-    }
-
-    func setKeepScreenOn(enabled: Bool) throws {
-        UIApplication.shared.isIdleTimerDisabled = enabled
     }
 
     /// Flutter does this itself on iOS.

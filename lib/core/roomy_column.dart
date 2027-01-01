@@ -41,7 +41,7 @@ class RenderRoomyColumn extends RenderBox
   new(this._spacing, {required this._keepsScale});
 
   /// Rows that are higher than this look empty, as on a tablet.
-  static const _most = 1.35;
+  static const _most = 1.6;
 
   double _factor = 1;
 

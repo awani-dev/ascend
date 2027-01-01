@@ -102,15 +102,8 @@ class DataSettingsView extends ConsumerWidget {
       text: [
         if (summary.savedAt case final at?)
           l10n.backupFrom(_date(context, ref, at)),
-        if (summary.counts case (
-          :final alarms,
-          :final bookmarks,
-          :final readings,
-        ))
-          format.digits(
-            '${l10n.navAlarms}: $alarms · ${l10n.bookmarks}: $bookmarks · '
-            '${l10n.readings}: $readings',
-          ),
+        if (summary.alarms case final alarms?)
+          format.digits('${l10n.navAlarms}: $alarms'),
         l10n.importHint,
         format.digits(l10n.undoForDays),
       ].join('\n\n'),

@@ -1,6 +1,6 @@
 # Ascend
 
-A Flutter app for prayer times, Quran, athkar and alarms, for Android and iOS. It works without a network and must stay that way: no `INTERNET` permission, no analytics.
+A Flutter app for prayer times, alarms, Qibla and the Hijri calendar, for Android and iOS. It works without a network and must stay that way: no `INTERNET` permission, no analytics.
 
 - [PLAN.md](PLAN.md): numbered decisions and their reasons. Read the ones on your topic before changing behaviour, and add one for each new decision.
 - [DESIGN.md](DESIGN.md): colours, spacing, motion. [PRODUCT.md](PRODUCT.md): what the app is for.
@@ -40,7 +40,6 @@ test/support/              fakes, a phone, and AppTester for whole pages
 - A `build` method that no longer fits on two screens becomes several small widgets. Plain lists, such as the routes or a page of settings, may stay long.
 
 - The children of a `pageList` load one by one, and each is a stop of its own for screen readers. To share a few of them, write a function that returns a list, not a widget with a `Column`.
-- The Quran reader and the memorizing session have a page colour of their own. A widget inside takes its colours from its own `context`.
 
 ## Use what is there
 

@@ -1,11 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/quran/presentation/quran_actions.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
+import 'package:ascend/core/fonts.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqlite3/sqlite3.dart';
 
 /// The characters a TrueType font has glyphs for, from its `cmap` table.
 Set<int> _coverage(String path) {
@@ -48,133 +46,60 @@ Set<int> _coverage(String path) {
   return found;
 }
 
-/// Every file declared for a family in the pubspec.
-Map<String, List<String>> _declared() {
-  final families = <String, List<String>>{};
-  var family = '';
-  for (final line in File('pubspec.yaml').readAsLinesSync()) {
-    if (line.contains('- family: ')) family = line.split(': ').last.trim();
-    if (line.contains('- asset: ')) {
-      (families[family] ??= []).add(line.split(': ').last.trim());
-    }
-  }
-  return families;
-}
-
-Set<int> _characters(Iterable<String> texts) =>
-    {for (final text in texts) ...text.runes}..removeAll([0x0A, 0x0D]);
+String _file(String family) => 'assets/fonts/$family-Variable.ttf';
 
 void main() {
-  final declared = _declared();
-
-  /// The blessing sign is one drawing of its own, so the default font may
-  /// lend it. Letters must never come from two fonts.
-  final blessing = {0xFDFA}
-      .intersection(_coverage('assets/fonts/Amiri-Regular.ttf'));
-
-  void expectCovers(AppFont font, Set<int> characters) {
-    for (final file in declared[font.family]!) {
-      final missing = characters
-          .difference(_coverage(file))
-          .difference(blessing);
-      expect(
-        missing.map((c) => 'U+${c.toRadixString(16)}').toList(),
-        isEmpty,
-        reason: '${font.label}: $file',
+  test('each language has all its letters in its main font', () {
+    for (final language in AppLanguage.values) {
+      // Neither font has these scripts, so the phone draws them.
+      if (const {'bn', 'hi', 'zh'}.contains(language.code)) continue;
+      final fonts = appFonts(language);
+      final characters = {
+        ...File('lib/l10n/app_${language.code}.arb').readAsStringSync().runes,
+      };
+      // Names such as "Ascend" stay in Latin letters, which the second font
+      // may lend. A word never takes its letters from two.
+      final script = RegExp(
+        language.isRightToLeft ? r'\p{Script=Arabic}' : r'\p{L}',
+        unicode: true,
       );
-    }
-  }
-
-  test('every font has all letters and marks of the athkar', () {
-    final db = sqlite3.open('assets/data/athkar.db', mode: OpenMode.readOnly);
-    final characters = _characters([
-      for (final row in db.select('SELECT ar FROM dhikr')) row['ar'] as String,
-      for (final item in tasbeehList)
-        for (final step in item.steps) step.arabic,
-    ]);
-    db.close();
-    for (final font in ArabicFont.values) {
-      // A text with a sign the font lacks is shown in the default font.
-      expectCovers(font, characters.difference({...font.lacks.runes}));
+      final own = characters.where((c) => script.hasMatch(.fromCharCode(c)));
+      String names(Iterable<int> missing) =>
+          missing.map((c) => 'U+${c.toRadixString(16)}').join(' ');
       expect(
-        font.forText('a${font.lacks}'),
-        font.lacks.isEmpty ? font : ArabicFont.amiri,
+        names(own.toSet().difference(_coverage(_file(fonts.first)))),
+        // The blessing sign is one drawing of its own, from the phone.
+        anyOf('', 'U+fdfa'),
+        reason: language.name,
       );
     }
   });
 
-  test('every Quran font has all signs of the Quran', () {
-    final db = sqlite3.open('assets/data/quran.db', mode: OpenMode.readOnly);
-    final characters = _characters([
-      for (final row in db.select('SELECT text FROM ayah'))
-        row['text'] as String,
-      ayahMarker(1234567890),
-    ]);
-    db.close();
-    for (final font in QuranFont.values) {
-      expectCovers(font, characters);
-    }
-  });
-
-  test('every app font has the letters of the languages in Latin script', () {
-    Set<int> letters(List<String> languages) => _characters([
-      'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-      'àâæçéèêëîïôœùûüÿÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸ’‘“”«»…–·%+/×−',
-      for (final code in languages)
-        File('lib/l10n/app_$code.arb').readAsStringSync(),
-    ]);
-    for (final font in InterfaceFont.values) {
-      if (font.family == null) continue;
-      expectCovers(font, letters(['en', 'fr', 'es', 'pt', 'de', 'id']));
-      if (font.hasTurkish) expectCovers(font, letters(['tr']));
+  test('only the two fonts are part of the app, with their licences', () {
+    final declared = [
+      for (final line in File('pubspec.yaml').readAsLinesSync())
+        if (line.contains('- asset: ')) line.split(': ').last.trim(),
+    ];
+    expect(declared, [_file('Cairo'), _file('Inter')]);
+    expect([
+      for (final file in Directory('assets/fonts').listSync())
+        file.path.replaceAll(r'\', '/'),
+    ], unorderedEquals(declared));
+    for (final name in ['cairo', 'inter']) {
       expect(
-        font.forLanguage('tr'),
-        font.hasTurkish ? font : InterfaceFont.system,
+        File('assets/licenses/$name.txt').readAsStringSync(),
+        contains('SIL OPEN FONT LICENSE'),
       );
     }
   });
 
-  test('the meanings of the Quran never mix two fonts', () {
-    final db = sqlite3.open('assets/data/quran.db', mode: OpenMode.readOnly);
-    final english = <String>[];
-    final arabic = <String>[];
-    for (final row in db.select('SELECT * FROM meaning')) {
-      english.addAll([row['english'] as String, row['footnotes'] as String]);
-      arabic.addAll([row['muyassar'] as String, row['mukhtasar'] as String]);
+  test('a file is taken for a font only when it is one', () {
+    for (final family in ['Cairo', 'Inter']) {
+      expect(isFont(File(_file(family)).readAsBytesSync()), isTrue);
     }
-    db.close();
-    for (final font in InterfaceFont.values) {
-      if (font.forTranslation.family == null) continue;
-      expectCovers(font, _characters(english));
-    }
-    for (final font in ArabicFont.values) {
-      expectCovers(font, _characters(arabic).difference({...font.lacks.runes}));
-    }
-  });
-
-  test('every bundled font comes with its license', () {
-    for (final name in [
-      'amiri',
-      'amiri_quran',
-      'scheherazade_new',
-      'noto_naskh_arabic',
-      'lateef',
-      'harmattan',
-      'cairo',
-      'figtree',
-      'atkinson_hyperlegible',
-      'lora',
-      'markazi_text',
-      'noto_kufi_arabic',
-      'ibm_plex_sans_arabic',
-      'tajawal',
-      'aref_ruqaa',
-      'inter',
-      'nunito',
-      'lexend',
-    ]) {
-      final text = File('assets/licenses/$name.txt').readAsStringSync();
-      expect(text, contains('SIL Open Font License'.toUpperCase()));
+    expect(isFont(.fromList('OTTO and more bytes'.codeUnits)), isTrue);
+    for (final text in ['', 'OTTO', 'PK and more of a zip file']) {
+      expect(isFont(.fromList(text.codeUnits)), isFalse, reason: text);
     }
   });
 }

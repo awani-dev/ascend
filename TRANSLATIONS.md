@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 351 texts
+## Arabic (`ar`): 177 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -33,17 +33,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | التذكيرات |
 | showPersistent | Show the next prayer | إظهار الصلاة التالية |
 | defaultForAll | All prayers | كل الصلوات |
-| usesDefault | Same as “All prayers” | مثل «كل الصلوات» |
-| useDefault | Use the settings of “All prayers” | استخدام إعدادات «كل الصلوات» |
 | delivery | How it alerts | طريقة التنبيه |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | اختر تسجيلك من خيار الصوت. وحتى ذلك الحين تُشغَّل نغمة قصيرة. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | تصل التذكيرات في هذه الساعات بلا صوت ولا اهتزاز، حتى الفجر إن وقع فيها. أما المنبّهات فترنّ. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | لا يُشغَّل تسجيلك، ويصل التذكير بلا صوت. |
 | alarmDefaultsHint | New alarms start with these. | تبدأ المنبّهات الجديدة بهذه الخيارات. |
 | volumeRamp | Start quietly | البدء بهدوء |
-| dailyResetHint | The counts of all athkar clear at Fajr. | يُصفَّر عدّ كل الأذكار عند الفجر. |
-| resumeReading | Continue reading on the Quran page | «تابع القراءة» في صفحة القرآن |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | يُحفظ موضعك في الحالتين، والزر موجود دائمًا في الشاشة الرئيسية. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | أم القرى (السعودية) |
 | tabular | Fixed pattern | نمط حسابي ثابت |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | استعمله إذا بدأ الشهر في يوم آخر في بلدك. ويتغيّر معه رمضان والأيام البيض والمنبّهات الهجرية. |
@@ -63,13 +58,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | التذكيرات |
 | adhanVolume | Volume of your own sounds | مستوى أصواتك الخاصة |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% تساوي مستوى صوت المنبّه في هاتفك. |
-| pageApp | Same as the app | مثل التطبيق |
 | highLatitudeHint | Another choice for short nights may help. | قد يفيد اختيار آخر لليالي القصيرة. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | تُحسب الآيات التي تقرؤها عبر «تابع القراءة»، كل آية مرة في اليوم. لا يرى هذا أحد غيرك. |
-| saveAthkar | Save these athkar | حفظ هذه الأذكار |
 | tryAgain | Try again | حاول مرة أخرى |
 | settingsLostTitle | Some settings were damaged | بعض الإعدادات تالفة |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | تعذرت قراءتها فعادت إلى قيمها الافتراضية. لم تتأثر المنبّهات والعلامات وتقدم القراءة. يرجى مراجعة مدينتك وتذكيراتك. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | تعذرت قراءتها فعادت إلى قيمها الافتراضية. لم تتأثر المنبّهات. يرجى مراجعة مدينتك وتذكيراتك. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | بعض المنبّهات المحفوظة تالفة ولن ترن. احذفها واضبطها من جديد. |
 | deleteDamagedAlarms | Delete damaged alarms | حذف المنبّهات التالفة |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | تعذر تحميل المنبّهات. أغلق Ascend ثم افتحه من جديد. |
@@ -94,11 +86,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | يعود كل شيء كما كان في {date}. |
 | undone | Everything is back as it was | عاد كل شيء كما كان |
 | backupPrivate | Anyone who has the file can read it, including your location. | كل من لديه الملف يستطيع قراءته، بما فيه موقعك. |
-| notSaved | Your changes were not saved | لم تُحفظ تغييراتك |
+| notSaved | Changes not saved | لم تُحفظ التغييرات |
 | keepEditing | Keep editing | متابعة التعديل |
 | notLoaded | This could not be loaded. | تعذّر تحميل هذا. |
 | timeZoneUnknown | Choose a time zone from the list. | اختر منطقة زمنية من القائمة. |
-| startAgainHint | All counts of these athkar are cleared. | تُصفَّر كل عدّادات هذه الأذكار. |
 | wrongAnswer | Not right. Try again. | غير صحيح. حاول مرة أخرى. |
 | colorGreen | Green | أخضر |
 | colorBlue | Blue | أزرق |
@@ -106,7 +97,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | أحمر |
 | colorOrange | Orange | برتقالي |
 | colorOlive | Olive | زيتوني |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | تظهر أول {count} آية فقط. أضف كلمة لتضييق البحث. |
 | settingsReset | Settings are back to their defaults | عادت الإعدادات إلى الأصل |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | لا يصل أي تذكير. أما المنبّهات فترنّ، ويبقى العدّ التنازلي. |
 | offsetBefore | {offset} before | قبلها بـ {offset} |
@@ -139,19 +129,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | يتبع إعدادات التقويم الهجري لديك. |
 | widgetLook | Appearance of both widgets | مظهر الأداتين |
 | opacityHint | At {percent} your wallpaper shows through. | عند {percent} تظهر خلفية هاتفك من ورائها. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | تعرض الشاشة الرئيسية أذكار الصباح من الفجر حتى ذلك الوقت. |
-| eveningHint | Home offers the evening athkar between these times. | تعرض الشاشة الرئيسية أذكار المساء بين هذين الوقتين. |
-| arrivesAfter | Arrives after {prayer}. | يصل بعد {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | والضغط عليه يفتح الأذكار. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | الصوت والاهتزاز هما المختاران في «كل الصلوات» ضمن إعدادات الإشعارات. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | يبقى العدّ حتى تختار «البدء من جديد». أما عدّاد الذكر فيُصفَّر عند الفجر. |
-| counterSettings | Counter settings | إعدادات العدّاد |
-| keepAwakeHint | Uses more battery. | يستهلك مزيدًا من البطارية. |
-| goToPageOrJuz | Go to a page or juz | الانتقال إلى صفحة أو جزء |
 | languageHint | For the app, notifications and widgets. | للتطبيق والإشعارات والأدوات. |
 | showsTime | Shows {time}. | يعرض {time}. |
 | firstWeekdayHint | For calendars and lists of days. | للتقويمات وقوائم الأيام. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | لأشرطة التقدّم وحلقاته في الأذكار والقرآن. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | كلما زادت النسبة زادت السرعة. لا تظهر الحركة إذا كان هاتفك يقلّل الحركة. |
 | calendarSystemHint | They can differ by a day or two. | قد يختلفان بيوم أو يومين. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | جرّب هذا إذا لم يصل شيء ما. تبقى إعداداتك كما هي. |
@@ -168,174 +148,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | اسمح بموقعك الدقيق لاستخدام الأقمار الصناعية. يبقى على هذا الهاتف. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | الموقع مُعطّل على هذا الهاتف. اضغط لتشغيله. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته. |
-| memorize | Memorize | الحفظ |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | احفظ آيات قليلة، ويعيدها إليك Ascend قبل أن تنساها. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | لا يستطيع Ascend سماعك، فتعلّم النطق على يد معلّم. |
-| memorizeChoose | Choose what to learn | اختر ما تحفظه |
-| memorizeNone | Start with a short surah | ابدأ بسورة قصيرة |
-| ofVerses | {count} of {total} verses | {count} من {total} آية |
-| addVerses | Add verses | إضافة آيات |
-| someVerses | Verses | آيات |
-| fromVerse | From verse | من الآية |
-| toVerse | To verse | إلى الآية |
-| knowAlready | I already know these | أحفظها من قبل |
-| knowAlreadyHint | They come up for review over the next {count} days. | {count, plural, few{تأتيك للمراجعة موزعةً على {count} أيام القادمة.} other{تأتيك للمراجعة موزعةً على {count} يومًا القادمة.}} |
-| memorizeFromHere | Memorize from here | ابدأ الحفظ من هنا |
-| alreadyOnList | These verses are already on your list. | هذه الآيات في قائمتك من قبل. |
-| versesAdded | {place} is on your list | أُضيفت {place} إلى قائمتك |
-| stopReviewing | Stop reviewing | إيقاف المراجعة |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | إيقاف مراجعة {place}؟ سيُحذف تقدّمها. |
-| stoppedReviewing | {place} is no longer reviewed | لم تعد {place} ضمن المراجعة |
-| learnRead | Read the verse a few times, aloud if you can. | اقرأ الآية مرات، وبصوت مسموع إن أمكن. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | كلمة ظاهرة وكلمة مخفية. قل الآية كاملة. |
-| learnFirstWord | Only the first word shows. | تظهر الكلمة الأولى وحدها. |
-| learnMemory | Now from memory. | والآن من حفظك. |
-| learnJoined | Now together with the verse before it. | والآن مع الآية التي قبلها. |
 | nextStep | Next | التالي |
 | again | Again | إعادة |
 | skip | Skip | تخطٍّ |
-| sayThenUncover | Say the verse, then uncover it. | قل الآية، ثم أظهرها. |
-| showNextWord | Show the next word | إظهار الكلمة التالية |
-| showVerse | Show the verse | إظهار الآية |
-| howDidItGo | How did it go? | كيف كان حفظك؟ |
-| neededHelp | Needed help | احتجت إلى مساعدة |
-| hesitated | Hesitated | تردّدت |
-| knewIt | Knew it | أتقنتها |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, =2{تعود بعد يومين} few{تعود بعد {count} أيام} many{تعود بعد {count} يومًا} other{تعود بعد {count} يوم}} |
-| comesBackTomorrow | Comes back tomorrow | تعود غدًا |
-| verseOf | Verse {count} of {total} | الآية {count} من {total} |
-| answersSaved | Your answers so far are saved. | حُفظت إجاباتك حتى الآن. |
-| coveredWord | Covered word | كلمة مخفية |
-| coveredVerse | Verse {verse}, covered | الآية {verse}، مخفية |
-| doneForToday | Done for today | تمّ ورد اليوم |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{راجعت آية واحدة} =2{راجعت آيتين} few{راجعت {count} آيات} many{راجعت {count} آية} other{راجعت {count} آية}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{حفظت آية واحدة} =2{حفظت آيتين} few{حفظت {count} آيات} many{حفظت {count} آية} other{حفظت {count} آية}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, =2{التالي: {place}، بعد يومين} few{التالي: {place}، بعد {count} أيام} many{التالي: {place}، بعد {count} يومًا} other{التالي: {place}، بعد {count} يوم}} |
-| nextTomorrow | Next: {place}, tomorrow | التالي: {place}، غدًا |
-| surahFirm | {surah} is firm | أتقنت سورة {surah} |
 | close | Close | إغلاق |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{مراجعة آية واحدة} =2{مراجعة آيتين} few{مراجعة {count} آيات} many{مراجعة {count} آية} other{مراجعة {count} آية}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{حفظ آية جديدة} =2{حفظ آيتين جديدتين} few{حفظ {count} آيات جديدة} many{حفظ {count} آية جديدة} other{حفظ {count} آية جديدة}} |
-| nothingDue | Nothing is due today. You can learn something new. | لا مراجعة اليوم. يمكنك حفظ شيء جديد. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{غدًا موعد آية واحدة.} =2{غدًا موعد آيتين.} few{غدًا موعد {count} آيات.} many{غدًا موعد {count} آية.} other{غدًا موعد {count} آية.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{نحو دقيقة واحدة} =2{نحو دقيقتين} few{نحو {count} دقائق} many{نحو {count} دقيقة} other{نحو {count} دقيقة}} |
-| hifzNotStarted | Not started | لم تبدأ |
-| hifzLearning | Learning | قيد الحفظ |
-| hifzNeedsReview | Needs review | تحتاج إلى مراجعة |
-| hifzFirm | Firm | متقنة |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | متقنة: ثبتت كل آياتها عندك أسبوعين. |
-| timePerDay | Time per day | الوقت في اليوم |
-| timePerDayHint | When reviews fill this time, new verses wait. | إذا ملأت المراجعة هذا الوقت انتظرت الآيات الجديدة. |
-| reviewEvery | Review everything at least every {count} days | {count, plural, few{مراجعة كل شيء مرة كل {count} أيام على الأقل} other{مراجعة كل شيء مرة كل {count} يومًا على الأقل}} |
-| helpedBefore | Underlined words needed help before. | احتجت من قبل إلى مساعدة في الكلمات التي تحتها خط. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | يُقال لصاحب القرآن: اقرأ وارتقِ، ورتّل كما كنت ترتّل في الدنيا. |
-| hadithAscendSource | at-Tirmidhi 2914 | الترمذي، برقم 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | أحبّ الأعمال أدومها إلى الله وإن قلّ. |
-| hadithConstantSource | al-Bukhari 6464 | البخاري، برقم 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | تعاهدوا القرآن، فوالذي نفسي بيده لهو أشدّ تفصّيًا من الإبل في عُقُلها. |
-| hadithKeepGoingSource | al-Bukhari 5033 | البخاري، برقم 5033 |
-| zad | Zad | زاد |
-| zadLine | What you read, learn and say | ما تقرؤه وتحفظه وتذكر الله به |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | الزاد ما يتزوّد به المسافر. وفي سورة البقرة (197) أن خير الزاد التقوى. |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{قراءة آية واحدة} =2{قراءة آيتين} few{قراءة {count} آيات} many{قراءة {count} آية} other{قراءة {count} آية}} |
-| dhikrStep | One round of dhikr or your athkar | جولة ذكر أو أذكارك |
-| carryOn | Carry on where you stopped. | تابع من حيث توقفت. |
-| progressOf | {count} of {total} | {count} من {total} |
-| yourSurahs | Your 114 surahs | سورك الـ114 |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{آية مقروءة} =2{آيتان مقروءتان} other{آيات مقروءة}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{آية محفوظة} =2{آيتان محفوظتان} other{آيات محفوظة}} |
-| lastFiveWeeks | Last 5 weeks | آخر 5 أسابيع |
-| restDayHint | One missed day a week does not end your days in a row. | يوم فائت واحد في الأسبوع لا يقطع أيامك المتتالية. |
-| showZad | Show Zad | إظهار زاد |
-| zadHidden | Hidden everywhere. Your progress is kept. | مخفي في كل مكان، ويبقى تقدّمك محفوظًا. |
-| dhikrThird | Dhikr as a third step | الذكر خطوة ثالثة |
-| stepsDoneToday | {done} of {total} steps done today | أُنجزت {done} من {total} خطوات اليوم |
-| surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
-| showOnHome | Show on home | الإظهار في الشاشة الرئيسية |
-| showOnHomeHint | The row leaves when today is done. | يختفي السطر حين يتمّ ورد اليوم. |
-| pause | Pause | إيقاف مؤقت |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | تنتظر المراجعة ولا يصل تذكير، وتبقى أيامك. |
-| pauseOpen | Until I continue | حتى أتابع بنفسي |
-| pauseUntilDate | Until a date | حتى تاريخ |
-| paused | Paused. Your days stay as they are. | متوقف مؤقتًا. وتبقى أيامك كما هي. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{مرحبًا بعودتك. نبدأ اليوم بآية واحدة.} =2{مرحبًا بعودتك. نبدأ اليوم بآيتين.} few{مرحبًا بعودتك. نبدأ اليوم بـ{count} آيات.} many{مرحبًا بعودتك. نبدأ اليوم بـ{count} آية.} other{مرحبًا بعودتك. نبدأ اليوم بـ{count} آية.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | إذا مرض العبد أو سافر، كُتب له مثل ما كان يعمل مقيمًا صحيحًا. |
-| hadithAwaySource | al-Bukhari 2996 | البخاري، برقم 2996 |
-| remindMe | Remind me | ذكّرني |
-| remindAfterPrayer | After a prayer | بعد صلاة |
-| remindAtTime | At a time | في وقت محدد |
-| remindOnce | Once a day at most, and not when you are done. | مرة في اليوم على الأكثر، ولا يصل إن أتممت وردك. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | هذا الوقت ضمن ساعات الهدوء، فلن يصلك التذكير. |
-| dueForReview | {place} is due for review | حان موعد مراجعة {place} |
-| readyToLearn | {place} is ready to learn | {place} جاهزة للحفظ |
 | narrated | Narrated | وارد في السنة |
-| yourOwnGoal | Your own goal | هدف من اختيارك |
-| challengeKahf | Ten verses of al-Kahf | عشر آيات من الكهف |
-| challengeKahfTask | Learn the first ten. | احفظ العشر الأولى. |
-| challengeBaqara | The end of al-Baqara | خواتيم البقرة |
-| challengeBaqaraTask | Learn the last two verses. | احفظ الآيتين الأخيرتين. |
-| challengeMulk | Al-Mulk | الملك |
-| challengeMulkTask | Learn its 30 verses, one a day. | احفظ آياتها الثلاثين، آية كل يوم. |
-| challengeJuzAmma | Juz Amma | جزء عمّ |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | احفظ سوره الـ37 على مهل. |
-| challengeMonth | The Quran in a month | القرآن في شهر |
-| challengeMonthTask | About 20 pages a day. | نحو 20 صفحة في اليوم. |
-| challengeRamadan | The Quran in Ramadan | القرآن في رمضان |
-| challengeRamadanTask | Read it all this month. | اختمه في هذا الشهر. |
-| challengeSteady | Small and steady | قليل دائم |
-| challengeSteadyTask | One step on 30 days. | خطوة واحدة في 30 يومًا. |
-| challengeFirm | Firm again | تثبيت |
-| challengeFirmTask | Review everything that needs it. | راجع كل ما يحتاج إلى مراجعة. |
-| challengeMornings | A week of mornings | أسبوع أذكار الصباح |
-| challengeMorningsTask | Your morning athkar on 7 days. | أذكار الصباح في 7 أيام. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | عدد الأيام اقتراح يمكنك تغييره. |
-| stopChallenge | Stop challenge | إنهاء التحدي |
-| challengeProgress | {done} of {total} | {done} من {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | انتهت الأيام وبقي ما أنجزته. هل تتابع؟ |
-| carryOnButton | Carry on | متابعة |
-| finishHere | Finish here | الاكتفاء بهذا |
-| challengeComplete | Challenge complete: {name} | اكتمل التحدي: {name} |
-| inviteToChallenge | Invite someone to this challenge | ادعُ أحدًا إلى هذا التحدي |
-| inviteMessage | {name}, in Ascend: {link} | {name}، في Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | لا يحمل الرابط إلا اسم التحدي. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | هذا التحدي غير موجود في نسختك من Ascend. قد يفيد التحديث. |
-| milestones | Milestones | محطات |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{أول سورة محفوظة} =2{سورتان محفوظتان} few{{count} سور محفوظة} many{{count} سورة محفوظة} other{{count} سورة محفوظة}} |
-| milestoneJuzAmma | Juz Amma by heart | حفظ جزء عمّ |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{حفظ جزء واحد} =2{حفظ جزأين} few{حفظ {count} أجزاء} many{حفظ {count} جزءًا} other{حفظ {count} جزء}} |
-| milestoneWholeQuran | The whole Quran by heart | حفظ القرآن كاملًا |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | اعرضه على شيخ يجيزك. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{ختمت القرآن} =2{ختمت القرآن مرتين} few{ختمت القرآن {count} مرات} many{ختمت القرآن {count} مرة} other{ختمت القرآن {count} مرة}} |
-| noMilestones | The first one comes with your first surah. | تأتي المحطة الأولى مع أول سورة. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | البخاري، برقم 5009، ومسلم، برقم 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | من حفظ عشر آيات من أول سورة الكهف عُصم من الدجال. |
-| hadithKahfSource | Muslim 809 | مسلم، برقم 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | الترمذي، برقم 2891، حسن |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | أمر النبي ﷺ عبد الله بن عمرو أن يقرأ القرآن في شهر، فلما قال إنه يجد قوة قال: في سبع، ولا تزد على ذلك. |
-| hadithMonthSource | al-Bukhari 5054 | البخاري، برقم 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | كان جبريل يلقى النبي ﷺ في كل ليلة من رمضان فيدارسه القرآن. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | البخاري، برقم 1902، ومسلم، برقم 2308 |
-| challengeLength | Length | المدة |
-| challengeRamadanLater | It can be started in Ramadan. | يمكن بدؤه في رمضان. |
-| challengeNothingToReview | Nothing needs review now. | لا شيء يحتاج إلى مراجعة الآن. |
 | untilNext | until {prayer} | حتى {prayer} |
 | wholeDay | See the whole day | عرض اليوم كاملًا |
 | clockFormat | Time format | تنسيق الوقت |
 | use12Hour | 12-hour clock (AM/PM) | نظام 12 ساعة (ص/م) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | للقوائم والعناوين والترجمات. تُعرض العربية بخط الهاتف إن لم يدعمها الخط المختار. |
-| doneToday | Done today | أُنجز اليوم |
 | editAlarm | Edit alarm | تعديل المنبّه |
 | wakeForFajr | Wake up for Fajr? | أتريد الاستيقاظ للفجر؟ |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | يرنّ المنبّه حتى توقفه. أما الأجراس في الشاشة الرئيسية فترسل إشعارًا فقط. |
 | wakeForFajrHint | You can change it later under Alarms. | يمكنك تغييره لاحقًا في «المنبّهات». |
-| countAnywhere | Tap anywhere to count. | اضغط في أي مكان للعدّ. |
 | done | Done | تم |
-| showNames | Show names | عرض الأسماء |
-| showStars | Show stars | عرض النجوم |
 | on | On | مفعّل |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} many{{count} ذكرًا} other{{count} ذكر}} |
 | onTime | On time | عند الوقت |
 | more | More | المزيد |
 | chooseDays | Choose days | اختر الأيام |
@@ -355,10 +182,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | اضغط مطولًا على بطاقة في الشاشة الرئيسية لنقلها إلى مكان آخر. |
 | hideCard | Hide {name} | إخفاء {name} |
 | halfWidth | Half width | نصف العرض |
-| fullWidth | Full width | العرض الكامل |
 | hiddenCards | Hidden cards | البطاقات المخفية |
+| addFont | Add a font | إضافة خط |
+| addFontHint | A TTF or OTF file from this phone. | ملف TTF أو OTF من هذا الهاتف. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | يُزال من Ascend. ويبقى الملف الذي أضفته منه. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | يحفظ كل ما يخصّك في ملف واحد: الإعدادات والموقع والمنبّهات والأصوات والخطوط التي أضفتها وأيقونة التطبيق. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | يمسح تصحيحات الأوقات والتذكيرات وكل الإعدادات الأخرى. ويبقى الموقع واللغة والمنبّهات. |
+| importHint | Replaces your settings and alarms on this phone. | تحلّ محلّ إعداداتك ومنبّهاتك على هذا الهاتف. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | تعود تعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك. |
+| remindersOnHint | For prayers and other times. | للصلوات والأوقات الأخرى. |
 
-## French (`fr`): 351 texts
+## French (`fr`): 177 texts
 
 | Key | English | French |
 |---|---|---|
@@ -380,17 +215,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Rappels |
 | showPersistent | Show the next prayer | Afficher la prochaine prière |
 | defaultForAll | All prayers | Toutes les prières |
-| usesDefault | Same as “All prayers” | Comme « Toutes les prières » |
-| useDefault | Use the settings of “All prayers” | Utiliser les réglages de « Toutes les prières » |
 | delivery | How it alerts | Façon d’alerter |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Choisissez votre enregistrement dans Son. D’ici là, un son court est joué. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Pendant ces heures, les rappels arrivent sans son ni vibration, y compris Fajr s’il tombe dedans. Les alarmes sonnent toujours. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Votre enregistrement n’est pas joué. Le rappel arrive sans son. |
 | alarmDefaultsHint | New alarms start with these. | Les nouvelles alarmes commencent avec ces réglages. |
 | volumeRamp | Start quietly | Commencer doucement |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Les compteurs de tous les athkar repartent à zéro à Fajr. |
-| resumeReading | Continue reading on the Quran page | « Continuer la lecture » sur la page du Coran |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Votre place est gardée dans tous les cas. L’accueil a toujours le bouton. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arabie saoudite) |
 | tabular | Fixed pattern | Schéma fixe |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Utile si le mois a commencé un autre jour chez vous. Le Ramadan, les Jours blancs et les alarmes hégiriennes suivent. |
@@ -410,13 +240,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Rappels |
 | adhanVolume | Volume of your own sounds | Volume de vos propres sons |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % correspond au volume des alarmes du téléphone. |
-| pageApp | Same as the app | Comme l’application |
 | highLatitudeHint | Another choice for short nights may help. | Un autre choix pour les nuits courtes peut aider. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Les versets lus avec « Continuer la lecture » comptent, chacun une fois par jour. Vous seul voyez cela. |
-| saveAthkar | Save these athkar | Enregistrer ces athkar |
 | tryAgain | Try again | Réessayer |
 | settingsLostTitle | Some settings were damaged | Certains réglages étaient endommagés |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Ils n’ont pas pu être lus et sont revenus à leurs valeurs par défaut. Vos alarmes, vos signets et votre lecture n’ont pas été touchés. Vérifiez votre ville et vos rappels. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Ils n’ont pas pu être lus et sont revenus à leurs valeurs par défaut. Vos alarmes n’ont pas été touchées. Vérifiez votre ville et vos rappels. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Certaines alarmes enregistrées sont endommagées et ne sonneront pas. Supprimez-les et réglez-les à nouveau. |
 | deleteDamagedAlarms | Delete damaged alarms | Supprimer les alarmes endommagées |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Vos alarmes n’ont pas pu être chargées. Fermez Ascend et ouvrez-le à nouveau. |
@@ -441,11 +268,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Tout redevient comme le {date}. |
 | undone | Everything is back as it was | Tout est redevenu comme avant |
 | backupPrivate | Anyone who has the file can read it, including your location. | Toute personne qui possède le fichier peut le lire, y compris votre lieu. |
-| notSaved | Your changes were not saved | Vos modifications n'ont pas été enregistrées |
+| notSaved | Changes not saved | Non enregistré |
 | keepEditing | Keep editing | Continuer |
 | notLoaded | This could not be loaded. | Impossible de charger ce contenu. |
 | timeZoneUnknown | Choose a time zone from the list. | Choisissez un fuseau horaire dans la liste. |
-| startAgainHint | All counts of these athkar are cleared. | Tous les compteurs de ces athkar repartent de zéro. |
 | wrongAnswer | Not right. Try again. | Ce n'est pas juste. Réessayez. |
 | colorGreen | Green | Vert |
 | colorBlue | Blue | Bleu |
@@ -453,7 +279,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rouge |
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Olive |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Seuls les {count} premiers versets sont affichés. Ajoutez un mot pour préciser. |
 | settingsReset | Settings are back to their defaults | Réglages réinitialisés |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Aucun rappel n’arrive. Les alarmes sonnent toujours et le compte à rebours reste. |
 | offsetBefore | {offset} before | {offset} avant |
@@ -486,19 +311,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Suit vos réglages du calendrier hégirien. |
 | widgetLook | Appearance of both widgets | Apparence des deux widgets |
 | opacityHint | At {percent} your wallpaper shows through. | À {percent}, votre fond d’écran apparaît derrière. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | L’accueil propose les athkar du matin de Fajr jusqu’à ce moment. |
-| eveningHint | Home offers the evening athkar between these times. | L’accueil propose les athkar du soir entre ces deux moments. |
-| arrivesAfter | Arrives after {prayer}. | Arrive après {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Touchez-le pour ouvrir les athkar. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Le son et la vibration sont ceux de « Toutes les prières » dans les réglages de notification. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Les compteurs restent jusqu’à ce que vous choisissiez « Recommencer ». Le compteur de dhikr repart toujours à Fajr. |
-| counterSettings | Counter settings | Réglages du compteur |
-| keepAwakeHint | Uses more battery. | Consomme plus de batterie. |
-| goToPageOrJuz | Go to a page or juz | Aller à une page ou un juz |
 | languageHint | For the app, notifications and widgets. | Pour l’application, les notifications et les widgets. |
 | showsTime | Shows {time}. | Affiche {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Pour les calendriers et les listes de jours. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Pour les barres et les anneaux des athkar et du Coran. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Plus c’est élevé, plus c’est rapide. Pas d’animation si votre téléphone réduit les mouvements. |
 | calendarSystemHint | They can differ by a day or two. | Ils peuvent différer d’un jour ou deux. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Essayez ceci si quelque chose n’est pas arrivé. Vos réglages restent tels quels. |
@@ -515,174 +330,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Autorisez votre position exacte pour utiliser les satellites. Elle reste sur ce téléphone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La localisation est désactivée sur ce téléphone. Touchez pour l’activer. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ce téléphone ne capte pas les satellites. Le lieu que vous avez choisi est utilisé. |
-| memorize | Memorize | Mémoriser |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Apprenez quelques versets, et Ascend vous les ramène avant que vous ne les oubliiez. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend ne peut pas vous entendre. Apprenez la prononciation avec un enseignant. |
-| memorizeChoose | Choose what to learn | Choisir quoi apprendre |
-| memorizeNone | Start with a short surah | Commencez par une sourate courte |
-| ofVerses | {count} of {total} verses | {count} versets sur {total} |
-| addVerses | Add verses | Ajouter des versets |
-| someVerses | Verses | Versets |
-| fromVerse | From verse | Du verset |
-| toVerse | To verse | Au verset |
-| knowAlready | I already know these | Je les connais déjà |
-| knowAlreadyHint | They come up for review over the next {count} days. | Ils reviennent en révision au cours des {count} prochains jours. |
-| memorizeFromHere | Memorize from here | Mémoriser à partir d’ici |
-| alreadyOnList | These verses are already on your list. | Ces versets sont déjà dans votre liste. |
-| versesAdded | {place} is on your list | {place} est dans votre liste |
-| stopReviewing | Stop reviewing | Arrêter la révision |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Arrêter la révision de {place} ? Sa progression sera supprimée. |
-| stoppedReviewing | {place} is no longer reviewed | {place} n’est plus en révision |
-| learnRead | Read the verse a few times, aloud if you can. | Lisez le verset plusieurs fois, à voix haute si possible. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Un mot sur deux est caché. Dites le verset en entier. |
-| learnFirstWord | Only the first word shows. | Seul le premier mot est visible. |
-| learnMemory | Now from memory. | Maintenant de mémoire. |
-| learnJoined | Now together with the verse before it. | Maintenant avec le verset qui précède. |
 | nextStep | Next | Suivant |
 | again | Again | Encore |
 | skip | Skip | Passer |
-| sayThenUncover | Say the verse, then uncover it. | Dites le verset, puis découvrez-le. |
-| showNextWord | Show the next word | Montrer le mot suivant |
-| showVerse | Show the verse | Montrer le verset |
-| howDidItGo | How did it go? | Comment ça s’est passé ? |
-| neededHelp | Needed help | Besoin d’aide |
-| hesitated | Hesitated | Hésité |
-| knewIt | Knew it | Je savais |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Revient dans {count} jours}} |
-| comesBackTomorrow | Comes back tomorrow | Revient demain |
-| verseOf | Verse {count} of {total} | Verset {count} sur {total} |
-| answersSaved | Your answers so far are saved. | Vos réponses jusqu’ici sont enregistrées. |
-| coveredWord | Covered word | Mot caché |
-| coveredVerse | Verse {verse}, covered | Verset {verse}, caché |
-| doneForToday | Done for today | C’est tout pour aujourd’hui |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} verset révisé} other{{count} versets révisés}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} verset appris} other{{count} versets appris}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Ensuite : {place}, dans {count} jours}} |
-| nextTomorrow | Next: {place}, tomorrow | Ensuite : {place}, demain |
-| surahFirm | {surah} is firm | {surah} est bien ancrée |
 | close | Close | Fermer |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Réviser {count} verset} other{Réviser {count} versets}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Apprendre {count} nouveau verset} other{Apprendre {count} nouveaux versets}} |
-| nothingDue | Nothing is due today. You can learn something new. | Rien à réviser aujourd’hui. Vous pouvez apprendre du nouveau. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{{count} verset est à réviser demain.} other{{count} versets sont à réviser demain.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Environ {count} minute} other{Environ {count} minutes}} |
-| hifzNotStarted | Not started | Pas commencée |
-| hifzLearning | Learning | En cours |
-| hifzNeedsReview | Needs review | À réviser |
-| hifzFirm | Firm | Ancrée |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Ancrée : chaque verset est resté avec vous pendant deux semaines. |
-| timePerDay | Time per day | Temps par jour |
-| timePerDayHint | When reviews fill this time, new verses wait. | Quand les révisions remplissent ce temps, les nouveaux versets attendent. |
-| reviewEvery | Review everything at least every {count} days | Tout réviser au moins tous les {count} jours |
-| helpedBefore | Underlined words needed help before. | Les mots soulignés ont déjà demandé de l’aide. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | On dira au compagnon du Coran : « Récite et élève-toi, et récite posément comme tu le faisais dans ce monde. » |
-| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Les œuvres les plus aimées d’Allah sont les plus constantes, même si elles sont peu nombreuses. |
-| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Révisez régulièrement le Coran. Par Celui qui tient mon âme dans Sa main, il s’échappe plus vite que les chameaux de leurs entraves. |
-| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Ce que vous lisez, apprenez et dites |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad signifie les provisions d’un voyage. Le Coran dit que la meilleure provision est la taqwa (al-Baqara 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Lire {count} verset} other{Lire {count} versets}} |
-| dhikrStep | One round of dhikr or your athkar | Une série de dhikr ou vos athkar |
-| carryOn | Carry on where you stopped. | Reprenez là où vous vous êtes arrêté. |
-| progressOf | {count} of {total} | {count} sur {total} |
-| yourSurahs | Your 114 surahs | Vos 114 sourates |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{verset lu} other{versets lus}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{verset su} other{versets sus}} |
-| lastFiveWeeks | Last 5 weeks | 5 dernières semaines |
-| restDayHint | One missed day a week does not end your days in a row. | Un jour manqué par semaine n’interrompt pas vos jours d’affilée. |
-| showZad | Show Zad | Afficher Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | Masqué partout. Votre progression est conservée. |
-| dhikrThird | Dhikr as a third step | Le dhikr comme troisième étape |
-| stepsDoneToday | {done} of {total} steps done today | {done} étapes sur {total} faites aujourd’hui |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Afficher sur l’accueil |
-| showOnHomeHint | The row leaves when today is done. | La ligne disparaît quand la journée est faite. |
-| pause | Pause | Pause |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Les révisions attendent et aucun rappel n’arrive. Vos jours restent. |
-| pauseOpen | Until I continue | Jusqu’à ce que je reprenne |
-| pauseUntilDate | Until a date | Jusqu’à une date |
-| paused | Paused. Your days stay as they are. | En pause. Vos jours restent tels quels. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Bon retour. Aujourd’hui commence avec 1 verset.} other{Bon retour. Aujourd’hui commence avec {count} versets.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Quand le serviteur tombe malade ou voyage, il lui est inscrit ce qu’il faisait chez lui et en bonne santé. |
-| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
-| remindMe | Remind me | Me le rappeler |
-| remindAfterPrayer | After a prayer | Après une prière |
-| remindAtTime | At a time | À une heure précise |
-| remindOnce | Once a day at most, and not when you are done. | Une fois par jour au plus, et pas quand vous avez fini. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ce moment tombe dans vos heures calmes : aucun rappel n’arrive. |
-| dueForReview | {place} is due for review | {place} est à réviser |
-| readyToLearn | {place} is ready to learn | {place} est à apprendre |
 | narrated | Narrated | Rapporté |
-| yourOwnGoal | Your own goal | Votre propre objectif |
-| challengeKahf | Ten verses of al-Kahf | Dix versets d’al-Kahf |
-| challengeKahfTask | Learn the first ten. | Apprenez les dix premiers. |
-| challengeBaqara | The end of al-Baqara | La fin d’al-Baqara |
-| challengeBaqaraTask | Learn the last two verses. | Apprenez les deux derniers versets. |
-| challengeMulk | Al-Mulk | Al-Mulk |
-| challengeMulkTask | Learn its 30 verses, one a day. | Apprenez ses 30 versets, un par jour. |
-| challengeJuzAmma | Juz Amma | Juz Amma |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Apprenez ses 37 sourates, aussi lentement que vous voulez. |
-| challengeMonth | The Quran in a month | Le Coran en un mois |
-| challengeMonthTask | About 20 pages a day. | Environ 20 pages par jour. |
-| challengeRamadan | The Quran in Ramadan | Le Coran pendant le Ramadan |
-| challengeRamadanTask | Read it all this month. | Lisez-le en entier ce mois-ci. |
-| challengeSteady | Small and steady | Peu mais régulier |
-| challengeSteadyTask | One step on 30 days. | Une étape sur 30 jours. |
-| challengeFirm | Firm again | De nouveau solide |
-| challengeFirmTask | Review everything that needs it. | Révisez tout ce qui en a besoin. |
-| challengeMornings | A week of mornings | Une semaine de matins |
-| challengeMorningsTask | Your morning athkar on 7 days. | Vos adhkar du matin pendant 7 jours. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | Le nombre de jours est une suggestion. Vous pouvez le changer. |
-| stopChallenge | Stop challenge | Arrêter le défi |
-| challengeProgress | {done} of {total} | {done} sur {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Les jours sont passés, et ce que vous avez fait reste. Continuer ? |
-| carryOnButton | Carry on | Continuer |
-| finishHere | Finish here | Terminer ici |
-| challengeComplete | Challenge complete: {name} | Défi accompli : {name} |
-| inviteToChallenge | Invite someone to this challenge | Inviter quelqu’un à ce défi |
-| inviteMessage | {name}, in Ascend: {link} | {name}, dans Ascend : {link} |
-| inviteHint | The link holds only the name of the challenge. | Le lien ne contient que le nom du défi. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Ce défi n’existe pas dans votre Ascend. Une mise à jour pourrait aider. |
-| milestones | Milestones | Jalons |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Première sourate par cœur} other{{count} sourates par cœur}} |
-| milestoneJuzAmma | Juz Amma by heart | Juz Amma par cœur |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz par cœur} other{{count} juz par cœur}} |
-| milestoneWholeQuran | The whole Quran by heart | Tout le Coran par cœur |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Récitez-le à un enseignant qui peut le confirmer. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Vous avez lu tout le Coran} other{Vous avez lu tout le Coran {count} fois}} |
-| noMilestones | The first one comes with your first surah. | Le premier arrive avec votre première sourate. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Celui qui récite les deux derniers versets d’al-Baqara dans une nuit, ils lui suffisent. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Celui qui mémorise dix versets du début d’al-Kahf est protégé du Dajjal. |
-| hadithKahfSource | Muslim 809 | Muslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Une sourate de trente versets du Coran a intercédé pour un homme jusqu’à ce qu’il soit pardonné. C’est al-Mulk. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Le Prophète ﷺ demanda à Abdullah ibn Amr de réciter le Coran en un mois. Quand il dit pouvoir faire davantage, il lui dit : en sept jours, et pas moins. |
-| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril rencontrait le Prophète ﷺ chaque nuit de Ramadan et étudiait le Coran avec lui. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
-| challengeLength | Length | Durée |
-| challengeRamadanLater | It can be started in Ramadan. | Il peut commencer pendant le Ramadan. |
-| challengeNothingToReview | Nothing needs review now. | Rien n’a besoin d’être révisé pour l’instant. |
 | untilNext | until {prayer} | avant {prayer} |
 | wholeDay | See the whole day | Voir toute la journée |
 | clockFormat | Time format | Format de l’heure |
 | use12Hour | 12-hour clock (AM/PM) | Format 12 heures (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Pour les menus, les titres et les traductions. L’arabe utilise celle du téléphone si la police choisie ne le contient pas. |
-| doneToday | Done today | Terminé aujourd’hui |
 | editAlarm | Edit alarm | Modifier l’alarme |
 | wakeForFajr | Wake up for Fajr? | Se réveiller pour Fajr ? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Une alarme sonne jusqu’à ce que vous l’arrêtiez. Les cloches de l’accueil n’envoient qu’une notification. |
 | wakeForFajrHint | You can change it later under Alarms. | Vous pourrez la modifier plus tard dans « Alarmes ». |
-| countAnywhere | Tap anywhere to count. | Touchez n’importe où pour compter. |
 | done | Done | Terminé |
-| showNames | Show names | Afficher les noms |
-| showStars | Show stars | Afficher les étoiles |
 | on | On | Activé |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} athkar}} |
 | onTime | On time | À l’heure |
 | more | More | Plus |
 | chooseDays | Choose days | Choisir les jours |
@@ -702,10 +364,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Maintenez une carte de l’accueil appuyée pour la déplacer. |
 | hideCard | Hide {name} | Masquer {name} |
 | halfWidth | Half width | Demi-largeur |
-| fullWidth | Full width | Pleine largeur |
 | hiddenCards | Hidden cards | Cartes masquées |
+| addFont | Add a font | Ajouter une police |
+| addFontHint | A TTF or OTF file from this phone. | Un fichier TTF ou OTF de ce téléphone. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Cette police n’a pas pu être ajoutée. Choisissez un fichier TTF ou OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Elle est retirée d’Ascend. Le fichier d’origine reste. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Enregistre tout dans un seul fichier : réglages, lieu, alarmes, sons et polices ajoutés et icône de l’application. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Efface les corrections d’horaires, les rappels et tous les autres réglages. Lieu, langue et alarmes restent. |
+| importHint | Replaces your settings and alarms on this phone. | Remplace vos réglages et alarmes sur ce téléphone. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Les corrections d'horaires, les heures d'iqama, les rappels, l'apparence de l'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue et les alarmes restent. |
+| remindersOnHint | For prayers and other times. | Pour les prières et les autres moments. |
 
-## Spanish (`es`): 352 texts
+## Spanish (`es`): 178 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -728,17 +398,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Recordatorios |
 | showPersistent | Show the next prayer | Mostrar la próxima oración |
 | defaultForAll | All prayers | Todas las oraciones |
-| usesDefault | Same as “All prayers” | Igual que «Todas las oraciones» |
-| useDefault | Use the settings of “All prayers” | Usar los ajustes de «Todas las oraciones» |
 | delivery | How it alerts | Cómo avisa |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Elige tu grabación en Sonido. Hasta entonces suena un tono corto. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | En estas horas los recordatorios llegan sin sonido ni vibración, también Fajr si cae en ellas. Las alarmas siguen sonando. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Tu grabación no se reproduce. El recordatorio llega sin sonido. |
 | alarmDefaultsHint | New alarms start with these. | Las alarmas nuevas empiezan con estos ajustes. |
 | volumeRamp | Start quietly | Empezar suave |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Las cuentas de todos los adhkar se borran en Fajr. |
-| resumeReading | Continue reading on the Quran page | «Seguir leyendo» en la página del Corán |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Tu lugar se guarda en ambos casos. La pantalla de inicio siempre tiene el botón. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arabia Saudí) |
 | tabular | Fixed pattern | Patrón fijo |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Úsalo si el mes empezó otro día donde vives. Ramadán, los Días Blancos y las alarmas hijri también se mueven. |
@@ -758,13 +423,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Recordatorios |
 | adhanVolume | Volume of your own sounds | Volumen de tus propios sonidos |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | El 100 % suena tan alto como el volumen de alarma del teléfono. |
-| pageApp | Same as the app | Igual que la app |
 | highLatitudeHint | Another choice for short nights may help. | Otra opción para las noches cortas puede ayudar. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Cuentan los versículos que lees con «Seguir leyendo», cada uno una vez al día. Solo tú lo ves. |
-| saveAthkar | Save these athkar | Guardar estos adhkar |
 | tryAgain | Try again | Reintentar |
 | settingsLostTitle | Some settings were damaged | Algunos ajustes estaban dañados |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | No se pudieron leer y han vuelto a sus valores predeterminados. Tus alarmas, marcadores y progreso de lectura no han cambiado. Revisa tu ciudad y tus recordatorios. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | No se pudieron leer y han vuelto a sus valores predeterminados. Tus alarmas no han cambiado. Revisa tu ciudad y tus recordatorios. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Algunas alarmas guardadas están dañadas y no sonarán. Elimínalas y vuelve a crearlas. |
 | deleteDamagedAlarms | Delete damaged alarms | Eliminar las alarmas dañadas |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | No se pudieron cargar tus alarmas. Cierra Ascend y ábrelo de nuevo. |
@@ -789,11 +451,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Todo vuelve a como estaba el {date}. |
 | undone | Everything is back as it was | Todo está como antes |
 | backupPrivate | Anyone who has the file can read it, including your location. | Cualquiera que tenga el archivo puede leerlo, incluida tu ubicación. |
-| notSaved | Your changes were not saved | No se guardaron tus cambios |
+| notSaved | Changes not saved | Cambios sin guardar |
 | keepEditing | Keep editing | Seguir editando |
 | notLoaded | This could not be loaded. | No se pudo cargar. |
 | timeZoneUnknown | Choose a time zone from the list. | Elige una zona horaria de la lista. |
-| startAgainHint | All counts of these athkar are cleared. | Se borran todas las cuentas de estos adhkar. |
 | wrongAnswer | Not right. Try again. | No es correcto. Inténtalo de nuevo. |
 | colorGreen | Green | Verde |
 | colorBlue | Blue | Azul |
@@ -801,7 +462,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rojo |
 | colorOrange | Orange | Naranja |
 | colorOlive | Olive | Oliva |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Solo se muestran los primeros {count} versículos. Añade una palabra para afinar. |
 | settingsReset | Settings are back to their defaults | Ajustes restablecidos |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | No llega ningún recordatorio. Las alarmas siguen sonando y la cuenta atrás se mantiene. |
 | offsetBefore | {offset} before | {offset} antes |
@@ -834,19 +494,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Sigue tus ajustes del calendario hijri. |
 | widgetLook | Appearance of both widgets | Apariencia de ambos widgets |
 | opacityHint | At {percent} your wallpaper shows through. | Con {percent} se ve tu fondo de pantalla. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | La pantalla de inicio ofrece los adhkar de la mañana desde Fajr hasta entonces. |
-| eveningHint | Home offers the evening athkar between these times. | La pantalla de inicio ofrece los adhkar de la tarde entre estas horas. |
-| arrivesAfter | Arrives after {prayer}. | Llega después de {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Tócalo para abrir los adhkar. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | El sonido y la vibración son los de «Todas las oraciones» en los ajustes de notificaciones. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Las cuentas se quedan hasta que elijas «Empezar de nuevo». El contador de dhikr se borra igualmente en Fajr. |
-| counterSettings | Counter settings | Ajustes del contador |
-| keepAwakeHint | Uses more battery. | Gasta más batería. |
-| goToPageOrJuz | Go to a page or juz | Ir a una página o un yuz |
 | languageHint | For the app, notifications and widgets. | Para la app, las notificaciones y los widgets. |
 | showsTime | Shows {time}. | Muestra {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Para calendarios y listas de días. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Para las barras y anillos de los adhkar y del Corán. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Cuanto más alto, más rápido. No hay animación si tu teléfono reduce el movimiento. |
 | calendarSystemHint | They can differ by a day or two. | Pueden diferir en uno o dos días. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Pruébalo si algo no llegó. Tus ajustes se quedan como están. |
@@ -863,174 +513,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permite tu ubicación exacta para usar los satélites. Se queda en este teléfono. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La ubicación está desactivada en este teléfono. Toca para activarla. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este teléfono no puede recibir satélites. Se usa el lugar que elegiste. |
-| memorize | Memorize | Memorizar |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Aprende unos pocos versículos y Ascend te los trae de vuelta antes de que los olvides. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend no puede oírte. Aprende la pronunciación con un maestro. |
-| memorizeChoose | Choose what to learn | Elegir qué aprender |
-| memorizeNone | Start with a short surah | Empieza con una sura corta |
-| ofVerses | {count} of {total} verses | {count} de {total} versículos |
-| addVerses | Add verses | Añadir versículos |
-| someVerses | Verses | Versículos |
-| fromVerse | From verse | Desde el versículo |
-| toVerse | To verse | Hasta el versículo |
-| knowAlready | I already know these | Ya me los sé |
-| knowAlreadyHint | They come up for review over the next {count} days. | Aparecerán para repasar durante los próximos {count} días. |
-| memorizeFromHere | Memorize from here | Memorizar desde aquí |
-| alreadyOnList | These verses are already on your list. | Estos versículos ya están en tu lista. |
-| versesAdded | {place} is on your list | {place} está en tu lista |
-| stopReviewing | Stop reviewing | Dejar de repasar |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | ¿Dejar de repasar {place}? Se borrará su progreso. |
-| stoppedReviewing | {place} is no longer reviewed | {place} ya no se repasa |
-| learnRead | Read the verse a few times, aloud if you can. | Lee el versículo varias veces, en voz alta si puedes. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Una de cada dos palabras está tapada. Di el versículo entero. |
-| learnFirstWord | Only the first word shows. | Solo se ve la primera palabra. |
-| learnMemory | Now from memory. | Ahora de memoria. |
-| learnJoined | Now together with the verse before it. | Ahora junto con el versículo anterior. |
 | nextStep | Next | Siguiente |
 | again | Again | Otra vez |
 | skip | Skip | Saltar |
-| sayThenUncover | Say the verse, then uncover it. | Di el versículo y luego descúbrelo. |
-| showNextWord | Show the next word | Mostrar la palabra siguiente |
-| showVerse | Show the verse | Mostrar el versículo |
-| howDidItGo | How did it go? | ¿Qué tal ha ido? |
-| neededHelp | Needed help | Necesité ayuda |
-| hesitated | Hesitated | Dudé |
-| knewIt | Knew it | Lo sabía |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Vuelve en {count} días}} |
-| comesBackTomorrow | Comes back tomorrow | Vuelve mañana |
-| verseOf | Verse {count} of {total} | Versículo {count} de {total} |
-| answersSaved | Your answers so far are saved. | Tus respuestas hasta ahora están guardadas. |
-| coveredWord | Covered word | Palabra tapada |
-| coveredVerse | Verse {verse}, covered | Versículo {verse}, tapado |
-| doneForToday | Done for today | Listo por hoy |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} versículo repasado} other{{count} versículos repasados}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} versículo aprendido} other{{count} versículos aprendidos}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Siguiente: {place}, en {count} días}} |
-| nextTomorrow | Next: {place}, tomorrow | Siguiente: {place}, mañana |
-| surahFirm | {surah} is firm | {surah} está firme |
 | close | Close | Cerrar |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Repasar {count} versículo} other{Repasar {count} versículos}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Aprender {count} versículo nuevo} other{Aprender {count} versículos nuevos}} |
-| nothingDue | Nothing is due today. You can learn something new. | Hoy no toca nada. Puedes aprender algo nuevo. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{Mañana toca {count} versículo.} other{Mañana tocan {count} versículos.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Alrededor de {count} minuto} other{Unos {count} minutos}} |
-| hifzNotStarted | Not started | Sin empezar |
-| hifzLearning | Learning | Aprendiendo |
-| hifzNeedsReview | Needs review | Necesita repaso |
-| hifzFirm | Firm | Firme |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Firme: cada versículo se ha quedado contigo dos semanas. |
-| timePerDay | Time per day | Tiempo al día |
-| timePerDayHint | When reviews fill this time, new verses wait. | Cuando los repasos llenan este tiempo, los versículos nuevos esperan. |
-| reviewEvery | Review everything at least every {count} days | Repasar todo al menos cada {count} días |
-| helpedBefore | Underlined words needed help before. | Las palabras subrayadas ya necesitaron ayuda. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Al compañero del Corán se le dirá: «Recita y asciende, y recita con calma como lo hacías en el mundo». |
-| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Las obras más amadas por Allah son las más constantes, aunque sean pocas. |
-| hadithConstantSource | al-Bukhari 6464 | al-Bujari 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Repasad el Corán con constancia. Por Aquel en cuya mano está mi alma, se escapa más rápido que los camellos de sus cuerdas. |
-| hadithKeepGoingSource | al-Bukhari 5033 | al-Bujari 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Lo que lees, aprendes y dices |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad significa las provisiones para un viaje. El Corán dice que la mejor provisión es la taqwa (al-Baqara 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Leer {count} versículo} other{Leer {count} versículos}} |
-| dhikrStep | One round of dhikr or your athkar | Una ronda de dhikr o tus adhkar |
-| carryOn | Carry on where you stopped. | Sigue donde lo dejaste. |
-| progressOf | {count} of {total} | {count} de {total} |
-| yourSurahs | Your 114 surahs | Tus 114 suras |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{versículo leído} other{versículos leídos}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{versículo sabido} other{versículos sabidos}} |
-| lastFiveWeeks | Last 5 weeks | Últimas 5 semanas |
-| restDayHint | One missed day a week does not end your days in a row. | Un día perdido a la semana no corta tus días seguidos. |
-| showZad | Show Zad | Mostrar Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | Oculto en todas partes. Tu progreso se conserva. |
-| dhikrThird | Dhikr as a third step | El dhikr como tercer paso |
-| stepsDoneToday | {done} of {total} steps done today | {done} de {total} pasos hechos hoy |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Mostrar en el inicio |
-| showOnHomeHint | The row leaves when today is done. | La fila desaparece cuando el día está hecho. |
-| pause | Pause | Pausa |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Los repasos esperan y no llega ningún aviso. Tus días se mantienen. |
-| pauseOpen | Until I continue | Hasta que yo continúe |
-| pauseUntilDate | Until a date | Hasta una fecha |
-| paused | Paused. Your days stay as they are. | En pausa. Tus días se quedan como están. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Qué bueno verte de nuevo. Hoy empieza con 1 versículo.} other{Qué bueno verte de nuevo. Hoy empieza con {count} versículos.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Cuando el siervo enferma o viaja, se le anota lo que solía hacer en casa y con salud. |
-| hadithAwaySource | al-Bukhari 2996 | al-Bujari 2996 |
-| remindMe | Remind me | Recordármelo |
-| remindAfterPrayer | After a prayer | Después de una oración |
-| remindAtTime | At a time | A una hora fija |
-| remindOnce | Once a day at most, and not when you are done. | Una vez al día como mucho, y no cuando ya has terminado. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Cae en tus horas de silencio, así que no llega ningún aviso. |
-| dueForReview | {place} is due for review | Toca repasar {place} |
-| readyToLearn | {place} is ready to learn | {place} te espera para aprender |
 | narrated | Narrated | Narrado |
-| yourOwnGoal | Your own goal | Tu propia meta |
-| challengeKahf | Ten verses of al-Kahf | Diez aleyas de al-Kahf |
-| challengeKahfTask | Learn the first ten. | Aprende las diez primeras. |
-| challengeBaqara | The end of al-Baqara | El final de al-Baqara |
-| challengeBaqaraTask | Learn the last two verses. | Aprende las dos últimas aleyas. |
-| challengeMulk | Al-Mulk | Al-Mulk |
-| challengeMulkTask | Learn its 30 verses, one a day. | Aprende sus 30 aleyas, una al día. |
-| challengeJuzAmma | Juz Amma | Juz Amma |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Aprende sus 37 suras, tan despacio como quieras. |
-| challengeMonth | The Quran in a month | El Corán en un mes |
-| challengeMonthTask | About 20 pages a day. | Unas 20 páginas al día. |
-| challengeRamadan | The Quran in Ramadan | El Corán en Ramadán |
-| challengeRamadanTask | Read it all this month. | Léelo entero este mes. |
-| challengeSteady | Small and steady | Poco y constante |
-| challengeSteadyTask | One step on 30 days. | Un paso en 30 días. |
-| challengeFirm | Firm again | Firme otra vez |
-| challengeFirmTask | Review everything that needs it. | Repasa todo lo que lo necesita. |
-| challengeMornings | A week of mornings | Una semana de mañanas |
-| challengeMorningsTask | Your morning athkar on 7 days. | Tus adhkar de la mañana en 7 días. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | El número de días es una sugerencia. Puedes cambiarlo. |
-| stopChallenge | Stop challenge | Terminar el reto |
-| challengeProgress | {done} of {total} | {done} de {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Los días han terminado y lo que hiciste se queda. ¿Sigues? |
-| carryOnButton | Carry on | Seguir |
-| finishHere | Finish here | Terminar aquí |
-| challengeComplete | Challenge complete: {name} | Reto cumplido: {name} |
-| inviteToChallenge | Invite someone to this challenge | Invita a alguien a este reto |
-| inviteMessage | {name}, in Ascend: {link} | {name}, en Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | El enlace solo lleva el nombre del reto. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Este reto no está en tu Ascend. Una actualización puede ayudar. |
-| milestones | Milestones | Hitos |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Primera sura de memoria} other{{count} suras de memoria}} |
-| milestoneJuzAmma | Juz Amma by heart | Juz Amma de memoria |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz de memoria} other{{count} juz de memoria}} |
-| milestoneWholeQuran | The whole Quran by heart | Todo el Corán de memoria |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Recítalo ante un maestro que pueda confirmarlo. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Has leído todo el Corán} other{Has leído todo el Corán {count} veces}} |
-| noMilestones | The first one comes with your first surah. | El primero llega con tu primera sura. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | A quien recite las dos últimas aleyas de al-Baqara en una noche, le bastan. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bujari 5009, Muslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Quien memorice diez aleyas del principio de al-Kahf queda protegido del Dayyal. |
-| hadithKahfSource | Muslim 809 | Muslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Una sura de treinta aleyas del Corán intercedió por un hombre hasta que fue perdonado. Es al-Mulk. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | El Profeta ﷺ dijo a Abdullah ibn Amr que recitara el Corán en un mes. Cuando él dijo que podía más, le dijo que en siete días, y no en menos. |
-| hadithMonthSource | al-Bukhari 5054 | al-Bujari 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Yibril se reunía con el Profeta ﷺ cada noche de Ramadán y estudiaba con él el Corán. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bujari 1902, Muslim 2308 |
-| challengeLength | Length | Duración |
-| challengeRamadanLater | It can be started in Ramadan. | Se puede empezar en Ramadán. |
-| challengeNothingToReview | Nothing needs review now. | Ahora no hay nada que repasar. |
 | untilNext | until {prayer} | hasta {prayer} |
 | wholeDay | See the whole day | Ver todo el día |
 | clockFormat | Time format | Formato de hora |
 | use12Hour | 12-hour clock (AM/PM) | Reloj de 12 horas (a. m./p. m.) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menús, títulos y traducciones. Las fuentes sin letras árabes usan la del teléfono para el árabe. |
-| doneToday | Done today | Hecho por hoy |
 | editAlarm | Edit alarm | Editar alarma |
 | wakeForFajr | Wake up for Fajr? | ¿Quieres despertarte para Fajr? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Una alarma suena hasta que la detienes. Las campanas de la pantalla de inicio solo envían una notificación. |
 | wakeForFajrHint | You can change it later under Alarms. | Puedes cambiarla después en «Alarmas». |
-| countAnywhere | Tap anywhere to count. | Toca en cualquier lugar para contar. |
 | done | Done | Listo |
-| showNames | Show names | Mostrar nombres |
-| showStars | Show stars | Mostrar estrellas |
 | on | On | Activado |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 | onTime | On time | A la hora |
 | more | More | Más |
 | chooseDays | Choose days | Elegir días |
@@ -1050,10 +547,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Mantén pulsada una tarjeta de inicio para moverla a otro lugar. |
 | hideCard | Hide {name} | Ocultar {name} |
 | halfWidth | Half width | Media anchura |
-| fullWidth | Full width | Anchura completa |
 | hiddenCards | Hidden cards | Tarjetas ocultas |
+| addFont | Add a font | Añadir una fuente |
+| addFontHint | A TTF or OTF file from this phone. | Un archivo TTF u OTF de este teléfono. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | No se pudo añadir esta fuente. Elige un archivo TTF u OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Se quita de Ascend. El archivo del que la añadiste se queda. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, los sonidos y fuentes que añadiste y el icono de la app. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Borra las correcciones de horarios, los recordatorios y los demás ajustes. Ubicación, idioma y alarmas se quedan. |
+| importHint | Replaces your settings and alarms on this phone. | Reemplaza tus ajustes y alarmas en este teléfono. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma y alarmas. |
+| remindersOnHint | For prayers and other times. | Para las oraciones y otros momentos. |
 
-## Portuguese (`pt`): 351 texts
+## Portuguese (`pt`): 177 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -1075,17 +580,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Lembretes |
 | showPersistent | Show the next prayer | Mostrar a próxima oração |
 | defaultForAll | All prayers | Todas as orações |
-| usesDefault | Same as “All prayers” | Igual a “Todas as orações” |
-| useDefault | Use the settings of “All prayers” | Usar as configurações de “Todas as orações” |
 | delivery | How it alerts | Como avisa |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Escolha sua gravação em Som. Até lá, toca um som curto. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Nestas horas os lembretes chegam sem som nem vibração, inclusive Fajr se cair nelas. Os alarmes continuam tocando. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Sua gravação não toca. O lembrete chega sem som. |
 | alarmDefaultsHint | New alarms start with these. | Novos alarmes começam com estas opções. |
 | volumeRamp | Start quietly | Começar suave |
-| dailyResetHint | The counts of all athkar clear at Fajr. | As contagens de todos os adhkar zeram em Fajr. |
-| resumeReading | Continue reading on the Quran page | “Continuar a leitura” na página do Alcorão |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Seu lugar é guardado de qualquer forma. A tela inicial sempre tem o botão. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arábia Saudita) |
 | tabular | Fixed pattern | Padrão fixo |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Use se o mês começou em outro dia onde você mora. Ramadã, Dias Brancos e alarmes Hijri acompanham. |
@@ -1105,13 +605,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Lembretes |
 | adhanVolume | Volume of your own sounds | Volume dos seus próprios sons |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% é tão alto quanto o volume de alarme do celular. |
-| pageApp | Same as the app | Igual ao app |
 | highLatitudeHint | Another choice for short nights may help. | Outra opção para noites curtas pode ajudar. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Contam os versículos lidos com “Continuar a leitura”, cada um uma vez por dia. Só você vê isto. |
-| saveAthkar | Save these athkar | Salvar estes adhkar |
 | tryAgain | Try again | Tentar novamente |
 | settingsLostTitle | Some settings were damaged | Alguns ajustes estavam danificados |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Não foi possível lê-los e eles voltaram ao padrão. Seus alarmes, marcadores e progresso de leitura não foram alterados. Verifique sua cidade e seus lembretes. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Não foi possível lê-los e eles voltaram ao padrão. Seus alarmes não foram alterados. Verifique sua cidade e seus lembretes. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Alguns alarmes salvos estão danificados e não vão tocar. Exclua-os e crie-os novamente. |
 | deleteDamagedAlarms | Delete damaged alarms | Excluir alarmes danificados |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Não foi possível carregar seus alarmes. Feche o Ascend e abra-o novamente. |
@@ -1136,11 +633,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Tudo volta a como estava em {date}. |
 | undone | Everything is back as it was | Tudo voltou a ser como antes |
 | backupPrivate | Anyone who has the file can read it, including your location. | Quem tiver o arquivo pode lê-lo, inclusive sua localização. |
-| notSaved | Your changes were not saved | Suas alterações não foram salvas |
+| notSaved | Changes not saved | Não salvo |
 | keepEditing | Keep editing | Continuar editando |
 | notLoaded | This could not be loaded. | Não foi possível carregar. |
 | timeZoneUnknown | Choose a time zone from the list. | Escolha um fuso horário da lista. |
-| startAgainHint | All counts of these athkar are cleared. | Todas as contagens destes adhkar são zeradas. |
 | wrongAnswer | Not right. Try again. | Não está certo. Tente de novo. |
 | colorGreen | Green | Verde |
 | colorBlue | Blue | Azul |
@@ -1148,7 +644,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Vermelho |
 | colorOrange | Orange | Laranja |
 | colorOlive | Olive | Oliva |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Só os primeiros {count} versículos aparecem. Adicione uma palavra para refinar. |
 | settingsReset | Settings are back to their defaults | Ajustes redefinidos |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Nenhum lembrete chega. Os alarmes continuam tocando e a contagem permanece. |
 | offsetBefore | {offset} before | {offset} antes |
@@ -1181,19 +676,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Segue suas configurações do calendário Hijri. |
 | widgetLook | Appearance of both widgets | Aparência dos dois widgets |
 | opacityHint | At {percent} your wallpaper shows through. | Com {percent}, seu papel de parede aparece por trás. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | A tela inicial oferece os adhkar da manhã de Fajr até então. |
-| eveningHint | Home offers the evening athkar between these times. | A tela inicial oferece os adhkar da tarde entre estes horários. |
-| arrivesAfter | Arrives after {prayer}. | Chega depois de {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Toque nele para abrir os adhkar. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | O som e a vibração são os de “Todas as orações” nas configurações de notificação. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | As contagens ficam até você escolher “Recomeçar”. O contador de dhikr ainda zera em Fajr. |
-| counterSettings | Counter settings | Configurações do contador |
-| keepAwakeHint | Uses more battery. | Gasta mais bateria. |
-| goToPageOrJuz | Go to a page or juz | Ir para uma página ou um juz |
 | languageHint | For the app, notifications and widgets. | Para o app, as notificações e os widgets. |
 | showsTime | Shows {time}. | Mostra {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Para calendários e listas de dias. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Para as barras e anéis dos adhkar e do Alcorão. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Quanto maior, mais rápido. Não há animação enquanto o celular reduz os movimentos. |
 | calendarSystemHint | They can differ by a day or two. | Podem diferir em um ou dois dias. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Tente isto se algo não chegou. Suas configurações ficam como estão. |
@@ -1210,174 +695,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permita sua localização exata para usar os satélites. Ela fica neste telefone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | A localização está desativada neste telefone. Toque para ativar. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este telefone não recebe satélites. É usado o lugar que você escolheu. |
-| memorize | Memorize | Memorizar |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Aprenda alguns versículos, e o Ascend os traz de volta antes que você os esqueça. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | O Ascend não pode ouvir você. Aprenda a pronúncia com um professor. |
-| memorizeChoose | Choose what to learn | Escolher o que aprender |
-| memorizeNone | Start with a short surah | Comece com uma sura curta |
-| ofVerses | {count} of {total} verses | {count} de {total} versículos |
-| addVerses | Add verses | Adicionar versículos |
-| someVerses | Verses | Versículos |
-| fromVerse | From verse | Do versículo |
-| toVerse | To verse | Até o versículo |
-| knowAlready | I already know these | Já sei estes |
-| knowAlreadyHint | They come up for review over the next {count} days. | Eles aparecem para revisão ao longo dos próximos {count} dias. |
-| memorizeFromHere | Memorize from here | Memorizar a partir daqui |
-| alreadyOnList | These verses are already on your list. | Estes versículos já estão na sua lista. |
-| versesAdded | {place} is on your list | {place} está na sua lista |
-| stopReviewing | Stop reviewing | Parar de revisar |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Parar de revisar {place}? O progresso será excluído. |
-| stoppedReviewing | {place} is no longer reviewed | {place} não é mais revisada |
-| learnRead | Read the verse a few times, aloud if you can. | Leia o versículo algumas vezes, em voz alta se puder. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Uma palavra sim, outra não, está coberta. Diga o versículo inteiro. |
-| learnFirstWord | Only the first word shows. | Só a primeira palavra aparece. |
-| learnMemory | Now from memory. | Agora de memória. |
-| learnJoined | Now together with the verse before it. | Agora junto com o versículo anterior. |
 | nextStep | Next | Avançar |
 | again | Again | De novo |
 | skip | Skip | Pular |
-| sayThenUncover | Say the verse, then uncover it. | Diga o versículo e depois descubra-o. |
-| showNextWord | Show the next word | Mostrar a próxima palavra |
-| showVerse | Show the verse | Mostrar o versículo |
-| howDidItGo | How did it go? | Como foi? |
-| neededHelp | Needed help | Precisei de ajuda |
-| hesitated | Hesitated | Hesitei |
-| knewIt | Knew it | Sabia |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Volta em {count} dias}} |
-| comesBackTomorrow | Comes back tomorrow | Volta amanhã |
-| verseOf | Verse {count} of {total} | Versículo {count} de {total} |
-| answersSaved | Your answers so far are saved. | Suas respostas até aqui estão salvas. |
-| coveredWord | Covered word | Palavra coberta |
-| coveredVerse | Verse {verse}, covered | Versículo {verse}, coberto |
-| doneForToday | Done for today | Pronto por hoje |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} versículo revisado} other{{count} versículos revisados}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} versículo aprendido} other{{count} versículos aprendidos}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{A seguir: {place}, em {count} dias}} |
-| nextTomorrow | Next: {place}, tomorrow | A seguir: {place}, amanhã |
-| surahFirm | {surah} is firm | {surah} está firme |
 | close | Close | Fechar |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{Revisar {count} versículo} other{Revisar {count} versículos}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{Aprender {count} versículo novo} other{Aprender {count} versículos novos}} |
-| nothingDue | Nothing is due today. You can learn something new. | Nada para hoje. Você pode aprender algo novo. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{{count} versículo para amanhã.} other{{count} versículos para amanhã.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Cerca de {count} minuto} other{Cerca de {count} minutos}} |
-| hifzNotStarted | Not started | Não iniciada |
-| hifzLearning | Learning | Aprendendo |
-| hifzNeedsReview | Needs review | Precisa de revisão |
-| hifzFirm | Firm | Firme |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Firme: cada versículo ficou com você por duas semanas. |
-| timePerDay | Time per day | Tempo por dia |
-| timePerDayHint | When reviews fill this time, new verses wait. | Quando as revisões ocupam este tempo, os versículos novos esperam. |
-| reviewEvery | Review everything at least every {count} days | Revisar tudo pelo menos a cada {count} dias |
-| helpedBefore | Underlined words needed help before. | As palavras sublinhadas já precisaram de ajuda. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Ao companheiro do Alcorão será dito: “Recita e ascende, e recita com calma como fazias no mundo.” |
-| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | As obras mais amadas por Allah são as mais constantes, mesmo que sejam poucas. |
-| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Revisai sempre o Alcorão. Por Aquele em cuja mão está a minha alma, ele escapa mais depressa do que os camelos das suas cordas. |
-| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | O que você lê, aprende e diz |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad significa provisões para uma viagem. O Alcorão diz que a melhor provisão é a taqwa (al-Baqara 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{Ler {count} versículo} other{Ler {count} versículos}} |
-| dhikrStep | One round of dhikr or your athkar | Uma rodada de dhikr ou seus adhkar |
-| carryOn | Carry on where you stopped. | Continue de onde parou. |
-| progressOf | {count} of {total} | {count} de {total} |
-| yourSurahs | Your 114 surahs | Suas 114 suras |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{versículo lido} other{versículos lidos}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{versículo sabido} other{versículos sabidos}} |
-| lastFiveWeeks | Last 5 weeks | Últimas 5 semanas |
-| restDayHint | One missed day a week does not end your days in a row. | Um dia perdido por semana não interrompe seus dias seguidos. |
-| showZad | Show Zad | Mostrar Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | Oculto em todos os lugares. Seu progresso é mantido. |
-| dhikrThird | Dhikr as a third step | O dhikr como terceiro passo |
-| stepsDoneToday | {done} of {total} steps done today | {done} de {total} passos feitos hoje |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Mostrar no início |
-| showOnHomeHint | The row leaves when today is done. | A linha some quando o dia está feito. |
-| pause | Pause | Pausa |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | As revisões esperam e nenhum lembrete chega. Seus dias ficam. |
-| pauseOpen | Until I continue | Até eu continuar |
-| pauseUntilDate | Until a date | Até uma data |
-| paused | Paused. Your days stay as they are. | Em pausa. Seus dias ficam como estão. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Que bom ter você de volta. Hoje começa com 1 versículo.} other{Que bom ter você de volta. Hoje começa com {count} versículos.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Quando o servo adoece ou viaja, é registrado para ele o que costumava fazer em casa e com saúde. |
-| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
-| remindMe | Remind me | Lembrar-me |
-| remindAfterPrayer | After a prayer | Depois de uma oração |
-| remindAtTime | At a time | A uma hora fixa |
-| remindOnce | Once a day at most, and not when you are done. | No máximo uma vez por dia, e não quando você já terminou. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Isso cai nas suas horas de silêncio, então nenhum lembrete chega. |
-| dueForReview | {place} is due for review | Está na hora de revisar {place} |
-| readyToLearn | {place} is ready to learn | {place} está pronto para aprender |
 | narrated | Narrated | Narrado |
-| yourOwnGoal | Your own goal | Sua própria meta |
-| challengeKahf | Ten verses of al-Kahf | Dez versículos de al-Kahf |
-| challengeKahfTask | Learn the first ten. | Aprenda os dez primeiros. |
-| challengeBaqara | The end of al-Baqara | O final de al-Baqara |
-| challengeBaqaraTask | Learn the last two verses. | Aprenda os dois últimos versículos. |
-| challengeMulk | Al-Mulk | Al-Mulk |
-| challengeMulkTask | Learn its 30 verses, one a day. | Aprenda seus 30 versículos, um por dia. |
-| challengeJuzAmma | Juz Amma | Juz Amma |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Aprenda suas 37 suratas, no ritmo que quiser. |
-| challengeMonth | The Quran in a month | O Alcorão em um mês |
-| challengeMonthTask | About 20 pages a day. | Cerca de 20 páginas por dia. |
-| challengeRamadan | The Quran in Ramadan | O Alcorão no Ramadã |
-| challengeRamadanTask | Read it all this month. | Leia-o por inteiro neste mês. |
-| challengeSteady | Small and steady | Pouco e constante |
-| challengeSteadyTask | One step on 30 days. | Um passo em 30 dias. |
-| challengeFirm | Firm again | Firme de novo |
-| challengeFirmTask | Review everything that needs it. | Revise tudo o que precisa. |
-| challengeMornings | A week of mornings | Uma semana de manhãs |
-| challengeMorningsTask | Your morning athkar on 7 days. | Seus adhkar da manhã em 7 dias. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | O número de dias é uma sugestão. Você pode mudá-lo. |
-| stopChallenge | Stop challenge | Encerrar o desafio |
-| challengeProgress | {done} of {total} | {done} de {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Os dias acabaram, e o que você fez fica. Continuar? |
-| carryOnButton | Carry on | Continuar |
-| finishHere | Finish here | Terminar aqui |
-| challengeComplete | Challenge complete: {name} | Desafio concluído: {name} |
-| inviteToChallenge | Invite someone to this challenge | Convide alguém para este desafio |
-| inviteMessage | {name}, in Ascend: {link} | {name}, no Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | O link leva apenas o nome do desafio. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Este desafio não está no seu Ascend. Uma atualização pode ajudar. |
-| milestones | Milestones | Marcos |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Primeira surata de cor} other{{count} suratas de cor}} |
-| milestoneJuzAmma | Juz Amma by heart | Juz Amma de cor |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 juz de cor} other{{count} juz de cor}} |
-| milestoneWholeQuran | The whole Quran by heart | Todo o Alcorão de cor |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Recite-o a um professor que possa confirmar. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Você leu todo o Alcorão} other{Você leu todo o Alcorão {count} vezes}} |
-| noMilestones | The first one comes with your first surah. | O primeiro chega com sua primeira surata. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Quem recitar os dois últimos versículos de al-Baqara numa noite, eles lhe bastam. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Quem memorizar dez versículos do início de al-Kahf será protegido do Dajjal. |
-| hadithKahfSource | Muslim 809 | Muslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Uma surata de trinta versículos do Alcorão intercedeu por um homem até ele ser perdoado. É al-Mulk. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | O Profeta ﷺ disse a Abdullah ibn Amr que recitasse o Alcorão em um mês. Quando ele disse que podia mais, respondeu: em sete dias, e não menos. |
-| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril encontrava o Profeta ﷺ todas as noites do Ramadã e estudava o Alcorão com ele. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
-| challengeLength | Length | Duração |
-| challengeRamadanLater | It can be started in Ramadan. | Pode ser iniciado no Ramadã. |
-| challengeNothingToReview | Nothing needs review now. | Nada precisa de revisão agora. |
 | untilNext | until {prayer} | até {prayer} |
 | wholeDay | See the whole day | Ver o dia inteiro |
 | clockFormat | Time format | Formato da hora |
 | use12Hour | 12-hour clock (AM/PM) | Relógio de 12 horas (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Para menus, títulos e traduções. Fontes sem letras árabes usam a do celular para o árabe. |
-| doneToday | Done today | Concluído hoje |
 | editAlarm | Edit alarm | Editar alarme |
 | wakeForFajr | Wake up for Fajr? | Quer acordar para Fajr? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Um alarme toca até você pará-lo. Os sinos da tela inicial só enviam uma notificação. |
 | wakeForFajrHint | You can change it later under Alarms. | Você pode mudá-lo depois em “Alarmes”. |
-| countAnywhere | Tap anywhere to count. | Toque em qualquer lugar para contar. |
 | done | Done | Concluído |
-| showNames | Show names | Mostrar nomes |
-| showStars | Show stars | Mostrar estrelas |
 | on | On | Ligado |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} dhikr} other{{count} adhkar}} |
 | onTime | On time | Na hora |
 | more | More | Mais |
 | chooseDays | Choose days | Escolher dias |
@@ -1397,10 +729,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Mantenha pressionado um cartão do início para movê-lo para outro lugar. |
 | hideCard | Hide {name} | Ocultar {name} |
 | halfWidth | Half width | Meia largura |
-| fullWidth | Full width | Largura total |
 | hiddenCards | Hidden cards | Cartões ocultos |
+| addFont | Add a font | Adicionar uma fonte |
+| addFontHint | A TTF or OTF file from this phone. | Um arquivo TTF ou OTF deste celular. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Não foi possível adicionar esta fonte. Escolha um arquivo TTF ou OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Ela é removida do Ascend. O arquivo de origem fica. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Salva tudo o que é seu em um arquivo: ajustes, localização, alarmes, os sons e fontes adicionados e o ícone do app. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Apaga as correções de horário, os lembretes e todas as outras configurações. Localização, idioma e alarmes ficam. |
+| importHint | Replaces your settings and alarms on this phone. | Substitui seus ajustes e alarmes neste celular. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | As correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma e alarmes ficam. |
+| remindersOnHint | For prayers and other times. | Para as orações e outros horários. |
 
-## German (`de`): 350 texts
+## German (`de`): 176 texts
 
 | Key | English | German |
 |---|---|---|
@@ -1422,16 +762,11 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Erinnerungen |
 | showPersistent | Show the next prayer | Nächstes Gebet zeigen |
 | defaultForAll | All prayers | Alle Gebete |
-| usesDefault | Same as “All prayers” | Wie „Alle Gebete“ |
-| useDefault | Use the settings of “All prayers” | Einstellungen von „Alle Gebete“ verwenden |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Wähle deine Aufnahme unter Ton. Bis dahin spielt ein kurzer Ton. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | In diesen Stunden kommen Erinnerungen ohne Ton und Vibration, auch Fajr, wenn es hineinfällt. Wecker klingeln weiterhin. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Deine Aufnahme spielt nicht. Die Erinnerung kommt ohne Ton. |
 | alarmDefaultsHint | New alarms start with these. | Neue Wecker beginnen mit diesen Einstellungen. |
 | volumeRamp | Start quietly | Leise beginnen |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Alle Adhkar werden bei Fajr wieder auf null gesetzt. |
-| resumeReading | Continue reading on the Quran page | „Weiterlesen“ auf der Koran-Seite |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Deine Stelle bleibt in jedem Fall gemerkt. Die Startseite hat die Taste immer. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Saudi-Arabien) |
 | tabular | Fixed pattern | Festes Muster |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Nutze dies, wenn der Monat bei dir an einem anderen Tag begann. Ramadan, Weiße Tage und Hidschri-Wecker ziehen mit. |
@@ -1451,13 +786,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Erinnerungen |
 | adhanVolume | Volume of your own sounds | Lautstärke deiner eigenen Töne |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % ist so laut wie die Wecker-Lautstärke deines Handys. |
-| pageApp | Same as the app | Wie die App |
 | highLatitudeHint | Another choice for short nights may help. | Eine andere Wahl für kurze Nächte kann helfen. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Verse, die du mit „Weiterlesen“ liest, zählen einmal am Tag. Nur du siehst das. |
-| saveAthkar | Save these athkar | Diese Adhkar merken |
 | tryAgain | Try again | Erneut versuchen |
 | settingsLostTitle | Some settings were damaged | Einige Einstellungen waren beschädigt |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Sie konnten nicht gelesen werden und stehen wieder auf den Standardwerten. Wecker, Lesezeichen und Lesefortschritt sind unverändert. Bitte prüfe deine Stadt und deine Erinnerungen. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Sie konnten nicht gelesen werden und stehen wieder auf den Standardwerten. Die Wecker sind unverändert. Bitte prüfe deine Stadt und deine Erinnerungen. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Einige gespeicherte Wecker sind beschädigt und klingeln nicht. Lösche sie und stelle sie neu. |
 | deleteDamagedAlarms | Delete damaged alarms | Beschädigte Wecker löschen |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Deine Wecker konnten nicht geladen werden. Schließe Ascend und öffne es erneut. |
@@ -1482,11 +814,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Alles wird wieder so, wie es am {date} war. |
 | undone | Everything is back as it was | Alles ist wieder wie vorher |
 | backupPrivate | Anyone who has the file can read it, including your location. | Wer die Datei hat, kann sie lesen, auch deinen Ort. |
-| notSaved | Your changes were not saved | Deine Änderungen wurden nicht gespeichert |
+| notSaved | Changes not saved | Nicht gespeichert |
 | keepEditing | Keep editing | Weiter bearbeiten |
 | notLoaded | This could not be loaded. | Das konnte nicht geladen werden. |
 | timeZoneUnknown | Choose a time zone from the list. | Wähle eine Zeitzone aus der Liste. |
-| startAgainHint | All counts of these athkar are cleared. | Alle Zählstände dieser Adhkar werden gelöscht. |
 | wrongAnswer | Not right. Try again. | Das stimmt nicht. Versuch es noch einmal. |
 | colorGreen | Green | Grün |
 | colorBlue | Blue | Blau |
@@ -1494,7 +825,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Rot |
 | colorOrange | Orange | Orange |
 | colorOlive | Olive | Oliv |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Nur die ersten {count} Verse werden gezeigt. Mit einem weiteren Wort findest du genauer. |
 | settingsReset | Settings are back to their defaults | Einstellungen sind wieder auf Standard |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Es kommt keine Erinnerung. Wecker klingeln weiterhin, und der Countdown bleibt. |
 | offsetBefore | {offset} before | {offset} vorher |
@@ -1527,19 +857,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Richtet sich nach deinen Einstellungen zum Hidschri-Kalender. |
 | widgetLook | Appearance of both widgets | Darstellung beider Widgets |
 | opacityHint | At {percent} your wallpaper shows through. | Bei {percent} scheint dein Hintergrundbild durch. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | Die Startseite bietet die Morgen-Adhkar von Fajr bis dahin an. |
-| eveningHint | Home offers the evening athkar between these times. | Die Startseite bietet die Abend-Adhkar zwischen diesen Zeiten an. |
-| arrivesAfter | Arrives after {prayer}. | Kommt nach {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Ein Tippen öffnet die Adhkar. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Ton und Vibration sind die von „Alle Gebete“ in den Einstellungen der Benachrichtigungen. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Der Stand bleibt, bis du „Neu beginnen“ wählst. Der Dhikr-Zähler beginnt trotzdem bei Fajr von vorn. |
-| counterSettings | Counter settings | Einstellungen des Zählers |
-| keepAwakeHint | Uses more battery. | Verbraucht mehr Akku. |
-| goToPageOrJuz | Go to a page or juz | Zu einer Seite oder einem Dschuz |
 | languageHint | For the app, notifications and widgets. | Für App, Benachrichtigungen und Widgets. |
 | showsTime | Shows {time}. | Zeigt {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Für Kalender und Listen von Tagen. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Für die Balken und Ringe der Adhkar und des Korans. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Höher ist schneller. Ohne Animation, solange dein Handy Bewegungen reduziert. |
 | calendarSystemHint | They can differ by a day or two. | Sie können um ein bis zwei Tage abweichen. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Versuche dies, wenn etwas nicht gekommen ist. Deine Einstellungen bleiben, wie sie sind. |
@@ -1556,174 +876,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Erlaube deinen genauen Standort, um Satelliten zu nutzen. Er bleibt auf diesem Handy. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Der Standort ist auf diesem Handy aus. Tippe, um ihn einzuschalten. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Dieses Handy kann keine Satelliten empfangen. Der gewählte Ort wird verwendet. |
-| memorize | Memorize | Auswendig lernen |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Lerne ein paar Verse, und Ascend bringt sie zurück, bevor du sie vergisst. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend kann dich nicht hören. Lerne die Aussprache bei einem Lehrer. |
-| memorizeChoose | Choose what to learn | Auswählen, was du lernst |
-| memorizeNone | Start with a short surah | Beginne mit einer kurzen Sure |
-| ofVerses | {count} of {total} verses | {count} von {total} Versen |
-| addVerses | Add verses | Verse hinzufügen |
-| someVerses | Verses | Verse |
-| fromVerse | From verse | Von Vers |
-| toVerse | To verse | Bis Vers |
-| knowAlready | I already know these | Die kann ich schon |
-| knowAlreadyHint | They come up for review over the next {count} days. | Sie kommen in den nächsten {count} Tagen zur Wiederholung. |
-| memorizeFromHere | Memorize from here | Ab hier auswendig lernen |
-| alreadyOnList | These verses are already on your list. | Diese Verse stehen schon auf deiner Liste. |
-| versesAdded | {place} is on your list | {place} steht auf deiner Liste |
-| stopReviewing | Stop reviewing | Nicht mehr wiederholen |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} nicht mehr wiederholen? Der Fortschritt wird gelöscht. |
-| stoppedReviewing | {place} is no longer reviewed | {place} wird nicht mehr wiederholt |
-| learnRead | Read the verse a few times, aloud if you can. | Lies den Vers ein paarmal, laut, wenn es geht. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Jedes zweite Wort ist verdeckt. Sprich den ganzen Vers. |
-| learnFirstWord | Only the first word shows. | Nur das erste Wort ist zu sehen. |
-| learnMemory | Now from memory. | Jetzt auswendig. |
-| learnJoined | Now together with the verse before it. | Jetzt zusammen mit dem Vers davor. |
 | nextStep | Next | Weiter |
 | again | Again | Noch einmal |
 | skip | Skip | Überspringen |
-| sayThenUncover | Say the verse, then uncover it. | Sprich den Vers und decke ihn dann auf. |
-| showNextWord | Show the next word | Nächstes Wort zeigen |
-| showVerse | Show the verse | Vers zeigen |
-| howDidItGo | How did it go? | Wie ging es? |
-| neededHelp | Needed help | Brauchte Hilfe |
-| hesitated | Hesitated | Gezögert |
-| knewIt | Knew it | Gewusst |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Kommt in {count} Tagen wieder}} |
-| comesBackTomorrow | Comes back tomorrow | Kommt morgen wieder |
-| verseOf | Verse {count} of {total} | Vers {count} von {total} |
-| answersSaved | Your answers so far are saved. | Deine bisherigen Antworten sind gespeichert. |
-| coveredWord | Covered word | Verdecktes Wort |
-| coveredVerse | Verse {verse}, covered | Vers {verse}, verdeckt |
-| doneForToday | Done for today | Für heute fertig |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} Vers wiederholt} other{{count} Verse wiederholt}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} Vers gelernt} other{{count} Verse gelernt}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Als Nächstes: {place}, in {count} Tagen}} |
-| nextTomorrow | Next: {place}, tomorrow | Als Nächstes: {place}, morgen |
-| surahFirm | {surah} is firm | {surah} sitzt fest |
 | close | Close | Schließen |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} Vers wiederholen} other{{count} Verse wiederholen}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} neuen Vers lernen} other{{count} neue Verse lernen}} |
-| nothingDue | Nothing is due today. You can learn something new. | Heute ist nichts fällig. Du kannst etwas Neues lernen. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{Morgen ist {count} Vers fällig.} other{Morgen sind {count} Verse fällig.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, =1{Etwa {count} Minute} other{Etwa {count} Minuten}} |
-| hifzNotStarted | Not started | Nicht begonnen |
-| hifzLearning | Learning | Wird gelernt |
-| hifzNeedsReview | Needs review | Braucht Wiederholung |
-| hifzFirm | Firm | Sitzt fest |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Sitzt fest: Jeder Vers ist dir zwei Wochen lang geblieben. |
-| timePerDay | Time per day | Zeit pro Tag |
-| timePerDayHint | When reviews fill this time, new verses wait. | Wenn Wiederholungen diese Zeit füllen, warten neue Verse. |
-| reviewEvery | Review everything at least every {count} days | Alles mindestens alle {count} Tage wiederholen |
-| helpedBefore | Underlined words needed help before. | Bei unterstrichenen Wörtern brauchtest du schon Hilfe. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Zum Gefährten des Quran wird gesagt werden: „Trage vor und steige auf, und trage mit Sorgfalt vor, wie du es in der Welt getan hast.“ |
-| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidhi 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Die Taten, die Allah am liebsten sind, sind die beständigsten, auch wenn es wenige sind. |
-| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Wiederholt den Quran beständig. Bei Dem, in Dessen Hand meine Seele ist, er entgleitet schneller als Kamele ihren Stricken. |
-| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Was du liest, lernst und sprichst |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad heißt Wegzehrung. Im Quran steht, dass die beste Wegzehrung Taqwa ist (al-Baqara 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} Vers lesen} other{{count} Verse lesen}} |
-| dhikrStep | One round of dhikr or your athkar | Eine Runde Dhikr oder deine Adhkar |
-| carryOn | Carry on where you stopped. | Mach weiter, wo du aufgehört hast. |
-| progressOf | {count} of {total} | {count} von {total} |
-| yourSurahs | Your 114 surahs | Deine 114 Suren |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{Vers gelesen} other{Verse gelesen}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{Vers gekonnt} other{Verse gekonnt}} |
-| lastFiveWeeks | Last 5 weeks | Letzte 5 Wochen |
-| restDayHint | One missed day a week does not end your days in a row. | Ein verpasster Tag in der Woche beendet deine Tage in Folge nicht. |
-| showZad | Show Zad | Zad anzeigen |
-| zadHidden | Hidden everywhere. Your progress is kept. | Überall ausgeblendet. Dein Fortschritt bleibt erhalten. |
-| dhikrThird | Dhikr as a third step | Dhikr als dritter Schritt |
-| stepsDoneToday | {done} of {total} steps done today | {done} von {total} Schritten heute geschafft |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Auf der Startseite zeigen |
-| showOnHomeHint | The row leaves when today is done. | Die Zeile verschwindet, wenn der Tag geschafft ist. |
-| pause | Pause | Pause |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Wiederholungen warten, und keine Erinnerung kommt. Deine Tage bleiben. |
-| pauseOpen | Until I continue | Bis ich weitermache |
-| pauseUntilDate | Until a date | Bis zu einem Datum |
-| paused | Paused. Your days stay as they are. | Pausiert. Deine Tage bleiben, wie sie sind. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{Willkommen zurück. Heute beginnt mit 1 Vers.} other{Willkommen zurück. Heute beginnt mit {count} Versen.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Wenn ein Diener krank wird oder reist, wird ihm aufgeschrieben, was er zu Hause und gesund zu tun pflegte. |
-| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
-| remindMe | Remind me | Erinnere mich |
-| remindAfterPrayer | After a prayer | Nach einem Gebet |
-| remindAtTime | At a time | Zu einer Uhrzeit |
-| remindOnce | Once a day at most, and not when you are done. | Höchstens einmal am Tag, und nicht, wenn du fertig bist. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Das liegt in deinen Ruhezeiten, deshalb kommt keine Erinnerung. |
-| dueForReview | {place} is due for review | {place} ist zum Wiederholen dran |
-| readyToLearn | {place} is ready to learn | {place} ist bereit zum Lernen |
 | narrated | Narrated | Überliefert |
-| yourOwnGoal | Your own goal | Dein eigenes Ziel |
-| challengeKahf | Ten verses of al-Kahf | Zehn Verse aus al-Kahf |
-| challengeKahfTask | Learn the first ten. | Lerne die ersten zehn. |
-| challengeBaqara | The end of al-Baqara | Das Ende von al-Baqara |
-| challengeBaqaraTask | Learn the last two verses. | Lerne die letzten zwei Verse. |
-| challengeMulk | Al-Mulk | Al-Mulk |
-| challengeMulkTask | Learn its 30 verses, one a day. | Lerne ihre 30 Verse, einen am Tag. |
-| challengeJuzAmma | Juz Amma | Juz Amma |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Lerne seine 37 Suren, so langsam du magst. |
-| challengeMonth | The Quran in a month | Der Koran in einem Monat |
-| challengeMonthTask | About 20 pages a day. | Etwa 20 Seiten am Tag. |
-| challengeRamadan | The Quran in Ramadan | Der Koran im Ramadan |
-| challengeRamadanTask | Read it all this month. | Lies ihn in diesem Monat ganz. |
-| challengeSteady | Small and steady | Wenig und beständig |
-| challengeSteadyTask | One step on 30 days. | Ein Schritt an 30 Tagen. |
-| challengeFirm | Firm again | Wieder fest |
-| challengeFirmTask | Review everything that needs it. | Wiederhole alles, was es braucht. |
-| challengeMornings | A week of mornings | Eine Woche Morgen |
-| challengeMorningsTask | Your morning athkar on 7 days. | Deine Morgen-Adhkar an 7 Tagen. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | Die Zahl der Tage ist ein Vorschlag. Du kannst sie ändern. |
-| stopChallenge | Stop challenge | Herausforderung beenden |
-| challengeProgress | {done} of {total} | {done} von {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Die Tage sind vorbei, und was du getan hast, bleibt. Weitermachen? |
-| carryOnButton | Carry on | Weitermachen |
-| finishHere | Finish here | Hier beenden |
-| challengeComplete | Challenge complete: {name} | Herausforderung geschafft: {name} |
-| inviteToChallenge | Invite someone to this challenge | Jemanden zu dieser Herausforderung einladen |
-| inviteMessage | {name}, in Ascend: {link} | {name}, in Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | Der Link enthält nur den Namen der Herausforderung. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Diese Herausforderung gibt es in deinem Ascend nicht. Ein Update kann helfen. |
-| milestones | Milestones | Meilensteine |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Erste Sure auswendig} other{{count} Suren auswendig}} |
-| milestoneJuzAmma | Juz Amma by heart | Juz Amma auswendig |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 Juz auswendig} other{{count} Juz auswendig}} |
-| milestoneWholeQuran | The whole Quran by heart | Der ganze Koran auswendig |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Trage ihn einem Lehrer vor, der es bestätigen kann. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Du hast den ganzen Koran gelesen} other{Du hast den ganzen Koran {count}-mal gelesen}} |
-| noMilestones | The first one comes with your first surah. | Der erste kommt mit deiner ersten Sure. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Wer in einer Nacht die letzten zwei Verse von al-Baqara rezitiert, dem genügen sie. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Wer zehn Verse vom Anfang von al-Kahf auswendig lernt, ist vor dem Dadschal geschützt. |
-| hadithKahfSource | Muslim 809 | Muslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Eine Sure des Korans mit dreißig Versen trat für einen Mann ein, bis ihm vergeben wurde. Es ist al-Mulk. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidhi 2891, hasan |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Der Prophet ﷺ sagte Abdullah ibn Amr, er solle den Koran in einem Monat rezitieren. Als er sagte, er könne mehr, sagte er ihm: in sieben Tagen, und nicht weniger. |
-| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Dschibril traf den Propheten ﷺ in jeder Nacht des Ramadan und studierte mit ihm den Koran. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
-| challengeLength | Length | Dauer |
-| challengeRamadanLater | It can be started in Ramadan. | Sie kann im Ramadan begonnen werden. |
-| challengeNothingToReview | Nothing needs review now. | Zurzeit braucht nichts eine Wiederholung. |
 | untilNext | until {prayer} | bis {prayer} |
 | wholeDay | See the whole day | Ganzen Tag ansehen |
 | clockFormat | Time format | Uhrzeitformat |
 | use12Hour | 12-hour clock (AM/PM) | 12-Stunden-Format (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Für Menüs, Titel und Übersetzungen. Schriften ohne arabische Buchstaben nutzen dafür die des Handys. |
-| doneToday | Done today | Heute erledigt |
 | editAlarm | Edit alarm | Wecker bearbeiten |
 | wakeForFajr | Wake up for Fajr? | Zu Fajr aufwachen? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Ein Wecker klingelt, bis du ihn ausschaltest. Die Glocken auf der Startseite senden nur eine Benachrichtigung. |
 | wakeForFajrHint | You can change it later under Alarms. | Du kannst ihn später unter „Wecker“ ändern. |
-| countAnywhere | Tap anywhere to count. | Tippe irgendwohin, um zu zählen. |
 | done | Done | Fertig |
-| showNames | Show names | Namen zeigen |
-| showStars | Show stars | Sterne zeigen |
 | on | On | An |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} Dhikr} other{{count} Adhkar}} |
 | onTime | On time | Pünktlich |
 | more | More | Mehr |
 | chooseDays | Choose days | Tage wählen |
@@ -1743,10 +910,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Halte eine Karte auf der Startseite gedrückt, um sie zu verschieben. |
 | hideCard | Hide {name} | {name} ausblenden |
 | halfWidth | Half width | Halbe Breite |
-| fullWidth | Full width | Ganze Breite |
 | hiddenCards | Hidden cards | Ausgeblendete Karten |
+| addFont | Add a font | Schriftart hinzufügen |
+| addFontHint | A TTF or OTF file from this phone. | Eine TTF- oder OTF-Datei von diesem Handy. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Diese Schriftart konnte nicht hinzugefügt werden. Wähle eine TTF- oder OTF-Datei. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Sie wird aus Ascend entfernt. Die Datei, aus der du sie hinzugefügt hast, bleibt. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Speichert alles in einer Datei: Einstellungen, Ort, Wecker, eigene Töne und Schriftarten und das App-Symbol. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Löscht Zeitkorrekturen, Erinnerungen und alle anderen Einstellungen. Ort, Sprache und Wecker bleiben. |
+| importHint | Replaces your settings and alarms on this phone. | Ersetzt Einstellungen und Wecker auf diesem Handy. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache und Wecker bleiben. |
+| remindersOnHint | For prayers and other times. | Für Gebete und andere Zeiten. |
 
-## Turkish (`tr`): 352 texts
+## Turkish (`tr`): 178 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -1769,17 +944,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Hatırlatmalar |
 | showPersistent | Show the next prayer | Sonraki namazı göster |
 | defaultForAll | All prayers | Tüm namazlar |
-| usesDefault | Same as “All prayers” | “Tüm namazlar” ile aynı |
-| useDefault | Use the settings of “All prayers” | “Tüm namazlar” ayarlarını kullan |
 | delivery | How it alerts | Uyarma şekli |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Ses bölümünden kaydınızı seçin. O zamana kadar kısa bir ses çalar. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Bu saatlerde hatırlatmalar ses ve titreşim olmadan gelir; bu saatlere denk gelirse imsak da. Alarmlar yine çalar. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Kaydınız çalmaz. Hatırlatma sessizce gelir. |
 | alarmDefaultsHint | New alarms start with these. | Yeni alarmlar bunlarla başlar. |
 | volumeRamp | Start quietly | Hafif başla |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Tüm zikirlerin sayıları imsakta sıfırlanır. |
-| resumeReading | Continue reading on the Quran page | Kur’an sayfasında “Okumaya devam et” |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Kaldığınız yer her durumda saklanır. Düğme ana sayfada her zaman vardır. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Ümmü’l-Kura (Suudi Arabistan) |
 | tabular | Fixed pattern | Sabit düzen |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Yaşadığınız yerde ay başka bir günde başladıysa kullanın. Ramazan, eyyâm-ı bîd ve hicri alarmlar da kayar. |
@@ -1799,13 +969,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Hatırlatmalar |
 | adhanVolume | Volume of your own sounds | Kendi seslerinizin düzeyi |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | %100, telefonunuzun alarm sesi kadar yüksektir. |
-| pageApp | Same as the app | Uygulamayla aynı |
 | highLatitudeHint | Another choice for short nights may help. | Kısa geceler için başka bir seçim yardımcı olabilir. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “Okumaya devam et” ile okuduğunuz ayetler sayılır, her biri günde bir kez. Bunu yalnızca siz görürsünüz. |
-| saveAthkar | Save these athkar | Bu zikirleri kaydet |
 | tryAgain | Try again | Tekrar dene |
 | settingsLostTitle | Some settings were damaged | Bazı ayarlar bozulmuştu |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Okunamadılar ve varsayılan değerlerine döndüler. Alarmlarınıza, yer işaretlerinize ve okuma ilerlemenize dokunulmadı. Lütfen şehrinizi ve hatırlatmalarınızı kontrol edin. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Okunamadılar ve varsayılan değerlerine döndüler. Alarmlarınıza dokunulmadı. Lütfen şehrinizi ve hatırlatmalarınızı kontrol edin. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Kayıtlı bazı alarmlar bozuk ve çalmayacak. Onları silip yeniden kurun. |
 | deleteDamagedAlarms | Delete damaged alarms | Bozuk alarmları sil |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Alarmlarınız yüklenemedi. Ascend’i kapatıp yeniden açın. |
@@ -1830,11 +997,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Her şey {date} tarihindeki hâline döner. |
 | undone | Everything is back as it was | Her şey eski hâline döndü |
 | backupPrivate | Anyone who has the file can read it, including your location. | Dosyaya sahip olan herkes onu okuyabilir, konumun da dahil. |
-| notSaved | Your changes were not saved | Değişikliklerin kaydedilmedi |
+| notSaved | Changes not saved | Kaydedilmedi |
 | keepEditing | Keep editing | Düzenlemeye devam et |
 | notLoaded | This could not be loaded. | Bu yüklenemedi. |
 | timeZoneUnknown | Choose a time zone from the list. | Listeden bir saat dilimi seç. |
-| startAgainHint | All counts of these athkar are cleared. | Bu zikirlerin tüm sayıları sıfırlanır. |
 | wrongAnswer | Not right. Try again. | Doğru değil. Tekrar dene. |
 | colorGreen | Green | Yeşil |
 | colorBlue | Blue | Mavi |
@@ -1842,7 +1008,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Kırmızı |
 | colorOrange | Orange | Turuncu |
 | colorOlive | Olive | Zeytin yeşili |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Yalnızca ilk {count} ayet gösteriliyor. Daraltmak için bir kelime ekle. |
 | settingsReset | Settings are back to their defaults | Ayarlar varsayılana döndü |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Hiçbir hatırlatma gelmez. Alarmlar yine çalar, geri sayım da kalır. |
 | offsetBefore | {offset} before | {offset} önce |
@@ -1875,19 +1040,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Hicri takvim ayarlarınıza uyar. |
 | widgetLook | Appearance of both widgets | Her iki araç takımının görünümü |
 | opacityHint | At {percent} your wallpaper shows through. | {percent} iken duvar kâğıdınız arkadan görünür. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | Ana sayfa sabah zikirlerini imsaktan o vakte kadar sunar. |
-| eveningHint | Home offers the evening athkar between these times. | Ana sayfa akşam zikirlerini bu vakitler arasında sunar. |
-| arrivesAfter | Arrives after {prayer}. | {prayer} sonrasında gelir. |
-| tapOpensAthkar | A tap opens the athkar. | Dokununca zikirler açılır. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Ses ve titreşim, bildirim ayarlarındaki “Tüm namazlar” ile aynıdır. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Sayılar siz “Baştan başla”yı seçene kadar kalır. Zikir sayacı yine imsakta sıfırlanır. |
-| counterSettings | Counter settings | Sayaç ayarları |
-| keepAwakeHint | Uses more battery. | Daha çok pil harcar. |
-| goToPageOrJuz | Go to a page or juz | Bir sayfaya veya cüze git |
 | languageHint | For the app, notifications and widgets. | Uygulama, bildirimler ve araç takımları için. |
 | showsTime | Shows {time}. | {time} olarak gösterir. |
 | firstWeekdayHint | For calendars and lists of days. | Takvimler ve gün listeleri için. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Zikirlerin ve Kur’an’ın çubukları ve halkaları için. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Yüksek değer daha hızlıdır. Telefonunuz hareketi azaltıyorsa animasyon olmaz. |
 | calendarSystemHint | They can differ by a day or two. | Aralarında bir iki gün fark olabilir. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Bir şey gelmediyse bunu deneyin. Ayarlarınız olduğu gibi kalır. |
@@ -1904,174 +1059,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Uyduları kullanmak için tam konumunuza izin verin. Bu telefonda kalır. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Bu telefonda konum kapalı. Açmak için dokunun. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor. |
-| memorize | Memorize | Ezberle |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Birkaç ayet ezberleyin; Ascend onları siz unutmadan geri getirir. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend sizi duyamaz. Telaffuzu bir hocadan öğrenin. |
-| memorizeChoose | Choose what to learn | Ne ezberleyeceğinizi seçin |
-| memorizeNone | Start with a short surah | Kısa bir sureyle başlayın |
-| ofVerses | {count} of {total} verses | {total} ayetten {count} |
-| addVerses | Add verses | Ayet ekle |
-| someVerses | Verses | Ayetler |
-| fromVerse | From verse | Başlangıç ayeti |
-| toVerse | To verse | Bitiş ayeti |
-| knowAlready | I already know these | Bunları zaten biliyorum |
-| knowAlreadyHint | They come up for review over the next {count} days. | Önümüzdeki {count} gün içinde tekrar için gelirler. |
-| memorizeFromHere | Memorize from here | Buradan itibaren ezberle |
-| alreadyOnList | These verses are already on your list. | Bu ayetler zaten listenizde. |
-| versesAdded | {place} is on your list | {place} listenizde |
-| stopReviewing | Stop reviewing | Tekrarı bırak |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} tekrarı bırakılsın mı? İlerlemesi silinir. |
-| stoppedReviewing | {place} is no longer reviewed | {place} artık tekrar edilmiyor |
-| learnRead | Read the verse a few times, aloud if you can. | Ayeti birkaç kez okuyun, mümkünse sesli. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Her ikinci kelime kapalı. Ayetin tamamını söyleyin. |
-| learnFirstWord | Only the first word shows. | Yalnızca ilk kelime görünüyor. |
-| learnMemory | Now from memory. | Şimdi ezberden. |
-| learnJoined | Now together with the verse before it. | Şimdi önceki ayetle birlikte. |
 | nextStep | Next | İleri |
 | again | Again | Tekrar |
 | skip | Skip | Atla |
-| sayThenUncover | Say the verse, then uncover it. | Ayeti söyleyin, sonra açın. |
-| showNextWord | Show the next word | Sonraki kelimeyi göster |
-| showVerse | Show the verse | Ayeti göster |
-| howDidItGo | How did it go? | Nasıl geçti? |
-| neededHelp | Needed help | Yardım gerekti |
-| hesitated | Hesitated | Duraksadım |
-| knewIt | Knew it | Biliyordum |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} gün sonra geri gelir}} |
-| comesBackTomorrow | Comes back tomorrow | Yarın geri gelir |
-| verseOf | Verse {count} of {total} | Ayet {count} / {total} |
-| answersSaved | Your answers so far are saved. | Şu ana kadarki yanıtlarınız kaydedildi. |
-| coveredWord | Covered word | Kapalı kelime |
-| coveredVerse | Verse {verse}, covered | Ayet {verse}, kapalı |
-| doneForToday | Done for today | Bugünlük tamam |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} ayet tekrar edildi}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} ayet ezberlendi}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Sıradaki: {place}, {count} gün sonra}} |
-| nextTomorrow | Next: {place}, tomorrow | Sıradaki: {place}, yarın |
-| surahFirm | {surah} is firm | {surah} sağlam |
 | close | Close | Kapat |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{{count} ayeti tekrar et}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{{count} yeni ayet ezberle}} |
-| nothingDue | Nothing is due today. You can learn something new. | Bugün tekrar yok. Yeni bir şey ezberleyebilirsiniz. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{Yarın {count} ayet var.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{Yaklaşık {count} dakika}} |
-| hifzNotStarted | Not started | Başlanmadı |
-| hifzLearning | Learning | Ezberleniyor |
-| hifzNeedsReview | Needs review | Tekrar gerekiyor |
-| hifzFirm | Firm | Sağlam |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Sağlam: her ayet iki hafta boyunca aklınızda kaldı. |
-| timePerDay | Time per day | Günlük süre |
-| timePerDayHint | When reviews fill this time, new verses wait. | Tekrarlar bu süreyi doldurduğunda yeni ayetler bekler. |
-| reviewEvery | Review everything at least every {count} days | Her şeyi en az {count} günde bir tekrar et |
-| helpedBefore | Underlined words needed help before. | Altı çizili kelimelerde daha önce yardım gerekti. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Kur’an ehline şöyle denilecek: “Oku ve yüksel; dünyada ağır ağır okuduğun gibi oku.” |
-| hadithAscendSource | at-Tirmidhi 2914 | Tirmizî 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Allah’a en sevimli gelen ameller, az da olsa en devamlı olanlarıdır. |
-| hadithConstantSource | al-Bukhari 6464 | Buhârî 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Kur’an’ı sürekli tekrar edin. Canım elinde olana yemin ederim ki o, develerin bağlarından kurtulmasından daha hızlı kaçar. |
-| hadithKeepGoingSource | al-Bukhari 5033 | Buhârî 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Okuduklarınız, ezberledikleriniz ve zikirleriniz |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad, yolculuk azığı demektir. Kur’an, azığın en hayırlısının takva olduğunu söyler (Bakara 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{{count} ayet oku}} |
-| dhikrStep | One round of dhikr or your athkar | Bir tur zikir veya günlük zikirleriniz |
-| carryOn | Carry on where you stopped. | Kaldığınız yerden devam edin. |
-| progressOf | {count} of {total} | {count} / {total} |
-| yourSurahs | Your 114 surahs | 114 sureniz |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{okunan ayet}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{bilinen ayet}} |
-| lastFiveWeeks | Last 5 weeks | Son 5 hafta |
-| restDayHint | One missed day a week does not end your days in a row. | Haftada bir kaçırılan gün, art arda günlerinizi bozmaz. |
-| showZad | Show Zad | Zad’ı göster |
-| zadHidden | Hidden everywhere. Your progress is kept. | Her yerde gizli. İlerlemeniz korunur. |
-| dhikrThird | Dhikr as a third step | Üçüncü adım olarak zikir |
-| stepsDoneToday | {done} of {total} steps done today | Bugün {total} adımdan {done} tamamlandı |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Ana sayfada göster |
-| showOnHomeHint | The row leaves when today is done. | Bugünkü tamamlanınca satır kaybolur. |
-| pause | Pause | Ara ver |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Tekrarlar bekler ve hatırlatma gelmez. Günleriniz kalır. |
-| pauseOpen | Until I continue | Ben devam edene kadar |
-| pauseUntilDate | Until a date | Bir tarihe kadar |
-| paused | Paused. Your days stay as they are. | Ara verildi. Günleriniz olduğu gibi kalır. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{Tekrar hoş geldiniz. Bugün {count} ayetle başlıyor.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Kul hastalandığında veya yolculuğa çıktığında, evinde ve sağlıklıyken yaptıklarının benzeri ona yazılır. |
-| hadithAwaySource | al-Bukhari 2996 | Buhârî 2996 |
-| remindMe | Remind me | Bana hatırlat |
-| remindAfterPrayer | After a prayer | Bir namazdan sonra |
-| remindAtTime | At a time | Belirli bir saatte |
-| remindOnce | Once a day at most, and not when you are done. | Günde en fazla bir kez, bitirdiyseniz hiç gelmez. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Bu, sessiz saatlerinize denk geliyor, bu yüzden hatırlatma gelmez. |
-| dueForReview | {place} is due for review | {place} için tekrar zamanı |
-| readyToLearn | {place} is ready to learn | {place} ezberlenmeye hazır |
 | narrated | Narrated | Rivayet edilmiş |
-| yourOwnGoal | Your own goal | Kendi hedefiniz |
-| challengeKahf | Ten verses of al-Kahf | Kehf’ten on ayet |
-| challengeKahfTask | Learn the first ten. | İlk on ayeti ezberleyin. |
-| challengeBaqara | The end of al-Baqara | Bakara’nın sonu |
-| challengeBaqaraTask | Learn the last two verses. | Son iki ayeti ezberleyin. |
-| challengeMulk | Al-Mulk | Mülk |
-| challengeMulkTask | Learn its 30 verses, one a day. | 30 ayetini, günde bir ayet ezberleyin. |
-| challengeJuzAmma | Juz Amma | Amme cüzü |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | 37 suresini dilediğiniz kadar yavaş ezberleyin. |
-| challengeMonth | The Quran in a month | Bir ayda Kur’an |
-| challengeMonthTask | About 20 pages a day. | Günde yaklaşık 20 sayfa. |
-| challengeRamadan | The Quran in Ramadan | Ramazanda Kur’an |
-| challengeRamadanTask | Read it all this month. | Bu ay baştan sona okuyun. |
-| challengeSteady | Small and steady | Az ama devamlı |
-| challengeSteadyTask | One step on 30 days. | 30 gün boyunca bir adım. |
-| challengeFirm | Firm again | Yeniden sağlam |
-| challengeFirmTask | Review everything that needs it. | Tekrar isteyen her şeyi tekrar edin. |
-| challengeMornings | A week of mornings | Bir haftalık sabah zikri |
-| challengeMorningsTask | Your morning athkar on 7 days. | 7 gün sabah zikirleriniz. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | Gün sayısı bir öneridir. Değiştirebilirsiniz. |
-| stopChallenge | Stop challenge | Hedef görevini bitir |
-| challengeProgress | {done} of {total} | {done} / {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Günler bitti, yaptıklarınız duruyor. Devam mı? |
-| carryOnButton | Carry on | Devam et |
-| finishHere | Finish here | Burada bitir |
-| challengeComplete | Challenge complete: {name} | Hedef görevi tamamlandı: {name} |
-| inviteToChallenge | Invite someone to this challenge | Birini bu hedef görevine davet edin |
-| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend’de: {link} |
-| inviteHint | The link holds only the name of the challenge. | Bağlantıda yalnızca hedef görevinin adı bulunur. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Bu hedef görevi Ascend sürümünüzde yok. Güncelleme işe yarayabilir. |
-| milestones | Milestones | Kilometre taşları |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Ezberlenen ilk sure} other{{count} sure ezberde}} |
-| milestoneJuzAmma | Juz Amma by heart | Amme cüzü ezberde |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} cüz ezberde}} |
-| milestoneWholeQuran | The whole Quran by heart | Kur’an’ın tamamı ezberde |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Bunu onaylayabilecek bir hocaya okuyun. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Kur’an’ı hatmettiniz} other{Kur’an’ı {count} kez hatmettiniz}} |
-| noMilestones | The first one comes with your first surah. | İlki, ilk surenizle gelir. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Kim bir gecede Bakara sûresinin son iki âyetini okursa, bunlar ona yeter. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | Buhârî 5009, Müslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Kim Kehf sûresinin başından on âyet ezberlerse Deccâl’den korunur. |
-| hadithKahfSource | Muslim 809 | Müslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Kur’an’da otuz âyetlik bir sûre, bir adama bağışlanıncaya kadar şefaat etti. O, Mülk sûresidir. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | Tirmizî 2891, hasen |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Peygamber ﷺ Abdullah b. Amr’a Kur’an’ı bir ayda okumasını söyledi. O, daha fazlasına gücü yettiğini söyleyince, yedi günde okumasını, daha azına inmemesini söyledi. |
-| hadithMonthSource | al-Bukhari 5054 | Buhârî 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Cibrîl, Ramazanın her gecesinde Peygamber ﷺ ile buluşur, onunla Kur’an’ı karşılıklı okurdu. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | Buhârî 1902, Müslim 2308 |
-| challengeLength | Length | Süre |
-| challengeRamadanLater | It can be started in Ramadan. | Ramazanda başlatılabilir. |
-| challengeNothingToReview | Nothing needs review now. | Şu anda tekrar isteyen bir şey yok. |
 | untilNext | until {prayer} | {prayer} vaktine kadar |
 | wholeDay | See the whole day | Tüm günü gör |
 | clockFormat | Time format | Saat biçimi |
 | use12Hour | 12-hour clock (AM/PM) | 12 saat biçimi (ÖÖ/ÖS) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Menüler, başlıklar ve çeviriler için. Arap harfi içermeyenler Arapça için telefonunkini kullanır. |
-| doneToday | Done today | Bugün tamamlandı |
 | editAlarm | Edit alarm | Alarmı düzenle |
 | wakeForFajr | Wake up for Fajr? | Sabah namazına uyanmak ister misiniz? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Alarm, siz durdurana kadar çalar. Ana sayfadaki ziller yalnızca bildirim gönderir. |
 | wakeForFajrHint | You can change it later under Alarms. | Daha sonra “Alarmlar” bölümünden değiştirebilirsiniz. |
-| countAnywhere | Tap anywhere to count. | Saymak için herhangi bir yere dokunun. |
 | done | Done | Bitti |
-| showNames | Show names | Adları göster |
-| showStars | Show stars | Yıldızları göster |
 | on | On | Açık |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 | onTime | On time | Tam vaktinde |
 | more | More | Daha fazla |
 | chooseDays | Choose days | Gün seç |
@@ -2091,10 +1093,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Ana sayfadaki bir kartı taşımak için basılı tutun. |
 | hideCard | Hide {name} | Gizle: {name} |
 | halfWidth | Half width | Yarım genişlik |
-| fullWidth | Full width | Tam genişlik |
 | hiddenCards | Hidden cards | Gizli kartlar |
+| addFont | Add a font | Yazı tipi ekle |
+| addFontHint | A TTF or OTF file from this phone. | Bu telefondan bir TTF veya OTF dosyası. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Bu yazı tipi eklenemedi. Bir TTF veya OTF dosyası seçin. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Ascend’den kaldırılır. Eklediğiniz dosya kalır. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, eklediğiniz sesler ve yazı tipleri ve uygulama simgesi. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Vakit düzeltmelerini, hatırlatmaları ve diğer tüm ayarları siler. Konum, dil ve alarmlar kalır. |
+| importHint | Replaces your settings and alarms on this phone. | Bu telefondaki ayar ve alarmların yerini alır. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin ve alarmların kalır. |
+| remindersOnHint | For prayers and other times. | Namazlar ve diğer vakitler için. |
 
-## Indonesian (`id`): 352 texts
+## Indonesian (`id`): 178 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -2117,17 +1127,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Pengingat |
 | showPersistent | Show the next prayer | Tampilkan salat berikutnya |
 | defaultForAll | All prayers | Semua salat |
-| usesDefault | Same as “All prayers” | Sama dengan “Semua salat” |
-| useDefault | Use the settings of “All prayers” | Gunakan setelan “Semua salat” |
 | delivery | How it alerts | Cara memberi tahu |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Pilih rekaman Anda di Suara. Sampai saat itu, nada pendek yang diputar. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | Pada jam-jam ini pengingat datang tanpa suara atau getaran, termasuk Subuh jika jatuh di dalamnya. Alarm tetap berbunyi. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Rekaman Anda tidak diputar. Pengingat datang tanpa suara. |
 | alarmDefaultsHint | New alarms start with these. | Alarm baru dimulai dengan setelan ini. |
 | volumeRamp | Start quietly | Mulai pelan |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Hitungan semua zikir dihapus saat Subuh. |
-| resumeReading | Continue reading on the Quran page | “Lanjut membaca” di halaman Al-Qur’an |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Tempat Anda tetap disimpan. Tombolnya selalu ada di beranda. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Umm al-Qura (Arab Saudi) |
 | tabular | Fixed pattern | Pola tetap |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Gunakan ini jika bulan dimulai pada hari lain di tempat Anda. Ramadan, Ayyamul Bidh, dan alarm Hijriah ikut bergeser. |
@@ -2147,13 +1152,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | Pengingat |
 | adhanVolume | Volume of your own sounds | Volume suara Anda sendiri |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% sekeras volume alarm ponsel Anda. |
-| pageApp | Same as the app | Sama dengan aplikasi |
 | highLatitudeHint | Another choice for short nights may help. | Pilihan lain untuk malam yang pendek mungkin membantu. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Ayat yang Anda baca dengan “Lanjut membaca” dihitung, masing-masing sekali sehari. Hanya Anda yang melihatnya. |
-| saveAthkar | Save these athkar | Simpan zikir ini |
 | tryAgain | Try again | Coba lagi |
 | settingsLostTitle | Some settings were damaged | Beberapa setelan rusak |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Setelan itu tidak dapat dibaca dan kembali ke nilai bawaan. Alarm, penanda, dan kemajuan bacaan Anda tidak berubah. Periksa kota dan pengingat Anda. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Setelan itu tidak dapat dibaca dan kembali ke nilai bawaan. Alarm Anda tidak berubah. Periksa kota dan pengingat Anda. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Beberapa alarm tersimpan rusak dan tidak akan berbunyi. Hapus lalu atur kembali. |
 | deleteDamagedAlarms | Delete damaged alarms | Hapus alarm yang rusak |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Alarm Anda tidak dapat dimuat. Tutup Ascend lalu buka kembali. |
@@ -2178,11 +1180,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Semuanya kembali seperti pada {date}. |
 | undone | Everything is back as it was | Semuanya kembali seperti semula |
 | backupPrivate | Anyone who has the file can read it, including your location. | Siapa pun yang memiliki berkas ini dapat membacanya, termasuk lokasi Anda. |
-| notSaved | Your changes were not saved | Perubahan Anda tidak disimpan |
+| notSaved | Changes not saved | Tidak disimpan |
 | keepEditing | Keep editing | Lanjutkan mengedit |
 | notLoaded | This could not be loaded. | Ini tidak dapat dimuat. |
 | timeZoneUnknown | Choose a time zone from the list. | Pilih zona waktu dari daftar. |
-| startAgainHint | All counts of these athkar are cleared. | Semua hitungan zikir ini dihapus. |
 | wrongAnswer | Not right. Try again. | Belum benar. Coba lagi. |
 | colorGreen | Green | Hijau |
 | colorBlue | Blue | Biru |
@@ -2190,7 +1191,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Merah |
 | colorOrange | Orange | Oranye |
 | colorOlive | Olive | Zaitun |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Hanya {count} ayat pertama yang ditampilkan. Tambahkan kata untuk mempersempit. |
 | settingsReset | Settings are back to their defaults | Setelan kembali ke bawaan |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Tidak ada pengingat yang datang. Alarm tetap berbunyi dan hitung mundur tetap ada. |
 | offsetBefore | {offset} before | {offset} sebelumnya |
@@ -2223,19 +1223,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Mengikuti setelan kalender Hijriah Anda. |
 | widgetLook | Appearance of both widgets | Tampilan kedua widget |
 | opacityHint | At {percent} your wallpaper shows through. | Pada {percent}, wallpaper Anda terlihat di baliknya. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | Beranda menawarkan zikir pagi dari Subuh sampai saat itu. |
-| eveningHint | Home offers the evening athkar between these times. | Beranda menawarkan zikir petang di antara waktu ini. |
-| arrivesAfter | Arrives after {prayer}. | Datang setelah {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Ketuk untuk membuka zikirnya. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Suara dan getarannya sama dengan “Semua salat” di setelan notifikasi. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Hitungan tetap ada sampai Anda memilih “Mulai lagi”. Penghitung zikir tetap dihapus saat Subuh. |
-| counterSettings | Counter settings | Setelan penghitung |
-| keepAwakeHint | Uses more battery. | Memakai lebih banyak baterai. |
-| goToPageOrJuz | Go to a page or juz | Buka halaman atau juz |
 | languageHint | For the app, notifications and widgets. | Untuk aplikasi, notifikasi, dan widget. |
 | showsTime | Shows {time}. | Menampilkan {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Untuk kalender dan daftar hari. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Untuk bilah dan lingkaran zikir dan Al-Qur’an. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Makin tinggi makin cepat. Tidak ada animasi saat ponsel Anda mengurangi gerakan. |
 | calendarSystemHint | They can differ by a day or two. | Keduanya bisa berbeda satu atau dua hari. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Coba ini jika ada yang tidak datang. Setelan Anda tetap seperti semula. |
@@ -2252,174 +1242,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Izinkan lokasi persis Anda untuk memakai satelit. Data tetap di ponsel ini. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Lokasi di ponsel ini mati. Ketuk untuk menyalakannya. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai. |
-| memorize | Memorize | Hafalan |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Hafalkan beberapa ayat, dan Ascend menghadirkannya kembali sebelum Anda lupa. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend tidak dapat mendengar Anda. Pelajari pelafalannya dengan seorang guru. |
-| memorizeChoose | Choose what to learn | Pilih yang akan dihafal |
-| memorizeNone | Start with a short surah | Mulai dengan surah pendek |
-| ofVerses | {count} of {total} verses | {count} dari {total} ayat |
-| addVerses | Add verses | Tambah ayat |
-| someVerses | Verses | Ayat |
-| fromVerse | From verse | Dari ayat |
-| toVerse | To verse | Sampai ayat |
-| knowAlready | I already know these | Saya sudah hafal ini |
-| knowAlreadyHint | They come up for review over the next {count} days. | Ayat ini muncul untuk diulang selama {count} hari ke depan. |
-| memorizeFromHere | Memorize from here | Hafalkan mulai dari sini |
-| alreadyOnList | These verses are already on your list. | Ayat-ayat ini sudah ada di daftar Anda. |
-| versesAdded | {place} is on your list | {place} ada di daftar Anda |
-| stopReviewing | Stop reviewing | Berhenti mengulang |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Berhenti mengulang {place}? Kemajuannya akan dihapus. |
-| stoppedReviewing | {place} is no longer reviewed | {place} tidak lagi diulang |
-| learnRead | Read the verse a few times, aloud if you can. | Bacalah ayat ini beberapa kali, dengan suara jika bisa. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Setiap kata kedua ditutup. Ucapkan seluruh ayat. |
-| learnFirstWord | Only the first word shows. | Hanya kata pertama yang terlihat. |
-| learnMemory | Now from memory. | Sekarang dari hafalan. |
-| learnJoined | Now together with the verse before it. | Sekarang bersama ayat sebelumnya. |
 | nextStep | Next | Lanjut |
 | again | Again | Ulangi |
 | skip | Skip | Lewati |
-| sayThenUncover | Say the verse, then uncover it. | Ucapkan ayatnya, lalu bukalah. |
-| showNextWord | Show the next word | Tampilkan kata berikutnya |
-| showVerse | Show the verse | Tampilkan ayat |
-| howDidItGo | How did it go? | Bagaimana hasilnya? |
-| neededHelp | Needed help | Perlu bantuan |
-| hesitated | Hesitated | Ragu-ragu |
-| knewIt | Knew it | Hafal |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{Kembali dalam {count} hari}} |
-| comesBackTomorrow | Comes back tomorrow | Kembali besok |
-| verseOf | Verse {count} of {total} | Ayat {count} dari {total} |
-| answersSaved | Your answers so far are saved. | Jawaban Anda sejauh ini tersimpan. |
-| coveredWord | Covered word | Kata tertutup |
-| coveredVerse | Verse {verse}, covered | Ayat {verse}, tertutup |
-| doneForToday | Done for today | Selesai untuk hari ini |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} ayat diulang}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} ayat dihafal}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{Berikutnya: {place}, dalam {count} hari}} |
-| nextTomorrow | Next: {place}, tomorrow | Berikutnya: {place}, besok |
-| surahFirm | {surah} is firm | {surah} sudah kuat |
 | close | Close | Tutup |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{Ulangi {count} ayat}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{Hafalkan {count} ayat baru}} |
-| nothingDue | Nothing is due today. You can learn something new. | Tidak ada yang perlu diulang hari ini. Anda bisa menghafal yang baru. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{{count} ayat perlu diulang besok.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{Sekitar {count} menit}} |
-| hifzNotStarted | Not started | Belum dimulai |
-| hifzLearning | Learning | Sedang dihafal |
-| hifzNeedsReview | Needs review | Perlu diulang |
-| hifzFirm | Firm | Kuat |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Kuat: setiap ayat tetap Anda ingat selama dua minggu. |
-| timePerDay | Time per day | Waktu per hari |
-| timePerDayHint | When reviews fill this time, new verses wait. | Bila pengulangan mengisi waktu ini, ayat baru menunggu. |
-| reviewEvery | Review everything at least every {count} days | Ulangi semuanya setidaknya setiap {count} hari |
-| helpedBefore | Underlined words needed help before. | Kata bergaris bawah pernah perlu bantuan. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Akan dikatakan kepada sahabat Al-Qur’an: “Bacalah dan naiklah, dan bacalah dengan tartil sebagaimana engkau membacanya di dunia.” |
-| hadithAscendSource | at-Tirmidhi 2914 | at-Tirmidzi 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Amalan yang paling dicintai Allah adalah yang paling terus-menerus, walaupun sedikit. |
-| hadithConstantSource | al-Bukhari 6464 | al-Bukhari 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Jagalah Al-Qur’an dengan terus mengulangnya. Demi Dia yang jiwaku di tangan-Nya, ia lebih cepat lepas daripada unta dari ikatannya. |
-| hadithKeepGoingSource | al-Bukhari 5033 | al-Bukhari 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Yang Anda baca, hafalkan, dan ucapkan |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad berarti bekal perjalanan. Al-Qur’an menyebutkan bahwa sebaik-baik bekal adalah takwa (al-Baqarah 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{Baca {count} ayat}} |
-| dhikrStep | One round of dhikr or your athkar | Satu putaran zikir atau zikir harian Anda |
-| carryOn | Carry on where you stopped. | Lanjutkan dari tempat Anda berhenti. |
-| progressOf | {count} of {total} | {count} dari {total} |
-| yourSurahs | Your 114 surahs | 114 surah Anda |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{ayat dibaca}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{ayat dihafal}} |
-| lastFiveWeeks | Last 5 weeks | 5 minggu terakhir |
-| restDayHint | One missed day a week does not end your days in a row. | Satu hari terlewat dalam seminggu tidak memutus hari berturut-turut Anda. |
-| showZad | Show Zad | Tampilkan Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | Disembunyikan di mana-mana. Kemajuan Anda tetap tersimpan. |
-| dhikrThird | Dhikr as a third step | Zikir sebagai langkah ketiga |
-| stepsDoneToday | {done} of {total} steps done today | {done} dari {total} langkah selesai hari ini |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Tampilkan di beranda |
-| showOnHomeHint | The row leaves when today is done. | Baris ini hilang saat hari ini selesai. |
-| pause | Pause | Jeda |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Pengulangan menunggu dan tidak ada pengingat. Hari-hari Anda tetap ada. |
-| pauseOpen | Until I continue | Sampai saya melanjutkan |
-| pauseUntilDate | Until a date | Sampai tanggal tertentu |
-| paused | Paused. Your days stay as they are. | Dijeda. Hari-hari Anda tetap seperti semula. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{Selamat datang kembali. Hari ini dimulai dengan {count} ayat.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Apabila seorang hamba sakit atau bepergian, dicatat baginya apa yang biasa ia kerjakan saat di rumah dan sehat. |
-| hadithAwaySource | al-Bukhari 2996 | al-Bukhari 2996 |
-| remindMe | Remind me | Ingatkan saya |
-| remindAfterPrayer | After a prayer | Setelah salat |
-| remindAtTime | At a time | Pada jam tertentu |
-| remindOnce | Once a day at most, and not when you are done. | Paling banyak sekali sehari, dan tidak saat Anda sudah selesai. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Ini jatuh pada jam tenang Anda, jadi tidak ada pengingat. |
-| dueForReview | {place} is due for review | Waktunya mengulang {place} |
-| readyToLearn | {place} is ready to learn | {place} siap dihafal |
 | narrated | Narrated | Diriwayatkan |
-| yourOwnGoal | Your own goal | Target Anda sendiri |
-| challengeKahf | Ten verses of al-Kahf | Sepuluh ayat al-Kahf |
-| challengeKahfTask | Learn the first ten. | Hafalkan sepuluh ayat pertama. |
-| challengeBaqara | The end of al-Baqara | Penutup al-Baqarah |
-| challengeBaqaraTask | Learn the last two verses. | Hafalkan dua ayat terakhir. |
-| challengeMulk | Al-Mulk | Al-Mulk |
-| challengeMulkTask | Learn its 30 verses, one a day. | Hafalkan 30 ayatnya, satu ayat sehari. |
-| challengeJuzAmma | Juz Amma | Juz Amma |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Hafalkan 37 surahnya, sepelan yang Anda mau. |
-| challengeMonth | The Quran in a month | Al-Qur’an dalam sebulan |
-| challengeMonthTask | About 20 pages a day. | Sekitar 20 halaman sehari. |
-| challengeRamadan | The Quran in Ramadan | Al-Qur’an di bulan Ramadan |
-| challengeRamadanTask | Read it all this month. | Khatamkan bulan ini. |
-| challengeSteady | Small and steady | Sedikit tapi rutin |
-| challengeSteadyTask | One step on 30 days. | Satu langkah pada 30 hari. |
-| challengeFirm | Firm again | Kuat kembali |
-| challengeFirmTask | Review everything that needs it. | Ulangi semua yang perlu diulang. |
-| challengeMornings | A week of mornings | Sepekan zikir pagi |
-| challengeMorningsTask | Your morning athkar on 7 days. | Zikir pagi Anda pada 7 hari. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | Jumlah hari hanyalah saran. Anda dapat mengubahnya. |
-| stopChallenge | Stop challenge | Hentikan tantangan |
-| challengeProgress | {done} of {total} | {done} dari {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Harinya sudah habis, dan yang Anda kerjakan tetap ada. Lanjutkan? |
-| carryOnButton | Carry on | Lanjutkan |
-| finishHere | Finish here | Selesai di sini |
-| challengeComplete | Challenge complete: {name} | Tantangan selesai: {name} |
-| inviteToChallenge | Invite someone to this challenge | Ajak seseorang ke tantangan ini |
-| inviteMessage | {name}, in Ascend: {link} | {name}, di Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | Tautan hanya memuat nama tantangan. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Tantangan ini tidak ada di Ascend Anda. Pembaruan mungkin membantu. |
-| milestones | Milestones | Tonggak |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{Surah pertama dihafal} other{{count} surah dihafal}} |
-| milestoneJuzAmma | Juz Amma by heart | Juz Amma dihafal |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} juz dihafal}} |
-| milestoneWholeQuran | The whole Quran by heart | Seluruh Al-Qur’an dihafal |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Setorkan kepada guru yang dapat membenarkannya. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{Anda mengkhatamkan Al-Qur’an} other{Anda mengkhatamkan Al-Qur’an {count} kali}} |
-| noMilestones | The first one comes with your first surah. | Yang pertama datang bersama surah pertama Anda. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Barang siapa membaca dua ayat terakhir al-Baqarah pada suatu malam, keduanya mencukupinya. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | al-Bukhari 5009, Muslim 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Barang siapa menghafal sepuluh ayat dari awal al-Kahf, ia dilindungi dari Dajjal. |
-| hadithKahfSource | Muslim 809 | Muslim 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Ada satu surah dalam Al-Qur’an berisi tiga puluh ayat yang memberi syafaat kepada seseorang hingga ia diampuni. Itu al-Mulk. |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | at-Tirmidzi 2891, hasan |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Nabi ﷺ menyuruh Abdullah bin Amr membaca Al-Qur’an dalam sebulan. Ketika ia berkata mampu lebih dari itu, beliau menyuruhnya dalam tujuh hari, dan jangan kurang. |
-| hadithMonthSource | al-Bukhari 5054 | al-Bukhari 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Jibril menemui Nabi ﷺ setiap malam Ramadan dan mempelajari Al-Qur’an bersamanya. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | al-Bukhari 1902, Muslim 2308 |
-| challengeLength | Length | Lamanya |
-| challengeRamadanLater | It can be started in Ramadan. | Bisa dimulai di bulan Ramadan. |
-| challengeNothingToReview | Nothing needs review now. | Saat ini tidak ada yang perlu diulang. |
 | untilNext | until {prayer} | menuju {prayer} |
 | wholeDay | See the whole day | Lihat sehari penuh |
 | clockFormat | Time format | Format waktu |
 | use12Hour | 12-hour clock (AM/PM) | Format 12 jam (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Untuk menu, judul, dan terjemahan. Font tanpa huruf Arab memakai font ponsel untuk teks Arab. |
-| doneToday | Done today | Selesai hari ini |
 | editAlarm | Edit alarm | Ubah alarm |
 | wakeForFajr | Wake up for Fajr? | Ingin bangun untuk Subuh? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Alarm berbunyi sampai Anda menghentikannya. Lonceng di beranda hanya mengirim notifikasi. |
 | wakeForFajrHint | You can change it later under Alarms. | Anda dapat mengubahnya nanti di “Alarm”. |
-| countAnywhere | Tap anywhere to count. | Ketuk di mana saja untuk menghitung. |
 | done | Done | Selesai |
-| showNames | Show names | Tampilkan nama |
-| showStars | Show stars | Tampilkan bintang |
 | on | On | Aktif |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} zikir}} |
 | onTime | On time | Tepat waktu |
 | more | More | Lainnya |
 | chooseDays | Choose days | Pilih hari |
@@ -2439,10 +1276,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Tekan lama sebuah kartu di beranda untuk memindahkannya. |
 | hideCard | Hide {name} | Sembunyikan {name} |
 | halfWidth | Half width | Setengah lebar |
-| fullWidth | Full width | Lebar penuh |
 | hiddenCards | Hidden cards | Kartu tersembunyi |
+| addFont | Add a font | Tambah fon |
+| addFontHint | A TTF or OTF file from this phone. | Berkas TTF atau OTF dari ponsel ini. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Fon ini tidak dapat ditambahkan. Pilih berkas TTF atau OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Fon dihapus dari Ascend. Berkas asalnya tetap ada. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, suara dan fon yang Anda tambahkan, dan ikon aplikasi. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Menghapus koreksi waktu, pengingat, dan semua setelan lain. Lokasi, bahasa, dan alarm tetap ada. |
+| importHint | Replaces your settings and alarms on this phone. | Menggantikan setelan dan alarm di ponsel ini. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, dan alarm Anda tetap ada. |
+| remindersOnHint | For prayers and other times. | Untuk salat dan waktu lainnya. |
 
-## Russian (`ru`): 350 texts
+## Russian (`ru`): 177 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -2464,17 +1309,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | Напоминания |
 | showPersistent | Show the next prayer | Показывать следующий намаз |
 | defaultForAll | All prayers | Все намазы |
-| usesDefault | Same as “All prayers” | Как «Все намазы» |
-| useDefault | Use the settings of “All prayers” | Использовать настройки «Все намазы» |
 | delivery | How it alerts | Как оповещает |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | Выберите свою запись в разделе «Звук». До этого звучит короткий сигнал. |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | В эти часы напоминания приходят без звука и вибрации, в том числе о фаджре, если он попадает в них. Будильники звонят. |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | Ваша запись не звучит. Напоминание приходит без звука. |
 | alarmDefaultsHint | New alarms start with these. | Новые будильники начинают с этих настроек. |
 | volumeRamp | Start quietly | Начинать тихо |
-| dailyResetHint | The counts of all athkar clear at Fajr. | Счёт всех азкаров сбрасывается на фаджр. |
-| resumeReading | Continue reading on the Quran page | «Продолжить чтение» на странице Корана |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | Ваше место сохраняется в любом случае. На главной кнопка есть всегда. |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | Умм аль-Кура (Саудовская Аравия) |
 | tabular | Fixed pattern | Постоянная схема |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | Если у вас месяц начался в другой день. Рамадан, Белые дни и будильники по хиджре тоже сдвигаются. |
@@ -2495,11 +1335,9 @@ run `flutter gen-l10n`.
 | adhanVolume | Volume of your own sounds | Громкость ваших звуков |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100 % — громкость будильника в телефоне. |
 | highLatitudeHint | Another choice for short nights may help. | Может помочь другой вариант для коротких ночей. |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | Засчитываются аяты, прочитанные через «Продолжить чтение», каждый раз в день. Это видите только вы. |
-| saveAthkar | Save these athkar | Сохранить эти азкары |
 | tryAgain | Try again | Повторить |
 | settingsLostTitle | Some settings were damaged | Некоторые настройки были повреждены |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | Их не удалось прочитать, и они сброшены на значения по умолчанию. Будильники, закладки и прогресс чтения не затронуты. Проверьте город и напоминания. |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | Их не удалось прочитать, и они сброшены на значения по умолчанию. Будильники не затронуты. Проверьте город и напоминания. |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | Некоторые сохранённые будильники повреждены и не прозвонят. Удалите их и создайте заново. |
 | deleteDamagedAlarms | Delete damaged alarms | Удалить повреждённые будильники |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | Не удалось загрузить будильники. Закройте Ascend и откройте снова. |
@@ -2524,11 +1362,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | Всё станет таким, каким было на дату: {date}. |
 | undone | Everything is back as it was | Всё снова как было |
 | backupPrivate | Anyone who has the file can read it, including your location. | Любой, у кого есть файл, может его прочитать, включая ваше место. |
-| notSaved | Your changes were not saved | Изменения не сохранены |
+| notSaved | Changes not saved | Не сохранено |
 | keepEditing | Keep editing | Продолжить |
 | notLoaded | This could not be loaded. | Не удалось загрузить. |
 | timeZoneUnknown | Choose a time zone from the list. | Выберите часовой пояс из списка. |
-| startAgainHint | All counts of these athkar are cleared. | Весь счёт этих азкаров будет сброшен. |
 | wrongAnswer | Not right. Try again. | Неверно. Попробуйте ещё раз. |
 | colorGreen | Green | Зелёный |
 | colorBlue | Blue | Синий |
@@ -2536,7 +1373,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | Красный |
 | colorOrange | Orange | Оранжевый |
 | colorOlive | Olive | Оливковый |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | Показаны только первые аяты ({count}). Добавьте слово, чтобы уточнить поиск. |
 | settingsReset | Settings are back to their defaults | Настройки сброшены |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | Напоминания не приходят. Будильники звонят, и отсчёт остаётся. |
 | offsetBefore | {offset} before | за {offset} |
@@ -2569,19 +1405,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | Следует вашим настройкам календаря хиджры. |
 | widgetLook | Appearance of both widgets | Оформление обоих виджетов |
 | opacityHint | At {percent} your wallpaper shows through. | При {percent} сквозь виджет видны обои. |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | Главная страница предлагает утренние азкары с фаджра до этого времени. |
-| eveningHint | Home offers the evening athkar between these times. | Главная страница предлагает вечерние азкары между этими временами. |
-| arrivesAfter | Arrives after {prayer}. | Приходит после: {prayer}. |
-| tapOpensAthkar | A tap opens the athkar. | Нажатие открывает азкары. |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | Звук и вибрация — как у «Все намазы» в настройках уведомлений. |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | Счёт сохраняется, пока вы не выберете «Начать заново». Счётчик зикра всё равно сбрасывается на фаджр. |
-| counterSettings | Counter settings | Настройки счётчика |
-| keepAwakeHint | Uses more battery. | Расходует больше заряда. |
-| goToPageOrJuz | Go to a page or juz | Перейти к странице или джузу |
 | languageHint | For the app, notifications and widgets. | Для приложения, уведомлений и виджетов. |
 | showsTime | Shows {time}. | Показывает {time}. |
 | firstWeekdayHint | For calendars and lists of days. | Для календарей и списков дней. |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | Для полос и колец в азкарах и Коране. |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | Чем больше, тем быстрее. Анимации нет, если на телефоне уменьшено движение. |
 | calendarSystemHint | They can differ by a day or two. | Они могут расходиться на день-два. |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | Попробуйте, если что-то не пришло. Ваши настройки не изменятся. |
@@ -2598,174 +1424,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Разрешите точное местоположение, чтобы использовать спутники. Оно остаётся на этом телефоне. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Геолокация на этом телефоне выключена. Нажмите, чтобы включить. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Этот телефон не принимает спутники. Используется выбранное вами место. |
-| memorize | Memorize | Заучивание |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | Выучите несколько аятов, и Ascend вернёт их, прежде чем вы их забудете. |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend вас не слышит. Учите произношение с учителем. |
-| memorizeChoose | Choose what to learn | Выбрать, что учить |
-| memorizeNone | Start with a short surah | Начните с короткой суры |
-| ofVerses | {count} of {total} verses | Аятов: {count} из {total} |
-| addVerses | Add verses | Добавить аяты |
-| someVerses | Verses | Аяты |
-| fromVerse | From verse | С аята |
-| toVerse | To verse | По аят |
-| knowAlready | I already know these | Я уже знаю их |
-| knowAlreadyHint | They come up for review over the next {count} days. | Они придут на повторение в течение следующих {count} дней. |
-| memorizeFromHere | Memorize from here | Заучивать отсюда |
-| alreadyOnList | These verses are already on your list. | Эти аяты уже в вашем списке. |
-| versesAdded | {place} is on your list | {place}: добавлено в ваш список |
-| stopReviewing | Stop reviewing | Прекратить повторение |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | Прекратить повторение: {place}? Прогресс будет удалён. |
-| stoppedReviewing | {place} is no longer reviewed | {place}: повторение прекращено |
-| learnRead | Read the verse a few times, aloud if you can. | Прочитайте аят несколько раз, по возможности вслух. |
-| learnEveryOther | Every other word is covered. Say the whole verse. | Каждое второе слово закрыто. Произнесите весь аят. |
-| learnFirstWord | Only the first word shows. | Видно только первое слово. |
-| learnMemory | Now from memory. | Теперь по памяти. |
-| learnJoined | Now together with the verse before it. | Теперь вместе с предыдущим аятом. |
 | nextStep | Next | Далее |
 | again | Again | Ещё раз |
 | skip | Skip | Пропустить |
-| sayThenUncover | Say the verse, then uncover it. | Произнесите аят, затем откройте его. |
-| showNextWord | Show the next word | Показать следующее слово |
-| showVerse | Show the verse | Показать аят |
-| howDidItGo | How did it go? | Как получилось? |
-| neededHelp | Needed help | Нужна была помощь |
-| hesitated | Hesitated | С запинкой |
-| knewIt | Knew it | Знаю |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, one{Вернётся через {count} день} few{Вернётся через {count} дня} many{Вернётся через {count} дней} other{Вернётся через {count} дня}} |
-| comesBackTomorrow | Comes back tomorrow | Вернётся завтра |
-| verseOf | Verse {count} of {total} | Аят {count} из {total} |
-| answersSaved | Your answers so far are saved. | Ваши ответы сохранены. |
-| coveredWord | Covered word | Закрытое слово |
-| coveredVerse | Verse {verse}, covered | Аят {verse}, закрыт |
-| doneForToday | Done for today | На сегодня всё |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, one{Повторён {count} аят} few{Повторено {count} аята} many{Повторено {count} аятов} other{Повторено {count} аята}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, one{Выучен {count} аят} few{Выучено {count} аята} many{Выучено {count} аятов} other{Выучено {count} аята}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, one{Далее: {place}, через {count} день} few{Далее: {place}, через {count} дня} many{Далее: {place}, через {count} дней} other{Далее: {place}, через {count} дня}} |
-| nextTomorrow | Next: {place}, tomorrow | Далее: {place}, завтра |
-| surahFirm | {surah} is firm | {surah}: закреплена |
 | close | Close | Закрыть |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, one{Повторить {count} аят} few{Повторить {count} аята} many{Повторить {count} аятов} other{Повторить {count} аята}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, one{Выучить {count} новый аят} few{Выучить {count} новых аята} many{Выучить {count} новых аятов} other{Выучить {count} новых аята}} |
-| nothingDue | Nothing is due today. You can learn something new. | На сегодня ничего нет. Можно выучить что-то новое. |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, one{Завтра — {count} аят.} few{Завтра — {count} аята.} many{Завтра — {count} аятов.} other{Завтра — {count} аята.}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, one{Около {count} минуты} few{Около {count} минут} many{Около {count} минут} other{Около {count} минуты}} |
-| hifzNotStarted | Not started | Не начата |
-| hifzLearning | Learning | Заучивается |
-| hifzNeedsReview | Needs review | Нужно повторить |
-| hifzFirm | Firm | Закреплена |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | Закреплена: каждый аят оставался с вами две недели. |
-| timePerDay | Time per day | Время в день |
-| timePerDayHint | When reviews fill this time, new verses wait. | Когда повторение занимает всё это время, новые аяты ждут. |
-| reviewEvery | Review everything at least every {count} days | Повторять всё не реже чем раз в {count} дней |
-| helpedBefore | Underlined words needed help before. | В подчёркнутых словах раньше нужна была помощь. |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | Спутнику Корана скажут: «Читай и поднимайся, и читай размеренно, как ты читал в земной жизни». |
-| hadithAscendSource | at-Tirmidhi 2914 | ат-Тирмизи 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | Самые любимые Аллахом дела — самые постоянные, даже если их немного. |
-| hadithConstantSource | al-Bukhari 6464 | аль-Бухари 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | Постоянно повторяйте Коран. Клянусь Тем, в Чьей руке моя душа, он ускользает быстрее, чем верблюды из своих пут. |
-| hadithKeepGoingSource | al-Bukhari 5033 | аль-Бухари 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | Что вы читаете, учите и произносите |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad — это припасы в дорогу. В Коране сказано, что лучший припас — таква (аль-Бакара, 197). |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, one{Прочитать {count} аят} few{Прочитать {count} аята} many{Прочитать {count} аятов} other{Прочитать {count} аята}} |
-| dhikrStep | One round of dhikr or your athkar | Один круг зикра или ваши азкары |
-| carryOn | Carry on where you stopped. | Продолжайте с того места, где остановились. |
-| progressOf | {count} of {total} | {count} из {total} |
-| yourSurahs | Your 114 surahs | Ваши 114 сур |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, one{аят прочитан} few{аята прочитано} many{аятов прочитано} other{аята прочитано}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, one{аят выучен} few{аята выучено} many{аятов выучено} other{аята выучено}} |
-| lastFiveWeeks | Last 5 weeks | Последние 5 недель |
-| restDayHint | One missed day a week does not end your days in a row. | Один пропущенный день в неделю не прерывает ваши дни подряд. |
-| showZad | Show Zad | Показывать Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | Скрыто везде. Ваш прогресс сохраняется. |
-| dhikrThird | Dhikr as a third step | Зикр как третий шаг |
-| stepsDoneToday | {done} of {total} steps done today | Сегодня выполнено шагов: {done} из {total} |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | Показывать на главной |
-| showOnHomeHint | The row leaves when today is done. | Строка исчезает, когда на сегодня всё сделано. |
-| pause | Pause | Пауза |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | Повторения ждут, напоминания не приходят. Ваши дни сохраняются. |
-| pauseOpen | Until I continue | Пока не продолжу сам(а) |
-| pauseUntilDate | Until a date | До даты |
-| paused | Paused. Your days stay as they are. | На паузе. Ваши дни остаются как есть. |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, one{С возвращением. Сегодня начинаем с {count} аята.} few{С возвращением. Сегодня начинаем с {count} аятов.} many{С возвращением. Сегодня начинаем с {count} аятов.} other{С возвращением. Сегодня начинаем с {count} аята.}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | Когда раб болеет или находится в пути, ему записывается то, что он делал дома и будучи здоровым. |
-| hadithAwaySource | al-Bukhari 2996 | аль-Бухари 2996 |
-| remindMe | Remind me | Напоминать мне |
-| remindAfterPrayer | After a prayer | После намаза |
-| remindAtTime | At a time | В заданное время |
-| remindOnce | Once a day at most, and not when you are done. | Не чаще раза в день и не тогда, когда всё сделано. |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | Это время попадает в тихие часы, поэтому напоминание не придёт. |
-| dueForReview | {place} is due for review | Пора повторить: {place} |
-| readyToLearn | {place} is ready to learn | Можно учить: {place} |
 | narrated | Narrated | Из преданий |
-| yourOwnGoal | Your own goal | Ваша собственная цель |
-| challengeKahf | Ten verses of al-Kahf | Десять аятов «аль-Кахф» |
-| challengeKahfTask | Learn the first ten. | Выучите первые десять. |
-| challengeBaqara | The end of al-Baqara | Конец «аль-Бакары» |
-| challengeBaqaraTask | Learn the last two verses. | Выучите два последних аята. |
-| challengeMulk | Al-Mulk | «Аль-Мульк» |
-| challengeMulkTask | Learn its 30 verses, one a day. | Выучите её 30 аятов, по одному в день. |
-| challengeJuzAmma | Juz Amma | Джуз «Амма» |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | Выучите его 37 сур, не торопясь. |
-| challengeMonth | The Quran in a month | Коран за месяц |
-| challengeMonthTask | About 20 pages a day. | Около 20 страниц в день. |
-| challengeRamadan | The Quran in Ramadan | Коран в Рамадан |
-| challengeRamadanTask | Read it all this month. | Прочитайте его целиком в этом месяце. |
-| challengeSteady | Small and steady | Понемногу, но постоянно |
-| challengeSteadyTask | One step on 30 days. | Один шаг в 30 дней. |
-| challengeFirm | Firm again | Снова твёрдо |
-| challengeFirmTask | Review everything that needs it. | Повторите всё, что этого требует. |
-| challengeMornings | A week of mornings | Неделя по утрам |
-| challengeMorningsTask | Your morning athkar on 7 days. | Ваши утренние азкары в течение 7 дней. |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | Число дней — предложение. Его можно изменить. |
-| stopChallenge | Stop challenge | Прекратить испытание |
-| challengeProgress | {done} of {total} | {done} из {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | Дни прошли, а сделанное остаётся. Продолжить? |
-| carryOnButton | Carry on | Продолжить |
-| finishHere | Finish here | Закончить здесь |
-| challengeComplete | Challenge complete: {name} | Испытание пройдено: {name} |
-| inviteToChallenge | Invite someone to this challenge | Пригласить кого-то в это испытание |
-| inviteMessage | {name}, in Ascend: {link} | {name}, в Ascend: {link} |
-| inviteHint | The link holds only the name of the challenge. | В ссылке есть только название испытания. |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | Этого испытания нет в вашем Ascend. Возможно, поможет обновление. |
-| milestones | Milestones | Вехи |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, one{Первая сура наизусть} few{{count} суры наизусть} many{{count} сур наизусть} other{{count} суры наизусть}} |
-| milestoneJuzAmma | Juz Amma by heart | Джуз «Амма» наизусть |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, one{{count} джуз наизусть} few{{count} джуза наизусть} many{{count} джузов наизусть} other{{count} джуза наизусть}} |
-| milestoneWholeQuran | The whole Quran by heart | Весь Коран наизусть |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | Прочитайте его учителю, который может это подтвердить. |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, one{Вы прочитали весь Коран {count} раз} few{Вы прочитали весь Коран {count} раза} many{Вы прочитали весь Коран {count} раз} other{Вы прочитали весь Коран {count} раза}} |
-| noMilestones | The first one comes with your first surah. | Первая появится с вашей первой сурой. |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | Кто прочитает ночью два последних аята суры «аль-Бакара», тому этого достаточно. |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | аль-Бухари 5009, Муслим 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | Кто выучит десять аятов из начала суры «аль-Кахф», будет защищён от Даджаля. |
-| hadithKahfSource | Muslim 809 | Муслим 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | Одна сура Корана из тридцати аятов заступалась за человека, пока он не был прощён. Это «аль-Мульк». |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | ат-Тирмизи 2891, хасан |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | Пророк ﷺ велел Абдуллаху ибн Амру читать весь Коран за месяц. Когда тот сказал, что может больше, он велел: за семь дней, и не меньше. |
-| hadithMonthSource | al-Bukhari 5054 | аль-Бухари 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | Джибриль встречался с Пророком ﷺ каждую ночь Рамадана и изучал с ним Коран. |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | аль-Бухари 1902, Муслим 2308 |
-| challengeLength | Length | Срок |
-| challengeRamadanLater | It can be started in Ramadan. | Его можно начать в Рамадан. |
-| challengeNothingToReview | Nothing needs review now. | Сейчас повторять нечего. |
 | untilNext | until {prayer} | до: {prayer} |
 | wholeDay | See the whole day | Весь день |
 | clockFormat | Time format | Формат времени |
 | use12Hour | 12-hour clock (AM/PM) | 12-часовой формат (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | Для меню, заголовков и переводов. Если букв нет в шрифте, используется шрифт телефона. |
-| doneToday | Done today | На сегодня всё |
 | editAlarm | Edit alarm | Изменить будильник |
 | wakeForFajr | Wake up for Fajr? | Разбудить вас на фаджр? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | Будильник звонит, пока вы его не остановите. Колокольчики на главной присылают только уведомление. |
 | wakeForFajrHint | You can change it later under Alarms. | Позже его можно изменить в разделе «Будильники». |
-| countAnywhere | Tap anywhere to count. | Нажмите в любом месте, чтобы считать. |
 | done | Done | Готово |
-| showNames | Show names | Показать названия |
-| showStars | Show stars | Показать звёзды |
 | on | On | Вкл. |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, one{{count} зикр} few{{count} зикра} many{{count} зикров} other{{count} зикра}} |
 | onTime | On time | В это время |
 | more | More | Ещё |
 | chooseDays | Choose days | Выбрать дни |
@@ -2785,10 +1458,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | Удерживайте карточку на главной, чтобы переместить её. |
 | hideCard | Hide {name} | Скрыть: {name} |
 | halfWidth | Half width | Половина ширины |
-| fullWidth | Full width | Вся ширина |
 | hiddenCards | Hidden cards | Скрытые карточки |
+| addFont | Add a font | Добавить шрифт |
+| addFontHint | A TTF or OTF file from this phone. | Файл TTF или OTF с этого телефона. |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | Не удалось добавить этот шрифт. Выберите файл TTF или OTF. |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | Он будет удалён из Ascend. Исходный файл останется. |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | Сохраняет всё ваше в один файл: настройки, место, будильники, добавленные звуки и шрифты и значок приложения. |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | Стирает поправки времени, напоминания и все остальные настройки. Место, язык и будильники остаются. |
+| importHint | Replaces your settings and alarms on this phone. | Заменит настройки и будильники на этом телефоне. |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык и будильники останутся. |
+| remindersOnHint | For prayers and other times. | Для намазов и других времён. |
 
-## Chinese (`zh`): 350 texts
+## Chinese (`zh`): 177 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -2811,16 +1492,11 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | 提醒 |
 | showPersistent | Show the next prayer | 显示下一次礼拜 |
 | defaultForAll | All prayers | 所有礼拜 |
-| usesDefault | Same as “All prayers” | 与“所有礼拜”相同 |
-| useDefault | Use the settings of “All prayers” | 使用“所有礼拜”的设置 |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | 请在“声音”中选择您的录音。在此之前会播放一段短音。 |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | 在此时段内，提醒送达时没有声音和振动，晨礼若在其中也一样。闹钟仍会响铃。 |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | 不播放您的录音。提醒静音送达。 |
 | alarmDefaultsHint | New alarms start with these. | 新闹钟会采用这些设置。 |
 | volumeRamp | Start quietly | 轻声开始 |
-| dailyResetHint | The counts of all athkar clear at Fajr. | 所有记主词的计数在晨礼时清零。 |
-| resumeReading | Continue reading on the Quran page | 在古兰经页面显示“继续阅读” |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | 无论开关与否，都会保留您的位置。首页始终有此按钮。 |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | 乌姆古拉历（沙特阿拉伯） |
 | tabular | Fixed pattern | 固定规律 |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | 如果您所在地的月份从另一天开始，请使用此项。斋月、白日斋和伊斯兰历闹钟也会随之调整。 |
@@ -2841,11 +1517,9 @@ run `flutter gen-l10n`.
 | adhanVolume | Volume of your own sounds | 您添加的声音的音量 |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% 与手机的闹钟音量一样响。 |
 | highLatitudeHint | Another choice for short nights may help. | 换一种短夜选项也许可以解决。 |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | 通过“继续阅读”读的经文会计入，每节每天一次。只有您能看到。 |
-| saveAthkar | Save these athkar | 收藏这些记主词 |
 | tryAgain | Try again | 重试 |
 | settingsLostTitle | Some settings were damaged | 部分设置已损坏 |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | 这些设置无法读取，已恢复为默认值。您的闹钟、书签和阅读进度没有改变。请检查您的城市和提醒。 |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | 这些设置无法读取，已恢复为默认值。您的闹钟没有改变。请检查您的城市和提醒。 |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | 部分已保存的闹钟已损坏，不会响铃。请删除后重新设置。 |
 | deleteDamagedAlarms | Delete damaged alarms | 删除损坏的闹钟 |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | 无法加载闹钟。请关闭 Ascend 后重新打开。 |
@@ -2870,11 +1544,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | 一切会回到{date}时的状态。 |
 | undone | Everything is back as it was | 一切已恢复原样 |
 | backupPrivate | Anyone who has the file can read it, including your location. | 任何拿到此文件的人都能读取其中内容，包括您的位置。 |
-| notSaved | Your changes were not saved | 您的更改未保存 |
+| notSaved | Changes not saved | 更改未保存 |
 | keepEditing | Keep editing | 继续编辑 |
 | notLoaded | This could not be loaded. | 无法加载此内容。 |
 | timeZoneUnknown | Choose a time zone from the list. | 请从列表中选择时区。 |
-| startAgainHint | All counts of these athkar are cleared. | 这组记主词的所有计数都会清零。 |
 | wrongAnswer | Not right. Try again. | 不正确，请再试一次。 |
 | colorGreen | Green | 绿色 |
 | colorBlue | Blue | 蓝色 |
@@ -2882,7 +1555,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | 红色 |
 | colorOrange | Orange | 橙色 |
 | colorOlive | Olive | 橄榄色 |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | 仅显示前 {count} 节经文。再加一个词可缩小范围。 |
 | settingsReset | Settings are back to their defaults | 设置已恢复默认 |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | 不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。 |
 | offsetBefore | {offset} before | 提前 {offset} |
@@ -2915,19 +1587,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | 依照您的伊斯兰历设置。 |
 | widgetLook | Appearance of both widgets | 两个小组件的外观 |
 | opacityHint | At {percent} your wallpaper shows through. | {percent} 时会透出您的壁纸。 |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | 首页会从晨礼到此时间显示早晨记主词。 |
-| eveningHint | Home offers the evening athkar between these times. | 首页会在这两个时间之间显示傍晚记主词。 |
-| arrivesAfter | Arrives after {prayer}. | 在{prayer}后送达。 |
-| tapOpensAthkar | A tap opens the athkar. | 点按即可打开记主词。 |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | 声音和振动与通知设置中的“所有礼拜”相同。 |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | 计数会保留，直到您选择“重新开始”。记主词计数器仍会在晨礼时清零。 |
-| counterSettings | Counter settings | 计数器设置 |
-| keepAwakeHint | Uses more battery. | 会更耗电。 |
-| goToPageOrJuz | Go to a page or juz | 前往某页或某卷 |
 | languageHint | For the app, notifications and widgets. | 用于应用、通知和小组件。 |
 | showsTime | Shows {time}. | 显示为 {time}。 |
 | firstWeekdayHint | For calendars and lists of days. | 用于日历和星期列表。 |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | 用于记主词和古兰经的进度条和圆环。 |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | 数值越高越快。手机开启减弱动态效果时没有动画。 |
 | calendarSystemHint | They can differ by a day or two. | 两者可能相差一两天。 |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | 如果有提醒没有送达，请试试这个。您的设置保持不变。 |
@@ -2944,174 +1606,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | 允许使用精确位置才能使用卫星。位置只保留在本手机上。 |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | 本手机的定位已关闭。点按即可开启。 |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | 本手机无法接收卫星信号。将使用您选择的地点。 |
-| memorize | Memorize | 背诵 |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | 背几节经文，Ascend 会在您忘记之前让它们再次出现。 |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend 听不到您的声音。请跟老师学习发音。 |
-| memorizeChoose | Choose what to learn | 选择要背诵的内容 |
-| memorizeNone | Start with a short surah | 从一个短章开始 |
-| ofVerses | {count} of {total} verses | {count}/{total} 节 |
-| addVerses | Add verses | 添加经文 |
-| someVerses | Verses | 经文 |
-| fromVerse | From verse | 起始节 |
-| toVerse | To verse | 结束节 |
-| knowAlready | I already know these | 这些我已经会背 |
-| knowAlreadyHint | They come up for review over the next {count} days. | 它们会在接下来的 {count} 天里陆续出现供您复习。 |
-| memorizeFromHere | Memorize from here | 从这里开始背诵 |
-| alreadyOnList | These verses are already on your list. | 这些经文已在您的列表中。 |
-| versesAdded | {place} is on your list | {place}已加入您的列表 |
-| stopReviewing | Stop reviewing | 停止复习 |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | 停止复习{place}？其进度将被删除。 |
-| stoppedReviewing | {place} is no longer reviewed | {place}不再复习 |
-| learnRead | Read the verse a few times, aloud if you can. | 把这节读几遍，可以的话读出声来。 |
-| learnEveryOther | Every other word is covered. Say the whole verse. | 每隔一个词被遮住。请说出整节。 |
-| learnFirstWord | Only the first word shows. | 只显示第一个词。 |
-| learnMemory | Now from memory. | 现在凭记忆背诵。 |
-| learnJoined | Now together with the verse before it. | 现在连同前一节一起背。 |
 | nextStep | Next | 下一步 |
 | again | Again | 再来一次 |
 | skip | Skip | 跳过 |
-| sayThenUncover | Say the verse, then uncover it. | 先说出这节，再揭开它。 |
-| showNextWord | Show the next word | 显示下一个词 |
-| showVerse | Show the verse | 显示整节 |
-| howDidItGo | How did it go? | 背得怎么样？ |
-| neededHelp | Needed help | 需要帮助 |
-| hesitated | Hesitated | 有些犹豫 |
-| knewIt | Knew it | 记得 |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} 天后再出现}} |
-| comesBackTomorrow | Comes back tomorrow | 明天再出现 |
-| verseOf | Verse {count} of {total} | 第 {count} 节，共 {total} 节 |
-| answersSaved | Your answers so far are saved. | 您目前的回答已保存。 |
-| coveredWord | Covered word | 被遮住的词 |
-| coveredVerse | Verse {verse}, covered | 第 {verse} 节，已遮住 |
-| doneForToday | Done for today | 今天的已完成 |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{复习了 {count} 节}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{背会 {count} 节}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{接下来：{place}，{count} 天后}} |
-| nextTomorrow | Next: {place}, tomorrow | 接下来：{place}，明天 |
-| surahFirm | {surah} is firm | {surah}已牢固 |
 | close | Close | 关闭 |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{复习 {count} 节}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{学习 {count} 节新经文}} |
-| nothingDue | Nothing is due today. You can learn something new. | 今天没有要复习的。您可以背些新的。 |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{明天有 {count} 节要复习。}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{约 {count} 分钟}} |
-| hifzNotStarted | Not started | 未开始 |
-| hifzLearning | Learning | 背诵中 |
-| hifzNeedsReview | Needs review | 需要复习 |
-| hifzFirm | Firm | 牢固 |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | 牢固：每一节都在您的记忆中保持了两周。 |
-| timePerDay | Time per day | 每天的时间 |
-| timePerDayHint | When reviews fill this time, new verses wait. | 当复习占满这段时间时，新经文会等待。 |
-| reviewEvery | Review everything at least every {count} days | 至少每 {count} 天复习一遍全部 |
-| helpedBefore | Underlined words needed help before. | 带下划线的词以前需要过帮助。 |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | 将对《古兰经》的同伴说：“诵读并上升吧，像你在今世那样从容地诵读。” |
-| hadithAscendSource | at-Tirmidhi 2914 | 提尔米济圣训集 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | 安拉最喜爱的善功是最持久的，即使它微少。 |
-| hadithConstantSource | al-Bukhari 6464 | 布哈里圣训集 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | 你们要经常温习《古兰经》。以掌握我生命的主发誓，它比骆驼挣脱绳索溜走得更快。 |
-| hadithKeepGoingSource | al-Bukhari 5033 | 布哈里圣训集 5033 |
-| zad | Zad | Zad |
-| zadLine | What you read, learn and say | 您所读、所背、所念的 |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | Zad 意为旅途的干粮。《古兰经》说，最好的干粮是敬畏（黄牛章 197）。 |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{读 {count} 节}} |
-| dhikrStep | One round of dhikr or your athkar | 一轮记主，或您的记主词 |
-| carryOn | Carry on where you stopped. | 从您停下的地方继续。 |
-| progressOf | {count} of {total} | {count}/{total} |
-| yourSurahs | Your 114 surahs | 您的 114 章 |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{节已读}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{节已背会}} |
-| lastFiveWeeks | Last 5 weeks | 最近 5 周 |
-| restDayHint | One missed day a week does not end your days in a row. | 每周漏掉一天不会中断您的连续天数。 |
-| showZad | Show Zad | 显示 Zad |
-| zadHidden | Hidden everywhere. Your progress is kept. | 已在各处隐藏。您的进度会保留。 |
-| dhikrThird | Dhikr as a third step | 将记主作为第三步 |
-| stepsDoneToday | {done} of {total} steps done today | 今天已完成 {done}/{total} 步 |
-| surahState | {surah}, {state}, {verses} | {surah}，{state}，{verses} |
-| showOnHome | Show on home | 在首页显示 |
-| showOnHomeHint | The row leaves when today is done. | 今天完成后，这一行会消失。 |
-| pause | Pause | 暂停 |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | 复习会等待，也不会有提醒。您的天数会保留。 |
-| pauseOpen | Until I continue | 直到我继续 |
-| pauseUntilDate | Until a date | 直到某个日期 |
-| paused | Paused. Your days stay as they are. | 已暂停。您的天数保持不变。 |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{欢迎回来。今天从 {count} 节开始。}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | 当仆人生病或旅行时，会为他记录他居家健康时所做的善功。 |
-| hadithAwaySource | al-Bukhari 2996 | 布哈里圣训集 2996 |
-| remindMe | Remind me | 提醒我 |
-| remindAfterPrayer | After a prayer | 礼拜之后 |
-| remindAtTime | At a time | 在指定时间 |
-| remindOnce | Once a day at most, and not when you are done. | 每天最多一次，完成后就不再提醒。 |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | 这个时间在您的安静时段内，因此不会有提醒。 |
-| dueForReview | {place} is due for review | {place} 该复习了 |
-| readyToLearn | {place} is ready to learn | {place} 可以开始背诵 |
 | narrated | Narrated | 圣训记载 |
-| yourOwnGoal | Your own goal | 您自己的目标 |
-| challengeKahf | Ten verses of al-Kahf | 山洞章的十节经文 |
-| challengeKahfTask | Learn the first ten. | 背诵开头十节。 |
-| challengeBaqara | The end of al-Baqara | 黄牛章结尾 |
-| challengeBaqaraTask | Learn the last two verses. | 背诵最后两节。 |
-| challengeMulk | Al-Mulk | 国权章 |
-| challengeMulkTask | Learn its 30 verses, one a day. | 背诵它的30节，每天一节。 |
-| challengeJuzAmma | Juz Amma | 阿玛卷 |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | 背诵其中的37章，不必着急。 |
-| challengeMonth | The Quran in a month | 一个月读完《古兰经》 |
-| challengeMonthTask | About 20 pages a day. | 每天约20页。 |
-| challengeRamadan | The Quran in Ramadan | 斋月读《古兰经》 |
-| challengeRamadanTask | Read it all this month. | 在本月读完全经。 |
-| challengeSteady | Small and steady | 少而恒 |
-| challengeSteadyTask | One step on 30 days. | 30天，每天完成一步。 |
-| challengeFirm | Firm again | 重新巩固 |
-| challengeFirmTask | Review everything that needs it. | 复习所有需要复习的内容。 |
-| challengeMornings | A week of mornings | 一周晨间记主词 |
-| challengeMorningsTask | Your morning athkar on 7 days. | 7天的晨间记主词。 |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | 天数只是建议，您可以修改。 |
-| stopChallenge | Stop challenge | 结束挑战 |
-| challengeProgress | {done} of {total} | {done} / {total} |
-| challengeOver | The days are over, and what you did stays. Carry on? | 天数已到，您完成的部分仍然保留。继续吗？ |
-| carryOnButton | Carry on | 继续 |
-| finishHere | Finish here | 到此结束 |
-| challengeComplete | Challenge complete: {name} | 挑战完成：{name} |
-| inviteToChallenge | Invite someone to this challenge | 邀请他人参加此挑战 |
-| inviteMessage | {name}, in Ascend: {link} | {name}，在 Ascend 中：{link} |
-| inviteHint | The link holds only the name of the challenge. | 链接只包含挑战的名称。 |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | 您的 Ascend 中没有此挑战。更新应用可能有帮助。 |
-| milestones | Milestones | 里程碑 |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{背熟第一章} other{背熟{count}章}} |
-| milestoneJuzAmma | Juz Amma by heart | 背熟阿玛卷 |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{背熟{count}卷}} |
-| milestoneWholeQuran | The whole Quran by heart | 背熟全部《古兰经》 |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | 请向能够确认的老师背诵。 |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{您读完了全部《古兰经》} other{您读完了全部《古兰经》{count}遍}} |
-| noMilestones | The first one comes with your first surah. | 第一个里程碑随您的第一章而来。 |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | 谁在一夜中诵读黄牛章最后两节，这两节就足够他了。 |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | 布哈里圣训集 5009，穆斯林圣训集 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | 谁背诵山洞章开头十节，就会受到保护免遭旦扎里之害。 |
-| hadithKahfSource | Muslim 809 | 穆斯林圣训集 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | 《古兰经》中有一章三十节，为一个人求情，直到他获得饶恕，那就是国权章。 |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | 提尔密济圣训集 2891，哈桑 |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | 先知 ﷺ 让阿卜杜拉·本·阿慕尔一个月诵完《古兰经》。当他说自己能做得更多时，先知让他七天诵完，不要更短。 |
-| hadithMonthSource | al-Bukhari 5054 | 布哈里圣训集 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | 吉卜利勒在斋月的每个夜晚与先知 ﷺ 相会，和他一起研习《古兰经》。 |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | 布哈里圣训集 1902，穆斯林圣训集 2308 |
-| challengeLength | Length | 期限 |
-| challengeRamadanLater | It can be started in Ramadan. | 可在斋月开始。 |
-| challengeNothingToReview | Nothing needs review now. | 目前没有需要复习的内容。 |
 | untilNext | until {prayer} | 距{prayer} |
 | wholeDay | See the whole day | 查看全天 |
 | clockFormat | Time format | 时间格式 |
 | use12Hour | 12-hour clock (AM/PM) | 12 小时制 (上午/下午) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | 用于菜单、标题和译文。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。 |
-| doneToday | Done today | 今日已完成 |
 | editAlarm | Edit alarm | 编辑闹钟 |
 | wakeForFajr | Wake up for Fajr? | 需要叫您起来做晨礼吗？ |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | 闹钟会一直响，直到您停止它。首页的铃铛只发送通知。 |
 | wakeForFajrHint | You can change it later under Alarms. | 以后可在“闹钟”中更改。 |
-| countAnywhere | Tap anywhere to count. | 点按任意位置即可计数。 |
 | done | Done | 完成 |
-| showNames | Show names | 显示名称 |
-| showStars | Show stars | 显示星形 |
 | on | On | 开启 |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count} 条记主词}} |
 | onTime | On time | 准时 |
 | more | More | 更多 |
 | chooseDays | Choose days | 选择日期 |
@@ -3131,10 +1640,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | 按住首页上的卡片即可移动。 |
 | hideCard | Hide {name} | 隐藏{name} |
 | halfWidth | Half width | 半宽 |
-| fullWidth | Full width | 全宽 |
 | hiddenCards | Hidden cards | 已隐藏的卡片 |
+| addFont | Add a font | 添加字体 |
+| addFontHint | A TTF or OTF file from this phone. | 这部手机上的 TTF 或 OTF 文件。 |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | 无法添加此字体。请选择 TTF 或 OTF 文件。 |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | 它会从 Ascend 中移除。您添加时所用的文件会保留。 |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | 将您的全部内容保存为一个文件：设置、位置、闹钟、您添加的声音和字体以及应用图标。 |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | 清除您的时间校正、提醒和所有其他设置。位置、语言和闹钟会保留。 |
+| importHint | Replaces your settings and alarms on this phone. | 将替换这部手机上的设置和闹钟。 |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | 时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言和闹钟会保留。 |
+| remindersOnHint | For prayers and other times. | 用于礼拜和其他时间。 |
 
-## Hindi (`hi`): 351 texts
+## Hindi (`hi`): 177 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -3156,17 +1673,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | रिमाइंडर |
 | showPersistent | Show the next prayer | अगली नमाज़ दिखाएँ |
 | defaultForAll | All prayers | सभी नमाज़ें |
-| usesDefault | Same as “All prayers” | “सभी नमाज़ें” जैसा |
-| useDefault | Use the settings of “All prayers” | “सभी नमाज़ें” की सेटिंग इस्तेमाल करें |
 | delivery | How it alerts | सूचना देने का तरीका |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | आवाज़ में अपनी रिकॉर्डिंग चुनें। तब तक एक छोटी धुन बजती है। |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | इन घंटों में रिमाइंडर बिना आवाज़ और कंपन के आते हैं, फ़ज्र भी अगर इनमें पड़े। अलार्म फिर भी बजते हैं। |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | आपकी रिकॉर्डिंग नहीं बजती। रिमाइंडर बिना आवाज़ आता है। |
 | alarmDefaultsHint | New alarms start with these. | नए अलार्म इन्हीं से शुरू होते हैं। |
 | volumeRamp | Start quietly | धीमी शुरुआत |
-| dailyResetHint | The counts of all athkar clear at Fajr. | सभी अज़कार की गिनती फ़ज्र पर मिट जाती है। |
-| resumeReading | Continue reading on the Quran page | क़ुरआन पेज पर “पढ़ना जारी रखें” |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | आपकी जगह दोनों हालत में याद रहती है। होम पेज पर बटन हमेशा रहता है। |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | उम्म अल-क़ुरा (सऊदी अरब) |
 | tabular | Fixed pattern | निश्चित क्रम |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | अगर आपके यहाँ महीना किसी और दिन शुरू हुआ हो तो इस्तेमाल करें। रमज़ान, अय्याम-ए-बीज़ और हिजरी अलार्म भी साथ बदलते हैं। |
@@ -3186,13 +1698,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | रिमाइंडर |
 | adhanVolume | Volume of your own sounds | आपकी अपनी आवाज़ों का वॉल्यूम |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% यानी फ़ोन के अलार्म वॉल्यूम जितनी तेज़। |
-| pageApp | Same as the app | ऐप जैसा |
 | highLatitudeHint | Another choice for short nights may help. | छोटी रातों के लिए कोई दूसरा विकल्प मदद कर सकता है। |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “पढ़ना जारी रखें” से पढ़ी आयतें गिनी जाती हैं, हर एक दिन में एक बार। यह केवल आप देखते हैं। |
-| saveAthkar | Save these athkar | ये अज़कार सहेजें |
 | tryAgain | Try again | फिर कोशिश करें |
 | settingsLostTitle | Some settings were damaged | कुछ सेटिंग्स खराब हो गई थीं |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | उन्हें पढ़ा नहीं जा सका और वे डिफ़ॉल्ट पर लौट आई हैं। आपके अलार्म, बुकमार्क और पढ़ने की प्रगति नहीं बदली है। कृपया अपना शहर और रिमाइंडर जाँच लें। |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | उन्हें पढ़ा नहीं जा सका और वे डिफ़ॉल्ट पर लौट आई हैं। आपके अलार्म नहीं बदले हैं। कृपया अपना शहर और रिमाइंडर जाँच लें। |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | कुछ सहेजे गए अलार्म खराब हैं और नहीं बजेंगे। उन्हें हटाकर फिर से लगाएँ। |
 | deleteDamagedAlarms | Delete damaged alarms | खराब अलार्म हटाएँ |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | आपके अलार्म लोड नहीं हो सके। Ascend को बंद करके फिर खोलें। |
@@ -3217,11 +1726,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | सब कुछ वैसा हो जाएगा जैसा {date} को था। |
 | undone | Everything is back as it was | सब कुछ पहले जैसा हो गया |
 | backupPrivate | Anyone who has the file can read it, including your location. | जिसके पास यह फ़ाइल है, वह इसे पढ़ सकता है, आपकी जगह भी। |
-| notSaved | Your changes were not saved | आपके बदलाव सहेजे नहीं गए |
+| notSaved | Changes not saved | बदलाव सहेजे नहीं गए |
 | keepEditing | Keep editing | बदलना जारी रखें |
 | notLoaded | This could not be loaded. | यह लोड नहीं हो सका। |
 | timeZoneUnknown | Choose a time zone from the list. | सूची में से समय क्षेत्र चुनें। |
-| startAgainHint | All counts of these athkar are cleared. | इन अज़कार की सारी गिनती मिट जाएगी। |
 | wrongAnswer | Not right. Try again. | सही नहीं है। फिर कोशिश करें। |
 | colorGreen | Green | हरा |
 | colorBlue | Blue | नीला |
@@ -3229,7 +1737,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | लाल |
 | colorOrange | Orange | नारंगी |
 | colorOlive | Olive | ज़ैतूनी |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | सिर्फ़ पहली {count} आयतें दिखाई गई हैं। कम नतीजों के लिए एक शब्द और जोड़ें। |
 | settingsReset | Settings are back to their defaults | सेटिंग शुरुआती हाल पर लौट गई |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | कोई रिमाइंडर नहीं आता। अलार्म फिर भी बजते हैं और काउंटडाउन बना रहता है। |
 | offsetBefore | {offset} before | {offset} पहले |
@@ -3262,19 +1769,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | आपकी हिजरी कैलेंडर सेटिंग के अनुसार चलता है। |
 | widgetLook | Appearance of both widgets | दोनों विजेट का रूप-रंग |
 | opacityHint | At {percent} your wallpaper shows through. | {percent} पर आपका वॉलपेपर आर-पार दिखता है। |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | होम पेज फ़ज्र से तब तक सुबह के अज़कार दिखाता है। |
-| eveningHint | Home offers the evening athkar between these times. | होम पेज इन समयों के बीच शाम के अज़कार दिखाता है। |
-| arrivesAfter | Arrives after {prayer}. | {prayer} के बाद आता है। |
-| tapOpensAthkar | A tap opens the athkar. | टैप करने पर अज़कार खुलते हैं। |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | आवाज़ और कंपन सूचना सेटिंग की “सभी नमाज़ें” वाले होते हैं। |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | गिनती तब तक रहती है जब तक आप “फिर से शुरू करें” न चुनें। ज़िक्र काउंटर फिर भी फ़ज्र पर मिटता है। |
-| counterSettings | Counter settings | काउंटर की सेटिंग |
-| keepAwakeHint | Uses more battery. | बैटरी ज़्यादा ख़र्च होती है। |
-| goToPageOrJuz | Go to a page or juz | किसी पृष्ठ या जुज़ पर जाएँ |
 | languageHint | For the app, notifications and widgets. | ऐप, सूचनाओं और विजेट के लिए। |
 | showsTime | Shows {time}. | {time} दिखाता है। |
 | firstWeekdayHint | For calendars and lists of days. | कैलेंडर और दिनों की सूची के लिए। |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | अज़कार और क़ुरआन की पट्टियों और छल्लों के लिए। |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | ज़्यादा यानी तेज़। फ़ोन में गति कम करने का विकल्प चालू हो तो एनिमेशन नहीं होता। |
 | calendarSystemHint | They can differ by a day or two. | इनमें एक-दो दिन का फ़र्क़ हो सकता है। |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | अगर कुछ नहीं आया तो इसे आज़माएँ। आपकी सेटिंग वैसी ही रहती हैं। |
@@ -3291,174 +1788,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | सैटेलाइट के लिए अपनी सटीक लोकेशन की अनुमति दें। यह इसी फ़ोन पर रहती है। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | इस फ़ोन पर लोकेशन बंद है। चालू करने के लिए टैप करें। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | यह फ़ोन सैटेलाइट नहीं पकड़ सकता। आपकी चुनी हुई जगह उपयोग होती है। |
-| memorize | Memorize | याद करें |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | कुछ आयतें याद करें, और भूलने से पहले Ascend उन्हें फिर सामने लाता है। |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend आपको सुन नहीं सकता। उच्चारण किसी उस्ताद से सीखें। |
-| memorizeChoose | Choose what to learn | चुनें कि क्या याद करना है |
-| memorizeNone | Start with a short surah | किसी छोटी सूरह से शुरू करें |
-| ofVerses | {count} of {total} verses | {total} में से {count} आयतें |
-| addVerses | Add verses | आयतें जोड़ें |
-| someVerses | Verses | आयतें |
-| fromVerse | From verse | आयत से |
-| toVerse | To verse | आयत तक |
-| knowAlready | I already know these | ये मुझे पहले से याद हैं |
-| knowAlreadyHint | They come up for review over the next {count} days. | ये अगले {count} दिनों में दोहराने के लिए आएँगी। |
-| memorizeFromHere | Memorize from here | यहाँ से याद करें |
-| alreadyOnList | These verses are already on your list. | ये आयतें पहले से आपकी सूची में हैं। |
-| versesAdded | {place} is on your list | {place} आपकी सूची में है |
-| stopReviewing | Stop reviewing | दोहराना बंद करें |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} को दोहराना बंद करें? इसकी प्रगति मिट जाएगी। |
-| stoppedReviewing | {place} is no longer reviewed | {place} अब नहीं दोहराई जाएगी |
-| learnRead | Read the verse a few times, aloud if you can. | आयत को कुछ बार पढ़ें, हो सके तो आवाज़ से। |
-| learnEveryOther | Every other word is covered. Say the whole verse. | हर दूसरा शब्द ढका है। पूरी आयत बोलें। |
-| learnFirstWord | Only the first word shows. | केवल पहला शब्द दिखता है। |
-| learnMemory | Now from memory. | अब याद से। |
-| learnJoined | Now together with the verse before it. | अब इससे पहले वाली आयत के साथ। |
 | nextStep | Next | आगे |
 | again | Again | फिर से |
 | skip | Skip | छोड़ें |
-| sayThenUncover | Say the verse, then uncover it. | आयत बोलें, फिर उसे खोलें। |
-| showNextWord | Show the next word | अगला शब्द दिखाएँ |
-| showVerse | Show the verse | आयत दिखाएँ |
-| howDidItGo | How did it go? | कैसा रहा? |
-| neededHelp | Needed help | मदद लगी |
-| hesitated | Hesitated | रुक-रुक कर |
-| knewIt | Knew it | याद थी |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} दिन में फिर आएगी}} |
-| comesBackTomorrow | Comes back tomorrow | कल फिर आएगी |
-| verseOf | Verse {count} of {total} | {total} में से आयत {count} |
-| answersSaved | Your answers so far are saved. | अब तक के आपके जवाब सहेजे गए हैं। |
-| coveredWord | Covered word | ढका शब्द |
-| coveredVerse | Verse {verse}, covered | आयत {verse}, ढकी हुई |
-| doneForToday | Done for today | आज का पूरा हुआ |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} आयत दोहराई} other{{count} आयतें दोहराईं}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} आयत याद की} other{{count} आयतें याद कीं}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{अगला: {place}, {count} दिन में}} |
-| nextTomorrow | Next: {place}, tomorrow | अगला: {place}, कल |
-| surahFirm | {surah} is firm | {surah} पक्की हुई |
 | close | Close | बंद करें |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} आयत दोहराएँ} other{{count} आयतें दोहराएँ}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} नई आयत याद करें} other{{count} नई आयतें याद करें}} |
-| nothingDue | Nothing is due today. You can learn something new. | आज दोहराने को कुछ नहीं। आप कुछ नया याद कर सकते हैं। |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{कल {count} आयत दोहरानी है।} other{कल {count} आयतें दोहरानी हैं।}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{लगभग {count} मिनट}} |
-| hifzNotStarted | Not started | शुरू नहीं हुई |
-| hifzLearning | Learning | याद हो रही है |
-| hifzNeedsReview | Needs review | दोहराने की ज़रूरत |
-| hifzFirm | Firm | पक्की |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | पक्की: हर आयत दो हफ़्ते आपको याद रही। |
-| timePerDay | Time per day | रोज़ का समय |
-| timePerDayHint | When reviews fill this time, new verses wait. | जब दोहराने में यह समय पूरा हो जाए, तो नई आयतें रुकती हैं। |
-| reviewEvery | Review everything at least every {count} days | सब कुछ कम से कम हर {count} दिन में दोहराएँ |
-| helpedBefore | Underlined words needed help before. | रेखांकित शब्दों में पहले मदद लगी थी। |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | क़ुरआन वाले से कहा जाएगा: “पढ़ो और चढ़ते जाओ, और ठहर-ठहर कर पढ़ो जैसे तुम दुनिया में पढ़ते थे।” |
-| hadithAscendSource | at-Tirmidhi 2914 | तिर्मिज़ी 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | अल्लाह को सबसे प्यारे अमल वे हैं जो सबसे पाबंदी से किए जाएँ, चाहे थोड़े हों। |
-| hadithConstantSource | al-Bukhari 6464 | बुख़ारी 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | क़ुरआन को बराबर दोहराते रहो। उसकी क़सम जिसके हाथ में मेरी जान है, यह ऊँटों के अपनी रस्सियों से छूटने से भी तेज़ निकल जाता है। |
-| hadithKeepGoingSource | al-Bukhari 5033 | बुख़ारी 5033 |
-| zad | Zad | ज़ाद |
-| zadLine | What you read, learn and say | जो आप पढ़ते, याद करते और कहते हैं |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | ज़ाद का अर्थ है सफ़र का सामान। क़ुरआन में है कि सबसे अच्छा सामान तक़वा है (अल-बक़रह 197)। |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} आयत पढ़ें} other{{count} आयतें पढ़ें}} |
-| dhikrStep | One round of dhikr or your athkar | ज़िक्र का एक दौर या आपके अज़कार |
-| carryOn | Carry on where you stopped. | जहाँ रुके थे, वहीं से आगे बढ़ें। |
-| progressOf | {count} of {total} | {total} में से {count} |
-| yourSurahs | Your 114 surahs | आपकी 114 सूरतें |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{आयत पढ़ी} other{आयतें पढ़ीं}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{आयत याद} other{आयतें याद}} |
-| lastFiveWeeks | Last 5 weeks | पिछले 5 हफ़्ते |
-| restDayHint | One missed day a week does not end your days in a row. | हफ़्ते में एक दिन छूटने से आपके लगातार दिन नहीं टूटते। |
-| showZad | Show Zad | ज़ाद दिखाएँ |
-| zadHidden | Hidden everywhere. Your progress is kept. | हर जगह छिपा है। आपकी प्रगति बनी रहती है। |
-| dhikrThird | Dhikr as a third step | ज़िक्र तीसरा क़दम |
-| stepsDoneToday | {done} of {total} steps done today | आज {total} में से {done} क़दम पूरे |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | होम पर दिखाएँ |
-| showOnHomeHint | The row leaves when today is done. | आज का पूरा होने पर यह पंक्ति हट जाती है। |
-| pause | Pause | विराम |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | दोहराना रुका रहता है और कोई रिमाइंडर नहीं आता। आपके दिन बने रहते हैं। |
-| pauseOpen | Until I continue | जब तक मैं जारी न रखूँ |
-| pauseUntilDate | Until a date | किसी तारीख तक |
-| paused | Paused. Your days stay as they are. | विराम पर। आपके दिन जैसे हैं वैसे ही रहते हैं। |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{वापसी पर स्वागत है। आज 1 आयत से शुरुआत है।} other{वापसी पर स्वागत है। आज {count} आयतों से शुरुआत है।}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | जब बंदा बीमार होता है या सफ़र करता है, तो उसके लिए वही लिखा जाता है जो वह घर पर और सेहत में किया करता था। |
-| hadithAwaySource | al-Bukhari 2996 | बुख़ारी 2996 |
-| remindMe | Remind me | मुझे याद दिलाएँ |
-| remindAfterPrayer | After a prayer | किसी नमाज़ के बाद |
-| remindAtTime | At a time | किसी तय समय पर |
-| remindOnce | Once a day at most, and not when you are done. | दिन में ज़्यादा से ज़्यादा एक बार, और पूरा कर लेने पर नहीं। |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | यह आपके शांत समय में आता है, इसलिए कोई रिमाइंडर नहीं आएगा। |
-| dueForReview | {place} is due for review | {place} दोहराने का समय है |
-| readyToLearn | {place} is ready to learn | {place} याद करने के लिए तैयार है |
 | narrated | Narrated | रिवायत से |
-| yourOwnGoal | Your own goal | आपका अपना लक्ष्य |
-| challengeKahf | Ten verses of al-Kahf | अल-कह्फ़ की दस आयतें |
-| challengeKahfTask | Learn the first ten. | पहली दस याद करें। |
-| challengeBaqara | The end of al-Baqara | अल-बक़रा का आख़िर |
-| challengeBaqaraTask | Learn the last two verses. | आख़िरी दो आयतें याद करें। |
-| challengeMulk | Al-Mulk | अल-मुल्क |
-| challengeMulkTask | Learn its 30 verses, one a day. | इसकी 30 आयतें याद करें, रोज़ एक। |
-| challengeJuzAmma | Juz Amma | पारा अम्म |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | इसकी 37 सूरतें इत्मीनान से याद करें। |
-| challengeMonth | The Quran in a month | एक महीने में क़ुरआन |
-| challengeMonthTask | About 20 pages a day. | रोज़ लगभग 20 पन्ने। |
-| challengeRamadan | The Quran in Ramadan | रमज़ान में क़ुरआन |
-| challengeRamadanTask | Read it all this month. | इस महीने पूरा पढ़ें। |
-| challengeSteady | Small and steady | थोड़ा मगर लगातार |
-| challengeSteadyTask | One step on 30 days. | 30 दिनों में एक-एक कदम। |
-| challengeFirm | Firm again | फिर से पक्का |
-| challengeFirmTask | Review everything that needs it. | जिसे ज़रूरत है, वह सब दोहराएँ। |
-| challengeMornings | A week of mornings | सुबह का एक हफ़्ता |
-| challengeMorningsTask | Your morning athkar on 7 days. | 7 दिन आपके सुबह के अज़कार। |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | दिनों की संख्या एक सुझाव है। आप इसे बदल सकते हैं। |
-| stopChallenge | Stop challenge | चुनौती बंद करें |
-| challengeProgress | {done} of {total} | {total} में से {done} |
-| challengeOver | The days are over, and what you did stays. Carry on? | दिन पूरे हो गए, और आपका किया हुआ बना रहता है। जारी रखें? |
-| carryOnButton | Carry on | जारी रखें |
-| finishHere | Finish here | यहीं समाप्त करें |
-| challengeComplete | Challenge complete: {name} | चुनौती पूरी हुई: {name} |
-| inviteToChallenge | Invite someone to this challenge | किसी को इस चुनौती में बुलाएँ |
-| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend में: {link} |
-| inviteHint | The link holds only the name of the challenge. | लिंक में सिर्फ़ चुनौती का नाम होता है। |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | यह चुनौती आपके Ascend में नहीं है। अपडेट से मदद मिल सकती है। |
-| milestones | Milestones | पड़ाव |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{पहली सूरत ज़बानी} other{{count} सूरतें ज़बानी}} |
-| milestoneJuzAmma | Juz Amma by heart | पारा अम्म ज़बानी |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 पारा ज़बानी} other{{count} पारे ज़बानी}} |
-| milestoneWholeQuran | The whole Quran by heart | पूरा क़ुरआन ज़बानी |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | इसे किसी ऐसे उस्ताद को सुनाएँ जो तस्दीक़ कर सके। |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{आपने पूरा क़ुरआन पढ़ा} other{आपने पूरा क़ुरआन {count} बार पढ़ा}} |
-| noMilestones | The first one comes with your first surah. | पहला आपकी पहली सूरत के साथ आता है। |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | जो रात में सूरह अल-बक़रा की आख़िरी दो आयतें पढ़े, वे उसके लिए काफ़ी हैं। |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | बुख़ारी 5009, मुस्लिम 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | जो सूरह अल-कह्फ़ की शुरुआत की दस आयतें याद करे, वह दज्जाल से बचाया जाएगा। |
-| hadithKahfSource | Muslim 809 | मुस्लिम 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | क़ुरआन की तीस आयतों वाली एक सूरत ने एक आदमी के लिए सिफ़ारिश की, यहाँ तक कि उसे बख़्श दिया गया। वह सूरह अल-मुल्क है। |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | तिर्मिज़ी 2891, हसन |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | नबी ﷺ ने अब्दुल्लाह बिन अम्र से एक महीने में क़ुरआन पढ़ने को कहा। जब उन्होंने कहा कि वे इससे ज़्यादा कर सकते हैं, तो आपने सात दिन में पढ़ने को कहा, और उससे कम में नहीं। |
-| hadithMonthSource | al-Bukhari 5054 | बुख़ारी 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | जिब्रील रमज़ान की हर रात नबी ﷺ से मिलते और उनके साथ क़ुरआन का दौर करते थे। |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | बुख़ारी 1902, मुस्लिम 2308 |
-| challengeLength | Length | अवधि |
-| challengeRamadanLater | It can be started in Ramadan. | इसे रमज़ान में शुरू किया जा सकता है। |
-| challengeNothingToReview | Nothing needs review now. | अभी किसी चीज़ को दोहराने की ज़रूरत नहीं। |
 | untilNext | until {prayer} | {prayer} तक |
 | wholeDay | See the whole day | पूरा दिन देखें |
 | clockFormat | Time format | समय का फ़ॉर्मैट |
 | use12Hour | 12-hour clock (AM/PM) | 12 घंटे की घड़ी (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | मेन्यू, शीर्षक और अनुवाद के लिए। जिन फ़ॉन्ट में ये अक्षर नहीं हैं, वे फ़ोन का फ़ॉन्ट इस्तेमाल करते हैं। |
-| doneToday | Done today | आज का पूरा हुआ |
 | editAlarm | Edit alarm | अलार्म बदलें |
 | wakeForFajr | Wake up for Fajr? | फ़ज्र के लिए जागना चाहते हैं? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | अलार्म तब तक बजता है जब तक आप उसे बंद न करें। होम पेज की घंटियाँ केवल सूचना भेजती हैं। |
 | wakeForFajrHint | You can change it later under Alarms. | इसे बाद में “अलार्म” में बदल सकते हैं। |
-| countAnywhere | Tap anywhere to count. | गिनने के लिए कहीं भी टैप करें। |
 | done | Done | हो गया |
-| showNames | Show names | नाम दिखाएँ |
-| showStars | Show stars | तारे दिखाएँ |
 | on | On | चालू |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ज़िक्र} other{{count} अज़कार}} |
 | onTime | On time | ठीक समय पर |
 | more | More | और |
 | chooseDays | Choose days | दिन चुनें |
@@ -3478,10 +1822,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | होम के किसी कार्ड को दबाए रखकर उसे दूसरी जगह ले जाएँ। |
 | hideCard | Hide {name} | {name} छिपाएँ |
 | halfWidth | Half width | आधी चौड़ाई |
-| fullWidth | Full width | पूरी चौड़ाई |
 | hiddenCards | Hidden cards | छिपे हुए कार्ड |
+| addFont | Add a font | फ़ॉन्ट जोड़ें |
+| addFontHint | A TTF or OTF file from this phone. | इस फ़ोन की कोई TTF या OTF फ़ाइल। |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | यह फ़ॉन्ट जोड़ा नहीं जा सका। कोई TTF या OTF फ़ाइल चुनें। |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | यह Ascend से हट जाएगा। जिस फ़ाइल से आपने जोड़ा था, वह बनी रहेगी। |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | आपका सब कुछ एक फ़ाइल में सेव करता है: सेटिंग, जगह, अलार्म, आपकी जोड़ी आवाज़ें और फ़ॉन्ट और ऐप आइकन। |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | समय के सुधार, रिमाइंडर और बाक़ी सारी सेटिंग मिटाता है। जगह, भाषा और अलार्म बने रहते हैं। |
+| importHint | Replaces your settings and alarms on this phone. | इस फ़ोन की सेटिंग और अलार्म को बदल देता है। |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा और अलार्म बने रहेंगे। |
+| remindersOnHint | For prayers and other times. | नमाज़ और दूसरे समय के लिए। |
 
-## Bengali (`bn`): 351 texts
+## Bengali (`bn`): 177 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -3503,17 +1855,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | রিমাইন্ডার |
 | showPersistent | Show the next prayer | পরের নামাজ দেখান |
 | defaultForAll | All prayers | সব নামাজ |
-| usesDefault | Same as “All prayers” | “সব নামাজ”-এর মতো |
-| useDefault | Use the settings of “All prayers” | “সব নামাজ”-এর সেটিংস ব্যবহার করুন |
 | delivery | How it alerts | যেভাবে জানায় |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | শব্দ অংশে আপনার রেকর্ডিং বেছে নিন। ততক্ষণ একটি ছোট সুর বাজে। |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | এই সময়ে রিমাইন্ডার শব্দ ও কম্পন ছাড়া আসে, ফজর এর মধ্যে পড়লে সেটিও। অ্যালার্ম তবু বাজে। |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | আপনার রেকর্ডিং বাজে না। রিমাইন্ডার শব্দ ছাড়া আসে। |
 | alarmDefaultsHint | New alarms start with these. | নতুন অ্যালার্ম এগুলো দিয়ে শুরু হয়। |
 | volumeRamp | Start quietly | ধীরে শুরু |
-| dailyResetHint | The counts of all athkar clear at Fajr. | সব জিকিরের গণনা ফজরে মুছে যায়। |
-| resumeReading | Continue reading on the Quran page | কুরআন পেজে “পড়া চালিয়ে যান” |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | আপনার জায়গা দুই ক্ষেত্রেই মনে রাখা হয়। হোম পেজে বোতামটি সব সময় থাকে। |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | উম্মুল কুরা (সৌদি আরব) |
 | tabular | Fixed pattern | নির্দিষ্ট ধারা |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | আপনার এলাকায় মাস অন্য দিনে শুরু হলে এটি ব্যবহার করুন। রমজান, আইয়ামে বীজ ও হিজরি অ্যালার্মও সরে যায়। |
@@ -3533,13 +1880,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | রিমাইন্ডার |
 | adhanVolume | Volume of your own sounds | আপনার নিজের শব্দের ভলিউম |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% মানে ফোনের অ্যালার্ম ভলিউমের সমান জোরে। |
-| pageApp | Same as the app | অ্যাপের মতো |
 | highLatitudeHint | Another choice for short nights may help. | ছোট রাতের জন্য অন্য কোনো বিকল্প সাহায্য করতে পারে। |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | “পড়া চালিয়ে যান” দিয়ে পড়া আয়াত গোনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনি দেখেন। |
-| saveAthkar | Save these athkar | এই জিকিরগুলো সংরক্ষণ করুন |
 | tryAgain | Try again | আবার চেষ্টা করুন |
 | settingsLostTitle | Some settings were damaged | কিছু সেটিংস নষ্ট হয়ে গিয়েছিল |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | সেগুলো পড়া যায়নি এবং ডিফল্ট মানে ফিরে গেছে। আপনার অ্যালার্ম, বুকমার্ক ও পড়ার অগ্রগতি বদলায়নি। আপনার শহর ও রিমাইন্ডার দেখে নিন। |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | সেগুলো পড়া যায়নি এবং ডিফল্ট মানে ফিরে গেছে। আপনার অ্যালার্ম বদলায়নি। আপনার শহর ও রিমাইন্ডার দেখে নিন। |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | সংরক্ষিত কিছু অ্যালার্ম নষ্ট এবং বাজবে না। সেগুলো মুছে আবার সেট করুন। |
 | deleteDamagedAlarms | Delete damaged alarms | নষ্ট অ্যালার্ম মুছুন |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | আপনার অ্যালার্ম লোড করা যায়নি। Ascend বন্ধ করে আবার খুলুন। |
@@ -3564,11 +1908,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | সবকিছু {date} তারিখের অবস্থায় ফিরে যাবে। |
 | undone | Everything is back as it was | সবকিছু আগের মতো হয়েছে |
 | backupPrivate | Anyone who has the file can read it, including your location. | যার কাছে ফাইলটি আছে সে এটি পড়তে পারে, আপনার অবস্থানও। |
-| notSaved | Your changes were not saved | আপনার পরিবর্তন সংরক্ষণ করা হয়নি |
+| notSaved | Changes not saved | পরিবর্তন সংরক্ষিত হয়নি |
 | keepEditing | Keep editing | সম্পাদনা চালিয়ে যান |
 | notLoaded | This could not be loaded. | এটি লোড করা যায়নি। |
 | timeZoneUnknown | Choose a time zone from the list. | তালিকা থেকে একটি টাইম জোন বেছে নিন। |
-| startAgainHint | All counts of these athkar are cleared. | এই আজকারের সব গণনা মুছে যাবে। |
 | wrongAnswer | Not right. Try again. | সঠিক হয়নি। আবার চেষ্টা করুন। |
 | colorGreen | Green | সবুজ |
 | colorBlue | Blue | নীল |
@@ -3576,7 +1919,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | লাল |
 | colorOrange | Orange | কমলা |
 | colorOlive | Olive | জলপাই |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | শুধু প্রথম {count}টি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন। |
 | settingsReset | Settings are back to their defaults | সেটিংস শুরুর অবস্থায় ফিরেছে |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | কোনো রিমাইন্ডার আসে না। অ্যালার্ম তবু বাজে, কাউন্টডাউনও থাকে। |
 | offsetBefore | {offset} before | {offset} আগে |
@@ -3609,19 +1951,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | আপনার হিজরি ক্যালেন্ডারের সেটিংস অনুযায়ী চলে। |
 | widgetLook | Appearance of both widgets | দুই উইজেটের চেহারা |
 | opacityHint | At {percent} your wallpaper shows through. | {percent}-এ আপনার ওয়ালপেপার দেখা যায়। |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | হোম পেজ ফজর থেকে তখন পর্যন্ত সকালের জিকির দেখায়। |
-| eveningHint | Home offers the evening athkar between these times. | হোম পেজ এই দুই সময়ের মধ্যে সন্ধ্যার জিকির দেখায়। |
-| arrivesAfter | Arrives after {prayer}. | {prayer}-এর পরে আসে। |
-| tapOpensAthkar | A tap opens the athkar. | ট্যাপ করলে জিকির খোলে। |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | শব্দ ও কম্পন নোটিফিকেশন সেটিংসের “সব নামাজ”-এর মতো। |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | “আবার শুরু করুন” বেছে না নেওয়া পর্যন্ত গণনা থাকে। জিকির কাউন্টার তবু ফজরে মুছে যায়। |
-| counterSettings | Counter settings | কাউন্টারের সেটিংস |
-| keepAwakeHint | Uses more battery. | বেশি ব্যাটারি খরচ হয়। |
-| goToPageOrJuz | Go to a page or juz | কোনো পৃষ্ঠা বা পারায় যান |
 | languageHint | For the app, notifications and widgets. | অ্যাপ, নোটিফিকেশন ও উইজেটের জন্য। |
 | showsTime | Shows {time}. | {time} দেখায়। |
 | firstWeekdayHint | For calendars and lists of days. | ক্যালেন্ডার ও দিনের তালিকার জন্য। |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | জিকির ও কুরআনের বার ও বৃত্তের জন্য। |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | বেশি মানে দ্রুত। ফোনে গতি কমানো থাকলে অ্যানিমেশন হয় না। |
 | calendarSystemHint | They can differ by a day or two. | এদের মধ্যে এক-দুই দিনের পার্থক্য হতে পারে। |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | কিছু না এলে এটি চেষ্টা করুন। আপনার সেটিংস যেমন আছে তেমনই থাকে। |
@@ -3638,174 +1970,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | স্যাটেলাইট ব্যবহার করতে আপনার সঠিক অবস্থানের অনুমতি দিন। এটি এই ফোনেই থাকে। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | এই ফোনে অবস্থান বন্ধ আছে। চালু করতে ট্যাপ করুন। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে। |
-| memorize | Memorize | মুখস্থ করুন |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | কয়েকটি আয়াত মুখস্থ করুন, ভুলে যাওয়ার আগেই Ascend সেগুলো আবার সামনে আনবে। |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend আপনাকে শুনতে পায় না। উচ্চারণ একজন শিক্ষকের কাছে শিখুন। |
-| memorizeChoose | Choose what to learn | কী মুখস্থ করবেন বেছে নিন |
-| memorizeNone | Start with a short surah | একটি ছোট সূরা দিয়ে শুরু করুন |
-| ofVerses | {count} of {total} verses | {total}-এর মধ্যে {count} আয়াত |
-| addVerses | Add verses | আয়াত যোগ করুন |
-| someVerses | Verses | আয়াত |
-| fromVerse | From verse | যে আয়াত থেকে |
-| toVerse | To verse | যে আয়াত পর্যন্ত |
-| knowAlready | I already know these | এগুলো আমার আগেই মুখস্থ |
-| knowAlreadyHint | They come up for review over the next {count} days. | এগুলো আগামী {count} দিনে ভাগ হয়ে পুনরাবৃত্তির জন্য আসবে। |
-| memorizeFromHere | Memorize from here | এখান থেকে মুখস্থ করুন |
-| alreadyOnList | These verses are already on your list. | এই আয়াতগুলো আগেই আপনার তালিকায় আছে। |
-| versesAdded | {place} is on your list | {place} আপনার তালিকায় আছে |
-| stopReviewing | Stop reviewing | পুনরাবৃত্তি বন্ধ করুন |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} পুনরাবৃত্তি বন্ধ করবেন? এর অগ্রগতি মুছে যাবে। |
-| stoppedReviewing | {place} is no longer reviewed | {place} আর পুনরাবৃত্তি হবে না |
-| learnRead | Read the verse a few times, aloud if you can. | আয়াতটি কয়েকবার পড়ুন, পারলে শব্দ করে। |
-| learnEveryOther | Every other word is covered. Say the whole verse. | একটি বাদে একটি শব্দ ঢাকা। পুরো আয়াতটি বলুন। |
-| learnFirstWord | Only the first word shows. | শুধু প্রথম শব্দটি দেখা যাচ্ছে। |
-| learnMemory | Now from memory. | এবার মুখস্থ থেকে। |
-| learnJoined | Now together with the verse before it. | এবার আগের আয়াতের সঙ্গে একসাথে। |
 | nextStep | Next | পরবর্তী |
 | again | Again | আবার |
 | skip | Skip | এড়িয়ে যান |
-| sayThenUncover | Say the verse, then uncover it. | আয়াতটি বলুন, তারপর খুলুন। |
-| showNextWord | Show the next word | পরের শব্দ দেখান |
-| showVerse | Show the verse | আয়াত দেখান |
-| howDidItGo | How did it go? | কেমন হলো? |
-| neededHelp | Needed help | সাহায্য লেগেছে |
-| hesitated | Hesitated | থেমে থেমে |
-| knewIt | Knew it | মনে ছিল |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} দিন পর আবার আসবে}} |
-| comesBackTomorrow | Comes back tomorrow | আগামীকাল আবার আসবে |
-| verseOf | Verse {count} of {total} | {total}-এর মধ্যে আয়াত {count} |
-| answersSaved | Your answers so far are saved. | এ পর্যন্ত আপনার উত্তরগুলো সংরক্ষিত হয়েছে। |
-| coveredWord | Covered word | ঢাকা শব্দ |
-| coveredVerse | Verse {verse}, covered | আয়াত {verse}, ঢাকা |
-| doneForToday | Done for today | আজকের মতো শেষ |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, other{{count} আয়াত পুনরাবৃত্তি}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, other{{count} আয়াত মুখস্থ}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{পরবর্তী: {place}, {count} দিন পর}} |
-| nextTomorrow | Next: {place}, tomorrow | পরবর্তী: {place}, আগামীকাল |
-| surahFirm | {surah} is firm | {surah} পাকা হয়েছে |
 | close | Close | বন্ধ করুন |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, other{{count} আয়াত পুনরাবৃত্তি করুন}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, other{{count} নতুন আয়াত মুখস্থ করুন}} |
-| nothingDue | Nothing is due today. You can learn something new. | আজ পুনরাবৃত্তির কিছু নেই। আপনি নতুন কিছু মুখস্থ করতে পারেন। |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, other{আগামীকাল {count} আয়াত পুনরাবৃত্তির জন্য আছে।}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{প্রায় {count} মিনিট}} |
-| hifzNotStarted | Not started | শুরু হয়নি |
-| hifzLearning | Learning | মুখস্থ চলছে |
-| hifzNeedsReview | Needs review | পুনরাবৃত্তি দরকার |
-| hifzFirm | Firm | পাকা |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | পাকা: প্রতিটি আয়াত দুই সপ্তাহ আপনার মনে থেকেছে। |
-| timePerDay | Time per day | প্রতিদিনের সময় |
-| timePerDayHint | When reviews fill this time, new verses wait. | পুনরাবৃত্তিতে এই সময় পূর্ণ হলে নতুন আয়াত অপেক্ষা করে। |
-| reviewEvery | Review everything at least every {count} days | অন্তত প্রতি {count} দিনে সবকিছু পুনরাবৃত্তি করুন |
-| helpedBefore | Underlined words needed help before. | নিচে দাগ দেওয়া শব্দে আগে সাহায্য লেগেছিল। |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | কুরআনের সঙ্গীকে বলা হবে: “পড়ো এবং উপরে ওঠো, আর ধীরে ধীরে পড়ো যেমন দুনিয়ায় পড়তে।” |
-| hadithAscendSource | at-Tirmidhi 2914 | তিরমিযী 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা সবচেয়ে নিয়মিত, যদিও তা অল্প হয়। |
-| hadithConstantSource | al-Bukhari 6464 | বুখারী 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | কুরআন নিয়মিত পুনরাবৃত্তি করতে থাকো। যাঁর হাতে আমার প্রাণ তাঁর শপথ, এটি দড়ি থেকে উটের ছুটে যাওয়ার চেয়েও দ্রুত চলে যায়। |
-| hadithKeepGoingSource | al-Bukhari 5033 | বুখারী 5033 |
-| zad | Zad | যাদ |
-| zadLine | What you read, learn and say | আপনি যা পড়েন, মুখস্থ করেন ও বলেন |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | যাদ অর্থ সফরের পাথেয়। কুরআনে আছে, সর্বোত্তম পাথেয় হলো তাকওয়া (আল-বাকারা 197)। |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, other{{count} আয়াত পড়ুন}} |
-| dhikrStep | One round of dhikr or your athkar | এক দফা জিকির বা আপনার সকাল-সন্ধ্যার জিকির |
-| carryOn | Carry on where you stopped. | যেখানে থেমেছিলেন, সেখান থেকে চালিয়ে যান। |
-| progressOf | {count} of {total} | {total}-এর মধ্যে {count} |
-| yourSurahs | Your 114 surahs | আপনার 114টি সূরা |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, other{আয়াত পড়া হয়েছে}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, other{আয়াত মুখস্থ}} |
-| lastFiveWeeks | Last 5 weeks | গত 5 সপ্তাহ |
-| restDayHint | One missed day a week does not end your days in a row. | সপ্তাহে একদিন বাদ গেলে আপনার টানা দিনগুলো ভাঙে না। |
-| showZad | Show Zad | যাদ দেখান |
-| zadHidden | Hidden everywhere. Your progress is kept. | সব জায়গায় লুকানো। আপনার অগ্রগতি থেকে যায়। |
-| dhikrThird | Dhikr as a third step | তৃতীয় ধাপ হিসেবে জিকির |
-| stepsDoneToday | {done} of {total} steps done today | আজ {total}টির মধ্যে {done}টি ধাপ সম্পন্ন |
-| surahState | {surah}, {state}, {verses} | {surah}, {state}, {verses} |
-| showOnHome | Show on home | হোমে দেখান |
-| showOnHomeHint | The row leaves when today is done. | আজকের কাজ শেষ হলে সারিটি সরে যায়। |
-| pause | Pause | বিরতি |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | পুনরাবৃত্তি অপেক্ষা করে এবং কোনো রিমাইন্ডার আসে না। আপনার দিনগুলো থেকে যায়। |
-| pauseOpen | Until I continue | যতক্ষণ না আমি আবার শুরু করি |
-| pauseUntilDate | Until a date | একটি তারিখ পর্যন্ত |
-| paused | Paused. Your days stay as they are. | বিরতিতে আছে। আপনার দিনগুলো যেমন আছে তেমনই থাকে। |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, other{আবার স্বাগতম। আজ {count}টি আয়াত দিয়ে শুরু।}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | বান্দা যখন অসুস্থ হয় বা সফর করে, তখন সে ঘরে ও সুস্থ অবস্থায় যা করত তা-ই তার জন্য লেখা হয়। |
-| hadithAwaySource | al-Bukhari 2996 | বুখারী 2996 |
-| remindMe | Remind me | আমাকে মনে করিয়ে দিন |
-| remindAfterPrayer | After a prayer | কোনো নামাজের পর |
-| remindAtTime | At a time | নির্দিষ্ট সময়ে |
-| remindOnce | Once a day at most, and not when you are done. | দিনে সর্বোচ্চ একবার, আর শেষ করে ফেললে নয়। |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | এটি আপনার নীরব সময়ে পড়ে, তাই কোনো রিমাইন্ডার আসবে না। |
-| dueForReview | {place} is due for review | {place} পুনরাবৃত্তির সময় হয়েছে |
-| readyToLearn | {place} is ready to learn | {place} মুখস্থ করার জন্য প্রস্তুত |
 | narrated | Narrated | বর্ণিত |
-| yourOwnGoal | Your own goal | আপনার নিজের লক্ষ্য |
-| challengeKahf | Ten verses of al-Kahf | সূরা কাহফের দশ আয়াত |
-| challengeKahfTask | Learn the first ten. | প্রথম দশটি মুখস্থ করুন। |
-| challengeBaqara | The end of al-Baqara | সূরা বাকারার শেষাংশ |
-| challengeBaqaraTask | Learn the last two verses. | শেষ দুই আয়াত মুখস্থ করুন। |
-| challengeMulk | Al-Mulk | সূরা মুলক |
-| challengeMulkTask | Learn its 30 verses, one a day. | এর ৩০টি আয়াত মুখস্থ করুন, প্রতিদিন একটি। |
-| challengeJuzAmma | Juz Amma | আম্মা পারা |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | এর ৩৭টি সূরা ধীরেসুস্থে মুখস্থ করুন। |
-| challengeMonth | The Quran in a month | এক মাসে কুরআন |
-| challengeMonthTask | About 20 pages a day. | প্রতিদিন প্রায় ২০ পৃষ্ঠা। |
-| challengeRamadan | The Quran in Ramadan | রমজানে কুরআন |
-| challengeRamadanTask | Read it all this month. | এই মাসে পুরোটা পড়ুন। |
-| challengeSteady | Small and steady | অল্প কিন্তু নিয়মিত |
-| challengeSteadyTask | One step on 30 days. | ৩০ দিনে একটি করে ধাপ। |
-| challengeFirm | Firm again | আবার পাকা |
-| challengeFirmTask | Review everything that needs it. | যা পুনরাবৃত্তি দরকার সব করুন। |
-| challengeMornings | A week of mornings | সকালের এক সপ্তাহ |
-| challengeMorningsTask | Your morning athkar on 7 days. | ৭ দিন আপনার সকালের যিকির। |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | দিনের সংখ্যা একটি প্রস্তাব। আপনি এটি বদলাতে পারেন। |
-| stopChallenge | Stop challenge | চ্যালেঞ্জ বন্ধ করুন |
-| challengeProgress | {done} of {total} | {total}টির মধ্যে {done} |
-| challengeOver | The days are over, and what you did stays. Carry on? | দিনগুলো শেষ, আর আপনি যা করেছেন তা থেকে গেছে। চালিয়ে যাবেন? |
-| carryOnButton | Carry on | চালিয়ে যান |
-| finishHere | Finish here | এখানেই শেষ |
-| challengeComplete | Challenge complete: {name} | চ্যালেঞ্জ সম্পন্ন: {name} |
-| inviteToChallenge | Invite someone to this challenge | কাউকে এই চ্যালেঞ্জে আমন্ত্রণ জানান |
-| inviteMessage | {name}, in Ascend: {link} | {name}, Ascend-এ: {link} |
-| inviteHint | The link holds only the name of the challenge. | লিংকে শুধু চ্যালেঞ্জের নাম থাকে। |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | এই চ্যালেঞ্জ আপনার Ascend-এ নেই। আপডেট করলে কাজ হতে পারে। |
-| milestones | Milestones | মাইলফলক |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{প্রথম সূরা মুখস্থ} other{{count}টি সূরা মুখস্থ}} |
-| milestoneJuzAmma | Juz Amma by heart | আম্মা পারা মুখস্থ |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, other{{count} পারা মুখস্থ}} |
-| milestoneWholeQuran | The whole Quran by heart | পুরো কুরআন মুখস্থ |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | এমন উস্তাদকে শোনান যিনি তা সত্যায়ন করতে পারেন। |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{আপনি পুরো কুরআন পড়েছেন} other{আপনি {count} বার পুরো কুরআন পড়েছেন}} |
-| noMilestones | The first one comes with your first surah. | প্রথমটি আসবে আপনার প্রথম সূরার সঙ্গে। |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | যে ব্যক্তি রাতে সূরা বাকারার শেষ দুই আয়াত পাঠ করে, তা তার জন্য যথেষ্ট। |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | বুখারী 5009, মুসলিম 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | যে ব্যক্তি সূরা কাহফের প্রথম দশ আয়াত মুখস্থ করে, সে দাজ্জাল থেকে রক্ষা পায়। |
-| hadithKahfSource | Muslim 809 | মুসলিম 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছে, যতক্ষণ না তাকে ক্ষমা করা হয়েছে। সেটি সূরা মুলক। |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | তিরমিযী 2891, হাসান |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | নবী ﷺ আবদুল্লাহ ইবনে আমরকে এক মাসে কুরআন পড়তে বলেছিলেন। তিনি আরও বেশি পারবেন বললে, তিনি সাত দিনে পড়তে বলেন, এর কমে নয়। |
-| hadithMonthSource | al-Bukhari 5054 | বুখারী 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | জিবরীল রমজানের প্রতি রাতে নবী ﷺ-এর সঙ্গে সাক্ষাৎ করে তাঁর সঙ্গে কুরআন চর্চা করতেন। |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | বুখারী 1902, মুসলিম 2308 |
-| challengeLength | Length | মেয়াদ |
-| challengeRamadanLater | It can be started in Ramadan. | রমজানে এটি শুরু করা যাবে। |
-| challengeNothingToReview | Nothing needs review now. | এখন কিছু পুনরাবৃত্তির দরকার নেই। |
 | untilNext | until {prayer} | {prayer} পর্যন্ত |
 | wholeDay | See the whole day | পুরো দিন দেখুন |
 | clockFormat | Time format | সময়ের ফরম্যাট |
 | use12Hour | 12-hour clock (AM/PM) | 12 ঘণ্টার ঘড়ি (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | মেনু, শিরোনাম ও অনুবাদের জন্য। যে ফন্টে অক্ষর নেই, সেখানে ফোনের ফন্ট ব্যবহৃত হয়। |
-| doneToday | Done today | আজকের পড়া শেষ |
 | editAlarm | Edit alarm | অ্যালার্ম সম্পাদনা |
 | wakeForFajr | Wake up for Fajr? | ফজরের জন্য উঠতে চান? |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | আপনি বন্ধ না করা পর্যন্ত অ্যালার্ম বাজে। হোম পেজের ঘণ্টাগুলো শুধু বিজ্ঞপ্তি পাঠায়। |
 | wakeForFajrHint | You can change it later under Alarms. | পরে “অ্যালার্ম” থেকে এটি বদলানো যাবে। |
-| countAnywhere | Tap anywhere to count. | গুনতে যেকোনো জায়গায় ট্যাপ করুন। |
 | done | Done | সম্পন্ন |
-| showNames | Show names | নাম দেখান |
-| showStars | Show stars | তারকা দেখান |
 | on | On | চালু |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, other{{count}টি জিকির}} |
 | onTime | On time | ঠিক সময়ে |
 | more | More | আরও |
 | chooseDays | Choose days | দিন বাছুন |
@@ -3825,10 +2004,18 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান। |
 | hideCard | Hide {name} | {name} লুকান |
 | halfWidth | Half width | অর্ধেক প্রস্থ |
-| fullWidth | Full width | পূর্ণ প্রস্থ |
 | hiddenCards | Hidden cards | লুকানো কার্ড |
+| addFont | Add a font | ফন্ট যোগ করুন |
+| addFontHint | A TTF or OTF file from this phone. | এই ফোনের একটি TTF বা OTF ফাইল। |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | এই ফন্টটি যোগ করা যায়নি। একটি TTF বা OTF ফাইল বেছে নিন। |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | এটি Ascend থেকে সরানো হবে। যে ফাইল থেকে যোগ করেছিলেন তা থাকবে। |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | আপনার সবকিছু একটি ফাইলে সেভ করে: সেটিংস, অবস্থান, অ্যালার্ম, আপনার যোগ করা শব্দ ও ফন্ট এবং অ্যাপের আইকন। |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | আপনার সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা ও অ্যালার্ম থাকে। |
+| importHint | Replaces your settings and alarms on this phone. | এই ফোনের সেটিংস ও অ্যালার্ম বদলে দেয়। |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | আপনার সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা ও অ্যালার্ম থাকবে। |
+| remindersOnHint | For prayers and other times. | নামাজ ও অন্যান্য সময়ের জন্য। |
 
-## Urdu (`ur`): 351 texts
+## Urdu (`ur`): 177 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -3850,17 +2037,12 @@ run `flutter gen-l10n`.
 | allowReminders | Reminders | یاد دہانیاں |
 | showPersistent | Show the next prayer | اگلی نماز دکھائیں |
 | defaultForAll | All prayers | تمام نمازیں |
-| usesDefault | Same as “All prayers” | ”تمام نمازیں“ جیسا |
-| useDefault | Use the settings of “All prayers” | ”تمام نمازیں“ کی ترتیبات استعمال کریں |
 | delivery | How it alerts | اطلاع دینے کا طریقہ |
 | adhanPlaceholderHint | Choose your recording under Sound. Until then a short tone plays. | آواز میں اپنی ریکارڈنگ منتخب کریں۔ تب تک ایک مختصر دھن بجتی ہے۔ |
 | quietHoursHint | Reminders in these hours arrive without sound or vibration, Fajr too if it falls in them. Alarms still ring. | ان گھنٹوں میں یاد دہانیاں آواز اور تھرتھراہٹ کے بغیر آتی ہیں، فجر بھی اگر ان میں ہو۔ الارم پھر بھی بجتے ہیں۔ |
 | silenceAdhanHint | Your recording does not play. The reminder arrives without a sound. | آپ کی ریکارڈنگ نہیں بجتی۔ یاد دہانی بغیر آواز آتی ہے۔ |
 | alarmDefaultsHint | New alarms start with these. | نئے الارم انہی سے شروع ہوتے ہیں۔ |
 | volumeRamp | Start quietly | دھیمی شروعات |
-| dailyResetHint | The counts of all athkar clear at Fajr. | تمام اذکار کی گنتی فجر پر صاف ہو جاتی ہے۔ |
-| resumeReading | Continue reading on the Quran page | قرآن کے صفحے پر ”پڑھنا جاری رکھیں“ |
-| resumeReadingHint | Your place is kept either way. Home always has the button. | آپ کی جگہ دونوں صورتوں میں محفوظ رہتی ہے۔ ہوم پیج پر بٹن ہمیشہ ہوتا ہے۔ |
 | ummAlQura | Umm al-Qura (Saudi Arabia) | ام القریٰ (سعودی عرب) |
 | tabular | Fixed pattern | مقررہ ترتیب |
 | dayAdjustmentHint | Use this if the month began on another day where you live. Ramadan, White Days and Hijri alarms move too. | اگر آپ کے ہاں مہینہ کسی اور دن شروع ہوا ہو تو استعمال کریں۔ رمضان، ایامِ بیض اور ہجری الارم بھی ساتھ بدلتے ہیں۔ |
@@ -3880,13 +2062,10 @@ run `flutter gen-l10n`.
 | channelReminders | Reminders | یاد دہانیاں |
 | adhanVolume | Volume of your own sounds | آپ کی اپنی آوازوں کی سطح |
 | volumeHint | 100% is as loud as the alarm volume of your phone. | 100% فون کے الارم کی آواز جتنی بلند ہے۔ |
-| pageApp | Same as the app | ایپ جیسا |
 | highLatitudeHint | Another choice for short nights may help. | چھوٹی راتوں کے لیے کوئی دوسرا انتخاب مدد دے سکتا ہے۔ |
-| dailyGoalHint | Verses you read with Continue reading count, each once a day. Only you see this. | ”پڑھنا جاری رکھیں“ سے پڑھی آیات گنی جاتی ہیں، ہر ایک دن میں ایک بار۔ یہ صرف آپ دیکھتے ہیں۔ |
-| saveAthkar | Save these athkar | یہ اذکار محفوظ کریں |
 | tryAgain | Try again | دوبارہ کوشش کریں |
 | settingsLostTitle | Some settings were damaged | کچھ ترتیبات خراب ہو گئی تھیں |
-| settingsLostBody | They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders. | انہیں پڑھا نہیں جا سکا اور وہ ڈیفالٹ پر واپس آ گئی ہیں۔ آپ کے الارم، بک مارک اور پڑھنے کی پیش رفت تبدیل نہیں ہوئی۔ براہ کرم اپنا شہر اور یاد دہانیاں دیکھ لیں۔ |
+| settingsLostBody | They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders. | انہیں پڑھا نہیں جا سکا اور وہ ڈیفالٹ پر واپس آ گئی ہیں۔ آپ کے الارم تبدیل نہیں ہوئے۔ براہ کرم اپنا شہر اور یاد دہانیاں دیکھ لیں۔ |
 | damagedAlarms | Some saved alarms are damaged and will not ring. Delete them and set them again. | کچھ محفوظ الارم خراب ہیں اور نہیں بجیں گے۔ انہیں حذف کر کے دوبارہ لگائیں۔ |
 | deleteDamagedAlarms | Delete damaged alarms | خراب الارم حذف کریں |
 | alarmsNotLoaded | Your alarms could not be loaded. Close Ascend and open it again. | آپ کے الارم لوڈ نہیں ہو سکے۔ Ascend بند کر کے دوبارہ کھولیں۔ |
@@ -3911,11 +2090,10 @@ run `flutter gen-l10n`.
 | backFrom | Everything goes back to how it was on {date}. | سب کچھ ویسا ہو جائے گا جیسا {date} کو تھا۔ |
 | undone | Everything is back as it was | سب کچھ پہلے جیسا ہو گیا |
 | backupPrivate | Anyone who has the file can read it, including your location. | جس کے پاس یہ فائل ہو وہ اسے پڑھ سکتا ہے، آپ کا مقام بھی۔ |
-| notSaved | Your changes were not saved | آپ کی تبدیلیاں محفوظ نہیں ہوئیں |
+| notSaved | Changes not saved | تبدیلیاں محفوظ نہیں ہوئیں |
 | keepEditing | Keep editing | ترمیم جاری رکھیں |
 | notLoaded | This could not be loaded. | یہ لوڈ نہیں ہو سکا۔ |
 | timeZoneUnknown | Choose a time zone from the list. | فہرست میں سے ٹائم زون چنیں۔ |
-| startAgainHint | All counts of these athkar are cleared. | ان اذکار کی تمام گنتی صاف ہو جائے گی۔ |
 | wrongAnswer | Not right. Try again. | درست نہیں۔ دوبارہ کوشش کریں۔ |
 | colorGreen | Green | سبز |
 | colorBlue | Blue | نیلا |
@@ -3923,7 +2101,6 @@ run `flutter gen-l10n`.
 | colorRed | Red | سرخ |
 | colorOrange | Orange | نارنجی |
 | colorOlive | Olive | زیتونی |
-| searchLimited | Only the first {count} verses are shown. Add a word to find fewer. | صرف پہلی {count} آیات دکھائی گئی ہیں۔ نتائج کم کرنے کے لیے ایک لفظ اور لکھیں۔ |
 | settingsReset | Settings are back to their defaults | ترتیبات ابتدائی حالت پر آ گئیں |
 | remindersOffHint | No reminder arrives. Alarms still ring, and the countdown stays. | کوئی یاد دہانی نہیں آتی۔ الارم پھر بھی بجتے ہیں اور الٹی گنتی باقی رہتی ہے۔ |
 | offsetBefore | {offset} before | {offset} پہلے |
@@ -3956,19 +2133,9 @@ run `flutter gen-l10n`.
 | hijriMonthsHint | Follows your Hijri calendar settings. | آپ کے ہجری کیلنڈر کی ترتیبات کے مطابق چلتا ہے۔ |
 | widgetLook | Appearance of both widgets | دونوں ویجیٹس کی ظاہری شکل |
 | opacityHint | At {percent} your wallpaper shows through. | {percent} پر آپ کا وال پیپر آر پار دکھائی دیتا ہے۔ |
-| morningEndsHint | Home offers the morning athkar from Fajr until then. | ہوم پیج فجر سے اس وقت تک صبح کے اذکار پیش کرتا ہے۔ |
-| eveningHint | Home offers the evening athkar between these times. | ہوم پیج ان اوقات کے درمیان شام کے اذکار پیش کرتا ہے۔ |
-| arrivesAfter | Arrives after {prayer}. | {prayer} کے بعد آتی ہے۔ |
-| tapOpensAthkar | A tap opens the athkar. | ٹیپ کرنے سے اذکار کھلتے ہیں۔ |
-| athkarSoundHint | Sound and vibration are those of “All prayers” in the notification settings. | آواز اور تھرتھراہٹ اطلاعات کی ترتیبات میں ”تمام نمازیں“ والی ہوتی ہیں۔ |
-| dailyResetOffHint | Counts stay until you choose Start again. The dhikr counter still clears at Fajr. | گنتی تب تک رہتی ہے جب تک آپ ”دوبارہ شروع کریں“ نہ چنیں۔ ذکر کاؤنٹر پھر بھی فجر پر صاف ہوتا ہے۔ |
-| counterSettings | Counter settings | کاؤنٹر کی ترتیبات |
-| keepAwakeHint | Uses more battery. | بیٹری زیادہ خرچ ہوتی ہے۔ |
-| goToPageOrJuz | Go to a page or juz | کسی صفحے یا پارے پر جائیں |
 | languageHint | For the app, notifications and widgets. | ایپ، اطلاعات اور ویجیٹس کے لیے۔ |
 | showsTime | Shows {time}. | {time} دکھاتا ہے۔ |
 | firstWeekdayHint | For calendars and lists of days. | کیلنڈر اور دنوں کی فہرستوں کے لیے۔ |
-| thicknessHint | For the bars and rings of the athkar and the Quran. | اذکار اور قرآن کی پٹیوں اور حلقوں کے لیے۔ |
 | animationSpeedHint | Higher is faster. There is no animation while your phone reduces motion. | زیادہ یعنی تیز۔ فون میں حرکت کم کرنے کا اختیار آن ہو تو اینیمیشن نہیں ہوتی۔ |
 | calendarSystemHint | They can differ by a day or two. | ان میں ایک دو دن کا فرق ہو سکتا ہے۔ |
 | rescheduleHint | Try this if something did not arrive. Your settings stay as they are. | اگر کچھ نہ آیا ہو تو یہ آزمائیں۔ آپ کی ترتیبات ویسی ہی رہتی ہیں۔ |
@@ -3985,174 +2152,21 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | سیٹلائٹ استعمال کرنے کے لیے اپنے درست مقام کی اجازت دیں۔ یہ اسی فون پر رہتا ہے۔ |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | اس فون پر مقام بند ہے۔ آن کرنے کے لیے ٹیپ کریں۔ |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔ |
-| memorize | Memorize | حفظ کریں |
-| memorizeIntro | Learn a few verses, and Ascend brings them back before you forget them. | چند آیات یاد کریں، اور بھولنے سے پہلے Ascend انہیں دوبارہ سامنے لاتا ہے۔ |
-| memorizeTeacher | Ascend cannot hear you. Learn the pronunciation with a teacher. | Ascend آپ کو سن نہیں سکتا۔ تلفظ کسی استاد سے سیکھیں۔ |
-| memorizeChoose | Choose what to learn | چنیں کہ کیا یاد کرنا ہے |
-| memorizeNone | Start with a short surah | کسی چھوٹی سورت سے شروع کریں |
-| ofVerses | {count} of {total} verses | {total} میں سے {count} آیات |
-| addVerses | Add verses | آیات شامل کریں |
-| someVerses | Verses | آیات |
-| fromVerse | From verse | آیت سے |
-| toVerse | To verse | آیت تک |
-| knowAlready | I already know these | یہ مجھے پہلے سے یاد ہیں |
-| knowAlreadyHint | They come up for review over the next {count} days. | یہ اگلے {count} دنوں میں دہرائی کے لیے آئیں گی۔ |
-| memorizeFromHere | Memorize from here | یہاں سے حفظ کریں |
-| alreadyOnList | These verses are already on your list. | یہ آیات پہلے سے آپ کی فہرست میں ہیں۔ |
-| versesAdded | {place} is on your list | {place} آپ کی فہرست میں ہے |
-| stopReviewing | Stop reviewing | دہرانا بند کریں |
-| stopReviewingAsk | Stop reviewing {place}? Its progress is deleted. | {place} کو دہرانا بند کریں؟ اس کی پیش رفت حذف ہو جائے گی۔ |
-| stoppedReviewing | {place} is no longer reviewed | {place} اب نہیں دہرائی جائے گی |
-| learnRead | Read the verse a few times, aloud if you can. | آیت چند بار پڑھیں، ممکن ہو تو آواز سے۔ |
-| learnEveryOther | Every other word is covered. Say the whole verse. | ہر دوسرا لفظ ڈھکا ہے۔ پوری آیت کہیں۔ |
-| learnFirstWord | Only the first word shows. | صرف پہلا لفظ نظر آ رہا ہے۔ |
-| learnMemory | Now from memory. | اب زبانی۔ |
-| learnJoined | Now together with the verse before it. | اب اس سے پہلی آیت کے ساتھ۔ |
 | nextStep | Next | اگلا |
 | again | Again | دوبارہ |
 | skip | Skip | چھوڑیں |
-| sayThenUncover | Say the verse, then uncover it. | آیت کہیں، پھر اسے کھولیں۔ |
-| showNextWord | Show the next word | اگلا لفظ دکھائیں |
-| showVerse | Show the verse | آیت دکھائیں |
-| howDidItGo | How did it go? | کیسا رہا؟ |
-| neededHelp | Needed help | مدد لگی |
-| hesitated | Hesitated | اٹک اٹک کر |
-| knewIt | Knew it | یاد تھی |
-| comesBackIn | {count, plural, other{Comes back in {count} days}} | {count, plural, other{{count} دن بعد دوبارہ آئے گی}} |
-| comesBackTomorrow | Comes back tomorrow | کل دوبارہ آئے گی |
-| verseOf | Verse {count} of {total} | {total} میں سے آیت {count} |
-| answersSaved | Your answers so far are saved. | اب تک کے آپ کے جواب محفوظ ہیں۔ |
-| coveredWord | Covered word | ڈھکا لفظ |
-| coveredVerse | Verse {verse}, covered | آیت {verse}، ڈھکی ہوئی |
-| doneForToday | Done for today | آج کا مکمل ہوا |
-| versesReviewed | {count, plural, =1{1 verse reviewed} other{{count} verses reviewed}} | {count, plural, =1{{count} آیت دہرائی} other{{count} آیات دہرائیں}} |
-| versesLearned | {count, plural, =1{1 verse learned} other{{count} verses learned}} | {count, plural, =1{{count} آیت یاد کی} other{{count} آیات یاد کیں}} |
-| nextDue | {count, plural, other{Next: {place}, in {count} days}} | {count, plural, other{اگلا: {place}، {count} دن بعد}} |
-| nextTomorrow | Next: {place}, tomorrow | اگلا: {place}، کل |
-| surahFirm | {surah} is firm | {surah} پختہ ہوئی |
 | close | Close | بند کریں |
-| reviewVerses | {count, plural, =1{Review 1 verse} other{Review {count} verses}} | {count, plural, =1{{count} آیت دہرائیں} other{{count} آیات دہرائیں}} |
-| learnVerses | {count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}} | {count, plural, =1{{count} نئی آیت یاد کریں} other{{count} نئی آیات یاد کریں}} |
-| nothingDue | Nothing is due today. You can learn something new. | آج دہرانے کو کچھ نہیں۔ آپ کچھ نیا یاد کر سکتے ہیں۔ |
-| dueTomorrow | {count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}} | {count, plural, =1{کل {count} آیت دہرانی ہے۔} other{کل {count} آیات دہرانی ہیں۔}} |
-| aboutMinutes | {count, plural, =1{About 1 minute} other{About {count} minutes}} | {count, plural, other{تقریباً {count} منٹ}} |
-| hifzNotStarted | Not started | شروع نہیں ہوئی |
-| hifzLearning | Learning | یاد ہو رہی ہے |
-| hifzNeedsReview | Needs review | دہرانے کی ضرورت |
-| hifzFirm | Firm | پختہ |
-| hifzFirmMeaning | Firm: every verse has stayed with you for two weeks. | پختہ: ہر آیت دو ہفتے آپ کو یاد رہی۔ |
-| timePerDay | Time per day | روزانہ کا وقت |
-| timePerDayHint | When reviews fill this time, new verses wait. | جب دہرانے میں یہ وقت پورا ہو جائے تو نئی آیات انتظار کرتی ہیں۔ |
-| reviewEvery | Review everything at least every {count} days | سب کچھ کم از کم ہر {count} دن میں دہرائیں |
-| helpedBefore | Underlined words needed help before. | خط کشیدہ الفاظ میں پہلے مدد لگی تھی۔ |
-| hadithAscend | The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.” | صاحبِ قرآن سے کہا جائے گا: ”پڑھو اور چڑھتے جاؤ، اور ٹھہر ٹھہر کر پڑھو جیسے تم دنیا میں پڑھتے تھے۔“ |
-| hadithAscendSource | at-Tirmidhi 2914 | ترمذی 2914 |
-| hadithConstant | The deeds dearest to Allah are the most constant, even if they are few. | اللہ کو سب سے پیارے اعمال وہ ہیں جو سب سے زیادہ پابندی سے ہوں، چاہے تھوڑے ہوں۔ |
-| hadithConstantSource | al-Bukhari 6464 | بخاری 6464 |
-| hadithKeepGoing | Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes. | قرآن کو برابر دہراتے رہو۔ اس کی قسم جس کے ہاتھ میں میری جان ہے، یہ اونٹوں کے اپنی رسیوں سے نکل بھاگنے سے بھی تیز نکل جاتا ہے۔ |
-| hadithKeepGoingSource | al-Bukhari 5033 | بخاری 5033 |
-| zad | Zad | زاد |
-| zadLine | What you read, learn and say | جو آپ پڑھتے، یاد کرتے اور کہتے ہیں |
-| zadMeaning | Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197). | زاد کا مطلب سفر کا توشہ ہے۔ قرآن میں ہے کہ بہترین توشہ تقویٰ ہے (البقرہ 197)۔ |
-| readVerses | {count, plural, =1{Read 1 verse} other{Read {count} verses}} | {count, plural, =1{{count} آیت پڑھیں} other{{count} آیات پڑھیں}} |
-| dhikrStep | One round of dhikr or your athkar | ذکر کا ایک دور یا آپ کے اذکار |
-| carryOn | Carry on where you stopped. | جہاں رکے تھے، وہیں سے جاری رکھیں۔ |
-| progressOf | {count} of {total} | {total} میں سے {count} |
-| yourSurahs | Your 114 surahs | آپ کی 114 سورتیں |
-| versesReadLabel | {count, plural, =1{verse read} other{verses read}} | {count, plural, =1{آیت پڑھی} other{آیات پڑھیں}} |
-| versesKnownLabel | {count, plural, =1{verse known} other{verses known}} | {count, plural, =1{آیت یاد} other{آیات یاد}} |
-| lastFiveWeeks | Last 5 weeks | پچھلے 5 ہفتے |
-| restDayHint | One missed day a week does not end your days in a row. | ہفتے میں ایک دن چھوٹنے سے آپ کے لگاتار دن نہیں ٹوٹتے۔ |
-| showZad | Show Zad | زاد دکھائیں |
-| zadHidden | Hidden everywhere. Your progress is kept. | ہر جگہ چھپا ہوا۔ آپ کی پیش رفت محفوظ رہتی ہے۔ |
-| dhikrThird | Dhikr as a third step | ذکر بطور تیسرا قدم |
-| stepsDoneToday | {done} of {total} steps done today | آج {total} میں سے {done} قدم مکمل |
-| surahState | {surah}, {state}, {verses} | {surah}، {state}، {verses} |
-| showOnHome | Show on home | ہوم پر دکھائیں |
-| showOnHomeHint | The row leaves when today is done. | آج کا کام پورا ہونے پر یہ سطر ہٹ جاتی ہے۔ |
-| pause | Pause | وقفہ |
-| pauseHint | Reviews wait and no reminder arrives. Your days stay. | دہرائی رکی رہتی ہے اور کوئی یاد دہانی نہیں آتی۔ آپ کے دن برقرار رہتے ہیں۔ |
-| pauseOpen | Until I continue | جب تک میں خود جاری نہ رکھوں |
-| pauseUntilDate | Until a date | کسی تاریخ تک |
-| paused | Paused. Your days stay as they are. | وقفہ جاری ہے۔ آپ کے دن جوں کے توں رہتے ہیں۔ |
-| welcomeBack | {count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}} | {count, plural, =1{واپسی پر خوش آمدید۔ آج 1 آیت سے آغاز ہے۔} other{واپسی پر خوش آمدید۔ آج {count} آیات سے آغاز ہے۔}} |
-| hadithAway | When a servant falls ill or travels, what they used to do at home and in good health is written for them. | جب بندہ بیمار ہوتا ہے یا سفر کرتا ہے تو اس کے لیے وہی لکھا جاتا ہے جو وہ گھر پر اور صحت میں کیا کرتا تھا۔ |
-| hadithAwaySource | al-Bukhari 2996 | بخاری 2996 |
-| remindMe | Remind me | مجھے یاد دلائیں |
-| remindAfterPrayer | After a prayer | کسی نماز کے بعد |
-| remindAtTime | At a time | کسی مقررہ وقت پر |
-| remindOnce | Once a day at most, and not when you are done. | دن میں زیادہ سے زیادہ ایک بار، اور مکمل کر لینے پر نہیں۔ |
-| remindQuiet | This falls in your quiet hours, so no reminder arrives. | یہ آپ کے خاموش اوقات میں آتا ہے، اس لیے کوئی یاد دہانی نہیں آئے گی۔ |
-| dueForReview | {place} is due for review | {place} کی دہرائی کا وقت ہے |
-| readyToLearn | {place} is ready to learn | {place} حفظ کے لیے تیار ہے |
 | narrated | Narrated | روایت سے ثابت |
-| yourOwnGoal | Your own goal | آپ کا اپنا ہدف |
-| challengeKahf | Ten verses of al-Kahf | سورۂ کہف کی دس آیات |
-| challengeKahfTask | Learn the first ten. | پہلی دس آیات حفظ کریں۔ |
-| challengeBaqara | The end of al-Baqara | سورۂ بقرہ کا اختتام |
-| challengeBaqaraTask | Learn the last two verses. | آخری دو آیات حفظ کریں۔ |
-| challengeMulk | Al-Mulk | سورۂ ملک |
-| challengeMulkTask | Learn its 30 verses, one a day. | اس کی 30 آیات حفظ کریں، روزانہ ایک۔ |
-| challengeJuzAmma | Juz Amma | پارۂ عمّ |
-| challengeJuzAmmaTask | Learn its 37 surahs, as slowly as you like. | اس کی 37 سورتیں اطمینان سے حفظ کریں۔ |
-| challengeMonth | The Quran in a month | ایک مہینے میں قرآن |
-| challengeMonthTask | About 20 pages a day. | روزانہ تقریباً 20 صفحات۔ |
-| challengeRamadan | The Quran in Ramadan | رمضان میں قرآن |
-| challengeRamadanTask | Read it all this month. | اس مہینے میں مکمل پڑھیں۔ |
-| challengeSteady | Small and steady | تھوڑا مگر مسلسل |
-| challengeSteadyTask | One step on 30 days. | 30 دنوں میں ایک ایک قدم۔ |
-| challengeFirm | Firm again | دوبارہ پختہ |
-| challengeFirmTask | Review everything that needs it. | جسے دہرائی کی ضرورت ہے وہ سب دہرائیں۔ |
-| challengeMornings | A week of mornings | صبح کا ایک ہفتہ |
-| challengeMorningsTask | Your morning athkar on 7 days. | 7 دن آپ کے صبح کے اذکار۔ |
-| challengeLengthHint | The number of days is a suggestion. You can change it. | دنوں کی تعداد ایک تجویز ہے۔ آپ اسے بدل سکتے ہیں۔ |
-| stopChallenge | Stop challenge | چیلنج ختم کریں |
-| challengeProgress | {done} of {total} | {total} میں سے {done} |
-| challengeOver | The days are over, and what you did stays. Carry on? | دن ختم ہو گئے، اور آپ کا کیا ہوا باقی ہے۔ جاری رکھیں؟ |
-| carryOnButton | Carry on | جاری رکھیں |
-| finishHere | Finish here | یہیں ختم کریں |
-| challengeComplete | Challenge complete: {name} | چیلنج مکمل: {name} |
-| inviteToChallenge | Invite someone to this challenge | کسی کو اس چیلنج کی دعوت دیں |
-| inviteMessage | {name}, in Ascend: {link} | {name}، Ascend میں: {link} |
-| inviteHint | The link holds only the name of the challenge. | لنک میں صرف چیلنج کا نام ہوتا ہے۔ |
-| unknownChallenge | This challenge is not in your Ascend. An update may help. | یہ چیلنج آپ کے Ascend میں نہیں ہے۔ اپ ڈیٹ سے مدد مل سکتی ہے۔ |
-| milestones | Milestones | سنگِ میل |
-| milestoneSurahs | {count, plural, =1{First surah by heart} other{{count} surahs by heart}} | {count, plural, =1{پہلی سورت حفظ} other{{count} سورتیں حفظ}} |
-| milestoneJuzAmma | Juz Amma by heart | پارۂ عمّ حفظ |
-| milestoneJuz | {count, plural, =1{1 juz by heart} other{{count} juz by heart}} | {count, plural, =1{1 پارہ حفظ} other{{count} پارے حفظ}} |
-| milestoneWholeQuran | The whole Quran by heart | پورا قرآن حفظ |
-| milestoneTeacher | Recite it to a teacher who can confirm it. | اسے کسی ایسے استاد کو سنائیں جو تصدیق کر سکے۔ |
-| milestoneReading | {count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}} | {count, plural, =1{آپ نے پورا قرآن پڑھا} other{آپ نے {count} بار پورا قرآن پڑھا}} |
-| noMilestones | The first one comes with your first surah. | پہلا آپ کی پہلی سورت کے ساتھ آتا ہے۔ |
-| hadithLastTwo | Whoever recites the last two verses of al-Baqara in a night, they suffice them. | جو شخص رات میں سورۂ بقرہ کی آخری دو آیتیں پڑھے، وہ اسے کافی ہیں۔ |
-| hadithLastTwoSource | al-Bukhari 5009, Muslim 807 | بخاری 5009، مسلم 807 |
-| hadithKahf | Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal. | جو سورۂ کہف کے شروع کی دس آیتیں حفظ کر لے، وہ دجال سے محفوظ رہے گا۔ |
-| hadithKahfSource | Muslim 809 | مسلم 809 |
-| hadithMulk | A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk. | قرآن کی تیس آیات والی ایک سورت نے ایک آدمی کی سفارش کی یہاں تک کہ اسے بخش دیا گیا۔ وہ سورۂ ملک ہے۔ |
-| hadithMulkSource | at-Tirmidhi 2891, hasan | ترمذی 2891، حسن |
-| hadithMonth | The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less. | نبی ﷺ نے عبداللہ بن عمرو کو ایک مہینے میں قرآن پڑھنے کا حکم دیا۔ جب انہوں نے کہا کہ وہ اس سے زیادہ کر سکتے ہیں تو فرمایا: سات دن میں، اور اس سے کم میں نہیں۔ |
-| hadithMonthSource | al-Bukhari 5054 | بخاری 5054 |
-| hadithRamadan | Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him. | جبریل رمضان کی ہر رات نبی ﷺ سے ملتے اور آپ کے ساتھ قرآن کا دور کرتے تھے۔ |
-| hadithRamadanSource | al-Bukhari 1902, Muslim 2308 | بخاری 1902، مسلم 2308 |
-| challengeLength | Length | مدت |
-| challengeRamadanLater | It can be started in Ramadan. | اسے رمضان میں شروع کیا جا سکتا ہے۔ |
-| challengeNothingToReview | Nothing needs review now. | ابھی کسی چیز کی دہرائی درکار نہیں۔ |
 | untilNext | until {prayer} | {prayer} تک |
 | wholeDay | See the whole day | پورا دن دیکھیں |
 | clockFormat | Time format | وقت کا فارمیٹ |
 | use12Hour | 12-hour clock (AM/PM) | 12 گھنٹے کی گھڑی (AM/PM) |
-| interfaceFontHint | For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic. | مینو، عنوانات اور ترجمے کے لیے۔ جن فونٹس میں یہ حروف نہیں، وہ فون کا فونٹ استعمال کرتے ہیں۔ |
-| doneToday | Done today | آج کا مکمل ہوا |
 | editAlarm | Edit alarm | الارم میں ترمیم |
 | wakeForFajr | Wake up for Fajr? | کیا آپ فجر کے لیے جاگنا چاہتے ہیں؟ |
 | wakeForFajrReason | An alarm rings until you stop it. The bells on the home screen only send a notification. | الارم اس وقت تک بجتا ہے جب تک آپ اسے بند نہ کریں۔ ہوم پیج کی گھنٹیاں صرف اطلاع بھیجتی ہیں۔ |
 | wakeForFajrHint | You can change it later under Alarms. | اسے بعد میں ”الارم“ میں بدل سکتے ہیں۔ |
-| countAnywhere | Tap anywhere to count. | گننے کے لیے کہیں بھی ٹیپ کریں۔ |
 | done | Done | ہو گیا |
-| showNames | Show names | نام دکھائیں |
-| showStars | Show stars | ستارے دکھائیں |
 | on | On | آن |
-| athkarCount | {count, plural, =1{1 dhikr} other{{count} athkar}} | {count, plural, =1{{count} ذکر} other{{count} اذکار}} |
 | onTime | On time | عین وقت پر |
 | more | More | مزید |
 | chooseDays | Choose days | دن منتخب کریں |
@@ -4172,5 +2186,13 @@ run `flutter gen-l10n`.
 | arrangeHomeHint | Hold a card on home to move it to another place. | ہوم کے کسی کارڈ کو دبائے رکھ کر دوسری جگہ لے جائیں۔ |
 | hideCard | Hide {name} | {name} چھپائیں |
 | halfWidth | Half width | آدھی چوڑائی |
-| fullWidth | Full width | پوری چوڑائی |
 | hiddenCards | Hidden cards | چھپے ہوئے کارڈ |
+| addFont | Add a font | فونٹ شامل کریں |
+| addFontHint | A TTF or OTF file from this phone. | اس فون سے TTF یا OTF فائل۔ |
+| fontFailed | This font could not be added. Choose a TTF or OTF file. | یہ فونٹ شامل نہیں ہو سکا۔ کوئی TTF یا OTF فائل چنیں۔ |
+| deleteFontHint | It is removed from Ascend. The file you added it from stays. | یہ Ascend سے ہٹ جائے گا۔ جس فائل سے شامل کیا تھا وہ باقی رہے گی۔ |
+| exportHint | Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon. | آپ کا سب کچھ ایک فائل میں محفوظ کرتا ہے: ترتیبات، مقام، الارم، آپ کی شامل کردہ آوازیں اور فونٹ اور ایپ کا آئیکن۔ |
+| resetHint | Clears your time corrections, reminders and all other settings. Location, language and alarms stay. | اوقات کی درستیاں، یاد دہانیاں اور باقی تمام ترتیبات مٹا دیتا ہے۔ مقام، زبان اور الارم باقی رہتے ہیں۔ |
+| importHint | Replaces your settings and alarms on this phone. | اس فون کی ترتیبات اور الارم بدل دیتا ہے۔ |
+| resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان اور الارم باقی رہیں گے۔ |
+| remindersOnHint | For prayers and other times. | نماز اور دیگر اوقات کے لیے۔ |

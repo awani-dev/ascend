@@ -1,12 +1,10 @@
 import 'dart:async';
 
 import 'package:ascend/core/angles.dart';
-import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
-import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
@@ -79,7 +77,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     if (aligned == _aligned) return;
     setState(() => _aligned = aligned);
     // Felt as well as seen, so the phone can lie flat out of sight.
-    if (aligned) ref.read(hapticsProvider).play(HapticCue.milestone);
+    if (aligned) unawaited(ref.read(servicesProvider).device.vibrate());
   }
 
   QiblaState _state(CompassQuality? quality, {required bool hasNoCompass}) {

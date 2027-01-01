@@ -1,17 +1,11 @@
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
-import 'package:ascend/features/athkar/presentation/athkar_providers.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_controller.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/quran/presentation/quran_providers.dart';
-import 'package:ascend/features/quran/presentation/reading_controller.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
-import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/zad_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
@@ -43,22 +37,28 @@ class BackupController {
   static const undoTime = Duration(days: 7);
 
   /// Saves a backup where the user wants it. Returns the names of the sounds
-  /// that were too large for it, or null if the user chose no place.
+  /// and fonts that were too large for it, or null if the user chose no place.
   Future<List<String?>?> export() async {
     final services = _ref.read(servicesProvider);
     final settings = _ref.read(settingsProvider);
-    final read = await services.files.readSounds(settings.customSounds.keys);
+    final AppSettings(:customSounds, :customFonts) = settings;
+    final sounds = await services.files.sounds.read(customSounds.keys);
+    final fonts = await services.files.fonts.read(customFonts.keys);
     final icon = await services.device.appIcon();
     final saved = await services.files.export(
       services.backup.write(
         settings,
-        sounds: read.sounds,
+        sounds: sounds.files,
+        fonts: fonts.files,
         appIcon: icon?.name,
         savedAt: services.clock.nowUtc(),
       ),
     );
     return saved
-        ? [for (final id in read.tooLarge) settings.customSounds[id]]
+        ? [
+            for (final id in sounds.tooLarge) customSounds[id],
+            for (final id in fonts.tooLarge) customFonts[id],
+          ]
         : null;
   }
 
@@ -71,8 +71,8 @@ class BackupController {
   }
 
   /// Puts the settings back to their defaults, apart from the place, the
-  /// language, the sounds and the answer about support, and keeps the old ones
-  /// for [undo].
+  /// language, the added files and the answer about support, and keeps the old
+  /// ones for [undo].
   Future<void> reset() async {
     await _keepBefore();
     await _ref
@@ -84,6 +84,7 @@ class BackupController {
             display: DisplaySettings(language: s.display.language),
             calculation: CalculationSettings.suggestedFor(s.place?.countryCode),
             customSounds: s.customSounds,
+            customFonts: s.customFonts,
             support: s.support,
           ),
         );
@@ -99,7 +100,7 @@ class BackupController {
     return true;
   }
 
-  /// Without the sounds, because no sound is ever deleted by a restore.
+  /// Without the sounds and fonts, because a restore never deletes one.
   Future<void> _keepBefore() async {
     final services = _ref.read(servicesProvider);
     final icon = await services.device.appIcon();
@@ -117,9 +118,13 @@ class BackupController {
     final services = _ref.read(servicesProvider);
     final restored = services.backup.restore(text);
     if (restored == null) return false;
-    final (:settings, :sounds, :appIcon) = restored;
+    final (:settings, :sounds, :fonts, :appIcon) = restored;
     _readAgain.forEach(_ref.invalidate);
-    final saved = await services.files.writeSounds(sounds);
+    final saved = await services.files.sounds.write(sounds);
+    final savedFonts = await services.files.fonts.write(fonts);
+    if (settings.appearance.font case final font?) {
+      await services.files.loadFont(font);
+    }
     await _ref
         .read(settingsProvider.notifier)
         .change(
@@ -132,6 +137,10 @@ class BackupController {
               ...s.customSounds,
               for (final id in saved) id: ?settings.customSounds[id],
             },
+            customFonts: {
+              ...s.customFonts,
+              for (final id in savedFonts) id: ?settings.customFonts[id],
+            },
           ),
         );
     if (AppIcon.named(appIcon) case final icon?
@@ -142,15 +151,5 @@ class BackupController {
   }
 
   /// Everything that was read from the database before it was replaced.
-  static final _readAgain = <ProviderOrFamily>[
-    alarmsProvider,
-    bookmarksProvider,
-    readingsProvider,
-    readingProgressProvider,
-    hifzProvider,
-    zadDaysProvider,
-    tasbeehProvider,
-    savedAthkarProvider,
-    athkarProgressProvider,
-  ];
+  static final _readAgain = <ProviderOrFamily>[alarmsProvider];
 }

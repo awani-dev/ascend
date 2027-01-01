@@ -129,18 +129,6 @@ abstract class AppLocalizations {
   /// **'Prayers'**
   String get navPrayers;
 
-  /// No description provided for @navQuran.
-  ///
-  /// In en, this message translates to:
-  /// **'Quran'**
-  String get navQuran;
-
-  /// No description provided for @navAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Athkar'**
-  String get navAthkar;
-
   /// No description provided for @navAlarms.
   ///
   /// In en, this message translates to:
@@ -453,12 +441,6 @@ abstract class AppLocalizations {
   /// **'Their reminders still arrive'**
   String get remindersStay;
 
-  /// No description provided for @doneToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Done today'**
-  String get doneToday;
-
   /// No description provided for @calendar.
   ///
   /// In en, this message translates to:
@@ -572,12 +554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every day'**
   String get everyDay;
-
-  /// No description provided for @ringsOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'No days chosen, so it rings once.'**
-  String get ringsOnce;
 
   /// No description provided for @nextRings.
   ///
@@ -777,48 +753,6 @@ abstract class AppLocalizations {
   /// **'Decrease {label}'**
   String decrease(String label);
 
-  /// No description provided for @morningAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning athkar'**
-  String get morningAthkar;
-
-  /// No description provided for @eveningAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Evening athkar'**
-  String get eveningAthkar;
-
-  /// No description provided for @afterPrayerAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'After-prayer athkar'**
-  String get afterPrayerAthkar;
-
-  /// No description provided for @athkarReminderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to open Ascend and read.'**
-  String get athkarReminderBody;
-
-  /// No description provided for @searchAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Search athkar'**
-  String get searchAthkar;
-
-  /// No description provided for @allAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'All athkar'**
-  String get allAthkar;
-
-  /// No description provided for @timeForThis.
-  ///
-  /// In en, this message translates to:
-  /// **'Now is the time for these'**
-  String get timeForThis;
-
   /// No description provided for @noResults.
   ///
   /// In en, this message translates to:
@@ -831,107 +765,11 @@ abstract class AppLocalizations {
   /// **'Text size'**
   String get textSize;
 
-  /// No description provided for @startAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Start again'**
-  String get startAgain;
-
   /// No description provided for @progress.
   ///
   /// In en, this message translates to:
   /// **'Progress'**
   String get progress;
-
-  /// No description provided for @sessionDone.
-  ///
-  /// In en, this message translates to:
-  /// **'All done. May Allah accept it.'**
-  String get sessionDone;
-
-  /// No description provided for @countRepetition.
-  ///
-  /// In en, this message translates to:
-  /// **'Count one repetition'**
-  String get countRepetition;
-
-  /// No description provided for @searchQuran.
-  ///
-  /// In en, this message translates to:
-  /// **'Search surahs and verses'**
-  String get searchQuran;
-
-  /// No description provided for @surahs.
-  ///
-  /// In en, this message translates to:
-  /// **'Surahs'**
-  String get surahs;
-
-  /// No description provided for @juz.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz'**
-  String get juz;
-
-  /// No description provided for @bookmarks.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookmarks'**
-  String get bookmarks;
-
-  /// No description provided for @meccan.
-  ///
-  /// In en, this message translates to:
-  /// **'Meccan'**
-  String get meccan;
-
-  /// No description provided for @medinan.
-  ///
-  /// In en, this message translates to:
-  /// **'Medinan'**
-  String get medinan;
-
-  /// No description provided for @ayahCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 verse} other{{count} verses}}'**
-  String ayahCount(int count);
-
-  /// No description provided for @juzNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz {number}'**
-  String juzNumber(int number);
-
-  /// No description provided for @hizbNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Hizb {number}'**
-  String hizbNumber(int number);
-
-  /// No description provided for @pageNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {number}'**
-  String pageNumber(int number);
-
-  /// No description provided for @noBookmarks.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a verse while reading to bookmark it.'**
-  String get noBookmarks;
-
-  /// No description provided for @addBookmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Add bookmark'**
-  String get addBookmark;
-
-  /// No description provided for @removeBookmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove bookmark'**
-  String get removeBookmark;
 
   /// No description provided for @searchSettings.
   ///
@@ -1479,59 +1317,35 @@ abstract class AppLocalizations {
   /// **'Start quietly'**
   String get volumeRamp;
 
-  /// No description provided for @morningEnds.
-  ///
-  /// In en, this message translates to:
-  /// **'Morning ends at'**
-  String get morningEnds;
-
-  /// No description provided for @eveningStarts.
-  ///
-  /// In en, this message translates to:
-  /// **'Evening starts at'**
-  String get eveningStarts;
-
-  /// No description provided for @eveningEnds.
-  ///
-  /// In en, this message translates to:
-  /// **'Evening ends at'**
-  String get eveningEnds;
-
-  /// No description provided for @counter.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counter;
-
-  /// No description provided for @haptics.
-  ///
-  /// In en, this message translates to:
-  /// **'Vibrate while counting'**
-  String get haptics;
-
-  /// No description provided for @dailyReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Start again each day'**
-  String get dailyReset;
-
-  /// No description provided for @dailyResetHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The counts of all athkar clear at Fajr. Those after prayer clear at each prayer.'**
-  String get dailyResetHint;
-
   /// No description provided for @font.
   ///
   /// In en, this message translates to:
   /// **'Font'**
   String get font;
 
-  /// No description provided for @keepAwake.
+  /// No description provided for @addFont.
   ///
   /// In en, this message translates to:
-  /// **'Keep the screen on while reading'**
-  String get keepAwake;
+  /// **'Add a font'**
+  String get addFont;
+
+  /// No description provided for @addFontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A TTF or OTF file from this phone.'**
+  String get addFontHint;
+
+  /// No description provided for @fontFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This font could not be added. Choose a TTF or OTF file.'**
+  String get fontFailed;
+
+  /// No description provided for @deleteFontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from Ascend. The file you added it from stays.'**
+  String get deleteFontHint;
 
   /// No description provided for @hijriCalendar.
   ///
@@ -2076,7 +1890,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportHint.
   ///
   /// In en, this message translates to:
-  /// **'Saves everything of yours in one file: settings, location, alarms, bookmarks, reading progress, counts, the sounds you added and the app icon.'**
+  /// **'Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon.'**
   String get exportHint;
 
   /// No description provided for @exported.
@@ -2112,7 +1926,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetHint.
   ///
   /// In en, this message translates to:
-  /// **'Clears your time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.'**
+  /// **'Clears your time corrections, reminders and all other settings. Location, language and alarms stay.'**
   String get resetHint;
 
   /// No description provided for @about.
@@ -2427,59 +2241,11 @@ abstract class AppLocalizations {
   /// **'Monochrome'**
   String get monochrome;
 
-  /// No description provided for @tasbeeh.
-  ///
-  /// In en, this message translates to:
-  /// **'Dhikr counter'**
-  String get tasbeeh;
-
-  /// No description provided for @tasbeehHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Count dhikr, with its source'**
-  String get tasbeehHint;
-
-  /// No description provided for @beforeSleep.
-  ///
-  /// In en, this message translates to:
-  /// **'Before sleep'**
-  String get beforeSleep;
-
   /// No description provided for @goal.
   ///
   /// In en, this message translates to:
   /// **'My goal'**
   String get goal;
-
-  /// No description provided for @noGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'No goal'**
-  String get noGoal;
-
-  /// No description provided for @noNarratedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'No number is narrated for this, so any goal is your own choice.'**
-  String get noNarratedCount;
-
-  /// No description provided for @roundsDone.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No rounds yet} =1{1 round done} other{{count} rounds done}}'**
-  String roundsDone(int count);
-
-  /// No description provided for @todayCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Today: {count}'**
-  String todayCount(String count);
-
-  /// No description provided for @undoCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo one'**
-  String get undoCount;
 
   /// No description provided for @moon.
   ///
@@ -2553,71 +2319,17 @@ abstract class AppLocalizations {
   /// **'Calculated for your time zone. A Hijri month starts with the new crescent, a day or more after the new moon, so the dates differ a little.'**
   String get moonHint;
 
-  /// No description provided for @chooseDhikr.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose another dhikr'**
-  String get chooseDhikr;
-
-  /// No description provided for @hapticStrength.
-  ///
-  /// In en, this message translates to:
-  /// **'Vibration strength'**
-  String get hapticStrength;
-
-  /// No description provided for @hapticMilestones.
-  ///
-  /// In en, this message translates to:
-  /// **'Only at key counts'**
-  String get hapticMilestones;
-
-  /// No description provided for @hapticMilestonesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Vibrates when a phrase or a round is finished, not on each count.'**
-  String get hapticMilestonesHint;
-
-  /// No description provided for @hapticHint.
-  ///
-  /// In en, this message translates to:
-  /// **'In silent mode there is no vibration.'**
-  String get hapticHint;
-
-  /// No description provided for @hapticUnsupported.
-  ///
-  /// In en, this message translates to:
-  /// **'This device cannot vibrate.'**
-  String get hapticUnsupported;
-
   /// No description provided for @resetToDefault.
   ///
   /// In en, this message translates to:
   /// **'Reset {label} to default'**
   String resetToDefault(String label);
 
-  /// No description provided for @motionAndProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Animation and progress'**
-  String get motionAndProgress;
-
   /// No description provided for @animationSpeed.
   ///
   /// In en, this message translates to:
   /// **'Animation speed'**
   String get animationSpeed;
-
-  /// No description provided for @progressThickness.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress bar thickness'**
-  String get progressThickness;
-
-  /// No description provided for @tapToTry.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the number to try it'**
-  String get tapToTry;
 
   /// No description provided for @alarmVolume.
   ///
@@ -2655,65 +2367,17 @@ abstract class AppLocalizations {
   /// **'From {min} to {max}'**
   String numberRange(String min, String max);
 
-  /// No description provided for @arabicFont.
-  ///
-  /// In en, this message translates to:
-  /// **'Arabic font'**
-  String get arabicFont;
-
-  /// No description provided for @interfaceFont.
-  ///
-  /// In en, this message translates to:
-  /// **'App font'**
-  String get interfaceFont;
-
-  /// No description provided for @phoneFont.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone font'**
-  String get phoneFont;
-
   /// No description provided for @defaultLabel.
   ///
   /// In en, this message translates to:
   /// **'Default'**
   String get defaultLabel;
 
-  /// No description provided for @fontSample.
-  ///
-  /// In en, this message translates to:
-  /// **'The best words are the remembrance of Allah.'**
-  String get fontSample;
-
-  /// No description provided for @interfaceFontHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic.'**
-  String get interfaceFontHint;
-
-  /// No description provided for @quranFontHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only fonts with every sign of the Uthmani text are listed.'**
-  String get quranFontHint;
-
   /// No description provided for @minutesUnit.
   ///
   /// In en, this message translates to:
   /// **'minutes'**
   String get minutesUnit;
-
-  /// No description provided for @hapticFollow.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow the phone’s touch vibration'**
-  String get hapticFollow;
-
-  /// No description provided for @hapticFollowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'When touch vibration is off in the phone’s settings, counting does not vibrate either.'**
-  String get hapticFollowHint;
 
   /// No description provided for @deliveryVibrate.
   ///
@@ -2877,71 +2541,11 @@ abstract class AppLocalizations {
   /// **'Do Not Disturb turns off'**
   String get dndTurnsOff;
 
-  /// No description provided for @readingLayout.
-  ///
-  /// In en, this message translates to:
-  /// **'Layout'**
-  String get readingLayout;
-
-  /// No description provided for @layoutFlowing.
-  ///
-  /// In en, this message translates to:
-  /// **'Continuous text'**
-  String get layoutFlowing;
-
-  /// No description provided for @pageColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Page color'**
-  String get pageColor;
-
-  /// No description provided for @pageApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Same as the app'**
-  String get pageApp;
-
-  /// No description provided for @pageSepia.
-  ///
-  /// In en, this message translates to:
-  /// **'Sepia'**
-  String get pageSepia;
-
-  /// No description provided for @pageNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Warm dark'**
-  String get pageNight;
-
-  /// No description provided for @goTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to'**
-  String get goTo;
-
   /// No description provided for @page.
   ///
   /// In en, this message translates to:
   /// **'Page'**
   String get page;
-
-  /// No description provided for @textAndPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Text and page'**
-  String get textAndPage;
-
-  /// No description provided for @copyVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy verse'**
-  String get copyVerse;
-
-  /// No description provided for @copied.
-  ///
-  /// In en, this message translates to:
-  /// **'Copied'**
-  String get copied;
 
   /// No description provided for @highLatitudeHint.
   ///
@@ -2973,113 +2577,17 @@ abstract class AppLocalizations {
   /// **'{count} s'**
   String secondsShort(int count);
 
-  /// No description provided for @firstReading.
-  ///
-  /// In en, this message translates to:
-  /// **'My reading'**
-  String get firstReading;
-
   /// No description provided for @readings.
   ///
   /// In en, this message translates to:
   /// **'Readings'**
   String get readings;
 
-  /// No description provided for @readingsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening the Quran from home keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.'**
-  String get readingsHint;
-
-  /// No description provided for @newReading.
-  ///
-  /// In en, this message translates to:
-  /// **'New reading'**
-  String get newReading;
-
-  /// No description provided for @editReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit reading'**
-  String get editReading;
-
-  /// No description provided for @readingName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get readingName;
-
-  /// No description provided for @readingNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example, Memorizing'**
-  String get readingNameHint;
-
-  /// No description provided for @startsAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts at'**
-  String get startsAt;
-
-  /// No description provided for @lastVerseRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Last verse read'**
-  String get lastVerseRead;
-
-  /// No description provided for @surah.
-  ///
-  /// In en, this message translates to:
-  /// **'Surah'**
-  String get surah;
-
-  /// No description provided for @verse.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse'**
-  String get verse;
-
-  /// No description provided for @deleteReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete reading'**
-  String get deleteReading;
-
-  /// No description provided for @deleteReadingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Its place and progress are deleted. Your goal and streak stay.'**
-  String get deleteReadingHint;
-
-  /// No description provided for @yourPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Your place: {place}'**
-  String yourPlace(String place);
-
   /// No description provided for @continueLabel.
   ///
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueLabel;
-
-  /// No description provided for @startReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Start reading'**
-  String get startReading;
-
-  /// No description provided for @quartersOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Quarters of {juz}'**
-  String quartersOf(String juz);
-
-  /// No description provided for @bookmarkRemoved.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookmark removed'**
-  String get bookmarkRemoved;
 
   /// No description provided for @accuracyHigh.
   ///
@@ -3147,66 +2655,6 @@ abstract class AppLocalizations {
   /// **'Reminders vibrate instead of playing a sound or the adhan. Alarms still ring.'**
   String get vibrateOnlyHint;
 
-  /// No description provided for @layoutVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse list'**
-  String get layoutVerses;
-
-  /// No description provided for @layoutAyah.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse by verse'**
-  String get layoutAyah;
-
-  /// No description provided for @dailyGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily goal'**
-  String get dailyGoal;
-
-  /// No description provided for @dailyGoalHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Verses you read after opening the Quran from home count, each once a day. Only you see this.'**
-  String get dailyGoalHint;
-
-  /// No description provided for @versesToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {goal} verses today'**
-  String versesToday(String count, String goal);
-
-  /// No description provided for @daysInARow.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
-  String daysInARow(int count);
-
-  /// No description provided for @goalReached.
-  ///
-  /// In en, this message translates to:
-  /// **'Today’s goal is complete'**
-  String get goalReached;
-
-  /// No description provided for @surahFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'{surah} finished'**
-  String surahFinished(String surah);
-
-  /// No description provided for @quranFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'You finished the whole Quran'**
-  String get quranFinished;
-
-  /// No description provided for @quranFinishedDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Your next reading starts now.'**
-  String get quranFinishedDetail;
-
   /// No description provided for @toYourRight.
   ///
   /// In en, this message translates to:
@@ -3224,12 +2672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to top'**
   String get backToTop;
-
-  /// No description provided for @returnToVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Return'**
-  String get returnToVerse;
 
   /// No description provided for @gregorian.
   ///
@@ -3282,7 +2724,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Replaces your settings, alarms, bookmarks and progress on this phone.'**
+  /// **'Replaces your settings and alarms on this phone.'**
   String get importHint;
 
   /// No description provided for @prayerTimes.
@@ -3290,12 +2732,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prayer times'**
   String get prayerTimes;
-
-  /// No description provided for @saveAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Save these athkar'**
-  String get saveAthkar;
 
   /// No description provided for @saved.
   ///
@@ -3309,113 +2745,11 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get share;
 
-  /// No description provided for @asImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Share or save as an image'**
-  String get asImage;
-
-  /// No description provided for @imageSquare.
-  ///
-  /// In en, this message translates to:
-  /// **'Square'**
-  String get imageSquare;
-
-  /// No description provided for @imagePortrait.
-  ///
-  /// In en, this message translates to:
-  /// **'Portrait'**
-  String get imagePortrait;
-
-  /// No description provided for @imageStory.
-  ///
-  /// In en, this message translates to:
-  /// **'Story'**
-  String get imageStory;
-
-  /// No description provided for @translation.
-  ///
-  /// In en, this message translates to:
-  /// **'Translation'**
-  String get translation;
-
-  /// No description provided for @translationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'English, under the Arabic of the Quran, athkar and counters.'**
-  String get translationHint;
-
-  /// No description provided for @translationByTap.
-  ///
-  /// In en, this message translates to:
-  /// **'In continuous text, tap a verse to read it.'**
-  String get translationByTap;
-
-  /// No description provided for @transliteration.
-  ///
-  /// In en, this message translates to:
-  /// **'Transliteration'**
-  String get transliteration;
-
-  /// No description provided for @reward.
-  ///
-  /// In en, this message translates to:
-  /// **'Reward'**
-  String get reward;
-
-  /// No description provided for @transliterationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.'**
-  String get transliterationHint;
-
-  /// No description provided for @belowArabic.
-  ///
-  /// In en, this message translates to:
-  /// **'Below the Arabic'**
-  String get belowArabic;
-
-  /// No description provided for @sizeBelowArabic.
-  ///
-  /// In en, this message translates to:
-  /// **'Size below the Arabic'**
-  String get sizeBelowArabic;
-
-  /// No description provided for @rewardHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What the hadith promises, or a note on it.'**
-  String get rewardHint;
-
-  /// No description provided for @meaningAndTafsir.
-  ///
-  /// In en, this message translates to:
-  /// **'Meaning and tafsir'**
-  String get meaningAndTafsir;
-
   /// No description provided for @textColor.
   ///
   /// In en, this message translates to:
   /// **'Text color'**
   String get textColor;
-
-  /// No description provided for @alignLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Align left'**
-  String get alignLeft;
-
-  /// No description provided for @alignCenter.
-  ///
-  /// In en, this message translates to:
-  /// **'Center'**
-  String get alignCenter;
-
-  /// No description provided for @alignRight.
-  ///
-  /// In en, this message translates to:
-  /// **'Align right'**
-  String get alignRight;
 
   /// No description provided for @fileFailed.
   ///
@@ -3435,12 +2769,6 @@ abstract class AppLocalizations {
   /// **'Hasan (good)'**
   String get gradeHasan;
 
-  /// No description provided for @companionWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Words of a Companion'**
-  String get companionWords;
-
   /// No description provided for @openSource.
   ///
   /// In en, this message translates to:
@@ -3458,78 +2786,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestions'**
   String get suggestions;
-
-  /// No description provided for @topicDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily life'**
-  String get topicDaily;
-
-  /// No description provided for @topicFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Food and fasting'**
-  String get topicFood;
-
-  /// No description provided for @topicHajj.
-  ///
-  /// In en, this message translates to:
-  /// **'Hajj and sacrifice'**
-  String get topicHajj;
-
-  /// No description provided for @topicHardship.
-  ///
-  /// In en, this message translates to:
-  /// **'Worry and protection'**
-  String get topicHardship;
-
-  /// No description provided for @topicIllness.
-  ///
-  /// In en, this message translates to:
-  /// **'Illness and death'**
-  String get topicIllness;
-
-  /// No description provided for @topicPeople.
-  ///
-  /// In en, this message translates to:
-  /// **'People and gatherings'**
-  String get topicPeople;
-
-  /// No description provided for @topicPraise.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgiveness and praise'**
-  String get topicPraise;
-
-  /// No description provided for @topicPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer and mosque'**
-  String get topicPrayer;
-
-  /// No description provided for @topicSleep.
-  ///
-  /// In en, this message translates to:
-  /// **'Sleep and waking'**
-  String get topicSleep;
-
-  /// No description provided for @topicTravel.
-  ///
-  /// In en, this message translates to:
-  /// **'Travel'**
-  String get topicTravel;
-
-  /// No description provided for @topicWeather.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather and new moon'**
-  String get topicWeather;
-
-  /// No description provided for @unsaveAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from saved'**
-  String get unsaveAthkar;
 
   /// No description provided for @untilNext.
   ///
@@ -3740,12 +2996,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A ringing alarm may not appear over the lock screen.'**
   String get alarmScreenBlockedWhy;
-
-  /// No description provided for @sharedWithMorning.
-  ///
-  /// In en, this message translates to:
-  /// **'Also counts in your morning athkar.'**
-  String get sharedWithMorning;
 
   /// No description provided for @compassName.
   ///
@@ -4056,7 +3306,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLostBody.
   ///
   /// In en, this message translates to:
-  /// **'They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders.'**
+  /// **'They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders.'**
   String get settingsLostBody;
 
   /// No description provided for @damagedAlarms.
@@ -4182,7 +3432,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.'**
+  /// **'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay.'**
   String get resetConfirm;
 
   /// No description provided for @undoReplace.
@@ -4233,12 +3483,6 @@ abstract class AppLocalizations {
   /// **'Choose a time zone from the list.'**
   String get timeZoneUnknown;
 
-  /// No description provided for @startAgainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'All counts of these athkar are cleared.'**
-  String get startAgainHint;
-
   /// No description provided for @wrongAnswer.
   ///
   /// In en, this message translates to:
@@ -4287,18 +3531,6 @@ abstract class AppLocalizations {
   /// **'Your own color'**
   String get ownColor;
 
-  /// No description provided for @ownPicture.
-  ///
-  /// In en, this message translates to:
-  /// **'Your own picture'**
-  String get ownPicture;
-
-  /// No description provided for @pictureFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'This picture could not be opened. Try another one.'**
-  String get pictureFailed;
-
   /// No description provided for @accentShades.
   ///
   /// In en, this message translates to:
@@ -4341,12 +3573,6 @@ abstract class AppLocalizations {
   /// **'The Qibla is roughly ahead.'**
   String get qiblaAhead;
 
-  /// No description provided for @searchLimited.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the first {count} verses are shown. Add a word to find fewer.'**
-  String searchLimited(String count);
-
   /// No description provided for @settingsReset.
   ///
   /// In en, this message translates to:
@@ -4368,7 +3594,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersOnHint.
   ///
   /// In en, this message translates to:
-  /// **'For prayers, athkar and other times.'**
+  /// **'For prayers and other times.'**
   String get remindersOnHint;
 
   /// No description provided for @remindersOffHint.
@@ -4557,60 +3783,6 @@ abstract class AppLocalizations {
   /// **'At {percent} your wallpaper shows through.'**
   String opacityHint(String percent);
 
-  /// No description provided for @morningEndsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Home offers the morning athkar from Fajr until then.'**
-  String get morningEndsHint;
-
-  /// No description provided for @eveningHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Home offers the evening athkar between these times.'**
-  String get eveningHint;
-
-  /// No description provided for @arrivesAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'Arrives after {prayer}.'**
-  String arrivesAfter(String prayer);
-
-  /// No description provided for @tapOpensAthkar.
-  ///
-  /// In en, this message translates to:
-  /// **'A tap opens the athkar.'**
-  String get tapOpensAthkar;
-
-  /// No description provided for @athkarSoundHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Sound and vibration are those of “All prayers” in the notification settings.'**
-  String get athkarSoundHint;
-
-  /// No description provided for @dailyResetOffHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Counts stay until you choose Start again. The dhikr counter still clears at Fajr.'**
-  String get dailyResetOffHint;
-
-  /// No description provided for @counterSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter settings'**
-  String get counterSettings;
-
-  /// No description provided for @keepAwakeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Uses more battery.'**
-  String get keepAwakeHint;
-
-  /// No description provided for @goToPageOrJuz.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to a page or juz'**
-  String get goToPageOrJuz;
-
   /// No description provided for @languageHint.
   ///
   /// In en, this message translates to:
@@ -4628,12 +3800,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For calendars and lists of days.'**
   String get firstWeekdayHint;
-
-  /// No description provided for @thicknessHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For the bars and rings of the athkar and the Quran.'**
-  String get thicknessHint;
 
   /// No description provided for @animationSpeedHint.
   ///
@@ -4731,144 +3897,6 @@ abstract class AppLocalizations {
   /// **'This phone cannot receive satellites. The place you chose is used.'**
   String get satellitesUnavailable;
 
-  /// No description provided for @memorize.
-  ///
-  /// In en, this message translates to:
-  /// **'Memorize'**
-  String get memorize;
-
-  /// No description provided for @memorizeIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn a few verses, and Ascend brings them back before you forget them.'**
-  String get memorizeIntro;
-
-  /// No description provided for @memorizeTeacher.
-  ///
-  /// In en, this message translates to:
-  /// **'Ascend cannot hear you. Learn the pronunciation with a teacher.'**
-  String get memorizeTeacher;
-
-  /// No description provided for @memorizeChoose.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to learn'**
-  String get memorizeChoose;
-
-  /// No description provided for @memorizeNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Start with a short surah'**
-  String get memorizeNone;
-
-  /// No description provided for @ofVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {total} verses'**
-  String ofVerses(String count, String total);
-
-  /// No description provided for @addVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'Add verses'**
-  String get addVerses;
-
-  /// No description provided for @someVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'Verses'**
-  String get someVerses;
-
-  /// No description provided for @fromVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'From verse'**
-  String get fromVerse;
-
-  /// No description provided for @toVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'To verse'**
-  String get toVerse;
-
-  /// No description provided for @knowAlready.
-  ///
-  /// In en, this message translates to:
-  /// **'I already know these'**
-  String get knowAlready;
-
-  /// No description provided for @knowAlreadyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'They come up for review over the next {count} days.'**
-  String knowAlreadyHint(int count);
-
-  /// No description provided for @memorizeFromHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Memorize from here'**
-  String get memorizeFromHere;
-
-  /// No description provided for @alreadyOnList.
-  ///
-  /// In en, this message translates to:
-  /// **'These verses are already on your list.'**
-  String get alreadyOnList;
-
-  /// No description provided for @versesAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'{place} is on your list'**
-  String versesAdded(String place);
-
-  /// No description provided for @stopReviewing.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop reviewing'**
-  String get stopReviewing;
-
-  /// No description provided for @stopReviewingAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop reviewing {place}? Its progress is deleted.'**
-  String stopReviewingAsk(String place);
-
-  /// No description provided for @stoppedReviewing.
-  ///
-  /// In en, this message translates to:
-  /// **'{place} is no longer reviewed'**
-  String stoppedReviewing(String place);
-
-  /// No description provided for @learnRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the verse a few times, aloud if you can.'**
-  String get learnRead;
-
-  /// No description provided for @learnEveryOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Every other word is covered. Say the whole verse.'**
-  String get learnEveryOther;
-
-  /// No description provided for @learnFirstWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the first word shows.'**
-  String get learnFirstWord;
-
-  /// No description provided for @learnMemory.
-  ///
-  /// In en, this message translates to:
-  /// **'Now from memory.'**
-  String get learnMemory;
-
-  /// No description provided for @learnJoined.
-  ///
-  /// In en, this message translates to:
-  /// **'Now together with the verse before it.'**
-  String get learnJoined;
-
   /// No description provided for @nextStep.
   ///
   /// In en, this message translates to:
@@ -4887,761 +3915,17 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get skip;
 
-  /// No description provided for @sayThenUncover.
-  ///
-  /// In en, this message translates to:
-  /// **'Say the verse, then uncover it.'**
-  String get sayThenUncover;
-
-  /// No description provided for @showNextWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Show the next word'**
-  String get showNextWord;
-
-  /// No description provided for @showVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Show the verse'**
-  String get showVerse;
-
-  /// No description provided for @howDidItGo.
-  ///
-  /// In en, this message translates to:
-  /// **'How did it go?'**
-  String get howDidItGo;
-
-  /// No description provided for @neededHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Needed help'**
-  String get neededHelp;
-
-  /// No description provided for @hesitated.
-  ///
-  /// In en, this message translates to:
-  /// **'Hesitated'**
-  String get hesitated;
-
-  /// No description provided for @knewIt.
-  ///
-  /// In en, this message translates to:
-  /// **'Knew it'**
-  String get knewIt;
-
-  /// No description provided for @comesBackIn.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{Comes back in {count} days}}'**
-  String comesBackIn(int count);
-
-  /// No description provided for @comesBackTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Comes back tomorrow'**
-  String get comesBackTomorrow;
-
-  /// No description provided for @verseOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse {count} of {total}'**
-  String verseOf(String count, String total);
-
-  /// No description provided for @answersSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Your answers so far are saved.'**
-  String get answersSaved;
-
-  /// No description provided for @coveredWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Covered word'**
-  String get coveredWord;
-
-  /// No description provided for @coveredVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse {verse}, covered'**
-  String coveredVerse(String verse);
-
-  /// No description provided for @doneForToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Done for today'**
-  String get doneForToday;
-
-  /// No description provided for @versesReviewed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 verse reviewed} other{{count} verses reviewed}}'**
-  String versesReviewed(int count);
-
-  /// No description provided for @versesLearned.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 verse learned} other{{count} verses learned}}'**
-  String versesLearned(int count);
-
-  /// No description provided for @nextDue.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{Next: {place}, in {count} days}}'**
-  String nextDue(String place, int count);
-
-  /// No description provided for @nextTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Next: {place}, tomorrow'**
-  String nextTomorrow(String place);
-
-  /// No description provided for @surahFirm.
-  ///
-  /// In en, this message translates to:
-  /// **'{surah} is firm'**
-  String surahFirm(String surah);
-
   /// No description provided for @close.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
 
-  /// No description provided for @reviewVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Review 1 verse} other{Review {count} verses}}'**
-  String reviewVerses(int count);
-
-  /// No description provided for @learnVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Learn 1 new verse} other{Learn {count} new verses}}'**
-  String learnVerses(int count);
-
-  /// No description provided for @nothingDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing is due today. You can learn something new.'**
-  String get nothingDue;
-
-  /// No description provided for @dueTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 verse is due tomorrow.} other{{count} verses are due tomorrow.}}'**
-  String dueTomorrow(int count);
-
-  /// No description provided for @aboutMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{About 1 minute} other{About {count} minutes}}'**
-  String aboutMinutes(int count);
-
-  /// No description provided for @hifzNotStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Not started'**
-  String get hifzNotStarted;
-
-  /// No description provided for @hifzLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning'**
-  String get hifzLearning;
-
-  /// No description provided for @hifzNeedsReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs review'**
-  String get hifzNeedsReview;
-
-  /// No description provided for @hifzFirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Firm'**
-  String get hifzFirm;
-
-  /// No description provided for @hifzFirmMeaning.
-  ///
-  /// In en, this message translates to:
-  /// **'Firm: every verse has stayed with you for two weeks.'**
-  String get hifzFirmMeaning;
-
-  /// No description provided for @timePerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Time per day'**
-  String get timePerDay;
-
-  /// No description provided for @timePerDayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'When reviews fill this time, new verses wait.'**
-  String get timePerDayHint;
-
-  /// No description provided for @reviewEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'Review everything at least every {count} days'**
-  String reviewEvery(int count);
-
-  /// No description provided for @helpedBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'Underlined words needed help before.'**
-  String get helpedBefore;
-
-  /// No description provided for @hadithAscend.
-  ///
-  /// In en, this message translates to:
-  /// **'The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.”'**
-  String get hadithAscend;
-
-  /// No description provided for @hadithAscendSource.
-  ///
-  /// In en, this message translates to:
-  /// **'at-Tirmidhi 2914'**
-  String get hadithAscendSource;
-
-  /// No description provided for @hadithConstant.
-  ///
-  /// In en, this message translates to:
-  /// **'The deeds dearest to Allah are the most constant, even if they are few.'**
-  String get hadithConstant;
-
-  /// No description provided for @hadithConstantSource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 6464'**
-  String get hadithConstantSource;
-
-  /// No description provided for @hadithKeepGoing.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes.'**
-  String get hadithKeepGoing;
-
-  /// No description provided for @hadithKeepGoingSource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 5033'**
-  String get hadithKeepGoingSource;
-
-  /// No description provided for @zad.
-  ///
-  /// In en, this message translates to:
-  /// **'Zad'**
-  String get zad;
-
-  /// No description provided for @zadLine.
-  ///
-  /// In en, this message translates to:
-  /// **'What you read, learn and say'**
-  String get zadLine;
-
-  /// No description provided for @zadMeaning.
-  ///
-  /// In en, this message translates to:
-  /// **'Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197).'**
-  String get zadMeaning;
-
-  /// No description provided for @readVerses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Read 1 verse} other{Read {count} verses}}'**
-  String readVerses(int count);
-
-  /// No description provided for @dhikrStep.
-  ///
-  /// In en, this message translates to:
-  /// **'One round of dhikr or your athkar'**
-  String get dhikrStep;
-
-  /// No description provided for @carryOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Carry on where you stopped.'**
-  String get carryOn;
-
-  /// No description provided for @progressOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {total}'**
-  String progressOf(String count, String total);
-
-  /// No description provided for @yourSurahs.
-  ///
-  /// In en, this message translates to:
-  /// **'Your 114 surahs'**
-  String get yourSurahs;
-
-  /// No description provided for @versesReadLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{verse read} other{verses read}}'**
-  String versesReadLabel(int count);
-
-  /// No description provided for @versesKnownLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{verse known} other{verses known}}'**
-  String versesKnownLabel(int count);
-
-  /// No description provided for @lastFiveWeeks.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 5 weeks'**
-  String get lastFiveWeeks;
-
-  /// No description provided for @restDayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'One missed day a week does not end your days in a row.'**
-  String get restDayHint;
-
-  /// No description provided for @showZad.
-  ///
-  /// In en, this message translates to:
-  /// **'Show Zad'**
-  String get showZad;
-
-  /// No description provided for @zadHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Hidden everywhere. Your progress is kept.'**
-  String get zadHidden;
-
-  /// No description provided for @dhikrThird.
-  ///
-  /// In en, this message translates to:
-  /// **'Dhikr as a third step'**
-  String get dhikrThird;
-
-  /// No description provided for @stepsDoneToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{done} of {total} steps done today'**
-  String stepsDoneToday(String done, String total);
-
-  /// No description provided for @surahState.
-  ///
-  /// In en, this message translates to:
-  /// **'{surah}, {state}, {verses}'**
-  String surahState(String surah, String state, String verses);
-
-  /// No description provided for @showOnHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Show on home'**
-  String get showOnHome;
-
-  /// No description provided for @showOnHomeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The row leaves when today is done.'**
-  String get showOnHomeHint;
-
-  /// No description provided for @pause.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause'**
-  String get pause;
-
-  /// No description provided for @pauseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Reviews wait and no reminder arrives. Your days stay.'**
-  String get pauseHint;
-
-  /// No description provided for @pauseOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Until I continue'**
-  String get pauseOpen;
-
-  /// No description provided for @pauseUntilDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Until a date'**
-  String get pauseUntilDate;
-
-  /// No description provided for @paused.
-  ///
-  /// In en, this message translates to:
-  /// **'Paused. Your days stay as they are.'**
-  String get paused;
-
-  /// No description provided for @welcomeBack.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Welcome back. Today starts with 1 verse.} other{Welcome back. Today starts with {count} verses.}}'**
-  String welcomeBack(int count);
-
-  /// No description provided for @hadithAway.
-  ///
-  /// In en, this message translates to:
-  /// **'When a servant falls ill or travels, what they used to do at home and in good health is written for them.'**
-  String get hadithAway;
-
-  /// No description provided for @hadithAwaySource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 2996'**
-  String get hadithAwaySource;
-
-  /// No description provided for @remindMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me'**
-  String get remindMe;
-
-  /// No description provided for @remindAfterPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'After a prayer'**
-  String get remindAfterPrayer;
-
-  /// No description provided for @remindAtTime.
-  ///
-  /// In en, this message translates to:
-  /// **'At a time'**
-  String get remindAtTime;
-
-  /// No description provided for @remindOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'Once a day at most, and not when you are done.'**
-  String get remindOnce;
-
-  /// No description provided for @remindQuiet.
-  ///
-  /// In en, this message translates to:
-  /// **'This falls in your quiet hours, so no reminder arrives.'**
-  String get remindQuiet;
-
-  /// No description provided for @dueForReview.
-  ///
-  /// In en, this message translates to:
-  /// **'{place} is due for review'**
-  String dueForReview(String place);
-
-  /// No description provided for @readyToLearn.
-  ///
-  /// In en, this message translates to:
-  /// **'{place} is ready to learn'**
-  String readyToLearn(String place);
-
   /// No description provided for @narrated.
   ///
   /// In en, this message translates to:
   /// **'Narrated'**
   String get narrated;
-
-  /// No description provided for @yourOwnGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'Your own goal'**
-  String get yourOwnGoal;
-
-  /// No description provided for @challengeKahf.
-  ///
-  /// In en, this message translates to:
-  /// **'Ten verses of al-Kahf'**
-  String get challengeKahf;
-
-  /// No description provided for @challengeKahfTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn the first ten.'**
-  String get challengeKahfTask;
-
-  /// No description provided for @challengeBaqara.
-  ///
-  /// In en, this message translates to:
-  /// **'The end of al-Baqara'**
-  String get challengeBaqara;
-
-  /// No description provided for @challengeBaqaraTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn the last two verses.'**
-  String get challengeBaqaraTask;
-
-  /// No description provided for @challengeMulk.
-  ///
-  /// In en, this message translates to:
-  /// **'Al-Mulk'**
-  String get challengeMulk;
-
-  /// No description provided for @challengeMulkTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn its 30 verses, one a day.'**
-  String get challengeMulkTask;
-
-  /// No description provided for @challengeJuzAmma.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz Amma'**
-  String get challengeJuzAmma;
-
-  /// No description provided for @challengeJuzAmmaTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn its 37 surahs, as slowly as you like.'**
-  String get challengeJuzAmmaTask;
-
-  /// No description provided for @challengeMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'The Quran in a month'**
-  String get challengeMonth;
-
-  /// No description provided for @challengeMonthTask.
-  ///
-  /// In en, this message translates to:
-  /// **'About 20 pages a day.'**
-  String get challengeMonthTask;
-
-  /// No description provided for @challengeRamadan.
-  ///
-  /// In en, this message translates to:
-  /// **'The Quran in Ramadan'**
-  String get challengeRamadan;
-
-  /// No description provided for @challengeRamadanTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Read it all this month.'**
-  String get challengeRamadanTask;
-
-  /// No description provided for @challengeSteady.
-  ///
-  /// In en, this message translates to:
-  /// **'Small and steady'**
-  String get challengeSteady;
-
-  /// No description provided for @challengeSteadyTask.
-  ///
-  /// In en, this message translates to:
-  /// **'One step on 30 days.'**
-  String get challengeSteadyTask;
-
-  /// No description provided for @challengeFirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Firm again'**
-  String get challengeFirm;
-
-  /// No description provided for @challengeFirmTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Review everything that needs it.'**
-  String get challengeFirmTask;
-
-  /// No description provided for @challengeMornings.
-  ///
-  /// In en, this message translates to:
-  /// **'A week of mornings'**
-  String get challengeMornings;
-
-  /// No description provided for @challengeMorningsTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Your morning athkar on 7 days.'**
-  String get challengeMorningsTask;
-
-  /// No description provided for @challengeLengthHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The number of days is a suggestion. You can change it.'**
-  String get challengeLengthHint;
-
-  /// No description provided for @stopChallenge.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop challenge'**
-  String get stopChallenge;
-
-  /// No description provided for @challengeProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{done} of {total}'**
-  String challengeProgress(int done, int total);
-
-  /// No description provided for @challengeOver.
-  ///
-  /// In en, this message translates to:
-  /// **'The days are over, and what you did stays. Carry on?'**
-  String get challengeOver;
-
-  /// No description provided for @carryOnButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Carry on'**
-  String get carryOnButton;
-
-  /// No description provided for @finishHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish here'**
-  String get finishHere;
-
-  /// No description provided for @challengeComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge complete: {name}'**
-  String challengeComplete(String name);
-
-  /// No description provided for @inviteToChallenge.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite someone to this challenge'**
-  String get inviteToChallenge;
-
-  /// No description provided for @inviteMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, in Ascend: {link}'**
-  String inviteMessage(String name, String link);
-
-  /// No description provided for @inviteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The link holds only the name of the challenge.'**
-  String get inviteHint;
-
-  /// No description provided for @unknownChallenge.
-  ///
-  /// In en, this message translates to:
-  /// **'This challenge is not in your Ascend. An update may help.'**
-  String get unknownChallenge;
-
-  /// No description provided for @milestones.
-  ///
-  /// In en, this message translates to:
-  /// **'Milestones'**
-  String get milestones;
-
-  /// No description provided for @milestoneSurahs.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{First surah by heart} other{{count} surahs by heart}}'**
-  String milestoneSurahs(int count);
-
-  /// No description provided for @milestoneJuzAmma.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz Amma by heart'**
-  String get milestoneJuzAmma;
-
-  /// No description provided for @milestoneJuz.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 juz by heart} other{{count} juz by heart}}'**
-  String milestoneJuz(int count);
-
-  /// No description provided for @milestoneWholeQuran.
-  ///
-  /// In en, this message translates to:
-  /// **'The whole Quran by heart'**
-  String get milestoneWholeQuran;
-
-  /// No description provided for @milestoneTeacher.
-  ///
-  /// In en, this message translates to:
-  /// **'Recite it to a teacher who can confirm it.'**
-  String get milestoneTeacher;
-
-  /// No description provided for @milestoneReading.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{You read the whole Quran} other{You read the whole Quran {count} times}}'**
-  String milestoneReading(int count);
-
-  /// No description provided for @noMilestones.
-  ///
-  /// In en, this message translates to:
-  /// **'The first one comes with your first surah.'**
-  String get noMilestones;
-
-  /// No description provided for @hadithLastTwo.
-  ///
-  /// In en, this message translates to:
-  /// **'Whoever recites the last two verses of al-Baqara in a night, they suffice them.'**
-  String get hadithLastTwo;
-
-  /// No description provided for @hadithLastTwoSource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 5009, Muslim 807'**
-  String get hadithLastTwoSource;
-
-  /// No description provided for @hadithKahf.
-  ///
-  /// In en, this message translates to:
-  /// **'Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal.'**
-  String get hadithKahf;
-
-  /// No description provided for @hadithKahfSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Muslim 809'**
-  String get hadithKahfSource;
-
-  /// No description provided for @hadithMulk.
-  ///
-  /// In en, this message translates to:
-  /// **'A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk.'**
-  String get hadithMulk;
-
-  /// No description provided for @hadithMulkSource.
-  ///
-  /// In en, this message translates to:
-  /// **'at-Tirmidhi 2891'**
-  String get hadithMulkSource;
-
-  /// No description provided for @hadithMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less.'**
-  String get hadithMonth;
-
-  /// No description provided for @hadithMonthSource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 5054'**
-  String get hadithMonthSource;
-
-  /// No description provided for @hadithRamadan.
-  ///
-  /// In en, this message translates to:
-  /// **'Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him.'**
-  String get hadithRamadan;
-
-  /// No description provided for @hadithRamadanSource.
-  ///
-  /// In en, this message translates to:
-  /// **'al-Bukhari 1902, Muslim 2308'**
-  String get hadithRamadanSource;
-
-  /// No description provided for @challengeLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Length'**
-  String get challengeLength;
-
-  /// No description provided for @challengeRamadanLater.
-  ///
-  /// In en, this message translates to:
-  /// **'It can be started in Ramadan.'**
-  String get challengeRamadanLater;
-
-  /// No description provided for @challengeNothingToReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing needs review now.'**
-  String get challengeNothingToReview;
 
   /// No description provided for @editAlarm.
   ///
@@ -5667,41 +3951,17 @@ abstract class AppLocalizations {
   /// **'You can change it later under Alarms.'**
   String get wakeForFajrHint;
 
-  /// No description provided for @countAnywhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap anywhere to count.'**
-  String get countAnywhere;
-
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
 
-  /// No description provided for @showNames.
-  ///
-  /// In en, this message translates to:
-  /// **'Show names'**
-  String get showNames;
-
-  /// No description provided for @showStars.
-  ///
-  /// In en, this message translates to:
-  /// **'Show stars'**
-  String get showStars;
-
   /// No description provided for @on.
   ///
   /// In en, this message translates to:
   /// **'On'**
   String get on;
-
-  /// No description provided for @athkarCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 dhikr} other{{count} athkar}}'**
-  String athkarCount(int count);
 
   /// No description provided for @onTime.
   ///
@@ -5774,12 +4034,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Half width'**
   String get halfWidth;
-
-  /// No description provided for @fullWidth.
-  ///
-  /// In en, this message translates to:
-  /// **'Full width'**
-  String get fullWidth;
 
   /// No description provided for @hiddenCards.
   ///

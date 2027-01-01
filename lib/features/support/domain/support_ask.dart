@@ -1,8 +1,7 @@
 import 'package:ascend/core/time.dart';
 
-/// When home may ask for a contribution: on a day on which something was
-/// finished, the 7th of them and then every 60th, and never again once the user
-/// has answered.
+/// When home may ask for a contribution: on the 7th day on which the app was
+/// opened and then on every 60th, and never again once the user has answered.
 final class SupportAsk {
   const new({this.days = 0, this.last, this.isAnswered = false});
 
@@ -18,7 +17,7 @@ final class SupportAsk {
   static const _first = 7;
   static const _pause = 60;
 
-  /// Days on which athkar, a round, the reading goal or a review was finished.
+  /// Days on which the app was opened.
   final int days;
 
   /// The last of them.
@@ -27,7 +26,7 @@ final class SupportAsk {
   /// Whatever the answer was.
   final bool isAnswered;
 
-  SupportAsk finishedOn(CivilDate day) =>
+  SupportAsk openedOn(CivilDate day) =>
       isAnswered || day == last ? this : SupportAsk(days: days + 1, last: day);
 
   bool isDue(CivilDate today) =>

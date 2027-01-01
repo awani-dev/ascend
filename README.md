@@ -1,6 +1,6 @@
 # Ascend
 
-Prayer times, Quran, athkar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
+Prayer times, Qibla, Hijri calendar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
 
 The Android app is under [Releases](https://github.com/awani-dev/ascend/releases).
 
@@ -44,7 +44,7 @@ Regenerating files:
 
 | Command | Makes |
 |---|---|
-| `dart run tool/build_assets.dart` | The Quran, city and athkar databases. See [tool/sources/README.md](tool/sources/README.md) |
+| `dart run tool/build_assets.dart` | The database of cities. See [tool/sources/README.md](tool/sources/README.md) |
 | `dart run tool/build_tones.dart` | Notification tones |
 | `flutter gen-l10n` | The texts in `lib/l10n/gen`, after changing an `.arb` file |
 | `dart run tool/build_widget_texts.dart` | The texts of the phone's widget pickers, after changing them in an `.arb` file |
@@ -98,7 +98,7 @@ WorkManager and `BGAppRefreshTask` only refill the plan. They never show a notif
 | `material_ui`, `cupertino_ui`, `dynamic_color` | Interface |
 | `sqlite3`, `shared_preferences`, `path`, `path_provider` | Storage |
 | `cupertino_icons` | Icons for iOS-style controls |
-| `file_picker` | Settings export and import, custom sounds, a picture behind a text |
+| `file_picker` | Settings export and import, sounds and fonts of the user |
 | `intl`, `package_info_plus` | Formatting, version number |
 | `ascend_native` (local) | Alarms, notifications, widgets, sensors |
 
@@ -114,7 +114,7 @@ Data licenses are shown in the app under Settings and stored in `assets/licenses
 | `USE_FULL_SCREEN_INTENT` | The alarm screen over the lock screen |
 | `FOREGROUND_SERVICE` with `SPECIAL_USE` and `SYSTEM_EXEMPTED` | The ongoing countdown, and the ringing alarm |
 | `RECEIVE_BOOT_COMPLETED` | Restoring alarms after a restart |
-| `VIBRATE` | Alarms, reminders, and vibration while counting |
+| `VIBRATE` | Alarms, reminders, and one pulse when facing the Qibla |
 | `ACCESS_NOTIFICATION_POLICY` | Do Not Disturb during prayer. Off until the user turns it on and grants access |
 | `WAKE_LOCK` | Alarms |
 | `ACCESS_NETWORK_STATE` | Added by Android's WorkManager library. It can only see whether a network exists, not use it, and Ascend does not read it |
@@ -212,35 +212,26 @@ On both platforms:
 - [ ] Open home before a prayer, after Asr and at night. The next prayer, the time left and the marked row agree, and everything fits without scrolling on a usual phone.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
 - [ ] Tap a bell on home. It changes, says so, and does not open the page of the day. A tap beside it does.
-- [ ] Scroll down on home, Quran, athkar, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
-- [ ] Scroll down on the Quran and athkar pages and tap the arrow. The page returns to the top. In a surah it returns to the first verse, and "Return" goes back.
-- [ ] Leave the morning athkar halfway and open them again. They open at the first unfinished one.
-- [ ] Count a dhikr and take it back. Say all of them: a message ends them, its button leads back, and home no longer offers them today.
+- [ ] Scroll down on home, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
 - [ ] Pick a colour of your own in Appearance. The app, the widgets and the countdown notification take it, in light and in dark mode.
 - [ ] Scroll home on a small phone or with large text. The clock and battery stay readable, in light and dark.
-- [ ] Count tasbeeh slowly, then as fast as you can. Each count is felt lightly, the end of a phrase strongly and the end of a round twice. Nothing lags or goes on buzzing. Move the strength slider: each step feels different.
-- [ ] On an athkar page, tap the button for text and turn off the translation. It leaves no gap, TalkBack does not read it, and the Quran still has its own.
-- [ ] Turn off touch vibration in the system settings. Counting still vibrates, unless it is set to follow the phone. In silent mode it never does.
 - [ ] Try each reminder vibration, and `Vibrate only` at a prayer time with the adhan chosen.
 - [ ] Turn on Do Not Disturb during prayer. It goes on and off on time, stays on if you had turned it on yourself, and stays off if you end it early.
 - [ ] Android: set the alarm volume to 40% and let an alarm ring, with and without the volume rise. It is quieter than at 100%, and still audible.
-- [ ] Read a page of the Quran in each font. No sign is missing or misplaced.
 - [ ] Compare the moon page with the real moon.
 - [ ] Turn slowly on the Qibla page. The ground, the path and the Kaaba follow without trailing or stuttering, and the phone buzzes once when the Kaaba is under the mark. The view is there as the page opens, and the direction and accuracy fade in together.
 - [ ] On the Qibla page, away from metal, turn once around with the phone. The direction agrees with a map or a landmark, and the degrees of accuracy get smaller. Hold a magnet or a speaker close: the direction stays for a while, then the page warns instead of pointing wrong. It recovers soon after the magnet is gone.
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
-- [ ] On home, tap **See the whole day**. Each time has its bell, the arrows show other days, and after Isha it shows tomorrow. Back leads home.
-- [ ] On home, tap the city to choose another one, and the compass for the Qibla. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
+- [ ] On home, tap the list of prayers. Each time has its bell, the arrows show other days, and after Isha it shows tomorrow. Back leads home.
+- [ ] On home, tap the city to choose another one, and **Qibla** for the compass. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
 - [ ] With **Time format** on "Same as phone", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
-- [ ] Choose another **App font** in the settings. Every page and title changes, the text of the Quran does not.
-- [ ] On home, the last button is the after-prayer athkar for an hour from each prayer time, then the morning or evening athkar at the times chosen in their settings. Say them all, or wait until their time is over: it becomes the Dhikr counter. At the next prayer, those after prayer start again.
+- [ ] Under **Font** in Appearance, add a font file of your own. Every page and title changes, also after a restart. Delete it: Inter or Cairo is back. A file that is no font is refused.
+- [ ] Switch to Arabic and to Urdu. Every page is in Cairo, and nothing is cut off above or below the letters.
+- [ ] Android: update a phone that used the Quran, athkar or Memorize. The app opens, and the alarms, settings, sounds and city are as before.
 - [ ] After Fajr, shortly before Dhuhr, and from Asr to Maghrib, home says that there are no voluntary prayers and until when. The line leaves on time.
-- [ ] On home, hold a card and drag it to another place. Hide one, bring it back, and give one the full width. After **Done** the cards work as before, and after a restart they are where you left them.
-- [ ] Open home by day and by night. The line, its dots and the countdown are in the same places. Drag the sun over the dots: the words below the number say which time it is. In the middle of the night the sun leaves on one side and comes back on the other.
-- [ ] Read a few verses, go back to home, and tap Quran. It opens the same verse.
-- [ ] Search for a verse, open a surah and a bookmark, and stay on each for a while. Quran on home still opens the earlier place, and the count for today stays the same.
+- [ ] On home, hold a card and drag it to another place. Hide one and bring it back. After **Done** the cards work as before, and after a restart they are where you left them.
 - [ ] Pick a few shapes and colours of the app icon in Appearance. The launcher shows it, its shortcuts still open, and a tap on the countdown notification and on a widget still opens the app.
 - [ ] Turn on the sunrise and Duha bells. Their reminders arrive.
 - [ ] Tap the bell of the next prayer once: the phone vibrates, and that reminder only vibrates. Tap again: the notification comes without sound or vibration. The day after, it sounds again.
@@ -257,15 +248,12 @@ On both platforms:
 - [ ] Android: swipe the countdown away. It returns.
 - [ ] Android: try each dismiss challenge, and snooze.
 - [ ] Android: with the largest text of the phone, let an alarm with each challenge ring. Every button can be reached. In place of shaking, a sum can be solved. A wrong sum says so.
-- [ ] Android: tap a reminder of the morning athkar, with the app closed and with it open. Those athkar open, and Back leads to the others. A notice of a missed alarm opens the alarms.
 - [ ] Android: change the vibration of reminders a few times. The phone's notification settings for Ascend show one "Prayer reminders" for each kind in use, not one for each kind ever tried.
 - [ ] Reset the settings, then take it back under **Your data**. Everything is as before, and the alarms are registered again.
 - [ ] iOS: the Live Activity and each widget count down correctly: small, medium, large, and the three on the Lock Screen. Also try the tinted and clear styles. A tap opens the prayer times.
 - [ ] iOS: leave the app closed for two days. Reminders continue.
 - [ ] Choose pure black on an OLED screen. The background pixels are off.
 - [ ] Android 12 and later: dynamic colour follows the wallpaper.
-- [ ] Swipe through verses, long ones too (2:282). Swiping is smooth, a verse counts after a moment with a soft pulse, and flicking past does not count.
-- [ ] Reach the reading goal two days in a row. The streak shows 2 days.
 - [ ] Compare the Qibla with a known direction, away from metal.
 - [ ] Outside, open the Qibla page. Within a minute or so the satellites are found, and the accuracy and their number change now and then. Indoors it says that it is searching.
 - [ ] Leave the Qibla page or the app. The phone's location sign disappears.
@@ -273,12 +261,9 @@ On both platforms:
 - [ ] Hold a magnet or speaker near the phone on the Qibla page. The accuracy falls and a warning appears. A figure of eight brings it back.
 - [ ] Move the magnet away slowly. While the accuracy is low but not hopeless, the direction is faint, has a "~" and says by how much it can be off. It never says that you face the Qibla.
 - [ ] Android: hold the app icon and open each shortcut. Back leads to the prayer times.
-- [ ] Share a dhikr, a verse and the times of the day. The text arrives complete in another app.
-- [ ] Share a verse as an image with another ground, text colour, font, side and size, and save one. It arrives whole in another app, and the saved file opens in the gallery.
-- [ ] On the image of a dhikr, switch the reward off and on, and set a photo of your own as the background: a light one, a dark one and one taken upright. It stands the right way up and every word can be read.
-- [ ] Tap "sunnah.com" under a dhikr. The browser opens at that hadith.
+- [ ] Share the times of the day. The text arrives complete in another app.
 - [ ] On the page of the month, download Ramadan as a PDF and as a calendar file. The PDF opens with one page, and the calendar app shows the prayers at the right times.
-- [ ] Back up, change something, and restore the file. Settings, alarms, bookmarks and counters return, and the alarms ring.
+- [ ] Back up, change something, and restore the file. Settings, alarms, sounds and fonts return, and the alarms ring.
 - [ ] Turn the phone on its side, and try a tablet. The navigation moves to the side and nothing is cut off.
 - [ ] Switch to each language you know. Reminders, the countdown and the widget follow.
 - [ ] Read the texts under the settings in your language. None is cut off, and each says what really happens. The list is in [TRANSLATIONS.md](TRANSLATIONS.md).
@@ -286,29 +271,16 @@ On both platforms:
 - [ ] iPhone: the alarm editor has a Snooze switch, and there is no quiet start.
 - [ ] Use TalkBack and VoiceOver on home, alarms and settings.
 - [ ] Compare a week of prayer times with your local mosque, and adjust by minutes if needed.
-- [ ] Memorize a short surah to the end, close the app and open it the next day. Its verses are due, and the place of Quran on home has not moved.
-- [ ] Turn on TalkBack or VoiceOver in a session. It does not read out covered words.
-- [ ] Switch on Dhikr as a third step and finish one round in the counter. The Today card ticks it off.
-- [ ] Turn on "Remind me" under Settings, Quran, after a prayer. With verses due it arrives 30 minutes after that prayer and names them, and a tap opens them. Finish the reviews before it the next day: it does not come. The alarms and other reminders are unchanged.
-- [ ] Pause Zad. The row on home and the reminder are gone. Go on after a day or two: the days in a row are as before, and Memorize says how today starts.
-- [ ] Use TalkBack or VoiceOver on the Zad page. Each star says its surah, how well it is known and how many verses.
-- [ ] Start a challenge, and after a few days check its number on the Zad page.
-- [ ] Send an invitation to another phone with Ascend, and tap the link there. It opens that challenge. In a chat app that does not make it tappable, note which.
 
 ## Known limitations
 
 - If Ascend is force-stopped while its Do Not Disturb is on, it stays on until Ascend is opened or the user turns it off.
 - Prayer times are calculations. Tests compare them with published tables for eight cities, but a mosque may use its own table.
 - Hijri dates follow the Umm al-Qura calendar. Local moon sighting can differ by a day or two, so there is a manual offset. Dates outside 1318–1500 AH are not shown.
-- The Quran and the athkar have an English translation only, and the two commentaries on the Quran are in Arabic. In the other languages the names of most chapters of athkar are in English too.
-- The Quran has no transliteration, and there is no page-by-page Mushaf view. No source was found that was both clearly licensed and accurate enough.
-- The transliteration of the athkar was written for this app and not reviewed by a second person. Only the counters and the athkar of the morning, the evening and after prayer have one.
 - The ten languages added last were not reviewed by native speakers. See item 71 in [PLAN.md](PLAN.md). Texts that are new since then need a review in all twelve translations. See [TRANSLATIONS.md](TRANSLATIONS.md).
-- The athkar were checked for authenticity, but not by a scholar. See item 32 in [PLAN.md](PLAN.md).
-- Some library athkar state how often to repeat them only in their text. Their counter is set to one.
 
 ## Size and speed
 
-The release APK for current phones (arm64) is about 34 MB, and 33 to 36 MB for the other processor types. About 13 MB of that is the Quran, city and athkar data before compression. A debug APK is much larger, about 190 MB.
+The release APK for current phones (arm64) is about 30 MB, and 28 to 31 MB for the other processor types. The list of cities is about 3 MB of that before compression. A debug APK is much larger.
 
-The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The Quran, cities and athkar are read from SQLite as needed, not loaded at startup. What was measured on a phone is in item 115 in [PLAN.md](PLAN.md).
+The countdown on Android is drawn by the system, so the app does not wake each second. On-screen timers stop when the app is hidden. The cities are read from SQLite as needed, not loaded at startup. What was measured on a phone is in item 115 in [PLAN.md](PLAN.md).

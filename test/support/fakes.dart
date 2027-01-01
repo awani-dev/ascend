@@ -10,9 +10,6 @@ import 'package:ascend/core/result.dart';
 import 'package:ascend/core/services.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
-import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
@@ -27,13 +24,8 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/domain/quran_repository.dart';
-import 'package:ascend/features/quran/domain/reading.dart';
-import 'package:ascend/features/quran/domain/reading_progress.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/user_files.dart';
 import 'package:flutter/services.dart';
@@ -236,8 +228,8 @@ final class FakeDevice implements DevicePlatform {
   List<PendingTrigger> Function() scheduled = () => const [];
   final List<SystemSettingsTarget> opened = [];
 
-  /// Vibrations asked for, in order.
-  final List<(HapticCue, int)> pulses = [];
+  /// How often a short vibration was asked for.
+  int pulses = 0;
 
   @override
   Future<DeviceStatus> status() async => (
@@ -295,11 +287,7 @@ final class FakeDevice implements DevicePlatform {
     int volume = 100,
   }) async {}
   @override
-  Future<void> vibrate(
-    HapticCue cue,
-    int strength, {
-    required bool followSystem,
-  }) async => pulses.add((cue, strength));
+  Future<void> vibrate() async => pulses++;
   @override
   Future<void> previewVibration(ReminderVibration vibration) async {}
   @override
@@ -318,8 +306,6 @@ final class FakeDevice implements DevicePlatform {
 
   @override
   Future<void> setAppIcon(AppIcon icon) async => this.icon = icon;
-  @override
-  Future<void> keepScreenOn({required bool enabled}) async {}
 
   bool statusBarVisible = true;
   @override
@@ -363,75 +349,6 @@ final class FakeDevice implements DevicePlatform {
   Future<void> backgroundFinished({required bool success}) async {}
 }
 
-base class EmptyAthkar implements AthkarRepository {
-  var _saved = const <String>[];
-
-  @override
-  Future<List<String>> savedCategories() async => _saved;
-
-  @override
-  Future<void> saveCategories(List<String> ids) async => _saved = ids;
-
-  @override
-  Future<List<AthkarCategory>> categories() async => const [];
-  @override
-  Future<List<Dhikr>> items(String categoryId) async => const [];
-  @override
-  Future<List<DhikrSearchResult>> search(String query) async => const [];
-  @override
-  Future<Map<int, int>> progress(String sessionKey) async => const {};
-  @override
-  Future<void> saveProgress(String sessionKey, int dhikrId, int count) async {}
-  @override
-  Future<void> clearProgress(String sessionKey) async {}
-}
-
-base class EmptyQuran implements QuranRepository {
-  @override
-  Future<List<Surah>> surahs() async => const [];
-  @override
-  Future<List<QuranSegment>> segments() async => const [];
-  @override
-  Future<List<Ayah>> ayahs(QuranSegment segment) async => const [];
-  @override
-  Future<List<QuranDivision>> quarters() async => const [];
-  @override
-  Future<List<Ayah>> search(String query, {int limit = 100}) async => const [];
-  @override
-  Future<Map<AyahRef, int>> letterCounts() async => const {};
-  @override
-  Future<int> versesReadSince(CivilDate day) async => 0;
-  @override
-  Future<List<QuranBookmark>> bookmarks() async => const [];
-  @override
-  Future<void> addBookmark(QuranBookmark bookmark) async {}
-  @override
-  Future<void> removeBookmark(AyahRef ref) async {}
-  @override
-  Future<Readings> readings() async => Readings(const []);
-  @override
-  Future<void> saveReading(Reading reading) async {}
-  @override
-  Future<void> chooseReading(int id) async {}
-  @override
-  Future<void> deleteReading(int id) async {}
-  @override
-  Future<Map<int, int>> readCounts() async => const {};
-  @override
-  Future<int> versesRead() async => 0;
-  @override
-  Future<ReadingProgress> progress(CivilDate day, Reading reading) async =>
-      ReadingProgress();
-  @override
-  Future<void> saveRead(
-    Reading reading,
-    Iterable<AyahRef> refs, {
-    required CivilDate day,
-    required int round,
-    required bool reachedGoal,
-  }) async {}
-}
-
 /// Keeps the exported file instead of asking where to save it.
 final class FakeFiles extends UserFiles {
   new() : this._(Directory.systemTemp.createTempSync('ascend'));
@@ -445,13 +362,14 @@ final class FakeFiles extends UserFiles {
   bool isFull = false;
 
   @override
-  Future<PickedSound?> pickSound() async =>
+  Future<PickedFile?> pickSound() async =>
       isFull ? throw const FileSystemException() : null;
 
-  /// The file that the user will choose as a picture.
-  Uint8List? picture;
+  /// The font that the user will choose.
+  PickedFile? font;
   @override
-  Future<Uint8List?> pickPicture() async => picture;
+  Future<PickedFile?> pickFont() async =>
+      isFull ? throw const FormatException() : font;
 
   @override
   Future<bool> export(String json) async {
@@ -473,16 +391,6 @@ final class FakeFiles extends UserFiles {
   Future<String?> import() async => file;
 }
 
-/// A surah of which only the length matters.
-Surah surah(int number, int ayahs) => Surah(
-  number: number,
-  nameArabic: '$number',
-  nameLatin: '$number',
-  meaning: '',
-  ayahCount: ayahs,
-  isMeccan: true,
-);
-
 /// Everything a widget test needs, with only the platform edges faked.
 final class TestApp {
   new({
@@ -491,8 +399,6 @@ final class TestApp {
     PrayerTimesCalculator calculator = const FixedTimesCalculator(
       'Africa/Algiers',
     ),
-    AthkarRepository? athkar,
-    QuranRepository? quran,
     CityRepository? cities,
     bool isAndroid = true,
   }) : clock = FixedClock(now),
@@ -512,10 +418,6 @@ final class TestApp {
       calculator: calculator,
       settings: store,
       alarms: SqliteAlarmRepository(db),
-      athkar: athkar ?? EmptyAthkar(),
-      tasbeeh: SqliteTasbeehRepository(db),
-      quran: quran ?? EmptyQuran(),
-      zad: SqliteZadRepository(db),
       cities: cities ?? FakeCities(),
       locator: locator,
       device: device,

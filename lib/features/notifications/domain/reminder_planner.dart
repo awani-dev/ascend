@@ -1,6 +1,4 @@
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -8,22 +6,18 @@ import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/zad/domain/hifz_due.dart';
-import 'package:ascend/features/zad/domain/zad_settings.dart';
 
 /// Builds the ordered, de-duplicated reminder window.
 final class ReminderPlanner {
   const new(this._zones);
 
   final ZoneService _zones;
-  static const _windows = AthkarWindows();
 
   List<PlannedReminder> plan({
     required PrayerSchedule schedule,
     required AppSettings settings,
     required DateTime now,
     required PlanLimits limits,
-    Map<CivilDate, HifzDue> hifzDue = const {},
   }) {
     final notifications = settings.notifications;
     if (!notifications.enabled) return const [];
@@ -76,21 +70,6 @@ final class ReminderPlanner {
         }
       }
       _extras(day, notifications, schedule.place.zoneId).forEach(add);
-      _athkar(day, settings, schedule.place.zoneId).forEach(add);
-      if (_hifzMoment(day, settings.zad, schedule) case final at?) {
-        // After midnight the day before still goes on.
-        final zadDay = _windows.dayAt(schedule, at);
-        if (hifzDue[zadDay] case final due?) {
-          final reminder = _hifz(
-            zadDay,
-            at,
-            due,
-            settings,
-            schedule.place.zoneId,
-          );
-          if (reminder != null) add(reminder);
-        }
-      }
     }
     final ordered = byId.values.toList()
       ..sort((a, b) {
@@ -127,114 +106,6 @@ final class ReminderPlanner {
         );
       }
     }
-  }
-
-  Iterable<PlannedReminder> _athkar(
-    PrayerDay day,
-    AppSettings settings,
-    String zoneId,
-  ) sync* {
-    final athkar = settings.athkar;
-    final alert = settings.notifications.defaults;
-    for (final (window, offset) in [
-      (_windows.morning(day, athkar), athkar.morningReminder),
-      (_windows.evening(day, athkar), athkar.eveningReminder),
-    ]) {
-      if (offset == null) continue;
-      final anchor = switch (window.period) {
-        AthkarPeriod.morning => day[Prayer.fajr],
-        AthkarPeriod.evening => day[Prayer.asr],
-      };
-      final at = anchor.add(offset.duration);
-      yield PlannedReminder(
-        id: '${day.date}|athkar|${window.period.name}',
-        at: at,
-        subject: AthkarSubject(window.period),
-        delivery: _delivery(
-          _withoutAdhan(alert.delivery),
-          at,
-          zoneId,
-          settings.notifications,
-        ),
-        vibration: alert.vibration,
-        soundId: _withoutRecording(alert, settings),
-      );
-    }
-  }
-
-  /// Without a city there are no prayers and no zone. Only a time on the clock
-  /// of the phone can still be kept.
-  List<PlannedReminder> planWithoutPlace({
-    required AppSettings settings,
-    required DateTime now,
-    required Map<CivilDate, HifzDue> hifzDue,
-  }) {
-    final anchor = settings.zad.reminder;
-    final quiet = settings.notifications.quietHours;
-    if (!settings.notifications.enabled || anchor is! ClockAnchor) {
-      return const [];
-    }
-    final reminders = <PlannedReminder>[];
-    for (final MapEntry(key: day, value: due) in hifzDue.entries) {
-      final at = DateTime(
-        day.year,
-        day.month,
-        day.day,
-        anchor.minute.hour,
-        anchor.minute.minute,
-      ).toUtc();
-      if ((quiet?.contains(anchor.minute.value) ?? false) || !at.isAfter(now)) {
-        continue;
-      }
-      reminders.add(_hifzReminder(day, at, due, settings.notifications));
-    }
-    return reminders..sort((a, b) => a.at.compareTo(b.at));
-  }
-
-  /// When the reminder for the verses of [day] arrives, if there is one.
-  static DateTime? _hifzMoment(
-    PrayerDay day,
-    ZadSettings settings,
-    PrayerSchedule schedule,
-  ) => switch (settings.reminder) {
-    ClockAnchor(:final minute) => schedule.instantAt(day.date, minute),
-    final anchor? =>
-      anchor.instantOn(day)?.add(ZadSettings.afterPrayer.duration),
-    null => null,
-  };
-
-  /// Null in quiet hours: in silence it would only be found the next morning.
-  PlannedReminder? _hifz(
-    CivilDate day,
-    DateTime at,
-    HifzDue due,
-    AppSettings settings,
-    String zoneId,
-  ) {
-    return _isQuiet(at, zoneId, settings.notifications)
-        ? null
-        : _hifzReminder(day, at, due, settings.notifications);
-  }
-
-  static PlannedReminder _hifzReminder(
-    CivilDate day,
-    DateTime at,
-    HifzDue due,
-    NotificationSettings settings,
-  ) {
-    final alert = settings.defaults;
-    return PlannedReminder(
-      // One name for the whole day, so there can never be two.
-      id: '$day|hifz',
-      at: at,
-      subject: HifzSubject(due),
-      delivery: settings.applied(_withoutAdhan(alert.delivery)),
-      vibration: alert.vibration,
-      // A recording belongs to the prayer.
-      soundId: alert.delivery == ReminderDelivery.adhan
-          ? const ReminderRule().soundId
-          : alert.soundId,
-    );
   }
 
   bool _isQuiet(DateTime at, String zoneId, NotificationSettings settings) =>

@@ -16,12 +16,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navPrayers => '礼拜';
 
   @override
-  String get navQuran => '古兰经';
-
-  @override
-  String get navAthkar => '记主词';
-
-  @override
   String get navAlarms => '闹钟';
 
   @override
@@ -211,9 +205,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersStay => '其提醒仍会照常发送';
 
   @override
-  String get doneToday => '今日已完成';
-
-  @override
   String get calendar => '日历';
 
   @override
@@ -277,9 +268,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get everyDay => '每天';
-
-  @override
-  String get ringsOnce => '未选择日期，因此只响一次。';
 
   @override
   String nextRings(String date, String time) {
@@ -387,95 +375,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get morningAthkar => '早晨记主词';
-
-  @override
-  String get eveningAthkar => '傍晚记主词';
-
-  @override
-  String get afterPrayerAthkar => '礼拜后记主词';
-
-  @override
-  String get athkarReminderBody => '点按打开 Ascend 诵读。';
-
-  @override
-  String get searchAthkar => '搜索记主词';
-
-  @override
-  String get allAthkar => '全部记主词';
-
-  @override
-  String get timeForThis => '现在正是时候';
-
-  @override
   String get noResults => '没有结果';
 
   @override
   String get textSize => '文字大小';
 
   @override
-  String get startAgain => '重新开始';
-
-  @override
   String get progress => '进度';
-
-  @override
-  String get sessionDone => '已全部完成。愿真主接受。';
-
-  @override
-  String get countRepetition => '计一次';
-
-  @override
-  String get searchQuran => '搜索章节和经文';
-
-  @override
-  String get surahs => '章';
-
-  @override
-  String get juz => '卷';
-
-  @override
-  String get bookmarks => '书签';
-
-  @override
-  String get meccan => '麦加章';
-
-  @override
-  String get medinan => '麦地那章';
-
-  @override
-  String ayahCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 节',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String juzNumber(int number) {
-    return '第 $number 卷';
-  }
-
-  @override
-  String hizbNumber(int number) {
-    return '第 $number 希兹布';
-  }
-
-  @override
-  String pageNumber(int number) {
-    return '第 $number 页';
-  }
-
-  @override
-  String get noBookmarks => '阅读时点按经文即可添加书签。';
-
-  @override
-  String get addBookmark => '添加书签';
-
-  @override
-  String get removeBookmark => '移除书签';
 
   @override
   String get searchSettings => '搜索设置';
@@ -758,31 +664,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get volumeRamp => '轻声开始';
 
   @override
-  String get morningEnds => '早晨结束于';
-
-  @override
-  String get eveningStarts => '傍晚开始于';
-
-  @override
-  String get eveningEnds => '傍晚结束于';
-
-  @override
-  String get counter => '计数器';
-
-  @override
-  String get haptics => '计数时振动';
-
-  @override
-  String get dailyReset => '每天重新开始';
-
-  @override
-  String get dailyResetHint => '所有记主词的计数在晨礼时清零，礼拜后的记主词在每次礼拜时清零。';
-
-  @override
   String get font => '字体';
 
   @override
-  String get keepAwake => '阅读时保持屏幕常亮';
+  String get addFont => '添加字体';
+
+  @override
+  String get addFontHint => '这部手机上的 TTF 或 OTF 文件。';
+
+  @override
+  String get fontFailed => '无法添加此字体。请选择 TTF 或 OTF 文件。';
+
+  @override
+  String get deleteFontHint => '它会从 Ascend 中移除。您添加时所用的文件会保留。';
 
   @override
   String get hijriCalendar => '伊斯兰历';
@@ -1076,7 +970,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportSettings => '备份';
 
   @override
-  String get exportHint => '将您的全部内容保存为一个文件：设置、位置、闹钟、书签、阅读进度、计数、您添加的声音和应用图标。';
+  String get exportHint => '将您的全部内容保存为一个文件：设置、位置、闹钟、您添加的声音和字体以及应用图标。';
 
   @override
   String get exported => '备份已保存';
@@ -1094,7 +988,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resetSettings => '重置设置';
 
   @override
-  String get resetHint => '清除您的时间校正、提醒和所有其他设置。位置、语言、闹钟和书签会保留。';
+  String get resetHint => '清除您的时间校正、提醒和所有其他设置。位置、语言和闹钟会保留。';
 
   @override
   String get about => '关于';
@@ -1280,41 +1174,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monochrome => '单色';
 
   @override
-  String get tasbeeh => '记主词计数器';
-
-  @override
-  String get tasbeehHint => '计数记主词，并附出处';
-
-  @override
-  String get beforeSleep => '睡前';
-
-  @override
   String get goal => '我的目标';
-
-  @override
-  String get noGoal => '无目标';
-
-  @override
-  String get noNarratedCount => '没有传述规定次数，因此目标由您自己选择。';
-
-  @override
-  String roundsDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已完成 $count 轮',
-      zero: '尚未完成一轮',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String todayCount(String count) {
-    return '今天：$count';
-  }
-
-  @override
-  String get undoCount => '撤销一次';
 
   @override
   String get moon => '月亮';
@@ -1355,39 +1215,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moonHint => '按您的时区计算。伊斯兰历月份从见到新月牙开始，比天文新月晚一天或更久，因此日期略有不同。';
 
   @override
-  String get chooseDhikr => '选择其他记主词';
-
-  @override
-  String get hapticStrength => '振动强度';
-
-  @override
-  String get hapticMilestones => '仅在计数完成时';
-
-  @override
-  String get hapticMilestonesHint => '在一句或一轮结束时振动，而不是每次计数都振动。';
-
-  @override
-  String get hapticHint => '静音模式下不会振动。';
-
-  @override
-  String get hapticUnsupported => '此设备无法振动。';
-
-  @override
   String resetToDefault(String label) {
     return '重置$label';
   }
 
   @override
-  String get motionAndProgress => '动画与进度';
-
-  @override
   String get animationSpeed => '动画速度';
-
-  @override
-  String get progressThickness => '进度条粗细';
-
-  @override
-  String get tapToTry => '点按数字试试';
 
   @override
   String get alarmVolume => '闹钟音量';
@@ -1410,34 +1243,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get arabicFont => '阿拉伯文字体';
-
-  @override
-  String get interfaceFont => '应用字体';
-
-  @override
-  String get phoneFont => '手机字体';
-
-  @override
   String get defaultLabel => '默认';
 
   @override
-  String get fontSample => '最美的言语是记念真主。';
-
-  @override
-  String get interfaceFontHint => '用于菜单、标题和译文。不含阿拉伯字母的字体会用手机字体显示阿拉伯文。';
-
-  @override
-  String get quranFontHint => '仅列出包含奥斯曼体全部符号的字体。';
-
-  @override
   String get minutesUnit => '分钟';
-
-  @override
-  String get hapticFollow => '跟随手机的触感振动';
-
-  @override
-  String get hapticFollowHint => '如果手机设置中关闭了触感振动，计数时也不会振动。';
 
   @override
   String get deliveryVibrate => '仅振动';
@@ -1529,37 +1338,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dndTurnsOff => '勿扰关闭';
 
   @override
-  String get readingLayout => '版式';
-
-  @override
-  String get layoutFlowing => '连续文本';
-
-  @override
-  String get pageColor => '页面颜色';
-
-  @override
-  String get pageApp => '跟随应用';
-
-  @override
-  String get pageSepia => '复古棕';
-
-  @override
-  String get pageNight => '暖色深色';
-
-  @override
-  String get goTo => '前往';
-
-  @override
   String get page => '页';
-
-  @override
-  String get textAndPage => '文字与页面';
-
-  @override
-  String get copyVerse => '复制经文';
-
-  @override
-  String get copied => '已复制';
 
   @override
   String get highLatitudeHint => '换一种短夜选项也许可以解决。';
@@ -1583,62 +1362,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstReading => '我的阅读';
-
-  @override
   String get readings => '阅读计划';
 
   @override
-  String get readingsHint => '从首页打开古兰经会记住您的位置并计入目标。打开章节、书签或搜索结果不会改变任何内容。';
-
-  @override
-  String get newReading => '新建阅读';
-
-  @override
-  String get editReading => '编辑阅读';
-
-  @override
-  String get readingName => '名称';
-
-  @override
-  String get readingNameHint => '例如：背诵';
-
-  @override
-  String get startsAt => '开始于';
-
-  @override
-  String get lastVerseRead => '最后读到的经文';
-
-  @override
-  String get surah => '章';
-
-  @override
-  String get verse => '节';
-
-  @override
-  String get deleteReading => '删除阅读';
-
-  @override
-  String get deleteReadingHint => '其位置和进度将被删除。您的目标和连续天数会保留。';
-
-  @override
-  String yourPlace(String place) {
-    return '您的位置：$place';
-  }
-
-  @override
   String get continueLabel => '继续';
-
-  @override
-  String get startReading => '开始阅读';
-
-  @override
-  String quartersOf(String juz) {
-    return '$juz的四分段';
-  }
-
-  @override
-  String get bookmarkRemoved => '书签已移除';
 
   @override
   String get accuracyHigh => '精度高';
@@ -1685,47 +1412,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vibrateOnlyHint => '提醒以振动代替声音或宣礼。闹钟仍会响铃。';
 
   @override
-  String get layoutVerses => '经文列表';
-
-  @override
-  String get layoutAyah => '逐节阅读';
-
-  @override
-  String get dailyGoal => '每日目标';
-
-  @override
-  String get dailyGoalHint => '从首页打开古兰经后读过的经文会计入，每节每天一次。只有您能看到。';
-
-  @override
-  String versesToday(String count, String goal) {
-    return '今天 $count/$goal 节';
-  }
-
-  @override
-  String daysInARow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '连续 $count 天',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalReached => '今天的目标已完成';
-
-  @override
-  String surahFinished(String surah) {
-    return '$surah已读完';
-  }
-
-  @override
-  String get quranFinished => '您已读完整部古兰经';
-
-  @override
-  String get quranFinishedDetail => '下一遍阅读现在开始。';
-
-  @override
   String get toYourRight => '向右转';
 
   @override
@@ -1733,9 +1419,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backToTop => '返回顶部';
-
-  @override
-  String get returnToVerse => '返回';
 
   @override
   String get gregorian => '公历';
@@ -1762,13 +1445,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileCalendarHint => '将每次礼拜加入您的日历。在此更改地点或计算方法后，已加入的条目不会变化。';
 
   @override
-  String get importHint => '将替换这部手机上的设置、闹钟、书签和进度。';
+  String get importHint => '将替换这部手机上的设置和闹钟。';
 
   @override
   String get prayerTimes => '礼拜时间';
-
-  @override
-  String get saveAthkar => '收藏这些记主词';
 
   @override
   String get saved => '已收藏';
@@ -1777,58 +1457,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get share => '分享';
 
   @override
-  String get asImage => '以图片分享或保存';
-
-  @override
-  String get imageSquare => '方形';
-
-  @override
-  String get imagePortrait => '竖版';
-
-  @override
-  String get imageStory => '快拍';
-
-  @override
-  String get translation => '译文';
-
-  @override
-  String get translationHint => '英语译文，显示在古兰经、记主词和计数器的阿拉伯文下方。';
-
-  @override
-  String get translationByTap => '在连续文本中，点按经文即可阅读译文。';
-
-  @override
-  String get transliteration => '拉丁字母注音';
-
-  @override
-  String get reward => '回赐';
-
-  @override
-  String get transliterationHint => '用拉丁字母标出阿拉伯文读音，适用于计数器以及早晨、傍晚和礼拜后的记主词。';
-
-  @override
-  String get belowArabic => '阿拉伯文下方';
-
-  @override
-  String get sizeBelowArabic => '阿拉伯文下方文字大小';
-
-  @override
-  String get rewardHint => '圣训所许诺的回赐，或相关说明。';
-
-  @override
-  String get meaningAndTafsir => '含义与经注';
-
-  @override
   String get textColor => '文字颜色';
-
-  @override
-  String get alignLeft => '左对齐';
-
-  @override
-  String get alignCenter => '居中';
-
-  @override
-  String get alignRight => '右对齐';
 
   @override
   String get fileFailed => '操作失败。手机存储空间可能已满。';
@@ -1840,9 +1469,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gradeHasan => '良好(Hasan)';
 
   @override
-  String get companionWords => '圣门弟子之言';
-
-  @override
   String get openSource => '在浏览器中打开来源';
 
   @override
@@ -1850,42 +1476,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get suggestions => '建议';
-
-  @override
-  String get topicDaily => '日常生活';
-
-  @override
-  String get topicFood => '饮食与斋戒';
-
-  @override
-  String get topicHajj => '朝觐与宰牲';
-
-  @override
-  String get topicHardship => '忧虑与护佑';
-
-  @override
-  String get topicIllness => '疾病与死亡';
-
-  @override
-  String get topicPeople => '待人与聚会';
-
-  @override
-  String get topicPraise => '求恕与赞美';
-
-  @override
-  String get topicPrayer => '礼拜与清真寺';
-
-  @override
-  String get topicSleep => '睡眠与醒来';
-
-  @override
-  String get topicTravel => '旅行';
-
-  @override
-  String get topicWeather => '天气与新月';
-
-  @override
-  String get unsaveAthkar => '取消收藏';
 
   @override
   String untilNext(String prayer) {
@@ -1997,9 +1587,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get alarmScreenBlockedWhy => '响铃的闹钟可能不会显示在锁屏上。';
-
-  @override
-  String get sharedWithMorning => '同时计入早晨记主词。';
 
   @override
   String get compassName => '指南针';
@@ -2169,8 +1756,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLostTitle => '部分设置已损坏';
 
   @override
-  String get settingsLostBody =>
-      '这些设置无法读取，已恢复为默认值。您的闹钟、书签和阅读进度没有改变。请检查您的城市和提醒。';
+  String get settingsLostBody => '这些设置无法读取，已恢复为默认值。您的闹钟没有改变。请检查您的城市和提醒。';
 
   @override
   String get damagedAlarms => '部分已保存的闹钟已损坏，不会响铃。请删除后重新设置。';
@@ -2239,8 +1825,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get undoForDays => '7 天内可以在这里撤销。';
 
   @override
-  String get resetConfirm =>
-      '时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言、闹钟、书签、阅读进度和计数会保留。';
+  String get resetConfirm => '时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言和闹钟会保留。';
 
   @override
   String get undoReplace => '撤销恢复或重置';
@@ -2269,9 +1854,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get timeZoneUnknown => '请从列表中选择时区。';
 
   @override
-  String get startAgainHint => '这组记主词的所有计数都会清零。';
-
-  @override
   String get wrongAnswer => '不正确，请再试一次。';
 
   @override
@@ -2294,12 +1876,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ownColor => '自选颜色';
-
-  @override
-  String get ownPicture => '自选图片';
-
-  @override
-  String get pictureFailed => '无法打开此图片。请换一张。';
 
   @override
   String get accentShades => '应用会据此生成浅色和深色，让文字始终清晰易读。';
@@ -2325,11 +1901,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qiblaAhead => '克尔白大致在您前方。';
 
   @override
-  String searchLimited(String count) {
-    return '仅显示前 $count 节经文。再加一个词可缩小范围。';
-  }
-
-  @override
   String get settingsReset => '设置已恢复默认';
 
   @override
@@ -2339,7 +1910,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pageReset => '此页已恢复默认';
 
   @override
-  String get remindersOnHint => '用于礼拜、记主词和其他时间。';
+  String get remindersOnHint => '用于礼拜和其他时间。';
 
   @override
   String get remindersOffHint => '不会收到任何提醒。闹钟仍会响铃，倒计时也会保留。';
@@ -2445,35 +2016,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get morningEndsHint => '首页会从晨礼到此时间显示早晨记主词。';
-
-  @override
-  String get eveningHint => '首页会在这两个时间之间显示傍晚记主词。';
-
-  @override
-  String arrivesAfter(String prayer) {
-    return '在$prayer后送达。';
-  }
-
-  @override
-  String get tapOpensAthkar => '点按即可打开记主词。';
-
-  @override
-  String get athkarSoundHint => '声音和振动与通知设置中的“所有礼拜”相同。';
-
-  @override
-  String get dailyResetOffHint => '计数会保留，直到您选择“重新开始”。记主词计数器仍会在晨礼时清零。';
-
-  @override
-  String get counterSettings => '计数器设置';
-
-  @override
-  String get keepAwakeHint => '会更耗电。';
-
-  @override
-  String get goToPageOrJuz => '前往某页或某卷';
-
-  @override
   String get languageHint => '用于应用、通知和小组件。';
 
   @override
@@ -2483,9 +2025,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get firstWeekdayHint => '用于日历和星期列表。';
-
-  @override
-  String get thicknessHint => '用于记主词和古兰经的进度条和圆环。';
 
   @override
   String get animationSpeedHint => '数值越高越快。手机开启减弱动态效果时没有动画。';
@@ -2546,85 +2085,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get satellitesUnavailable => '本手机无法接收卫星信号。将使用您选择的地点。';
 
   @override
-  String get memorize => '背诵';
-
-  @override
-  String get memorizeIntro => '背几节经文，Ascend 会在您忘记之前让它们再次出现。';
-
-  @override
-  String get memorizeTeacher => 'Ascend 听不到您的声音。请跟老师学习发音。';
-
-  @override
-  String get memorizeChoose => '选择要背诵的内容';
-
-  @override
-  String get memorizeNone => '从一个短章开始';
-
-  @override
-  String ofVerses(String count, String total) {
-    return '$count/$total 节';
-  }
-
-  @override
-  String get addVerses => '添加经文';
-
-  @override
-  String get someVerses => '经文';
-
-  @override
-  String get fromVerse => '起始节';
-
-  @override
-  String get toVerse => '结束节';
-
-  @override
-  String get knowAlready => '这些我已经会背';
-
-  @override
-  String knowAlreadyHint(int count) {
-    return '它们会在接下来的 $count 天里陆续出现供您复习。';
-  }
-
-  @override
-  String get memorizeFromHere => '从这里开始背诵';
-
-  @override
-  String get alreadyOnList => '这些经文已在您的列表中。';
-
-  @override
-  String versesAdded(String place) {
-    return '$place已加入您的列表';
-  }
-
-  @override
-  String get stopReviewing => '停止复习';
-
-  @override
-  String stopReviewingAsk(String place) {
-    return '停止复习$place？其进度将被删除。';
-  }
-
-  @override
-  String stoppedReviewing(String place) {
-    return '$place不再复习';
-  }
-
-  @override
-  String get learnRead => '把这节读几遍，可以的话读出声来。';
-
-  @override
-  String get learnEveryOther => '每隔一个词被遮住。请说出整节。';
-
-  @override
-  String get learnFirstWord => '只显示第一个词。';
-
-  @override
-  String get learnMemory => '现在凭记忆背诵。';
-
-  @override
-  String get learnJoined => '现在连同前一节一起背。';
-
-  @override
   String get nextStep => '下一步';
 
   @override
@@ -2634,516 +2094,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skip => '跳过';
 
   @override
-  String get sayThenUncover => '先说出这节，再揭开它。';
-
-  @override
-  String get showNextWord => '显示下一个词';
-
-  @override
-  String get showVerse => '显示整节';
-
-  @override
-  String get howDidItGo => '背得怎么样？';
-
-  @override
-  String get neededHelp => '需要帮助';
-
-  @override
-  String get hesitated => '有些犹豫';
-
-  @override
-  String get knewIt => '记得';
-
-  @override
-  String comesBackIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 天后再出现',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get comesBackTomorrow => '明天再出现';
-
-  @override
-  String verseOf(String count, String total) {
-    return '第 $count 节，共 $total 节';
-  }
-
-  @override
-  String get answersSaved => '您目前的回答已保存。';
-
-  @override
-  String get coveredWord => '被遮住的词';
-
-  @override
-  String coveredVerse(String verse) {
-    return '第 $verse 节，已遮住';
-  }
-
-  @override
-  String get doneForToday => '今天的已完成';
-
-  @override
-  String versesReviewed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '复习了 $count 节',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesLearned(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '背会 $count 节',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextDue(String place, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '接下来：$place，$count 天后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextTomorrow(String place) {
-    return '接下来：$place，明天';
-  }
-
-  @override
-  String surahFirm(String surah) {
-    return '$surah已牢固';
-  }
-
-  @override
   String get close => '关闭';
 
   @override
-  String reviewVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '复习 $count 节',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String learnVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '学习 $count 节新经文',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get nothingDue => '今天没有要复习的。您可以背些新的。';
-
-  @override
-  String dueTomorrow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '明天有 $count 节要复习。',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String aboutMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '约 $count 分钟',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hifzNotStarted => '未开始';
-
-  @override
-  String get hifzLearning => '背诵中';
-
-  @override
-  String get hifzNeedsReview => '需要复习';
-
-  @override
-  String get hifzFirm => '牢固';
-
-  @override
-  String get hifzFirmMeaning => '牢固：每一节都在您的记忆中保持了两周。';
-
-  @override
-  String get timePerDay => '每天的时间';
-
-  @override
-  String get timePerDayHint => '当复习占满这段时间时，新经文会等待。';
-
-  @override
-  String reviewEvery(int count) {
-    return '至少每 $count 天复习一遍全部';
-  }
-
-  @override
-  String get helpedBefore => '带下划线的词以前需要过帮助。';
-
-  @override
-  String get hadithAscend => '将对《古兰经》的同伴说：“诵读并上升吧，像你在今世那样从容地诵读。”';
-
-  @override
-  String get hadithAscendSource => '提尔米济圣训集 2914';
-
-  @override
-  String get hadithConstant => '安拉最喜爱的善功是最持久的，即使它微少。';
-
-  @override
-  String get hadithConstantSource => '布哈里圣训集 6464';
-
-  @override
-  String get hadithKeepGoing => '你们要经常温习《古兰经》。以掌握我生命的主发誓，它比骆驼挣脱绳索溜走得更快。';
-
-  @override
-  String get hadithKeepGoingSource => '布哈里圣训集 5033';
-
-  @override
-  String get zad => 'Zad';
-
-  @override
-  String get zadLine => '您所读、所背、所念的';
-
-  @override
-  String get zadMeaning => 'Zad 意为旅途的干粮。《古兰经》说，最好的干粮是敬畏（黄牛章 197）。';
-
-  @override
-  String readVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '读 $count 节',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dhikrStep => '一轮记主，或您的记主词';
-
-  @override
-  String get carryOn => '从您停下的地方继续。';
-
-  @override
-  String progressOf(String count, String total) {
-    return '$count/$total';
-  }
-
-  @override
-  String get yourSurahs => '您的 114 章';
-
-  @override
-  String versesReadLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '节已读',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesKnownLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '节已背会',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lastFiveWeeks => '最近 5 周';
-
-  @override
-  String get restDayHint => '每周漏掉一天不会中断您的连续天数。';
-
-  @override
-  String get showZad => '显示 Zad';
-
-  @override
-  String get zadHidden => '已在各处隐藏。您的进度会保留。';
-
-  @override
-  String get dhikrThird => '将记主作为第三步';
-
-  @override
-  String stepsDoneToday(String done, String total) {
-    return '今天已完成 $done/$total 步';
-  }
-
-  @override
-  String surahState(String surah, String state, String verses) {
-    return '$surah，$state，$verses';
-  }
-
-  @override
-  String get showOnHome => '在首页显示';
-
-  @override
-  String get showOnHomeHint => '今天完成后，这一行会消失。';
-
-  @override
-  String get pause => '暂停';
-
-  @override
-  String get pauseHint => '复习会等待，也不会有提醒。您的天数会保留。';
-
-  @override
-  String get pauseOpen => '直到我继续';
-
-  @override
-  String get pauseUntilDate => '直到某个日期';
-
-  @override
-  String get paused => '已暂停。您的天数保持不变。';
-
-  @override
-  String welcomeBack(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '欢迎回来。今天从 $count 节开始。',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hadithAway => '当仆人生病或旅行时，会为他记录他居家健康时所做的善功。';
-
-  @override
-  String get hadithAwaySource => '布哈里圣训集 2996';
-
-  @override
-  String get remindMe => '提醒我';
-
-  @override
-  String get remindAfterPrayer => '礼拜之后';
-
-  @override
-  String get remindAtTime => '在指定时间';
-
-  @override
-  String get remindOnce => '每天最多一次，完成后就不再提醒。';
-
-  @override
-  String get remindQuiet => '这个时间在您的安静时段内，因此不会有提醒。';
-
-  @override
-  String dueForReview(String place) {
-    return '$place 该复习了';
-  }
-
-  @override
-  String readyToLearn(String place) {
-    return '$place 可以开始背诵';
-  }
-
-  @override
   String get narrated => '圣训记载';
-
-  @override
-  String get yourOwnGoal => '您自己的目标';
-
-  @override
-  String get challengeKahf => '山洞章的十节经文';
-
-  @override
-  String get challengeKahfTask => '背诵开头十节。';
-
-  @override
-  String get challengeBaqara => '黄牛章结尾';
-
-  @override
-  String get challengeBaqaraTask => '背诵最后两节。';
-
-  @override
-  String get challengeMulk => '国权章';
-
-  @override
-  String get challengeMulkTask => '背诵它的30节，每天一节。';
-
-  @override
-  String get challengeJuzAmma => '阿玛卷';
-
-  @override
-  String get challengeJuzAmmaTask => '背诵其中的37章，不必着急。';
-
-  @override
-  String get challengeMonth => '一个月读完《古兰经》';
-
-  @override
-  String get challengeMonthTask => '每天约20页。';
-
-  @override
-  String get challengeRamadan => '斋月读《古兰经》';
-
-  @override
-  String get challengeRamadanTask => '在本月读完全经。';
-
-  @override
-  String get challengeSteady => '少而恒';
-
-  @override
-  String get challengeSteadyTask => '30天，每天完成一步。';
-
-  @override
-  String get challengeFirm => '重新巩固';
-
-  @override
-  String get challengeFirmTask => '复习所有需要复习的内容。';
-
-  @override
-  String get challengeMornings => '一周晨间记主词';
-
-  @override
-  String get challengeMorningsTask => '7天的晨间记主词。';
-
-  @override
-  String get challengeLengthHint => '天数只是建议，您可以修改。';
-
-  @override
-  String get stopChallenge => '结束挑战';
-
-  @override
-  String challengeProgress(int done, int total) {
-    return '$done / $total';
-  }
-
-  @override
-  String get challengeOver => '天数已到，您完成的部分仍然保留。继续吗？';
-
-  @override
-  String get carryOnButton => '继续';
-
-  @override
-  String get finishHere => '到此结束';
-
-  @override
-  String challengeComplete(String name) {
-    return '挑战完成：$name';
-  }
-
-  @override
-  String get inviteToChallenge => '邀请他人参加此挑战';
-
-  @override
-  String inviteMessage(String name, String link) {
-    return '$name，在 Ascend 中：$link';
-  }
-
-  @override
-  String get inviteHint => '链接只包含挑战的名称。';
-
-  @override
-  String get unknownChallenge => '您的 Ascend 中没有此挑战。更新应用可能有帮助。';
-
-  @override
-  String get milestones => '里程碑';
-
-  @override
-  String milestoneSurahs(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '背熟$count章',
-      one: '背熟第一章',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneJuzAmma => '背熟阿玛卷';
-
-  @override
-  String milestoneJuz(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '背熟$count卷',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneWholeQuran => '背熟全部《古兰经》';
-
-  @override
-  String get milestoneTeacher => '请向能够确认的老师背诵。';
-
-  @override
-  String milestoneReading(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '您读完了全部《古兰经》$count遍',
-      one: '您读完了全部《古兰经》',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get noMilestones => '第一个里程碑随您的第一章而来。';
-
-  @override
-  String get hadithLastTwo => '谁在一夜中诵读黄牛章最后两节，这两节就足够他了。';
-
-  @override
-  String get hadithLastTwoSource => '布哈里圣训集 5009，穆斯林圣训集 807';
-
-  @override
-  String get hadithKahf => '谁背诵山洞章开头十节，就会受到保护免遭旦扎里之害。';
-
-  @override
-  String get hadithKahfSource => '穆斯林圣训集 809';
-
-  @override
-  String get hadithMulk => '《古兰经》中有一章三十节，为一个人求情，直到他获得饶恕，那就是国权章。';
-
-  @override
-  String get hadithMulkSource => '提尔密济圣训集 2891';
-
-  @override
-  String get hadithMonth =>
-      '先知 ﷺ 让阿卜杜拉·本·阿慕尔一个月诵完《古兰经》。当他说自己能做得更多时，先知让他七天诵完，不要更短。';
-
-  @override
-  String get hadithMonthSource => '布哈里圣训集 5054';
-
-  @override
-  String get hadithRamadan => '吉卜利勒在斋月的每个夜晚与先知 ﷺ 相会，和他一起研习《古兰经》。';
-
-  @override
-  String get hadithRamadanSource => '布哈里圣训集 1902，穆斯林圣训集 2308';
-
-  @override
-  String get challengeLength => '期限';
-
-  @override
-  String get challengeRamadanLater => '可在斋月开始。';
-
-  @override
-  String get challengeNothingToReview => '目前没有需要复习的内容。';
 
   @override
   String get editAlarm => '编辑闹钟';
@@ -3158,29 +2112,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wakeForFajrHint => '以后可在“闹钟”中更改。';
 
   @override
-  String get countAnywhere => '点按任意位置即可计数。';
-
-  @override
   String get done => '完成';
 
   @override
-  String get showNames => '显示名称';
-
-  @override
-  String get showStars => '显示星形';
-
-  @override
   String get on => '开启';
-
-  @override
-  String athkarCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 条记主词',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get onTime => '准时';
@@ -3223,9 +2158,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get halfWidth => '半宽';
-
-  @override
-  String get fullWidth => '全宽';
 
   @override
   String get hiddenCards => '已隐藏的卡片';

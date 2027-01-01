@@ -5,7 +5,6 @@ import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/core/data/user_backup.dart';
 import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
 import 'package:ascend/features/notifications/domain/replanner.dart';
 import 'package:ascend/features/settings/data/preferences_settings_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -75,12 +74,12 @@ void main() {
     });
 
     test('what could not be read is kept word for word', () async {
-      final json = _json()..['quran'] = 'gone';
+      final json = _json()..['hijri'] = 'gone';
       store(json);
       await repository.save(await repository.load());
       expect(preferences.values['settings.damaged'], jsonEncode(json));
       // The app is told until the user knows, also after a change.
-      expect(await repository.lostParts(), {'quran'});
+      expect(await repository.lostParts(), {'hijri'});
       await repository.acknowledgeLoss();
       await repository.load();
       expect(await repository.lostParts(), isEmpty);
@@ -162,16 +161,11 @@ void main() {
     });
   });
 
-  test('a damaged count reads as none', () async {
-    final db = openInMemoryUserDatabase()
-      ..execute("INSERT INTO value VALUES ('tasbeeh', '{\"day\": 3}')");
-    expect(await SqliteTasbeehRepository(db).load(), isNull);
-  });
-
   test('an upgrade that fails leaves the database as it was', () {
     final db = sqlite3.openInMemory()
       ..execute('CREATE TABLE value(key TEXT PRIMARY KEY, text TEXT)')
-      ..execute("INSERT INTO value VALUES ('quran.lastRead', 'not a verse')");
+      // A view cannot be dropped like a table.
+      ..execute('CREATE VIEW milestone AS SELECT 1');
     expect(() => upgradeUserDatabase(db), throwsA(anything));
     expect(db.userVersion, 0);
     expect(
@@ -180,38 +174,49 @@ void main() {
     );
   });
 
-  test('new databases have no prayer tracking table', () {
-    final db = openInMemoryUserDatabase();
-    expect(
-      db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),
-      isEmpty,
-    );
-    expect(db.userVersion, 5);
-  });
-
-  test('upgrading drops prayer tracking and keeps alarms', () {
+  test('upgrading keeps the alarms and drops all other tables', () {
     final folder = Directory.systemTemp.createTempSync('ascend_db');
     addTearDown(() => folder.deleteSync(recursive: true));
     final path = '${folder.path}/user.db';
-    // The tables as version 1 had them.
-    sqlite3.open(path)
-      ..execute('''
-        CREATE TABLE alarm(id TEXT PRIMARY KEY, json TEXT);
-        CREATE TABLE value(key TEXT PRIMARY KEY, text TEXT);
-        CREATE TABLE prayed(day TEXT, prayer TEXT, PRIMARY KEY (day, prayer));
-        INSERT INTO alarm VALUES ('a', '{}');
-        INSERT INTO prayed VALUES ('2026-12-22', 'fajr');
-      ''')
-      ..userVersion = 1
+    const removed = [
+      ...['prayed', 'bookmark', 'athkar_progress', 'value', 'quran_read'],
+      ...['quran_goal_day', 'quran_reading', 'hifz', 'hifz_answer'],
+      ...['zad_day', 'zad_pause', 'challenge', 'milestone'],
+    ];
+    final old = sqlite3.open(path)
+      ..execute('CREATE TABLE alarm(id TEXT PRIMARY KEY, json TEXT)')
+      ..execute("INSERT INTO alarm VALUES ('a', '{}')");
+    for (final table in removed) {
+      old.execute('CREATE TABLE $table(id TEXT)');
+    }
+    old
+      ..userVersion = 5
       ..close();
 
     final db = openUserDatabase(path);
     addTearDown(db.close);
-    expect(db.userVersion, 5);
     expect(db.select('SELECT id FROM alarm').single['id'], 'a');
+    for (final database in [db, openInMemoryUserDatabase()]) {
+      expect(
+        database
+            .select("SELECT name FROM sqlite_master WHERE type = 'table'")
+            .map((row) => row['name']),
+        ['alarm'],
+      );
+      expect(database.userVersion, 6);
+    }
+  });
+
+  test('copies of data from earlier versions are deleted', () async {
+    final folder = Directory.systemTemp.createTempSync('ascend_assets');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    for (final name in ['v7-quran.db', 'v7-cities.db', 'v99-cities.db', 'x']) {
+      File('${folder.path}/$name').createSync();
+    }
+    await AssetDatabases(folder).deleteOldCopies();
     expect(
-      db.select("SELECT 1 FROM sqlite_master WHERE name = 'prayed'"),
-      isEmpty,
+      folder.listSync().map((f) => f.uri.pathSegments.last),
+      unorderedEquals(['v99-cities.db', 'x']),
     );
   });
 }

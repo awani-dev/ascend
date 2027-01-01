@@ -267,11 +267,6 @@ final class NativePlanScheduler implements PlanScheduler {
       soundId: reminder.soundId,
       volume: settings.notifications.adhanVolume,
       customSoundPath: _customPath(settings, reminder.soundId),
-      page: switch (reminder.subject) {
-        AthkarSubject(:final period) => '/athkar/${period.categoryId}',
-        HifzSubject() => '/zad/hifz',
-        _ => null,
-      },
       targetMs: switch (reminder.subject) {
         PrayerSubject(trigger: BeforePrayer(), prayerAt: final at) ||
         ExtraTimeSubject(

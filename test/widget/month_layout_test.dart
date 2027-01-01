@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:ascend/app.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -15,20 +14,11 @@ import '../support/tester.dart';
 
 /// The month is a table where it fits and a list where it would hide more than
 /// a column. The font of the tests is much wider than a real one, so this uses
-/// Roboto.
+/// the one of the app.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     await initializeDateFormatting();
-    final sdk = Platform.environment['FLUTTER_ROOT'];
-    final roboto = FontLoader('Roboto');
-    for (final weight in ['Regular', 'Medium', 'Bold']) {
-      final file = File(
-        '$sdk/bin/cache/artifacts/material_fonts/Roboto-$weight.ttf',
-      );
-      roboto.addFont(file.readAsBytes().then(ByteData.sublistView));
-    }
-    await roboto.load();
     final inter = File('assets/fonts/Inter-Variable.ttf').readAsBytes();
     await (FontLoader(
       'Inter',
@@ -43,7 +33,8 @@ void main() {
     (360.0, 2.0, 31),
     (412.0, 1.0, 2),
     (412.0, 1.15, 2),
-    (412.0, 1.3, 31),
+    (412.0, 1.3, 2),
+    (412.0, 1.5, 31),
     (412.0, 2.0, 31),
     (800.0, 2.0, 2),
   ]) {
@@ -68,6 +59,23 @@ void main() {
       await tester.leave();
     });
   }
+
+  testWidgets('a common phone shows all six times side by side', (
+    tester,
+  ) async {
+    await tester.open(
+      TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13)),
+      '/month',
+      size: const Size(376, 9000),
+    );
+    for (final time in find.text('19:40').evaluate()) {
+      expect(
+        tester.getRect(find.byWidget(time.widget)).right,
+        lessThanOrEqualTo(376 - 12),
+      );
+    }
+    await tester.leave();
+  });
 
   testWidgets('a long name stands on one line with its time', (tester) async {
     tester.useWindow(const Size(360, 9000), textScale: 2);
@@ -96,14 +104,7 @@ void main() {
 
   testWidgets('a day number stands on one line', (tester) async {
     // In this font some digits are wider than others.
-    final app = TestApp(
-      now: local('Africa/Algiers', 2026, 3, 10, 13),
-      settings: const AppSettings(
-        onboarded: true,
-        place: algiers,
-        appearance: AppearanceSettings(interfaceFont: .inter),
-      ),
-    );
+    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
     await tester.open(app, '/month', size: const Size(412, 9000));
     final heights = {
       for (var day = 1; day <= 31; day++)

@@ -14,12 +14,11 @@ The jobs that matter most:
 
 1. See the next prayer and the time left.
 2. Get woken for Fajr by an alarm that really rings.
-3. Continue reading the Quran where they stopped.
-4. Read the athkar that are due.
+3. Find the Qibla.
 
 ## Product Purpose
 
-Ascend is an offline prayer companion: prayer times, reminders and alarms tied to prayers, Qibla, Quran, athkar, a dhikr counter, the Hijri calendar with the days of fasts, and Zad, which covers memorizing, daily steps, challenges and milestones.
+Ascend is an offline prayer companion: prayer times, reminders and alarms tied to prayers, Qibla, and the Hijri calendar with the days of fasts. The Quran, athkar, dhikr counter and memorizing were removed on purpose, see 228 in `PLAN.md`.
 
 It succeeds when the times are right, the alarms ring, and the next thing to do is clear at a glance.
 
@@ -31,7 +30,6 @@ Everything is calculated and stored on the phone. The Android release cannot use
 
 - Opened many times a day, often for a few seconds: before a prayer, on waking for Fajr, after a prayer.
 - Used in the dark, outdoors, with one hand, and through notifications, widgets and the lock screen without opening the app.
-- The Arabic texts are read for longer, in a chosen font and on a chosen page colour.
 
 ## Capabilities and Constraints
 
@@ -39,27 +37,27 @@ Everything is calculated and stored on the phone. The Android release cannot use
 - Android runs on a real phone. **The iOS code has never been compiled**, because there is no Mac. Designs should suit both, but nothing on iOS may be called tested.
 - Today the app has no internet permission, no accounts and no ads. A design that needs one of these is a product decision, not a design choice.
 - Hijri dates follow Umm al-Qura with a manual offset. Prayer times are calculations, and a mosque may differ.
-- No adhan recording or page-by-page Mushaf is included. The Quran has a translation in English only.
+- No adhan recording is included.
 - Ten of the translations were not reviewed by native speakers. New texts need all 13 languages, see `TRANSLATIONS.md`.
 - Decisions and their reasons are in `PLAN.md`. Check it before undoing something that looks odd.
 
 ## Brand Commitments
 
-- Names: Ascend for the app, Zad (زاد) for the page of reading, memorizing and dhikr.
+- Name: Ascend.
 - Voice: one sentence where possible, everyday words, what happens and why it matters, never the label again. See `docs/WORDING.md`.
 - The app icon has four shapes in six colours; the black dome is the default. Sources are in `design/icon`.
 
 ## Evidence on Hand
 
 - Reference images of home and the calendar: `test/widget/goldens`.
-- Sources of the texts: `tool/sources`, `docs/ZAD-TEXTS.md`, `assets/licenses`.
+- Sources of the data: `tool/sources`, `assets/licenses`.
 - A walkthrough as a first-time user, with findings: section 5 of `docs/AUDIT.md`.
 - There are no testimonials, user numbers or reviews. Do not invent any.
 
 ## Product Principles
 
 1. **No pressure.** No points, rankings, promised rewards, lost-streak warnings or tracking of whether someone prayed. Confirmed as unbreakable.
-2. **Texts stay authentic and unaltered.** Quran and athkar are shown as published, with their source. Confirmed as unbreakable.
+2. **Texts stay authentic and unaltered.** A hadith, such as those of the fasts in the calendar, is told truly and with its source. Confirmed as unbreakable.
 3. **Say what is true.** If an alarm may not ring or a time is an estimate, the app says so.
 4. **One clear next step.** A page has one main action.
 5. **Nothing is forced.** Whoever does not start a feature sees the app almost as it was.

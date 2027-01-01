@@ -1,7 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_defaults.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
@@ -146,15 +145,6 @@ void main() {
     );
     expect(target(prayer(const AtPrayer())), isNull);
     expect(target(prayer(const AfterPrayer(early))), isNull);
-    expect(target(const AthkarSubject(AthkarPeriod.morning)), isNull);
-  });
-
-  test('a tap on an athkar reminder opens them, others open the app', () {
-    String? page(ReminderSubject subject) =>
-        native(subject).reminders.single.page;
-    expect(page(const AthkarSubject(AthkarPeriod.morning)), '/athkar/morning');
-    expect(page(const AthkarSubject(AthkarPeriod.evening)), '/athkar/evening');
-    expect(page(PrayerSubject(Prayer.asr, const AtPrayer(), prayerAt)), isNull);
   });
 
   test('reminders carry the chosen details and look', () {

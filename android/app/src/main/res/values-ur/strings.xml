@@ -1,6 +1,4 @@
 <resources>
     <string name="shortcut_qibla">قبلہ</string>
-    <string name="shortcut_tasbeeh">ذکر کاؤنٹر</string>
-    <string name="shortcut_quran">قرآن</string>
     <string name="shortcut_alarms">الارم</string>
 </resources>

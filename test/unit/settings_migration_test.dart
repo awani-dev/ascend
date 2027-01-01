@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/domain/haptics.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -10,7 +9,6 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Exactly what version 1 wrote to the phone.
@@ -80,9 +78,6 @@ void main() {
     // The preset became the size it stood for.
     expect(s.widget.textSize, 14);
     expect(s.widget.opacity, 40);
-    // Vibration stays off for whoever had turned it off.
-    expect(s.athkar.haptics.enabled, isFalse);
-    expect(s.athkar.haptics.intensity, HapticSettings.defaultIntensity);
 
     expect(s.place?.name, 'Algiers');
     expect(s.calculation.adjustmentFor(Prayer.dhuhr), 7);
@@ -92,15 +87,11 @@ void main() {
     // Monochrome was a switch above the wallpaper, and is now an accent.
     expect(s.appearance.seedColor, AppearanceSettings.monochromeSeed);
     expect(s.appearance.dynamicColor, isFalse);
-    expect(s.appearance.athkarFontSize, 31.4);
     expect(s.notifications.iqamaOffsets, {Prayer.fajr: 25});
     expect(s.notifications.bells, {'2026-12-23|asr': BellMode.silent});
     expect(s.alarmDefaults.soundId, 'soft');
     expect(s.alarmDefaults.snooze, const Minutes(7));
     expect(s.alarmDefaults.rampSeconds, 40);
-    expect(s.athkar.morningReminder, const Minutes(35));
-    expect(s.quran.fontSize, 33.5);
-    expect(s.quran.keepAwake, isFalse);
     expect(s.hijri.dayAdjustment, 1);
     expect(s.customSounds, {'custom_1.mp3': 'My adhan'});
   });
@@ -117,17 +108,32 @@ void main() {
     expect(lost, isEmpty);
     expect(settings.place?.name, 'Algiers');
     expect(settings.toJson(), isNot(contains('fasting')));
-    expect(settings.home.order.take(2), [HomeCard.dhikr, HomeCard.day]);
-    expect(settings.home.hidden, {HomeCard.quran});
+    expect(settings.home.order, [HomeCard.day, HomeCard.times]);
+    expect(settings.home.hidden, isEmpty);
+  });
+
+  test('what was saved about the Quran and athkar does no harm', () {
+    final json =
+        jsonDecode(jsonEncode(const AppSettings(onboarded: true).toJson()))
+              as Map<String, Object?>
+          ..remove('customFonts')
+          ..['athkar'] = {'morningEnd': 'asr'}
+          ..['quran'] = 'of any shape'
+          ..['zad'] = {'shown': true};
+    (json['appearance']! as Map)
+      ..['arabicFont'] = 'lateef'
+      ..['interfaceFont'] = 'lora'
+      ..['words'] = {'translation.quran': false}
+      ..remove('font');
+    final (:settings, :lost) = AppSettings.recover(json);
+    expect(lost, isEmpty);
+    expect(settings.toJson(), const AppSettings(onboarded: true).toJson());
   });
 
   test('new settings start with the look and sound the app had', () {
     final s = AppSettings.tryParse(_saved()).valueOrNull!;
-    expect(s.appearance.arabicFont, ArabicFont.amiri);
-    expect(s.appearance.interfaceFont, InterfaceFont.system);
-    expect(s.quran.font, QuranFont.amiriQuran);
+    expect(s.appearance.font, isNull);
     expect(s.appearance.animationSpeed, 100);
-    expect(s.appearance.progressThickness, 100);
     expect(s.alarmDefaults.volume, 100);
     expect(s.notifications.adhanVolume, 100);
   });
@@ -161,7 +167,6 @@ void main() {
         look.seedColor,
         wasMonochrome ? AppearanceSettings.monochromeSeed : 0xFF1F5FA8,
       );
-      expect(look.athkarFontSize, 31.4);
       expect(look.toJson(), isNot(contains('monochrome')));
     }
   });
@@ -176,14 +181,12 @@ void main() {
       ..remove('place')
       ..remove('sunrise');
     (old['appearance']! as Map).remove('monochrome');
-    (old['athkar']! as Map)['haptics'] = true;
     final s = AppSettings.tryParse(old).valueOrNull!;
     expect(s.notifications.color, NotificationColor.amber);
     expect(s.notifications.icon, NotificationIcon.moon);
     expect(s.notifications.look.toJson(), const ReminderLook().toJson());
     expect(s.notifications.persistent.showCountdown, isTrue);
     expect(s.widget.toJson(), const HomeWidgetSettings().toJson());
-    expect(s.athkar.haptics.enabled, isTrue);
   });
 
   test('migrating changes nothing in the file read, and happens once', () {

@@ -1,51 +1,40 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:ascend/core/fonts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
-typedef PickedSound = ({String id, String name});
+typedef PickedFile = ({String id, String name});
 
-/// Copies user-chosen audio and backup files in and out of app storage, and
-/// reads a picture.
-class UserFiles {
-  const new(this._directory);
-  final Directory _directory;
+/// Files the user added, such as sounds, each under an id of its own.
+final class UserFolder {
+  const new(this._path);
+  final String _path;
 
   /// A backup is put together in memory, which has to have room for it.
-  static const maxBackupSounds = 24 * 1024 * 1024;
+  static const maxBackup = 24 * 1024 * 1024;
 
-  static bool isSoundId(String id) => RegExp(r'^custom_[^/\\:]+$').hasMatch(id);
+  static bool isId(String id) => RegExp(r'^custom_[^/\\:]+$').hasMatch(id);
 
-  String soundPath(String id) => p.join(_directory.path, 'sounds', id);
+  String path(String id) => p.join(_path, id);
 
-  Future<PickedSound?> pickSound() async {
-    final file = await FilePicker.pickFile(type: FileType.audio);
-    final source = file?.path;
-    if (file == null || source == null) return null;
+  Future<PickedFile> _add(PlatformFile file) async {
+    final source = file.path!;
     // The extension must survive: iOS uses it to recognize the format.
     final id =
         'custom_${DateTime.now().millisecondsSinceEpoch}'
         '${p.extension(source)}';
-    final target = File(soundPath(id));
+    final target = File(path(id));
     await target.parent.create(recursive: true);
     await File(source).copy(target.path);
     return (id: id, name: p.basenameWithoutExtension(file.name));
   }
 
-  /// The picture the user chose, or null for none. The app keeps no copy.
-  Future<Uint8List?> pickPicture() async {
-    final file = await FilePicker.pickFile(type: FileType.image);
-    final bytes = await file?.readAsBytes();
-    // The picker left one in the cache.
-    if (file != null) await FilePicker.clearTemporaryFiles();
-    return bytes;
-  }
-
-  Future<void> deleteSound(String id) async {
-    if (!isSoundId(id)) return;
-    final file = File(soundPath(id));
+  Future<void> delete(String id) async {
+    if (!isId(id)) return;
+    final file = File(path(id));
     try {
       if (file.existsSync()) await file.delete();
     } on FileSystemException {
@@ -53,44 +42,71 @@ class UserFiles {
     }
   }
 
-  /// The audio files of [ids], for a backup. Those that do not fit in
-  /// [maxBytes] are only named.
-  Future<({Map<String, Uint8List> sounds, List<String> tooLarge})> readSounds(
+  /// The files of [ids], for a backup. Those that do not fit in [maxBytes] are
+  /// only named.
+  Future<({Map<String, Uint8List> files, List<String> tooLarge})> read(
     Iterable<String> ids, {
-    int maxBytes = maxBackupSounds,
+    int maxBytes = maxBackup,
   }) async {
-    final sounds = <String, Uint8List>{};
+    final files = <String, Uint8List>{};
     final tooLarge = <String>[];
     var room = maxBytes;
     for (final id in ids) {
-      final file = File(soundPath(id));
-      if (!isSoundId(id) || !file.existsSync()) continue;
+      final file = File(path(id));
+      if (!isId(id) || !file.existsSync()) continue;
       final size = await file.length();
       if (size > room) {
         tooLarge.add(id);
         continue;
       }
       room -= size;
-      sounds[id] = await file.readAsBytes();
+      files[id] = await file.readAsBytes();
     }
-    return (sounds: sounds, tooLarge: tooLarge);
+    return (files: files, tooLarge: tooLarge);
   }
 
   /// Returns the ids that could be saved. The phone may be full.
-  Future<Set<String>> writeSounds(Map<String, Uint8List> sounds) async {
+  Future<Set<String>> write(Map<String, Uint8List> files) async {
     final saved = <String>{};
-    for (final MapEntry(key: id, value: bytes) in sounds.entries) {
-      final target = File(soundPath(id));
+    for (final MapEntry(key: id, value: bytes) in files.entries) {
+      final target = File(path(id));
       try {
         await target.parent.create(recursive: true);
         await target.writeAsBytes(bytes, flush: true);
         saved.add(id);
       } on FileSystemException {
-        // The app then uses its own sound in its place.
+        // The app then uses its own in its place.
       }
     }
     return saved;
   }
+}
+
+/// Copies user-chosen files and backups in and out of app storage.
+class UserFiles {
+  const new(this._directory);
+  final Directory _directory;
+
+  UserFolder get sounds => UserFolder(p.join(_directory.path, 'sounds'));
+  UserFolder get fonts => UserFolder(p.join(_directory.path, 'fonts'));
+
+  Future<PickedFile?> pickSound() async {
+    final file = await FilePicker.pickFile(type: FileType.audio);
+    return file?.path == null ? null : await sounds._add(file!);
+  }
+
+  /// Throws a [FormatException] when the file is not a font. Every file can be
+  /// chosen, as many phones do not know the type of fonts.
+  Future<PickedFile?> pickFont() async {
+    final file = await FilePicker.pickFile();
+    final path = file?.path;
+    if (file == null || path == null) return null;
+    final start = await File(path).openRead(0, 16).expand((b) => b).toList();
+    if (!isFont(Uint8List.fromList(start))) throw const FormatException();
+    return await fonts._add(file);
+  }
+
+  Future<void> loadFont(String id) => loadUserFont(id, File(fonts.path(id)));
 
   File get _beforeReplacing =>
       File(p.join(_directory.path, 'before-replacing.json'));

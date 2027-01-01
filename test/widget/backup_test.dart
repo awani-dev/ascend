@@ -57,7 +57,7 @@ void main() {
       ),
     )..device.icon = icon;
     await tester.runAsync(() async {
-      await old.files.writeSounds({
+      await old.files.sounds.write({
         'custom_1.mp3': Uint8List.fromList([1, 2, 3]),
       });
       await old.services.alarms.save(
@@ -85,7 +85,7 @@ void main() {
     expect(find.text('Backup restored'), findsOneWidget);
     final alarm = (await other.services.alarms.all()).single;
     expect((alarm.repeat as YearlyRepeat).days, {9, 10});
-    expect(File(other.files.soundPath(alarm.soundId)).readAsBytesSync(), [
+    expect(File(other.files.sounds.path(alarm.soundId)).readAsBytesSync(), [
       ...[1, 2, 3],
     ]);
     // The sounds that were on this phone stay. One without a file is dropped.
@@ -107,8 +107,9 @@ void main() {
   testWidgets('a file that is no backup changes nothing', (tester) async {
     final app = TestApp(now: now);
     app.files.file = 'x';
+    await tester.openData(app);
     final before = app.store.value;
-    await tester.tapOnData(app, 'Restore a backup');
+    await tester.tapAndWait(find.text('Restore a backup'));
     expect(
       find.textContaining('This file cannot be restored.'),
       findsOneWidget,
@@ -135,15 +136,15 @@ void main() {
     await tester.runAsync(
       () => app.services.alarms.save(const Alarm(id: AlarmId('new'))),
     );
-    final before = app.store.value.toJson();
     Future<String> alarm() async =>
         (await app.services.alarms.all()).single.id.value;
 
     await tester.openData(app);
+    final before = app.store.value.toJson();
     await tester.tap(find.text('Restore a backup'));
     await tester.load();
     expect(find.textContaining('from Thursday, May 7, 2026'), findsOneWidget);
-    expect(find.textContaining('Alarms: 1 · Bookmarks: 0'), findsOneWidget);
+    expect(find.textContaining('Alarms: 1'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.load();
     expect(await alarm(), 'new');
@@ -182,11 +183,12 @@ void main() {
     }
 
     await tester.openData(app);
+    final before = app.store.value.toJson();
     await reset();
     await tester.tap(find.text('Undo restore or reset'));
     await tester.load();
     await tester.tapAndWait(find.widgetWithText(FilledButton, 'Undo'));
-    expect(app.store.value.toJson(), settings.toJson());
+    expect(app.store.value.toJson(), before);
 
     await reset();
     await tester.leave();

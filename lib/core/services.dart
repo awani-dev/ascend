@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
@@ -8,10 +9,6 @@ import 'package:ascend/core/error_log.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/athkar/data/sqlite_athkar_repository.dart';
-import 'package:ascend/features/athkar/data/sqlite_tasbeeh_repository.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh_counts.dart';
 import 'package:ascend/features/hijri/data/umm_al_qura_calendar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/data/location_data.dart';
@@ -22,13 +19,8 @@ import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan_builder.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:ascend/features/quran/data/sqlite_quran_repository.dart';
-import 'package:ascend/features/quran/domain/quran_repository.dart';
 import 'package:ascend/features/settings/data/preferences_settings_repository.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/zad/data/sqlite_zad_repository.dart';
-import 'package:ascend/features/zad/domain/hifz_due.dart';
-import 'package:ascend/features/zad/domain/zad_repository.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:ascend/platform/native_plan_scheduler.dart';
 import 'package:ascend/platform/user_files.dart';
@@ -49,10 +41,6 @@ final class AppServices {
     required this.calculator,
     required this.settings,
     required this.alarms,
-    required this.athkar,
-    required this.tasbeeh,
-    required this.quran,
-    required this.zad,
     required this.cities,
     required this.locator,
     required this.device,
@@ -63,9 +51,6 @@ final class AppServices {
     replanner = Replanner(
       settings: settings,
       alarms: alarms,
-      zones: zones,
-      forecast: HifzForecast(zad, quran),
-      onForecastError: log.add,
       scheduleFor: scheduleFor,
       builderFor: planBuilderFor,
       scheduler: scheduler,
@@ -80,6 +65,7 @@ final class AppServices {
     final directory = await getApplicationSupportDirectory();
     await initializeDateFormatting();
     final assets = AssetDatabases(Directory(p.join(directory.path, 'assets')));
+    unawaited(assets.deleteOldCopies());
     final user = openUserDatabase(p.join(directory.path, 'ascend.db'));
     final zones = TzZoneService();
     final host = AscendHostApi();
@@ -91,10 +77,6 @@ final class AppServices {
       calculator: const AdhanDartCalculator(),
       settings: PreferencesSettingsRepository(SharedPreferencesAsync()),
       alarms: SqliteAlarmRepository(user),
-      athkar: SqliteAthkarRepository(assets, user),
-      tasbeeh: SqliteTasbeehRepository(user),
-      quran: SqliteQuranRepository(assets, user),
-      zad: SqliteZadRepository(user),
       cities: SqliteCityRepository(assets),
       locator: GeolocatorDeviceLocator(zones),
       device: NativeDevicePlatform(host),
@@ -103,7 +85,7 @@ final class AppServices {
       scheduler: NativePlanScheduler(
         host: host,
         zones: zones,
-        customSoundPath: files.soundPath,
+        customSoundPath: files.sounds.path,
       ),
     );
   }
@@ -114,10 +96,6 @@ final class AppServices {
   final PrayerTimesCalculator calculator;
   final SettingsRepository settings;
   final AlarmRepository alarms;
-  final AthkarRepository athkar;
-  final TasbeehRepository tasbeeh;
-  final QuranRepository quran;
-  final ZadRepository zad;
   final CityRepository cities;
   final DeviceLocator locator;
   final DevicePlatform device;

@@ -1,5 +1,4 @@
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/support/domain/support_ask.dart';
@@ -9,13 +8,6 @@ import 'package:material_ui/material_ui.dart';
 import '../support/fakes.dart';
 import '../support/tester.dart';
 
-final class _OneDhikr extends EmptyAthkar {
-  @override
-  Future<List<Dhikr>> items(String categoryId) async => const [
-    Dhikr(id: 1, arabic: 'text', repeat: 1, source: 'source'),
-  ];
-}
-
 const _title = 'Glad this helped today';
 
 void main() {
@@ -23,7 +15,6 @@ void main() {
 
   TestApp app(SupportAsk support, {bool isAndroid = true}) => TestApp(
     now: local('Africa/Algiers', 2026, 3, 10, 9),
-    athkar: _OneDhikr(),
     isAndroid: isAndroid,
     settings: AppSettings(onboarded: true, place: algiers, support: support),
   );
@@ -35,31 +26,26 @@ void main() {
     final asked = <int>[];
     for (var day = 1; day <= 130; day++) {
       final date = today.addDays(day * 2);
-      ask = ask.finishedOn(date).finishedOn(date);
+      ask = ask.openedOn(date).openedOn(date);
       if (ask.isDue(date)) asked.add(day);
       expect(ask.isDue(date.addDays(1)), isFalse);
     }
     expect(asked, [7, 67, 127]);
     const answered = SupportAsk(isAnswered: true);
-    expect(answered.finishedOn(today), same(answered));
+    expect(answered.openedOn(today), same(answered));
     expect(answered.isDue(today), isFalse);
   });
 
-  testWidgets('home asks after something was finished, and never again', (
+  testWidgets('home asks on the seventh day of use, and never again', (
     tester,
   ) async {
+    await tester.open(app(SupportAsk(days: 5, last: today.addDays(-1))), '/');
+    expect(find.text(_title, skipOffstage: false), findsNothing);
+    await tester.leave();
+
     final a = app(sixDays);
     await tester.open(a, '/', size: const Size(412, 1400));
-    expect(find.text(_title), findsNothing);
-    await tester.go('/read-athkar/morning');
-    await tester.tap(
-      find.byType(CircularProgressIndicator),
-      warnIfMissed: false,
-    );
-    await tester.load();
-    // Not in the athkar themselves.
-    expect(find.text(_title), findsNothing);
-    await tester.go('/');
+    expect(a.store.value.support.days, 7);
     expect(find.text(_title), findsOneWidget);
     await tester.tapOn(find.text('Maybe later'));
     expect(find.text(_title), findsNothing);

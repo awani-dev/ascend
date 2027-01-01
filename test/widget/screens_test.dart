@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
@@ -10,9 +8,6 @@ import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/alarms/presentation/choice_grid.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
-import 'package:ascend/features/athkar/domain/haptics.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
@@ -23,7 +18,6 @@ import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -175,45 +169,6 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('tasbeeh opens from home and goes on with the last text', (
-    tester,
-  ) async {
-    final a = app(hour: 14);
-    await tester.start(a);
-    final ring = find.byKey(const ValueKey('tasbeeh-tap'));
-    // Home shows the progress; counting is on the page behind it.
-    expect(ring, findsNothing);
-    final card = find.textContaining('Dhikr counter');
-    await tester.ensureVisible(card);
-    await tester.settle();
-    final router = GoRouter.of(tester.element(card));
-    await tester.tap(card);
-    await tester.settle();
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(ring);
-      await tester.settle();
-    }
-    expect(find.textContaining('Today: 3'), findsOneWidget);
-    router.pop();
-    await tester.settle();
-    expect((await a.services.tasbeeh.load())?.of(tasbeehList.first), 3);
-
-    // Counting another text elsewhere makes it the one home opens.
-    final other = tasbeehList[3];
-    unawaited(router.push('/tasbeeh/${other.id}'));
-    await tester.settle();
-    await tester.tap(ring);
-    await tester.settle();
-    router.pop();
-    await tester.settle();
-    await tester.tap(card);
-    await tester.settle();
-    expect(find.text(other.steps.first.arabic), findsOneWidget);
-    expect(find.textContaining('Today: 1'), findsOneWidget);
-    expect((await a.services.tasbeeh.load())?.last, other.id);
-    await tester.leave();
-  });
-
   testWidgets('the moon opens from the calendar and shows any night', (
     tester,
   ) async {
@@ -310,38 +265,6 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('the athkar sample follows the text size', (tester) async {
-    final a = app();
-    await tester.start(a);
-    await tester.go('/section/appearance');
-    double shown() => tester
-        .widget<Text>(find.byKey(const ValueKey('athkar-sample')))
-        .style!
-        .fontSize!;
-    expect(shown(), 26);
-    // Text size comes before thickness and speed.
-    final slider = find.byType(Slider).first;
-    await tester.ensureVisible(slider);
-    await tester.settle();
-    await tester.drag(slider, const Offset(60, 0));
-    await tester.settle();
-    expect(shown(), greaterThan(30));
-    expect(a.store.value.appearance.athkarFontSize, shown());
-
-    // One step at a time, then back to the default.
-    final before = shown();
-    await tester.tap(find.byTooltip('Decrease Text size'));
-    await tester.settle();
-    expect(shown(), before - 1);
-    await tester.tapOn(find.byTooltip('Reset Text size to default'));
-    expect(shown(), 26);
-    expect(
-      find.byTooltip('Reset Text size to default').hitTestable(),
-      findsNothing,
-    );
-    await tester.leave();
-  });
-
   testWidgets('the app icon is chosen by shape and by colour', (tester) async {
     final a = app();
     await tester.start(a);
@@ -372,138 +295,6 @@ void main() {
     expect(isChosen(find.byTooltip('Cobalt')), isTrue);
     expect(isChosen(find.byTooltip('Black')), isFalse);
     await tester.leave();
-  });
-
-  testWidgets('a picked font shows in the sample and is saved', (tester) async {
-    final a = app();
-    await tester.start(a);
-    await tester.go('/section/appearance');
-    await tester.ensureVisible(find.text('Arabic font'));
-    await tester.settle();
-    await tester.tap(find.text('Arabic font'));
-    await tester.settle();
-    await tester.tap(find.text('Scheherazade New'));
-    await tester.settle();
-    final style = tester
-        .widget<Text>(find.byKey(const ValueKey('athkar-sample')))
-        .style!;
-    expect(style.fontFamily, 'ScheherazadeNew');
-    expect(style.fontFamilyFallback, ['Amiri']);
-    expect(a.store.value.appearance.arabicFont, ArabicFont.scheherazade);
-    await tester.leave();
-  });
-
-  testWidgets('tasbeeh switches by swipe or by name, each with its own count', (
-    tester,
-  ) async {
-    final a = app();
-    await tester.start(a);
-    unawaited(
-      GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .push('/tasbeeh/subhanWaBihamdih'),
-    );
-    await tester.settle();
-    final ring = find.byKey(const ValueKey('tasbeeh-tap'));
-    await tester.tap(ring);
-    await tester.settle();
-    expect(a.device.pulses.last.$1, HapticCue.count);
-    // Pulses are spaced in real time.
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 80)),
-    );
-
-    final words = find.text(tasbeehList[1].steps.first.meaning.en);
-    await tester.drag(ring, const Offset(-300, 0));
-    await tester.settle();
-    expect(words, findsOneWidget);
-    expect(a.device.pulses.last.$1, HapticCue.change);
-    expect(find.textContaining('Today: 0'), findsOneWidget);
-    // The words count too.
-    await tester.tap(words);
-    await tester.settle();
-    expect(find.textContaining('Today: 1'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Choose another dhikr'));
-    await tester.settle();
-    await tester.tap(find.text('Subhan Allah'));
-    await tester.settle();
-    expect(find.text('Glory be to Allah'), findsOneWidget);
-    final stored = (await a.services.tasbeeh.load())!;
-    expect(stored.last, 'subhanAllah');
-    expect(stored.of(tasbeehList[0]), 1);
-    expect(stored.of(tasbeehList[1]), 1);
-    await tester.leave();
-  });
-
-  testWidgets('a goal of any size can be typed', (tester) async {
-    final a = app();
-    await tester.start(a);
-    unawaited(
-      GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .push('/tasbeeh/hawqala'),
-    );
-    await tester.settle();
-    final goal = find.textContaining('My goal');
-    await tester.ensureVisible(goal);
-    await tester.settle();
-    await tester.tap(goal);
-    await tester.settle();
-    await tester.enterText(find.byType(TextField), '70');
-    await tester.settle();
-    await tester.tap(find.text('Save'));
-    await tester.settle();
-    expect(find.text('/ 70'), findsOneWidget);
-    await tester.leave();
-  });
-
-  testWidgets('vibration can be turned down to milestones only', (
-    tester,
-  ) async {
-    final a = app(
-      settings: const AppSettings(
-        onboarded: true,
-        place: algiers,
-        athkar: AthkarSettings(
-          haptics: HapticSettings(intensity: 30, milestonesOnly: true),
-        ),
-      ),
-    );
-    await tester.start(a);
-    unawaited(
-      GoRouter.of(tester.element(find.byType(NavigationBar)))
-          .push('/tasbeeh/beforeSleep'),
-    );
-    await tester.settle();
-    final ring = find.byKey(const ValueKey('tasbeeh-tap'));
-    for (var i = 0; i < 100; i++) {
-      await tester.tap(ring);
-      await tester.pump();
-    }
-    expect(a.device.pulses, [
-      for (var i = 0; i < 2; i++) (HapticCue.milestone, 30),
-      (HapticCue.complete, 30),
-    ]);
-    await tester.leave();
-  });
-
-  testWidgets('the counter fits small and wide screens', (tester) async {
-    for (final size in const [
-      Size(320, 560),
-      Size(800, 360),
-      Size(1024, 1366),
-    ]) {
-      await tester.start(app(), size: size);
-      final router = GoRouter.of(tester.element(find.byType(Navigator).first));
-      for (final item in tasbeehList) {
-        router.go('/tasbeeh/${item.id}');
-        await tester.settle();
-        expect(tester.takeException(), isNull, reason: '$size ${item.id}');
-        final ring = tester.getSize(find.byKey(const ValueKey('tasbeeh-tap')));
-        expect(ring.width, greaterThanOrEqualTo(48));
-        expect(ring.height, greaterThanOrEqualTo(48));
-      }
-      await tester.leave();
-    }
   });
 
   testWidgets('a page shows what it loads while it still opens', (
@@ -751,11 +542,9 @@ void main() {
       await tester.start(app());
       await tester.openTab('Settings');
       for (final (query, pages) in [
-        ('below the arabic', ['Appearance', 'Athkar', 'Quran']),
-        ('reward', ['Appearance', 'Athkar']),
-        ('size below', ['Appearance', 'Athkar', 'Quran']),
+        ('add a font', ['Appearance']),
         ('midnight', ['Language and display']),
-        ('reset this page', ['Appearance', 'Athkar', 'Quran']),
+        ('reset this page', ['Appearance']),
       ]) {
         await tester.enterText(find.byType(TextField), query);
         await tester.settle();
@@ -877,7 +666,7 @@ void main() {
           await tester.settle();
           expect(tester.takeException(), isNull, reason: 'tab $i');
         }
-        bar.onDestinationSelected!(2);
+        bar.onDestinationSelected!(0);
         await tester.settle();
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
@@ -905,9 +694,6 @@ void main() {
           '/qibla',
           '/location',
           '/reliability',
-          '/read-athkar/morning',
-          '/tasbeeh',
-          for (final item in tasbeehList) '/tasbeeh/${item.id}',
           for (final section in SettingsSection.values)
             if (section != SettingsSection.about) '/section/${section.name}',
           '/reminder/jumuah',
@@ -973,28 +759,6 @@ void main() {
         await tester.leave();
       });
     }
-  });
-
-  testWidgets('tasbeeh counts, moves on, and can be undone', (tester) async {
-    await tester.start(app());
-    await tester.openTab('Athkar');
-    await tester.tap(find.textContaining('Dhikr counter'));
-    await tester.settle();
-    await tester.scrollUntilVisible(find.text('Before sleep'), 200);
-    await tester.tapOn(find.text('Before sleep'));
-    final ring = find.byKey(const ValueKey('tasbeeh-tap'));
-    for (var i = 0; i < 33; i++) {
-      await tester.tap(ring);
-      await tester.pump();
-    }
-    await tester.settle();
-    expect(find.text('Praise be to Allah'), findsOneWidget);
-    expect(find.textContaining('Today: 33'), findsOneWidget);
-    await tester.tap(find.byTooltip('Undo one'));
-    await tester.settle();
-    expect(find.text('Glory be to Allah'), findsOneWidget);
-    expect(find.textContaining('Today: 32'), findsOneWidget);
-    await tester.leave();
   });
 
   testWidgets('the sunrise and Duha bells turn reminders on', (tester) async {

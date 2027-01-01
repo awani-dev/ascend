@@ -35,24 +35,7 @@ class AboutSettingsView extends ConsumerWidget {
         SettingsHeading(l10n.credits),
         // Proper names and license titles, the same in every language.
         for (final (name, detail) in const [
-          ('Tanzil Project', 'Quran text (Uthmani 1.1), tanzil.net, CC BY 3.0'),
-          (
-            'QuranEnc.com',
-            'English translation of the Quran (Noor International Center '
-                '1.1.2), At-Tafsir Al-Muyassar (King Fahd Quran Complex '
-                '1.0.1), Al-Mukhtasar (Tafsir Center for Quranic Studies '
-                '1.0.0)',
-          ),
-          (
-            'SIL Open Font License 1.1',
-            'Amiri, Amiri Quran, Scheherazade New, Lateef, Harmattan, '
-                'Noto Naskh Arabic, Noto Kufi Arabic, Markazi Text, '
-                'IBM Plex Sans Arabic, Aref Ruqaa, Cairo, Tajawal, Figtree, '
-                'Atkinson Hyperlegible, Lora, Inter, Nunito, Lexend',
-          ),
-          ('Hisn al-Muslim', 'Saʿid b. ʿAli b. Wahf al-Qahtani'),
-          ('Seen-Arabic', 'Morning and Evening Adhkar DB, MIT'),
-          ('muslim_data_flutter', 'Hisn al-Muslim data, Apache 2.0'),
+          ('SIL Open Font License 1.1', 'Cairo, Inter'),
           ('GeoNames', 'City database, geonames.org, CC BY 4.0'),
           ('adhan_dart', 'Prayer-time astronomy, MIT'),
           ('hijri_core', 'Umm al-Qura table, MIT'),

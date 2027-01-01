@@ -52,7 +52,6 @@ internal object PlanJson {
         .put("volume", r.volume)
         .putOpt("path", r.customSoundPath)
         .putOpt("target", r.targetMs)
-        .putOpt("page", r.page)
 
     fun decodeReminder(o: JSONObject) = NativeReminder(
         id = o.getString("id"),
@@ -67,7 +66,6 @@ internal object PlanJson {
         volume = o.optLong("volume", 100),
         customSoundPath = o.stringOrNull("path"),
         targetMs = if (o.has("target")) o.getLong("target") else null,
-        page = o.stringOrNull("page"),
     )
 
     fun encodePlan(p: NativePlan): JSONObject = JSONObject()

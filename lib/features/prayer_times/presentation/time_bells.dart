@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/haptic_player.dart';
 import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';

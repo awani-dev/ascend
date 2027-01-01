@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
@@ -57,7 +58,16 @@ class _AscendAppState extends ConsumerState<AscendApp> {
     _showStatusBar();
     unawaited(ref.read(phoneClockProvider.notifier).refresh());
     ref.read(replanProvider.notifier).request();
+    _countDay();
     unawaited(_checkTravel());
+  }
+
+  /// For the question about support, which waits until the app is in use.
+  void _countDay() {
+    final AppSettings(:support, :onboarded) = ref.read(settingsProvider);
+    final counted = support.openedOn(ref.read(todayProvider));
+    if (!onboarded || identical(counted, support)) return;
+    ref.change((s) => s.copyWith(support: counted));
   }
 
   bool _isLocating = false;

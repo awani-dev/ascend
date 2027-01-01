@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/quran/domain/quran.dart' show QuranPage;
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter/services.dart';
@@ -27,47 +27,6 @@ abstract final class AscendTheme {
       settings,
       language,
     );
-  }
-
-  /// The colours of the page the Quran is read on.
-  static ThemeData page(
-    ThemeData app,
-    AppearanceSettings settings,
-    QuranPage page,
-  ) {
-    const brown = Color(0xFF8A5A1B);
-    return switch (page) {
-      QuranPage.app => app,
-      QuranPage.sepia => _build(
-        ColorScheme.fromSeed(seedColor: brown).copyWith(
-          surface: const Color(0xFFF7EFDF),
-          surfaceContainerLow: const Color(0xFFF3E9D5),
-          surfaceContainer: const Color(0xFFF0E5CE),
-          surfaceContainerHigh: const Color(0xFFEADDC2),
-          surfaceContainerHighest: const Color(0xFFE3D4B5),
-          onSurface: const Color(0xFF2B2117),
-          onSurfaceVariant: const Color(0xFF5A4B38),
-          outlineVariant: const Color(0xFFD5C4A3),
-        ),
-        settings,
-      ),
-      QuranPage.night => _build(
-        ColorScheme.fromSeed(
-          seedColor: brown,
-          brightness: Brightness.dark,
-        ).copyWith(
-          surface: const Color(0xFF1A1611),
-          surfaceContainerLow: const Color(0xFF201B15),
-          surfaceContainer: const Color(0xFF26201A),
-          surfaceContainerHigh: const Color(0xFF2F2820),
-          surfaceContainerHighest: const Color(0xFF3A3128),
-          onSurface: const Color(0xFFE6D9C3),
-          onSurfaceVariant: const Color(0xFFBFAF96),
-          outlineVariant: const Color(0xFF463B2F),
-        ),
-        settings,
-      ),
-    };
   }
 
   static ColorScheme _scheme(
@@ -153,9 +112,11 @@ abstract final class AscendTheme {
     AppLanguage language = AppLanguage.english,
   ]) {
     final isDark = scheme.brightness == Brightness.dark;
+    final fonts = [?settings.font, ...appFonts(language)];
     final base = ThemeData(
       colorScheme: scheme,
-      fontFamily: settings.interfaceFont.forLanguage(language.code).family,
+      fontFamily: fonts.first,
+      fontFamilyFallback: fonts.sublist(1),
     );
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,

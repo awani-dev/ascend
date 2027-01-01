@@ -3,11 +3,6 @@ import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
-import 'package:ascend/features/athkar/domain/tasbeeh_list.dart';
-import 'package:ascend/features/athkar/presentation/athkar_reader_screen.dart';
-import 'package:ascend/features/athkar/presentation/athkar_screen.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_counter_screen.dart';
-import 'package:ascend/features/athkar/presentation/tasbeeh_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
@@ -21,16 +16,8 @@ import 'package:ascend/features/prayer_times/presentation/forbidden_times_screen
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
-import 'package:ascend/features/quran/presentation/quran_reader_screen.dart';
-import 'package:ascend/features/quran/presentation/quran_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
-import 'package:ascend/features/zad/presentation/challenge_screen.dart';
-import 'package:ascend/features/zad/presentation/hifz_screen.dart';
-import 'package:ascend/features/zad/presentation/hifz_session_screen.dart';
-import 'package:ascend/features/zad/presentation/milestones_screen.dart';
-import 'package:ascend/features/zad/presentation/zad_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,15 +35,6 @@ GoRouter createRouter({required bool Function() onboarded}) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _Shell(shell: shell),
         branches: [
-          _branch('/quran', const QuranScreen()),
-          _branch('/athkar', const AthkarScreen(), [
-            // Reminders open these, and Back then finds the others below.
-            GoRoute(
-              path: ':id',
-              parentNavigatorKey: root,
-              builder: (_, state) => _athkarReader(state),
-            ),
-          ]),
           _branch('/', const HomeScreen(), [
             // Launcher shortcuts open these, and Back then finds the prayers
             // below them.
@@ -64,11 +42,6 @@ GoRouter createRouter({required bool Function() onboarded}) {
               path: 'qibla',
               parentNavigatorKey: root,
               builder: (_, _) => const QiblaScreen(),
-            ),
-            GoRoute(
-              path: 'tasbeeh',
-              parentNavigatorKey: root,
-              builder: (_, _) => const TasbeehScreen(),
             ),
             // Customizing a widget from the home screen leads here.
             GoRoute(
@@ -118,64 +91,12 @@ GoRouter createRouter({required bool Function() onboarded}) {
         builder: (_, state) =>
             ReminderRuleScreen(state.pathParameters['name']!),
       ),
-      GoRoute(
-        path: '/tasbeeh/:id',
-        redirect: (_, state) =>
-            tasbeehList.any((t) => t.id == state.pathParameters['id'])
-            ? null
-            : '/tasbeeh',
-        builder: (_, state) =>
-            TasbeehCounterScreen(id: state.pathParameters['id']!),
-      ),
-      GoRoute(
-        path: '/read-athkar/:id',
-        builder: (_, state) => _athkarReader(state),
-      ),
-      GoRoute(path: '/zad', builder: (_, _) => const ZadScreen()),
-      GoRoute(path: '/zad/hifz', builder: (_, _) => const HifzScreen()),
-      GoRoute(
-        path: '/zad/milestones',
-        builder: (_, _) => const MilestonesScreen(),
-      ),
-      GoRoute(
-        path: '/zad/challenge/:name',
-        builder: (_, state) =>
-            ChallengeScreen(name: state.pathParameters['name']!),
-      ),
-      GoRoute(
-        path: '/zad/session',
-        builder: (_, _) => const HifzSessionScreen(),
-      ),
-      GoRoute(path: '/read', builder: (_, _) => const QuranReaderScreen()),
-      GoRoute(
-        path: '/read/:surah/:ayah',
-        redirect: (_, state) =>
-            parseAyahRef(state.pathParameters) == null ? '/quran' : null,
-        builder: (_, state) =>
-            QuranReaderScreen(lookUp: parseAyahRef(state.pathParameters)),
-      ),
     ],
   );
 }
 
-/// A link may lead from one set to another, which begins at its own place and
-/// not at that of the one before.
-AthkarReaderScreen _athkarReader(GoRouterState state) {
-  final id = state.pathParameters['id']!;
-  return AthkarReaderScreen(key: ValueKey(id), categoryId: id);
-}
-
 SettingsSection? _section(GoRouterState state) =>
     SettingsSection.values.asNameMap()[state.pathParameters['name']];
-
-/// Null when there is no such verse. No surah is longer than the second.
-AyahRef? parseAyahRef(Map<String, String> parameters) {
-  final surah = int.tryParse(parameters['surah'] ?? '') ?? 0;
-  final ayah = int.tryParse(parameters['ayah'] ?? '') ?? 0;
-  return surah < 1 || surah > 114 || ayah < 1 || ayah > 286
-      ? null
-      : (surah: surah, ayah: ayah);
-}
 
 StatefulShellBranch _branch(
   String path,
@@ -189,8 +110,7 @@ class _Shell extends StatelessWidget {
   const new({required this.shell});
   final StatefulNavigationShell shell;
 
-  /// Prayers sit in the middle, where either thumb reaches.
-  static const _home = 2;
+  static const _home = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -199,8 +119,6 @@ class _Shell extends StatelessWidget {
     // In the order of the branches. The icons keep their style; the marker
     // behind one shows which page is open.
     final pages = [
-      (Glyph.book, Hue.green, l10n.navQuran),
-      (Glyph.heart, Hue.rose, l10n.navAthkar),
       (Glyph.clock, Hue.teal, l10n.navPrayers),
       (Glyph.alarm, Hue.orange, l10n.navAlarms),
       (Glyph.gear, Hue.violet, l10n.navSettings),

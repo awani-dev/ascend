@@ -24,7 +24,6 @@ void main() {
     );
     expect(label(reminder, '2026-12-22|maghrib|at'), 'Maghrib');
     expect(label(reminder, '2026-12-22|isha|a20'), '20 minutes after Isha');
-    expect(label(reminder, '2026-12-22|athkar|morning'), 'Morning athkar');
     expect(
       label(PendingKind.refresh, '2026-12-22-isha'),
       'Countdown moves to the next prayer',

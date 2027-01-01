@@ -1,7 +1,6 @@
 import 'package:ascend/core/result.dart';
 import 'package:ascend/features/alarms/domain/alarm_defaults.dart';
 import 'package:ascend/features/alarms/domain/alarm_order.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
@@ -10,12 +9,10 @@ import 'package:ascend/features/notifications/domain/notification_settings.dart'
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/settings_migration.dart';
 import 'package:ascend/features/support/domain/support_ask.dart';
-import 'package:ascend/features/zad/domain/zad_settings.dart';
 
 /// The complete, immutable user configuration.
 final class AppSettings {
@@ -30,14 +27,12 @@ final class AppSettings {
     this.alarmDefaults = const AlarmDefaults(),
     this.alarmOrder = const AlarmOrder(),
     this.home = const HomeLayout(),
-    this.athkar = const AthkarSettings(),
-    this.quran = const QuranSettings(),
-    this.zad = const ZadSettings(),
     this.hijri = const HijriSettings(),
     this.widget = const HomeWidgetSettings(),
     this.doNotDisturb = const DoNotDisturbSettings(),
     this.support = const SupportAsk(),
     this.customSounds = const {},
+    this.customFonts = const {},
   });
 
   /// Throws on malformed input; use [tryParse] for untrusted files.
@@ -101,18 +96,6 @@ final class AppSettings {
         AlarmDefaults.fromJson,
         const AlarmDefaults(),
       ),
-      athkar: section(
-        'athkar',
-        AthkarSettings.fromJson,
-        const AthkarSettings(),
-      ),
-      quran: section('quran', QuranSettings.fromJson, const QuranSettings()),
-      zad: section(
-        'zad',
-        ZadSettings.fromJson,
-        const ZadSettings(),
-        isNew: true,
-      ),
       hijri: section('hijri', HijriSettings.fromJson, const HijriSettings()),
       alarmOrder: section(
         'alarmOrder',
@@ -151,6 +134,15 @@ final class AppSettings {
             key: value! as String,
         },
         const {},
+      ),
+      customFonts: section(
+        'customFonts',
+        (fonts) => {
+          for (final MapEntry(:key, :value) in fonts.entries)
+            key: value! as String,
+        },
+        const {},
+        isNew: true,
       ),
     );
   }
@@ -208,9 +200,6 @@ final class AppSettings {
   final AlarmDefaults alarmDefaults;
   final AlarmOrder alarmOrder;
   final HomeLayout home;
-  final AthkarSettings athkar;
-  final QuranSettings quran;
-  final ZadSettings zad;
   final HijriSettings hijri;
   final HomeWidgetSettings widget;
   final DoNotDisturbSettings doNotDisturb;
@@ -218,6 +207,9 @@ final class AppSettings {
 
   /// User-picked audio: sound id to display name.
   final Map<String, String> customSounds;
+
+  /// Fonts the user added: font id to display name.
+  final Map<String, String> customFonts;
 
   /// Whether the full adhan is offered: there is a recording of the user's
   /// own, or it was chosen before one was needed.
@@ -239,14 +231,12 @@ final class AppSettings {
     AlarmDefaults? alarmDefaults,
     AlarmOrder? alarmOrder,
     HomeLayout? home,
-    AthkarSettings? athkar,
-    QuranSettings? quran,
-    ZadSettings? zad,
     HijriSettings? hijri,
     HomeWidgetSettings? widget,
     DoNotDisturbSettings? doNotDisturb,
     SupportAsk? support,
     Map<String, String>? customSounds,
+    Map<String, String>? customFonts,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
     place: place ?? this.place,
@@ -258,14 +248,12 @@ final class AppSettings {
     alarmDefaults: alarmDefaults ?? this.alarmDefaults,
     alarmOrder: alarmOrder ?? this.alarmOrder,
     home: home ?? this.home,
-    athkar: athkar ?? this.athkar,
-    quran: quran ?? this.quran,
-    zad: zad ?? this.zad,
     hijri: hijri ?? this.hijri,
     widget: widget ?? this.widget,
     doNotDisturb: doNotDisturb ?? this.doNotDisturb,
     support: support ?? this.support,
     customSounds: customSounds ?? this.customSounds,
+    customFonts: customFonts ?? this.customFonts,
   );
 
   Map<String, Object?> toJson() => {
@@ -280,14 +268,12 @@ final class AppSettings {
     'alarmDefaults': alarmDefaults.toJson(),
     'alarmOrder': alarmOrder.toJson(),
     'home': home.toJson(),
-    'athkar': athkar.toJson(),
-    'quran': quran.toJson(),
-    'zad': zad.toJson(),
     'hijri': hijri.toJson(),
     'widget': widget.toJson(),
     'doNotDisturb': doNotDisturb.toJson(),
     'support': support.toJson(),
     'customSounds': customSounds,
+    'customFonts': customFonts,
   };
 }
 

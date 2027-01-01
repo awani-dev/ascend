@@ -48,19 +48,6 @@ void main() {
     },
   );
 
-  for (final page in ['athkar']) {
-    testWidgets('the $page settings say that reminders are off', (
-      tester,
-    ) async {
-      final app = TestApp(now: now, settings: off);
-      await tester.open(app, '/section/$page');
-      await tester.tapOn(find.text('Turn on'));
-      expect(app.store.value.notifications.enabled, isTrue);
-      expect(find.text('Turn on'), findsNothing);
-      await tester.leave(3);
-    });
-  }
-
   Future<void> openEditor(WidgetTester tester, TestApp app) async {
     await tester.open(app, '/alarms');
     await tester.tapOn(find.byType(FloatingActionButton));
@@ -108,36 +95,6 @@ void main() {
     await tester.tapOn(find.text('Save'));
     // In the message, and on the page as long as it lasts.
     expect(find.textContaining('Notifications are off'), findsNWidgets(2));
-    await tester.leave(3);
-  });
-
-  testWidgets('a cleared count comes back until counting goes on', (
-    tester,
-  ) async {
-    await tester.open(TestApp(now: now), '/tasbeeh/subhanAllah');
-    final count = find.byKey(const ValueKey('tasbeeh-tap'));
-    // Scrolling to a button would turn the page.
-    Future<void> press(Finder target) async {
-      await tester.tap(target);
-      await tester.load();
-    }
-
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(count);
-      await tester.load(1);
-    }
-    expect(find.text('Today: 3'), findsOneWidget);
-    await press(find.byTooltip('Start again').hitTestable());
-    expect(find.text('Today: 0'), findsOneWidget);
-    await press(find.byTooltip('Undo').hitTestable());
-    expect(find.text('Today: 3'), findsOneWidget);
-
-    await press(find.byTooltip('Start again').hitTestable());
-    await press(count);
-    expect(find.byTooltip('Undo').hitTestable(), findsNothing);
-    await press(find.byTooltip('Undo one').hitTestable());
-    expect(find.text('Today: 0'), findsOneWidget);
-    expect(find.byTooltip('Undo').hitTestable(), findsNothing);
     await tester.leave(3);
   });
 

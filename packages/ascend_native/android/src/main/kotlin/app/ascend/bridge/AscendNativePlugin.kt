@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.Vibrator
 import android.text.format.DateFormat
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
@@ -35,7 +36,6 @@ class AscendNativePlugin :
     PluginRegistry.RequestPermissionsResultListener {
     private lateinit var context: Context
     private lateinit var messenger: BinaryMessenger
-    private val haptics by lazy { Haptics(context) }
     private var binding: ActivityPluginBinding? = null
     private var permissionCallback: ((Result<Boolean>) -> Unit)? = null
     private var preview: MediaPlayer? = null
@@ -185,8 +185,12 @@ class AscendNativePlugin :
         preview = null
     }
 
-    override fun vibrate(pulse: NativePulse, strength: Long, followSystem: Boolean) =
-        haptics.play(pulse, strength.toInt(), followSystem)
+    override fun vibrate() {
+        val audio = context.getSystemService(AudioManager::class.java)
+        if (audio.ringerMode == AudioManager.RINGER_MODE_SILENT) return
+        // Many phones come with touch vibration off, which drops what is marked as touch.
+        Vibrations.play(context, longArrayOf(0, 45), AudioAttributes.USAGE_MEDIA)
+    }
 
     override fun previewVibration(vibration: NativeVibration) =
         Vibrations.play(context, vibration)
@@ -202,16 +206,8 @@ class AscendNativePlugin :
         callback(Result.success(Unit))
     }
 
-    override fun canVibrate(): Boolean = haptics.supported
-
-    override fun setKeepScreenOn(enabled: Boolean) {
-        val window = activity?.window ?: return
-        if (enabled) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
+    override fun canVibrate(): Boolean =
+        context.getSystemService(Vibrator::class.java)?.hasVibrator() == true
 
     override fun showStatusBar(visible: Boolean) {
         val window = activity?.window ?: return

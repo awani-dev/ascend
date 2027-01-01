@@ -1,4 +1,3 @@
-import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
@@ -6,7 +5,6 @@ import 'package:ascend/features/notifications/domain/schedule_plan.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/zad/domain/hifz_due.dart';
 
 /// Combines reminders, alarms, the prayer timeline and Hijri day changes.
 final class SchedulePlanBuilder {
@@ -21,7 +19,6 @@ final class SchedulePlanBuilder {
     required List<Alarm> alarms,
     required DateTime now,
     required PlanLimits limits,
-    Map<CivilDate, HifzDue> hifzDue = const {},
   }) {
     final hijriOf = _hijri.lookup(settings.hijri.dayAdjustment);
     final today = schedule.dateAt(now);
@@ -32,7 +29,6 @@ final class SchedulePlanBuilder {
         settings: settings,
         now: now,
         limits: limits,
-        hifzDue: hifzDue,
       ),
       alarms: [
         for (final alarm in alarms)
@@ -64,21 +60,4 @@ final class SchedulePlanBuilder {
       ],
     );
   }
-
-  /// All that can be planned before there is a city.
-  SchedulePlan buildWithoutPlace({
-    required AppSettings settings,
-    required DateTime now,
-    required Map<CivilDate, HifzDue> hifzDue,
-  }) => SchedulePlan(
-    reminders: _reminders.planWithoutPlace(
-      settings: settings,
-      now: now,
-      hifzDue: hifzDue,
-    ),
-    alarms: const [],
-    timeline: const [],
-    hijriChanges: const [],
-    silences: const [],
-  );
 }

@@ -30,42 +30,42 @@ colors:
   kaaba-gold: "#e0b252"
 typography:
   display:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "57px"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.25px"
   page-title:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: "0px"
   title-large:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "22px"
     fontWeight: 400
     lineHeight: 1.27
   title-medium:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "16px"
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: "0.15px"
   body-large:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0.5px"
   body-medium:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.43
     letterSpacing: "0.25px"
   label-medium:
-    fontFamily: "Roboto"
+    fontFamily: "Inter"
     fontSize: "12px"
     fontWeight: 500
     lineHeight: 1.33
@@ -82,7 +82,6 @@ spacing:
   md: "12px"
   lg: "16px"
   xl: "20px"
-  xxl: "24px"
 components:
   card:
     backgroundColor: "{colors.surface-container}"
@@ -118,14 +117,14 @@ Recorded from the code on 25 December 2026. px means Flutter's logical pixels (d
 
 Home answers two questions at a glance, also for the oldest user: when is the next prayer, and what is there to do now. The next prayer is always the first and the largest thing, every button has a word, and nothing has to be learned first.
 
-Everything else stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star that divides the Quran, and thin outlined icons.
+Everything else stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star, and thin outlined icons.
 
 **Key Characteristics:**
 - The next prayer first, then what to do now
 - Depth from tone, never from shadow
-- One font for the whole app, which the user can choose
+- One font for the whole app: Inter, Cairo for Arabic and Urdu, or one the user adds
 - Outlined icons only, and those that name a thing have its colour
-- The user picks accent, font, page colour and animation speed; the design must hold with all of them
+- The user picks accent, font and animation speed; the design must hold with all of them
 
 ## Colors
 
@@ -135,7 +134,7 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item, progress, and the card of the next prayer on home.
-- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day, and on home the athkar that are due.
+- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day.
 
 ### Neutral
 - **Surface** (`#f4fbf8`, dark `#0e1513`): page, app bar and navigation bar.
@@ -146,20 +145,16 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 - **The sky** has ten sets of three colours, from night to dusk, in `sky.dart`. Text on it is always white, and every colour is dark enough for that.
 - **Sun** (`#ffd27a`), **Moon** (`#f4f1e6`) and **Kaaba Gold** (`#e0b252`) belong to their pictures and are never accents.
 
-### Reading pages
-The Quran can be read on the app's colours, on sepia (`#f7efdf` with `#2b2117`) or at night (`#1a1611` with `#e6d9c3`).
-
 ### Named Rules
 **The Role Rule.** Pages use `Theme.of(context).colorScheme` roles. A fixed colour is allowed only in a drawn picture, in a preview of something outside the app, or in `lib/core/theme.dart`.
 
 **The Same Sky Rule.** The sky, pictures and notifications keep their colours with every accent, black and white too.
 
-**The Few Skies Rule.** The sky shows on the morning and evening athkar, on alarms and with the moon. Other pages use icons.
+**The Few Skies Rule.** The sky shows on alarms and with the moon. Other pages use icons.
 
 ## Typography
 
-**The Font:** the system font (Roboto on Android), or the one the user picked, for everything including titles and names
-**Reading Fonts:** only for the text of the Quran and the Arabic of athkar. Amiri by default, or the user's choice
+**The Font:** Inter, or Cairo in Arabic and Urdu, for everything including titles and names. Each fills in the letters the other lacks (`appFonts`). The user can add a font file of their own, which then comes first
 
 Sizes follow Material's type scale and grow with the system's text size.
 
@@ -174,7 +169,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 - **Label medium** (500, 12px, 1.33): pills and small labels.
 
 ### Named Rules
-**The One Font Rule.** Everything that is not a text to read is in the font chosen in the settings. Titles stand out by weight, not by another font: bold at 88% of the size, through `titleStyle`. `one_font_test.dart` checks the pages.
+**The One Font Rule.** Everything is in the font chosen in the settings. Titles stand out by weight, not by another font: bold at 88% of the size, through `titleStyle`. `one_font_test.dart` checks the pages.
 
 **The Still Number Rule.** Times and countdowns use `tabularFigures`, so they do not shift.
 
@@ -183,7 +178,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 - The steps are named in `Space` in `lib/core/tokens.dart`.
 - Cards sit 16px from the edges. Gaps are mostly 4, 8, 12, 16 and 24px, and padding inside cards is mostly 16 or 20px.
 - Content is at most 720px wide and centred (`ReadableWidth`, `ScrollPage`).
-- Below 600px wide, five destinations are in a bottom bar, with Prayers in the middle. From 600px they move to a rail at the side.
+- Below 600px wide, three destinations are in a bottom bar: Prayers, Alarms and Settings. From 600px they move to a rail at the side.
 - In a wide window the buttons of a bar, the plus and the arrow to the top stay at the content (`pageBar`, `AlignedBar`).
 - In a window lower than 480px (`isLowWindow`) things stand beside each other.
 - A title that does not fit goes on in a second line.
@@ -198,8 +193,8 @@ There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from
 ## Shapes
 
 - **Cards** 24px, **items inside or between cards** mostly 20px, **text fields** 16px, **badges and pills** 12px, **progress bars** 8px or less.
-- **The eight-pointed star** (`starPath`) carries surah numbers and progress. It fills when something is finished. As an outline with a ring in it, it is the gear of the settings.
-- Days of a calendar have the corners of a badge. A track around a card-shaped switch has 28px, 4 more than the card in it.
+- **The eight-pointed star** as an outline with a ring in it is the gear of the settings.
+- Days of a calendar have the corners of a badge.
 - They are named in `Corners` in `lib/core/tokens.dart`. A number of its own is only for previews of things outside the app and for drawn pictures.
 
 ## Components
@@ -220,13 +215,11 @@ Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: its name, the time left, how much of the wait has passed, and the city, which can be changed there. Its last line says when the prayer begins, or in a forbidden time until when there are no voluntary prayers. The card has the same height either way. These two always stand first. Then come the cards, in this order:
 
 - the five prayers in rows at least 48 high, each with its bell, and the next one marked. A tap opens `/day`
-- one row that is the athkar of the morning or evening, or after prayer, while they are due (`NowCard`), and the dhikr counter otherwise
 - the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night
-- Quran and Memorize side by side, or below each other above 1.15 times the text size
 
-All but the list are at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.35 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only what is to do now has a coloured card.
+The last one is at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.6 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only the next prayer has a coloured card.
 
-Holding a card lifts it (`ArrangedCards`). The user can then move, hide and resize the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
+Holding a card lifts it (`ArrangedCards`). The user can then move and hide the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
 
 A button never says the same as another one beside it.
 
@@ -239,12 +232,11 @@ On top, and always in view unless the text is very large, is what comes out of i
 The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
 
 ### Icons
-An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): Quran green, athkar rose, prayers teal, alarms orange, settings violet, reminders amber, memorizing blue. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
+An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): prayers teal, alarms orange, settings violet, reminders amber. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
 
 ### Badges
 - **IconBadge:** a 40px square with a 24px icon, at the start of rows; 48px on the wide cards of home. Its colour is a `Hue`: a strong ink on a soft ground of the same colour.
-- **StarBadge:** a 44px star with a number. Primary when finished.
-- **ValuePill:** a short value, such as a count. A number alone needs its word: "19 athkar".
+- **ValuePill:** a short value, such as a count. A number alone needs its word.
 
 ### Text fields
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
@@ -269,7 +261,7 @@ From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through 
 - **Do** use start and end, not left and right, so layouts mirror.
 - **Do** make touch targets at least 48px on Android and 44pt on iPhone.
 - **Do** put one line of help under a control whose effect is not obvious.
-- **Do** offer Undo after deleting, rather than asking first, where it can be undone. Counts can be taken back too.
+- **Do** offer Undo after deleting, rather than asking first, where it can be undone.
 - **Do** show a problem where it matters, and the way to solve it. What keeps alarms from being heard stands above the alarms.
 - **Do** say what is missing beside a button that cannot be used yet.
 
@@ -279,4 +271,4 @@ From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through 
 - **Don't** put the sky on more pages.
 - **Don't** show a state by colour alone.
 - **Don't** use points, rankings, promised rewards or warnings about a lost row of days.
-- **Don't** restyle, shorten or decorate Quran and athkar texts in a way that changes them.
+- **Don't** change the words of a hadith, or leave out its source.

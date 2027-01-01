@@ -38,7 +38,6 @@ class HadithSource extends ConsumerWidget {
               gradeText(context, reference),
               icon: Icons.verified_outlined,
             ),
-            if (reference.isCompanion) ValuePill(context.l10n.companionWords),
             Tooltip(
               message: context.l10n.openSource,
               child: TextButton.icon(

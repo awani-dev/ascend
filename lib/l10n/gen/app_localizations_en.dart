@@ -16,12 +16,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navPrayers => 'Prayers';
 
   @override
-  String get navQuran => 'Quran';
-
-  @override
-  String get navAthkar => 'Athkar';
-
-  @override
   String get navAlarms => 'Alarms';
 
   @override
@@ -215,9 +209,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersStay => 'Their reminders still arrive';
 
   @override
-  String get doneToday => 'Done today';
-
-  @override
   String get calendar => 'Calendar';
 
   @override
@@ -285,9 +276,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get everyDay => 'Every day';
-
-  @override
-  String get ringsOnce => 'No days chosen, so it rings once.';
 
   @override
   String nextRings(String date, String time) {
@@ -397,96 +385,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get morningAthkar => 'Morning athkar';
-
-  @override
-  String get eveningAthkar => 'Evening athkar';
-
-  @override
-  String get afterPrayerAthkar => 'After-prayer athkar';
-
-  @override
-  String get athkarReminderBody => 'Tap to open Ascend and read.';
-
-  @override
-  String get searchAthkar => 'Search athkar';
-
-  @override
-  String get allAthkar => 'All athkar';
-
-  @override
-  String get timeForThis => 'Now is the time for these';
-
-  @override
   String get noResults => 'Nothing found';
 
   @override
   String get textSize => 'Text size';
 
   @override
-  String get startAgain => 'Start again';
-
-  @override
   String get progress => 'Progress';
-
-  @override
-  String get sessionDone => 'All done. May Allah accept it.';
-
-  @override
-  String get countRepetition => 'Count one repetition';
-
-  @override
-  String get searchQuran => 'Search surahs and verses';
-
-  @override
-  String get surahs => 'Surahs';
-
-  @override
-  String get juz => 'Juz';
-
-  @override
-  String get bookmarks => 'Bookmarks';
-
-  @override
-  String get meccan => 'Meccan';
-
-  @override
-  String get medinan => 'Medinan';
-
-  @override
-  String ayahCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count verses',
-      one: '1 verse',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String juzNumber(int number) {
-    return 'Juz $number';
-  }
-
-  @override
-  String hizbNumber(int number) {
-    return 'Hizb $number';
-  }
-
-  @override
-  String pageNumber(int number) {
-    return 'Page $number';
-  }
-
-  @override
-  String get noBookmarks => 'Tap a verse while reading to bookmark it.';
-
-  @override
-  String get addBookmark => 'Add bookmark';
-
-  @override
-  String get removeBookmark => 'Remove bookmark';
 
   @override
   String get searchSettings => 'Search settings';
@@ -786,32 +691,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get volumeRamp => 'Start quietly';
 
   @override
-  String get morningEnds => 'Morning ends at';
-
-  @override
-  String get eveningStarts => 'Evening starts at';
-
-  @override
-  String get eveningEnds => 'Evening ends at';
-
-  @override
-  String get counter => 'Counter';
-
-  @override
-  String get haptics => 'Vibrate while counting';
-
-  @override
-  String get dailyReset => 'Start again each day';
-
-  @override
-  String get dailyResetHint =>
-      'The counts of all athkar clear at Fajr. Those after prayer clear at each prayer.';
-
-  @override
   String get font => 'Font';
 
   @override
-  String get keepAwake => 'Keep the screen on while reading';
+  String get addFont => 'Add a font';
+
+  @override
+  String get addFontHint => 'A TTF or OTF file from this phone.';
+
+  @override
+  String get fontFailed =>
+      'This font could not be added. Choose a TTF or OTF file.';
+
+  @override
+  String get deleteFontHint =>
+      'It is removed from Ascend. The file you added it from stays.';
 
   @override
   String get hijriCalendar => 'Hijri calendar';
@@ -1123,7 +1017,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Saves everything of yours in one file: settings, location, alarms, bookmarks, reading progress, counts, the sounds you added and the app icon.';
+      'Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon.';
 
   @override
   String get exported => 'Backup saved';
@@ -1143,7 +1037,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'Clears your time corrections, reminders and all other settings. Location, language, alarms and bookmarks stay.';
+      'Clears your time corrections, reminders and all other settings. Location, language and alarms stay.';
 
   @override
   String get about => 'About';
@@ -1339,43 +1233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monochrome => 'Monochrome';
 
   @override
-  String get tasbeeh => 'Dhikr counter';
-
-  @override
-  String get tasbeehHint => 'Count dhikr, with its source';
-
-  @override
-  String get beforeSleep => 'Before sleep';
-
-  @override
   String get goal => 'My goal';
-
-  @override
-  String get noGoal => 'No goal';
-
-  @override
-  String get noNarratedCount =>
-      'No number is narrated for this, so any goal is your own choice.';
-
-  @override
-  String roundsDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count rounds done',
-      one: '1 round done',
-      zero: 'No rounds yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String todayCount(String count) {
-    return 'Today: $count';
-  }
-
-  @override
-  String get undoCount => 'Undo one';
 
   @override
   String get moon => 'Moon';
@@ -1417,40 +1275,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calculated for your time zone. A Hijri month starts with the new crescent, a day or more after the new moon, so the dates differ a little.';
 
   @override
-  String get chooseDhikr => 'Choose another dhikr';
-
-  @override
-  String get hapticStrength => 'Vibration strength';
-
-  @override
-  String get hapticMilestones => 'Only at key counts';
-
-  @override
-  String get hapticMilestonesHint =>
-      'Vibrates when a phrase or a round is finished, not on each count.';
-
-  @override
-  String get hapticHint => 'In silent mode there is no vibration.';
-
-  @override
-  String get hapticUnsupported => 'This device cannot vibrate.';
-
-  @override
   String resetToDefault(String label) {
     return 'Reset $label to default';
   }
 
   @override
-  String get motionAndProgress => 'Animation and progress';
-
-  @override
   String get animationSpeed => 'Animation speed';
-
-  @override
-  String get progressThickness => 'Progress bar thickness';
-
-  @override
-  String get tapToTry => 'Tap the number to try it';
 
   @override
   String get alarmVolume => 'Alarm volume';
@@ -1473,37 +1303,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get arabicFont => 'Arabic font';
-
-  @override
-  String get interfaceFont => 'App font';
-
-  @override
-  String get phoneFont => 'Phone font';
-
-  @override
   String get defaultLabel => 'Default';
 
   @override
-  String get fontSample => 'The best words are the remembrance of Allah.';
-
-  @override
-  String get interfaceFontHint =>
-      'For menus, titles and translations. Fonts without Arabic letters use the phone’s font for Arabic.';
-
-  @override
-  String get quranFontHint =>
-      'Only fonts with every sign of the Uthmani text are listed.';
-
-  @override
   String get minutesUnit => 'minutes';
-
-  @override
-  String get hapticFollow => 'Follow the phone’s touch vibration';
-
-  @override
-  String get hapticFollowHint =>
-      'When touch vibration is off in the phone’s settings, counting does not vibrate either.';
 
   @override
   String get deliveryVibrate => 'Vibrate only';
@@ -1599,37 +1402,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dndTurnsOff => 'Do Not Disturb turns off';
 
   @override
-  String get readingLayout => 'Layout';
-
-  @override
-  String get layoutFlowing => 'Continuous text';
-
-  @override
-  String get pageColor => 'Page color';
-
-  @override
-  String get pageApp => 'Same as the app';
-
-  @override
-  String get pageSepia => 'Sepia';
-
-  @override
-  String get pageNight => 'Warm dark';
-
-  @override
-  String get goTo => 'Go to';
-
-  @override
   String get page => 'Page';
-
-  @override
-  String get textAndPage => 'Text and page';
-
-  @override
-  String get copyVerse => 'Copy verse';
-
-  @override
-  String get copied => 'Copied';
 
   @override
   String get highLatitudeHint => 'Another choice for short nights may help.';
@@ -1653,64 +1426,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get firstReading => 'My reading';
-
-  @override
   String get readings => 'Readings';
 
   @override
-  String get readingsHint =>
-      'Opening the Quran from home keeps your place and counts towards your goal. Opening a surah, a bookmark or a search result changes nothing.';
-
-  @override
-  String get newReading => 'New reading';
-
-  @override
-  String get editReading => 'Edit reading';
-
-  @override
-  String get readingName => 'Name';
-
-  @override
-  String get readingNameHint => 'For example, Memorizing';
-
-  @override
-  String get startsAt => 'Starts at';
-
-  @override
-  String get lastVerseRead => 'Last verse read';
-
-  @override
-  String get surah => 'Surah';
-
-  @override
-  String get verse => 'Verse';
-
-  @override
-  String get deleteReading => 'Delete reading';
-
-  @override
-  String get deleteReadingHint =>
-      'Its place and progress are deleted. Your goal and streak stay.';
-
-  @override
-  String yourPlace(String place) {
-    return 'Your place: $place';
-  }
-
-  @override
   String get continueLabel => 'Continue';
-
-  @override
-  String get startReading => 'Start reading';
-
-  @override
-  String quartersOf(String juz) {
-    return 'Quarters of $juz';
-  }
-
-  @override
-  String get bookmarkRemoved => 'Bookmark removed';
 
   @override
   String get accuracyHigh => 'High accuracy';
@@ -1761,49 +1480,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders vibrate instead of playing a sound or the adhan. Alarms still ring.';
 
   @override
-  String get layoutVerses => 'Verse list';
-
-  @override
-  String get layoutAyah => 'Verse by verse';
-
-  @override
-  String get dailyGoal => 'Daily goal';
-
-  @override
-  String get dailyGoalHint =>
-      'Verses you read after opening the Quran from home count, each once a day. Only you see this.';
-
-  @override
-  String versesToday(String count, String goal) {
-    return '$count of $goal verses today';
-  }
-
-  @override
-  String daysInARow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count days in a row',
-      one: '1 day in a row',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalReached => 'Today’s goal is complete';
-
-  @override
-  String surahFinished(String surah) {
-    return '$surah finished';
-  }
-
-  @override
-  String get quranFinished => 'You finished the whole Quran';
-
-  @override
-  String get quranFinishedDetail => 'Your next reading starts now.';
-
-  @override
   String get toYourRight => 'to your right';
 
   @override
@@ -1811,9 +1487,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToTop => 'Back to top';
-
-  @override
-  String get returnToVerse => 'Return';
 
   @override
   String get gregorian => 'Gregorian';
@@ -1841,14 +1514,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Adds each prayer to your calendar as an entry. The entries do not change when you change your place or method here.';
 
   @override
-  String get importHint =>
-      'Replaces your settings, alarms, bookmarks and progress on this phone.';
+  String get importHint => 'Replaces your settings and alarms on this phone.';
 
   @override
   String get prayerTimes => 'Prayer times';
-
-  @override
-  String get saveAthkar => 'Save these athkar';
 
   @override
   String get saved => 'Saved';
@@ -1857,60 +1526,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get share => 'Share';
 
   @override
-  String get asImage => 'Share or save as an image';
-
-  @override
-  String get imageSquare => 'Square';
-
-  @override
-  String get imagePortrait => 'Portrait';
-
-  @override
-  String get imageStory => 'Story';
-
-  @override
-  String get translation => 'Translation';
-
-  @override
-  String get translationHint =>
-      'English, under the Arabic of the Quran, athkar and counters.';
-
-  @override
-  String get translationByTap => 'In continuous text, tap a verse to read it.';
-
-  @override
-  String get transliteration => 'Transliteration';
-
-  @override
-  String get reward => 'Reward';
-
-  @override
-  String get transliterationHint =>
-      'The sound of the Arabic in Latin letters, for the counters and the athkar of the morning, the evening and after prayer.';
-
-  @override
-  String get belowArabic => 'Below the Arabic';
-
-  @override
-  String get sizeBelowArabic => 'Size below the Arabic';
-
-  @override
-  String get rewardHint => 'What the hadith promises, or a note on it.';
-
-  @override
-  String get meaningAndTafsir => 'Meaning and tafsir';
-
-  @override
   String get textColor => 'Text color';
-
-  @override
-  String get alignLeft => 'Align left';
-
-  @override
-  String get alignCenter => 'Center';
-
-  @override
-  String get alignRight => 'Align right';
 
   @override
   String get fileFailed => 'That did not work. The phone may be full.';
@@ -1922,9 +1538,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gradeHasan => 'Hasan (good)';
 
   @override
-  String get companionWords => 'Words of a Companion';
-
-  @override
   String get openSource => 'Open the source in the browser';
 
   @override
@@ -1932,42 +1545,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestions => 'Suggestions';
-
-  @override
-  String get topicDaily => 'Daily life';
-
-  @override
-  String get topicFood => 'Food and fasting';
-
-  @override
-  String get topicHajj => 'Hajj and sacrifice';
-
-  @override
-  String get topicHardship => 'Worry and protection';
-
-  @override
-  String get topicIllness => 'Illness and death';
-
-  @override
-  String get topicPeople => 'People and gatherings';
-
-  @override
-  String get topicPraise => 'Forgiveness and praise';
-
-  @override
-  String get topicPrayer => 'Prayer and mosque';
-
-  @override
-  String get topicSleep => 'Sleep and waking';
-
-  @override
-  String get topicTravel => 'Travel';
-
-  @override
-  String get topicWeather => 'Weather and new moon';
-
-  @override
-  String get unsaveAthkar => 'Remove from saved';
 
   @override
   String untilNext(String prayer) {
@@ -2085,9 +1662,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'A ringing alarm may not appear over the lock screen.';
-
-  @override
-  String get sharedWithMorning => 'Also counts in your morning athkar.';
 
   @override
   String get compassName => 'Compass';
@@ -2269,7 +1843,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLostBody =>
-      'They could not be read and are back to their defaults. Your alarms, bookmarks and reading progress were not touched. Please check your city and your reminders.';
+      'They could not be read and are back to their defaults. Your alarms were not touched. Please check your city and your reminders.';
 
   @override
   String get damagedAlarms =>
@@ -2346,7 +1920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language, alarms, bookmarks, reading progress and counts stay.';
+      'Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay.';
 
   @override
   String get undoReplace => 'Undo restore or reset';
@@ -2376,9 +1950,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timeZoneUnknown => 'Choose a time zone from the list.';
 
   @override
-  String get startAgainHint => 'All counts of these athkar are cleared.';
-
-  @override
   String get wrongAnswer => 'Not right. Try again.';
 
   @override
@@ -2401,13 +1972,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ownColor => 'Your own color';
-
-  @override
-  String get ownPicture => 'Your own picture';
-
-  @override
-  String get pictureFailed =>
-      'This picture could not be opened. Try another one.';
 
   @override
   String get accentShades =>
@@ -2434,11 +1998,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qiblaAhead => 'The Qibla is roughly ahead.';
 
   @override
-  String searchLimited(String count) {
-    return 'Only the first $count verses are shown. Add a word to find fewer.';
-  }
-
-  @override
   String get settingsReset => 'Settings are back to their defaults';
 
   @override
@@ -2448,7 +2007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageReset => 'This page is back to its defaults';
 
   @override
-  String get remindersOnHint => 'For prayers, athkar and other times.';
+  String get remindersOnHint => 'For prayers and other times.';
 
   @override
   String get remindersOffHint =>
@@ -2570,39 +2129,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get morningEndsHint =>
-      'Home offers the morning athkar from Fajr until then.';
-
-  @override
-  String get eveningHint =>
-      'Home offers the evening athkar between these times.';
-
-  @override
-  String arrivesAfter(String prayer) {
-    return 'Arrives after $prayer.';
-  }
-
-  @override
-  String get tapOpensAthkar => 'A tap opens the athkar.';
-
-  @override
-  String get athkarSoundHint =>
-      'Sound and vibration are those of “All prayers” in the notification settings.';
-
-  @override
-  String get dailyResetOffHint =>
-      'Counts stay until you choose Start again. The dhikr counter still clears at Fajr.';
-
-  @override
-  String get counterSettings => 'Counter settings';
-
-  @override
-  String get keepAwakeHint => 'Uses more battery.';
-
-  @override
-  String get goToPageOrJuz => 'Go to a page or juz';
-
-  @override
   String get languageHint => 'For the app, notifications and widgets.';
 
   @override
@@ -2612,10 +2138,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firstWeekdayHint => 'For calendars and lists of days.';
-
-  @override
-  String get thicknessHint =>
-      'For the bars and rings of the athkar and the Quran.';
 
   @override
   String get animationSpeedHint =>
@@ -2682,88 +2204,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone cannot receive satellites. The place you chose is used.';
 
   @override
-  String get memorize => 'Memorize';
-
-  @override
-  String get memorizeIntro =>
-      'Learn a few verses, and Ascend brings them back before you forget them.';
-
-  @override
-  String get memorizeTeacher =>
-      'Ascend cannot hear you. Learn the pronunciation with a teacher.';
-
-  @override
-  String get memorizeChoose => 'Choose what to learn';
-
-  @override
-  String get memorizeNone => 'Start with a short surah';
-
-  @override
-  String ofVerses(String count, String total) {
-    return '$count of $total verses';
-  }
-
-  @override
-  String get addVerses => 'Add verses';
-
-  @override
-  String get someVerses => 'Verses';
-
-  @override
-  String get fromVerse => 'From verse';
-
-  @override
-  String get toVerse => 'To verse';
-
-  @override
-  String get knowAlready => 'I already know these';
-
-  @override
-  String knowAlreadyHint(int count) {
-    return 'They come up for review over the next $count days.';
-  }
-
-  @override
-  String get memorizeFromHere => 'Memorize from here';
-
-  @override
-  String get alreadyOnList => 'These verses are already on your list.';
-
-  @override
-  String versesAdded(String place) {
-    return '$place is on your list';
-  }
-
-  @override
-  String get stopReviewing => 'Stop reviewing';
-
-  @override
-  String stopReviewingAsk(String place) {
-    return 'Stop reviewing $place? Its progress is deleted.';
-  }
-
-  @override
-  String stoppedReviewing(String place) {
-    return '$place is no longer reviewed';
-  }
-
-  @override
-  String get learnRead => 'Read the verse a few times, aloud if you can.';
-
-  @override
-  String get learnEveryOther =>
-      'Every other word is covered. Say the whole verse.';
-
-  @override
-  String get learnFirstWord => 'Only the first word shows.';
-
-  @override
-  String get learnMemory => 'Now from memory.';
-
-  @override
-  String get learnJoined => 'Now together with the verse before it.';
-
-  @override
   String get nextStep => 'Next';
 
   @override
@@ -2773,544 +2213,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skip => 'Skip';
 
   @override
-  String get sayThenUncover => 'Say the verse, then uncover it.';
-
-  @override
-  String get showNextWord => 'Show the next word';
-
-  @override
-  String get showVerse => 'Show the verse';
-
-  @override
-  String get howDidItGo => 'How did it go?';
-
-  @override
-  String get neededHelp => 'Needed help';
-
-  @override
-  String get hesitated => 'Hesitated';
-
-  @override
-  String get knewIt => 'Knew it';
-
-  @override
-  String comesBackIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Comes back in $count days',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get comesBackTomorrow => 'Comes back tomorrow';
-
-  @override
-  String verseOf(String count, String total) {
-    return 'Verse $count of $total';
-  }
-
-  @override
-  String get answersSaved => 'Your answers so far are saved.';
-
-  @override
-  String get coveredWord => 'Covered word';
-
-  @override
-  String coveredVerse(String verse) {
-    return 'Verse $verse, covered';
-  }
-
-  @override
-  String get doneForToday => 'Done for today';
-
-  @override
-  String versesReviewed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count verses reviewed',
-      one: '1 verse reviewed',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesLearned(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count verses learned',
-      one: '1 verse learned',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextDue(String place, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Next: $place, in $count days',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextTomorrow(String place) {
-    return 'Next: $place, tomorrow';
-  }
-
-  @override
-  String surahFirm(String surah) {
-    return '$surah is firm';
-  }
-
-  @override
   String get close => 'Close';
 
   @override
-  String reviewVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Review $count verses',
-      one: 'Review 1 verse',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String learnVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Learn $count new verses',
-      one: 'Learn 1 new verse',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get nothingDue => 'Nothing is due today. You can learn something new.';
-
-  @override
-  String dueTomorrow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count verses are due tomorrow.',
-      one: '1 verse is due tomorrow.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String aboutMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'About $count minutes',
-      one: 'About 1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hifzNotStarted => 'Not started';
-
-  @override
-  String get hifzLearning => 'Learning';
-
-  @override
-  String get hifzNeedsReview => 'Needs review';
-
-  @override
-  String get hifzFirm => 'Firm';
-
-  @override
-  String get hifzFirmMeaning =>
-      'Firm: every verse has stayed with you for two weeks.';
-
-  @override
-  String get timePerDay => 'Time per day';
-
-  @override
-  String get timePerDayHint => 'When reviews fill this time, new verses wait.';
-
-  @override
-  String reviewEvery(int count) {
-    return 'Review everything at least every $count days';
-  }
-
-  @override
-  String get helpedBefore => 'Underlined words needed help before.';
-
-  @override
-  String get hadithAscend =>
-      'The companion of the Quran will be told: “Recite and ascend, and recite with care as you did in the world.”';
-
-  @override
-  String get hadithAscendSource => 'at-Tirmidhi 2914';
-
-  @override
-  String get hadithConstant =>
-      'The deeds dearest to Allah are the most constant, even if they are few.';
-
-  @override
-  String get hadithConstantSource => 'al-Bukhari 6464';
-
-  @override
-  String get hadithKeepGoing =>
-      'Keep going over the Quran. By Him in whose hand my soul is, it slips away faster than camels from their ropes.';
-
-  @override
-  String get hadithKeepGoingSource => 'al-Bukhari 5033';
-
-  @override
-  String get zad => 'Zad';
-
-  @override
-  String get zadLine => 'What you read, learn and say';
-
-  @override
-  String get zadMeaning =>
-      'Zad means provision for a journey. The Quran says that the best provision is taqwa (al-Baqara 197).';
-
-  @override
-  String readVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Read $count verses',
-      one: 'Read 1 verse',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dhikrStep => 'One round of dhikr or your athkar';
-
-  @override
-  String get carryOn => 'Carry on where you stopped.';
-
-  @override
-  String progressOf(String count, String total) {
-    return '$count of $total';
-  }
-
-  @override
-  String get yourSurahs => 'Your 114 surahs';
-
-  @override
-  String versesReadLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'verses read',
-      one: 'verse read',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesKnownLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'verses known',
-      one: 'verse known',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lastFiveWeeks => 'Last 5 weeks';
-
-  @override
-  String get restDayHint =>
-      'One missed day a week does not end your days in a row.';
-
-  @override
-  String get showZad => 'Show Zad';
-
-  @override
-  String get zadHidden => 'Hidden everywhere. Your progress is kept.';
-
-  @override
-  String get dhikrThird => 'Dhikr as a third step';
-
-  @override
-  String stepsDoneToday(String done, String total) {
-    return '$done of $total steps done today';
-  }
-
-  @override
-  String surahState(String surah, String state, String verses) {
-    return '$surah, $state, $verses';
-  }
-
-  @override
-  String get showOnHome => 'Show on home';
-
-  @override
-  String get showOnHomeHint => 'The row leaves when today is done.';
-
-  @override
-  String get pause => 'Pause';
-
-  @override
-  String get pauseHint =>
-      'Reviews wait and no reminder arrives. Your days stay.';
-
-  @override
-  String get pauseOpen => 'Until I continue';
-
-  @override
-  String get pauseUntilDate => 'Until a date';
-
-  @override
-  String get paused => 'Paused. Your days stay as they are.';
-
-  @override
-  String welcomeBack(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Welcome back. Today starts with $count verses.',
-      one: 'Welcome back. Today starts with 1 verse.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hadithAway =>
-      'When a servant falls ill or travels, what they used to do at home and in good health is written for them.';
-
-  @override
-  String get hadithAwaySource => 'al-Bukhari 2996';
-
-  @override
-  String get remindMe => 'Remind me';
-
-  @override
-  String get remindAfterPrayer => 'After a prayer';
-
-  @override
-  String get remindAtTime => 'At a time';
-
-  @override
-  String get remindOnce => 'Once a day at most, and not when you are done.';
-
-  @override
-  String get remindQuiet =>
-      'This falls in your quiet hours, so no reminder arrives.';
-
-  @override
-  String dueForReview(String place) {
-    return '$place is due for review';
-  }
-
-  @override
-  String readyToLearn(String place) {
-    return '$place is ready to learn';
-  }
-
-  @override
   String get narrated => 'Narrated';
-
-  @override
-  String get yourOwnGoal => 'Your own goal';
-
-  @override
-  String get challengeKahf => 'Ten verses of al-Kahf';
-
-  @override
-  String get challengeKahfTask => 'Learn the first ten.';
-
-  @override
-  String get challengeBaqara => 'The end of al-Baqara';
-
-  @override
-  String get challengeBaqaraTask => 'Learn the last two verses.';
-
-  @override
-  String get challengeMulk => 'Al-Mulk';
-
-  @override
-  String get challengeMulkTask => 'Learn its 30 verses, one a day.';
-
-  @override
-  String get challengeJuzAmma => 'Juz Amma';
-
-  @override
-  String get challengeJuzAmmaTask =>
-      'Learn its 37 surahs, as slowly as you like.';
-
-  @override
-  String get challengeMonth => 'The Quran in a month';
-
-  @override
-  String get challengeMonthTask => 'About 20 pages a day.';
-
-  @override
-  String get challengeRamadan => 'The Quran in Ramadan';
-
-  @override
-  String get challengeRamadanTask => 'Read it all this month.';
-
-  @override
-  String get challengeSteady => 'Small and steady';
-
-  @override
-  String get challengeSteadyTask => 'One step on 30 days.';
-
-  @override
-  String get challengeFirm => 'Firm again';
-
-  @override
-  String get challengeFirmTask => 'Review everything that needs it.';
-
-  @override
-  String get challengeMornings => 'A week of mornings';
-
-  @override
-  String get challengeMorningsTask => 'Your morning athkar on 7 days.';
-
-  @override
-  String get challengeLengthHint =>
-      'The number of days is a suggestion. You can change it.';
-
-  @override
-  String get stopChallenge => 'Stop challenge';
-
-  @override
-  String challengeProgress(int done, int total) {
-    return '$done of $total';
-  }
-
-  @override
-  String get challengeOver =>
-      'The days are over, and what you did stays. Carry on?';
-
-  @override
-  String get carryOnButton => 'Carry on';
-
-  @override
-  String get finishHere => 'Finish here';
-
-  @override
-  String challengeComplete(String name) {
-    return 'Challenge complete: $name';
-  }
-
-  @override
-  String get inviteToChallenge => 'Invite someone to this challenge';
-
-  @override
-  String inviteMessage(String name, String link) {
-    return '$name, in Ascend: $link';
-  }
-
-  @override
-  String get inviteHint => 'The link holds only the name of the challenge.';
-
-  @override
-  String get unknownChallenge =>
-      'This challenge is not in your Ascend. An update may help.';
-
-  @override
-  String get milestones => 'Milestones';
-
-  @override
-  String milestoneSurahs(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count surahs by heart',
-      one: 'First surah by heart',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneJuzAmma => 'Juz Amma by heart';
-
-  @override
-  String milestoneJuz(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count juz by heart',
-      one: '1 juz by heart',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneWholeQuran => 'The whole Quran by heart';
-
-  @override
-  String get milestoneTeacher => 'Recite it to a teacher who can confirm it.';
-
-  @override
-  String milestoneReading(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'You read the whole Quran $count times',
-      one: 'You read the whole Quran',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get noMilestones => 'The first one comes with your first surah.';
-
-  @override
-  String get hadithLastTwo =>
-      'Whoever recites the last two verses of al-Baqara in a night, they suffice them.';
-
-  @override
-  String get hadithLastTwoSource => 'al-Bukhari 5009, Muslim 807';
-
-  @override
-  String get hadithKahf =>
-      'Whoever memorizes ten verses from the beginning of al-Kahf is protected from the Dajjal.';
-
-  @override
-  String get hadithKahfSource => 'Muslim 809';
-
-  @override
-  String get hadithMulk =>
-      'A surah of thirty verses in the Quran interceded for a man until he was forgiven. It is Al-Mulk.';
-
-  @override
-  String get hadithMulkSource => 'at-Tirmidhi 2891';
-
-  @override
-  String get hadithMonth =>
-      'The Prophet ﷺ told Abdullah ibn Amr to recite the Quran in a month. When he said that he could do more, he told him seven days, and not less.';
-
-  @override
-  String get hadithMonthSource => 'al-Bukhari 5054';
-
-  @override
-  String get hadithRamadan =>
-      'Jibril met the Prophet ﷺ every night of Ramadan and studied the Quran with him.';
-
-  @override
-  String get hadithRamadanSource => 'al-Bukhari 1902, Muslim 2308';
-
-  @override
-  String get challengeLength => 'Length';
-
-  @override
-  String get challengeRamadanLater => 'It can be started in Ramadan.';
-
-  @override
-  String get challengeNothingToReview => 'Nothing needs review now.';
 
   @override
   String get editAlarm => 'Edit alarm';
@@ -3326,30 +2232,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wakeForFajrHint => 'You can change it later under Alarms.';
 
   @override
-  String get countAnywhere => 'Tap anywhere to count.';
-
-  @override
   String get done => 'Done';
 
   @override
-  String get showNames => 'Show names';
-
-  @override
-  String get showStars => 'Show stars';
-
-  @override
   String get on => 'On';
-
-  @override
-  String athkarCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count athkar',
-      one: '1 dhikr',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get onTime => 'On time';
@@ -3393,9 +2279,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get halfWidth => 'Half width';
-
-  @override
-  String get fullWidth => 'Full width';
 
   @override
   String get hiddenCards => 'Hidden cards';

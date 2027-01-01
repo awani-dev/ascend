@@ -1,5 +1,4 @@
 import 'package:ascend/core/format.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
@@ -51,23 +50,6 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
         if (trigger is AtPrayer && time == ExtraTime.sunrise) l10n.fajrEnded,
         format.time(timeAt, zone),
       ].join(' · '),
-    ),
-    AthkarSubject(period: AthkarPeriod.morning) => (
-      l10n.morningAthkar,
-      l10n.athkarReminderBody,
-    ),
-    AthkarSubject(period: AthkarPeriod.evening) => (
-      l10n.eveningAthkar,
-      l10n.athkarReminderBody,
-    ),
-    HifzSubject(:final due) => (
-      switch (format.places(due)) {
-        final place? when due.isReview => l10n.dueForReview(place),
-        final place? => l10n.readyToLearn(place),
-        null when due.isReview => format.digits(l10n.reviewVerses(due.count)),
-        null => format.digits(l10n.learnVerses(due.count)),
-      },
-      format.aboutMinutes(due.time),
     ),
   };
 }

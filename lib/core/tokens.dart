@@ -10,7 +10,6 @@ abstract final class Space {
   static const md = 12.0;
   static const lg = 16.0;
   static const xl = 20.0;
-  static const xxl = 24.0;
 
   /// Around the cards of a page.
   static const page = EdgeInsets.symmetric(horizontal: lg);
@@ -34,18 +33,12 @@ abstract final class Corners {
   /// What lies inside a card, or in a list without one.
   static const inner = BorderRadius.all(Radius.circular(20));
   static const card = BorderRadius.all(Radius.circular(24));
-
-  /// Around things with the corners of a card, 4 away from them.
-  static const track = BorderRadius.all(Radius.circular(28));
 }
 
 /// The least size of buttons that fill the width.
 abstract final class ButtonSize {
   /// The main action of a page or sheet.
   static const main = Size.fromHeight(56);
-
-  /// The ones beside it.
-  static const other = Size.fromHeight(48);
 }
 
 /// The arrows at the end of a row that opens a choice, so that nobody takes

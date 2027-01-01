@@ -1,28 +1,6 @@
 <!-- Shown when the app icon is held. The page is the path of the address. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
-        android:shortcutId="quran"
-        android:enabled="true"
-        android:icon="@drawable/ic_shortcut_quran"
-        android:shortcutShortLabel="@string/shortcut_quran">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetPackage="app.ascend"
-            android:targetClass="app.ascend.ascend.AscendActivity"
-            android:data="ascend://open/quran" />
-    </shortcut>
-    <shortcut
-        android:shortcutId="tasbeeh"
-        android:enabled="true"
-        android:icon="@drawable/ic_shortcut_tasbeeh"
-        android:shortcutShortLabel="@string/shortcut_tasbeeh">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetPackage="app.ascend"
-            android:targetClass="app.ascend.ascend.AscendActivity"
-            android:data="ascend://open/tasbeeh" />
-    </shortcut>
-    <shortcut
         android:shortcutId="qibla"
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_qibla"

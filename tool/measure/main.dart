@@ -112,16 +112,12 @@ Future<void> _steps() async {
 Future<void> _work() async {
   WidgetsFlutterBinding.ensureInitialized();
   final services = await AppServices.create(await openErrorLog());
-  final AppServices(:quran, :cities, :athkar) = services;
+  final AppServices(:cities) = services;
   final settings = await services.settings.load();
   final work = <String, Future<void> Function()>{
-    'surahs': quran.surahs,
-    'segments': quran.segments,
-    'Quran search': () => quran.search('قسورة'),
     'city search, one letter': () => cities.search('a'),
     'city search, a name': () => cities.search('paris'),
     'nearest city': () => cities.nearest(_algiers.point),
-    'athkar search': () => athkar.search('الله'),
     'plan of reminders': services.replanner.run,
     'prayer times of a month': () async => services
         .scheduleFor(_algiers, settings)
@@ -198,10 +194,6 @@ Future<void> _pages() async {
   await measure('home, at rest for 5 s', () => wait(5000));
   await measure('home, scrolling', _scroll);
   for (final (name, route) in [
-    ('Quran', '/quran'),
-    ('reading', '/read/2/1'),
-    ('athkar', '/athkar'),
-    ('morning athkar', '/read-athkar/morning'),
     ('alarms', '/alarms'),
     ('settings', '/settings'),
     ('month', '/month'),

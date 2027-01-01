@@ -45,7 +45,6 @@ class MonthDays extends ConsumerWidget {
       if (parts.isEmpty || starts) parts.add([]);
       parts.last.add(day);
     }
-    // Every column is wide enough for the longest name and time.
     final scaler = MediaQuery.textScalerOf(context);
     double width(String value, TextStyle? style) {
       final painter = TextPainter(
@@ -58,15 +57,21 @@ class MonthDays extends ConsumerWidget {
       return width;
     }
 
-    final column =
+    final columns = [
+      for (final prayer in Prayer.values)
         [
-          for (final prayer in Prayer.values) ...[
-            width(format.prayer(prayer), text.labelSmall),
-            width(_time(format, days.first[prayer]), _timeStyle(text)),
-            width(_time(format, days.last[prayer]), _timeStyle(text)),
-          ],
-        ].reduce(math.max) +
-        4;
+          width(format.prayer(prayer), _nameStyle(text)),
+          width(_time(format, days.first[prayer]), _timeStyle(text)),
+          width(_time(format, days.last[prayer]), _timeStyle(text)),
+        ],
+    ];
+    // All are as wide as the widest text, and 4 stay free between neighbours.
+    final column = [
+      for (final widths in columns) ...widths,
+      for (var i = 1; i < columns.length; i++)
+        for (var line = 0; line < 3; line++)
+          (columns[i - 1][line] + columns[i][line]) / 2 + 4,
+    ].reduce(math.max);
     // In many fonts a 1 is narrower than the other digits, and a 4 wider.
     final number = [
       for (var day = 1; day <= 31; day++)
@@ -140,8 +145,12 @@ class MonthDays extends ConsumerWidget {
       format.time(at, zone).replaceFirst(RegExp(r'\s'), '\n');
 }
 
+// Without extra space between the letters, all times fit on a small phone.
 TextStyle? _timeStyle(TextTheme text) =>
-    text.bodyMedium?.copyWith(fontFeatures: tabularFigures);
+    text.bodyMedium?.copyWith(fontFeatures: tabularFigures, letterSpacing: 0);
+
+TextStyle? _nameStyle(TextTheme text) =>
+    text.labelSmall?.copyWith(letterSpacing: 0);
 
 class _CardTitle extends StatelessWidget {
   const new({required this.text});
@@ -189,7 +198,8 @@ class _Names extends ConsumerWidget {
                       format.prayer(prayer),
                       maxLines: 1,
                       softWrap: false,
-                      style: theme.textTheme.labelSmall?.copyWith(color: color),
+                      style: _nameStyle(theme.textTheme)
+                          ?.copyWith(color: color),
                     ),
                   ],
                 ),

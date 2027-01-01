@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/roomy_column.dart';
@@ -9,11 +8,7 @@ import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
 import 'package:ascend/features/prayer_times/presentation/glide.dart';
-import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
-import 'package:ascend/features/quran/presentation/continue_button.dart';
-import 'package:ascend/features/zad/presentation/hifz_providers.dart';
-import 'package:ascend/features/zad/presentation/memorize_tile.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,7 +28,7 @@ final class ArrangingHome extends Notifier<bool> {
 }
 
 /// The cards of home in the order of the user. Holding one lifts it, and from
-/// then on all of them can be moved, hidden and resized until "Done".
+/// then on all of them can be moved and hidden until "Done".
 class ArrangedCards extends ConsumerStatefulWidget {
   const new({required this.hasTimes, super.key});
 
@@ -78,13 +73,8 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
   void _change(HomeLayout Function(HomeLayout layout) edit) =>
       ref.change((s) => s.copyWith(home: edit(s.home)));
 
-  void _setShown(HomeCard card, {required bool isShown}) {
-    if (card == HomeCard.memorize) {
-      ref.change((s) => s.copyWith(zad: s.zad.copyWith(isOnHome: isShown)));
-      return;
-    }
-    _change((home) => home.withHidden(card, isHidden: !isShown));
-  }
+  void _setShown(HomeCard card, {required bool isShown}) =>
+      _change((home) => home.withHidden(card, isHidden: !isShown));
 
   void _move(HomeCard card, HomeCard target) {
     unawaited(HapticFeedback.selectionClick());
@@ -96,32 +86,12 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
     final l10n = context.l10n;
     final isArranging = ref.watch(isArrangingHomeProvider);
     final layout = ref.watch(settingsProvider.select((s) => s.home));
-    final hasMemorize = ref.watch(hasMemorizeTileProvider);
-    final isZadShown = ref.watch(settingsProvider.select((s) => s.zad.isShown));
 
     final shown = <HomeCard>[];
     final hidden = <HomeCard>[];
-    for (final card in layout.order) {
-      final needsTimes = card == HomeCard.times || card == HomeCard.day;
-      if (needsTimes && !widget.hasTimes) continue;
-      if (card == HomeCard.memorize && !isZadShown) continue;
-      final isShown = card == HomeCard.memorize
-          ? hasMemorize
-          : !layout.hidden.contains(card);
-      (isShown ? shown : hidden).add(card);
-    }
-
-    // Two narrow cards in a row stand beside each other.
-    final rows = <List<HomeCard>>[];
-    for (final card in shown) {
-      final isNarrow = layout.narrow.contains(card);
-      if (isNarrow &&
-          rows.isNotEmpty &&
-          rows.last.length == 1 &&
-          layout.narrow.contains(rows.last.single)) {
-        rows.last.add(card);
-      } else {
-        rows.add([card]);
+    if (widget.hasTimes) {
+      for (final card in layout.order) {
+        (layout.hidden.contains(card) ? hidden : shown).add(card);
       }
     }
 
@@ -131,16 +101,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
         RepaintBoundary(
           child: RoomyColumn(
             spacing: Space.sm,
-            children: [
-              for (final row in rows)
-                if (layout.narrow.contains(row.first))
-                  HomeTiles(
-                    leavesRoom: isArranging,
-                    children: [for (final card in row) _card(card, shown)],
-                  )
-                else
-                  _card(row.single, shown),
-            ],
+            children: [for (final card in shown) _card(card, shown)],
           ),
         ),
         if (isArranging) ...[
@@ -161,7 +122,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
           ],
           // For the button that floats above the page.
           const SizedBox(height: 72),
-        ] else if (shown.isEmpty)
+        ] else if (hidden.isNotEmpty && shown.isEmpty)
           TextButton(
             onPressed: ref.read(isArrangingHomeProvider.notifier).start,
             child: Text(l10n.arrangeHome),
@@ -172,23 +133,13 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
 
   Widget _card(HomeCard card, List<HomeCard> shown) {
     final isArranging = ref.watch(isArrangingHomeProvider);
-    final isNarrow = ref.watch(
-      settingsProvider.select((s) => s.home.narrow.contains(card)),
-    );
     final content = switch (card) {
       HomeCard.day => const DayPartCard(),
       HomeCard.times => const UpcomingTimes(),
-      HomeCard.quran => const ContinueReadingButton(),
-      HomeCard.memorize => const MemorizeTile(),
-      HomeCard.dhikr => const DhikrTile(),
     };
     final at = shown.indexOf(card);
     final face = _Face(
       card,
-      isNarrow: isNarrow,
-      onResize: card.canBeNarrow && HomeTiles.fitBeside(context)
-          ? () => _change((home) => home.withNarrow(card, isNarrow: !isNarrow))
-          : null,
       onHide: () => _setShown(card, isShown: false),
       onMoveUp: at == 0 ? null : () => _move(card, shown[at - 1]),
       onMoveDown: at == shown.length - 1
@@ -199,7 +150,7 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
       key: _keys[card],
       isOn: isArranging,
       child: Entrance(
-        order: card.index < HomeCard.quran.index ? 1 : 2,
+        order: 1,
         child: DragTarget<HomeCard>(
           onWillAcceptWithDetails: (details) {
             if (details.data != card) _move(details.data, card);
@@ -239,9 +190,6 @@ class _ArrangedCardsState extends ConsumerState<ArrangedCards> {
 String _nameOf(BuildContext context, HomeCard card) => switch (card) {
   HomeCard.day => context.l10n.dayAndNight,
   HomeCard.times => context.l10n.prayerTimes,
-  HomeCard.quran => context.l10n.navQuran,
-  HomeCard.memorize => context.l10n.memorize,
-  HomeCard.dhikr => context.l10n.tasbeeh,
 };
 
 /// A card with a [cover] of the same size. What is under it stays as it is, but
@@ -282,22 +230,16 @@ class _EmptyPlace extends StatelessWidget {
   );
 }
 
-/// A card while it is arranged: its name, and buttons to resize and hide it.
+/// A card while it is arranged: its name, and a button to hide it.
 class _Face extends StatelessWidget {
   const new(
     this.card, {
-    required this.isNarrow,
-    required this.onResize,
     required this.onHide,
     required this.onMoveUp,
     required this.onMoveDown,
   });
 
   final HomeCard card;
-  final bool isNarrow;
-
-  /// Null for a card that always needs the whole width.
-  final VoidCallback? onResize;
   final VoidCallback onHide;
 
   /// For screen readers, in place of dragging.
@@ -320,24 +262,13 @@ class _Face extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Space.xs),
         child: Row(
           children: [
-            if (onResize case final onResize?)
-              IconButton(
-                tooltip: isNarrow ? l10n.fullWidth : l10n.halfWidth,
-                onPressed: onResize,
-                icon: Icon(
-                  isNarrow
-                      ? Icons.open_in_full_outlined
-                      : Icons.close_fullscreen_outlined,
-                ),
-              )
-            else
-              SizedBox(
-                width: 48,
-                child: Icon(
-                  Icons.drag_indicator_outlined,
-                  color: colors.onSurfaceVariant,
-                ),
+            SizedBox(
+              width: 48,
+              child: Icon(
+                Icons.drag_indicator_outlined,
+                color: colors.onSurfaceVariant,
               ),
+            ),
             Expanded(
               child: Semantics(
                 container: true,

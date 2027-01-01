@@ -16,12 +16,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navPrayers => 'নামাজ';
 
   @override
-  String get navQuran => 'কুরআন';
-
-  @override
-  String get navAthkar => 'জিকির';
-
-  @override
   String get navAlarms => 'অ্যালার্ম';
 
   @override
@@ -212,9 +206,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';
 
   @override
-  String get doneToday => 'আজকের পড়া শেষ';
-
-  @override
   String get calendar => 'ক্যালেন্ডার';
 
   @override
@@ -280,9 +271,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get everyDay => 'প্রতিদিন';
-
-  @override
-  String get ringsOnce => 'কোনো দিন বাছা হয়নি, তাই একবার বাজবে।';
 
   @override
   String nextRings(String date, String time) {
@@ -392,95 +380,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get morningAthkar => 'সকালের জিকির';
-
-  @override
-  String get eveningAthkar => 'সন্ধ্যার জিকির';
-
-  @override
-  String get afterPrayerAthkar => 'নামাজের পরের জিকির';
-
-  @override
-  String get athkarReminderBody => 'Ascend খুলে পড়তে ট্যাপ করুন।';
-
-  @override
-  String get searchAthkar => 'জিকির খুঁজুন';
-
-  @override
-  String get allAthkar => 'সব জিকির';
-
-  @override
-  String get timeForThis => 'এখন এগুলোর সময়';
-
-  @override
   String get noResults => 'কিছু পাওয়া যায়নি';
 
   @override
   String get textSize => 'লেখার আকার';
 
   @override
-  String get startAgain => 'আবার শুরু করুন';
-
-  @override
   String get progress => 'অগ্রগতি';
-
-  @override
-  String get sessionDone => 'সব শেষ। আল্লাহ কবুল করুন।';
-
-  @override
-  String get countRepetition => 'একবার গুনুন';
-
-  @override
-  String get searchQuran => 'সূরা ও আয়াত খুঁজুন';
-
-  @override
-  String get surahs => 'সূরা';
-
-  @override
-  String get juz => 'পারা';
-
-  @override
-  String get bookmarks => 'বুকমার্ক';
-
-  @override
-  String get meccan => 'মাক্কি';
-
-  @override
-  String get medinan => 'মাদানি';
-
-  @override
-  String ayahCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count আয়াত',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String juzNumber(int number) {
-    return 'পারা $number';
-  }
-
-  @override
-  String hizbNumber(int number) {
-    return 'হিজব $number';
-  }
-
-  @override
-  String pageNumber(int number) {
-    return 'পৃষ্ঠা $number';
-  }
-
-  @override
-  String get noBookmarks => 'বুকমার্ক করতে পড়ার সময় কোনো আয়াতে ট্যাপ করুন।';
-
-  @override
-  String get addBookmark => 'বুকমার্ক যোগ করুন';
-
-  @override
-  String get removeBookmark => 'বুকমার্ক সরান';
 
   @override
   String get searchSettings => 'সেটিংসে খুঁজুন';
@@ -780,32 +686,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get volumeRamp => 'ধীরে শুরু';
 
   @override
-  String get morningEnds => 'সকাল শেষ হয়';
-
-  @override
-  String get eveningStarts => 'সন্ধ্যা শুরু হয়';
-
-  @override
-  String get eveningEnds => 'সন্ধ্যা শেষ হয়';
-
-  @override
-  String get counter => 'কাউন্টার';
-
-  @override
-  String get haptics => 'গোনার সময় কম্পন';
-
-  @override
-  String get dailyReset => 'প্রতিদিন নতুন করে শুরু';
-
-  @override
-  String get dailyResetHint =>
-      'সব জিকিরের গণনা ফজরে মুছে যায়, আর নামাজের পরের জিকিরের গণনা প্রতি নামাজে।';
-
-  @override
   String get font => 'ফন্ট';
 
   @override
-  String get keepAwake => 'পড়ার সময় স্ক্রিন চালু রাখুন';
+  String get addFont => 'ফন্ট যোগ করুন';
+
+  @override
+  String get addFontHint => 'এই ফোনের একটি TTF বা OTF ফাইল।';
+
+  @override
+  String get fontFailed =>
+      'এই ফন্টটি যোগ করা যায়নি। একটি TTF বা OTF ফাইল বেছে নিন।';
+
+  @override
+  String get deleteFontHint =>
+      'এটি Ascend থেকে সরানো হবে। যে ফাইল থেকে যোগ করেছিলেন তা থাকবে।';
 
   @override
   String get hijriCalendar => 'হিজরি ক্যালেন্ডার';
@@ -1116,7 +1011,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'আপনার সবকিছু একটি ফাইলে সেভ করে: সেটিংস, অবস্থান, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি, গণনা, আপনার যোগ করা শব্দ ও অ্যাপের আইকন।';
+      'আপনার সবকিছু একটি ফাইলে সেভ করে: সেটিংস, অবস্থান, অ্যালার্ম, আপনার যোগ করা শব্দ ও ফন্ট এবং অ্যাপের আইকন।';
 
   @override
   String get exported => 'ব্যাকআপ সেভ হয়েছে';
@@ -1136,7 +1031,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get resetHint =>
-      'আপনার সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা, অ্যালার্ম ও বুকমার্ক থাকে।';
+      'আপনার সময়ের সংশোধন, রিমাইন্ডার ও বাকি সব সেটিংস মুছে দেয়। অবস্থান, ভাষা ও অ্যালার্ম থাকে।';
 
   @override
   String get about => 'পরিচিতি';
@@ -1330,42 +1225,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monochrome => 'একরঙা';
 
   @override
-  String get tasbeeh => 'জিকির কাউন্টার';
-
-  @override
-  String get tasbeehHint => 'সূত্রসহ জিকির গুনুন';
-
-  @override
-  String get beforeSleep => 'ঘুমের আগে';
-
-  @override
   String get goal => 'আমার লক্ষ্য';
-
-  @override
-  String get noGoal => 'লক্ষ্য নেই';
-
-  @override
-  String get noNarratedCount =>
-      'এর জন্য কোনো সংখ্যা বর্ণিত নেই, তাই লক্ষ্য আপনার নিজের পছন্দ।';
-
-  @override
-  String roundsDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count দফা সম্পূর্ণ',
-      zero: 'এখনো কোনো দফা নেই',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String todayCount(String count) {
-    return 'আজ: $count';
-  }
-
-  @override
-  String get undoCount => 'একটি ফেরান';
 
   @override
   String get moon => 'চাঁদ';
@@ -1407,40 +1267,12 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার টাইম জোনে হিসাব করা। হিজরি মাস শুরু হয় নতুন হিলালে, অমাবস্যার এক বা একাধিক দিন পর, তাই তারিখ কিছুটা আলাদা।';
 
   @override
-  String get chooseDhikr => 'অন্য জিকির বেছে নিন';
-
-  @override
-  String get hapticStrength => 'কম্পনের শক্তি';
-
-  @override
-  String get hapticMilestones => 'শুধু গণনা পূর্ণ হলে';
-
-  @override
-  String get hapticMilestonesHint =>
-      'প্রতি গণনায় নয়, একটি বাক্য বা দফা শেষ হলে কম্পন হয়।';
-
-  @override
-  String get hapticHint => 'নীরব মোডে কম্পন হয় না।';
-
-  @override
-  String get hapticUnsupported => 'এই ডিভাইসে কম্পন হয় না।';
-
-  @override
   String resetToDefault(String label) {
     return '$label রিসেট করুন';
   }
 
   @override
-  String get motionAndProgress => 'অ্যানিমেশন ও অগ্রগতি';
-
-  @override
   String get animationSpeed => 'অ্যানিমেশনের গতি';
-
-  @override
-  String get progressThickness => 'অগ্রগতি বারের পুরুত্ব';
-
-  @override
-  String get tapToTry => 'পরখ করতে সংখ্যায় ট্যাপ করুন';
 
   @override
   String get alarmVolume => 'অ্যালার্মের ভলিউম';
@@ -1463,37 +1295,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get arabicFont => 'আরবি ফন্ট';
-
-  @override
-  String get interfaceFont => 'অ্যাপের ফন্ট';
-
-  @override
-  String get phoneFont => 'ফোনের ফন্ট';
-
-  @override
   String get defaultLabel => 'ডিফল্ট';
 
   @override
-  String get fontSample => 'সর্বোত্তম কথা আল্লাহর স্মরণ।';
-
-  @override
-  String get interfaceFontHint =>
-      'মেনু, শিরোনাম ও অনুবাদের জন্য। যে ফন্টে অক্ষর নেই, সেখানে ফোনের ফন্ট ব্যবহৃত হয়।';
-
-  @override
-  String get quranFontHint =>
-      'শুধু উসমানি লিপির সব চিহ্নযুক্ত ফন্ট দেখানো হয়।';
-
-  @override
   String get minutesUnit => 'মিনিট';
-
-  @override
-  String get hapticFollow => 'ফোনের স্পর্শ কম্পন অনুসরণ করুন';
-
-  @override
-  String get hapticFollowHint =>
-      'ফোনের সেটিংসে স্পর্শ কম্পন বন্ধ থাকলে গোনার সময়ও কম্পন হয় না।';
 
   @override
   String get deliveryVibrate => 'শুধু কম্পন';
@@ -1589,37 +1394,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dndTurnsOff => 'বিরক্ত করবেন না বন্ধ হয়';
 
   @override
-  String get readingLayout => 'বিন্যাস';
-
-  @override
-  String get layoutFlowing => 'টানা লেখা';
-
-  @override
-  String get pageColor => 'পৃষ্ঠার রং';
-
-  @override
-  String get pageApp => 'অ্যাপের মতো';
-
-  @override
-  String get pageSepia => 'সেপিয়া';
-
-  @override
-  String get pageNight => 'উষ্ণ গাঢ়';
-
-  @override
-  String get goTo => 'যান';
-
-  @override
   String get page => 'পৃষ্ঠা';
-
-  @override
-  String get textAndPage => 'লেখা ও পৃষ্ঠা';
-
-  @override
-  String get copyVerse => 'আয়াত কপি করুন';
-
-  @override
-  String get copied => 'কপি হয়েছে';
 
   @override
   String get highLatitudeHint =>
@@ -1644,64 +1419,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get firstReading => 'আমার পাঠ';
-
-  @override
   String get readings => 'পাঠসমূহ';
 
   @override
-  String get readingsHint =>
-      'হোম থেকে কুরআন খুললে আপনার স্থান মনে রাখা হয় এবং লক্ষ্যে গণনা হয়। কোনো সূরা, বুকমার্ক বা অনুসন্ধানের ফল খুললে কিছুই বদলায় না।';
-
-  @override
-  String get newReading => 'নতুন পাঠ';
-
-  @override
-  String get editReading => 'পাঠ সম্পাদনা';
-
-  @override
-  String get readingName => 'নাম';
-
-  @override
-  String get readingNameHint => 'যেমন, মুখস্থ';
-
-  @override
-  String get startsAt => 'শুরু';
-
-  @override
-  String get lastVerseRead => 'সর্বশেষ পড়া আয়াত';
-
-  @override
-  String get surah => 'সূরা';
-
-  @override
-  String get verse => 'আয়াত';
-
-  @override
-  String get deleteReading => 'পাঠ মুছুন';
-
-  @override
-  String get deleteReadingHint =>
-      'এর স্থান ও অগ্রগতি মুছে যাবে। আপনার লক্ষ্য ও ধারাবাহিকতা থাকবে।';
-
-  @override
-  String yourPlace(String place) {
-    return 'আপনার স্থান: $place';
-  }
-
-  @override
   String get continueLabel => 'চালিয়ে যান';
-
-  @override
-  String get startReading => 'পড়া শুরু করুন';
-
-  @override
-  String quartersOf(String juz) {
-    return '$juz-এর চার ভাগ';
-  }
-
-  @override
-  String get bookmarkRemoved => 'বুকমার্ক সরানো হয়েছে';
 
   @override
   String get accuracyHigh => 'উচ্চ নির্ভুলতা';
@@ -1751,48 +1472,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'রিমাইন্ডার শব্দ বা আজানের বদলে কম্পন করে। অ্যালার্ম আগের মতোই বাজে।';
 
   @override
-  String get layoutVerses => 'আয়াতের তালিকা';
-
-  @override
-  String get layoutAyah => 'এক এক আয়াত';
-
-  @override
-  String get dailyGoal => 'দৈনিক লক্ষ্য';
-
-  @override
-  String get dailyGoalHint =>
-      'হোম থেকে কুরআন খুলে পড়া আয়াত গণনা হয়, প্রতিটি দিনে একবার। এটি শুধু আপনিই দেখেন।';
-
-  @override
-  String versesToday(String count, String goal) {
-    return 'আজ $goal-এর মধ্যে $count আয়াত';
-  }
-
-  @override
-  String daysInARow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'টানা $count দিন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalReached => 'আজকের লক্ষ্য পূরণ হয়েছে';
-
-  @override
-  String surahFinished(String surah) {
-    return '$surah শেষ হয়েছে';
-  }
-
-  @override
-  String get quranFinished => 'আপনি পুরো কুরআন শেষ করেছেন';
-
-  @override
-  String get quranFinishedDetail => 'আপনার পরের পাঠ এখন শুরু।';
-
-  @override
   String get toYourRight => 'আপনার ডানে';
 
   @override
@@ -1800,9 +1479,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get backToTop => 'ওপরে ফিরুন';
-
-  @override
-  String get returnToVerse => 'ফিরে যান';
 
   @override
   String get gregorian => 'গ্রেগরিয়ান';
@@ -1830,14 +1506,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রতিটি নামাজ আপনার ক্যালেন্ডারে যোগ করে। এখানে স্থান বা পদ্ধতি বদলালে সেগুলো বদলায় না।';
 
   @override
-  String get importHint =>
-      'এই ফোনের সেটিংস, অ্যালার্ম, বুকমার্ক ও অগ্রগতি বদলে দেয়।';
+  String get importHint => 'এই ফোনের সেটিংস ও অ্যালার্ম বদলে দেয়।';
 
   @override
   String get prayerTimes => 'নামাজের সময়';
-
-  @override
-  String get saveAthkar => 'এই জিকিরগুলো সংরক্ষণ করুন';
 
   @override
   String get saved => 'সেভ করা';
@@ -1846,60 +1518,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get share => 'শেয়ার করুন';
 
   @override
-  String get asImage => 'ছবি হিসেবে শেয়ার বা সংরক্ষণ করুন';
-
-  @override
-  String get imageSquare => 'বর্গাকার';
-
-  @override
-  String get imagePortrait => 'লম্বা';
-
-  @override
-  String get imageStory => 'স্টোরি';
-
-  @override
-  String get translation => 'অনুবাদ';
-
-  @override
-  String get translationHint =>
-      'ইংরেজিতে, কুরআন, জিকির ও কাউন্টারের আরবির নিচে।';
-
-  @override
-  String get translationByTap => 'টানা লেখায় পড়তে আয়াতে চাপুন।';
-
-  @override
-  String get transliteration => 'লাতিন হরফে উচ্চারণ';
-
-  @override
-  String get reward => 'ফজিলত';
-
-  @override
-  String get transliterationHint =>
-      'আরবির উচ্চারণ লাতিন হরফে: কাউন্টার এবং সকাল, সন্ধ্যা ও নামাজের পরের জিকিরের জন্য।';
-
-  @override
-  String get belowArabic => 'আরবির নিচে';
-
-  @override
-  String get sizeBelowArabic => 'আরবির নিচের লেখার আকার';
-
-  @override
-  String get rewardHint => 'হাদিসে যে ফজিলতের কথা আছে, বা সে বিষয়ে একটি টীকা।';
-
-  @override
-  String get meaningAndTafsir => 'অর্থ ও তাফসির';
-
-  @override
   String get textColor => 'লেখার রং';
-
-  @override
-  String get alignLeft => 'বামে সারিবদ্ধ';
-
-  @override
-  String get alignCenter => 'মাঝখানে';
-
-  @override
-  String get alignRight => 'ডানে সারিবদ্ধ';
 
   @override
   String get fileFailed => 'কাজটি হয়নি। ফোনের জায়গা হয়তো পূর্ণ।';
@@ -1911,9 +1530,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gradeHasan => 'হাসান (উত্তম)';
 
   @override
-  String get companionWords => 'একজন সাহাবির কথা';
-
-  @override
   String get openSource => 'ব্রাউজারে উৎস খুলুন';
 
   @override
@@ -1921,42 +1537,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get suggestions => 'পরামর্শ';
-
-  @override
-  String get topicDaily => 'দৈনন্দিন জীবন';
-
-  @override
-  String get topicFood => 'খাবার ও রোজা';
-
-  @override
-  String get topicHajj => 'হজ ও কুরবানি';
-
-  @override
-  String get topicHardship => 'দুশ্চিন্তা ও সুরক্ষা';
-
-  @override
-  String get topicIllness => 'অসুস্থতা ও মৃত্যু';
-
-  @override
-  String get topicPeople => 'মানুষ ও মজলিস';
-
-  @override
-  String get topicPraise => 'ক্ষমা ও প্রশংসা';
-
-  @override
-  String get topicPrayer => 'নামাজ ও মসজিদ';
-
-  @override
-  String get topicSleep => 'ঘুম ও জাগরণ';
-
-  @override
-  String get topicTravel => 'সফর';
-
-  @override
-  String get topicWeather => 'আবহাওয়া ও নতুন চাঁদ';
-
-  @override
-  String get unsaveAthkar => 'সেভ থেকে সরান';
 
   @override
   String untilNext(String prayer) {
@@ -2072,9 +1652,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get alarmScreenBlockedWhy =>
       'বাজতে থাকা অ্যালার্ম লক স্ক্রিনে না-ও দেখা যেতে পারে।';
-
-  @override
-  String get sharedWithMorning => 'এটি সকালের জিকিরেও গণনা হয়।';
 
   @override
   String get compassName => 'কম্পাস';
@@ -2254,7 +1831,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsLostBody =>
-      'সেগুলো পড়া যায়নি এবং ডিফল্ট মানে ফিরে গেছে। আপনার অ্যালার্ম, বুকমার্ক ও পড়ার অগ্রগতি বদলায়নি। আপনার শহর ও রিমাইন্ডার দেখে নিন।';
+      'সেগুলো পড়া যায়নি এবং ডিফল্ট মানে ফিরে গেছে। আপনার অ্যালার্ম বদলায়নি। আপনার শহর ও রিমাইন্ডার দেখে নিন।';
 
   @override
   String get damagedAlarms =>
@@ -2331,7 +1908,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get resetConfirm =>
-      'আপনার সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা, অ্যালার্ম, বুকমার্ক, পড়ার অগ্রগতি ও গণনা থাকবে।';
+      'আপনার সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা ও অ্যালার্ম থাকবে।';
 
   @override
   String get undoReplace => 'ফিরিয়ে আনা বা রিসেট বাতিল করুন';
@@ -2361,9 +1938,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get timeZoneUnknown => 'তালিকা থেকে একটি টাইম জোন বেছে নিন।';
 
   @override
-  String get startAgainHint => 'এই আজকারের সব গণনা মুছে যাবে।';
-
-  @override
   String get wrongAnswer => 'সঠিক হয়নি। আবার চেষ্টা করুন।';
 
   @override
@@ -2386,12 +1960,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get ownColor => 'নিজের পছন্দের রং';
-
-  @override
-  String get ownPicture => 'নিজের পছন্দের ছবি';
-
-  @override
-  String get pictureFailed => 'এই ছবিটি খোলা যায়নি। অন্য একটি চেষ্টা করুন।';
 
   @override
   String get accentShades =>
@@ -2418,11 +1986,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get qiblaAhead => 'কিবলা মোটামুটি আপনার সামনে।';
 
   @override
-  String searchLimited(String count) {
-    return 'শুধু প্রথম $countটি আয়াত দেখানো হচ্ছে। ফলাফল কমাতে আরেকটি শব্দ যোগ করুন।';
-  }
-
-  @override
   String get settingsReset => 'সেটিংস শুরুর অবস্থায় ফিরেছে';
 
   @override
@@ -2432,7 +1995,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pageReset => 'এই পৃষ্ঠা শুরুর অবস্থায় ফিরেছে';
 
   @override
-  String get remindersOnHint => 'নামাজ, জিকির ও অন্যান্য সময়ের জন্য।';
+  String get remindersOnHint => 'নামাজ ও অন্যান্য সময়ের জন্য।';
 
   @override
   String get remindersOffHint =>
@@ -2552,39 +2115,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get morningEndsHint =>
-      'হোম পেজ ফজর থেকে তখন পর্যন্ত সকালের জিকির দেখায়।';
-
-  @override
-  String get eveningHint =>
-      'হোম পেজ এই দুই সময়ের মধ্যে সন্ধ্যার জিকির দেখায়।';
-
-  @override
-  String arrivesAfter(String prayer) {
-    return '$prayer-এর পরে আসে।';
-  }
-
-  @override
-  String get tapOpensAthkar => 'ট্যাপ করলে জিকির খোলে।';
-
-  @override
-  String get athkarSoundHint =>
-      'শব্দ ও কম্পন নোটিফিকেশন সেটিংসের “সব নামাজ”-এর মতো।';
-
-  @override
-  String get dailyResetOffHint =>
-      '“আবার শুরু করুন” বেছে না নেওয়া পর্যন্ত গণনা থাকে। জিকির কাউন্টার তবু ফজরে মুছে যায়।';
-
-  @override
-  String get counterSettings => 'কাউন্টারের সেটিংস';
-
-  @override
-  String get keepAwakeHint => 'বেশি ব্যাটারি খরচ হয়।';
-
-  @override
-  String get goToPageOrJuz => 'কোনো পৃষ্ঠা বা পারায় যান';
-
-  @override
   String get languageHint => 'অ্যাপ, নোটিফিকেশন ও উইজেটের জন্য।';
 
   @override
@@ -2594,9 +2124,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get firstWeekdayHint => 'ক্যালেন্ডার ও দিনের তালিকার জন্য।';
-
-  @override
-  String get thicknessHint => 'জিকির ও কুরআনের বার ও বৃত্তের জন্য।';
 
   @override
   String get animationSpeedHint =>
@@ -2662,87 +2189,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে।';
 
   @override
-  String get memorize => 'মুখস্থ করুন';
-
-  @override
-  String get memorizeIntro =>
-      'কয়েকটি আয়াত মুখস্থ করুন, ভুলে যাওয়ার আগেই Ascend সেগুলো আবার সামনে আনবে।';
-
-  @override
-  String get memorizeTeacher =>
-      'Ascend আপনাকে শুনতে পায় না। উচ্চারণ একজন শিক্ষকের কাছে শিখুন।';
-
-  @override
-  String get memorizeChoose => 'কী মুখস্থ করবেন বেছে নিন';
-
-  @override
-  String get memorizeNone => 'একটি ছোট সূরা দিয়ে শুরু করুন';
-
-  @override
-  String ofVerses(String count, String total) {
-    return '$total-এর মধ্যে $count আয়াত';
-  }
-
-  @override
-  String get addVerses => 'আয়াত যোগ করুন';
-
-  @override
-  String get someVerses => 'আয়াত';
-
-  @override
-  String get fromVerse => 'যে আয়াত থেকে';
-
-  @override
-  String get toVerse => 'যে আয়াত পর্যন্ত';
-
-  @override
-  String get knowAlready => 'এগুলো আমার আগেই মুখস্থ';
-
-  @override
-  String knowAlreadyHint(int count) {
-    return 'এগুলো আগামী $count দিনে ভাগ হয়ে পুনরাবৃত্তির জন্য আসবে।';
-  }
-
-  @override
-  String get memorizeFromHere => 'এখান থেকে মুখস্থ করুন';
-
-  @override
-  String get alreadyOnList => 'এই আয়াতগুলো আগেই আপনার তালিকায় আছে।';
-
-  @override
-  String versesAdded(String place) {
-    return '$place আপনার তালিকায় আছে';
-  }
-
-  @override
-  String get stopReviewing => 'পুনরাবৃত্তি বন্ধ করুন';
-
-  @override
-  String stopReviewingAsk(String place) {
-    return '$place পুনরাবৃত্তি বন্ধ করবেন? এর অগ্রগতি মুছে যাবে।';
-  }
-
-  @override
-  String stoppedReviewing(String place) {
-    return '$place আর পুনরাবৃত্তি হবে না';
-  }
-
-  @override
-  String get learnRead => 'আয়াতটি কয়েকবার পড়ুন, পারলে শব্দ করে।';
-
-  @override
-  String get learnEveryOther => 'একটি বাদে একটি শব্দ ঢাকা। পুরো আয়াতটি বলুন।';
-
-  @override
-  String get learnFirstWord => 'শুধু প্রথম শব্দটি দেখা যাচ্ছে।';
-
-  @override
-  String get learnMemory => 'এবার মুখস্থ থেকে।';
-
-  @override
-  String get learnJoined => 'এবার আগের আয়াতের সঙ্গে একসাথে।';
-
-  @override
   String get nextStep => 'পরবর্তী';
 
   @override
@@ -2752,535 +2198,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get skip => 'এড়িয়ে যান';
 
   @override
-  String get sayThenUncover => 'আয়াতটি বলুন, তারপর খুলুন।';
-
-  @override
-  String get showNextWord => 'পরের শব্দ দেখান';
-
-  @override
-  String get showVerse => 'আয়াত দেখান';
-
-  @override
-  String get howDidItGo => 'কেমন হলো?';
-
-  @override
-  String get neededHelp => 'সাহায্য লেগেছে';
-
-  @override
-  String get hesitated => 'থেমে থেমে';
-
-  @override
-  String get knewIt => 'মনে ছিল';
-
-  @override
-  String comesBackIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count দিন পর আবার আসবে',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get comesBackTomorrow => 'আগামীকাল আবার আসবে';
-
-  @override
-  String verseOf(String count, String total) {
-    return '$total-এর মধ্যে আয়াত $count';
-  }
-
-  @override
-  String get answersSaved => 'এ পর্যন্ত আপনার উত্তরগুলো সংরক্ষিত হয়েছে।';
-
-  @override
-  String get coveredWord => 'ঢাকা শব্দ';
-
-  @override
-  String coveredVerse(String verse) {
-    return 'আয়াত $verse, ঢাকা';
-  }
-
-  @override
-  String get doneForToday => 'আজকের মতো শেষ';
-
-  @override
-  String versesReviewed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count আয়াত পুনরাবৃত্তি',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesLearned(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count আয়াত মুখস্থ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextDue(String place, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'পরবর্তী: $place, $count দিন পর',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nextTomorrow(String place) {
-    return 'পরবর্তী: $place, আগামীকাল';
-  }
-
-  @override
-  String surahFirm(String surah) {
-    return '$surah পাকা হয়েছে';
-  }
-
-  @override
   String get close => 'বন্ধ করুন';
 
   @override
-  String reviewVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count আয়াত পুনরাবৃত্তি করুন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String learnVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count নতুন আয়াত মুখস্থ করুন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get nothingDue =>
-      'আজ পুনরাবৃত্তির কিছু নেই। আপনি নতুন কিছু মুখস্থ করতে পারেন।';
-
-  @override
-  String dueTomorrow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'আগামীকাল $count আয়াত পুনরাবৃত্তির জন্য আছে।',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String aboutMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'প্রায় $count মিনিট',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hifzNotStarted => 'শুরু হয়নি';
-
-  @override
-  String get hifzLearning => 'মুখস্থ চলছে';
-
-  @override
-  String get hifzNeedsReview => 'পুনরাবৃত্তি দরকার';
-
-  @override
-  String get hifzFirm => 'পাকা';
-
-  @override
-  String get hifzFirmMeaning =>
-      'পাকা: প্রতিটি আয়াত দুই সপ্তাহ আপনার মনে থেকেছে।';
-
-  @override
-  String get timePerDay => 'প্রতিদিনের সময়';
-
-  @override
-  String get timePerDayHint =>
-      'পুনরাবৃত্তিতে এই সময় পূর্ণ হলে নতুন আয়াত অপেক্ষা করে।';
-
-  @override
-  String reviewEvery(int count) {
-    return 'অন্তত প্রতি $count দিনে সবকিছু পুনরাবৃত্তি করুন';
-  }
-
-  @override
-  String get helpedBefore => 'নিচে দাগ দেওয়া শব্দে আগে সাহায্য লেগেছিল।';
-
-  @override
-  String get hadithAscend =>
-      'কুরআনের সঙ্গীকে বলা হবে: “পড়ো এবং উপরে ওঠো, আর ধীরে ধীরে পড়ো যেমন দুনিয়ায় পড়তে।”';
-
-  @override
-  String get hadithAscendSource => 'তিরমিযী 2914';
-
-  @override
-  String get hadithConstant =>
-      'আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা সবচেয়ে নিয়মিত, যদিও তা অল্প হয়।';
-
-  @override
-  String get hadithConstantSource => 'বুখারী 6464';
-
-  @override
-  String get hadithKeepGoing =>
-      'কুরআন নিয়মিত পুনরাবৃত্তি করতে থাকো। যাঁর হাতে আমার প্রাণ তাঁর শপথ, এটি দড়ি থেকে উটের ছুটে যাওয়ার চেয়েও দ্রুত চলে যায়।';
-
-  @override
-  String get hadithKeepGoingSource => 'বুখারী 5033';
-
-  @override
-  String get zad => 'যাদ';
-
-  @override
-  String get zadLine => 'আপনি যা পড়েন, মুখস্থ করেন ও বলেন';
-
-  @override
-  String get zadMeaning =>
-      'যাদ অর্থ সফরের পাথেয়। কুরআনে আছে, সর্বোত্তম পাথেয় হলো তাকওয়া (আল-বাকারা 197)।';
-
-  @override
-  String readVerses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count আয়াত পড়ুন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dhikrStep => 'এক দফা জিকির বা আপনার সকাল-সন্ধ্যার জিকির';
-
-  @override
-  String get carryOn => 'যেখানে থেমেছিলেন, সেখান থেকে চালিয়ে যান।';
-
-  @override
-  String progressOf(String count, String total) {
-    return '$total-এর মধ্যে $count';
-  }
-
-  @override
-  String get yourSurahs => 'আপনার 114টি সূরা';
-
-  @override
-  String versesReadLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'আয়াত পড়া হয়েছে',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String versesKnownLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'আয়াত মুখস্থ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lastFiveWeeks => 'গত 5 সপ্তাহ';
-
-  @override
-  String get restDayHint =>
-      'সপ্তাহে একদিন বাদ গেলে আপনার টানা দিনগুলো ভাঙে না।';
-
-  @override
-  String get showZad => 'যাদ দেখান';
-
-  @override
-  String get zadHidden => 'সব জায়গায় লুকানো। আপনার অগ্রগতি থেকে যায়।';
-
-  @override
-  String get dhikrThird => 'তৃতীয় ধাপ হিসেবে জিকির';
-
-  @override
-  String stepsDoneToday(String done, String total) {
-    return 'আজ $totalটির মধ্যে $doneটি ধাপ সম্পন্ন';
-  }
-
-  @override
-  String surahState(String surah, String state, String verses) {
-    return '$surah, $state, $verses';
-  }
-
-  @override
-  String get showOnHome => 'হোমে দেখান';
-
-  @override
-  String get showOnHomeHint => 'আজকের কাজ শেষ হলে সারিটি সরে যায়।';
-
-  @override
-  String get pause => 'বিরতি';
-
-  @override
-  String get pauseHint =>
-      'পুনরাবৃত্তি অপেক্ষা করে এবং কোনো রিমাইন্ডার আসে না। আপনার দিনগুলো থেকে যায়।';
-
-  @override
-  String get pauseOpen => 'যতক্ষণ না আমি আবার শুরু করি';
-
-  @override
-  String get pauseUntilDate => 'একটি তারিখ পর্যন্ত';
-
-  @override
-  String get paused => 'বিরতিতে আছে। আপনার দিনগুলো যেমন আছে তেমনই থাকে।';
-
-  @override
-  String welcomeBack(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'আবার স্বাগতম। আজ $countটি আয়াত দিয়ে শুরু।',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hadithAway =>
-      'বান্দা যখন অসুস্থ হয় বা সফর করে, তখন সে ঘরে ও সুস্থ অবস্থায় যা করত তা-ই তার জন্য লেখা হয়।';
-
-  @override
-  String get hadithAwaySource => 'বুখারী 2996';
-
-  @override
-  String get remindMe => 'আমাকে মনে করিয়ে দিন';
-
-  @override
-  String get remindAfterPrayer => 'কোনো নামাজের পর';
-
-  @override
-  String get remindAtTime => 'নির্দিষ্ট সময়ে';
-
-  @override
-  String get remindOnce => 'দিনে সর্বোচ্চ একবার, আর শেষ করে ফেললে নয়।';
-
-  @override
-  String get remindQuiet =>
-      'এটি আপনার নীরব সময়ে পড়ে, তাই কোনো রিমাইন্ডার আসবে না।';
-
-  @override
-  String dueForReview(String place) {
-    return '$place পুনরাবৃত্তির সময় হয়েছে';
-  }
-
-  @override
-  String readyToLearn(String place) {
-    return '$place মুখস্থ করার জন্য প্রস্তুত';
-  }
-
-  @override
   String get narrated => 'বর্ণিত';
-
-  @override
-  String get yourOwnGoal => 'আপনার নিজের লক্ষ্য';
-
-  @override
-  String get challengeKahf => 'সূরা কাহফের দশ আয়াত';
-
-  @override
-  String get challengeKahfTask => 'প্রথম দশটি মুখস্থ করুন।';
-
-  @override
-  String get challengeBaqara => 'সূরা বাকারার শেষাংশ';
-
-  @override
-  String get challengeBaqaraTask => 'শেষ দুই আয়াত মুখস্থ করুন।';
-
-  @override
-  String get challengeMulk => 'সূরা মুলক';
-
-  @override
-  String get challengeMulkTask => 'এর ৩০টি আয়াত মুখস্থ করুন, প্রতিদিন একটি।';
-
-  @override
-  String get challengeJuzAmma => 'আম্মা পারা';
-
-  @override
-  String get challengeJuzAmmaTask => 'এর ৩৭টি সূরা ধীরেসুস্থে মুখস্থ করুন।';
-
-  @override
-  String get challengeMonth => 'এক মাসে কুরআন';
-
-  @override
-  String get challengeMonthTask => 'প্রতিদিন প্রায় ২০ পৃষ্ঠা।';
-
-  @override
-  String get challengeRamadan => 'রমজানে কুরআন';
-
-  @override
-  String get challengeRamadanTask => 'এই মাসে পুরোটা পড়ুন।';
-
-  @override
-  String get challengeSteady => 'অল্প কিন্তু নিয়মিত';
-
-  @override
-  String get challengeSteadyTask => '৩০ দিনে একটি করে ধাপ।';
-
-  @override
-  String get challengeFirm => 'আবার পাকা';
-
-  @override
-  String get challengeFirmTask => 'যা পুনরাবৃত্তি দরকার সব করুন।';
-
-  @override
-  String get challengeMornings => 'সকালের এক সপ্তাহ';
-
-  @override
-  String get challengeMorningsTask => '৭ দিন আপনার সকালের যিকির।';
-
-  @override
-  String get challengeLengthHint =>
-      'দিনের সংখ্যা একটি প্রস্তাব। আপনি এটি বদলাতে পারেন।';
-
-  @override
-  String get stopChallenge => 'চ্যালেঞ্জ বন্ধ করুন';
-
-  @override
-  String challengeProgress(int done, int total) {
-    return '$totalটির মধ্যে $done';
-  }
-
-  @override
-  String get challengeOver =>
-      'দিনগুলো শেষ, আর আপনি যা করেছেন তা থেকে গেছে। চালিয়ে যাবেন?';
-
-  @override
-  String get carryOnButton => 'চালিয়ে যান';
-
-  @override
-  String get finishHere => 'এখানেই শেষ';
-
-  @override
-  String challengeComplete(String name) {
-    return 'চ্যালেঞ্জ সম্পন্ন: $name';
-  }
-
-  @override
-  String get inviteToChallenge => 'কাউকে এই চ্যালেঞ্জে আমন্ত্রণ জানান';
-
-  @override
-  String inviteMessage(String name, String link) {
-    return '$name, Ascend-এ: $link';
-  }
-
-  @override
-  String get inviteHint => 'লিংকে শুধু চ্যালেঞ্জের নাম থাকে।';
-
-  @override
-  String get unknownChallenge =>
-      'এই চ্যালেঞ্জ আপনার Ascend-এ নেই। আপডেট করলে কাজ হতে পারে।';
-
-  @override
-  String get milestones => 'মাইলফলক';
-
-  @override
-  String milestoneSurahs(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countটি সূরা মুখস্থ',
-      one: 'প্রথম সূরা মুখস্থ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneJuzAmma => 'আম্মা পারা মুখস্থ';
-
-  @override
-  String milestoneJuz(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count পারা মুখস্থ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneWholeQuran => 'পুরো কুরআন মুখস্থ';
-
-  @override
-  String get milestoneTeacher =>
-      'এমন উস্তাদকে শোনান যিনি তা সত্যায়ন করতে পারেন।';
-
-  @override
-  String milestoneReading(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'আপনি $count বার পুরো কুরআন পড়েছেন',
-      one: 'আপনি পুরো কুরআন পড়েছেন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get noMilestones => 'প্রথমটি আসবে আপনার প্রথম সূরার সঙ্গে।';
-
-  @override
-  String get hadithLastTwo =>
-      'যে ব্যক্তি রাতে সূরা বাকারার শেষ দুই আয়াত পাঠ করে, তা তার জন্য যথেষ্ট।';
-
-  @override
-  String get hadithLastTwoSource => 'বুখারী 5009, মুসলিম 807';
-
-  @override
-  String get hadithKahf =>
-      'যে ব্যক্তি সূরা কাহফের প্রথম দশ আয়াত মুখস্থ করে, সে দাজ্জাল থেকে রক্ষা পায়।';
-
-  @override
-  String get hadithKahfSource => 'মুসলিম 809';
-
-  @override
-  String get hadithMulk =>
-      'কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করেছে, যতক্ষণ না তাকে ক্ষমা করা হয়েছে। সেটি সূরা মুলক।';
-
-  @override
-  String get hadithMulkSource => 'তিরমিযী 2891';
-
-  @override
-  String get hadithMonth =>
-      'নবী ﷺ আবদুল্লাহ ইবনে আমরকে এক মাসে কুরআন পড়তে বলেছিলেন। তিনি আরও বেশি পারবেন বললে, তিনি সাত দিনে পড়তে বলেন, এর কমে নয়।';
-
-  @override
-  String get hadithMonthSource => 'বুখারী 5054';
-
-  @override
-  String get hadithRamadan =>
-      'জিবরীল রমজানের প্রতি রাতে নবী ﷺ-এর সঙ্গে সাক্ষাৎ করে তাঁর সঙ্গে কুরআন চর্চা করতেন।';
-
-  @override
-  String get hadithRamadanSource => 'বুখারী 1902, মুসলিম 2308';
-
-  @override
-  String get challengeLength => 'মেয়াদ';
-
-  @override
-  String get challengeRamadanLater => 'রমজানে এটি শুরু করা যাবে।';
-
-  @override
-  String get challengeNothingToReview => 'এখন কিছু পুনরাবৃত্তির দরকার নেই।';
 
   @override
   String get editAlarm => 'অ্যালার্ম সম্পাদনা';
@@ -3296,29 +2217,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get wakeForFajrHint => 'পরে “অ্যালার্ম” থেকে এটি বদলানো যাবে।';
 
   @override
-  String get countAnywhere => 'গুনতে যেকোনো জায়গায় ট্যাপ করুন।';
-
-  @override
   String get done => 'সম্পন্ন';
 
   @override
-  String get showNames => 'নাম দেখান';
-
-  @override
-  String get showStars => 'তারকা দেখান';
-
-  @override
   String get on => 'চালু';
-
-  @override
-  String athkarCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countটি জিকির',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get onTime => 'ঠিক সময়ে';
@@ -3361,9 +2263,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get halfWidth => 'অর্ধেক প্রস্থ';
-
-  @override
-  String get fullWidth => 'পূর্ণ প্রস্থ';
 
   @override
   String get hiddenCards => 'লুকানো কার্ড';

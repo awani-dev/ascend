@@ -1,9 +1,6 @@
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
-import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
-import 'package:ascend/features/settings/domain/appearance_settings.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,9 +12,10 @@ import '../support/tester.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    final figtree = FontLoader('Figtree')
-      ..addFont(rootBundle.load('assets/fonts/Figtree-Variable.ttf'));
-    await figtree.load();
+    // The one of the tests is far wider than real ones.
+    final inter = FontLoader('Inter')
+      ..addFont(rootBundle.load('assets/fonts/Inter-Variable.ttf'));
+    await inter.load();
   });
 
   Future<void> open(
@@ -72,107 +70,25 @@ void main() {
           ),
         )
         .height;
-    // A font of the app, as the one of the tests is far wider than real ones.
-    const settings = AppSettings(
-      onboarded: true,
-      place: algiers,
-      appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
-    );
     const size = Size(320, 640);
-    await open(tester, '/reliability', settings: settings, size: size);
+    await open(tester, '/reliability', size: size);
     final single = height();
     await tester.leave();
-    await open(
-      tester,
-      '/reliability',
-      settings: settings,
-      size: size,
-      scale: 2,
-    );
+    await open(tester, '/reliability', size: size, scale: 2);
     expect(height(), greaterThan(single * 2));
     expect(tester.takeException(), isNull);
     await tester.leave();
   });
 
-  testWidgets('the fullest home is in view on a common phone', (tester) async {
-    tester.view.padding = const FakeViewPadding(top: 37);
-    // Athkar that are due at the same time.
-    await open(
-      tester,
-      '/',
-      size: const Size(376, 830),
-      hour: 17,
-      settings: const AppSettings(
-        onboarded: true,
-        place: algiers,
-        appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
-      ),
-    );
-    expect(find.textContaining('Day ends in 1 h 10 min'), findsOneWidget);
+  testWidgets('home fills the screen of a common phone', (tester) async {
+    await open(tester, '/', size: const Size(376, 830), hour: 17);
     final last = find.ancestor(
-      of: find.text('Evening athkar'),
+      of: find.textContaining('Day ends in 1 h 10 min'),
       matching: find.byType(Card),
     );
-    expect(
-      tester.getRect(last).bottom,
-      lessThan(tester.getRect(find.byType(NavigationBar)).top),
-    );
+    final bar = tester.getRect(find.byType(NavigationBar));
+    expect(tester.getRect(last).bottom, closeTo(bar.top - 8, 1));
     await tester.leave();
-  });
-
-  testWidgets('cards of home are equally high, and large text gets room', (
-    tester,
-  ) async {
-    Size card(String text) => tester.getSize(
-      find
-          .ancestor(of: find.textContaining(text), matching: find.byType(Card))
-          .first,
-    );
-    const settings = AppSettings(
-      onboarded: true,
-      place: algiers,
-      appearance: AppearanceSettings(interfaceFont: InterfaceFont.figtree),
-    );
-    const size = Size(376, 830);
-    await open(tester, '/', size: size, settings: settings);
-    for (final text in [
-      ...['Memorize', 'After-prayer athkar'],
-    ]) {
-      expect(card(text).height, card('Quran').height, reason: text);
-    }
-    expect(card('Quran').height, greaterThanOrEqualTo(56));
-    expect(card('Quran').width, card('Memorize').width);
-    await tester.leave();
-    await open(tester, '/', size: size, settings: settings, scale: 1.5);
-    expect(card('Quran').width, card('After-prayer athkar').width);
-    await tester.leave();
-  });
-
-  testWidgets('home fills the screen, with more or fewer cards', (
-    tester,
-  ) async {
-    for (final hasDay in [true, false]) {
-      await open(
-        tester,
-        '/',
-        size: const Size(376, 830),
-        settings: AppSettings(
-          onboarded: true,
-          place: algiers,
-          appearance: const AppearanceSettings(
-            interfaceFont: InterfaceFont.figtree,
-          ),
-          home: HomeLayout(hidden: {if (!hasDay) HomeCard.day}),
-        ),
-      );
-      final last = find.ancestor(
-        of: find.text('Memorize'),
-        matching: find.byType(Card),
-      );
-      final bar = tester.getRect(find.byType(NavigationBar));
-      expect(tester.getRect(last).bottom, closeTo(bar.top - 8, 1));
-      await tester.leave();
-    }
   });
 
   testWidgets('home fits a phone on its side, also with large text', (

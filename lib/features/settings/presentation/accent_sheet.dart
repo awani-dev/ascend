@@ -4,7 +4,6 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
-import 'package:ascend/features/athkar/presentation/count_button.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/accent_wheel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -149,7 +148,13 @@ class _Look extends StatelessWidget {
               ],
             ),
             const SizedBox(height: Space.md),
-            const CountBar([0.6]),
+            LinearProgressIndicator(
+              value: 0.6,
+              minHeight: 8,
+              borderRadius: Corners.bar,
+              color: colors.primary,
+              backgroundColor: colors.surfaceContainerHighest,
+            ),
           ],
         ),
       ),

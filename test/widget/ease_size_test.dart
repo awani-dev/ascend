@@ -3,7 +3,6 @@ import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +14,7 @@ import '../support/tester.dart';
 
 void main() {
   setUpAll(() async {
-    for (final font in ['Lexend', 'Inter']) {
+    for (final font in ['Cairo', 'Inter']) {
       await (FontLoader(
         font,
       )..addFont(rootBundle.load('assets/fonts/$font-Variable.ttf'))).load();
@@ -74,16 +73,16 @@ void main() {
     final router = GoRouter.of(bar);
     final settings = ProviderScope.containerOf(bar)
         .read(settingsProvider.notifier);
-    Future<void> choose(InterfaceFont font) => settings.change(
-      (s) => s.copyWith(appearance: s.appearance.copyWith(interfaceFont: font)),
+    Future<void> choose(String? font) => settings.change(
+      (s) => s.copyWith(appearance: s.appearance.copyWith(font: () => font)),
     );
-    await choose(InterfaceFont.lexend);
+    await choose('Cairo');
     router.go('/alarms');
     await tester.settle();
     expect(find.text('3 hours 42 minutes before Fajr'), findsOneWidget);
     router.go('/settings');
     await tester.settle();
-    await choose(InterfaceFont.inter);
+    await choose(null);
     await tester.settle();
     router.go('/alarms');
     await tester.pump();

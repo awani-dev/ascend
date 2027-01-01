@@ -4,7 +4,6 @@ import 'package:ascend/features/notifications/domain/notification_settings.dart'
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
-import 'package:ascend/features/quran/domain/quran.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -174,37 +173,12 @@ void main() {
         defaults: ReminderRule(soundId: 'soft'),
       ),
     ).toJson()..remove('doNotDisturb');
-    for (final (section, keys) in [
-      ('quran', ['layout', 'page']),
-    ]) {
-      keys.forEach((json[section]! as Map<String, Object?>).remove);
-    }
     final notifications = json['notifications']! as Map<String, Object?>;
     (notifications['defaults']! as Map<String, Object?>).remove('vibration');
-    ((json['athkar']! as Map<String, Object?>)['haptics']!
-            as Map<String, Object?>)
-        .remove('followSystem');
 
     final read = AppSettings.tryParse(json).valueOrNull!;
     expect(read.notifications.defaults.soundId, 'soft');
     expect(read.notifications.defaults.vibration, ReminderVibration.normal);
     expect(read.doNotDisturb.enabled, isFalse);
-    expect(read.quran.layout, QuranLayout.ayah);
-    expect(read.quran.page, QuranPage.app);
-    // Counting vibrates even where touch vibration is off.
-    expect(read.athkar.haptics.followSystem, isFalse);
-  });
-
-  test('a juz begins at its first verse', () {
-    QuranDivision quarter(int number, int surah, int ayah) =>
-        (quarter: number, start: (surah: surah, ayah: ayah), page: 1);
-    final quarters = [
-      for (var i = 1; i <= 8; i++) quarter(i, 1, i),
-      for (var i = 1; i <= 8; i++) quarter(8 + i, 2, 141 + i),
-    ];
-    expect(quarters.juzOf((surah: 1, ayah: 1)), 1);
-    expect(quarters.juzOf((surah: 2, ayah: 141)), 1);
-    expect(quarters.juzOf((surah: 2, ayah: 142)), 2);
-    expect(quarters.juzOf((surah: 114, ayah: 6)), 2);
   });
 }

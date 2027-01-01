@@ -64,8 +64,7 @@ Map<String, Object?> _toVersion3(Map<String, Object?> json) {
 }
 
 /// Version 2 replaced the small, medium and large text presets with sizes and
-/// the vibration switch with a strength, and added fonts, volumes, animation
-/// speed and the thickness of progress bars.
+/// added volumes and the animation speed.
 Map<String, Object?> _toVersion2(Map<String, Object?> json) {
   Map<String, Object?> section(String key) => {
     ...json[key]! as Map<String, Object?>,
@@ -73,28 +72,12 @@ Map<String, Object?> _toVersion2(Map<String, Object?> json) {
 
   // Notifications have the system's own text size since then.
   final notifications = section('notifications')..remove('textSize');
-  final athkar = section('athkar');
   return {
     ...json,
     'schema': 2,
-    'appearance': {
-      ...section('appearance'),
-      'arabicFont': 'amiri',
-      'interfaceFont': 'system',
-      'animationSpeed': 100,
-      'progressThickness': 100,
-    },
+    'appearance': {...section('appearance'), 'animationSpeed': 100},
     'notifications': {...notifications, 'adhanVolume': 100},
     'alarmDefaults': {...section('alarmDefaults'), 'volume': 100},
-    'athkar': {
-      ...athkar,
-      'haptics': {
-        'enabled': athkar['haptics']! as bool,
-        'intensity': 60,
-        'milestonesOnly': false,
-      },
-    },
-    'quran': {...section('quran'), 'font': 'amiriQuran'},
     if (json.containsKey('widget'))
       'widget': {
         ...section('widget'),

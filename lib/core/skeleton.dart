@@ -3,22 +3,17 @@ import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-enum _Shape { list, row, text }
-
 /// The outline of what is about to be there. Everything is read from the phone
 /// itself and is mostly there within a frame or two, which should not flicker,
 /// so it only appears when that takes long.
 class Skeleton extends StatelessWidget {
   /// Rows with a symbol, for a whole page.
-  const new({super.key}) : _shape = _Shape.list;
+  const new({super.key}) : _isRow = false;
 
   /// A single row, for a small part of a page.
-  const new row({super.key}) : _shape = _Shape.row;
+  const new row({super.key}) : _isRow = true;
 
-  /// Lines of a verse or a dhikr.
-  const new text({super.key}) : _shape = _Shape.text;
-
-  final _Shape _shape;
+  final bool _isRow;
 
   @override
   Widget build(BuildContext context) {
@@ -46,25 +41,16 @@ class Skeleton extends StatelessWidget {
                   baseColor: colors.surfaceContainerHighest,
                   highlightColor: colors.surfaceContainerLow,
                 ),
-          child: switch (_shape) {
-            _Shape.row => row,
-            // Cut off where the page ends, instead of an overflow.
-            _Shape.list => const SingleChildScrollView(
-              primary: false,
-              physics: NeverScrollableScrollPhysics(),
-              child: Column(children: [row, row, row, row, row, row, row, row]),
-            ),
-            _Shape.text => const SingleChildScrollView(
-              primary: false,
-              physics: NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.all(Space.xl),
-              // Arabic, in every language of the app.
-              child: Directionality(
-                textDirection: TextDirection.rtl,
-                child: Bone.multiText(lines: 6, fontSize: 28),
-              ),
-            ),
-          },
+          child: _isRow
+              ? row
+              // Cut off where the page ends, instead of an overflow.
+              : const SingleChildScrollView(
+                  primary: false,
+                  physics: NeverScrollableScrollPhysics(),
+                  child: Column(
+                    children: [row, row, row, row, row, row, row, row],
+                  ),
+                ),
         ),
       ),
     );

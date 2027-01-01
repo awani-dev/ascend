@@ -1,7 +1,6 @@
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
-import 'package:ascend/features/athkar/domain/athkar.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
@@ -227,13 +226,11 @@ void main() {
     List<PlannedReminder> plan(
       NotificationSettings notifications, {
       PlanLimits limits = PlatformPlanLimits.ios,
-      AthkarSettings athkar = const AthkarSettings(),
       Map<String, String> customSounds = const {},
     }) => planner.plan(
       schedule: fixed,
       settings: AppSettings(
         notifications: notifications,
-        athkar: athkar,
         customSounds: customSounds,
       ),
       now: now,
@@ -467,11 +464,10 @@ void main() {
                 soundId: id,
               ),
             ),
-            athkar: const AthkarSettings(morningReminder: Minutes(20)),
             customSounds: const {'mine.mp3': 'Adhan'},
           );
       final adhan = withSound(ReminderDelivery.adhan, 'mine.mp3');
-      expect(adhan.any((r) => r.id.endsWith('|morning')), isTrue);
+      expect(adhan.any((r) => r.id.endsWith('|a5')), isTrue);
       for (final reminder in adhan) {
         expect(
           reminder.soundId,
@@ -507,18 +503,6 @@ void main() {
         ),
         {ReminderDelivery.silent},
       );
-    });
-
-    test('athkar reminders follow Fajr and Asr', () {
-      final result = plan(
-        const NotificationSettings(defaults: ReminderRule(enabled: false)),
-        athkar: const AthkarSettings(
-          morningReminder: Minutes(20),
-          eveningReminder: Minutes(10),
-        ),
-      );
-      expect(result.first.at, local(_zone, 2026, 3, 10, 15, 55));
-      expect(result[1].at, local(_zone, 2026, 3, 11, 5, 20));
     });
 
     test('the master switch stops everything', () {
@@ -559,22 +543,6 @@ void main() {
         (c) => c.from == local(_zone, 2026, 2, 17, 18, 10),
       );
       expect((change.date.month, change.date.day), (9, 1));
-    });
-  });
-
-  group('athkar windows', () {
-    const windows = AthkarWindows();
-    const settings = AthkarSettings();
-
-    test('active set follows the prayer times', () {
-      AthkarPeriod? at(int hour, [int minute = 0]) => windows
-          .active(fixed, settings, local(_zone, 2026, 3, 10, hour, minute))
-          ?.period;
-      expect(at(4, 59), isNull);
-      expect(at(5), AthkarPeriod.morning);
-      expect(at(12, 30), isNull);
-      expect(at(15, 45), AthkarPeriod.evening);
-      expect(at(19, 40), isNull);
     });
   });
 }

@@ -8,8 +8,6 @@ import 'package:material_ui/material_ui.dart';
 /// Icons with parts that move, or that Material lacks.
 enum Glyph {
   clock,
-  book,
-  heart,
   alarm,
   gear,
   dawn,
@@ -39,11 +37,6 @@ class DrawnIcon extends StatelessWidget {
     Glyph.alarm => Transform.rotate(
       angle: sin(progress * 6 * pi) * (1 - progress) * 0.35,
       child: const Icon(Icons.alarm_outlined),
-    ),
-    // Beats twice.
-    Glyph.heart => Transform.scale(
-      scale: 1 + sin(progress * 2 * pi).abs() * (1 - progress) * 0.3,
-      child: const Icon(Icons.favorite_border_outlined),
     ),
     _ => _paint(context),
   };
@@ -151,14 +144,6 @@ class _GlyphPainter extends CustomPainter {
     ..moveTo(10.8, 21)
     ..lineTo(13.2, 21);
 
-  /// The left page and the spine.
-  static final Path _page = Path()
-    ..moveTo(12, 6.6)
-    ..cubicTo(9.6, 4.9, 6, 4.4, 2.8, 5.2)
-    ..lineTo(2.8, 18.6)
-    ..cubicTo(6, 17.8, 9.6, 18.3, 12, 20)
-    ..close();
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24, size.height / 24);
@@ -168,17 +153,7 @@ class _GlyphPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    final eased = Curves.easeOutBack.transform(progress);
     switch (glyph) {
-      case Glyph.book:
-        // Opens from nearly closed.
-        _mirrored(canvas, () {
-          canvas
-            ..translate(12, 0)
-            ..scale(0.2 + 0.8 * eased, 1)
-            ..translate(-12, 0)
-            ..drawPath(_page, line);
-        });
       case Glyph.dawn:
         _halfSun(canvas, line);
         _rays(canvas, line, const Offset(12, 17), 8, const [-150, -90, -30]);
@@ -235,7 +210,7 @@ class _GlyphPainter extends CustomPainter {
           ..translate(-12, -12)
           ..drawPath(_gear, line)
           ..drawCircle(const Offset(12, 12), 3, line);
-      case Glyph.clock || Glyph.alarm || Glyph.heart:
+      case Glyph.clock || Glyph.alarm:
         // The long hand goes round once.
         final angle = Curves.easeInOutCubic.transform(progress) * 2 * pi;
         const center = Offset(12, 12);
@@ -288,19 +263,6 @@ class _GlyphPainter extends CustomPainter {
       final way = Offset.fromDirection(radians(angle.toDouble()));
       canvas.drawLine(center + way * from, center + way * (from + 1.2), line);
     }
-  }
-
-  /// Draws the left half, then its mirror image.
-  void _mirrored(Canvas canvas, VoidCallback draw) {
-    canvas.save();
-    draw();
-    canvas
-      ..restore()
-      ..save()
-      ..translate(24, 0)
-      ..scale(-1, 1);
-    draw();
-    canvas.restore();
   }
 
   @override

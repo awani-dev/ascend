@@ -336,14 +336,6 @@ enum NativeSettingsTarget {
   alarmChannel;
 }
 
-/// What a short vibration while counting stands for.
-enum NativePulse {
-  count,
-  change,
-  milestone,
-  complete;
-}
-
 enum NativeTriggerKind {
   reminder,
   alarm,
@@ -391,7 +383,6 @@ class NativeReminder {
     required this.title,
     required this.body,
     required this.delivery,
-    this.page,
     this.targetMs,
     required this.vibration,
     required this.soundId,
@@ -408,10 +399,6 @@ class NativeReminder {
   String body;
 
   NativeDelivery delivery;
-
-  /// The page a tap opens, such as "/athkar/morning". Null opens the app as
-  /// its icon does. Android only.
-  String? page;
 
   /// The time a reminder in advance is about. Android counts down to it.
   int? targetMs;
@@ -433,7 +420,6 @@ class NativeReminder {
       title,
       body,
       delivery,
-      page,
       targetMs,
       vibration,
       soundId,
@@ -453,12 +439,11 @@ class NativeReminder {
       title: result[2]! as String,
       body: result[3]! as String,
       delivery: result[4]! as NativeDelivery,
-      page: result[5] as String?,
-      targetMs: result[6] as int?,
-      vibration: result[7]! as NativeVibration,
-      soundId: result[8]! as String,
-      volume: result[9]! as int,
-      customSoundPath: result[10] as String?,
+      targetMs: result[5] as int?,
+      vibration: result[6]! as NativeVibration,
+      soundId: result[7]! as String,
+      volume: result[8]! as int,
+      customSoundPath: result[9] as String?,
     );
   }
 
@@ -471,7 +456,7 @@ class NativeReminder {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(atMs, other.atMs) && _deepEquals(title, other.title) && _deepEquals(body, other.body) && _deepEquals(delivery, other.delivery) && _deepEquals(page, other.page) && _deepEquals(targetMs, other.targetMs) && _deepEquals(vibration, other.vibration) && _deepEquals(soundId, other.soundId) && _deepEquals(volume, other.volume) && _deepEquals(customSoundPath, other.customSoundPath);
+    return _deepEquals(id, other.id) && _deepEquals(atMs, other.atMs) && _deepEquals(title, other.title) && _deepEquals(body, other.body) && _deepEquals(delivery, other.delivery) && _deepEquals(targetMs, other.targetMs) && _deepEquals(vibration, other.vibration) && _deepEquals(soundId, other.soundId) && _deepEquals(volume, other.volume) && _deepEquals(customSoundPath, other.customSoundPath);
   }
 
   @override
@@ -480,7 +465,7 @@ class NativeReminder {
 
   @override
   String toString() {
-    return 'NativeReminder(id: $id, atMs: $atMs, title: $title, body: $body, delivery: $delivery, page: $page, targetMs: $targetMs, vibration: $vibration, soundId: $soundId, volume: $volume, customSoundPath: $customSoundPath)';
+    return 'NativeReminder(id: $id, atMs: $atMs, title: $title, body: $body, delivery: $delivery, targetMs: $targetMs, vibration: $vibration, soundId: $soundId, volume: $volume, customSoundPath: $customSoundPath)';
   }
 }
 
@@ -1748,74 +1733,71 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is NativeSettingsTarget) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is NativePulse) {
+    }    else if (value is NativeTriggerKind) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    }    else if (value is NativeTriggerKind) {
+    }    else if (value is NativeNotificationIcon) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    }    else if (value is NativeNotificationIcon) {
+    }    else if (value is NativeWidgetKind) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    }    else if (value is NativeWidgetKind) {
+    }    else if (value is NativeWidgetTheme) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    }    else if (value is NativeWidgetTheme) {
+    }    else if (value is NativeCalibration) {
       buffer.putUint8(137);
       writeValue(buffer, value.index);
-    }    else if (value is NativeCalibration) {
+    }    else if (value is NativeSatelliteState) {
       buffer.putUint8(138);
       writeValue(buffer, value.index);
-    }    else if (value is NativeSatelliteState) {
-      buffer.putUint8(139);
-      writeValue(buffer, value.index);
     }    else if (value is NativeReminder) {
-      buffer.putUint8(140);
+      buffer.putUint8(139);
       writeValue(buffer, value.encode());
     }    else if (value is NativeAlarm) {
-      buffer.putUint8(141);
+      buffer.putUint8(140);
       writeValue(buffer, value.encode());
     }    else if (value is NativeMoment) {
-      buffer.putUint8(142);
+      buffer.putUint8(141);
       writeValue(buffer, value.encode());
     }    else if (value is NativeTimelineEntry) {
-      buffer.putUint8(143);
+      buffer.putUint8(142);
       writeValue(buffer, value.encode());
     }    else if (value is NativeHijriLabel) {
-      buffer.putUint8(144);
+      buffer.putUint8(143);
       writeValue(buffer, value.encode());
     }    else if (value is NativeStrings) {
-      buffer.putUint8(145);
+      buffer.putUint8(144);
       writeValue(buffer, value.encode());
     }    else if (value is NativePalette) {
-      buffer.putUint8(146);
+      buffer.putUint8(145);
       writeValue(buffer, value.encode());
     }    else if (value is NativeStyle) {
-      buffer.putUint8(147);
+      buffer.putUint8(146);
       writeValue(buffer, value.encode());
     }    else if (value is NativeSilence) {
-      buffer.putUint8(148);
+      buffer.putUint8(147);
       writeValue(buffer, value.encode());
     }    else if (value is NativePlan) {
-      buffer.putUint8(149);
+      buffer.putUint8(148);
       writeValue(buffer, value.encode());
     }    else if (value is NativeStatus) {
-      buffer.putUint8(150);
+      buffer.putUint8(149);
       writeValue(buffer, value.encode());
     }    else if (value is NativePending) {
-      buffer.putUint8(151);
+      buffer.putUint8(150);
       writeValue(buffer, value.encode());
     }    else if (value is NativeHeading) {
-      buffer.putUint8(152);
+      buffer.putUint8(151);
       writeValue(buffer, value.encode());
     }    else if (value is NativeMotion) {
-      buffer.putUint8(153);
+      buffer.putUint8(152);
       writeValue(buffer, value.encode());
     }    else if (value is NativeSatellites) {
-      buffer.putUint8(154);
+      buffer.putUint8(153);
       writeValue(buffer, value.encode());
     }    else if (value is NativeMagneticField) {
-      buffer.putUint8(155);
+      buffer.putUint8(154);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1839,56 +1821,53 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : NativeSettingsTarget.values[value];
       case 133:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativePulse.values[value];
+        return value == null ? null : NativeTriggerKind.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativeTriggerKind.values[value];
+        return value == null ? null : NativeNotificationIcon.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativeNotificationIcon.values[value];
+        return value == null ? null : NativeWidgetKind.values[value];
       case 136:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativeWidgetKind.values[value];
+        return value == null ? null : NativeWidgetTheme.values[value];
       case 137:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativeWidgetTheme.values[value];
+        return value == null ? null : NativeCalibration.values[value];
       case 138:
         final value = readValue(buffer) as int?;
-        return value == null ? null : NativeCalibration.values[value];
-      case 139:
-        final value = readValue(buffer) as int?;
         return value == null ? null : NativeSatelliteState.values[value];
-      case 140:
+      case 139:
         return NativeReminder.decode(readValue(buffer)!);
-      case 141:
+      case 140:
         return NativeAlarm.decode(readValue(buffer)!);
-      case 142:
+      case 141:
         return NativeMoment.decode(readValue(buffer)!);
-      case 143:
+      case 142:
         return NativeTimelineEntry.decode(readValue(buffer)!);
-      case 144:
+      case 143:
         return NativeHijriLabel.decode(readValue(buffer)!);
-      case 145:
+      case 144:
         return NativeStrings.decode(readValue(buffer)!);
-      case 146:
+      case 145:
         return NativePalette.decode(readValue(buffer)!);
-      case 147:
+      case 146:
         return NativeStyle.decode(readValue(buffer)!);
-      case 148:
+      case 147:
         return NativeSilence.decode(readValue(buffer)!);
-      case 149:
+      case 148:
         return NativePlan.decode(readValue(buffer)!);
-      case 150:
+      case 149:
         return NativeStatus.decode(readValue(buffer)!);
-      case 151:
+      case 150:
         return NativePending.decode(readValue(buffer)!);
-      case 152:
+      case 151:
         return NativeHeading.decode(readValue(buffer)!);
-      case 153:
+      case 152:
         return NativeMotion.decode(readValue(buffer)!);
-      case 154:
+      case 153:
         return NativeSatellites.decode(readValue(buffer)!);
-      case 155:
+      case 154:
         return NativeMagneticField.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -2182,16 +2161,15 @@ class AscendHostApi {
     ;
   }
 
-  /// Gives a short vibration. [strength] is 1 to 100. With [followSystem],
-  /// only while touch vibration is on in the system settings.
-  Future<void> vibrate(NativePulse pulse, int strength, bool followSystem) async {
+  /// Gives a short vibration, unless the phone is silent.
+  Future<void> vibrate() async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.vibrate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pulse, strength, followSystem]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,
@@ -2283,23 +2261,6 @@ class AscendHostApi {
       binaryMessenger: pigeonVar_binaryMessenger,
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[name]);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-  }
-
-  Future<void> setKeepScreenOn(bool enabled) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.ascend_native.AscendHostApi.setKeepScreenOn$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
         pigeonVar_replyList,

@@ -1,60 +1,36 @@
-import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/settings/domain/fonts.dart';
-import 'package:flutter/painting.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:io';
 
-/// Text in [font]. [size] and [height] are those of Amiri; other fonts are
-/// adjusted to look the same size on the same lines.
-TextStyle fontStyle(
-  AppFont font,
-  double size, {
-  double? height,
-  Color? color,
-}) => TextStyle(
-  fontFamily: font.family,
-  // The default stands in for anything a font lacks.
-  fontFamilyFallback: const ['Amiri'],
-  fontSize: size * font.scale,
-  height: height == null ? null : height / font.scale,
-  color: color,
-);
+import 'package:ascend/features/settings/domain/display_settings.dart';
+import 'package:flutter/services.dart';
 
-extension ReadingFonts on WidgetRef {
-  /// For [text], in the Arabic font the user picked.
-  TextStyle arabicStyle(
-    String text,
-    double size, {
-    double? height,
-    Color? color,
-  }) => fontStyle(
-    watch(settingsProvider.select((s) => s.appearance.arabicFont))
-        .forText(text),
-    size,
-    height: height,
-    color: color,
-  );
+/// The fonts of the app in [language], the main one first. Each has letters
+/// that the other lacks. For scripts that neither has, the phone steps in.
+List<String> appFonts(AppLanguage language) => language.isRightToLeft
+    ? const ['Cairo', 'Inter']
+    : const ['Inter', 'Cairo'];
 
-  /// Quran text in the font the user picked.
-  TextStyle quranStyle(double size, {double? height, Color? color}) =>
-      fontStyle(
-        watch(settingsProvider.select((s) => s.quran.font)),
-        size,
-        height: height,
-        color: color,
-      );
+/// Whether [bytes] begin like a TrueType or OpenType font, the kinds that
+/// Flutter draws with. It says nothing itself when it cannot use one.
+bool isFont(Uint8List bytes) =>
+    bytes.length > 12 &&
+    const {
+      '\x00\x01\x00\x00',
+      'true',
+      'OTTO',
+    }.contains(String.fromCharCodes(bytes, 0, 4));
 
-  /// For the translation of the Quran. It replaces the font of the app, instead
-  /// of adding to it, because that may lack some of the letters.
-  TextStyle translationStyle(double size, {Color? color}) => fontStyle(
-    watch(settingsProvider.select((s) => s.appearance.interfaceFont))
-        .forTranslation,
-    size,
-    height: 1.5,
-    color: color,
-  ).copyWith(inherit: false);
+final _loaded = <String>{};
 
-  /// The user's thickness for progress rings and bars, 1 being normal.
-  double get progressThickness => watch(
-    settingsProvider.select((s) => s.appearance.progressThickness / 100),
-  );
+/// Makes the font in [file] known under its [id]. Without it, text is drawn
+/// with the fonts of the app.
+Future<void> loadUserFont(String id, File file) async {
+  if (!_loaded.add(id)) return;
+  try {
+    final bytes = await file.readAsBytes();
+    await (FontLoader(
+      id,
+    )..addFont(Future.syncValue(bytes.buffer.asByteData()))).load();
+  } on FileSystemException {
+    _loaded.remove(id);
+  }
 }
