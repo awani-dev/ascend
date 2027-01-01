@@ -78,8 +78,8 @@ class AccentPicker extends StatelessWidget {
   }
 }
 
-/// One accent to pick. Monochrome is half black and half white, since it is
-/// black on light pages and white on dark ones.
+/// One accent to pick: the colour itself above two of the shades that the app
+/// makes of it. Monochrome is black on light pages and white on dark ones.
 class _AccentDot extends StatelessWidget {
   const new({required this.seed, required this.isChosen, required this.onTap});
 
@@ -87,34 +87,41 @@ class _AccentDot extends StatelessWidget {
   final bool isChosen;
   final VoidCallback onTap;
 
+  /// Kept, as they take a while to work out, and the page is built again for
+  /// each frame in which the colours of the app change.
+  static final _shades = <(int, Brightness), List<Color>>{};
+
+  static List<Color> _shadesOf(int seed, Brightness brightness) =>
+      _shades.putIfAbsent((seed, brightness), () {
+        final colors = AscendTheme.accent(seed, brightness);
+        return [
+          if (seed == AppearanceSettings.monochromeSeed)
+            colors.primary
+          else
+            Color(seed),
+          colors.primaryContainer,
+          colors.tertiary,
+        ];
+      });
+
   @override
   Widget build(BuildContext context) {
-    final isHalved = seed == AppearanceSettings.monochromeSeed;
+    final [main, start, end] = _shadesOf(seed, Theme.of(context).brightness);
     return PickerDot(
       isChosen: isChosen,
       onTap: onTap,
-      color: isHalved ? null : Color(seed),
-      gradient: isHalved
-          ? const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Colors.black, Colors.black, Colors.white, Colors.white],
-              stops: [0, 0.5, 0.5, 1],
+      // Clockwise from the right: the lower half in two parts, then the upper.
+      gradient: SweepGradient(
+        colors: [end, end, start, start, main, main],
+        stops: const [0, 0.25, 0.25, 0.5, 0.5, 1],
+      ),
+      child: isChosen
+          ? CircleAvatar(
+              radius: 13,
+              backgroundColor: AscendTheme.inkOn(main),
+              child: Icon(Icons.check_outlined, size: 20, color: main),
             )
           : null,
-      child: !isChosen
-          ? null
-          : isHalved
-          ? const CircleAvatar(
-              radius: 10,
-              backgroundColor: Colors.black,
-              child: Icon(Icons.check_outlined, size: 16, color: Colors.white),
-            )
-          : Icon(
-              Icons.check_outlined,
-              size: 22,
-              color: AscendTheme.inkOn(Color(seed)),
-            ),
     );
   }
 }
@@ -131,7 +138,7 @@ class _OwnDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final wheel = AccentWheel.shown(colors.brightness);
-    final size = seed == null ? 26.0 : 30.0;
+    final size = seed == null ? 32.0 : 34.0;
     return PickerDot(
       isChosen: seed != null,
       onTap: onTap,
@@ -150,10 +157,10 @@ class _OwnDot extends StatelessWidget {
           ),
         ),
         child: seed == null
-            ? Icon(Icons.add_outlined, size: 18, color: colors.onSurface)
+            ? Icon(Icons.add_outlined, size: 22, color: colors.onSurface)
             : Icon(
                 Icons.check_outlined,
-                size: 18,
+                size: 20,
                 color: AscendTheme.inkOn(Color(seed!)),
               ),
       ),

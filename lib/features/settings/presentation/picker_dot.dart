@@ -28,12 +28,12 @@ class PickerDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = isChosen ? 44.0 : 34.0;
+    final size = isChosen ? 52.0 : 44.0;
     return InkResponse(
-      radius: 26,
+      radius: 28,
       onTap: onTap,
       child: SizedBox(
-        height: 52,
+        height: 56,
         child: Center(
           child: AnimatedContainer(
             duration: Motion.of(context, Motion.long),
