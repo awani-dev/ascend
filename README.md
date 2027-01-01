@@ -40,7 +40,7 @@ bash tool/check_offline.sh build/app/intermediates/merged_manifests/release/proc
 
 Golden images are in `test/widget/goldens` and were made on Windows. Text can render slightly differently on another system. If only those tests fail there, look at the images and run `flutter test --update-goldens test/widget`.
 
-Regenerating files:
+Files that are made, and tools:
 
 | Command | Makes |
 |---|---|
@@ -49,6 +49,9 @@ Regenerating files:
 | `flutter gen-l10n` | The texts in `lib/l10n/gen`, after changing an `.arb` file |
 | `dart run tool/build_widget_texts.dart` | The texts of the phone's widget pickers, after changing them in an `.arb` file |
 | `powershell -File tool/build_icons.ps1` | App icons, on Windows |
+| `bash tool/pictures.sh home alarms` | A picture of these pages, in `build/pictures.png` |
+| `bash tool/ship.sh <message file>` | Checks a copy of what is staged, and commits it if all is clean |
+| `bash tool/phone.sh` | Builds a release and installs it on the connected phone, on Windows |
 | `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
 
 Measuring speed, with a phone connected and left unlocked for about three minutes:

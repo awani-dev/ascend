@@ -15,7 +15,15 @@ flutter analyze
 flutter test
 ```
 
-All three must be clean before a commit. After changes to Kotlin, the manifest or dependencies, also build a release, run `tool/check_offline.sh` and open the app on a phone: tests use fakes for the phone.
+All three must be clean before a commit. How much to do before it:
+
+- **Small** (looks, a text, one widget): analyze, the tests of what changed, and one picture with `tool/pictures.sh`.
+- **Large** (logic, alarms, settings that are stored, Kotlin): also pictures in Arabic, Urdu and German with large text.
+- Then stage and commit with `bash tool/ship.sh <message file>`, which runs all checks on a copy of what is staged. Do not run all tests right before it.
+- **A new look**: show a picture or a sketch first, and build it after a yes.
+- Search PLAN.md by topic. It is too long to read whole. Add a decision only if someone could later ask why.
+
+`bash tool/phone.sh` builds a release and installs it on the phone. After changes to Kotlin, the manifest or dependencies, also build a release, run `tool/check_offline.sh` and open the app on a phone: tests use fakes for the phone.
 
 ## Structure
 
@@ -67,3 +75,10 @@ test/support/              fakes, a phone, and AppTester for whole pages
 - Never edit generated files: `lib/l10n/gen`, `*.g.dart`, `Messages.g.kt`, `Messages.g.swift`.
 - Alarms that are set already carry ids, request codes and stored JSON names. Changing one loses alarms after an update.
 - The iOS code has never been compiled. Say so when you change it.
+
+## Learning
+
+- Corrected twice on the same thing, or told a lasting wish: propose a memory.
+- The same steps done by hand three times: propose a skill or a script in `tool/`.
+- At the end of a large task: name what is outdated in memories, skills and this file.
+- Show the text first, and save it only after a yes. This file is public, so nothing personal goes in it.
