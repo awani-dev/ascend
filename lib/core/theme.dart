@@ -102,6 +102,9 @@ abstract final class AscendTheme {
     outlineVariant: const Color(0xFF363D3A),
   );
 
+  /// Buttons of Material 3 Expressive, whose corners change under the finger.
+  static const _expressive = StyleVariant.material3Expressive;
+
   static const _button = ButtonStyle(
     minimumSize: WidgetStatePropertyAll(Size.square(48)),
   );
@@ -128,7 +131,7 @@ abstract final class AscendTheme {
         scrolledUnderElevation: 0,
         // The sizes of the text theme are not known here yet.
         titleTextStyle: titleStyle(base.textTheme.headlineMedium)
-            ?.copyWith(fontSize: 24, color: scheme.onSurface),
+            ?.copyWith(fontSize: 28, color: scheme.onSurface),
         systemOverlayStyle:
             (isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
                 .copyWith(
@@ -178,9 +181,28 @@ abstract final class AscendTheme {
         behavior: SnackBarBehavior.floating,
       ),
       // As high as they are to the touch.
-      filledButtonTheme: const FilledButtonThemeData(style: _button),
-      outlinedButtonTheme: const OutlinedButtonThemeData(style: _button),
-      textButtonTheme: const TextButtonThemeData(style: _button),
+      filledButtonTheme: const FilledButtonThemeData(
+        style: _button,
+        variant: _expressive,
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        style: _button,
+        variant: _expressive,
+      ),
+      textButtonTheme: const TextButtonThemeData(
+        style: _button,
+        variant: _expressive,
+      ),
+      iconButtonTheme: const IconButtonThemeData(variant: _expressive),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        variant: _expressive,
+      ),
+      // On or off is not told by colour and place alone.
+      switchTheme: const SwitchThemeData(
+        thumbIcon: WidgetStateProperty.fromMap({
+          WidgetState.selected: Icon(Icons.check_outlined),
+        }),
+      ),
     );
   }
 }

@@ -126,7 +126,7 @@ class SkyViewPainter extends CustomPainter {
           ? horizon
           : light.below > 0
           ? horizon + 4 + light.below * 0.3
-          : horizon - 6 - (openSky == null ? 60 : openSky - 18) * light.height,
+          : horizon - 6 - (openSky == null ? 60 : openSky - 14) * light.height,
     );
     // Taller than the card, as the shade that keeps words readable is an oval
     // and would leave the corners bright.
@@ -166,7 +166,7 @@ class SkyViewPainter extends CustomPainter {
     if (openSky != null && light != null && light.below == 0) {
       canvas.drawCircle(
         sun,
-        9,
+        7,
         Paint()..color = Color.lerp(sunColor, Colors.white, light.height / 2)!,
       );
     }

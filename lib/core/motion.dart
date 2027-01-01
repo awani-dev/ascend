@@ -21,6 +21,10 @@ abstract final class Motion {
   static const long = Duration(milliseconds: 450);
   static const Curve curve = Curves.easeOutCubic;
 
+  /// For what moves or grows: goes a little too far and settles, like the
+  /// springs of Material 3 Expressive. Never for colours or fading.
+  static const Curve spring = Cubic(0.38, 1.21, 0.22, 1);
+
   static Duration of(BuildContext context, Duration duration) =>
       MediaQuery.disableAnimationsOf(context)
       ? Duration.zero
@@ -134,8 +138,7 @@ class SlideSwitcher extends StatelessWidget {
     final side = forward == rightToLeft ? -1.0 : 1.0;
     return ClipRect(
       child: AnimatedSwitcher(
-        duration: Motion.of(context, Motion.medium),
-        switchInCurve: Motion.curve,
+        duration: Motion.of(context, Motion.long),
         switchOutCurve: Curves.easeInCubic,
         layoutBuilder: (current, previous) => Stack(
           alignment: Alignment.topCenter,
@@ -153,7 +156,7 @@ class SlideSwitcher extends StatelessWidget {
                 0,
               ),
               end: Offset.zero,
-            ).animate(animation),
+            ).chain(CurveTween(curve: Motion.spring)).animate(animation),
             child: page,
           ),
         ),

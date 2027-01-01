@@ -271,10 +271,8 @@ void main() {
         lessThan(tester.getRect(find.byType(NavigationBar)).top),
         reason: '$size',
       );
-      // What is left of the day stays when the rest scrolls.
-      await tester.drag(find.byType(DayTimes), const Offset(0, -600));
+      await tester.drag(inDay('Asr'), const Offset(0, -600));
       await tester.settle();
-      expect(find.byType(DayPartCard).hitTestable(), findsOneWidget);
       // Nothing ends below the floating bar.
       expect(
         tester.getRect(find.text('Share')).bottom,

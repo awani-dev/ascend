@@ -177,7 +177,7 @@ void main() {
       final program = await ui.FragmentProgram.fromAsset('shaders/sky.frag');
       final shader = program.fragmentShader();
       // With normal and with large text.
-      for (final size in const [Size(344, 212), Size(344, 280)]) {
+      for (final size in const [Size(344, 176), Size(344, 250)]) {
         for (var hour = 0; hour < 48; hour++) {
           final day = schedule.day(CivilDate(2026, 3, 1 + hour)).valueOrNull!;
           final at = day[Prayer.dhuhr].add(Duration(minutes: hour * 30 - 720));
@@ -187,7 +187,7 @@ void main() {
             span: _spanOf(day),
             at: at,
             rightToLeft: false,
-            openSky: 48,
+            openSky: 20,
           ).paint(Canvas(ui.PictureRecorder()), size);
           final image = SkyAirRenderer.render(shader, recorder.last);
           final pixels = (await image.toByteData())!;
@@ -195,7 +195,7 @@ void main() {
             20,
             12,
             size.width - 20,
-            size.height - SkyView.land - 48,
+            size.height - SkyView.land - 20,
           );
           expect(
             1.05 / (_brightest(pixels, image.width, detail, words) + 0.05),

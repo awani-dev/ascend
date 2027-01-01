@@ -24,8 +24,6 @@ class PrayerRow extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final schedule = ref.watch(prayerScheduleProvider)!;
-    final current = ref.watch(prayerPositionProvider.select((p) => p?.current));
-    final isCurrent = current?.prayer == prayer && current?.day == day.date;
     final next = ref.watch(prayerPositionProvider.select((p) => p?.next));
     final isNext = next?.prayer == prayer && next?.day == day.date;
     final notifications = ref.watch(
@@ -54,12 +52,8 @@ class PrayerRow extends ConsumerWidget {
           : isJumuah
           ? l10n.sermonAt(atMosque)
           : l10n.iqamaAt(atMosque),
-      isCurrent: isCurrent,
       isNext: isNext,
       isMain: prayer.isObligatory,
-      // Sunrise begins the card of the other times.
-      isFirst: prayer == Prayer.fajr || prayer == Prayer.sunrise,
-      isLast: prayer == Prayer.isha,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
           : PrayerBell(prayer: prayer, day: day, color: color),
@@ -67,7 +61,7 @@ class PrayerRow extends ConsumerWidget {
   }
 }
 
-/// One stop on the line of the day, which leads to the page of this time.
+/// One time of the day, which leads to its page.
 class _TimeRow extends ConsumerWidget {
   const new({
     required this.subject,
@@ -76,11 +70,8 @@ class _TimeRow extends ConsumerWidget {
     required this.at,
     required this.bell,
     this.note,
-    this.isCurrent = false,
     this.isNext = false,
     this.isMain = false,
-    this.isFirst = false,
-    this.isLast = false,
   });
 
   /// Its name in the address of its page.
@@ -93,19 +84,11 @@ class _TimeRow extends ConsumerWidget {
   /// A second line under the time.
   final String? note;
 
-  /// Whether the day has not gone past the time after this one.
-  final bool isCurrent;
-
   /// The next prayer is the marked one, as in the sky and the widgets.
   final bool isNext;
 
   /// Whether this is one of the five prayers.
   final bool isMain;
-
-  final bool isFirst;
-  final bool isLast;
-
-  static const _start = Space.sm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,73 +111,56 @@ class _TimeRow extends ConsumerWidget {
           ? FontWeight.w600
           : FontWeight.w400,
     );
-    return CustomPaint(
-      painter: _LinePainter(
-        start: _start + _Symbol.size / 2,
-        rightToLeft: Directionality.of(context) == TextDirection.rtl,
-        above: isFirst
-            ? null
-            : hasPassed
-            ? colors.primary
-            : colors.outlineVariant,
-        below: isLast
-            ? null
-            : hasPassed && !isCurrent
-            ? colors.primary
-            : colors.outlineVariant,
-      ),
-      child: AnimatedContainer(
-        duration: Motion.of(context, Motion.long),
-        curve: Motion.curve,
-        constraints: BoxConstraints(minHeight: isMain ? 52 : 48),
-        decoration: BoxDecoration(
-          color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
-          borderRadius: Corners.inner,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            borderRadius: Corners.inner,
-            onTap: () => unawaited(context.push('/prayer/$subject')),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
-              child: Row(
-                children: [
-                  _Symbol(moment, isNext: isNext),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: NameAndTime(
-                      // One thing to a screen reader.
-                      name: Text(
-                        name,
-                        semanticsLabel: [name, time, ?note].join(', '),
-                        style: style,
-                      ),
-                      time: ExcludeSemantics(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
+    return AnimatedContainer(
+      duration: Motion.of(context, Motion.long),
+      curve: Motion.curve,
+      constraints: BoxConstraints(minHeight: isMain ? 52 : 48),
+      color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => unawaited(context.push('/prayer/$subject')),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: Space.lg,
+              end: Space.sm,
+            ),
+            child: Row(
+              children: [
+                _Symbol(moment, isNext: isNext),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: NameAndTime(
+                    // One thing to a screen reader.
+                    name: Text(
+                      name,
+                      semanticsLabel: [name, time, ?note].join(', '),
+                      style: style,
+                    ),
+                    time: ExcludeSemantics(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            time,
+                            style: style?.copyWith(
+                              fontFeatures: tabularFigures,
+                            ),
+                          ),
+                          if (note != null)
                             Text(
-                              time,
-                              style: style?.copyWith(
-                                fontFeatures: tabularFigures,
+                              note!,
+                              style: text.bodySmall?.copyWith(
+                                color: foreground,
                               ),
                             ),
-                            if (note != null)
-                              Text(
-                                note!,
-                                style: text.bodySmall?.copyWith(
-                                  color: foreground,
-                                ),
-                              ),
-                          ],
-                        ),
+                        ],
                       ),
                     ),
                   ),
-                  bell(foreground),
-                ],
-              ),
+                ),
+                bell(foreground),
+              ],
             ),
           ),
         ),
@@ -203,11 +169,11 @@ class _TimeRow extends ConsumerWidget {
   }
 }
 
-/// The sky at one time of the day, on the line.
+/// The sky at one time of the day. The next prayer's has the shape of a sun.
 class _Symbol extends StatelessWidget {
   const new(this.moment, {required this.isNext});
 
-  static const size = 36.0;
+  static const size = 40.0;
 
   final DayMoment moment;
   final bool isNext;
@@ -215,9 +181,16 @@ class _Symbol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return CircleAvatar(
-      radius: size / 2,
-      backgroundColor: isNext ? colors.primary : colors.secondaryContainer,
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: isNext ? colors.primary : colors.secondaryContainer,
+        shape: isNext
+            ? MaterialShapeBorder(shape: MaterialShapes.cookie9Sided)
+            : const CircleBorder(),
+      ),
       child: IconTheme.merge(
         data: IconThemeData(
           size: 22,
@@ -227,47 +200,6 @@ class _Symbol extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The line that joins one time to the next, bright as far as the day has come.
-class _LinePainter extends CustomPainter {
-  const new({
-    required this.start,
-    required this.rightToLeft,
-    required this.above,
-    required this.below,
-  });
-
-  final double start;
-  final bool rightToLeft;
-  final Color? above;
-  final Color? below;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final x = rightToLeft ? size.width - start : start;
-    final middle = size.height / 2;
-    void draw(Color? color, double from, double to) {
-      if (color == null) return;
-      canvas.drawLine(
-        Offset(x, from),
-        Offset(x, to),
-        Paint()
-          ..color = color
-          ..strokeWidth = 2.5,
-      );
-    }
-
-    draw(above, 0, middle);
-    draw(below, middle, size.height);
-  }
-
-  @override
-  bool shouldRepaint(_LinePainter old) =>
-      old.above != above ||
-      old.below != below ||
-      old.start != start ||
-      old.rightToLeft != rightToLeft;
 }
 
 /// A time that is not one of the five prayers.
@@ -290,7 +222,6 @@ class ExtraTimeRow extends ConsumerWidget {
       note: until == null
           ? null
           : context.l10n.untilTime(format.time(until!, zone)),
-      isLast: time == ExtraTime.lastThird,
       bell: (color) => ExtraTimeBell(time: time, color: color),
     );
   }

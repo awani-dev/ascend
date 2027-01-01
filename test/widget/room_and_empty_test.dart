@@ -70,7 +70,7 @@ void main() {
           ),
         )
         .height;
-    const size = Size(320, 640);
+    const size = Size(340, 640);
     await open(tester, '/reliability', size: size);
     final single = height();
     await tester.leave();

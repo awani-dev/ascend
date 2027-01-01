@@ -4,7 +4,9 @@ import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/sheet.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/challenge_tile.dart';
@@ -74,13 +76,16 @@ class AlarmDetailsEditor extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
-    return Column(
+    return RowGroup(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.lg,
+        vertical: Space.xs,
+      ),
       children: [
         SoundTile(
           soundId: alarm.soundId,
           onChanged: (id) => onChanged(alarm.copyWith(soundId: id)),
         ),
-        const Divider(height: 1),
         SettingRow(
           label: l10n.label,
           value: alarm.label.trim(),
@@ -95,7 +100,6 @@ class AlarmDetailsEditor extends ConsumerWidget {
             hasTextField: true,
           ),
         ),
-        const Divider(height: 1),
         SettingRow(
           label: l10n.snooze,
           value: alarm.maxSnoozes == 0
@@ -113,13 +117,11 @@ class AlarmDetailsEditor extends ConsumerWidget {
                 SnoozeEditor(alarm: alarm, onChanged: onChanged),
           ),
         ),
-        const Divider(height: 1),
         SettingSwitch(
           title: l10n.vibrate,
           value: alarm.vibrate,
           onChanged: (on) => onChanged(alarm.copyWith(vibrate: on)),
         ),
-        const Divider(height: 1),
         SettingRow(
           label: l10n.challenge,
           value: challengeNames(l10n)[alarm.challenge]!,

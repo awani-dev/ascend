@@ -21,13 +21,13 @@ class TurnRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      IconButton(
+      IconButton.filledTonal(
         tooltip: previous,
         onPressed: () => onTurn(-1),
         icon: const Icon(Icons.chevron_left_outlined),
       ),
       Expanded(child: child),
-      IconButton(
+      IconButton.filledTonal(
         tooltip: next,
         onPressed: () => onTurn(1),
         icon: const Icon(Icons.chevron_right_outlined),

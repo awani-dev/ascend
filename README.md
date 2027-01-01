@@ -195,7 +195,7 @@ On both platforms:
 - [ ] Refuse the location permission and open the app a few times. It does not ask again.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
-- [ ] On home, "Day ends in" counts down with seconds and its ring fills. At Maghrib it becomes "Night ends in", until Fajr. It stays at the top while home scrolls.
+- [ ] On home, "Day ends in" counts down with seconds and its ring fills. At Maghrib it becomes "Night ends in", until Fajr.
 - [ ] Turn on the system's reduced motion setting. Screens change without animation.
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.

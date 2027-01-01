@@ -4,6 +4,7 @@ import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
@@ -110,26 +111,19 @@ class _DayTimesState extends ConsumerState<DayTimes> {
             child: Column(
               key: ValueKey(date),
               children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Space.sm),
-                    child: day == null
-                        ? Padding(
-                            padding: const EdgeInsets.all(Space.xl),
-                            child: Center(child: Text(l10n.timesUnavailable)),
-                          )
-                        : Column(
-                            children: [
-                              for (final prayer in Prayer.obligatory)
-                                PrayerRow(day: day, prayer: prayer),
-                            ],
-                          ),
-                  ),
+                RowGroup(
+                  children: [
+                    if (day == null)
+                      Padding(
+                        padding: const EdgeInsets.all(Space.xl),
+                        child: Center(child: Text(l10n.timesUnavailable)),
+                      )
+                    else
+                      for (final prayer in Prayer.obligatory)
+                        PrayerRow(day: day, prayer: prayer),
+                  ],
                 ),
-                if (day != null && hasOthers) ...[
-                  const SizedBox(height: Space.sm),
-                  _OtherTimes(day),
-                ],
+                if (day != null && hasOthers) ...[_OtherTimes(day)],
                 SizedBox(
                   width: double.infinity,
                   child: Wrap(
@@ -241,21 +235,20 @@ class _OtherTimes extends StatelessWidget {
   final PrayerDay day;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(Space.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      SectionHeading(
+        context.l10n.otherTimes,
+        padding: const EdgeInsets.fromLTRB(
+          Space.xs,
+          Space.lg,
+          Space.xs,
+          Space.sm,
+        ),
+      ),
+      RowGroup(
         children: [
-          SectionHeading(
-            context.l10n.otherTimes,
-            padding: const EdgeInsets.fromLTRB(
-              Space.md,
-              Space.sm,
-              Space.md,
-              Space.xs,
-            ),
-          ),
           PrayerRow(day: day, prayer: Prayer.sunrise),
           if (day.duha case (:final start, :final end))
             ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
@@ -263,6 +256,6 @@ class _OtherTimes extends StatelessWidget {
           ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
         ],
       ),
-    ),
+    ],
   );
 }

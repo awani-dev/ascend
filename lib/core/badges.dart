@@ -1,7 +1,7 @@
 import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// An icon on a soft tonal square, used at the start of rows.
+/// An icon on a soft tonal circle, used at the start of rows.
 class IconBadge extends StatelessWidget {
   const new(IconData this.icon, {this.size = 40, super.key}) : art = null;
 
@@ -20,7 +20,7 @@ class IconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: colors.secondaryContainer,
-        borderRadius: Corners.badge,
+        shape: BoxShape.circle,
       ),
       child: IconTheme.merge(
         data: IconThemeData(

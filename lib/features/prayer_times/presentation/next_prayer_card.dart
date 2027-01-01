@@ -45,7 +45,7 @@ class NextPrayerCard extends ConsumerWidget {
   const new({super.key});
 
   /// Where the sun goes, between the words and the land.
-  static const _openSky = 48.0;
+  static const _openSky = 20.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,7 +110,7 @@ class NextPrayerCard extends ConsumerWidget {
                     spacing: Space.sm,
                     children: [
                       Flexible(
-                        flex: 3,
+                        flex: 4,
                         // Part of what is read out below.
                         child: ExcludeSemantics(
                           child: _Fitted(
@@ -125,9 +125,14 @@ class NextPrayerCard extends ConsumerWidget {
                         ),
                       ),
                       Flexible(
-                        flex: 2,
+                        flex: 3,
                         child: TextButton.icon(
-                          style: TextButton.styleFrom(foregroundColor: ink),
+                          style: TextButton.styleFrom(
+                            foregroundColor: ink,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: Space.md,
+                            ),
+                          ),
                           onPressed: () => unawaited(context.push('/location')),
                           icon: const Icon(Icons.place_outlined),
                           label: Text(
@@ -162,7 +167,7 @@ class NextPrayerCard extends ConsumerWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: Space.xl,
-                        vertical: Space.sm,
+                        vertical: Space.xs,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,

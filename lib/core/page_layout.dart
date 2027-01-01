@@ -57,9 +57,11 @@ class EmptyState extends StatelessWidget {
                 Container(
                   width: 88,
                   height: 88,
-                  decoration: BoxDecoration(
+                  decoration: ShapeDecoration(
                     color: colors.secondaryContainer,
-                    shape: BoxShape.circle,
+                    shape: MaterialShapeBorder(
+                      shape: MaterialShapes.cookie9Sided,
+                    ),
                   ),
                   child: Icon(
                     icon,
@@ -185,12 +187,15 @@ class _WrappingTitle extends StatelessWidget {
 
   static const _maxLines = 3;
 
-  /// How far an [AppBar] lets its title grow.
-  static const _maxScale = 1.34;
+  /// Large text makes titles only this much larger, as they are large already
+  /// and long words would break.
+  static const _maxScale = 1.15;
 
   @override
   Widget build(BuildContext context) => Text(
     text,
+    textScaler: MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: _maxScale),
     softWrap: true,
     maxLines: _maxLines,
     overflow: TextOverflow.ellipsis,

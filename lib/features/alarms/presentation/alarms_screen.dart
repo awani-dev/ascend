@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -166,26 +167,26 @@ class _Suggestions extends ConsumerWidget {
     final suggestions = alarmSuggestions(
       ref.read(alarmsProvider.notifier).draft(),
     );
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SectionHeading(
-            l10n.suggestions,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-          ),
-          for (final alarm in suggestions)
-            ListTile(
-              leading: const IconBadge(Icons.alarm_add_outlined),
-              title: Text(format.alarmRule(alarm)),
-              subtitle: Text(format.repeat(alarm.repeat)),
-              trailing: const Icon(Icons.chevron_right_outlined),
-              onTap: () => unawaited(showAlarmEditor(context, alarm)),
-            ),
-          const SizedBox(height: 8),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeading(
+          l10n.suggestions,
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+        ),
+        RowGroup(
+          children: [
+            for (final alarm in suggestions)
+              ListTile(
+                leading: const IconBadge(Icons.alarm_add_outlined),
+                title: Text(format.alarmRule(alarm)),
+                subtitle: Text(format.repeat(alarm.repeat)),
+                trailing: const Icon(Icons.chevron_right_outlined),
+                onTap: () => unawaited(showAlarmEditor(context, alarm)),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -261,6 +262,15 @@ class _AlarmTile extends ConsumerWidget {
                             trackOutlineColor: sky == null
                                 ? null
                                 : WidgetStatePropertyAll(sky.top),
+                            // On the thumb, which has the colour of the sky.
+                            thumbIcon: sky == null
+                                ? null
+                                : const WidgetStatePropertyAll(
+                                    Icon(
+                                      Icons.check_outlined,
+                                      color: Sky.foreground,
+                                    ),
+                                  ),
                             onChanged: (value) => unawaited(
                               controller.save(alarm.copyWith(enabled: value)),
                             ),
