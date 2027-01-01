@@ -1,4 +1,4 @@
-# Ascend
+# Ascend: Prayer Times
 
 Prayer times, Qibla, Hijri calendar and prayer-relative alarms for Android and iOS. Everything is calculated and stored on the device. The app makes no network calls, and the Android release cannot: it does not hold the `INTERNET` permission.
 

@@ -43,7 +43,7 @@ Everything is calculated and stored on the phone. The Android release cannot use
 
 ## Brand Commitments
 
-- Name: Ascend.
+- Name: Ascend. Where people look for apps, such as GitHub and a store, the title is "Ascend: Prayer Times". Below the icon and in the app it is only "Ascend", as a longer name is cut off there.
 - Voice: one sentence where possible, everyday words, what happens and why it matters, never the label again. See `docs/WORDING.md`.
 - The app icon has four shapes in six colours; the black dome is the default. Sources are in `design/icon`.
 

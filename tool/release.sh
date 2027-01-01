@@ -35,4 +35,4 @@ build_apk -P publish=true
 mkdir -p build/release
 cp "$apk" "build/release/ascend-$version.apk"
 gh release create "v$version" "build/release/ascend-$version.apk" \
-  --draft --target "$commit" --title "Ascend $version" --notes-file "$notes"
+  --draft --target "$commit" --title "Ascend: Prayer Times $version" --notes-file "$notes"
