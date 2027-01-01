@@ -52,6 +52,7 @@ Files that are made, and tools:
 | `bash tool/pictures.sh home alarms` | A picture of these pages, in `build/pictures.png` |
 | `bash tool/ship.sh <message file>` | Checks a copy of what is staged, and commits it if all is clean |
 | `bash tool/phone.sh` | Builds a release and installs it on the connected phone, on Windows |
+| `bash tool/release.sh <notes file>` | Builds and checks the APK of `main`, and makes a draft of a release on GitHub, on Windows. Needs `gh`, signed in |
 | `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
 
 Measuring speed, with a phone connected and left unlocked for about three minutes:
