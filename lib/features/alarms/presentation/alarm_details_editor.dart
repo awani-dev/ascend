@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/sound_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/sheet.dart';
@@ -11,7 +12,6 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/challenge_tile.dart';
 import 'package:ascend/features/alarms/presentation/snooze_editor.dart';
-import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

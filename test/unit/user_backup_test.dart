@@ -158,6 +158,12 @@ void main() {
           ['a'],
         ]),
       ),
+      // A row under the id of another alarm.
+      jsonEncode(
+        having('alarm', [
+          ['b', jsonEncode(const Alarm(id: AlarmId('a')).toJson())],
+        ]),
+      ),
     ]) {
       expect(UserBackup(old).restore('$broken'), isNull, reason: '$broken');
       expect(UserBackup(old).write(_settings), before);

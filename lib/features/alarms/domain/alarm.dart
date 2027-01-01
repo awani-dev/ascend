@@ -263,6 +263,10 @@ abstract interface class AlarmRepository {
   /// Saved alarms that cannot be read, and so do not ring.
   Future<List<AlarmId>> damaged();
   Future<void> save(Alarm alarm);
+
+  /// Saves [alarm] in place of [old], unless that was changed or deleted since
+  /// it was read. For planning, which can run while the user edits alarms.
+  Future<void> replace(Alarm old, Alarm alarm);
   Future<void> delete(AlarmId id);
 }
 

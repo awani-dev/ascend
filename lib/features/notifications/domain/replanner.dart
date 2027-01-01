@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
@@ -57,9 +59,40 @@ final class Replanner {
   final Clock _clock;
   final PlanLimits _limits;
 
+  /// More often, something keeps changing, such as a slider under the finger.
+  /// The app then asks for the next plan itself.
+  static const _maxPlans = 3;
+
   Future<ReplanReport> run() async {
-    final now = _clock.nowUtc();
-    final settings = await _settings.load();
+    for (var count = 1; ; count++) {
+      final now = _clock.nowUtc();
+      final settings = await _settings.load();
+      final alarms = await _refreshOneTime(await _alarms.all(), now);
+      final report = await _plan(settings, alarms, now);
+      // The app and the background task can plan at the same moment, and the
+      // phone keeps the plan that comes last. So whatever was changed meanwhile
+      // is planned again, and the last plan always knows it.
+      final isCurrent =
+          _inputs(await _settings.load(), await _alarms.all()) ==
+          _inputs(settings, alarms);
+      if (isCurrent || count == _maxPlans) return report;
+    }
+  }
+
+  /// All that the user can change about a plan, to compare.
+  static String _inputs(AppSettings settings, List<Alarm> alarms) => jsonEncode(
+    [
+      settings.toJson(),
+      // When a one-time alarm rings follows from the rest.
+      for (final alarm in alarms) alarm.copyWith(armedFor: () => null).toJson(),
+    ],
+  );
+
+  Future<ReplanReport> _plan(
+    AppSettings settings,
+    List<Alarm> alarms,
+    DateTime now,
+  ) async {
     final place = settings.place;
     if (place == null) {
       // An empty plan would cancel the alarms that were set for it.
@@ -73,7 +106,7 @@ final class Replanner {
     final plan = _builderFor(settings).build(
       schedule: schedule,
       settings: settings,
-      alarms: await _refreshOneTime(await _alarms.all(), now),
+      alarms: alarms,
       now: now,
       limits: _limits,
     );
@@ -91,7 +124,7 @@ final class Replanner {
   Future<void> _rearmOneTime(SchedulePlan plan) async {
     for (final (:alarm, :at) in plan.alarms) {
       if (alarm.isOneTime && alarm.armedFor != at) {
-        await _alarms.save(alarm.copyWith(armedFor: () => at));
+        await _alarms.replace(alarm, alarm.copyWith(armedFor: () => at));
       }
     }
   }
@@ -111,7 +144,7 @@ final class Replanner {
         continue;
       }
       final off = alarm.copyWith(enabled: false, armedFor: () => null);
-      await _alarms.save(off);
+      await _alarms.replace(alarm, off);
       result.add(off);
     }
     return result;

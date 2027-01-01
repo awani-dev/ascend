@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ascend/core/data/databases.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -29,11 +30,23 @@ final class SqliteAlarmRepository implements AlarmRepository {
   ];
 
   @override
-  Future<void> save(Alarm alarm) async => _db.execute(
+  Future<void> save(Alarm alarm) async => _save(alarm);
+
+  void _save(Alarm alarm) => _db.execute(
     'INSERT INTO alarm(id, json) VALUES (?1, ?2) '
     'ON CONFLICT(id) DO UPDATE SET json = ?2',
     [alarm.id.value, jsonEncode(alarm.toJson())],
   );
+
+  @override
+  Future<void> replace(Alarm old, Alarm alarm) async => transaction(_db, () {
+    final rows = _db.select('SELECT json FROM alarm WHERE id = ?', [
+      old.id.value,
+    ]);
+    // Read first, as earlier versions wrote the same alarm in other words.
+    final saved = tryReadAlarm(rows.firstOrNull?['json']);
+    if (jsonEncode(saved?.toJson()) == jsonEncode(old.toJson())) _save(alarm);
+  });
 
   @override
   Future<void> delete(AlarmId id) async =>

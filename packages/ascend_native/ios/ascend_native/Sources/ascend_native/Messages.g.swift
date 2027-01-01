@@ -2009,11 +2009,11 @@ protocol AscendHostApi {
   func backgroundWorkFinished(success: Bool) throws
   /// Off the thread that draws, because setting every alarm takes a while.
   func applyPlan(plan: NativePlan, completion: @escaping (Result<Void, Error>) -> Void)
-  func pendingTriggers() throws -> [NativePending]
+  func pendingTriggers(completion: @escaping (Result<[NativePending], Error>) -> Void)
   /// Rings [alarm] at its time, beside the plan and in the same way. There is
   /// one test at a time, and a new plan leaves it alone.
-  func startAlarmTest(alarm: NativeAlarm) throws
-  func cancelAlarmTest() throws
+  func startAlarmTest(alarm: NativeAlarm, completion: @escaping (Result<Void, Error>) -> Void)
+  func cancelAlarmTest(completion: @escaping (Result<Void, Error>) -> Void)
   func status(completion: @escaping (Result<NativeStatus, Error>) -> Void)
   func requestNotificationPermission(completion: @escaping (Result<Bool, Error>) -> Void)
   /// iOS 26+: asks for AlarmKit access. Android: always true.
@@ -2111,11 +2111,13 @@ class AscendHostApiSetup {
     let pendingTriggersChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.pendingTriggers\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       pendingTriggersChannel.setMessageHandler { _, reply in
-        do {
-          let result = try api.pendingTriggers()
-          reply(wrapResult(result))
-        } catch {
-          reply(wrapError(error))
+        api.pendingTriggers { result in
+          switch result {
+          case .success(let res):
+            reply(wrapResult(res))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
         }
       }
     } else {
@@ -2128,11 +2130,13 @@ class AscendHostApiSetup {
       startAlarmTestChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let alarmArg = args[0] as! NativeAlarm
-        do {
-          try api.startAlarmTest(alarm: alarmArg)
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
+        api.startAlarmTest(alarm: alarmArg) { result in
+          switch result {
+          case .success:
+            reply(wrapResult(nil))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
         }
       }
     } else {
@@ -2141,11 +2145,13 @@ class AscendHostApiSetup {
     let cancelAlarmTestChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       cancelAlarmTestChannel.setMessageHandler { _, reply in
-        do {
-          try api.cancelAlarmTest()
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
+        api.cancelAlarmTest { result in
+          switch result {
+          case .success:
+            reply(wrapResult(nil))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
         }
       }
     } else {

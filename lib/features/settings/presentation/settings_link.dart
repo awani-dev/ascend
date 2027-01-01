@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/controls/setting_row.dart';
-import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/settings/presentation/settings_section.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

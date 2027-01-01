@@ -2058,13 +2058,13 @@ interface AscendHostApi {
   fun backgroundWorkFinished(success: Boolean)
   /** Off the thread that draws, because setting every alarm takes a while. */
   fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit)
-  fun pendingTriggers(): List<NativePending>
+  fun pendingTriggers(callback: (Result<List<NativePending>>) -> Unit)
   /**
    * Rings [alarm] at its time, beside the plan and in the same way. There is
    * one test at a time, and a new plan leaves it alone.
    */
-  fun startAlarmTest(alarm: NativeAlarm)
-  fun cancelAlarmTest()
+  fun startAlarmTest(alarm: NativeAlarm, callback: (Result<Unit>) -> Unit)
+  fun cancelAlarmTest(callback: (Result<Unit>) -> Unit)
   fun status(callback: (Result<NativeStatus>) -> Unit)
   fun requestNotificationPermission(callback: (Result<Boolean>) -> Unit)
   /** iOS 26+: asks for AlarmKit access. Android: always true. */
@@ -2175,12 +2175,15 @@ interface AscendHostApi {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.pendingTriggers$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
-            val wrapped: List<Any?> = try {
-              listOf(api.pendingTriggers())
-            } catch (exception: Throwable) {
-              MessagesPigeonUtils.wrapError(exception)
+            api.pendingTriggers{ result: Result<List<NativePending>> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(MessagesPigeonUtils.wrapError(error))
+              } else {
+                val data = result.getOrNull()
+                reply.reply(MessagesPigeonUtils.wrapResult(data))
+              }
             }
-            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)
@@ -2192,13 +2195,14 @@ interface AscendHostApi {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val alarmArg = args[0] as NativeAlarm
-            val wrapped: List<Any?> = try {
-              api.startAlarmTest(alarmArg)
-              listOf(null)
-            } catch (exception: Throwable) {
-              MessagesPigeonUtils.wrapError(exception)
+            api.startAlarmTest(alarmArg) { result: Result<Unit> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(MessagesPigeonUtils.wrapError(error))
+              } else {
+                reply.reply(MessagesPigeonUtils.wrapResult(null))
+              }
             }
-            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)
@@ -2208,13 +2212,14 @@ interface AscendHostApi {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ascend_native.AscendHostApi.cancelAlarmTest$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
-            val wrapped: List<Any?> = try {
-              api.cancelAlarmTest()
-              listOf(null)
-            } catch (exception: Throwable) {
-              MessagesPigeonUtils.wrapError(exception)
+            api.cancelAlarmTest{ result: Result<Unit> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(MessagesPigeonUtils.wrapError(error))
+              } else {
+                reply.reply(MessagesPigeonUtils.wrapResult(null))
+              }
             }
-            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

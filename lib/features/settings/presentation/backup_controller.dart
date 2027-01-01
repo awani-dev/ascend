@@ -67,7 +67,18 @@ class BackupController {
   Future<bool> restore(String text) async {
     if (UserBackup.summaryOf(text) == null) return false;
     await _keepBefore();
-    return await _apply(text);
+    try {
+      return await _apply(text);
+    } on Object {
+      // The alarms were replaced, and then the settings could not be saved.
+      try {
+        await undo();
+      } on Object catch (error, stack) {
+        // The alarms come back first, and the settings were never replaced.
+        _ref.read(servicesProvider).log.add(error, stack);
+      }
+      rethrow;
+    }
   }
 
   /// Puts the settings back to their defaults, apart from the place, the

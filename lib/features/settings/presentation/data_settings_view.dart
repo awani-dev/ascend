@@ -160,9 +160,15 @@ class DataSettingsView extends ConsumerWidget {
   Future<void> Function() _undoer(BuildContext context, WidgetRef ref) {
     final AppLocalizations(:undone, :undoFailed) = context.l10n;
     final backup = ref.read(backupProvider);
+    final log = ref.read(servicesProvider).log;
     final messenger = ScaffoldMessenger.of(context);
     return () async {
-      final succeeded = await backup.undo();
+      var succeeded = false;
+      try {
+        succeeded = await backup.undo();
+      } on Exception catch (error, stack) {
+        log.add(error, stack);
+      }
       messenger.showSnackBar(
         SnackBar(content: Text(succeeded ? undone : undoFailed)),
       );

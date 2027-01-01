@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
@@ -9,6 +10,7 @@ import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -161,6 +163,35 @@ void main() {
     expect(await alarm(), 'new');
     expect(app.store.value.toJson(), before);
     expect(find.text('Undo restore or reset'), findsNothing);
+    await tester.leave();
+  });
+
+  testWidgets('a restore that cannot be saved changes nothing', (tester) async {
+    final old = TestApp(now: now);
+    await tester.runAsync(
+      () => old.services.alarms.save(const Alarm(id: AlarmId('old'))),
+    );
+    await tester.tapOnData(old, 'Back up');
+    await tester.leave();
+
+    final app = TestApp(
+      now: now,
+      settings: const AppSettings(onboarded: true, place: newYork),
+    );
+    app.files.file = old.files.file;
+    await tester.runAsync(
+      () => app.services.alarms.save(const Alarm(id: AlarmId('new'))),
+    );
+    await tester.openData(app);
+    // Taking it back cannot be saved either.
+    app.store.failures = 2;
+    await tester.tap(find.text('Restore a backup'));
+    await tester.load();
+    await tester.tapAndWait(find.text('Restore'));
+    expect(find.textContaining('Nothing was changed'), findsOneWidget);
+    expect((await app.services.alarms.all()).single.id.value, 'new');
+    expect(app.store.value.place, newYork);
+    expect(tester.container().read(settingsProvider).place, newYork);
     await tester.leave();
   });
 

@@ -17,7 +17,7 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/presentation/calculation_tiles.dart';
 import 'package:ascend/features/settings/presentation/settings_link.dart';
-import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/settings/presentation/settings_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

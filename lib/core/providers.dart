@@ -51,12 +51,22 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
 
 /// Single path for changing settings: update, persist, re-plan.
 final class SettingsController extends Notifier<AppSettings> {
-  @override
-  AppSettings build() => ref.watch(initialSettingsProvider);
+  late AppSettings _saved;
 
+  @override
+  AppSettings build() => _saved = ref.watch(initialSettingsProvider);
+
+  /// Throws when the phone cannot save, and then shows what is saved again.
   Future<void> change(AppSettings Function(AppSettings current) edit) async {
-    state = edit(state);
-    await ref.read(servicesProvider).settings.save(state);
+    final changed = state = edit(state);
+    try {
+      await ref.read(servicesProvider).settings.save(changed);
+    } on Object {
+      // A later change holds this one too, and may still be saved.
+      if (ref.mounted && identical(state, changed)) state = _saved;
+      rethrow;
+    }
+    _saved = changed;
     ref.read(replanProvider.notifier).request();
   }
 

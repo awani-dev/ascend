@@ -1,12 +1,12 @@
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/moon/presentation/moon_disc.dart';
 import 'package:ascend/features/moon/presentation/moon_providers.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/presentation/preview_frame.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
-import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/presentation/app_symbol.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';

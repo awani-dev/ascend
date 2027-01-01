@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:ascend/core/motion.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An arrow that appears while [visible], in the corner of a [Stack].

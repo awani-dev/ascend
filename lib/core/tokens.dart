@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 /// The measures of the design. DESIGN.md names the same steps. Colours, type
 /// and buttons live in `theme.dart`, time in `motion.dart`.
 
+/// Widest that text and cards grow. Tablets and landscape get margins instead
+/// of long lines.
+const maxPageWidth = 720.0;
+
 /// Distances between and inside things.
 abstract final class Space {
   static const xs = 4.0;

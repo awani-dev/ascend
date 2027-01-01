@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/hadith.dart';
-import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/row_group.dart';
@@ -15,6 +13,7 @@ import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_bar.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
+import 'package:ascend/features/prayer_times/presentation/hadith_button.dart';
 import 'package:ascend/features/prayer_times/presentation/time_rows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +50,7 @@ class ForbiddenTimesScreen extends ConsumerWidget {
                   title: l10n.todaysAsr,
                   note: l10n.todaysAsrNote,
                   allowedBy: l10n.allFourSchools,
-                  hadith: const _Hadith.bukhari(579),
+                  hadith: const HadithButton.bukhari(579),
                 ),
                 _Ruling(
                   title: l10n.funeralAfterFajrAsr,
@@ -64,14 +63,14 @@ class ForbiddenTimesScreen extends ConsumerWidget {
                   allowedBy: l10n.schoolsButHanafi,
                   refused: l10n.notAtThreeTimes,
                   refusedBy: l10n.schoolHanafi,
-                  hadith: const _Hadith.bukhari(597),
+                  hadith: const HadithButton.bukhari(597),
                 ),
                 _Ruling(
                   title: l10n.prayerWithReason,
                   note: l10n.prayerWithReasonNote,
                   allowedBy: l10n.shafiiAndOthers,
                   refusedBy: l10n.schoolsButShafii,
-                  hadith: const _Hadith.bukhari(444),
+                  hadith: const HadithButton.bukhari(444),
                 ),
                 _Ruling(
                   title: l10n.otherVoluntary,
@@ -96,7 +95,7 @@ class ForbiddenTimesScreen extends ConsumerWidget {
                   title: l10n.whyForbidden,
                   children: [
                     Text(l10n.whyForbiddenText),
-                    const _Hadith.muslim(832),
+                    const HadithButton.muslim(832),
                   ],
                 ),
               ],
@@ -228,7 +227,7 @@ class _Times extends ConsumerWidget {
               HintText(l10n.forbiddenMinutesHint),
               const Wrap(
                 spacing: Space.lg,
-                children: [_Hadith.muslim(831), _Hadith.bukhari(586)],
+                children: [HadithButton.muslim(831), HadithButton.bukhari(586)],
               ),
             ],
           ),
@@ -391,34 +390,6 @@ class _Position extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// The hadith in one line. Its book tells the grade, and a tap opens it.
-class _Hadith extends ConsumerWidget {
-  const new bukhari(this.number) : isMuslim = false;
-  const new muslim(this.number) : isMuslim = true;
-
-  final int number;
-  final bool isMuslim;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final reference = isMuslim
-        ? HadithReference.muslim(number)
-        : HadithReference.bukhari(number);
-    final source = context.languageCode == 'ar'
-        ? '${isMuslim ? 'صحيح مسلم' : 'صحيح البخاري'}، برقم $number'
-        : 'Sahih ${isMuslim ? 'Muslim' : 'al-Bukhari'} $number';
-    return Tooltip(
-      message: context.l10n.openSource,
-      child: TextButton.icon(
-        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-        onPressed: () => unawaited(openLink(context, ref, reference.link)),
-        icon: const Icon(Icons.verified_outlined, size: 20),
-        label: Text(ref.formatter(context).digits(source)),
       ),
     );
   }

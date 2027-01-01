@@ -5,6 +5,7 @@ import 'package:ascend/core/back_to_top.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -286,10 +287,6 @@ class PageFrame extends StatelessWidget {
     ),
   );
 }
-
-/// Widest that text and cards grow. Tablets and landscape get margins instead
-/// of long lines.
-const maxPageWidth = 720.0;
 
 /// Whether the window is as low as a phone on its side. There is more room
 /// beside things than below them.

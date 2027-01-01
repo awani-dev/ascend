@@ -172,7 +172,8 @@ final class UserBackup {
 
   /// Whether a row has the shape the app reads back later.
   static bool _isAlarm(Object? row) => switch (row) {
-    [String _, final String json] => tryReadAlarm(json) != null,
+    // The app finds an alarm again by the id of its row.
+    [final String id, final String json] => tryReadAlarm(json)?.id.value == id,
     _ => false,
   };
 }

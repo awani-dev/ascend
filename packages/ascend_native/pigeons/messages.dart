@@ -466,11 +466,14 @@ abstract class AscendHostApi {
   /// Off the thread that draws, because setting every alarm takes a while.
   @asyncCallback
   void applyPlan(NativePlan plan);
+  @asyncCallback
   List<NativePending> pendingTriggers();
 
   /// Rings [alarm] at its time, beside the plan and in the same way. There is
   /// one test at a time, and a new plan leaves it alone.
+  @asyncCallback
   void startAlarmTest(NativeAlarm alarm);
+  @asyncCallback
   void cancelAlarmTest();
 
   @asyncCallback

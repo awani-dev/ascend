@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/sound_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/settings/presentation/sound_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

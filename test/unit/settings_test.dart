@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:ascend/core/data/databases.dart';
+import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/data/sqlite_alarm_repository.dart';
@@ -13,6 +14,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
+import 'package:ascend/features/notifications/domain/persistent_settings.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
@@ -22,6 +24,8 @@ import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/support/domain/support_ask.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart';
@@ -137,6 +141,41 @@ final _custom = AppSettings(
 );
 
 void main() {
+  test('a change that cannot be saved is taken back', () async {
+    final app = TestApp(now: DateTime.utc(2026, 3, 10, 12));
+    final container = ProviderContainer(
+      overrides: [
+        servicesProvider.overrideWithValue(app.services),
+        initialSettingsProvider.overrideWithValue(app.initial),
+      ],
+    );
+    addTearDown(container.dispose);
+    final settings = container.read(settingsProvider.notifier);
+    Future<void> use(AppLanguage language) => settings.change(
+      (s) => s.copyWith(display: s.display.copyWith(language: language)),
+    );
+    AppLanguage shown() => container.read(settingsProvider).display.language;
+
+    await use(AppLanguage.french);
+    app.store.failures = 2;
+    await expectLater(
+      Future.wait([use(AppLanguage.german), use(AppLanguage.arabic)]),
+      throwsA(isA<PlatformException>()),
+    );
+    expect(shown(), AppLanguage.french);
+
+    // A later change that is saved holds the one before it, and stays.
+    app.store.failures = 1;
+    final failed = expectLater(
+      use(AppLanguage.german),
+      throwsA(isA<PlatformException>()),
+    );
+    await use(AppLanguage.arabic);
+    await failed;
+    expect(shown(), AppLanguage.arabic);
+    expect(app.store.value.display.language, AppLanguage.arabic);
+  });
+
   group('settings file', () {
     test('survives a round trip through text', () {
       final text = jsonEncode(_custom.toJson());

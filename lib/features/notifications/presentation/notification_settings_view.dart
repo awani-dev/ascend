@@ -8,7 +8,7 @@ import 'package:ascend/features/notifications/presentation/reminder_rule_tile.da
 import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/presentation/settings_link.dart';
-import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/settings/presentation/settings_section.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

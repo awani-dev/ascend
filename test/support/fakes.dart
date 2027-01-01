@@ -128,8 +128,17 @@ final class MemorySettings implements SettingsRepository {
   Future<void> acknowledgeLoss() async =>
       lost = lost.intersection({AppSettings.placePart});
 
+  /// How many of the next changes the phone cannot save.
+  int failures = 0;
+
   @override
-  Future<void> save(AppSettings settings) async => value = settings;
+  Future<void> save(AppSettings settings) async {
+    if (failures > 0) {
+      failures--;
+      throw PlatformException(code: 'full');
+    }
+    value = settings;
+  }
 }
 
 final class RecordingScheduler implements PlanScheduler {

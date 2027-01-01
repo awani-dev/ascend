@@ -17,7 +17,8 @@ import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
 import 'package:ascend/features/settings/presentation/settings_screen.dart';
-import 'package:ascend/features/settings/presentation/settings_sections.dart';
+import 'package:ascend/features/settings/presentation/settings_section.dart';
+import 'package:ascend/features/settings/presentation/settings_section_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

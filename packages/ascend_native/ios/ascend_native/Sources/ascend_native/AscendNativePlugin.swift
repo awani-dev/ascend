@@ -38,7 +38,9 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
         completion(.success(()))
     }
 
-    func startAlarmTest(alarm: NativeAlarm) throws {
+    func startAlarmTest(
+        alarm: NativeAlarm, completion: @escaping (Result<Void, Error>) -> Void
+    ) {
         SystemAlarms.cancelTest()
         if SystemAlarms.isReady, let strings {
             ReminderCenter.shared.replaceTest(with: nil)
@@ -47,16 +49,18 @@ public final class AscendNativePlugin: NSObject, FlutterPlugin, AscendHostApi {
             ReminderCenter.shared.replaceTest(with: alarm)
         }
         PendingRecord.saveTest(alarm)
+        completion(.success(()))
     }
 
-    func cancelAlarmTest() throws {
+    func cancelAlarmTest(completion: @escaping (Result<Void, Error>) -> Void) {
         SystemAlarms.cancelTest()
         ReminderCenter.shared.replaceTest(with: nil)
         PendingRecord.saveTest(nil)
+        completion(.success(()))
     }
 
-    func pendingTriggers() throws -> [NativePending] {
-        PendingRecord.load()
+    func pendingTriggers(completion: @escaping (Result<[NativePending], Error>) -> Void) {
+        completion(.success(PendingRecord.load()))
     }
 
     func status(completion: @escaping (Result<NativeStatus, Error>) -> Void) {

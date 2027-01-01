@@ -61,22 +61,28 @@ class AscendNativePlugin :
     override fun backgroundWorkFinished(success: Boolean) =
         ReplanWorker.finished(messenger, success)
 
-    override fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit) = worker.execute {
-        val result = runCatching {
-            PlanStore(context).save(plan)
-            TriggerScheduler(context).registerAll()
-            Surfaces.refresh(context)
-            Widgets.publishPreviews(context, plan)
-            Notifications(context).removeUnusedChannels(plan)
-        }
-        Handler(Looper.getMainLooper()).post { callback(result) }
+    override fun applyPlan(plan: NativePlan, callback: (Result<Unit>) -> Unit) = inTurn(callback) {
+        PlanStore(context).save(plan)
+        TriggerScheduler(context).registerAll()
+        Surfaces.refresh(context)
+        Widgets.publishPreviews(context, plan)
+        Notifications(context).removeUnusedChannels(plan)
     }
 
-    override fun pendingTriggers(): List<NativePending> = TriggerScheduler(context).pending()
+    override fun pendingTriggers(callback: (Result<List<NativePending>>) -> Unit) =
+        inTurn(callback) { TriggerScheduler(context).pending() }
 
-    override fun startAlarmTest(alarm: NativeAlarm) = replaceTest(alarm)
+    override fun startAlarmTest(alarm: NativeAlarm, callback: (Result<Unit>) -> Unit) =
+        inTurn(callback) { replaceTest(alarm) }
 
-    override fun cancelAlarmTest() = replaceTest(null)
+    override fun cancelAlarmTest(callback: (Result<Unit>) -> Unit) =
+        inTurn(callback) { replaceTest(null) }
+
+    /** Setting every alarm takes a while, so none of it runs on the thread that draws. */
+    private fun <T> inTurn(callback: (Result<T>) -> Unit, work: () -> T) = worker.execute {
+        val result = runCatching(work)
+        Handler(Looper.getMainLooper()).post { callback(result) }
+    }
 
     private fun replaceTest(alarm: NativeAlarm?) {
         val store = PlanStore(context)
@@ -286,7 +292,7 @@ class AscendNativePlugin :
     private companion object {
         const val REQUEST_CODE = 7341
 
-        /** Applies plans one after the other, in the order they came. */
+        /** One thing after the other, in the order they came. */
         val worker: ExecutorService = Executors.newSingleThreadExecutor()
 
         /** Dart begins the id of a test with this. */

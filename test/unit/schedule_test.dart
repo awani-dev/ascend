@@ -1,11 +1,18 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:ascend/core/result.dart';
+import 'package:ascend/core/services.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
+import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminder_planner.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/domain/schedule_plan.dart';
+import 'package:ascend/features/prayer_times/domain/calculation.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -14,6 +21,25 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/fakes.dart';
 
 const _zone = 'Africa/Algiers';
+
+/// Lets something happen once, while a plan is being built.
+final class _Interrupted implements PrayerTimesCalculator {
+  void Function()? meanwhile;
+
+  @override
+  Result<PrayerDay> compute({
+    required CivilDate date,
+    required DateTime noon,
+    required GeoPoint point,
+    required CalculationSettings settings,
+  }) {
+    final happens = meanwhile;
+    meanwhile = null;
+    happens?.call();
+    return const FixedTimesCalculator(_zone)
+        .compute(date: date, noon: noon, point: point, settings: settings);
+  }
+}
 
 void main() {
   final fixed = scheduleIn(
@@ -563,6 +589,72 @@ void main() {
       await app.services.replanner.run();
       expect((await alarms.all()).single.enabled, isFalse);
       expect(app.scheduler.plans.last.alarms, isEmpty);
+    });
+
+    test('an alarm of an earlier version is switched off too', () async {
+      final app = TestApp(now: local(_zone, 2026, 3, 10, 12));
+      final AppServices(:alarms, :replanner) = app.services;
+      final json = Alarm(
+        id: const AlarmId('once'),
+        armedFor: local(_zone, 2026, 3, 10, 11),
+      ).toJson()..remove('repeat');
+      app.database.execute('INSERT INTO alarm VALUES (?, ?)', [
+        'once',
+        jsonEncode({...json, 'weekdays': <int>[]}),
+      ]);
+      await replanner.run();
+      expect((await alarms.all()).single.enabled, isFalse);
+    });
+
+    test('an alarm that cannot be switched off does not hang it', () async {
+      final app = TestApp(now: local(_zone, 2026, 3, 10, 12));
+      final spent = Alarm(
+        id: const AlarmId('once'),
+        repeat: const OnceRepeat(),
+        armedFor: local(_zone, 2026, 3, 10, 11),
+      );
+      app.database.execute('INSERT INTO alarm VALUES (?, ?)', [
+        'other',
+        jsonEncode(spent.toJson()),
+      ]);
+      await app.services.replanner.run();
+      expect(app.scheduler.plans, hasLength(3));
+      expect(app.scheduler.plans.last.alarms, isEmpty);
+    });
+
+    test('what is changed meanwhile stays, and is planned again', () async {
+      final calculator = _Interrupted();
+      final app = TestApp(
+        now: local(_zone, 2026, 3, 10, 12),
+        calculator: calculator,
+      );
+      final TestApp(:scheduler, :store, services: AppServices(:alarms)) = app;
+      const once = Alarm(id: AlarmId('once'), repeat: OnceRepeat());
+      await alarms.save(once);
+      calculator.meanwhile = () => unawaited(alarms.delete(once.id));
+      await app.services.replanner.run();
+      expect(await alarms.all(), isEmpty);
+      expect(scheduler.plans.last.alarms, isEmpty);
+
+      await alarms.save(once);
+      calculator.meanwhile = () =>
+          unawaited(alarms.save(once.copyWith(label: 'Work')));
+      await app.services.replanner.run();
+      final saved = (await alarms.all()).single;
+      expect(saved.label, 'Work');
+      expect(saved.armedFor, scheduler.plans.last.alarms.single.at);
+
+      expect(scheduler.plans.last.reminders, isNotEmpty);
+      calculator.meanwhile = () => store.value = store.value.copyWith(
+        notifications: const NotificationSettings(enabled: false),
+      );
+      await app.services.replanner.run();
+      expect(scheduler.plans.last.reminders, isEmpty);
+
+      // Without a change, one plan is enough.
+      final plans = scheduler.plans.length;
+      await app.services.replanner.run();
+      expect(scheduler.plans, hasLength(plans + 1));
     });
 
     test('plans the Hijri change at each Maghrib', () async {

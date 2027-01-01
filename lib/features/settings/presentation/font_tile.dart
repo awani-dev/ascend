@@ -86,8 +86,11 @@ class _FontSheet extends ConsumerWidget {
     );
     if (!confirmed || !context.mounted) return;
     if (ref.read(settingsProvider).appearance.font == id) ref._choose(null);
-    ref.change((s) => s.copyWith(customFonts: {...s.customFonts}..remove(id)));
-    await ref.read(servicesProvider).files.fonts.delete(id);
+    final fonts = ref.read(servicesProvider).files.fonts;
+    await ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(customFonts: {...s.customFonts}..remove(id)));
+    await fonts.delete(id);
   }
 
   @override

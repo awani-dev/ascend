@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/controls/sound_tile.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/row_group.dart';
@@ -13,8 +14,7 @@ import 'package:ascend/features/onboarding_permissions/presentation/device_statu
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
-import 'package:ascend/features/settings/presentation/settings_sections.dart';
-import 'package:ascend/features/settings/presentation/sound_tile.dart';
+import 'package:ascend/features/settings/presentation/settings_section.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

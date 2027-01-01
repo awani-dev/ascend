@@ -5,7 +5,7 @@ import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
-import 'package:ascend/features/prayer_times/presentation/qibla_trust.dart';
+import 'package:ascend/features/prayer_times/presentation/trust_row.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
