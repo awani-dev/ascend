@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
@@ -25,40 +23,81 @@ class HomeScreen extends ConsumerWidget {
     final hasPlace = ref.watch(prayerScheduleProvider.select((s) => s != null));
     final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     return PageFrame(
-      body: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          Space.lg,
-          MediaQuery.paddingOf(context).top,
-          Space.lg,
-          Space.lg,
-        ),
-        child: ReadableWidth(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const _Header(),
-              const SizedBox(height: Space.sm),
-              if (hasTimes)
-                const NextPrayerCard()
-              else if (hasPlace)
-                const NoTimesMessage()
+      body: Padding(
+        padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: _Part([
+                const _Header(),
+                const SizedBox(height: Space.sm),
+                if (hasTimes)
+                  const NextPrayerCard()
+                else if (hasPlace)
+                  const NoTimesMessage()
+                else
+                  const NoLocationMessage(),
+              ]),
+            ),
+            if (hasTimes)
+              // It stays in view, except where it would take much of a low
+              // window.
+              if (isLowWindow(context))
+                const SliverToBoxAdapter(child: _DayPart())
               else
-                const NoLocationMessage(),
-              const SizedBox(height: Space.sm),
-              const DeliveryWarning(),
-              if (hasTimes) ...[
-                const DayTimes(),
-                const SizedBox(height: Space.sm),
-                const DayPartCard(),
-                const SizedBox(height: Space.sm),
-                const SupportCard(),
-              ],
-            ],
-          ),
+                const PinnedHeaderSliver(child: _DayPart()),
+            SliverToBoxAdapter(
+              child: _Part([
+                const DeliveryWarning(),
+                if (hasTimes) ...[
+                  const DayTimes(),
+                  const SizedBox(height: Space.sm),
+                  const SupportCard(),
+                ],
+                // The bar at the bottom floats over the page.
+                SizedBox(
+                  height: Space.lg + MediaQuery.paddingOf(context).bottom,
+                ),
+              ]),
+            ),
+          ],
         ),
       ),
     );
   }
+}
+
+/// Some of the page, with the margins of a page.
+class _Part extends StatelessWidget {
+  const new(this.children);
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ReadableWidth(
+    child: Padding(
+      padding: Space.page,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    ),
+  );
+}
+
+/// What is left of the day, on the colour of the page, as the rest scrolls
+/// below it.
+class _DayPart extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: Theme.of(context).colorScheme.surface,
+    child: const _Part([
+      SizedBox(height: Space.sm),
+      DayPartCard(),
+      SizedBox(height: Space.sm),
+    ]),
+  );
 }
 
 /// Today in both calendars, which opens the calendar, and the way to the Qibla.
@@ -74,10 +113,7 @@ class _Header extends ConsumerWidget {
     // Without a city nobody knows when the day begins.
     final hijri = ref.watch(hijriTodayProvider);
     void openQibla() => unawaited(context.push('/qibla'));
-    final compass = Icon(
-      Icons.explore_outlined,
-      color: Hue.orange.of(context).ink,
-    );
+    const compass = Icon(Icons.explore_outlined);
     return Row(
       spacing: Space.sm,
       children: [
@@ -86,36 +122,49 @@ class _Header extends ConsumerWidget {
             message: l10n.calendar,
             child: Semantics(
               button: true,
-              child: InkWell(
+              child: Material(
+                color: colors.secondaryContainer,
                 borderRadius: Corners.inner,
-                onTap: () => unawaited(context.push('/calendar')),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 56),
-                  alignment: AlignmentDirectional.centerStart,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => unawaited(context.push('/calendar')),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.md,
+                      vertical: Space.xs,
+                    ),
+                    child: Row(
+                      spacing: Space.md,
                       children: [
-                        Row(
-                          children: [
-                            Text(
-                              hijri == null
-                                  ? l10n.calendar
-                                  : format.hijri(hijri),
-                              style: titleStyle(text.titleLarge),
-                            ),
-                            Icon(
-                              Icons.chevron_right_outlined,
-                              color: colors.onSurfaceVariant,
-                            ),
-                          ],
+                        Icon(
+                          Icons.calendar_month_outlined,
+                          color: colors.onSecondaryContainer,
                         ),
-                        Text(
-                          format.fullDate(ref.watch(todayProvider)),
-                          style: text.bodyMedium?.copyWith(
-                            color: colors.onSurfaceVariant,
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  hijri == null
+                                      ? l10n.calendar
+                                      : format.hijri(hijri),
+                                  style: text.titleMedium?.copyWith(
+                                    color: colors.onSecondaryContainer,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  format.fullDate(ref.watch(todayProvider)),
+                                  style: text.bodySmall?.copyWith(
+                                    color: colors.onSecondaryContainer,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -135,6 +184,13 @@ class _Header extends ConsumerWidget {
                   icon: compass,
                 )
               : FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.square(56),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: Corners.inner,
+                    ),
+                  ),
                   onPressed: openQibla,
                   icon: compass,
                   label: Text(l10n.qibla),

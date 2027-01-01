@@ -193,11 +193,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthTable => 'Tüm ayı gör';
 
   @override
-  String get onlyPrayers => 'Yalnızca namazlar';
-
-  @override
   String get otherTimesHint =>
-      'Ana sayfadaki namazların arasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
+      'Ana sayfada namazların altındaki kartta güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
 
   @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';

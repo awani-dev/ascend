@@ -417,16 +417,10 @@ abstract class AppLocalizations {
   /// **'See the whole month'**
   String get monthTable;
 
-  /// No description provided for @onlyPrayers.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the prayers'**
-  String get onlyPrayers;
-
   /// No description provided for @otherTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'Sunrise, Duha, midnight and the last third of the night, among the prayers on home.'**
+  /// **'Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home.'**
   String get otherTimesHint;
 
   /// No description provided for @remindersStay.

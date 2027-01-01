@@ -1,7 +1,9 @@
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,7 +57,15 @@ class DisplaySettingsView extends ConsumerWidget {
           title: l10n.otherTimes,
           subtitle: l10n.otherTimesHint,
           value: display.showsOtherTimes,
-          onChanged: (v) => set(display.copyWith(showsOtherTimes: v)),
+          onChanged: (isOn) {
+            set(display.copyWith(showsOtherTimes: isOn));
+            final notifications = ref.read(settingsProvider).notifications;
+            if (!isOn &&
+                notifications.enabled &&
+                ExtraTime.values.any(notifications.hasReminder)) {
+              ScaffoldMessenger.of(context).say(l10n.remindersStay);
+            }
+          },
         ),
       ],
     );

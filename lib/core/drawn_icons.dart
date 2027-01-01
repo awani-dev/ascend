@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:ascend/core/angles.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,10 +57,9 @@ class DrawnIcon extends StatelessWidget {
 
 /// A [DrawnIcon] that moves once each time it becomes [selected].
 class NavIcon extends StatefulWidget {
-  const new(this.glyph, {required this.hue, required this.selected, super.key});
+  const new(this.glyph, {required this.selected, super.key});
 
   final Glyph glyph;
-  final Hue hue;
   final bool selected;
 
   @override
@@ -94,12 +92,9 @@ class _NavIconState extends State<NavIcon> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => IconTheme.merge(
-    data: IconThemeData(color: widget.hue.of(context).ink),
-    child: AnimatedBuilder(
-      animation: _controller,
-      builder: (_, _) => DrawnIcon(widget.glyph, progress: _controller.value),
-    ),
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (_, _) => DrawnIcon(widget.glyph, progress: _controller.value),
   );
 }
 

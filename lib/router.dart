@@ -1,7 +1,7 @@
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
@@ -117,11 +117,10 @@ class _Shell extends StatelessWidget {
     // In the order of the branches. The icons keep their style; the marker
     // behind one shows which page is open.
     final pages = [
-      (Glyph.clock, Hue.teal, l10n.navPrayers),
-      (Glyph.alarm, Hue.orange, l10n.navAlarms),
-      (Glyph.gear, Hue.violet, l10n.navSettings),
+      (Glyph.clock, l10n.navPrayers),
+      (Glyph.alarm, l10n.navAlarms),
+      (Glyph.gear, l10n.navSettings),
     ];
-    final marker = pages[current].$2.of(context).ground;
     void open(int index) =>
         shell.goBranch(index, initialLocation: index == current);
     // Tablets, unfolded phones and landscape: the width has room for the
@@ -143,16 +142,11 @@ class _Shell extends StatelessWidget {
                     scrollable: true,
                     labelType: NavigationRailLabelType.all,
                     selectedIndex: current,
-                    indicatorColor: marker,
                     onDestinationSelected: open,
                     destinations: [
-                      for (final (index, (glyph, hue, label)) in pages.indexed)
+                      for (final (index, (glyph, label)) in pages.indexed)
                         NavigationRailDestination(
-                          icon: NavIcon(
-                            glyph,
-                            hue: hue,
-                            selected: index == current,
-                          ),
+                          icon: NavIcon(glyph, selected: index == current),
                           label: Text(label),
                         ),
                     ],
@@ -170,24 +164,73 @@ class _Shell extends StatelessWidget {
               ),
             )
           : Scaffold(
-              body: body,
-              bottomNavigationBar: NavigationBar(
-                selectedIndex: current,
-                indicatorColor: marker,
-                onDestinationSelected: open,
-                destinations: [
-                  for (final (index, (glyph, hue, label)) in pages.indexed)
-                    NavigationDestination(
-                      icon: NavIcon(
-                        glyph,
-                        hue: hue,
-                        selected: index == current,
+              extendBody: true,
+              body: Builder(
+                builder: (context) {
+                  final media = MediaQuery.of(context);
+                  return MediaQuery(
+                    // Buttons that float look at this one, and would end up
+                    // below the bar.
+                    data: media.copyWith(
+                      viewPadding: media.viewPadding.copyWith(
+                        bottom: media.padding.bottom,
                       ),
-                      label: label,
                     ),
-                ],
+                    child: body,
+                  );
+                },
+              ),
+              bottomNavigationBar: _FloatingBar(
+                child: NavigationBar(
+                  height: 64,
+                  backgroundColor: Colors.transparent,
+                  selectedIndex: current,
+                  onDestinationSelected: open,
+                  destinations: [
+                    for (final (index, (glyph, label)) in pages.indexed)
+                      NavigationDestination(
+                        icon: NavIcon(glyph, selected: index == current),
+                        label: label,
+                      ),
+                  ],
+                ),
               ),
             ),
     );
   }
+}
+
+/// Lifts the bar off the edge of the screen, and lets the page show around it.
+class _FloatingBar extends StatelessWidget {
+  const new({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    minimum: const EdgeInsets.only(bottom: Space.md),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 0),
+      child: Align(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Material(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            // The only thing that lies above the page, and not on it.
+            elevation: 3,
+            shape: const StadiumBorder(),
+            clipBehavior: Clip.antiAlias,
+            // Three words have to fit between the round ends.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.1,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

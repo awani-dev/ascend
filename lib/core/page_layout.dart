@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:ascend/core/back_to_top.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/status_bar.dart';
 import 'package:ascend/core/theme.dart';
@@ -17,7 +16,6 @@ class EmptyState extends StatelessWidget {
   const new({
     required String this.text,
     this.icon,
-    this.hue = Hue.blue,
     this.art,
     this.action,
     super.key,
@@ -26,7 +24,6 @@ class EmptyState extends StatelessWidget {
   /// After a search that found nothing. The field above has the way on.
   const new search({super.key})
     : icon = Icons.search_off_outlined,
-      hue = Hue.blue,
       art = null,
       text = null,
       action = null;
@@ -34,12 +31,10 @@ class EmptyState extends StatelessWidget {
   /// Where a place is needed first, with the way to choose one.
   const new place({required String this.text, super.key})
     : icon = Icons.add_location_alt_outlined,
-      hue = Hue.rose,
       art = null,
       action = const _ChoosePlace();
 
   final IconData? icon;
-  final Hue hue;
 
   /// A picture in place of the icon.
   final Widget? art;
@@ -52,7 +47,6 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final (:ink, :ground) = hue.of(context);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
@@ -64,10 +58,14 @@ class EmptyState extends StatelessWidget {
                   width: 88,
                   height: 88,
                   decoration: BoxDecoration(
-                    color: ground,
+                    color: colors.secondaryContainer,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, size: 40, color: ink),
+                  child: Icon(
+                    icon,
+                    size: 40,
+                    color: colors.onSecondaryContainer,
+                  ),
                 ),
             const SizedBox(height: 20),
             Text(
@@ -353,6 +351,10 @@ class ScrollPage extends StatelessWidget {
               ),
               sliver: sliver,
             ),
+          // The bar at the bottom floats over the page.
+          SliverToBoxAdapter(
+            child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
+          ),
         ],
       ),
     );

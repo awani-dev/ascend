@@ -193,10 +193,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthTable => '查看整月';
 
   @override
-  String get onlyPrayers => '仅显示礼拜';
-
-  @override
-  String get otherTimesHint => '首页礼拜列表中的日出、上午拜、午夜和夜晚最后三分之一。';
+  String get otherTimesHint => '日出、上午拜、午夜和夜晚最后三分之一，显示在首页礼拜下方的卡片中。';
 
   @override
   String get remindersStay => '其提醒仍会照常发送';

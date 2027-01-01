@@ -7,6 +7,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
+import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,7 +53,7 @@ class ForbiddenTimesLine extends ConsumerWidget {
     if (schedule == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final ink = Theme.of(context).colorScheme.onPrimary;
+    const ink = Sky.foreground;
     String time(DateTime at) => format.time(at, schedule.place.zoneId);
     final next = ref.watch(_nextForbiddenProvider);
     final after = now?.window.time.after;
@@ -101,7 +102,7 @@ class ForbiddenTimesLine extends ConsumerWidget {
                 ),
               ),
             ),
-            Icon(Icons.chevron_right_outlined, color: ink),
+            const Icon(Icons.chevron_right_outlined, color: ink),
           ],
         ),
       ),

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/services.dart';
@@ -95,23 +94,18 @@ class ReliabilityScreen extends ConsumerWidget {
                     leading: switch (trigger.kind) {
                       PendingKind.reminder => const IconBadge(
                         Icons.notifications_outlined,
-                        hue: Hue.amber,
                       ),
                       PendingKind.alarm => const IconBadge(
                         Icons.alarm_outlined,
-                        hue: Hue.orange,
                       ),
                       PendingKind.snooze => const IconBadge(
                         Icons.snooze_outlined,
-                        hue: Hue.violet,
                       ),
                       PendingKind.refresh => const IconBadge(
                         Icons.sync_outlined,
-                        hue: Hue.blue,
                       ),
                       PendingKind.silence => const IconBadge(
                         Icons.do_not_disturb_on_outlined,
-                        hue: Hue.violet,
                       ),
                     },
                     title: Text(

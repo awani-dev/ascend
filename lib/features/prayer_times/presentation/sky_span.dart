@@ -50,6 +50,12 @@ extension SkySpanTimes on SkySpan {
   bool isDayAt(DateTime time) =>
       !time.isBefore(sunrise) && time.isBefore(sunset);
 
+  /// How much of the day from sunrise to sunset is over, from 0 to 1.
+  double dayShare(DateTime time) =>
+      (time.difference(sunrise).inSeconds /
+              sunset.difference(sunrise).inSeconds)
+          .clamp(0.0, 1.0);
+
   SunLight lightAt(DateTime time) {
     if (isDayAt(time)) {
       final (now, rise, set) = (

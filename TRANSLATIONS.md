@@ -182,7 +182,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | تحلّ محلّ إعداداتك ومنبّهاتك على هذا الهاتف. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | تعود تعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك. |
 | remindersOnHint | For prayers and other times. | للصلوات والأوقات الأخرى. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، بين الصلوات في الشاشة الرئيسية. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، في بطاقة أسفل الصلوات في الشاشة الرئيسية. |
 | adjustTime | Adjust this time | تعديل هذا الوقت |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | لا يُستعمل في الأيام التي يقع فيها خارج وقت الصلاة. |
 | afterAdhan | After the adhan | بعد الأذان |
@@ -366,7 +366,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Remplace vos réglages et alarmes sur ce téléphone. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Les corrections d'horaires, les heures d'iqama, les rappels, l'apparence de l'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue et les alarmes restent. |
 | remindersOnHint | For prayers and other times. | Pour les prières et les autres moments. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, parmi les prières de l’accueil. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, dans une carte sous les prières de l’accueil. |
 | adjustTime | Adjust this time | Ajuster cette heure |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Elle ne sert pas les jours où elle tombe hors du temps de la prière. |
 | afterAdhan | After the adhan | Après l’adhan |
@@ -551,7 +551,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Reemplaza tus ajustes y alarmas en este teléfono. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma y alarmas. |
 | remindersOnHint | For prayers and other times. | Para las oraciones y otros momentos. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Amanecer, Duha, medianoche y el último tercio de la noche, entre las oraciones de la pantalla de inicio. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Amanecer, Duha, medianoche y el último tercio de la noche, en una tarjeta debajo de las oraciones de la pantalla de inicio. |
 | adjustTime | Adjust this time | Ajustar esta hora |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | No se usa los días en que cae fuera del tiempo de la oración. |
 | afterAdhan | After the adhan | Tras el adhan |
@@ -735,7 +735,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Substitui seus ajustes e alarmes neste celular. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | As correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma e alarmes ficam. |
 | remindersOnHint | For prayers and other times. | Para as orações e outros horários. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Nascer do sol, Duha, meia-noite e o último terço da noite, entre as orações da tela inicial. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Nascer do sol, Duha, meia-noite e o último terço da noite, em um cartão abaixo das orações da tela inicial. |
 | adjustTime | Adjust this time | Ajustar este horário |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Não é usado nos dias em que cai fora do tempo da oração. |
 | afterAdhan | After the adhan | Após o adhan |
@@ -918,7 +918,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Ersetzt Einstellungen und Wecker auf diesem Handy. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache und Wecker bleiben. |
 | remindersOnHint | For prayers and other times. | Für Gebete und andere Zeiten. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, zwischen den Gebeten auf der Startseite. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, in einer Karte unter den Gebeten auf der Startseite. |
 | adjustTime | Adjust this time | Diese Zeit anpassen |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | An Tagen, an denen sie außerhalb der Gebetszeit liegt, gilt sie nicht. |
 | afterAdhan | After the adhan | Nach dem Adhan |
@@ -1103,7 +1103,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Bu telefondaki ayar ve alarmların yerini alır. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin ve alarmların kalır. |
 | remindersOnHint | For prayers and other times. | Namazlar ve diğer vakitler için. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Ana sayfadaki namazların arasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Ana sayfada namazların altındaki kartta güneş, kuşluk, gece yarısı ve gecenin son üçte biri. |
 | adjustTime | Adjust this time | Bu vakti ayarla |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Namaz vaktinin dışında kaldığı günlerde kullanılmaz. |
 | afterAdhan | After the adhan | Ezandan sonra |
@@ -1288,7 +1288,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Menggantikan setelan dan alarm di ponsel ini. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, dan alarm Anda tetap ada. |
 | remindersOnHint | For prayers and other times. | Untuk salat dan waktu lainnya. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di antara salat di beranda. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Terbit, Duha, tengah malam, dan sepertiga malam terakhir, dalam kartu di bawah salat di beranda. |
 | adjustTime | Adjust this time | Sesuaikan waktu ini |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Tidak dipakai pada hari ketika jam ini di luar waktu salat. |
 | afterAdhan | After the adhan | Setelah azan |
@@ -1472,7 +1472,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Заменит настройки и будильники на этом телефоне. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык и будильники останутся. |
 | remindersOnHint | For prayers and other times. | Для намазов и других времён. |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Восход, Духа, полночь и последняя треть ночи среди молитв на главной. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | Восход, Духа, полночь и последняя треть ночи в карточке под молитвами на главной. |
 | adjustTime | Adjust this time | Поправка времени |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Не действует в дни, когда оно выходит за время молитвы. |
 | afterAdhan | After the adhan | После азана |
@@ -1656,7 +1656,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | 将替换这部手机上的设置和闹钟。 |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | 时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言和闹钟会保留。 |
 | remindersOnHint | For prayers and other times. | 用于礼拜和其他时间。 |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | 首页礼拜列表中的日出、上午拜、午夜和夜晚最后三分之一。 |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | 日出、上午拜、午夜和夜晚最后三分之一，显示在首页礼拜下方的卡片中。 |
 | adjustTime | Adjust this time | 调整此时间 |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | 当它不在该礼拜时间内的日子，不使用。 |
 | afterAdhan | After the adhan | 宣礼后 |
@@ -1840,7 +1840,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | इस फ़ोन की सेटिंग और अलार्म को बदल देता है। |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा और अलार्म बने रहेंगे। |
 | remindersOnHint | For prayers and other times. | नमाज़ और दूसरे समय के लिए। |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के बीच। |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के नीचे एक कार्ड में। |
 | adjustTime | Adjust this time | इस समय में बदलाव |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | जिन दिनों यह नमाज़ के वक़्त से बाहर पड़े, यह इस्तेमाल नहीं होता। |
 | afterAdhan | After the adhan | अज़ान के बाद |
@@ -2024,7 +2024,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | এই ফোনের সেটিংস ও অ্যালার্ম বদলে দেয়। |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | আপনার সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা ও অ্যালার্ম থাকবে। |
 | remindersOnHint | For prayers and other times. | নামাজ ও অন্যান্য সময়ের জন্য। |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর মধ্যে। |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর নিচের একটি কার্ডে। |
 | adjustTime | Adjust this time | এই সময় সমন্বয় |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | যেদিন এটি নামাজের ওয়াক্তের বাইরে পড়ে, সেদিন ব্যবহার হয় না। |
 | afterAdhan | After the adhan | আজানের পর |
@@ -2208,7 +2208,7 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | اس فون کی ترتیبات اور الارم بدل دیتا ہے۔ |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان اور الارم باقی رہیں گے۔ |
 | remindersOnHint | For prayers and other times. | نماز اور دیگر اوقات کے لیے۔ |
-| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے درمیان۔ |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home. | طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے نیچے ایک کارڈ میں۔ |
 | adjustTime | Adjust this time | اس وقت میں کمی بیشی |
 | iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | جن دنوں یہ نماز کے وقت سے باہر ہو، استعمال نہیں ہوتا۔ |
 | afterAdhan | After the adhan | اذان کے بعد |

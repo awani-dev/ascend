@@ -202,11 +202,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthTable => 'Весь месяц';
 
   @override
-  String get onlyPrayers => 'Только намазы';
-
-  @override
   String get otherTimesHint =>
-      'Восход, Духа, полночь и последняя треть ночи среди молитв на главной.';
+      'Восход, Духа, полночь и последняя треть ночи в карточке под молитвами на главной.';
 
   @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';

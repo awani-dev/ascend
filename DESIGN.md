@@ -95,8 +95,8 @@ components:
     padding: "10px 16px"
     height: "64px"
   icon-badge:
-    backgroundColor: "the ground of its Hue"
-    textColor: "the ink of its Hue"
+    backgroundColor: "{colors.secondary-container}"
+    textColor: "{colors.on-secondary-container}"
     rounded: "{rounded.badge}"
     size: "40px"
   value-pill:
@@ -122,9 +122,9 @@ Everything else stays calm. Pages are flat, standard Material components on soft
 **Key Characteristics:**
 - The next prayer first, then the whole day
 - One setting is one row, and its choice is in a sheet
-- Depth from tone, never from shadow
+- Depth from tone; only what floats above the page has a shadow
 - One font for the whole app: Inter, Cairo for Arabic and Urdu, or one the user adds
-- Outlined icons only, and those that name a thing have its colour
+- Outlined icons only, all in the colours of the accent
 - The user picks accent, font and animation speed; the design must hold with all of them
 
 ## Colors
@@ -139,7 +139,7 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 ### Neutral
 - **Surface** (`#f4fbf8`, dark `#0e1513`): page and app bar.
-- **Surface Container** (`#e9efec`, dark `#1b211f`): cards and the navigation bar.
+- **Surface Container** (`#e9efec`, dark `#1b211f`): cards.
 - **On Surface Variant** (`#3f4946`): help lines and secondary text.
 
 ### Pictures
@@ -151,7 +151,7 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 **The Same Sky Rule.** The sky, pictures and notifications keep their colours with every accent, black and white too.
 
-**The Few Skies Rule.** The sky shows on alarms and with the moon. Other pages use icons.
+**The Few Skies Rule.** The sky shows on the next prayer, on alarms and with the moon. Other pages use icons.
 
 ## Typography
 
@@ -189,7 +189,7 @@ Sizes follow Material's type scale and grow with the system's text size.
 
 ## Elevation & Depth
 
-There are no shadows. Elevation is 0 on cards, bars and search. Depth comes from the surface containers: page, card, then `surfaceContainerHigh` for what sits on a card. Pure black keeps the same steps, just far enough apart to see.
+Elevation is 0 on cards and search. Depth comes from the surface containers: page, card, then `surfaceContainerHigh` for what sits on a card. Pure black keeps the same steps, just far enough apart to see. Only what floats above a page that scrolls has Material's shadow: the navigation bar and floating buttons.
 
 ## Shapes
 
@@ -218,13 +218,13 @@ A control that needs room never stands on the page itself: sliders (`SliderTile`
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: what it counts to and when, the city, which can be changed there, the name, the time left and how much of the wait has passed. Between the adhan and the iqama it counts to the iqama. Its last line (`ForbiddenTimesLine`) is the only place on home that speaks of the forbidden times, and leads to their explanation.
+At the top stands today in both calendars, in a tonal card with a calendar icon that opens the calendar, and the Qibla beside it. Below is the card of the next prayer (`NextPrayerCard`) on the sky of this minute: what it counts to and when, the city, which can be changed there, the name, the time left and how much of the wait has passed. Between the adhan and the iqama it counts to the iqama. Under the words is a strip of open sky, which the sun crosses from its rise to its setting. The last line (`ForbiddenTimesLine`), on the hills, is the only place on home that speaks of the forbidden times, and leads to their explanation.
 
-Then comes the day (`DayTimes`), with arrows to the one before and after: every time in a row at least 48 high with its symbol, its iqama and its bell, the next one marked. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. The times that are no prayer can be hidden below the list. Under the card are the month and sharing.
+Then comes the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds and a ring that fills. It stays at the top while the rest scrolls below it, except in a window less than 480 high.
 
-Last is the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night.
+Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one card, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
 
-Only the next prayer has a coloured card. On a phone 831 high it and the five prayers are in view without scrolling.
+On a phone 831 high everything up to Isha is in view without scrolling.
 
 ### The page of a prayer
 On top, as in the alarm editor, when it is next, in large digits, with the day, the time left and the iqama. Below are cards with rows: reminders, then iqama and silence, then the correction of its time. What is the same for all prayers says so, and the last row goes back to it.
@@ -240,23 +240,23 @@ On top, and always in view unless the text is very large, is what comes out of i
 The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
 
 ### Icons
-An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): prayers teal, alarms orange, settings violet, reminders amber. Each moves a little towards the accent. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
+Icons take their colour from the accent, by what they do and not by what they are about. At the start of a row or on an empty page they stand on `secondaryContainer`, the next prayer's symbol on `primary`. A bell that sounds or vibrates is `primary`, and one that is silent is grey. An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral. Red is only for what is wrong. A test checks that they stand out at 3 to 1 with every accent.
 
 ### Badges
-- **IconBadge:** a 40px square with a 24px icon, at the start of rows. Its colour is a `Hue`: a strong ink on a soft ground of the same colour.
+- **IconBadge:** a 40px square with a 24px icon, at the start of rows, always `onSecondaryContainer` on `secondaryContainer`.
 - **ValuePill:** a short value, such as a count. A number alone needs its word.
 
 ### Text fields
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-Outlined icons with labels. The bar has Material's own colours. Each destination has its own `Hue`, and the marker behind the icon of the open page has its ground. Icons never switch to filled ones.
+Outlined icons with labels, in Material's own colours. Icons never switch to filled ones. The bar floats: a pill on `surfaceContainerHighest`, at most 380 wide, with the page visible around it. Pages scroll below it and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.1 times, as three of them have to fit. From 600 wide a rail at the side takes its place.
 
 ### Empty pages
-`EmptyState`: an 88px circle in a `Hue` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
+`EmptyState`: an 88px circle of `secondaryContainer` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
-A shader (`shaders/sky.frag`) with clouds, stars and hills. Each alarm that is on has the sky it will ring under (`AlarmSky`), standing still. The light is always at the end of the card, around the switch, and higher the nearer to noon. The words have the rest, where the sky stays dark enough for them. An alarm that is off is a plain card.
+A shader (`shaders/sky.frag`) with clouds, stars and hills, drawn by `SkyView` and standing still. Home has the sky of this minute, with the sun on its way across. Each alarm that is on has the sky it will ring under, with the light at the end of the card, around the switch, and higher the nearer to noon. Where there are words the sky stays dark enough for them, which a test checks for every half hour. An alarm that is off is a plain card.
 
 ### Motion
 From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
@@ -274,9 +274,10 @@ From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through 
 - **Do** say what is missing beside a button that cannot be used yet.
 
 ### Don't:
-- **Don't** add shadows, blur or glass effects.
+- **Don't** add blur or glass effects, or a shadow to what does not float.
 - **Don't** use filled icons. A test checks this.
 - **Don't** put the sky on more pages.
+- **Don't** give a kind of thing a colour of its own. The accent and the sky are the only colours.
 - **Don't** show a state by colour alone.
 - **Don't** use points, rankings, promised rewards or warnings about a lost row of days.
 - **Don't** change the words of a hadith, or leave out its source.

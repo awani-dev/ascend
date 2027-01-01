@@ -194,11 +194,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get monthTable => 'پورا مہینہ دیکھیں';
 
   @override
-  String get onlyPrayers => 'صرف نمازیں';
-
-  @override
   String get otherTimesHint =>
-      'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے درمیان۔';
+      'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے نیچے ایک کارڈ میں۔';
 
   @override
   String get remindersStay => 'ان کی یاد دہانیاں آتی رہیں گی';

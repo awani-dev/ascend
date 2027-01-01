@@ -196,11 +196,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get monthTable => 'Ganzen Monat ansehen';
 
   @override
-  String get onlyPrayers => 'Nur die Gebete';
-
-  @override
   String get otherTimesHint =>
-      'Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, zwischen den Gebeten auf der Startseite.';
+      'Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, in einer Karte unter den Gebeten auf der Startseite.';
 
   @override
   String get remindersStay => 'Ihre Erinnerungen kommen weiterhin';

@@ -1,4 +1,3 @@
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
@@ -48,7 +47,7 @@ class DayPartCard extends ConsumerWidget {
     final left = part.end.difference(now);
     final isDay = part.endsWith == Prayer.maghrib;
     final words = isDay ? l10n.dayEndsIn : l10n.nightEndsIn;
-    final (:ink, :ground) = (isDay ? Hue.amber : Hue.violet).of(context);
+    final colors = Theme.of(context).colorScheme;
     final title = Text(
       words(format.shortCountdown(left)),
       semanticsLabel: words(format.timeLeft(left.startedMinutes)),
@@ -70,13 +69,13 @@ class DayPartCard extends ConsumerWidget {
                       part.end.difference(part.start).inSeconds,
                   strokeWidth: 5,
                   strokeCap: StrokeCap.round,
-                  color: ink,
-                  backgroundColor: ground,
+                  color: colors.primary,
+                  backgroundColor: colors.secondaryContainer,
                 ),
               ),
               Icon(
                 isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-                color: ink,
+                color: colors.primary,
                 size: 22,
               ),
             ],

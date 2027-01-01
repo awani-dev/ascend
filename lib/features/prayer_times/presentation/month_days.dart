@@ -190,7 +190,7 @@ class _Names extends ConsumerWidget {
                     IconTheme.merge(
                       data: IconThemeData(
                         size: 22,
-                        color: DayMoment.ofPrayer(prayer).hue.of(context).ink,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                       child: DayMoment.ofPrayer(prayer).icon,
                     ),

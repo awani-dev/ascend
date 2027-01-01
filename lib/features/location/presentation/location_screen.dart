@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/result.dart';
@@ -52,7 +51,7 @@ class LocationScreen extends ConsumerWidget {
                     horizontal: 16,
                     vertical: 6,
                   ),
-                  leading: const IconBadge(Icons.place_outlined, hue: Hue.rose),
+                  leading: const IconBadge(Icons.place_outlined),
                   title: Text(place.nameFor(settings.display.language.code)),
                   subtitle: Text(
                     '${zoneLabel(l10n, place.zoneId)}\n'

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -13,7 +12,6 @@ import 'package:material_ui/material_ui.dart';
 class HomeMessage extends StatelessWidget {
   const new({
     required this.icon,
-    required this.hue,
     required this.title,
     required this.button,
     required this.onPressed,
@@ -22,7 +20,6 @@ class HomeMessage extends StatelessWidget {
   });
 
   final IconData icon;
-  final Hue hue;
   final String title;
   final String? detail;
   final String button;
@@ -37,7 +34,7 @@ class HomeMessage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 56, color: hue.of(context).ink),
+            Icon(icon, size: 56, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: Space.lg),
             Text(
               title,
@@ -68,7 +65,6 @@ class NoLocationMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HomeMessage(
     icon: Icons.add_location_alt_outlined,
-    hue: Hue.rose,
     title: context.l10n.locationNeeded,
     detail: context.l10n.locationReason,
     button: context.l10n.chooseLocation,
@@ -93,7 +89,6 @@ class NoTimesMessage extends ConsumerWidget {
     };
     return HomeMessage(
       icon: Icons.schedule_outlined,
-      hue: Hue.teal,
       title: l10n.timesUnavailable,
       detail: canHelp ? l10n.highLatitudeHint : null,
       button: canHelp ? l10n.openCalculation : l10n.chooseLocation,

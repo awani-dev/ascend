@@ -14,18 +14,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PrayerRow extends ConsumerWidget {
-  const new({
-    required this.day,
-    required this.prayer,
-    this.isLast = false,
-    super.key,
-  });
+  const new({required this.day, required this.prayer, super.key});
 
   final PrayerDay day;
   final Prayer prayer;
-
-  /// Whether the line of the day ends here.
-  final bool isLast;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -65,8 +57,9 @@ class PrayerRow extends ConsumerWidget {
       isCurrent: isCurrent,
       isNext: isNext,
       isMain: prayer.isObligatory,
-      isFirst: prayer == Prayer.fajr,
-      isLast: isLast,
+      // Sunrise begins the card of the other times.
+      isFirst: prayer == Prayer.fajr || prayer == Prayer.sunrise,
+      isLast: prayer == Prayer.isha,
       bell: (color) => prayer == Prayer.sunrise
           ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
           : PrayerBell(prayer: prayer, day: day, color: color),
@@ -167,7 +160,7 @@ class _TimeRow extends ConsumerWidget {
               padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
               child: Row(
                 children: [
-                  _Symbol(moment),
+                  _Symbol(moment, isNext: isNext),
                   const SizedBox(width: 12),
                   Expanded(
                     child: NameAndTime(
@@ -212,20 +205,24 @@ class _TimeRow extends ConsumerWidget {
 
 /// The sky at one time of the day, on the line.
 class _Symbol extends StatelessWidget {
-  const new(this.moment);
+  const new(this.moment, {required this.isNext});
 
   static const size = 36.0;
 
   final DayMoment moment;
+  final bool isNext;
 
   @override
   Widget build(BuildContext context) {
-    final (:ink, :ground) = moment.hue.of(context);
+    final colors = Theme.of(context).colorScheme;
     return CircleAvatar(
       radius: size / 2,
-      backgroundColor: ground,
+      backgroundColor: isNext ? colors.primary : colors.secondaryContainer,
       child: IconTheme.merge(
-        data: IconThemeData(size: 22, color: ink),
+        data: IconThemeData(
+          size: 22,
+          color: isNext ? colors.onPrimary : colors.onSecondaryContainer,
+        ),
         child: moment.icon,
       ),
     );

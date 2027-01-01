@@ -193,11 +193,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get monthTable => 'Lihat sebulan penuh';
 
   @override
-  String get onlyPrayers => 'Hanya salat';
-
-  @override
   String get otherTimesHint =>
-      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di antara salat di beranda.';
+      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, dalam kartu di bawah salat di beranda.';
 
   @override
   String get remindersStay => 'Pengingatnya tetap datang';

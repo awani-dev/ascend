@@ -196,11 +196,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monthTable => 'Ver o mês inteiro';
 
   @override
-  String get onlyPrayers => 'Só as orações';
-
-  @override
   String get otherTimesHint =>
-      'Nascer do sol, Duha, meia-noite e o último terço da noite, entre as orações da tela inicial.';
+      'Nascer do sol, Duha, meia-noite e o último terço da noite, em um cartão abaixo das orações da tela inicial.';
 
   @override
   String get remindersStay => 'Os lembretes deles continuam a chegar';

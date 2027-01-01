@@ -208,11 +208,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get monthTable => 'عرض الشهر كاملًا';
 
   @override
-  String get onlyPrayers => 'الصلوات فقط';
-
-  @override
   String get otherTimesHint =>
-      'الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، بين الصلوات في الشاشة الرئيسية.';
+      'الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، في بطاقة أسفل الصلوات في الشاشة الرئيسية.';
 
   @override
   String get remindersStay => 'تذكيراتها ما زالت تصل';

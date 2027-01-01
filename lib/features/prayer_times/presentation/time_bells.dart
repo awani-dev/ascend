@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:ascend/core/drawn_icons.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
@@ -188,7 +187,9 @@ class _BellIcon extends StatelessWidget {
   Widget build(BuildContext context) => IconTheme.merge(
     // A bell that is silent has no colour.
     data: IconThemeData(
-      color: mode == BellMode.silent ? color : Hue.amber.of(context).ink,
+      color: mode == BellMode.silent
+          ? color
+          : Theme.of(context).colorScheme.primary,
     ),
     child: AnimatedSwitcher(
       duration: Motion.of(context, Motion.medium),

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -87,7 +86,7 @@ class _AlarmTestTileState extends ConsumerState<AlarmTestTile> {
         if (isWaiting)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const IconBadge(Icons.alarm_outlined, hue: Hue.orange),
+            leading: const IconBadge(Icons.alarm_outlined),
             title: Text(
               l10n.ringsIn(format.countdown(left)),
               semanticsLabel: l10n.ringsIn(

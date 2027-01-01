@@ -9,20 +9,33 @@ import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_span.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The sky an alarm will ring under, behind its words. It has the air, stars
-/// and hills of home, but stands still and has no way of the sun: a list of
-/// alarms has to be read at a glance.
-class AlarmSky extends StatefulWidget {
-  const new({required this.schedule, required this.at, super.key});
+/// The sky at one moment, behind the words of a card: on home the one of now,
+/// on an alarm the one it will ring under. It stands still, so that the words
+/// can be read at a glance.
+class SkyView extends StatefulWidget {
+  const new({
+    required this.schedule,
+    required this.at,
+    this.openSky,
+    super.key,
+  });
 
   final PrayerSchedule schedule;
   final DateTime at;
 
+  /// How high the sky without words is, above the land of [land]. The sun
+  /// crosses it from its rise to its setting. Null where the words take the
+  /// whole card, and the light stays at its end.
+  final double? openSky;
+
+  /// How high the land is below an open sky.
+  static const land = 52.0;
+
   @override
-  State<AlarmSky> createState() => _AlarmSkyState();
+  State<SkyView> createState() => _SkyViewState();
 }
 
-class _AlarmSkyState extends State<AlarmSky> {
+class _SkyViewState extends State<SkyView> {
   final _air = SkyAirRenderer();
   final _changes = ValueNotifier(0);
   late final AppLifecycleListener _lifecycle;
@@ -54,11 +67,12 @@ class _AlarmSkyState extends State<AlarmSky> {
   @override
   Widget build(BuildContext context) => RepaintBoundary(
     child: CustomPaint(
-      painter: AlarmSkyPainter(
+      painter: SkyViewPainter(
         air: _air,
         sky: Sky.at(widget.schedule, widget.at),
         span: skySpan(widget.schedule, widget.at),
         at: widget.at,
+        openSky: widget.openSky,
         rightToLeft: Directionality.of(context) == TextDirection.rtl,
         repaint: _changes,
       ),
@@ -66,13 +80,14 @@ class _AlarmSkyState extends State<AlarmSky> {
   );
 }
 
-class AlarmSkyPainter extends CustomPainter {
+class SkyViewPainter extends CustomPainter {
   const new({
     required this.air,
     required this.sky,
     required this.span,
     required this.at,
     required this.rightToLeft,
+    this.openSky,
     super.repaint,
   });
 
@@ -83,6 +98,7 @@ class AlarmSkyPainter extends CustomPainter {
   final SkySpan? span;
   final DateTime at;
   final bool rightToLeft;
+  final double? openSky;
 
   /// The room for the switch at the end of a card. The light is there, and the
   /// words have the rest.
@@ -92,30 +108,41 @@ class AlarmSkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final horizon = size.height - 30;
+    final openSky = this.openSky;
+    final horizon = size.height - (openSky == null ? 30 : SkyView.land);
     final span = this.span;
     final light = span?.lightAt(at);
     final hours = span == null
         ? 0.0
         : at.difference(span.start).inSeconds / 3600;
-    // Always at the end of the card, away from the words. Its height tells
-    // the time of day.
+    // Beside words it is always at the end of the card, and only its height
+    // tells the time of day.
+    final across = openSky == null || span == null
+        ? 0.85
+        : 0.08 + 0.84 * span.dayShare(at);
     final sun = Offset(
-      size.width * (rightToLeft ? 0.15 : 0.85),
+      size.width * (rightToLeft ? 1 - across : across),
       light == null
           ? horizon
           : light.below > 0
           ? horizon + 4 + light.below * 0.3
-          : horizon - 6 - 60 * light.height,
+          : horizon - 6 - (openSky == null ? 60 : openSky - 18) * light.height,
     );
     // Taller than the card, as the shade that keeps words readable is an oval
     // and would leave the corners bright.
-    final words = Rect.fromLTRB(
-      rightToLeft ? _switchRoom : 8,
-      -size.height / 2,
-      size.width - (rightToLeft ? 8 : _switchRoom),
-      size.height * 1.5,
-    );
+    final words = openSky == null
+        ? Rect.fromLTRB(
+            rightToLeft ? _switchRoom : 8,
+            -size.height / 2,
+            size.width - (rightToLeft ? 8 : _switchRoom),
+            size.height * 1.5,
+          )
+        : Rect.fromLTRB(
+            -size.width / 2,
+            -size.height / 2,
+            size.width * 1.5,
+            horizon - openSky,
+          );
     canvas
       ..save()
       ..clipRect(Offset.zero & size);
@@ -136,6 +163,13 @@ class AlarmSkyPainter extends CustomPainter {
       figure: words,
     ));
     _drawStars(canvas, size.width, horizon, words);
+    if (openSky != null && light != null && light.below == 0) {
+      canvas.drawCircle(
+        sun,
+        9,
+        Paint()..color = Color.lerp(sunColor, Colors.white, light.height / 2)!,
+      );
+    }
     _drawLand(canvas, size, horizon, sun.dx, light);
     canvas.restore();
   }
@@ -198,6 +232,9 @@ class AlarmSkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(AlarmSkyPainter old) =>
-      old.sky != sky || old.at != at || old.rightToLeft != rightToLeft;
+  bool shouldRepaint(SkyViewPainter old) =>
+      old.sky != sky ||
+      old.at != at ||
+      old.rightToLeft != rightToLeft ||
+      old.openSky != openSky;
 }

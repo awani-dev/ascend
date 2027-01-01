@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:ascend/core/time.dart';
-import 'package:ascend/features/alarms/presentation/alarm_sky.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -11,6 +10,7 @@ import 'package:ascend/features/prayer_times/presentation/moon_disc.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_air.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_span.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -140,7 +140,7 @@ void main() {
           final day = schedule.day(CivilDate(2026, 3, 1 + hour)).valueOrNull!;
           final at = day[Prayer.dhuhr].add(Duration(minutes: hour * 30 - 720));
           for (final rightToLeft in [false, true]) {
-            AlarmSkyPainter(
+            SkyViewPainter(
               air: recorder,
               sky: Sky.at(schedule, at),
               span: _spanOf(day),
@@ -160,6 +160,49 @@ void main() {
             );
             image.dispose();
           }
+        }
+      }
+      shader.dispose();
+    });
+  });
+
+  testWidgets('the words of the next prayer are readable at every hour', (
+    tester,
+  ) async {
+    const detail = 0.4;
+    SkyAirRenderer.detail = detail;
+    final schedule = scheduleIn(algiers);
+    final recorder = _Recorder();
+    await tester.runAsync(() async {
+      final program = await ui.FragmentProgram.fromAsset('shaders/sky.frag');
+      final shader = program.fragmentShader();
+      // With normal and with large text.
+      for (final size in const [Size(344, 212), Size(344, 280)]) {
+        for (var hour = 0; hour < 48; hour++) {
+          final day = schedule.day(CivilDate(2026, 3, 1 + hour)).valueOrNull!;
+          final at = day[Prayer.dhuhr].add(Duration(minutes: hour * 30 - 720));
+          SkyViewPainter(
+            air: recorder,
+            sky: Sky.at(schedule, at),
+            span: _spanOf(day),
+            at: at,
+            rightToLeft: false,
+            openSky: 48,
+          ).paint(Canvas(ui.PictureRecorder()), size);
+          final image = SkyAirRenderer.render(shader, recorder.last);
+          final pixels = (await image.toByteData())!;
+          final words = Rect.fromLTRB(
+            20,
+            12,
+            size.width - 20,
+            size.height - SkyView.land - 48,
+          );
+          expect(
+            1.05 / (_brightest(pixels, image.width, detail, words) + 0.05),
+            greaterThanOrEqualTo(4.5),
+            reason: '$size, half hour $hour',
+          );
+          image.dispose();
         }
       }
       shader.dispose();

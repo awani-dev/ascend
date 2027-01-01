@@ -194,11 +194,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get monthTable => 'पूरा महीना देखें';
 
   @override
-  String get onlyPrayers => 'सिर्फ़ नमाज़ें';
-
-  @override
   String get otherTimesHint =>
-      'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के बीच।';
+      'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के नीचे एक कार्ड में।';
 
   @override
   String get remindersStay => 'इनके रिमाइंडर आते रहेंगे';

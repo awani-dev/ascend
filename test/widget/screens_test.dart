@@ -673,7 +673,7 @@ void main() {
 
         // The date stands first on the page.
         await tapIn(
-          find.byIcon(Icons.chevron_right_outlined).first,
+          find.byIcon(Icons.calendar_month_outlined).first,
           'calendar',
         );
         expect(find.byType(CalendarScreen), findsOneWidget);
@@ -771,14 +771,13 @@ void main() {
     expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
 
     // Out of sight, the other times keep their reminders.
-    await tester.tapOn(find.text('Only the prayers'));
+    await tester.go('/section/display');
+    await tester.tapOn(find.widgetWithText(SwitchListTile, 'Other times'));
     expect(find.byTooltip('Sunrise · Sound · Every day'), findsNothing);
     expect(find.text('Duha'), findsNothing);
     expect(find.text('Midnight'), findsNothing);
     expect(find.text('Their reminders still arrive'), findsOne);
     expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
-    // It stays that way, and the settings have it too.
-    await tester.go('/section/display');
     await tester.go('/');
     expect(find.text('Isha'), findsOne);
     expect(find.text('Midnight'), findsNothing);

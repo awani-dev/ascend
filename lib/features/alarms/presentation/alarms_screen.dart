@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
-import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -12,13 +11,13 @@ import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_deletion.dart';
 import 'package:ascend/features/alarms/presentation/alarm_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_order_sheet.dart';
-import 'package:ascend/features/alarms/presentation/alarm_sky.dart';
 import 'package:ascend/features/alarms/presentation/alarm_suggestions.dart';
 import 'package:ascend/features/alarms/presentation/alarms_controller.dart';
 import 'package:ascend/features/alarms/presentation/rings_in.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/presentation/sky.dart';
 import 'package:ascend/features/prayer_times/presentation/sky_scene.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -178,10 +177,7 @@ class _Suggestions extends ConsumerWidget {
           ),
           for (final alarm in suggestions)
             ListTile(
-              leading: const IconBadge(
-                Icons.alarm_add_outlined,
-                hue: Hue.orange,
-              ),
+              leading: const IconBadge(Icons.alarm_add_outlined),
               title: Text(format.alarmRule(alarm)),
               subtitle: Text(format.repeat(alarm.repeat)),
               trailing: const Icon(Icons.chevron_right_outlined),
@@ -234,7 +230,7 @@ class _AlarmTile extends ConsumerWidget {
             children: [
               if (next != null && schedule != null)
                 Positioned.fill(
-                  child: AlarmSky(schedule: schedule, at: next),
+                  child: SkyView(schedule: schedule, at: next),
                 ),
               // Ripples show over the sky.
               Material(

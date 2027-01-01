@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/turn_row.dart';
-import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/motion.dart';
+import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/share.dart';
 import 'package:ascend/core/time.dart';
@@ -15,9 +14,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Every time of one day with its bell, and the way to other days. It follows
-/// the next prayer, so after Isha it shows tomorrow, until another day is
-/// chosen.
+/// Every time of one day with its bell. Arrows and a swipe lead to other days.
+/// It follows the next prayer, so after Isha it shows tomorrow, until another
+/// day is chosen.
 class DayTimes extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -82,6 +81,9 @@ class _DayTimesState extends ConsumerState<DayTimes> {
     final own =
         ref.watch(prayerPositionProvider.select((p) => p?.next.day)) ?? today;
     final date = _chosen ?? own;
+    final hasOthers = ref.watch(
+      settingsProvider.select((s) => s.display.showsOtherTimes),
+    );
     final day = ref.watch(prayerScheduleProvider)?.day(date).valueOrNull;
     void show(CivilDate chosen) => setState(() {
       _forward = chosen.compareTo(date) > 0;
@@ -95,42 +97,60 @@ class _DayTimesState extends ConsumerState<DayTimes> {
           onShow: show,
           onReturn: _chosen == null ? null : () => show(own),
         ),
-        SlideSwitcher(
-          forward: _forward,
-          child: Column(
-            key: ValueKey(date),
-            children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.sm),
-                  child: day == null
-                      ? Padding(
-                          padding: const EdgeInsets.all(Space.xl),
-                          child: Center(child: Text(l10n.timesUnavailable)),
-                        )
-                      : _Times(day),
+        GestureDetector(
+          onHorizontalDragEnd: (details) {
+            final speed = details.primaryVelocity ?? 0;
+            if (speed.abs() < 200) return;
+            final isRightToLeft =
+                Directionality.of(context) == TextDirection.rtl;
+            show(date.addDays((speed < 0) == isRightToLeft ? -1 : 1));
+          },
+          child: SlideSwitcher(
+            forward: _forward,
+            child: Column(
+              key: ValueKey(date),
+              children: [
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.sm),
+                    child: day == null
+                        ? Padding(
+                            padding: const EdgeInsets.all(Space.xl),
+                            child: Center(child: Text(l10n.timesUnavailable)),
+                          )
+                        : Column(
+                            children: [
+                              for (final prayer in Prayer.obligatory)
+                                PrayerRow(day: day, prayer: prayer),
+                            ],
+                          ),
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  children: [
-                    TextButton.icon(
-                      onPressed: () => unawaited(context.push('/month')),
-                      icon: const Icon(Icons.table_rows_outlined),
-                      label: Text(l10n.monthTable),
-                    ),
-                    if (day != null)
+                if (day != null && hasOthers) ...[
+                  const SizedBox(height: Space.sm),
+                  _OtherTimes(day),
+                ],
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    children: [
                       TextButton.icon(
-                        onPressed: () => unawaited(shareText(_asText(day))),
-                        icon: const Icon(Icons.share_outlined),
-                        label: Text(l10n.share),
+                        onPressed: () => unawaited(context.push('/month')),
+                        icon: const Icon(Icons.table_rows_outlined),
+                        label: Text(l10n.monthTable),
                       ),
-                  ],
+                      if (day != null)
+                        TextButton.icon(
+                          onPressed: () => unawaited(shareText(_asText(day))),
+                          icon: const Icon(Icons.share_outlined),
+                          label: Text(l10n.share),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
@@ -214,62 +234,35 @@ class _DayHeader extends ConsumerWidget {
   }
 }
 
-/// The times of [day], on one line, and a button for those that are no prayer.
-class _Times extends ConsumerWidget {
+/// The times of [day] that are no obligatory prayer. Who does not want them
+/// turns them off in the settings.
+class _OtherTimes extends StatelessWidget {
   const new(this.day);
   final PrayerDay day;
 
-  void _show(BuildContext context, WidgetRef ref, {required bool others}) {
-    ref.change(
-      (s) => s.copyWith(display: s.display.copyWith(showsOtherTimes: others)),
-    );
-    final notifications = ref.read(settingsProvider).notifications;
-    if (!others &&
-        notifications.enabled &&
-        ExtraTime.values.any(notifications.hasReminder)) {
-      ScaffoldMessenger.of(context).say(context.l10n.remindersStay);
-    }
-  }
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final hasOthers = ref.watch(
-      settingsProvider.select((s) => s.display.showsOtherTimes),
-    );
-    return EaseSize(
-      alignment: Alignment.topCenter,
+  Widget build(BuildContext context) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(Space.sm),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final prayer in Prayer.values) ...[
-            if (hasOthers || prayer.isObligatory)
-              PrayerRow(
-                day: day,
-                prayer: prayer,
-                isLast: !hasOthers && prayer == Prayer.isha,
-              ),
-            if (hasOthers && prayer == Prayer.sunrise)
-              if (day.duha case (:final start, :final end))
-                ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
-          ],
-          if (hasOthers) ...[
-            ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
-            ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
-          ],
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: () => _show(context, ref, others: !hasOthers),
-              icon: Icon(
-                hasOthers
-                    ? Icons.expand_less_outlined
-                    : Icons.expand_more_outlined,
-              ),
-              label: Text(hasOthers ? l10n.onlyPrayers : l10n.otherTimes),
+          SectionHeading(
+            context.l10n.otherTimes,
+            padding: const EdgeInsets.fromLTRB(
+              Space.md,
+              Space.sm,
+              Space.md,
+              Space.xs,
             ),
           ),
+          PrayerRow(day: day, prayer: Prayer.sunrise),
+          if (day.duha case (:final start, :final end))
+            ExtraTimeRow(time: ExtraTime.duha, at: start, until: end),
+          ExtraTimeRow(time: ExtraTime.midnight, at: day.midnight),
+          ExtraTimeRow(time: ExtraTime.lastThird, at: day.lastThird),
         ],
       ),
-    );
-  }
+    ),
+  );
 }

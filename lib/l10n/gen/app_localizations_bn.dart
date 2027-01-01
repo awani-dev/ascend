@@ -193,11 +193,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monthTable => 'পুরো মাস দেখুন';
 
   @override
-  String get onlyPrayers => 'শুধু নামাজগুলো';
-
-  @override
   String get otherTimesHint =>
-      'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর মধ্যে।';
+      'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর নিচের একটি কার্ডে।';
 
   @override
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';

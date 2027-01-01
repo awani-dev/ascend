@@ -9,6 +9,8 @@ import 'package:ascend/features/notifications/presentation/reminder_subject.dart
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
+import 'package:ascend/features/prayer_times/presentation/sky.dart';
+import 'package:ascend/features/prayer_times/presentation/sky_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,6 +44,9 @@ final _goalProvider = Provider.autoDispose<_Goal?>((ref) {
 class NextPrayerCard extends ConsumerWidget {
   const new({super.key});
 
+  /// Where the sun goes, between the words and the land.
+  static const _openSky = 48.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goal = ref.watch(_goalProvider);
@@ -50,8 +55,18 @@ class NextPrayerCard extends ConsumerWidget {
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final text = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-    final ink = colors.onPrimary;
+    const ink = Sky.foreground;
+    // The sky moves on once a minute.
+    final minute = ref.watch(
+      nowProvider.select(
+        (now) => now.subtract(
+          Duration(
+            seconds: now.second,
+            microseconds: now.microsecond + now.millisecond * 1000,
+          ),
+        ),
+      ),
+    );
     final (:prayer, :day, at: _) = goal.prayer;
     final now = ref.watch(nowProvider);
     final remaining = goal.at.difference(now);
@@ -73,118 +88,127 @@ class NextPrayerCard extends ConsumerWidget {
         : prayer.name;
 
     return Card(
-      color: colors.primary,
       clipBehavior: Clip.antiAlias,
-      child: DefaultTextStyle.merge(
-        style: TextStyle(color: ink),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(
-                start: Space.xl,
-                end: Space.sm,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                spacing: Space.sm,
-                children: [
-                  Flexible(
-                    flex: 3,
-                    // Part of what is read out below.
-                    child: ExcludeSemantics(
-                      child: _Fitted(
-                        Text(
-                          '$label · $time',
-                          style: text.labelLarge?.copyWith(
-                            color: ink,
-                            fontFeatures: tabularFigures,
-                          ),
-                        ),
-                      ),
-                    ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: SkyView(schedule: schedule, at: minute, openSky: _openSky),
+          ),
+          // Ripples show over the sky.
+          Material(
+            type: MaterialType.transparency,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: Space.xl,
+                    end: Space.sm,
                   ),
-                  Flexible(
-                    flex: 2,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(foregroundColor: ink),
-                      onPressed: () => unawaited(context.push('/location')),
-                      icon: const Icon(Icons.place_outlined),
-                      label: Text(
-                        schedule.place.nameFor(context.languageCode),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Semantics(
-              button: true,
-              excludeSemantics: true,
-              onTap: () => unawaited(context.push('/prayer/$subject')),
-              label: isNext
-                  ? format.digits(
-                      l10n.nextPrayerSpoken(
-                        name,
-                        format.spokenDuration(remaining),
-                        time,
-                      ),
-                    )
-                  : [
-                      name,
-                      '$label: ${format.spokenDuration(remaining)}',
-                      time,
-                    ].join(', '),
-              child: InkWell(
-                onTap: () => unawaited(context.push('/prayer/$subject')),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Space.xl,
-                    vertical: Space.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     spacing: Space.sm,
                     children: [
-                      _NameAndTimeLeft(
-                        name: Text(
-                          name,
-                          style: titleStyle(text.headlineLarge)
-                              ?.copyWith(color: ink),
-                        ),
-                        left: Text(
-                          l10n.inTime(
-                            format.shortDuration(remaining.startedMinutes),
-                          ),
-                          style: text.titleLarge?.copyWith(
-                            color: ink,
-                            fontWeight: FontWeight.w600,
-                            fontFeatures: tabularFigures,
+                      Flexible(
+                        flex: 3,
+                        // Part of what is read out below.
+                        child: ExcludeSemantics(
+                          child: _Fitted(
+                            Text(
+                              '$label · $time',
+                              style: text.labelLarge?.copyWith(
+                                color: ink,
+                                fontFeatures: tabularFigures,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                      LinearProgressIndicator(
-                        value: switch (goal.begins) {
-                          final begins? =>
-                            now.difference(begins).inSeconds /
-                                goal.at.difference(begins).inSeconds,
-                          null => 0,
-                        },
-                        minHeight: 6,
-                        color: ink,
-                        backgroundColor: ink.withValues(alpha: 0.28),
-                        borderRadius: Corners.bar,
+                      Flexible(
+                        flex: 2,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(foregroundColor: ink),
+                          onPressed: () => unawaited(context.push('/location')),
+                          icon: const Icon(Icons.place_outlined),
+                          label: Text(
+                            schedule.place.nameFor(context.languageCode),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-              ),
+                Semantics(
+                  button: true,
+                  excludeSemantics: true,
+                  onTap: () => unawaited(context.push('/prayer/$subject')),
+                  label: isNext
+                      ? format.digits(
+                          l10n.nextPrayerSpoken(
+                            name,
+                            format.spokenDuration(remaining),
+                            time,
+                          ),
+                        )
+                      : [
+                          name,
+                          '$label: ${format.spokenDuration(remaining)}',
+                          time,
+                        ].join(', '),
+                  child: InkWell(
+                    onTap: () => unawaited(context.push('/prayer/$subject')),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Space.xl,
+                        vertical: Space.sm,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: Space.sm,
+                        children: [
+                          _NameAndTimeLeft(
+                            name: Text(
+                              name,
+                              style: titleStyle(text.headlineLarge)
+                                  ?.copyWith(color: ink),
+                            ),
+                            left: Text(
+                              l10n.inTime(
+                                format.shortDuration(remaining.startedMinutes),
+                              ),
+                              style: text.titleLarge?.copyWith(
+                                color: ink,
+                                fontWeight: FontWeight.w600,
+                                fontFeatures: tabularFigures,
+                              ),
+                            ),
+                          ),
+                          LinearProgressIndicator(
+                            value: switch (goal.begins) {
+                              final begins? =>
+                                now.difference(begins).inSeconds /
+                                    goal.at.difference(begins).inSeconds,
+                              null => 0,
+                            },
+                            minHeight: 6,
+                            color: ink,
+                            backgroundColor: ink.withValues(alpha: 0.28),
+                            stopIndicatorColor: ink,
+                            borderRadius: Corners.bar,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: _openSky),
+                const ForbiddenTimesLine(),
+              ],
             ),
-            const ForbiddenTimesLine(),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

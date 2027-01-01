@@ -196,11 +196,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthTable => 'See the whole month';
 
   @override
-  String get onlyPrayers => 'Only the prayers';
-
-  @override
   String get otherTimesHint =>
-      'Sunrise, Duha, midnight and the last third of the night, among the prayers on home.';
+      'Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home.';
 
   @override
   String get remindersStay => 'Their reminders still arrive';

@@ -73,8 +73,9 @@ void main() {
     await start(tester);
     var above = 0.0;
     for (final name in [
-      ...['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
-      ...['Midnight', 'Last third of the night'],
+      ...['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
+      // In a card of their own.
+      ...['Other times', 'Sunrise', 'Midnight', 'Last third of the night'],
     ]) {
       final y = tester.getCenter(inDay(name)).dy;
       expect(y, greaterThan(above), reason: name);
@@ -102,6 +103,13 @@ void main() {
     await tester.tapOn(find.byTooltip('Next day'));
     expect(inDay('Thursday, March 12, 2026'), findsOneWidget);
     await tester.tapOn(inDay('Thursday, March 12, 2026'));
+    expect(inDay('Today'), findsOneWidget);
+    // A swipe does the same as the arrows.
+    await tester.fling(inDay('Asr'), const Offset(-200, 0), 800);
+    await tester.settle();
+    expect(inDay('Tomorrow'), findsOneWidget);
+    await tester.fling(inDay('Asr'), const Offset(200, 0), 800);
+    await tester.settle();
     expect(inDay('Today'), findsOneWidget);
     // Home stays open, so it must not show another day tomorrow.
     await tester.tapOn(find.byTooltip('Next day'));
@@ -151,23 +159,13 @@ void main() {
     }
   });
 
-  testWidgets('the next prayer is marked, and the other times can be hidden', (
-    tester,
-  ) async {
+  testWidgets('the next prayer is marked', (tester) async {
     const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     bool isMarked(String name) =>
         tester.widget<Text>(inDay(name)).style!.fontWeight == FontWeight.w700;
 
-    final app = await start(tester);
+    await start(tester);
     expect(prayers.where(isMarked), ['Asr']);
-    await tester.tapOn(find.text('Only the prayers'));
-    expect(inDay('Sunrise'), findsNothing);
-    for (final name in prayers) {
-      expect(inDay(name), findsOneWidget, reason: name);
-    }
-    expect(app.store.value.display.showsOtherTimes, isFalse);
-    await tester.tapOn(find.text('Other times'));
-    expect(inDay('Sunrise'), findsOneWidget);
     await tester.leave();
     // After the last prayer of a day comes the first of the next.
     await start(tester, hour: 21);
@@ -270,8 +268,17 @@ void main() {
       expect(inDay('Duha'), findsOneWidget);
       expect(
         tester.getRect(inDay('Isha')).bottom,
-        lessThanOrEqualTo(size.height - 100),
+        lessThan(tester.getRect(find.byType(NavigationBar)).top),
         reason: '$size',
+      );
+      // What is left of the day stays when the rest scrolls.
+      await tester.drag(find.byType(DayTimes), const Offset(0, -600));
+      await tester.settle();
+      expect(find.byType(DayPartCard).hitTestable(), findsOneWidget);
+      // Nothing ends below the floating bar.
+      expect(
+        tester.getRect(find.text('Share')).bottom,
+        lessThan(tester.getRect(find.byType(NavigationBar)).top),
       );
       await tester.leave();
     }

@@ -195,7 +195,7 @@ On both platforms:
 - [ ] Refuse the location permission and open the app a few times. It does not ask again.
 - [ ] Change the time zone, then the time. Prayer times and alarms follow.
 - [ ] Watch the Hijri date at Maghrib. It changes at that minute.
-- [ ] On home, "Day ends in" counts down with seconds and its ring fills. At Maghrib it becomes "Night ends in", until Fajr.
+- [ ] On home, "Day ends in" counts down with seconds and its ring fills. At Maghrib it becomes "Night ends in", until Fajr. It stays at the top while home scrolls.
 - [ ] Turn on the system's reduced motion setting. Screens change without animation.
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
@@ -211,6 +211,8 @@ On both platforms:
 - [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
 - [ ] Open home before a prayer, after Asr and at night. The next prayer, the time left and the marked row agree, and the five prayers are in view without scrolling on a usual phone.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
+- [ ] Look at the sky on home in the morning, at noon, near Maghrib and at night. The sun moves across it, and every word is easy to read.
+- [ ] Scroll home, alarms and settings to the end. Nothing stays hidden below the floating bar, with gestures and with buttons at the bottom of the phone.
 - [ ] Tap a bell on home. It changes, says so, and does not open the page of the prayer. A tap beside it does.
 - [ ] Scroll down on home, alarms and settings. The status bar leaves, and returns on scrolling up, without a jump.
 - [ ] Pick the black and white accent. The sky, alarms and notifications keep their colours.
@@ -224,7 +226,7 @@ On both platforms:
 - [ ] On the Qibla page, away from metal, turn once around with the phone. The direction agrees with a map or a landmark, and the degrees of accuracy get smaller. Hold a magnet or a speaker close: the direction stays for a while, then the page warns instead of pointing wrong. It recovers soon after the magnet is gone.
 - [ ] On the Qibla page, turn away from the Kaaba. Its icon waits at the side to turn to.
 - [ ] Choose the place by GPS, outdoors and then indoors. The Qibla page shows a small and then a larger distance.
-- [ ] On home, the arrows show other days, and after Isha it shows tomorrow. Leave the app on another day and come back: it shows today again.
+- [ ] On home, the arrows and a swipe show other days, and after Isha it shows tomorrow. Leave the app on another day and come back: it shows today again.
 - [ ] Set an iqama a few minutes after the next prayer, with a reminder 5 minutes before it. Home counts to the prayer, then to the iqama, then to the next prayer, and the reminder arrives.
 - [ ] Android: turn on the silence for one prayer on its page, with an iqama. The phone is silent from the iqama on, for as long as chosen, and only during that prayer.
 - [ ] On home, tap the city to choose another one, and **Qibla** for the compass. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
