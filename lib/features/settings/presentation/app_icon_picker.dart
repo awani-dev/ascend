@@ -4,6 +4,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/presentation/app_symbol.dart';
+import 'package:ascend/features/settings/presentation/picker_dot.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,8 +27,8 @@ class AppIconPicker extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          runSpacing: 4,
+        EvenRows(
+          columns: 4,
           children: [
             for (final shape in AppIconShape.values)
               _ShapeChoice(
@@ -44,7 +45,8 @@ class AppIconPicker extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Wrap(
+        EvenRows(
+          columns: AppIconColor.values.length,
           children: [
             for (final color in AppIconColor.values)
               _ColorChoice(
@@ -91,8 +93,8 @@ class _ShapeChoice extends StatelessWidget {
       child: InkWell(
         borderRadius: Corners.field,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 72),
+        child: SizedBox(
+          width: double.infinity,
           child: Padding(
             padding: const EdgeInsets.all(4),
             child: Column(
@@ -110,10 +112,16 @@ class _ShapeChoice extends StatelessWidget {
                   child: AppIconImage(icon, size: 52),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  label,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: isChosen ? colors.primary : colors.onSurfaceVariant,
+                // A long name gets smaller rather than break inside.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: isChosen
+                          ? colors.primary
+                          : colors.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
@@ -145,32 +153,13 @@ class _ColorChoice extends StatelessWidget {
     selected: isChosen,
     child: Tooltip(
       message: label,
-      child: InkResponse(
-        radius: 24,
+      child: PickerDot(
+        isChosen: isChosen,
         onTap: onTap,
-        child: SizedBox.square(
-          dimension: 48,
-          child: Center(
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(color.background),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
-              ),
-              child: isChosen
-                  ? Icon(
-                      Icons.check_outlined,
-                      size: 20,
-                      color: Color(color.main),
-                    )
-                  : null,
-            ),
-          ),
-        ),
+        color: Color(color.background),
+        child: isChosen
+            ? Icon(Icons.check_outlined, size: 22, color: Color(color.main))
+            : null,
       ),
     ),
   );

@@ -135,4 +135,26 @@ class Sky {
   int get hashCode => Object.hash(top, middle, horizon);
 }
 
+/// The sun near the horizon. Higher up it is white.
 const sunColor = Color(0xFFFFD27A);
+
+/// The disc of the sun. As to the eye, it has no colour in the middle and no
+/// hard edge. What lies around it is lit by whoever paints the sky.
+void paintSun(Canvas canvas, Offset center, double radius, double warmth) {
+  final edge = Color.lerp(const Color(0xFFFFF6DF), sunColor, warmth)!;
+  final reach = radius * 1.7;
+  canvas.drawCircle(
+    center,
+    reach,
+    Paint()
+      ..shader = RadialGradient(
+        colors: [
+          Colors.white,
+          Color.lerp(Colors.white, edge, 0.5 + 0.5 * warmth)!,
+          edge.withValues(alpha: 0.45),
+          edge.withValues(alpha: 0),
+        ],
+        stops: const [0.3, 0.55, 0.64, 1],
+      ).createShader(Rect.fromCircle(center: center, radius: reach)),
+  );
+}

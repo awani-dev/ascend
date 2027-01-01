@@ -11,7 +11,7 @@ typedef SkyAirState = ({
   Size size,
   double horizon,
   Sky sky,
-  double seconds,
+  double glare,
   double hours,
   int seed,
   Offset sun,
@@ -91,7 +91,7 @@ class SkyAirRenderer {
 
   /// Sunlight, from white overhead to orange on the horizon.
   static Color light(double warmth) =>
-      Color.lerp(const Color(0xFFFFEFC9), const Color(0xFFFF9A52), warmth)!;
+      Color.lerp(const Color(0xFFFFF4DC), const Color(0xFFFF9A52), warmth)!;
 
   static void _set(ui.FragmentShader shader, SkyAirState air) {
     var slot = 0;
@@ -118,7 +118,7 @@ class SkyAirRenderer {
     point(Offset(air.size.width, air.size.height));
     number(detail);
     number(air.horizon);
-    number(air.seconds);
+    number(air.glare);
     number(air.hours * 0.55);
     point(Offset(random.nextDouble() * 40, random.nextDouble() * 40));
     number(0.25 + 0.6 * random.nextDouble());

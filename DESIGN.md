@@ -146,7 +146,7 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 ### Pictures
 - **The sky** has ten sets of three colours, from night to dusk, in `sky.dart`. Text on it is always white, and every colour is dark enough for that.
-- **Sun** (`#ffd27a`), **Moon** (`#f4f1e6`) and **Kaaba Gold** (`#e0b252`) belong to their pictures and are never accents.
+- **Sun** (white, and `#ffd27a` around it near the horizon), **Moon** (`#f4f1e6`) and **Kaaba Gold** (`#e0b252`) belong to their pictures and are never accents.
 
 ### Named Rules
 **The Role Rule.** Pages use `Theme.of(context).colorScheme` roles. A fixed colour is allowed only in a drawn picture, in a preview of something outside the app, or in `lib/core/theme.dart`.
@@ -164,7 +164,8 @@ Sizes follow Material's type scale and grow with the system's text size.
 ### Hierarchy
 - **Headline large** (32px, medium through `titleStyle`): the next prayer on home, with the time left beside it in 22px. Hours and minutes with their units, so it never looks like a time of day.
 - **Page title** (500, 28px, 1.29): the title of every page. Large text makes it at most 1.15 times larger.
-- **Section heading** (500, 22px, 1.27): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
+- **Heading of a group** (600, 14px, in the accent colour): the name above cards and rows on every page, through `SettingsHeading`.
+- **Title of a sheet** (500, 22px, 1.27): through `SectionHeading`. Screen readers can jump between both.
 - **Title large** (400, 22px, 1.27): important values.
 - **Title medium** (500, 16px, 1.5): names in cards and the main button.
 - **Body large** (400, 16px, 1.5): rows, reading text and empty pages. Emphasized (500) for the five prayers.
@@ -246,6 +247,12 @@ On top, as in the alarm editor, when it is next, in large digits, with the day, 
 
 A button never says the same as another one beside it.
 
+### Forbidden times
+On top is the answer for now, on `primaryContainer`: a check or a stop in a large shape, one sentence, and the day from Fajr to Isha as a line (`ForbiddenBar`), thick where voluntary prayers are allowed and thin where not. Then the five times as rows like those of home, with the one that passes now marked. Each kind of prayer is a row that says who allows it, and its sheet has the note and the hadith.
+
+### Appearance
+The theme is chosen by pictures of home in its real colours (`ThemePicker`). Colours to pick are in even rows over the whole width (`EvenRows`), and the chosen one grows into the scalloped shape (`PickerDot`). These two and the app icon are the only controls that stand on a page of settings, as they have to be seen to be chosen.
+
 ### Calendar
 The days of fasts are filled: Ramadan with the primary container, the recommended ones (`FastDay`) with the tertiary one. Today keeps its own colour, with a ring of that container around it when it is one of them. Holidays are small marks below the number. Below the grid is a legend with only the marks that occur in the month on show. A colour never speaks alone: screen readers hear the name of the fast with the date, and the details of the day say it too, with its hadith.
 
@@ -271,7 +278,7 @@ The bar is the floating toolbar of Material 3 Expressive (`FloatingBar`), 64 hig
 `EmptyState`: an 88px scalloped shape (`MaterialShapes.cookie9Sided`) of `secondaryContainer` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
 
 ### The sky (signature)
-A shader (`shaders/sky.frag`) with clouds, stars and hills, drawn by `SkyView` and standing still. Home has the sky of this minute, with the sun on its way across. Each alarm that is on has the sky it will ring under, with the light at the end of the card, around the switch, and higher the nearer to noon. Where there are words the sky stays dark enough for them, which a test checks for every half hour. An alarm that is off is a plain card.
+A shader (`shaders/sky.frag`) with clouds, stars and hills, drawn by `SkyView` and standing still. Home has the sky of this minute, with the sun on its way across: a white disc without a hard edge (`paintSun`), in air so bright that it looks white too, and golden near the horizon. Each alarm that is on has the sky it will ring under, with the light at the end of the card, around the switch, and higher the nearer to noon. Where there are words the sky stays dark enough for them, 4.5 to 1 for small text and 3 to 1 for the large name and time left, which a test checks for every half hour. Below the words the light is free. An alarm that is off is a plain card.
 
 ### Motion
 What moves goes a little too far and settles (`Motion.spring`), such as another day or month. Colours and fading never do.

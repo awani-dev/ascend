@@ -12,7 +12,7 @@ precision highp float;
 uniform vec2 uSize;     // in logical pixels, like every other length
 uniform float uScale;   // painted pixels in one logical pixel
 uniform float uHorizon; // height of the horizon
-uniform float uTime;    // seconds of wind
+uniform float uGlare;   // 1 where the sun itself is in view
 uniform float uDrift;   // how far the hours have carried the clouds
 uniform vec2 uSeed;     // each day has its own clouds
 uniform float uCover;   // from few clouds, 0, to many, 1
@@ -135,10 +135,10 @@ void main() {
   // Clouds on a flat ceiling, so they crowd together towards the horizon.
   float depth = 1.0 / (up * 1.5 + 0.24);
   vec2 sky = vec2((p.x / uSize.x - 0.5) * depth * 1.9, depth * 1.5);
-  vec2 wind = vec2(uTime * 0.012 + uDrift, uTime * 0.002 + uDrift * 0.16);
+  vec2 wind = vec2(uDrift, uDrift * 0.16);
   vec2 at = sky + wind + uSeed;
   vec2 swirl = vec2(layers3(at * 0.9), layers3(at * 0.9 + 5.2));
-  vec2 puff = at * 1.25 + swirl * 0.9 + uTime * 0.004;
+  vec2 puff = at * 1.25 + swirl * 0.9;
   float body = layers5(puff);
   float edge = mix(0.64, 0.43, uCover) + 0.05 * uDark;
   float cloud = smoothstep(edge, edge + 0.26, body) * smoothstep(0.0, 0.16, up);
@@ -148,15 +148,15 @@ void main() {
   vec3 cloudColor = mix(uCloudShade, uCloudLit, lit);
 
   // High ice clouds, drawn out by the wind.
-  vec2 high = vec2(at.x * 0.55 - uTime * 0.006, at.y * 2.6) + swirl.yx * 0.8;
+  vec2 high = vec2(at.x * 0.55, at.y * 2.6) + swirl.yx * 0.8;
   float thin = smoothstep(0.5, 0.86, layers3(high + 31.0)) * smoothstep(0.1, 0.5, up);
   color = mix(color, uCloudLit, thin * 0.26 * (1.0 - uDark * 0.7));
 
   // Shafts of light that fan out from the sun and fade where clouds stop them.
   if (uSunPower > 0.01) {
     vec2 way = -toSun / max(far, 0.001);
-    float shaft = noise(way * 5.0 + uTime * 0.05) * 0.6 +
-                  noise(way * 12.0 - uTime * 0.07 + 4.0) * 0.4;
+    float shaft = noise(way * 5.0) * 0.6 +
+                  noise(way * 12.0 + 4.0) * 0.4;
     shaft = smoothstep(0.42, 0.86, shaft) * exp(-far / (uSize.x * 0.36));
     shaft *= smoothstep(10.0, 34.0, far) * (1.0 - 0.6 * cloud);
     color = addLight(color, uLight, shaft * uSunPower * (0.34 + 0.3 * uWarm));
@@ -167,8 +167,13 @@ void main() {
   color = addLight(color, uLight, rim * 0.55 * uSunPower);
 
   // Haze over the land.
-  float haze = smoothstep(0.2, 0.0, up) * (0.45 + 0.55 * layers3(vec2(p.x * 0.012 + uTime * 0.03, p.y * 0.05)));
+  float haze = smoothstep(0.2, 0.0, up) * (0.45 + 0.55 * layers3(p * vec2(0.012, 0.05)));
   color = mix(color, mix(uLow, uCloudLit, 0.35), haze * 0.4);
+
+  // The air right around the sun, so bright that the eye sees it as white.
+  float bloom = (exp(-far / 11.0) + 0.75 * exp(-far / 36.0) +
+                 0.9 * uWarm * exp(-dot(low, low) * 3.0)) * uSunPower * uGlare;
+  color = addLight(color, mix(uLight, vec3(1.0), 0.5 * exp(-far / 16.0)), bloom);
 
   // White text stays readable: behind it the light gives way to the plain sky,
   // which is never brighter than WCAG AA allows. Light adds up in linear
@@ -178,7 +183,7 @@ void main() {
   const vec3 kBright = vec3(0.2126, 0.7152, 0.0722);
   float bright = dot(linear, kBright);
   float base = dot(ground, kBright);
-  float most = mix(0.66, 0.172, words);
+  float most = mix(mix(0.66, 0.95, clamp(bloom, 0.0, 1.0)), 0.172, words);
   float room = max(most - base, 0.0);
   float extra = bright - base;
   if (extra > 0.0) {

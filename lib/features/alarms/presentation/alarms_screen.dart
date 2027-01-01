@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ascend/core/badges.dart';
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -170,10 +171,7 @@ class _Suggestions extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeading(
-          l10n.suggestions,
-          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-        ),
+        SettingsHeading(l10n.suggestions),
         RowGroup(
           children: [
             for (final alarm in suggestions)

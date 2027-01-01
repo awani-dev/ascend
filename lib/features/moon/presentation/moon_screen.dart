@@ -1,7 +1,9 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
@@ -49,7 +51,6 @@ class _MoonScreenState extends ConsumerState<MoonScreen> {
               today: today,
               onSelect: (date) => setState(() => _selected = date),
             ),
-            const SizedBox(height: 12),
             const _NextPhases(),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
@@ -298,19 +299,14 @@ class _NextPhases extends ConsumerWidget {
     // A phase stays listed until the minute it happens.
     ref.watch(currentMinute);
     final moments = Moon.next(ref.read(nowProvider));
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SettingsHeading(l10n.nextPhases),
+        RowGroup(
           children: [
-            SectionHeading(
-              l10n.nextPhases,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-            ),
             for (final (:phase, :at) in moments)
               ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: MoonDisc(
                   cycle: phase.index / 8,
                   size: 36,
@@ -335,7 +331,7 @@ class _NextPhases extends ConsumerWidget {
               ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

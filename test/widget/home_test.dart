@@ -351,7 +351,11 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).last,
     );
-    expect(find.text('Hanafi school'), findsOneWidget);
+    expect(find.textContaining('midday and sunset: Hanafi'), findsOneWidget);
+    // Its hadith is one tap away.
+    expect(find.text('Sahih al-Bukhari 597'), findsNothing);
+    await tester.tapOn(find.text('A missed obligatory prayer'));
+    expect(find.text('Sahih al-Bukhari 597'), findsOneWidget);
     await tester.leave();
   });
 

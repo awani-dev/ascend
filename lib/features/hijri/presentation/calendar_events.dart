@@ -1,5 +1,5 @@
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
@@ -99,11 +99,7 @@ class UpcomingEvents extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeading(
-          l10n.nextHolidays,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-        ),
-        const SizedBox(height: 8),
+        SettingsHeading(l10n.nextHolidays),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: IntrinsicHeight(

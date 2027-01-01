@@ -137,7 +137,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
       ],
       slivers: [
         pageList(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 80),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
           children: [
             ConnectedButtons(
               options: [(false, l10n.gregorian), (true, l10n.hijri)],

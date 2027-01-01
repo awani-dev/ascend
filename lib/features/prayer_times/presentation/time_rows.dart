@@ -117,7 +117,7 @@ class _TimeRow extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                _Symbol(moment, isNext: isNext),
+                MomentSymbol(moment, isMarked: isNext),
                 const SizedBox(width: 12),
                 Expanded(
                   child: NameAndTime(
@@ -159,14 +159,14 @@ class _TimeRow extends ConsumerWidget {
   }
 }
 
-/// The sky at one time of the day. The next prayer's has the shape of a sun.
-class _Symbol extends StatelessWidget {
-  const new(this.moment, {required this.isNext});
+/// The sky at one time of the day. The marked one has the shape of a sun.
+class MomentSymbol extends StatelessWidget {
+  const new(this.moment, {required this.isMarked, super.key});
 
   static const size = 40.0;
 
   final DayMoment moment;
-  final bool isNext;
+  final bool isMarked;
 
   @override
   Widget build(BuildContext context) {
@@ -176,15 +176,15 @@ class _Symbol extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: ShapeDecoration(
-        color: isNext ? colors.primary : colors.secondaryContainer,
-        shape: isNext
+        color: isMarked ? colors.primary : colors.secondaryContainer,
+        shape: isMarked
             ? MaterialShapeBorder(shape: MaterialShapes.cookie9Sided)
             : const CircleBorder(),
       ),
       child: IconTheme.merge(
         data: IconThemeData(
           size: 22,
-          color: isNext ? colors.onPrimary : colors.onSecondaryContainer,
+          color: isMarked ? colors.onPrimary : colors.onSecondaryContainer,
         ),
         child: moment.icon,
       ),

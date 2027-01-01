@@ -191,17 +191,19 @@ void main() {
           ).paint(Canvas(ui.PictureRecorder()), size);
           final image = SkyAirRenderer.render(shader, recorder.last);
           final pixels = (await image.toByteData())!;
-          final words = Rect.fromLTRB(
-            20,
-            12,
-            size.width - 20,
-            size.height - SkyView.land - 20,
-          );
-          expect(
-            1.05 / (_brightest(pixels, image.width, detail, words) + 0.05),
-            greaterThanOrEqualTo(4.5),
-            reason: '$size, half hour $hour',
-          );
+          final bottom = size.height - SkyView.land - 20 - SkyView.belowWords;
+          // The name and the time left are large text, for which 3 is enough.
+          for (final (top, end, least) in [
+            (12.0, 48.0, 4.5),
+            (48.0, bottom, 3.0),
+          ]) {
+            final words = Rect.fromLTRB(20, top, size.width - 20, end);
+            expect(
+              1.05 / (_brightest(pixels, image.width, detail, words) + 0.05),
+              greaterThanOrEqualTo(least),
+              reason: '$size, half hour $hour, from $top',
+            );
+          }
           image.dispose();
         }
       }

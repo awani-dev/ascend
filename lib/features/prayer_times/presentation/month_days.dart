@@ -83,11 +83,11 @@ class MonthDays extends ConsumerWidget {
             width(format.weekdayShort(weekday), text.labelMedium),
         ].reduce(math.max) +
         number +
-        14;
+        12;
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final needed = date + column * Prayer.values.length + 16;
+        final needed = date + column * Prayer.values.length + 12;
         // A table that hides less than a column is moved with a finger.
         final perLine = needed - width < column
             ? null
@@ -178,7 +178,7 @@ class _Names extends ConsumerWidget {
     final format = ref.formatter(context);
     return ExcludeSemantics(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+        padding: const EdgeInsets.fromLTRB(6, 4, 6, 8),
         child: Row(
           children: [
             SizedBox(width: dateWidth),
@@ -283,7 +283,7 @@ class _DayRow extends ConsumerWidget {
       ].join(', '),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 7),
         decoration: BoxDecoration(
           color: isToday
               ? colors.primaryContainer

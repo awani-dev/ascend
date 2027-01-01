@@ -17,6 +17,7 @@ class ResetPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: TextButton.icon(
+      style: TextButton.styleFrom(padding: EdgeInsets.zero),
       onPressed: () {
         final before = ref.read(settingsProvider);
         // The undo outlives the page.

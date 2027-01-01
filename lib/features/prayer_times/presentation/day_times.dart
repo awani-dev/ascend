@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/share.dart';
@@ -242,15 +242,7 @@ class _OtherTimes extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      SectionHeading(
-        context.l10n.otherTimes,
-        padding: const EdgeInsets.fromLTRB(
-          Space.xs,
-          Space.lg,
-          Space.xs,
-          Space.sm,
-        ),
-      ),
+      SettingsHeading(context.l10n.otherTimes),
       RowGroup(
         children: [
           PrayerRow(day: day, prayer: Prayer.sunrise),

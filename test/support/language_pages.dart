@@ -98,9 +98,13 @@ void testPagesIn(Iterable<AppLanguage> languages) {
         await settle();
         check('the page of $name');
       }
-      // Each sheet that a row of a prayer's page opens.
-      for (final name in ['dhuhr', 'jumuah']) {
-        router.go('/prayer/$name');
+      // Each sheet that a row of these pages opens.
+      for (final page in [
+        '/prayer/dhuhr',
+        '/prayer/jumuah',
+        '/forbidden-times',
+      ]) {
+        router.go(page);
         await settle();
         final rows = find.byIcon(Icons.unfold_more_outlined);
         for (var i = 0; i < rows.evaluate().length; i++) {
@@ -108,7 +112,7 @@ void testPagesIn(Iterable<AppLanguage> languages) {
           await settle();
           await tester.tap(rows.at(i));
           await settle();
-          check('sheet $i of $name');
+          check('sheet $i of $page');
           Navigator.pop(tester.element(find.byType(BottomSheet)));
           await settle();
         }

@@ -1,5 +1,4 @@
 import 'package:ascend/core/controls/reset_page.dart';
-import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
@@ -8,6 +7,7 @@ import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
+import 'package:ascend/features/settings/presentation/theme_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,15 +27,10 @@ class AppearanceSettingsView extends ConsumerWidget {
     final showsAccent = !(appearance.dynamicColor && hasWallpaperColors);
     return SettingsColumn(
       children: [
-        ChoiceTile<AppThemeMode>(
-          label: l10n.theme,
-          value: appearance.themeMode,
-          options: {
-            AppThemeMode.system: l10n.themeSystem,
-            AppThemeMode.light: l10n.themeLight,
-            AppThemeMode.dark: l10n.themeDark,
-          },
-          onChanged: (v) => set(appearance.copyWith(themeMode: v)),
+        ThemePicker(
+          appearance: appearance,
+          followsWallpaper: !showsAccent,
+          onPicked: (v) => set(appearance.copyWith(themeMode: v)),
         ),
         SettingSwitch(
           title: l10n.pureBlack,

@@ -75,7 +75,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       ],
       slivers: [
         pageList(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
             _MoonCard(date: selected),
             const SizedBox(height: 12),
@@ -102,7 +102,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
             UpcomingEvents(onTap: (date) => _goTo(date, today)),
             const SizedBox(height: 16),
             CalendarDayDetails(date: selected),
@@ -135,18 +134,18 @@ class _MoonCard extends ConsumerWidget {
           child: InkWell(
             onTap: () => unawaited(context.push('/moon')),
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
                   ExcludeSemantics(
                     child: MoonDisc(
                       cycle: moon.light.cycle,
-                      size: 72,
+                      size: 64,
                       isSouthern: ref.watch(isSouthernProvider),
                       shade: Color.lerp(sky.middle, Sky.foreground, 0.14)!,
                     ),
                   ),
-                  const SizedBox(width: 20),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: FadeSwitcher(
                       child: Column(
@@ -155,7 +154,7 @@ class _MoonCard extends ConsumerWidget {
                         children: [
                           Text(
                             format.hijri(hijri),
-                            style: titleStyle(text.titleLarge)
+                            style: titleStyle(text.titleMedium)
                                 ?.copyWith(color: Sky.foreground),
                           ),
                           Text(

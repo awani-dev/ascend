@@ -119,7 +119,19 @@ class _SkyScenePainter extends CustomPainter {
             ],
           ).createShader(Rect.fromCircle(center: center, radius: glow)),
       )
-      ..drawCircle(center, radius, Paint()..color = sunColor)
+      ..drawCircle(
+        center,
+        radius * 1.8,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              Colors.white.withValues(alpha: 0.7),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: center, radius: radius * 1.8)),
+      );
+    paintSun(canvas, center, radius, 0.6);
+    canvas
       ..drawPath(
         landPath(size, size.height * 0.88, height, 3.4),
         Paint()..color = Color.lerp(sky.horizon, ground, 0.55)!,

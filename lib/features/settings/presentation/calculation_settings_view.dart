@@ -98,6 +98,7 @@ class CalculationSettingsView extends ConsumerWidget {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
             onPressed: () => _useSuggested(context, ref),
             child: Text(l10n.useSuggested),
           ),

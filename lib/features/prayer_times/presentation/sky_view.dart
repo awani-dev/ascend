@@ -31,6 +31,9 @@ class SkyView extends StatefulWidget {
   /// How high the land is below an open sky.
   static const land = 52.0;
 
+  /// The thin line between the words and the open sky. Light may reach it.
+  static const belowWords = 18.0;
+
   @override
   State<SkyView> createState() => _SkyViewState();
 }
@@ -126,7 +129,9 @@ class SkyViewPainter extends CustomPainter {
           ? horizon
           : light.below > 0
           ? horizon + 4 + light.below * 0.3
-          : horizon - 6 - (openSky == null ? 60 : openSky - 14) * light.height,
+          : openSky == null
+          ? horizon - 6 - 60 * light.height
+          : horizon - 7 - (openSky - 13) * light.height,
     );
     // Taller than the card, as the shade that keeps words readable is an oval
     // and would leave the corners bright.
@@ -139,9 +144,9 @@ class SkyViewPainter extends CustomPainter {
           )
         : Rect.fromLTRB(
             -size.width / 2,
-            -size.height / 2,
+            0,
             size.width * 1.5,
-            horizon - openSky,
+            horizon - openSky - SkyView.belowWords,
           );
     canvas
       ..save()
@@ -150,7 +155,7 @@ class SkyViewPainter extends CustomPainter {
       size: size,
       horizon: horizon,
       sky: sky,
-      seconds: 0,
+      glare: openSky == null ? 0 : 1,
       hours: hours,
       seed: at.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay,
       sun: sun,
@@ -164,11 +169,8 @@ class SkyViewPainter extends CustomPainter {
     ));
     _drawStars(canvas, size.width, horizon, words);
     if (openSky != null && light != null && light.below == 0) {
-      canvas.drawCircle(
-        sun,
-        7,
-        Paint()..color = Color.lerp(sunColor, Colors.white, light.height / 2)!,
-      );
+      // Near the horizon it looks larger.
+      paintSun(canvas, sun, 9 + 2 * light.warmth, light.warmth);
     }
     _drawLand(canvas, size, horizon, sun.dx, light);
     canvas.restore();
@@ -222,8 +224,10 @@ class SkyViewPainter extends CustomPainter {
         size.width * 0.42,
         [color.withValues(alpha: strength * share), color.withValues(alpha: 0)],
       );
-    final far = landPath(size, horizon + 4, 22, 1.9);
-    final near = landPath(size, horizon + 12, 16, 3.4);
+    // Lower below an open sky, or the sun would hide behind them all morning.
+    final height = openSky == null ? 22.0 : 13.0;
+    final far = landPath(size, horizon + 4, height, 1.9);
+    final near = landPath(size, horizon + 12, height * 0.72, 3.4);
     canvas
       ..drawPath(far, Paint()..color = Color.lerp(sky.horizon, sky.top, 0.8)!)
       ..drawPath(far, shine(0.8))
