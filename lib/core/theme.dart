@@ -4,6 +4,7 @@ import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -118,20 +119,31 @@ abstract final class AscendTheme {
     final fonts = [?settings.font, ...appFonts(language)];
     final base = ThemeData(
       colorScheme: scheme,
+      typography: Typography.material2025(
+        platform: defaultTargetPlatform,
+        colorScheme: scheme,
+      ),
       fontFamily: fonts.first,
       fontFamilyFallback: fonts.sublist(1),
     );
+    // Cards are lighter than the page, except on a page that is pure black.
+    final isBlack = isDark && settings.pureBlack;
+    final page = isBlack ? scheme.surface : scheme.surfaceContainer;
+    final card = isBlack ? scheme.surfaceContainer : scheme.surface;
     return base.copyWith(
-      scaffoldBackgroundColor: scheme.surface,
-      canvasColor: scheme.surface,
+      scaffoldBackgroundColor: page,
+      canvasColor: page,
       // Disabled text must stay readable on pure black.
       disabledColor: scheme.onSurface.withValues(alpha: 0.55),
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: page,
         scrolledUnderElevation: 0,
         // The sizes of the text theme are not known here yet.
-        titleTextStyle: titleStyle(base.textTheme.headlineMedium)
-            ?.copyWith(fontSize: 28, color: scheme.onSurface),
+        titleTextStyle: titleStyle(base.textTheme.headlineMedium)?.copyWith(
+          fontSize: 28,
+          fontWeight: FontWeight.w500,
+          color: scheme.onSurface,
+        ),
         systemOverlayStyle:
             (isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
                 .copyWith(
@@ -152,7 +164,7 @@ abstract final class AscendTheme {
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: scheme.surfaceContainer,
+        color: card,
         shape: const RoundedRectangleBorder(borderRadius: Corners.card),
       ),
       // The newest look of Material, which is not yet the default of these. The
@@ -173,6 +185,7 @@ abstract final class AscendTheme {
       inputDecorationTheme: const InputDecorationThemeData(
         border: OutlineInputBorder(borderRadius: Corners.field),
       ),
+      navigationRailTheme: NavigationRailThemeData(backgroundColor: page),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant),
       listTileTheme: const ListTileThemeData(minTileHeight: 56),
       snackBarTheme: const SnackBarThemeData(
@@ -207,13 +220,11 @@ abstract final class AscendTheme {
   }
 }
 
-/// For titles and names, in the font of the app like everything else. They are
-/// bold instead of large.
+/// For titles and names: the emphasized styles of Material 3 Expressive, which
+/// are medium when large and bold when small.
 TextStyle? titleStyle(TextStyle? base) => base?.copyWith(
-  fontSize: base.fontSize == null ? null : base.fontSize! * 0.88,
-  fontWeight: FontWeight.w700,
+  fontWeight: (base.fontSize ?? 0) >= 22 ? FontWeight.w500 : FontWeight.w700,
   letterSpacing: 0,
-  height: 1.35,
 );
 
 /// Tabular figures stop a ticking countdown from shifting sideways.

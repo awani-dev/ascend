@@ -107,7 +107,7 @@ class _FigureEightState extends State<FigureEight>
           progress: _controller,
           track: colors.outline,
           phone: colors.primary,
-          page: colors.surface,
+          page: Theme.of(context).scaffoldBackgroundColor,
         ),
       ),
     );

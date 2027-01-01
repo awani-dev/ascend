@@ -2,6 +2,7 @@ import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/wavy_progress.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,16 +63,10 @@ class DayPartCard extends ConsumerWidget {
             fit: StackFit.expand,
             children: [
               // The words beside it say the same.
-              ExcludeSemantics(
-                child: CircularProgressIndicator(
-                  value:
-                      now.difference(part.start).inSeconds /
-                      part.end.difference(part.start).inSeconds,
-                  strokeWidth: 5,
-                  strokeCap: StrokeCap.round,
-                  color: colors.primary,
-                  backgroundColor: colors.secondaryContainer,
-                ),
+              WavyRing(
+                value:
+                    now.difference(part.start).inSeconds /
+                    part.end.difference(part.start).inSeconds,
               ),
               Icon(
                 isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,

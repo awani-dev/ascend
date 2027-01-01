@@ -4,6 +4,7 @@ import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/skeleton.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -173,20 +174,17 @@ class _Suggestions extends ConsumerWidget {
           l10n.suggestions,
           padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
         ),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              for (final alarm in suggestions)
-                ListTile(
-                  leading: const IconBadge(Icons.alarm_add_outlined),
-                  title: Text(format.alarmRule(alarm)),
-                  subtitle: Text(format.repeat(alarm.repeat)),
-                  trailing: const Icon(Icons.chevron_right_outlined),
-                  onTap: () => unawaited(showAlarmEditor(context, alarm)),
-                ),
-            ],
-          ),
+        RowGroup(
+          children: [
+            for (final alarm in suggestions)
+              ListTile(
+                leading: const IconBadge(Icons.alarm_add_outlined),
+                title: Text(format.alarmRule(alarm)),
+                subtitle: Text(format.repeat(alarm.repeat)),
+                trailing: const Icon(Icons.chevron_right_outlined),
+                onTap: () => unawaited(showAlarmEditor(context, alarm)),
+              ),
+          ],
         ),
       ],
     );

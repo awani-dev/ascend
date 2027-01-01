@@ -38,7 +38,7 @@ typography:
   page-title:
     fontFamily: "Inter"
     fontSize: "28px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.35
     letterSpacing: "0px"
   title-large:
@@ -74,8 +74,9 @@ rounded:
   bar: "8px"
   badge: "12px"
   field: "16px"
-  inner: "20px"
-  card: "24px"
+  joint: "4px"
+  inner: "16px"
+  card: "16px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -84,7 +85,7 @@ spacing:
   xl: "20px"
 components:
   card:
-    backgroundColor: "{colors.surface-container}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.card}"
   main-button:
@@ -135,11 +136,12 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item, progress, and the card of the next prayer on home.
-- **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day.
+- **Primary Container** (`#9ff2e1`): what floats, which is the bar and the plus.
+- **Secondary Container**: the marked row, such as the next prayer, and icons at the start of rows.
 
 ### Neutral
-- **Surface** (`#f4fbf8`, dark `#0e1513`): page and app bar.
-- **Surface Container** (`#e9efec`, dark `#1b211f`): cards.
+- **Surface** (`#f4fbf8`, dark `#0e1513`): cards and rows.
+- **Surface Container** (`#e9efec`, dark `#1b211f`): page and app bar. With pure black the two change places, so that the page is black.
 - **On Surface Variant** (`#3f4946`): help lines and secondary text.
 
 ### Pictures
@@ -160,17 +162,17 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 Sizes follow Material's type scale and grow with the system's text size.
 
 ### Hierarchy
-- **Headline large** (32px, bold through `titleStyle`): the next prayer on home, with the time left beside it in 22px. Hours and minutes with their units, so it never looks like a time of day.
-- **Page title** (700, 28px, 1.35): the title of every page. Large text makes it at most 1.15 times larger.
-- **Section heading** (700, 19px, 1.35): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
+- **Headline large** (32px, medium through `titleStyle`): the next prayer on home, with the time left beside it in 22px. Hours and minutes with their units, so it never looks like a time of day.
+- **Page title** (500, 28px, 1.29): the title of every page. Large text makes it at most 1.15 times larger.
+- **Section heading** (500, 22px, 1.27): parts of a page and the titles of sheets, through `SectionHeading`. Cards of settings have a smaller one in the accent colour, `SettingsHeading`. Screen readers can jump between both.
 - **Title large** (400, 22px, 1.27): important values.
-- **Title medium** (500, 16px, 1.5): names in rows, cards and the main button.
-- **Body large** (400, 16px, 1.5): reading text and empty pages.
+- **Title medium** (500, 16px, 1.5): names in cards and the main button.
+- **Body large** (400, 16px, 1.5): rows, reading text and empty pages. Emphasized (500) for the five prayers.
 - **Body medium** (400, 14px, 1.43): details and help lines.
 - **Label medium** (500, 12px, 1.33): pills and small labels.
 
 ### Named Rules
-**The One Font Rule.** Everything is in the font chosen in the settings. Titles stand out by weight, not by another font: bold at 88% of the size, through `titleStyle`. `one_font_test.dart` checks the pages.
+**The One Font Rule.** Everything is in the font chosen in the settings. Titles stand out by weight, not by another font: the emphasized styles of Expressive, medium from 22px and bold below, through `titleStyle`. `one_font_test.dart` checks the pages.
 
 **The Still Number Rule.** Times and countdowns use `tabularFigures`, so they do not shift.
 
@@ -189,11 +191,11 @@ Sizes follow Material's type scale and grow with the system's text size.
 
 ## Elevation & Depth
 
-Elevation is 0 on cards and search. Depth comes from the surface containers: page, card, then `surfaceContainerHigh` for what sits on a card. Pure black keeps the same steps, just far enough apart to see. Only what floats above a page that scrolls has Material's shadow: the navigation bar and floating buttons.
+Elevation is 0 on cards and search. Depth comes from the surface containers: page, card, then `surfaceContainerHighest` for what sits on a card. Pure black keeps the same steps, just far enough apart to see. Only what floats above a page that scrolls has Material's shadow: the navigation bar and floating buttons.
 
 ## Shapes
 
-- **Cards** 24px, **items inside or between cards** mostly 20px, **text fields** 16px, **badges and pills** 12px, **progress bars** 8px or less.
+- **Cards**, **items inside them** and **text fields** 16px, **where two rows meet** 4px, **badges and pills** 12px, **progress bars** 8px or less.
 - **The eight-pointed star** as an outline with a ring in it is the gear of the settings.
 - Days of a calendar have the corners of a badge.
 - They are named in `Corners` in `lib/core/tokens.dart`. A number of its own is only for previews of things outside the app and for drawn pictures.
@@ -216,15 +218,26 @@ A control that needs room never stands on the page itself: sliders (`SliderTile`
 ### Sheets
 `showSheet` with a `PartSheet`: a title, one line that explains it, the choice, and "Done" over the whole width. A change counts at once, so "Done" only closes it. A sheet holds one part of a page. What has several parts is a page.
 
+### Groups of rows
+`RowGroup` is the segmented list of Expressive: each row has a ground of its own, 2 apart. The outer corners are 16 and the inner ones 4. A row opens to 16 all around while it is pressed, and while it is the marked one, which is on `secondaryContainer`. A row is at least 56 high.
+
+### One of a few
+
+`ConnectedButtons` is the connected button group of Expressive: 40 high, 2 apart, inner corners of 8. The chosen one is round and on `secondary`, a pressed one has inner corners of 4.
+
+### Progress
+
+`WavyLine` and `WavyRing` are the wavy indicators of Expressive. The wave moves on by its own length each second. It is flat in the first tenth and the last twentieth, and stands still with reduced motion. They are always next to words that say the same.
+
 ### Cards
-Flat, 24px corners, no margin of their own, on `surfaceContainer`.
+Flat, 16px corners, no margin of their own, on `surface`.
 
 ### Home
 At the top stands today in both calendars, in a tonal card with a calendar icon that opens the calendar, and the Qibla beside it. Below is the card of the next prayer (`NextPrayerCard`) on the sky of this minute: what it counts to and when, the city, which can be changed there, the name, the time left and how much of the wait has passed. Between the adhan and the iqama it counts to the iqama. Under the words is a narrow strip of open sky, which the sun crosses from its rise to its setting. The last line (`ForbiddenTimesLine`), on the hills, is the only place on home that speaks of the forbidden times, and leads to their explanation.
 
 Then comes the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds and a ring that fills.
 
-Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one card, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
+Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one group of rows, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
 
 On a phone 831 high everything up to Isha is in view without scrolling.
 
@@ -252,7 +265,7 @@ Icons take their colour from the accent, by what they do and not by what they ar
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-Outlined icons with labels, in Material's own colours. Icons never switch to filled ones. The bar is Material's `NavigationBar`, lifted off the edge in a pill on `surfaceContainerHighest`, at most 380 wide, with the page visible around it. Pages scroll below it and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.1 times, as three of them have to fit. From 600 wide a rail at the side takes its place.
+The bar is the floating toolbar of Material 3 Expressive (`FloatingBar`), 64 high and 16 above the edge, in its vivid colours: `primaryContainer`, and `surfaceContainer` for the open page. The open page has a pill with its icon and name, which grows with a spring. The others show only their icon; a long press and screen readers tell their names. Icons are outlined and never switch to filled ones. Pages scroll below the bar and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.3 times. From 600 wide Material's rail at the side takes its place, with all names.
 
 ### Empty pages
 `EmptyState`: an 88px scalloped shape (`MaterialShapes.cookie9Sided`) of `secondaryContainer` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.
@@ -261,7 +274,9 @@ Outlined icons with labels, in Material's own colours. Icons never switch to fil
 A shader (`shaders/sky.frag`) with clouds, stars and hills, drawn by `SkyView` and standing still. Home has the sky of this minute, with the sun on its way across. Each alarm that is on has the sky it will ring under, with the light at the end of the card, around the switch, and higher the nearer to noon. Where there are words the sky stays dark enough for them, which a test checks for every half hour. An alarm that is off is a plain card.
 
 ### Motion
-From `lib/core/motion.dart`: 180, 280 and 450ms, `easeOutCubic`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
+What moves goes a little too far and settles (`Motion.spring`), such as another day or month. Colours and fading never do.
+
+From `lib/core/motion.dart`: 180, 280 and 450ms, along the springs of Expressive that Flutter has in `Springs`. Always through `Motion.of(context, …)`, which follows the user's speed and is instant with reduced motion.
 
 ## Do's and Don'ts
 

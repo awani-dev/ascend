@@ -1,4 +1,5 @@
 import 'package:ascend/app.dart';
+import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
@@ -69,7 +70,7 @@ void main() {
     await tester.pumpWidget(app.wrap(const AscendApp()));
 
     await tester.settle();
-    final bar = tester.element(find.byType(NavigationBar));
+    final bar = tester.element(find.byType(FloatingBar));
     final router = GoRouter.of(bar);
     final settings = ProviderScope.containerOf(bar)
         .read(settingsProvider.notifier);

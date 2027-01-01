@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/connected_buttons.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/motion.dart';
@@ -71,13 +72,10 @@ class _AlarmTimeEditorState extends ConsumerState<AlarmTimeEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SegmentedButton<bool>(
-          segments: [
-            ButtonSegment(value: false, label: _oneLine(l10n.prayerTimes)),
-            ButtonSegment(value: true, label: _oneLine(l10n.clockTime)),
-          ],
-          selected: {anchor is ClockAnchor},
-          onSelectionChanged: (value) => _setKind(isClock: value.single),
+        ConnectedButtons(
+          options: [(false, l10n.prayerTimes), (true, l10n.clockTime)],
+          value: anchor is ClockAnchor,
+          onChanged: (isClock) => _setKind(isClock: isClock),
         ),
         const SizedBox(height: 12),
         FadeSwitcher(
@@ -95,10 +93,6 @@ class _AlarmTimeEditorState extends ConsumerState<AlarmTimeEditor> {
       ],
     );
   }
-
-  /// Large text gets smaller here before a word would break in two.
-  static Widget _oneLine(String text) =>
-      FittedBox(fit: BoxFit.scaleDown, child: Text(text));
 
   Widget _aroundPrayer(BuildContext context) {
     final l10n = context.l10n;

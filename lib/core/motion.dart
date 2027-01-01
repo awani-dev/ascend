@@ -1,3 +1,4 @@
+import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The animation speed the user picked, as a percentage.
@@ -19,12 +20,35 @@ abstract final class Motion {
   static const short = Duration(milliseconds: 180);
   static const medium = Duration(milliseconds: 280);
   static const long = Duration(milliseconds: 450);
-  static const Curve curve = Curves.easeOutCubic;
+
+  /// The springs of Material 3 Expressive. This one is for colours and fading.
+  static const Curve curve = _Spring(Springs.expressiveDefaultEffects, 0.28);
+
+  /// For what moves or changes its size, over [long]. It goes a little too far
+  /// and settles.
+  static const Curve spring = _Spring(Springs.expressiveDefaultSpatial, 0.45);
+
+  /// The same for small things, such as buttons and corners.
+  static const Curve fastSpring = _Spring(Springs.expressiveFastSpatial, 0.45);
 
   static Duration of(BuildContext context, Duration duration) =>
       MediaQuery.disableAnimationsOf(context)
       ? Duration.zero
       : duration * (100 / MotionSpeed.of(context));
+}
+
+/// A spring as a curve, so that the durations stay those the user picked.
+class _Spring extends Curve {
+  const new(this.spring, this.seconds);
+
+  final SpringDescription spring;
+
+  /// How long it takes at the usual speed.
+  final double seconds;
+
+  @override
+  double transformInternal(double t) =>
+      SpringSimulation(spring, 0, 1, 0).x(t * seconds);
 }
 
 /// Eases to the new size of [child]. [AnimatedSize] fails with a zero duration,
@@ -37,13 +61,15 @@ class EaseSize extends StatefulWidget {
   const new({
     required this.child,
     required this.alignment,
-    this.duration = Motion.medium,
+    this.duration = Motion.long,
+    this.curve = Motion.curve,
     super.key,
   });
 
   final Widget child;
   final AlignmentGeometry alignment;
   final Duration duration;
+  final Curve curve;
 
   @override
   State<EaseSize> createState() => _EaseSizeState();
@@ -71,7 +97,7 @@ class _EaseSizeState extends State<EaseSize> {
     return AnimatedSize(
       key: ValueKey(_timesSeen),
       duration: Motion.of(context, widget.duration),
-      curve: Motion.curve,
+      curve: widget.curve,
       alignment: widget.alignment,
       child: child,
     );
@@ -134,8 +160,7 @@ class SlideSwitcher extends StatelessWidget {
     final side = forward == rightToLeft ? -1.0 : 1.0;
     return ClipRect(
       child: AnimatedSwitcher(
-        duration: Motion.of(context, Motion.medium),
-        switchInCurve: Motion.curve,
+        duration: Motion.of(context, Motion.long),
         switchOutCurve: Curves.easeInCubic,
         layoutBuilder: (current, previous) => Stack(
           alignment: Alignment.topCenter,
@@ -153,7 +178,7 @@ class SlideSwitcher extends StatelessWidget {
                 0,
               ),
               end: Offset.zero,
-            ).animate(animation),
+            ).chain(CurveTween(curve: Motion.spring)).animate(animation),
             child: page,
           ),
         ),
@@ -215,7 +240,7 @@ class _TabFadeState extends State<TabFade> with SingleTickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _controller.duration = Motion.of(context, Motion.medium);
+    _controller.duration = Motion.of(context, Motion.long);
   }
 
   @override

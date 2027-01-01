@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/connected_buttons.dart';
 import 'package:ascend/core/controls/turn_row.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -138,31 +139,15 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
         pageList(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 80),
           children: [
-            Center(
-              child: SegmentedButton<bool>(
-                showSelectedIcon: false,
-                segments: [
-                  // A long name gets smaller rather than break inside.
-                  for (final (value, name) in [
-                    (false, l10n.gregorian),
-                    (true, l10n.hijri),
-                  ])
-                    ButtonSegment(
-                      value: value,
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(name),
-                      ),
-                    ),
-                ],
-                selected: {_isHijri},
-                onSelectionChanged: (picked) => setState(() {
-                  // Stays near the days on screen.
-                  _at = showsToday ? null : span.first.addDays(14);
-                  _isHijri = picked.first;
-                  _todayKey = GlobalKey();
-                }),
-              ),
+            ConnectedButtons(
+              options: [(false, l10n.gregorian), (true, l10n.hijri)],
+              value: _isHijri,
+              onChanged: (isHijri) => setState(() {
+                // Stays near the days on screen.
+                _at = showsToday ? null : span.first.addDays(14);
+                _isHijri = isHijri;
+                _todayKey = GlobalKey();
+              }),
             ),
             const SizedBox(height: 12),
             _Header(span: span, isHijri: _isHijri, onTurn: turn),

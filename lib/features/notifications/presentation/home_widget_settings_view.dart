@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/connected_buttons.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
@@ -44,21 +45,13 @@ class _HomeWidgetSettingsViewState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Space.sm,
           children: [
-            SegmentedButton<HomeWidget>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: HomeWidget.next,
-                  label: Text(l10n.iconPrayer, textAlign: TextAlign.center),
-                ),
-                ButtonSegment(
-                  value: HomeWidget.day,
-                  label: Text(l10n.widgetDay, textAlign: TextAlign.center),
-                ),
+            ConnectedButtons(
+              options: [
+                (HomeWidget.next, l10n.iconPrayer),
+                (HomeWidget.day, l10n.widgetDay),
               ],
-              selected: {_kind},
-              onSelectionChanged: (picked) =>
-                  setState(() => _kind = picked.first),
+              value: _kind,
+              onChanged: (kind) => setState(() => _kind = kind),
             ),
             HomeWidgetPreview(kind: _kind),
             HintText(switch (_kind) {

@@ -1,7 +1,7 @@
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/presentation/alarms_screen.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
@@ -180,57 +180,12 @@ class _Shell extends StatelessWidget {
                   );
                 },
               ),
-              bottomNavigationBar: _FloatingBar(
-                child: NavigationBar(
-                  height: 64,
-                  backgroundColor: Colors.transparent,
-                  selectedIndex: current,
-                  onDestinationSelected: open,
-                  destinations: [
-                    for (final (index, (glyph, label)) in pages.indexed)
-                      NavigationDestination(
-                        icon: NavIcon(glyph, selected: index == current),
-                        label: label,
-                      ),
-                  ],
-                ),
+              bottomNavigationBar: FloatingBar(
+                destinations: pages,
+                selectedIndex: current,
+                onDestinationSelected: open,
               ),
             ),
     );
   }
-}
-
-/// Lifts the bar off the edge of the screen, and lets the page show around it.
-class _FloatingBar extends StatelessWidget {
-  const new({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-    minimum: const EdgeInsets.only(bottom: Space.md),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 0),
-      child: Align(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380),
-          child: Material(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            // The only thing that lies above the page, and not on it.
-            elevation: 3,
-            shape: const StadiumBorder(),
-            clipBehavior: Clip.antiAlias,
-            // Three words have to fit between the round ends.
-            child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.1,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-                child: child,
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }

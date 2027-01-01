@@ -5,6 +5,7 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
+import 'package:ascend/core/wavy_progress.dart';
 import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
@@ -190,18 +191,15 @@ class NextPrayerCard extends ConsumerWidget {
                               ),
                             ),
                           ),
-                          LinearProgressIndicator(
+                          WavyLine(
                             value: switch (goal.begins) {
                               final begins? =>
                                 now.difference(begins).inSeconds /
                                     goal.at.difference(begins).inSeconds,
                               null => 0,
                             },
-                            minHeight: 6,
                             color: ink,
-                            backgroundColor: ink.withValues(alpha: 0.28),
-                            stopIndicatorColor: ink,
-                            borderRadius: Corners.bar,
+                            trackColor: ink.withValues(alpha: 0.28),
                           ),
                         ],
                       ),

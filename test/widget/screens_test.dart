@@ -1,5 +1,7 @@
 import 'package:ascend/core/controls/choice_grid.dart';
+import 'package:ascend/core/controls/connected_buttons.dart';
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
@@ -7,7 +9,6 @@ import 'package:ascend/features/alarms/domain/alarm_order.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
-import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
@@ -33,8 +34,8 @@ extension on WidgetTester {
   Future<void> openTab(String label) async {
     await tap(
       find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text(label),
+        of: find.byType(FloatingBar),
+        matching: find.byTooltip(label),
       ),
     );
     await settle();
@@ -105,7 +106,7 @@ void main() {
     addTearDown(tester.view.reset);
     final a = app();
     await tester.start(a, size: const Size(412, 700));
-    final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
+    final router = GoRouter.of(tester.element(find.byType(FloatingBar)));
     for (final (path, anchor) in [
       ('/', 'Asr'),
       ('/section/appearance', 'Accent color'),
@@ -361,7 +362,7 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
-    final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
+    final router = GoRouter.of(tester.element(find.byType(FloatingBar)))
       ..go('/section/widget');
     await tester.settle();
     expect(find.text('Algiers'), findsOneWidget);
@@ -615,7 +616,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.settle();
     expect(a.store.value.onboarded, isTrue);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(FloatingBar), findsOneWidget);
     await tester.leave();
   });
 
@@ -655,13 +656,13 @@ void main() {
           size: size,
           textScale: scale,
         );
-        final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+        final bar = tester.widget<FloatingBar>(find.byType(FloatingBar));
         for (var i = 0; i < bar.destinations.length; i++) {
-          bar.onDestinationSelected!(i);
+          bar.onDestinationSelected(i);
           await tester.settle();
           expect(tester.takeException(), isNull, reason: 'tab $i');
         }
-        bar.onDestinationSelected!(0);
+        bar.onDestinationSelected(0);
         await tester.settle();
         Future<void> tapIn(Finder target, String step) async {
           await tester.ensureVisible(target);
@@ -701,10 +702,12 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'alarm editor');
         // Every kind of time and repeat, then a time for each day.
         await tapIn(
-          find.descendant(
-            of: find.byType(AlarmTimeEditor),
-            matching: find.byWidgetPredicate((w) => w is SegmentedButton),
-          ),
+          find
+              .descendant(
+                of: find.byWidgetPredicate((w) => w is ConnectedButtons),
+                matching: find.byType(InkWell),
+              )
+              .last,
           'clock time',
         );
         Finder rows(Type editor) => find.descendant(

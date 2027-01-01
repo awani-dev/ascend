@@ -31,8 +31,11 @@ abstract final class Corners {
   static const field = BorderRadius.all(Radius.circular(16));
 
   /// What lies inside a card, or in a list without one.
-  static const inner = BorderRadius.all(Radius.circular(20));
-  static const card = BorderRadius.all(Radius.circular(24));
+  static const inner = BorderRadius.all(Radius.circular(16));
+  static const card = BorderRadius.all(Radius.circular(16));
+
+  /// Where two rows of a group meet.
+  static const joint = Radius.circular(4);
 }
 
 /// The least size of buttons that fill the width.

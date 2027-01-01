@@ -1,5 +1,7 @@
+import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/result.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/wavy_progress.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
@@ -161,8 +163,20 @@ void main() {
 
   testWidgets('the next prayer is marked', (tester) async {
     const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    bool isMarked(String name) =>
-        tester.widget<Text>(inDay(name)).style!.fontWeight == FontWeight.w700;
+    bool isMarked(String name) {
+      final row = tester.element(inDay(name));
+      final ground = tester.widget<Material>(
+        find
+            .ancestor(
+              of: inDay(name),
+              matching: find.byWidgetPredicate(
+                (w) => w is Material && w.type != MaterialType.transparency,
+              ),
+            )
+            .first,
+      );
+      return ground.color == Theme.of(row).colorScheme.secondaryContainer;
+    }
 
     await start(tester);
     expect(prayers.where(isMarked), ['Asr']);
@@ -222,10 +236,10 @@ void main() {
     ]) {
       await start(tester, hour: hour);
       expect(find.textContaining(words), findsOneWidget);
-      final ring = tester.widget<CircularProgressIndicator>(
+      final ring = tester.widget<WavyRing>(
         find.descendant(
           of: find.byType(DayPartCard),
-          matching: find.byType(CircularProgressIndicator),
+          matching: find.byType(WavyRing),
         ),
       );
       expect(ring.value, closeTo(share, 0.03), reason: words);
@@ -268,7 +282,7 @@ void main() {
       expect(inDay('Duha'), findsOneWidget);
       expect(
         tester.getRect(inDay('Isha')).bottom,
-        lessThan(tester.getRect(find.byType(NavigationBar)).top),
+        lessThan(tester.getRect(find.byType(FloatingBar)).top),
         reason: '$size',
       );
       await tester.drag(inDay('Asr'), const Offset(0, -600));
@@ -276,7 +290,7 @@ void main() {
       // Nothing ends below the floating bar.
       expect(
         tester.getRect(find.text('Share')).bottom,
-        lessThan(tester.getRect(find.byType(NavigationBar)).top),
+        lessThan(tester.getRect(find.byType(FloatingBar)).top),
       );
       await tester.leave();
     }

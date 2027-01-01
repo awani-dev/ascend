@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
@@ -99,34 +98,21 @@ class _TimeRow extends ConsumerWidget {
         .time(at, ref.watch(prayerScheduleProvider)!.place.zoneId);
     final hasPassed = !ref.watch(nowProvider.select((now) => now.isBefore(at)));
     final foreground = isNext
-        ? colors.onPrimaryContainer
+        ? colors.onSecondaryContainer
         : isMain && !hasPassed
         ? colors.onSurface
         : colors.onSurfaceVariant;
-    final style = text.titleMedium?.copyWith(
-      color: foreground,
-      fontWeight: isNext
-          ? FontWeight.w700
-          : isMain
-          ? FontWeight.w600
-          : FontWeight.w400,
-    );
-    return AnimatedContainer(
-      duration: Motion.of(context, Motion.long),
-      curve: Motion.curve,
-      constraints: BoxConstraints(minHeight: isMain ? 52 : 48),
-      decoration: BoxDecoration(
-        color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
-        borderRadius: Corners.inner,
-      ),
+    final style =
+        (isMain ? text.bodyLargeEmphasized : text.bodyLarge) ?? text.bodyLarge;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: Corners.inner,
           onTap: () => unawaited(context.push('/prayer/$subject')),
           child: Padding(
             padding: const EdgeInsetsDirectional.only(
-              start: Space.sm,
+              start: Space.md,
               end: Space.xs,
             ),
             child: Row(
@@ -177,7 +163,7 @@ class _TimeRow extends ConsumerWidget {
 class _Symbol extends StatelessWidget {
   const new(this.moment, {required this.isNext});
 
-  static const size = 36.0;
+  static const size = 40.0;
 
   final DayMoment moment;
   final bool isNext;
@@ -243,7 +229,7 @@ class NameAndTime extends StatelessWidget {
     child: Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: Space.sm,
+      spacing: Space.xs,
       children: [name, time],
     ),
   );

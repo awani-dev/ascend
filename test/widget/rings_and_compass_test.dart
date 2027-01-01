@@ -1,5 +1,6 @@
 import 'package:ascend/app.dart';
 import 'package:ascend/core/drawn_icons.dart';
+import 'package:ascend/core/floating_bar.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
@@ -47,7 +48,7 @@ void main() {
     }
     await tester.pumpWidget(app.wrap(const AscendApp()));
     await tester.pump(const Duration(seconds: 1));
-    GoRouter.of(tester.element(find.byType(NavigationBar))).go(path);
+    GoRouter.of(tester.element(find.byType(FloatingBar))).go(path);
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
@@ -271,22 +272,22 @@ void main() {
       // Refused: only the settings of the phone help.
       locator.allowsExact = false;
       await tester.tap(find.text('Satellites'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(locator.askedForExact, 1);
       await tester.tap(find.text('Open settings'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(app.device.opened, [SystemSettingsTarget.app]);
       // Allowed: it listens again.
       locator.allowsExact = true;
       app.device.heard = found(algiers.point);
       await tester.tap(find.text('Satellites'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Satellites · High accuracy'), findsOneWidget);
       await tester.leave();
 
       final off = await open(tester, '/qibla', heard: none(.turnedOff));
       await tester.tap(find.text('Satellites'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(off.locator.openedSwitch, 1);
       await tester.leave();
     });
@@ -295,9 +296,9 @@ void main() {
       final app = await open(tester, '/', heard: found(algiers.point));
       final device = app.device;
       expect(device.satelliteStarts, 0);
-      final router = GoRouter.of(tester.element(find.byType(NavigationBar)))
+      final router = GoRouter.of(tester.element(find.byType(FloatingBar)))
         ..go('/qibla');
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect((device.satelliteStarts, device.satelliteStops), (1, 0));
       [
         AppLifecycleState.inactive,
@@ -311,10 +312,10 @@ void main() {
         AppLifecycleState.inactive,
         AppLifecycleState.resumed,
       ].forEach(tester.binding.handleAppLifecycleStateChanged);
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect((device.satelliteStarts, device.satelliteStops), (2, 1));
       router.go('/');
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect((device.satelliteStarts, device.satelliteStops), (2, 2));
       await tester.leave();
     });
@@ -326,7 +327,7 @@ void main() {
     await open(tester, '/qibla', hasPlace: false, scale: 2);
     expect(find.text('Choose your location to see the Qibla.'), findsOneWidget);
     await tester.tap(find.text('Choose location'));
-    await tester.pumpAndSettle();
+    await tester.settle();
     expect(find.text('Use my location'), findsOneWidget);
     await tester.leave();
   });
@@ -354,7 +355,7 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.settle();
       final box =
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       return await tester.runAsync<double?>(() async {
@@ -442,17 +443,24 @@ void main() {
     double progress(Glyph glyph) => tester
         .widgetList<DrawnIcon>(
           find.descendant(
-            of: find.byType(NavigationBar),
+            of: find.byType(FloatingBar),
             matching: find.byType(DrawnIcon),
           ),
         )
         .firstWhere((icon) => icon.glyph == glyph)
         .progress;
     int current() =>
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+        tester.widget<FloatingBar>(find.byType(FloatingBar)).selectedIndex;
     expect(current(), 0);
     for (final (index, glyph) in [(1, Glyph.alarm)]) {
-      await tester.tap(find.byType(NavigationDestination).at(index));
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(FloatingBar),
+              matching: find.byType(InkWell),
+            )
+            .at(index),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(current(), index);

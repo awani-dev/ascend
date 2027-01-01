@@ -4,6 +4,7 @@ import 'package:ascend/core/arabic.dart';
 import 'package:ascend/core/badges.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/search_field.dart';
 import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
@@ -303,10 +304,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             for (var group = 0; group < 4; group++)
               if (entries.where((e) => e.group == group).toList()
                   case final items when items.isNotEmpty)
-                Card(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: RowGroup(
                     children: [
                       for (final entry in items)
                         ListTile(

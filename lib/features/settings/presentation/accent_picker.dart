@@ -182,8 +182,13 @@ class _OwnDot extends StatelessWidget {
         height: PickerDot.size - 6,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: seed == null ? colors.surfaceContainer : Color(seed!),
-          border: Border.all(color: colors.surfaceContainer, width: 2),
+          color: seed == null
+              ? Theme.of(context).cardTheme.color!
+              : Color(seed!),
+          border: Border.all(
+            color: Theme.of(context).cardTheme.color!,
+            width: 2,
+          ),
         ),
         child: seed == null
             ? Icon(Icons.add_outlined, size: 18, color: colors.onSurface)
