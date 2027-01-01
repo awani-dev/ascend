@@ -255,7 +255,7 @@ Icons take their colour from the accent, by what they do and not by what they ar
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-Outlined icons with labels, in Material's own colours. Icons never switch to filled ones. The bar floats: a pill on `surfaceContainerHighest`, at most 380 wide, with the page visible around it. Pages scroll below it and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.1 times, as three of them have to fit. From 600 wide a rail at the side takes its place.
+The bar floats (`FloatingBar`): a pill on `surfaceContainerHighest` with Material's shadow, as wide as it needs to be, with the page visible around it. The open page has a pill in `primary` with its icon and name, which grows with a spring. The others show only their icon; a long press and screen readers tell their names. Icons are outlined and never switch to filled ones. Pages scroll below the bar and leave room for it at their end (`ScrollPage` does so by itself). Its words grow to at most 1.3 times. From 600 wide a rail at the side with all names takes its place, with the same colours.
 
 ### Empty pages
 `EmptyState`: an 88px scalloped shape (`MaterialShapes.cookie9Sided`) of `secondaryContainer` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.

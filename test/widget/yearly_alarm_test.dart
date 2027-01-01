@@ -27,7 +27,8 @@ void main() {
     final a = TestApp(now: local('Africa/Algiers', 2026, 3, 10, 13));
     await tester.pumpWidget(a.wrap(const AscendApp()));
     await tester.settle();
-    await tapText('Alarms');
+    await tester.tap(find.byTooltip('Alarms'));
+    await tester.settle();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.settle();
     await tapText('Repeat');

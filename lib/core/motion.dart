@@ -42,12 +42,14 @@ class EaseSize extends StatefulWidget {
     required this.child,
     required this.alignment,
     this.duration = Motion.medium,
+    this.curve = Motion.curve,
     super.key,
   });
 
   final Widget child;
   final AlignmentGeometry alignment;
   final Duration duration;
+  final Curve curve;
 
   @override
   State<EaseSize> createState() => _EaseSizeState();
@@ -75,7 +77,7 @@ class _EaseSizeState extends State<EaseSize> {
     return AnimatedSize(
       key: ValueKey(_timesSeen),
       duration: Motion.of(context, widget.duration),
-      curve: Motion.curve,
+      curve: widget.curve,
       alignment: widget.alignment,
       child: child,
     );
