@@ -96,17 +96,7 @@ class _Choice extends StatelessWidget {
             child: Column(
               spacing: Space.sm,
               children: [
-                AspectRatio(
-                  aspectRatio: 0.72,
-                  child: CustomPaint(
-                    painter: _HomePainter(
-                      start,
-                      end,
-                      colors.outlineVariant,
-                      Directionality.of(context),
-                    ),
-                  ),
-                ),
+                HomePicture(start, end),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: Space.xs,
@@ -137,6 +127,30 @@ class _Choice extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A small picture of home in the colours of [start], and where it is not the
+/// same, with [end] in its second half.
+class HomePicture extends StatelessWidget {
+  const new(this.start, [ThemeData? end, Key? key])
+    : end = end ?? start,
+      super(key: key);
+
+  final ThemeData start;
+  final ThemeData end;
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: 0.72,
+    child: CustomPaint(
+      painter: _HomePainter(
+        start,
+        end,
+        Theme.of(context).colorScheme.outlineVariant,
+        Directionality.of(context),
+      ),
+    ),
+  );
 }
 
 /// Home in a few strokes: the sky, the rows with a marked one, and the bar.

@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// The colours all around the wheel, as the app shows them.
 ///
 /// A theme takes only the hue of its accent, and chooses by itself how strong
-/// and how light it is. So a hue is all there is to pick, and the slider shows
+/// and how light it is. So a hue is all there is to pick, and the ring shows
 /// just the colours that come out of it.
 abstract final class AccentWheel {
   /// The accents of light mode, in even steps from red to pink. All are dark
@@ -33,7 +33,6 @@ abstract final class AccentWheel {
   /// Every third is enough to blend the others, and it has to be worked out.
   static final List<Color> _dark = [
     for (var i = 0; i < seeds.length; i += 3) _onDark(seeds[i]),
-    _onDark(seeds.last),
   ];
 
   static Color _onDark(int seed) =>

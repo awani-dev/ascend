@@ -4,6 +4,7 @@ import 'package:ascend/core/theme.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/accent_wheel.dart';
+import 'package:ascend/features/settings/presentation/hue_ring.dart';
 import 'package:ascend/l10n/gen/app_localizations_en.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,9 +92,15 @@ void main() {
       await open(tester, const AppearanceSettings());
       expect(tester.getSemantics(dot('Teal')), isSemantics(isSelected: true));
       await tap(tester, dot('Your own color'));
-      final slider = find.byType(Slider).last;
-      final line = tester.getRect(slider);
-      await tester.tapAt(line.centerRight - const Offset(8, 0));
+      // Around to the top, and one step back.
+      Offset on(int position) =>
+          tester.getCenter(find.byType(HueRing)) +
+          Offset.fromDirection(HueRing.angleOf(position), HueRing.radius);
+      final finger = await tester.startGesture(on(30));
+      for (final position in [20, 10, 0, 71]) {
+        await finger.moveTo(on(position));
+      }
+      await finger.up();
       await tester.pump();
       expect(
         look().seedColor,

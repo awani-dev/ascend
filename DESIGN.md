@@ -132,7 +132,7 @@ Everything else stays calm. Pages are flat, standard Material components on soft
 
 A deep green-teal by default, on surfaces tinted faintly towards it.
 
-The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, red, green, purple, black and white, pink, yellow, orange, brown or olive, any other hue from a line of 72 (`AccentWheel`), use the wallpaper's colour, or pure black (`#000000`) backgrounds.
+The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed` makes the rest. Users can pick blue, red, green, purple, black and white, pink, yellow, orange, brown or olive, any other hue from a ring of 72 (`AccentWheel`), use the wallpaper's colour, or pure black (`#000000`) backgrounds.
 
 ### Primary
 - **Primary** (`#006b5e`, dark `#83d5c5`): the one main action, the chosen item, progress, and the card of the next prayer on home.
@@ -251,7 +251,7 @@ A button never says the same as another one beside it.
 On top is the answer for now, on `primaryContainer`: a check or a stop in a large shape, one sentence, and the day from Fajr to Isha as a line (`ForbiddenBar`), thick where voluntary prayers are allowed and thin where not. Then the five times as rows like those of home, with the one that passes now marked. Each kind of prayer is a row that says who allows it, and its sheet has the note and the hadith.
 
 ### Appearance
-The theme is chosen by pictures of home in its real colours (`ThemePicker`). Colours to pick are in even rows over the whole width (`EvenRows`), and the chosen one grows into the scalloped shape (`PickerDot`). These two and the app icon are the only controls that stand on a page of settings, as they have to be seen to be chosen.
+The theme is chosen by pictures of home in its real colours (`ThemePicker`). Colours to pick are in even rows over the whole width (`EvenRows`), and the chosen one grows into the scalloped shape (`PickerDot`). Any other colour comes from a ring to turn (`HueRing`), parted by a handle like that of Material's slider, around a scalloped shape in the picked colour with its name. Below it are the same pictures of home in light and dark. The themes, the colours and the app icon are the only controls that stand on a page of settings, as they have to be seen to be chosen.
 
 ### Calendar
 The days of fasts are filled: Ramadan with the primary container, the recommended ones (`FastDay`) with the tertiary one. Today keeps its own colour, with a ring of that container around it when it is one of them. Holidays are small marks below the number. Below the grid is a legend with only the marks that occur in the month on show. A colour never speaks alone: screen readers hear the name of the fast with the date, and the details of the day say it too, with its hadith.
