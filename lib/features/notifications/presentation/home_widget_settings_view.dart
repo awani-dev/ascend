@@ -2,6 +2,7 @@ import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_preview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,30 +40,37 @@ class _HomeWidgetSettingsViewState
         ref.change((s) => s.copyWith(widget: value));
     return SettingsColumn(
       children: [
-        SegmentedButton<HomeWidget>(
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(
-              value: HomeWidget.next,
-              label: Text(l10n.iconPrayer, textAlign: TextAlign.center),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.sm,
+          children: [
+            SegmentedButton<HomeWidget>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: HomeWidget.next,
+                  label: Text(l10n.iconPrayer, textAlign: TextAlign.center),
+                ),
+                ButtonSegment(
+                  value: HomeWidget.day,
+                  label: Text(l10n.widgetDay, textAlign: TextAlign.center),
+                ),
+              ],
+              selected: {_kind},
+              onSelectionChanged: (picked) =>
+                  setState(() => _kind = picked.first),
             ),
-            ButtonSegment(
-              value: HomeWidget.day,
-              label: Text(l10n.widgetDay, textAlign: TextAlign.center),
+            HomeWidgetPreview(kind: _kind),
+            HintText(switch (_kind) {
+              HomeWidget.next => l10n.widgetNextHint,
+              HomeWidget.day => l10n.widgetDayHint,
+            }),
+            FilledButton.tonalIcon(
+              onPressed: _add,
+              icon: const Icon(Icons.add_to_home_screen_outlined),
+              label: Text(l10n.addWidget),
             ),
           ],
-          selected: {_kind},
-          onSelectionChanged: (picked) => setState(() => _kind = picked.first),
-        ),
-        HomeWidgetPreview(kind: _kind),
-        Text(switch (_kind) {
-          HomeWidget.next => l10n.widgetNextHint,
-          HomeWidget.day => l10n.widgetDayHint,
-        }),
-        FilledButton.tonalIcon(
-          onPressed: _add,
-          icon: const Icon(Icons.add_to_home_screen_outlined),
-          label: Text(l10n.addWidget),
         ),
         SettingsHeading(l10n.widgetLook),
         ChoiceTile<HomeWidgetTheme>(

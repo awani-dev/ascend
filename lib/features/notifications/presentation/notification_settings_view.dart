@@ -5,6 +5,7 @@ import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/presentation/settings_link.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
@@ -65,12 +66,12 @@ class NotificationSettingsView extends ConsumerWidget {
               }
             },
           ),
-        SettingsHeading(l10n.dndPrayers),
-        const ReminderRuleTile('all'),
+        const SettingsBreak(),
+        const ReminderRuleTile(allPrayers),
         for (final prayer in Prayer.obligatory) ...[
           ReminderRuleTile(prayer.name),
           if (prayer == Prayer.dhuhr && settings.hasJumuah)
-            const ReminderRuleTile('jumuah'),
+            const ReminderRuleTile(jumuahName),
         ],
         const SettingsBreak(),
         SettingsLink(

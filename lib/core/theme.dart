@@ -152,10 +152,13 @@ abstract final class AscendTheme {
         color: scheme.surfaceContainer,
         shape: const RoundedRectangleBorder(borderRadius: Corners.card),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
-        elevation: 0,
-      ),
+      // The newest look of Material, which is not yet the default of these. The
+      // switch for it goes away once it is.
+      // ignore: deprecated_member_use
+      sliderTheme: const SliderThemeData(year2023: false),
+      // As above.
+      // ignore: deprecated_member_use
+      progressIndicatorTheme: const ProgressIndicatorThemeData(year2023: false),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: scheme.surfaceContainerLow,
         showDragHandle: true,

@@ -20,7 +20,6 @@ void main() {
   testWidgets('a tap on a bell can be taken back', (tester) async {
     final app = TestApp(now: now);
     await tester.start(app);
-    await tester.openWholeDay();
     for (final name in ['Asr · Sound · Today', 'Sunrise · Off · Every day']) {
       final before = app.store.value.notifications.toJson();
       await tester.tapOn(find.byTooltip(name));
@@ -37,7 +36,6 @@ void main() {
     (tester) async {
       final app = TestApp(now: now, settings: off);
       await tester.start(app);
-      await tester.openWholeDay();
       expect(find.byTooltip('Asr · Sound · Today'), findsNothing);
       await tester.tapOn(find.byTooltip('Asr · Reminders are off'));
       expect(app.store.value.notifications.enabled, isFalse);
@@ -100,7 +98,6 @@ void main() {
 
   testWidgets('another day shows the way back', (tester) async {
     await tester.start(TestApp(now: now));
-    await tester.openWholeDay();
     final back = find.byIcon(Icons.today_outlined);
     expect(back, findsNothing);
     await tester.tapOn(find.byTooltip('Next day'));

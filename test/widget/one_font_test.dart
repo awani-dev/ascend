@@ -31,7 +31,7 @@ void main() {
     final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
     final latin = RegExp('[A-Za-z0-9]');
     for (final path in [
-      ...['/', '/day', '/month', '/calendar', '/moon', '/qibla'],
+      ...['/', '/month', '/calendar', '/moon', '/qibla'],
       ...['/alarms', '/settings', '/location', '/section/appearance'],
       '/reliability',
     ]) {

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
@@ -17,8 +16,6 @@ class AppIconPicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final current = ref.watch(appIconProvider).value;
     if (current == null) return const SizedBox.shrink();
     void choose(AppIcon icon) {
@@ -29,8 +26,6 @@ class AppIconPicker extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SettingsHeading(l10n.appIcon),
-        const SizedBox(height: 4),
         Wrap(
           runSpacing: 4,
           children: [
@@ -66,13 +61,6 @@ class AppIconPicker extends ConsumerWidget {
                 onTap: () => choose(AppIcon(current.shape, color)),
               ),
           ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l10n.appIconHint,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
         ),
       ],
     );

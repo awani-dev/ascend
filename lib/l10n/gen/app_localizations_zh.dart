@@ -193,13 +193,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthTable => '查看整月';
 
   @override
-  String get wholeDay => '查看全天';
-
-  @override
   String get onlyPrayers => '仅显示礼拜';
 
   @override
-  String get otherTimesHint => '全天页面上的日出、上午拜、午夜和夜晚最后三分之一。';
+  String get otherTimesHint => '首页礼拜列表中的日出、上午拜、午夜和夜晚最后三分之一。';
 
   @override
   String get remindersStay => '其提醒仍会照常发送';
@@ -489,10 +486,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adjustments => '调整时间（分钟）';
 
   @override
+  String get adjustTime => '调整此时间';
+
+  @override
   String get iqama => '成拜';
 
   @override
-  String get iqamaHint => '在首页每次礼拜下方显示您清真寺的成拜时间，从宣礼算起。不会发出提醒。';
+  String get iqamaHint => '您清真寺开始礼拜的时间。首页会显示它，并在宣礼后倒计时。';
+
+  @override
+  String get iqamaFixedHint => '当它不在该礼拜时间内的日子，不使用。';
+
+  @override
+  String get afterAdhan => '宣礼后';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return '宣礼后 $minutes';
+  }
+
+  @override
+  String get atIqama => '成拜时';
+
+  @override
+  String get beforeIqama => '成拜前提醒';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$prayer成拜前$offset';
+  }
+
+  @override
+  String get untilIqama => '距成拜';
+
+  @override
+  String get untilSermon => '距呼图白';
+
+  @override
+  String get sermon => '呼图白';
 
   @override
   String sermonAt(String time) {
@@ -506,19 +537,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hasJumuahHint => '周五以主麻代替晌礼，并有自己的提醒。如果您在家礼晌礼，请关闭。';
 
   @override
-  String get sermonFixed => '呼图白时间固定';
-
-  @override
-  String get dhuhrFixed => '晌礼成拜时间固定';
-
-  @override
   String get fixedTime => '固定时间';
 
   @override
   String get fixedTimeHint => '之前和之后的提醒以此计算。礼拜时间的提醒仍在晌礼开始时发出。';
-
-  @override
-  String get dhuhrFixedHint => '晌礼晚于此时间开始的日子不使用。';
 
   @override
   String get off => '关闭';
@@ -934,9 +956,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => '白天与夜晚';
-
-  @override
   String get remindersOff => '通知设置中的提醒已关闭，因此这些提醒不会送达。';
 
   @override
@@ -1174,9 +1193,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monochrome => '单色';
 
   @override
-  String get goal => '我的目标';
-
-  @override
   String get moon => '月亮';
 
   @override
@@ -1362,9 +1378,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get readings => '阅读计划';
-
-  @override
   String get continueLabel => '继续';
 
   @override
@@ -1457,9 +1470,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get share => '分享';
 
   @override
-  String get textColor => '文字颜色';
-
-  @override
   String get fileFailed => '操作失败。手机存储空间可能已满。';
 
   @override
@@ -1485,11 +1495,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String inTime(String time) {
     return '还有$time';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return '$time 开始';
   }
 
   @override
@@ -1646,13 +1651,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return '$prayer之后，$time 前不礼副功拜';
+  String voluntaryUntil(String time) {
+    return '$time 之前可礼副功拜';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      '这是指副功拜。多数学者认为，延误的主命拜此时仍应礼。对于有缘由的礼拜（如庆贺清真寺拜），学者意见不一。';
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer之后，$time 前不礼副功拜';
+  }
 
   @override
   String get forbiddenMinutesHint => '日出、正午和日落的分钟数为估算值。';
@@ -2085,19 +2091,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get satellitesUnavailable => '本手机无法接收卫星信号。将使用您选择的地点。';
 
   @override
-  String get nextStep => '下一步';
-
-  @override
-  String get again => '再来一次';
-
-  @override
   String get skip => '跳过';
 
   @override
   String get close => '关闭';
-
-  @override
-  String get narrated => '圣训记载';
 
   @override
   String get editAlarm => '编辑闹钟';
@@ -2121,9 +2118,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onTime => '准时';
 
   @override
-  String get more => '更多';
-
-  @override
   String get chooseDays => '选择日期';
 
   @override
@@ -2144,21 +2138,4 @@ class AppLocalizationsZh extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month最后10天';
   }
-
-  @override
-  String get arrangeHome => '调整首页';
-
-  @override
-  String get arrangeHomeHint => '按住首页上的卡片即可移动。';
-
-  @override
-  String hideCard(String name) {
-    return '隐藏$name';
-  }
-
-  @override
-  String get halfWidth => '半宽';
-
-  @override
-  String get hiddenCards => '已隐藏的卡片';
 }

@@ -11,7 +11,7 @@ button it means? Words in {braces} are filled in by the app and must stay.
 To correct one, change the text of the same key in `lib/l10n/app_<code>.arb` and
 run `flutter gen-l10n`.
 
-## Arabic (`ar`): 177 texts
+## Arabic (`ar`): 179 texts
 
 | Key | English | Arabic |
 |---|---|---|
@@ -26,7 +26,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | ضمن السُّبع الأول والأخير من الليل |
 | twilightAngle | By the angle of the method | حسب زاوية الطريقة |
 | useSuggested | Use the usual method for my country | استخدام الطريقة المعتادة في بلدي |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | يعرض إقامة مسجدك تحت كل صلاة في الشاشة الرئيسية، محسوبةً من الأذان، من دون تذكير. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | موعد قيام الصلاة في مسجدك. يظهر في الشاشة الرئيسية، ويبدأ العدّ التنازلي إليه بعد الأذان. |
 | pureBlack | Pure black | أسود خالص |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | للوضع الداكن. قد يوفّر البطارية على شاشات OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | يأخذ ألوان خلفية هاتفك بدل اللون الأساسي أدناه. |
@@ -148,13 +148,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | اسمح بموقعك الدقيق لاستخدام الأقمار الصناعية. يبقى على هذا الهاتف. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | الموقع مُعطّل على هذا الهاتف. اضغط لتشغيله. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | لا يستطيع هذا الهاتف استقبال الأقمار الصناعية. يُستخدم المكان الذي اخترته. |
-| nextStep | Next | التالي |
-| again | Again | إعادة |
 | skip | Skip | تخطٍّ |
 | close | Close | إغلاق |
-| narrated | Narrated | وارد في السنة |
 | untilNext | until {prayer} | حتى {prayer} |
-| wholeDay | See the whole day | عرض اليوم كاملًا |
 | clockFormat | Time format | تنسيق الوقت |
 | use12Hour | 12-hour clock (AM/PM) | نظام 12 ساعة (ص/م) |
 | editAlarm | Edit alarm | تعديل المنبّه |
@@ -164,7 +160,6 @@ run `flutter gen-l10n`.
 | done | Done | تم |
 | on | On | مفعّل |
 | onTime | On time | عند الوقت |
-| more | More | المزيد |
 | chooseDays | Choose days | اختر الأيام |
 | wholeMonth | Whole month | الشهر كله |
 | firstTenDays | First 10 days | العشر الأوائل |
@@ -178,11 +173,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | اتجاه تقريبي، وقد ينحرف بمقدار {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | القبلة أمامك تقريبًا. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | قد يكون هناك جسم مغناطيسي قريب. ابتعد عن المعادن ومكبرات الصوت، وانزع الغطاء المغناطيسي. ثم حرّك الهاتف على شكل الرقم 8. |
-| arrangeHome | Arrange home | ترتيب الشاشة الرئيسية |
-| arrangeHomeHint | Hold a card on home to move it to another place. | اضغط مطولًا على بطاقة في الشاشة الرئيسية لنقلها إلى مكان آخر. |
-| hideCard | Hide {name} | إخفاء {name} |
-| halfWidth | Half width | نصف العرض |
-| hiddenCards | Hidden cards | البطاقات المخفية |
 | addFont | Add a font | إضافة خط |
 | addFontHint | A TTF or OTF file from this phone. | ملف TTF أو OTF من هذا الهاتف. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | تعذّرت إضافة هذا الخط. اختر ملف TTF أو OTF. |
@@ -192,8 +182,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | تحلّ محلّ إعداداتك ومنبّهاتك على هذا الهاتف. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | تعود تعديلات الأوقات وأوقات الإقامة والتذكيرات ومظهر التطبيق وكل الإعدادات الأخرى إلى ما كانت عليه في الأصل. ويبقى موقعك ولغتك ومنبّهاتك. |
 | remindersOnHint | For prayers and other times. | للصلوات والأوقات الأخرى. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | الشروق والضحى ومنتصف الليل والثلث الأخير من الليل، بين الصلوات في الشاشة الرئيسية. |
+| adjustTime | Adjust this time | تعديل هذا الوقت |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | لا يُستعمل في الأيام التي يقع فيها خارج وقت الصلاة. |
+| afterAdhan | After the adhan | بعد الأذان |
+| minutesAfterAdhan | {minutes} after the adhan | بعد الأذان بـ {minutes} |
+| atIqama | At the iqama | مع الإقامة |
+| beforeIqama | Reminder before the iqama | تذكير قبل الإقامة |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | قبل إقامة {prayer} بـ {offset} |
+| untilIqama | Until the iqama | حتى الإقامة |
+| untilSermon | Until the sermon | حتى الخطبة |
+| sermon | Sermon | الخطبة |
+| voluntaryUntil | Voluntary prayers allowed until {time} | صلاة النافلة جائزة حتى {time} |
 
-## French (`fr`): 177 texts
+## French (`fr`): 179 texts
 
 | Key | English | French |
 |---|---|---|
@@ -208,7 +210,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | Dans le premier et le dernier septième de la nuit |
 | twilightAngle | By the angle of the method | Selon l’angle de la méthode |
 | useSuggested | Use the usual method for my country | Utiliser la méthode habituelle de mon pays |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Affiche l’iqama de votre mosquée sous chaque prière sur l’accueil, comptée depuis l’adhan. Sans rappel. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | L’heure à laquelle la prière commence dans votre mosquée. L’accueil l’affiche et, après l’adhan, décompte le temps restant. |
 | pureBlack | Pure black | Noir pur |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Pour le mode sombre. Peut économiser la batterie sur les écrans OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Prend les couleurs de votre fond d’écran au lieu de la couleur d’accent ci-dessous. |
@@ -330,13 +332,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Autorisez votre position exacte pour utiliser les satellites. Elle reste sur ce téléphone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La localisation est désactivée sur ce téléphone. Touchez pour l’activer. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ce téléphone ne capte pas les satellites. Le lieu que vous avez choisi est utilisé. |
-| nextStep | Next | Suivant |
-| again | Again | Encore |
 | skip | Skip | Passer |
 | close | Close | Fermer |
-| narrated | Narrated | Rapporté |
 | untilNext | until {prayer} | avant {prayer} |
-| wholeDay | See the whole day | Voir toute la journée |
 | clockFormat | Time format | Format de l’heure |
 | use12Hour | 12-hour clock (AM/PM) | Format 12 heures (AM/PM) |
 | editAlarm | Edit alarm | Modifier l’alarme |
@@ -346,7 +344,6 @@ run `flutter gen-l10n`.
 | done | Done | Terminé |
 | on | On | Activé |
 | onTime | On time | À l’heure |
-| more | More | Plus |
 | chooseDays | Choose days | Choisir les jours |
 | wholeMonth | Whole month | Tout le mois |
 | firstTenDays | First 10 days | 10 premiers jours |
@@ -360,11 +357,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Direction approximative : l’écart peut atteindre {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla est à peu près devant vous. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Un objet magnétique est peut-être proche. Éloignez-vous du métal et des haut-parleurs, et retirez une coque magnétique. Faites ensuite des huit avec le téléphone. |
-| arrangeHome | Arrange home | Organiser l’accueil |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Maintenez une carte de l’accueil appuyée pour la déplacer. |
-| hideCard | Hide {name} | Masquer {name} |
-| halfWidth | Half width | Demi-largeur |
-| hiddenCards | Hidden cards | Cartes masquées |
 | addFont | Add a font | Ajouter une police |
 | addFontHint | A TTF or OTF file from this phone. | Un fichier TTF ou OTF de ce téléphone. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Cette police n’a pas pu être ajoutée. Choisissez un fichier TTF ou OTF. |
@@ -374,8 +366,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Remplace vos réglages et alarmes sur ce téléphone. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Les corrections d'horaires, les heures d'iqama, les rappels, l'apparence de l'application et tous les autres réglages reviennent aux valeurs par défaut. Votre lieu, la langue et les alarmes restent. |
 | remindersOnHint | For prayers and other times. | Pour les prières et les autres moments. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Lever du soleil, Duha, milieu de la nuit et dernier tiers de la nuit, parmi les prières de l’accueil. |
+| adjustTime | Adjust this time | Ajuster cette heure |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Elle ne sert pas les jours où elle tombe hors du temps de la prière. |
+| afterAdhan | After the adhan | Après l’adhan |
+| minutesAfterAdhan | {minutes} after the adhan | {minutes} après l’adhan |
+| atIqama | At the iqama | À l’iqama |
+| beforeIqama | Reminder before the iqama | Rappel avant l’iqama |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {offset} avant l’iqama de {prayer} |
+| untilIqama | Until the iqama | Jusqu’à l’iqama |
+| untilSermon | Until the sermon | Jusqu’au sermon |
+| sermon | Sermon | Sermon |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Prières surérogatoires permises jusqu’à {time} |
 
-## Spanish (`es`): 178 texts
+## Spanish (`es`): 180 texts
 
 | Key | English | Spanish |
 |---|---|---|
@@ -391,7 +395,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | En el primer y el último séptimo de la noche |
 | twilightAngle | By the angle of the method | Según el ángulo del método |
 | useSuggested | Use the usual method for my country | Usar el método habitual de mi país |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Muestra la iqama de tu mezquita debajo de cada oración en la pantalla de inicio, contada desde el adhan. No te avisa. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Cuándo empieza la oración en tu mezquita. La pantalla de inicio la muestra y, tras el adhan, cuenta el tiempo que falta. |
 | pureBlack | Pure black | Negro puro |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Para el modo oscuro. Puede ahorrar batería en pantallas OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Toma los colores de tu fondo de pantalla en vez del color de acento de abajo. |
@@ -513,13 +517,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permite tu ubicación exacta para usar los satélites. Se queda en este teléfono. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | La ubicación está desactivada en este teléfono. Toca para activarla. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este teléfono no puede recibir satélites. Se usa el lugar que elegiste. |
-| nextStep | Next | Siguiente |
-| again | Again | Otra vez |
 | skip | Skip | Saltar |
 | close | Close | Cerrar |
-| narrated | Narrated | Narrado |
 | untilNext | until {prayer} | hasta {prayer} |
-| wholeDay | See the whole day | Ver todo el día |
 | clockFormat | Time format | Formato de hora |
 | use12Hour | 12-hour clock (AM/PM) | Reloj de 12 horas (a. m./p. m.) |
 | editAlarm | Edit alarm | Editar alarma |
@@ -529,7 +529,6 @@ run `flutter gen-l10n`.
 | done | Done | Listo |
 | on | On | Activado |
 | onTime | On time | A la hora |
-| more | More | Más |
 | chooseDays | Choose days | Elegir días |
 | wholeMonth | Whole month | Todo el mes |
 | firstTenDays | First 10 days | Primeros 10 días |
@@ -543,11 +542,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Dirección aproximada: puede desviarse unos {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | La Qibla está más o menos delante de ti. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Puede que haya algo magnético cerca. Aléjate de metales y altavoces y quita la funda magnética. Luego mueve el teléfono en forma de ocho. |
-| arrangeHome | Arrange home | Organizar inicio |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Mantén pulsada una tarjeta de inicio para moverla a otro lugar. |
-| hideCard | Hide {name} | Ocultar {name} |
-| halfWidth | Half width | Media anchura |
-| hiddenCards | Hidden cards | Tarjetas ocultas |
 | addFont | Add a font | Añadir una fuente |
 | addFontHint | A TTF or OTF file from this phone. | Un archivo TTF u OTF de este teléfono. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | No se pudo añadir esta fuente. Elige un archivo TTF u OTF. |
@@ -557,8 +551,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Reemplaza tus ajustes y alarmas en este teléfono. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Las correcciones de horas, las horas de iqama, los recordatorios, el aspecto de la app y todos los demás ajustes vuelven a los valores iniciales. Se conservan tu ubicación, idioma y alarmas. |
 | remindersOnHint | For prayers and other times. | Para las oraciones y otros momentos. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Amanecer, Duha, medianoche y el último tercio de la noche, entre las oraciones de la pantalla de inicio. |
+| adjustTime | Adjust this time | Ajustar esta hora |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | No se usa los días en que cae fuera del tiempo de la oración. |
+| afterAdhan | After the adhan | Tras el adhan |
+| minutesAfterAdhan | {minutes} after the adhan | {minutes} tras el adhan |
+| atIqama | At the iqama | Con la iqama |
+| beforeIqama | Reminder before the iqama | Recordatorio antes de la iqama |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {offset} antes de la iqama de {prayer} |
+| untilIqama | Until the iqama | Hasta la iqama |
+| untilSermon | Until the sermon | Hasta el sermón |
+| sermon | Sermon | Sermón |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Oraciones voluntarias permitidas hasta las {time} |
 
-## Portuguese (`pt`): 177 texts
+## Portuguese (`pt`): 179 texts
 
 | Key | English | Portuguese |
 |---|---|---|
@@ -573,7 +579,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | No primeiro e no último sétimo da noite |
 | twilightAngle | By the angle of the method | Pelo ângulo do método |
 | useSuggested | Use the usual method for my country | Usar o método habitual do meu país |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Mostra a iqama da sua mesquita abaixo de cada oração na tela inicial, contada a partir do adhan. Não envia lembrete. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Quando a oração começa na sua mesquita. A tela inicial mostra o horário e, após o adhan, conta o tempo que falta. |
 | pureBlack | Pure black | Preto puro |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Para o modo escuro. Pode economizar bateria em telas OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Usa as cores do seu papel de parede em vez da cor de destaque abaixo. |
@@ -695,13 +701,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Permita sua localização exata para usar os satélites. Ela fica neste telefone. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | A localização está desativada neste telefone. Toque para ativar. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Este telefone não recebe satélites. É usado o lugar que você escolheu. |
-| nextStep | Next | Avançar |
-| again | Again | De novo |
 | skip | Skip | Pular |
 | close | Close | Fechar |
-| narrated | Narrated | Narrado |
 | untilNext | until {prayer} | até {prayer} |
-| wholeDay | See the whole day | Ver o dia inteiro |
 | clockFormat | Time format | Formato da hora |
 | use12Hour | 12-hour clock (AM/PM) | Relógio de 12 horas (AM/PM) |
 | editAlarm | Edit alarm | Editar alarme |
@@ -711,7 +713,6 @@ run `flutter gen-l10n`.
 | done | Done | Concluído |
 | on | On | Ligado |
 | onTime | On time | Na hora |
-| more | More | Mais |
 | chooseDays | Choose days | Escolher dias |
 | wholeMonth | Whole month | O mês todo |
 | firstTenDays | First 10 days | Primeiros 10 dias |
@@ -725,11 +726,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Direção aproximada: pode ter um desvio de {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | A Qibla está mais ou menos à sua frente. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Pode haver algo magnético por perto. Afaste-se de metais e alto-falantes e tire a capa magnética. Depois mova o celular em forma de oito. |
-| arrangeHome | Arrange home | Organizar o início |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Mantenha pressionado um cartão do início para movê-lo para outro lugar. |
-| hideCard | Hide {name} | Ocultar {name} |
-| halfWidth | Half width | Meia largura |
-| hiddenCards | Hidden cards | Cartões ocultos |
 | addFont | Add a font | Adicionar uma fonte |
 | addFontHint | A TTF or OTF file from this phone. | Um arquivo TTF ou OTF deste celular. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Não foi possível adicionar esta fonte. Escolha um arquivo TTF ou OTF. |
@@ -739,8 +735,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Substitui seus ajustes e alarmes neste celular. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | As correções de horários, os horários de iqama, os lembretes, a aparência do app e todos os outros ajustes voltam ao padrão. Sua localização, idioma e alarmes ficam. |
 | remindersOnHint | For prayers and other times. | Para as orações e outros horários. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Nascer do sol, Duha, meia-noite e o último terço da noite, entre as orações da tela inicial. |
+| adjustTime | Adjust this time | Ajustar este horário |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Não é usado nos dias em que cai fora do tempo da oração. |
+| afterAdhan | After the adhan | Após o adhan |
+| minutesAfterAdhan | {minutes} after the adhan | {minutes} após o adhan |
+| atIqama | At the iqama | Na iqama |
+| beforeIqama | Reminder before the iqama | Lembrete antes da iqama |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {offset} antes da iqama de {prayer} |
+| untilIqama | Until the iqama | Até a iqama |
+| untilSermon | Until the sermon | Até o sermão |
+| sermon | Sermon | Sermão |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Orações voluntárias permitidas até {time} |
 
-## German (`de`): 176 texts
+## German (`de`): 178 texts
 
 | Key | English | German |
 |---|---|---|
@@ -755,7 +763,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | Im ersten und letzten Siebtel der Nacht |
 | twilightAngle | By the angle of the method | Nach dem Winkel der Methode |
 | useSuggested | Use the usual method for my country | Übliche Methode meines Landes verwenden |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Zeigt die Iqama deiner Moschee auf der Startseite unter jedem Gebet, gerechnet ab dem Adhan. Sie erinnert dich nicht. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Wann das Gebet in deiner Moschee beginnt. Die Startseite zeigt sie und zählt nach dem Adhan bis dahin herunter. |
 | pureBlack | Pure black | Reines Schwarz |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Für das dunkle Design. Kann auf OLED-Bildschirmen Akku sparen. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Nimmt die Farben deines Hintergrundbilds statt der Akzentfarbe unten. |
@@ -876,13 +884,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Erlaube deinen genauen Standort, um Satelliten zu nutzen. Er bleibt auf diesem Handy. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Der Standort ist auf diesem Handy aus. Tippe, um ihn einzuschalten. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Dieses Handy kann keine Satelliten empfangen. Der gewählte Ort wird verwendet. |
-| nextStep | Next | Weiter |
-| again | Again | Noch einmal |
 | skip | Skip | Überspringen |
 | close | Close | Schließen |
-| narrated | Narrated | Überliefert |
 | untilNext | until {prayer} | bis {prayer} |
-| wholeDay | See the whole day | Ganzen Tag ansehen |
 | clockFormat | Time format | Uhrzeitformat |
 | use12Hour | 12-hour clock (AM/PM) | 12-Stunden-Format (AM/PM) |
 | editAlarm | Edit alarm | Wecker bearbeiten |
@@ -892,7 +896,6 @@ run `flutter gen-l10n`.
 | done | Done | Fertig |
 | on | On | An |
 | onTime | On time | Pünktlich |
-| more | More | Mehr |
 | chooseDays | Choose days | Tage wählen |
 | wholeMonth | Whole month | Ganzer Monat |
 | firstTenDays | First 10 days | Erste 10 Tage |
@@ -906,11 +909,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Nur ungefähr: Die Richtung kann um {degrees}° abweichen. |
 | qiblaAhead | The Qibla is roughly ahead. | Die Qibla liegt ungefähr vor dir. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Vielleicht ist etwas Magnetisches in der Nähe. Entferne dich von Metall und Lautsprechern und nimm eine magnetische Hülle ab. Bewege das Handy danach in einer Acht. |
-| arrangeHome | Arrange home | Startseite anordnen |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Halte eine Karte auf der Startseite gedrückt, um sie zu verschieben. |
-| hideCard | Hide {name} | {name} ausblenden |
-| halfWidth | Half width | Halbe Breite |
-| hiddenCards | Hidden cards | Ausgeblendete Karten |
 | addFont | Add a font | Schriftart hinzufügen |
 | addFontHint | A TTF or OTF file from this phone. | Eine TTF- oder OTF-Datei von diesem Handy. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Diese Schriftart konnte nicht hinzugefügt werden. Wähle eine TTF- oder OTF-Datei. |
@@ -920,8 +918,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Ersetzt Einstellungen und Wecker auf diesem Handy. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Zeitkorrekturen, Iqama-Zeiten, Erinnerungen, das Aussehen der App und alle anderen Einstellungen gehen auf den Standard zurück. Ort, Sprache und Wecker bleiben. |
 | remindersOnHint | For prayers and other times. | Für Gebete und andere Zeiten. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Sonnenaufgang, Duha, Mitternacht und das letzte Drittel der Nacht, zwischen den Gebeten auf der Startseite. |
+| adjustTime | Adjust this time | Diese Zeit anpassen |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | An Tagen, an denen sie außerhalb der Gebetszeit liegt, gilt sie nicht. |
+| afterAdhan | After the adhan | Nach dem Adhan |
+| minutesAfterAdhan | {minutes} after the adhan | {minutes} nach dem Adhan |
+| atIqama | At the iqama | Zur Iqama |
+| beforeIqama | Reminder before the iqama | Erinnerung vor der Iqama |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {offset} vor der Iqama von {prayer} |
+| untilIqama | Until the iqama | Bis zur Iqama |
+| untilSermon | Until the sermon | Bis zur Predigt |
+| sermon | Sermon | Predigt |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Freiwillige Gebete erlaubt bis {time} |
 
-## Turkish (`tr`): 178 texts
+## Turkish (`tr`): 180 texts
 
 | Key | English | Turkish |
 |---|---|---|
@@ -937,7 +947,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | Gecenin ilk ve son yedide biri içinde |
 | twilightAngle | By the angle of the method | Yöntemin açısına göre |
 | useSuggested | Use the usual method for my country | Ülkemde yaygın olan yöntemi kullan |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Caminizin kametini ana sayfada her namazın altında, ezandan itibaren gösterir. Hatırlatma yapmaz. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Caminizde namazın başladığı vakit. Ana sayfa bunu gösterir ve ezandan sonra geri sayar. |
 | pureBlack | Pure black | Tam siyah |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Koyu mod için. OLED ekranlarda pil tasarrufu sağlayabilir. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Aşağıdaki vurgu rengi yerine duvar kâğıdınızın renklerini alır. |
@@ -1059,13 +1069,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Uyduları kullanmak için tam konumunuza izin verin. Bu telefonda kalır. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Bu telefonda konum kapalı. Açmak için dokunun. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor. |
-| nextStep | Next | İleri |
-| again | Again | Tekrar |
 | skip | Skip | Atla |
 | close | Close | Kapat |
-| narrated | Narrated | Rivayet edilmiş |
 | untilNext | until {prayer} | {prayer} vaktine kadar |
-| wholeDay | See the whole day | Tüm günü gör |
 | clockFormat | Time format | Saat biçimi |
 | use12Hour | 12-hour clock (AM/PM) | 12 saat biçimi (ÖÖ/ÖS) |
 | editAlarm | Edit alarm | Alarmı düzenle |
@@ -1075,7 +1081,6 @@ run `flutter gen-l10n`.
 | done | Done | Bitti |
 | on | On | Açık |
 | onTime | On time | Tam vaktinde |
-| more | More | Daha fazla |
 | chooseDays | Choose days | Gün seç |
 | wholeMonth | Whole month | Bütün ay |
 | firstTenDays | First 10 days | İlk 10 gün |
@@ -1089,11 +1094,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Yaklaşık yön: {degrees}° sapabilir. |
 | qiblaAhead | The Qibla is roughly ahead. | Kıble aşağı yukarı önünüzde. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Yakında manyetik bir şey olabilir. Metal ve hoparlörlerden uzaklaşın, manyetik kılıfı çıkarın. Sonra telefonu sekiz çizerek hareket ettirin. |
-| arrangeHome | Arrange home | Ana sayfayı düzenle |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Ana sayfadaki bir kartı taşımak için basılı tutun. |
-| hideCard | Hide {name} | Gizle: {name} |
-| halfWidth | Half width | Yarım genişlik |
-| hiddenCards | Hidden cards | Gizli kartlar |
 | addFont | Add a font | Yazı tipi ekle |
 | addFontHint | A TTF or OTF file from this phone. | Bu telefondan bir TTF veya OTF dosyası. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Bu yazı tipi eklenemedi. Bir TTF veya OTF dosyası seçin. |
@@ -1103,8 +1103,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Bu telefondaki ayar ve alarmların yerini alır. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Vakit düzeltmeleri, kamet vakitleri, hatırlatmalar, uygulamanın görünümü ve diğer tüm ayarlar varsayılana döner. Konumun, dilin ve alarmların kalır. |
 | remindersOnHint | For prayers and other times. | Namazlar ve diğer vakitler için. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Ana sayfadaki namazların arasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri. |
+| adjustTime | Adjust this time | Bu vakti ayarla |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Namaz vaktinin dışında kaldığı günlerde kullanılmaz. |
+| afterAdhan | After the adhan | Ezandan sonra |
+| minutesAfterAdhan | {minutes} after the adhan | Ezandan {minutes} sonra |
+| atIqama | At the iqama | Kametle |
+| beforeIqama | Reminder before the iqama | Kametten önce hatırlatma |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer} kametinden {offset} önce |
+| untilIqama | Until the iqama | Kamete kadar |
+| untilSermon | Until the sermon | Hutbeye kadar |
+| sermon | Sermon | Hutbe |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Saat {time} olana kadar nafile namaz kılınabilir |
 
-## Indonesian (`id`): 178 texts
+## Indonesian (`id`): 180 texts
 
 | Key | English | Indonesian |
 |---|---|---|
@@ -1120,7 +1132,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | Dalam sepertujuh pertama dan terakhir malam |
 | twilightAngle | By the angle of the method | Menurut sudut metode |
 | useSuggested | Use the usual method for my country | Gunakan metode yang lazim di negara saya |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Menampilkan ikamah masjid Anda di bawah tiap salat di beranda, dihitung dari azan. Tanpa pengingat. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Saat salat dimulai di masjid Anda. Beranda menampilkannya dan menghitung mundur setelah azan. |
 | pureBlack | Pure black | Hitam pekat |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Untuk mode gelap. Dapat menghemat baterai pada layar OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Memakai warna wallpaper Anda, bukan warna aksen di bawah. |
@@ -1242,13 +1254,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Izinkan lokasi persis Anda untuk memakai satelit. Data tetap di ponsel ini. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Lokasi di ponsel ini mati. Ketuk untuk menyalakannya. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai. |
-| nextStep | Next | Lanjut |
-| again | Again | Ulangi |
 | skip | Skip | Lewati |
 | close | Close | Tutup |
-| narrated | Narrated | Diriwayatkan |
 | untilNext | until {prayer} | menuju {prayer} |
-| wholeDay | See the whole day | Lihat sehari penuh |
 | clockFormat | Time format | Format waktu |
 | use12Hour | 12-hour clock (AM/PM) | Format 12 jam (AM/PM) |
 | editAlarm | Edit alarm | Ubah alarm |
@@ -1258,7 +1266,6 @@ run `flutter gen-l10n`.
 | done | Done | Selesai |
 | on | On | Aktif |
 | onTime | On time | Tepat waktu |
-| more | More | Lainnya |
 | chooseDays | Choose days | Pilih hari |
 | wholeMonth | Whole month | Sebulan penuh |
 | firstTenDays | First 10 days | 10 hari pertama |
@@ -1272,11 +1279,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Arah perkiraan: bisa meleset {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | Kiblat kira-kira di depan Anda. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Mungkin ada benda magnetis di dekat Anda. Jauhi logam dan pengeras suara, dan lepas casing magnetis. Lalu gerakkan ponsel membentuk angka delapan. |
-| arrangeHome | Arrange home | Atur beranda |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Tekan lama sebuah kartu di beranda untuk memindahkannya. |
-| hideCard | Hide {name} | Sembunyikan {name} |
-| halfWidth | Half width | Setengah lebar |
-| hiddenCards | Hidden cards | Kartu tersembunyi |
 | addFont | Add a font | Tambah fon |
 | addFontHint | A TTF or OTF file from this phone. | Berkas TTF atau OTF dari ponsel ini. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Fon ini tidak dapat ditambahkan. Pilih berkas TTF atau OTF. |
@@ -1286,8 +1288,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Menggantikan setelan dan alarm di ponsel ini. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Koreksi waktu, waktu iqamah, pengingat, tampilan aplikasi, dan semua setelan lain kembali ke bawaan. Lokasi, bahasa, dan alarm Anda tetap ada. |
 | remindersOnHint | For prayers and other times. | Untuk salat dan waktu lainnya. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di antara salat di beranda. |
+| adjustTime | Adjust this time | Sesuaikan waktu ini |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Tidak dipakai pada hari ketika jam ini di luar waktu salat. |
+| afterAdhan | After the adhan | Setelah azan |
+| minutesAfterAdhan | {minutes} after the adhan | {minutes} setelah azan |
+| atIqama | At the iqama | Saat ikamah |
+| beforeIqama | Reminder before the iqama | Pengingat sebelum ikamah |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {offset} sebelum ikamah {prayer} |
+| untilIqama | Until the iqama | Menuju ikamah |
+| untilSermon | Until the sermon | Menuju khotbah |
+| sermon | Sermon | Khotbah |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Salat sunah boleh sampai {time} |
 
-## Russian (`ru`): 177 texts
+## Russian (`ru`): 179 texts
 
 | Key | English | Russian |
 |---|---|---|
@@ -1302,7 +1316,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | В первой и последней седьмой части ночи |
 | twilightAngle | By the angle of the method | По углу метода |
 | useSuggested | Use the usual method for my country | Использовать обычный метод моей страны |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | Показывает икамат вашей мечети под каждым намазом на главной, считая от азана. Не напоминает. |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | Когда молитва начинается в вашей мечети. Главная показывает это время и после азана отсчитывает, сколько осталось. |
 | pureBlack | Pure black | Чистый чёрный |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | Для тёмной темы. Может экономить заряд на экранах OLED. |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | Берёт цвета ваших обоев вместо акцентного цвета ниже. |
@@ -1424,13 +1438,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | Разрешите точное местоположение, чтобы использовать спутники. Оно остаётся на этом телефоне. |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | Геолокация на этом телефоне выключена. Нажмите, чтобы включить. |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | Этот телефон не принимает спутники. Используется выбранное вами место. |
-| nextStep | Next | Далее |
-| again | Again | Ещё раз |
 | skip | Skip | Пропустить |
 | close | Close | Закрыть |
-| narrated | Narrated | Из преданий |
 | untilNext | until {prayer} | до: {prayer} |
-| wholeDay | See the whole day | Весь день |
 | clockFormat | Time format | Формат времени |
 | use12Hour | 12-hour clock (AM/PM) | 12-часовой формат (AM/PM) |
 | editAlarm | Edit alarm | Изменить будильник |
@@ -1440,7 +1450,6 @@ run `flutter gen-l10n`.
 | done | Done | Готово |
 | on | On | Вкл. |
 | onTime | On time | В это время |
-| more | More | Ещё |
 | chooseDays | Choose days | Выбрать дни |
 | wholeMonth | Whole month | Весь месяц |
 | firstTenDays | First 10 days | Первые 10 дней |
@@ -1454,11 +1463,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | Направление приблизительное: ошибка может достигать {degrees}°. |
 | qiblaAhead | The Qibla is roughly ahead. | Кибла примерно перед вами. |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | Возможно, рядом что-то магнитное. Отойдите от металла и динамиков, снимите магнитный чехол. Затем проведите телефоном «восьмёрку». |
-| arrangeHome | Arrange home | Настроить главную |
-| arrangeHomeHint | Hold a card on home to move it to another place. | Удерживайте карточку на главной, чтобы переместить её. |
-| hideCard | Hide {name} | Скрыть: {name} |
-| halfWidth | Half width | Половина ширины |
-| hiddenCards | Hidden cards | Скрытые карточки |
 | addFont | Add a font | Добавить шрифт |
 | addFontHint | A TTF or OTF file from this phone. | Файл TTF или OTF с этого телефона. |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | Не удалось добавить этот шрифт. Выберите файл TTF или OTF. |
@@ -1468,8 +1472,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | Заменит настройки и будильники на этом телефоне. |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | Поправки времени, время икамы, напоминания, оформление приложения и все остальные настройки вернутся к исходным. Место, язык и будильники останутся. |
 | remindersOnHint | For prayers and other times. | Для намазов и других времён. |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | Восход, Духа, полночь и последняя треть ночи среди молитв на главной. |
+| adjustTime | Adjust this time | Поправка времени |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | Не действует в дни, когда оно выходит за время молитвы. |
+| afterAdhan | After the adhan | После азана |
+| minutesAfterAdhan | {minutes} after the adhan | Через {minutes} после азана |
+| atIqama | At the iqama | С икамата |
+| beforeIqama | Reminder before the iqama | Напоминание до икамата |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer}: за {offset} до икамата |
+| untilIqama | Until the iqama | До икамата |
+| untilSermon | Until the sermon | До хутбы |
+| sermon | Sermon | Хутба |
+| voluntaryUntil | Voluntary prayers allowed until {time} | Добровольные молитвы разрешены до {time} |
 
-## Chinese (`zh`): 177 texts
+## Chinese (`zh`): 179 texts
 
 | Key | English | Chinese |
 |---|---|---|
@@ -1485,7 +1501,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | 在夜晚的前七分之一和后七分之一之内 |
 | twilightAngle | By the angle of the method | 按所选方法的角度 |
 | useSuggested | Use the usual method for my country | 使用我所在国家的常用方法 |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | 在首页每次礼拜下方显示您清真寺的成拜时间，从宣礼算起。不会发出提醒。 |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | 您清真寺开始礼拜的时间。首页会显示它，并在宣礼后倒计时。 |
 | pureBlack | Pure black | 纯黑 |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | 用于深色模式。在 OLED 屏幕上可以省电。 |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | 使用壁纸的颜色，而不是下方的强调色。 |
@@ -1606,13 +1622,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | 允许使用精确位置才能使用卫星。位置只保留在本手机上。 |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | 本手机的定位已关闭。点按即可开启。 |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | 本手机无法接收卫星信号。将使用您选择的地点。 |
-| nextStep | Next | 下一步 |
-| again | Again | 再来一次 |
 | skip | Skip | 跳过 |
 | close | Close | 关闭 |
-| narrated | Narrated | 圣训记载 |
 | untilNext | until {prayer} | 距{prayer} |
-| wholeDay | See the whole day | 查看全天 |
 | clockFormat | Time format | 时间格式 |
 | use12Hour | 12-hour clock (AM/PM) | 12 小时制 (上午/下午) |
 | editAlarm | Edit alarm | 编辑闹钟 |
@@ -1622,7 +1634,6 @@ run `flutter gen-l10n`.
 | done | Done | 完成 |
 | on | On | 开启 |
 | onTime | On time | 准时 |
-| more | More | 更多 |
 | chooseDays | Choose days | 选择日期 |
 | wholeMonth | Whole month | 整月 |
 | firstTenDays | First 10 days | 前10天 |
@@ -1636,11 +1647,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | 方向仅供参考，可能偏差 {degrees}°。 |
 | qiblaAhead | The Qibla is roughly ahead. | 克尔白大致在您前方。 |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | 附近可能有磁性物体。请远离金属和扬声器，并取下磁吸保护壳。然后拿着手机画“8”字。 |
-| arrangeHome | Arrange home | 调整首页 |
-| arrangeHomeHint | Hold a card on home to move it to another place. | 按住首页上的卡片即可移动。 |
-| hideCard | Hide {name} | 隐藏{name} |
-| halfWidth | Half width | 半宽 |
-| hiddenCards | Hidden cards | 已隐藏的卡片 |
 | addFont | Add a font | 添加字体 |
 | addFontHint | A TTF or OTF file from this phone. | 这部手机上的 TTF 或 OTF 文件。 |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | 无法添加此字体。请选择 TTF 或 OTF 文件。 |
@@ -1650,8 +1656,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | 将替换这部手机上的设置和闹钟。 |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | 时间修正、成拜时间、提醒、应用外观和所有其他设置都会恢复默认。您的位置、语言和闹钟会保留。 |
 | remindersOnHint | For prayers and other times. | 用于礼拜和其他时间。 |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | 首页礼拜列表中的日出、上午拜、午夜和夜晚最后三分之一。 |
+| adjustTime | Adjust this time | 调整此时间 |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | 当它不在该礼拜时间内的日子，不使用。 |
+| afterAdhan | After the adhan | 宣礼后 |
+| minutesAfterAdhan | {minutes} after the adhan | 宣礼后 {minutes} |
+| atIqama | At the iqama | 成拜时 |
+| beforeIqama | Reminder before the iqama | 成拜前提醒 |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer}成拜前{offset} |
+| untilIqama | Until the iqama | 距成拜 |
+| untilSermon | Until the sermon | 距呼图白 |
+| sermon | Sermon | 呼图白 |
+| voluntaryUntil | Voluntary prayers allowed until {time} | {time} 之前可礼副功拜 |
 
-## Hindi (`hi`): 177 texts
+## Hindi (`hi`): 179 texts
 
 | Key | English | Hindi |
 |---|---|---|
@@ -1666,7 +1684,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | रात के पहले और आख़िरी सातवें हिस्से में |
 | twilightAngle | By the angle of the method | विधि के कोण के हिसाब से |
 | useSuggested | Use the usual method for my country | मेरे देश की आम विधि इस्तेमाल करें |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | होम पेज पर हर नमाज़ के नीचे आपकी मस्जिद की इक़ामत दिखाता है, अज़ान से गिनकर। यह याद नहीं दिलाता। |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | आपकी मस्जिद में जमात कब शुरू होती है। होम पेज इसे दिखाता है और अज़ान के बाद इस तक का समय गिनता है। |
 | pureBlack | Pure black | पूरा काला |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | गहरी थीम के लिए। OLED स्क्रीन पर बैटरी बचा सकता है। |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | नीचे के मुख्य रंग की जगह आपके वॉलपेपर के रंग लेता है। |
@@ -1788,13 +1806,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | सैटेलाइट के लिए अपनी सटीक लोकेशन की अनुमति दें। यह इसी फ़ोन पर रहती है। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | इस फ़ोन पर लोकेशन बंद है। चालू करने के लिए टैप करें। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | यह फ़ोन सैटेलाइट नहीं पकड़ सकता। आपकी चुनी हुई जगह उपयोग होती है। |
-| nextStep | Next | आगे |
-| again | Again | फिर से |
 | skip | Skip | छोड़ें |
 | close | Close | बंद करें |
-| narrated | Narrated | रिवायत से |
 | untilNext | until {prayer} | {prayer} तक |
-| wholeDay | See the whole day | पूरा दिन देखें |
 | clockFormat | Time format | समय का फ़ॉर्मैट |
 | use12Hour | 12-hour clock (AM/PM) | 12 घंटे की घड़ी (AM/PM) |
 | editAlarm | Edit alarm | अलार्म बदलें |
@@ -1804,7 +1818,6 @@ run `flutter gen-l10n`.
 | done | Done | हो गया |
 | on | On | चालू |
 | onTime | On time | ठीक समय पर |
-| more | More | और |
 | chooseDays | Choose days | दिन चुनें |
 | wholeMonth | Whole month | पूरा महीना |
 | firstTenDays | First 10 days | पहले 10 दिन |
@@ -1818,11 +1831,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | दिशा केवल अनुमानित है: {degrees}° तक ग़लत हो सकती है। |
 | qiblaAhead | The Qibla is roughly ahead. | क़िबला लगभग आपके सामने है। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | पास में शायद कुछ चुंबकीय है। धातु और स्पीकर से दूर हों और चुंबकीय कवर हटाएँ। फिर फ़ोन को आठ के आकार में घुमाएँ। |
-| arrangeHome | Arrange home | होम व्यवस्थित करें |
-| arrangeHomeHint | Hold a card on home to move it to another place. | होम के किसी कार्ड को दबाए रखकर उसे दूसरी जगह ले जाएँ। |
-| hideCard | Hide {name} | {name} छिपाएँ |
-| halfWidth | Half width | आधी चौड़ाई |
-| hiddenCards | Hidden cards | छिपे हुए कार्ड |
 | addFont | Add a font | फ़ॉन्ट जोड़ें |
 | addFontHint | A TTF or OTF file from this phone. | इस फ़ोन की कोई TTF या OTF फ़ाइल। |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | यह फ़ॉन्ट जोड़ा नहीं जा सका। कोई TTF या OTF फ़ाइल चुनें। |
@@ -1832,8 +1840,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | इस फ़ोन की सेटिंग और अलार्म को बदल देता है। |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | समय के सुधार, इक़ामत के समय, रिमाइंडर, ऐप का रूप और बाकी सभी सेटिंग शुरुआती हाल पर लौट जाएँगी। आपकी जगह, भाषा और अलार्म बने रहेंगे। |
 | remindersOnHint | For prayers and other times. | नमाज़ और दूसरे समय के लिए। |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के बीच। |
+| adjustTime | Adjust this time | इस समय में बदलाव |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | जिन दिनों यह नमाज़ के वक़्त से बाहर पड़े, यह इस्तेमाल नहीं होता। |
+| afterAdhan | After the adhan | अज़ान के बाद |
+| minutesAfterAdhan | {minutes} after the adhan | अज़ान के {minutes} बाद |
+| atIqama | At the iqama | इक़ामत के साथ |
+| beforeIqama | Reminder before the iqama | इक़ामत से पहले रिमाइंडर |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer} की इक़ामत से {offset} पहले |
+| untilIqama | Until the iqama | इक़ामत तक |
+| untilSermon | Until the sermon | ख़ुत्बे तक |
+| sermon | Sermon | ख़ुत्बा |
+| voluntaryUntil | Voluntary prayers allowed until {time} | {time} तक नफ़्ल नमाज़ जायज़ है |
 
-## Bengali (`bn`): 177 texts
+## Bengali (`bn`): 179 texts
 
 | Key | English | Bengali |
 |---|---|---|
@@ -1848,7 +1868,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | রাতের প্রথম ও শেষ এক-সপ্তমাংশের মধ্যে |
 | twilightAngle | By the angle of the method | পদ্ধতির কোণ অনুযায়ী |
 | useSuggested | Use the usual method for my country | আমার দেশের প্রচলিত পদ্ধতি ব্যবহার করুন |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | হোম পেজে প্রতিটি নামাজের নিচে আপনার মসজিদের ইকামত দেখায়, আজান থেকে গুনে। এটি মনে করিয়ে দেয় না। |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | আপনার মসজিদে জামাত কখন শুরু হয়। হোম পেজে এটি দেখায়, আর আজানের পর এর দিকে সময় গোনে। |
 | pureBlack | Pure black | পুরো কালো |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | গাঢ় থিমের জন্য। OLED পর্দায় ব্যাটারি বাঁচাতে পারে। |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | নিচের মূল রঙের বদলে আপনার ওয়ালপেপারের রং নেয়। |
@@ -1970,13 +1990,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | স্যাটেলাইট ব্যবহার করতে আপনার সঠিক অবস্থানের অনুমতি দিন। এটি এই ফোনেই থাকে। |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | এই ফোনে অবস্থান বন্ধ আছে। চালু করতে ট্যাপ করুন। |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে। |
-| nextStep | Next | পরবর্তী |
-| again | Again | আবার |
 | skip | Skip | এড়িয়ে যান |
 | close | Close | বন্ধ করুন |
-| narrated | Narrated | বর্ণিত |
 | untilNext | until {prayer} | {prayer} পর্যন্ত |
-| wholeDay | See the whole day | পুরো দিন দেখুন |
 | clockFormat | Time format | সময়ের ফরম্যাট |
 | use12Hour | 12-hour clock (AM/PM) | 12 ঘণ্টার ঘড়ি (AM/PM) |
 | editAlarm | Edit alarm | অ্যালার্ম সম্পাদনা |
@@ -1986,7 +2002,6 @@ run `flutter gen-l10n`.
 | done | Done | সম্পন্ন |
 | on | On | চালু |
 | onTime | On time | ঠিক সময়ে |
-| more | More | আরও |
 | chooseDays | Choose days | দিন বাছুন |
 | wholeMonth | Whole month | পুরো মাস |
 | firstTenDays | First 10 days | প্রথম 10 দিন |
@@ -2000,11 +2015,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | দিকটি আনুমানিক: {degrees}° পর্যন্ত ভুল হতে পারে। |
 | qiblaAhead | The Qibla is roughly ahead. | কিবলা মোটামুটি আপনার সামনে। |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | কাছে চৌম্বক কিছু থাকতে পারে। ধাতু ও স্পিকার থেকে সরুন, চৌম্বক কভার খুলুন। তারপর ফোনটি ইংরেজি আটের মতো ঘোরান। |
-| arrangeHome | Arrange home | হোম সাজান |
-| arrangeHomeHint | Hold a card on home to move it to another place. | হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান। |
-| hideCard | Hide {name} | {name} লুকান |
-| halfWidth | Half width | অর্ধেক প্রস্থ |
-| hiddenCards | Hidden cards | লুকানো কার্ড |
 | addFont | Add a font | ফন্ট যোগ করুন |
 | addFontHint | A TTF or OTF file from this phone. | এই ফোনের একটি TTF বা OTF ফাইল। |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | এই ফন্টটি যোগ করা যায়নি। একটি TTF বা OTF ফাইল বেছে নিন। |
@@ -2014,8 +2024,20 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | এই ফোনের সেটিংস ও অ্যালার্ম বদলে দেয়। |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | আপনার সময়ের সংশোধন, ইকামতের সময়, রিমাইন্ডার, অ্যাপের চেহারা এবং অন্য সব সেটিংস শুরুর অবস্থায় ফিরে যাবে। আপনার অবস্থান, ভাষা ও অ্যালার্ম থাকবে। |
 | remindersOnHint | For prayers and other times. | নামাজ ও অন্যান্য সময়ের জন্য। |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর মধ্যে। |
+| adjustTime | Adjust this time | এই সময় সমন্বয় |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | যেদিন এটি নামাজের ওয়াক্তের বাইরে পড়ে, সেদিন ব্যবহার হয় না। |
+| afterAdhan | After the adhan | আজানের পর |
+| minutesAfterAdhan | {minutes} after the adhan | আজানের {minutes} পর |
+| atIqama | At the iqama | ইকামতের সময় |
+| beforeIqama | Reminder before the iqama | ইকামতের আগে রিমাইন্ডার |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer}-এর ইকামতের {offset} আগে |
+| untilIqama | Until the iqama | ইকামত পর্যন্ত |
+| untilSermon | Until the sermon | খুতবা পর্যন্ত |
+| sermon | Sermon | খুতবা |
+| voluntaryUntil | Voluntary prayers allowed until {time} | {time} পর্যন্ত নফল নামাজ জায়েজ |
 
-## Urdu (`ur`): 177 texts
+## Urdu (`ur`): 179 texts
 
 | Key | English | Urdu |
 |---|---|---|
@@ -2030,7 +2052,7 @@ run `flutter gen-l10n`.
 | seventhOfNight | Within the first and last seventh of the night | رات کے پہلے اور آخری ساتویں حصے میں |
 | twilightAngle | By the angle of the method | طریقے کے زاویے کے مطابق |
 | useSuggested | Use the usual method for my country | میرے ملک کا عام طریقہ استعمال کریں |
-| iqamaHint | Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you. | ہوم پیج پر ہر نماز کے نیچے آپ کی مسجد کی اقامت دکھاتا ہے، اذان سے گن کر۔ یہ یاد نہیں دلاتا۔ |
+| iqamaHint | When the prayer begins in your mosque. Home shows it and counts down to it after the adhan. | آپ کی مسجد میں جماعت کب کھڑی ہوتی ہے۔ ہوم پیج اسے دکھاتا ہے اور اذان کے بعد اس تک کا وقت گنتا ہے۔ |
 | pureBlack | Pure black | مکمل سیاہ |
 | pureBlackHint | For dark mode. Can save battery on OLED screens. | گہری تھیم کے لیے۔ OLED اسکرین پر بیٹری بچا سکتا ہے۔ |
 | dynamicColorHint | Takes the colors of your wallpaper instead of the accent color below. | نیچے کے نمایاں رنگ کے بجائے آپ کے وال پیپر کے رنگ لیتا ہے۔ |
@@ -2152,13 +2174,9 @@ run `flutter gen-l10n`.
 | satellitesNotAllowed | Allow your exact location to use satellites. It stays on this phone. | سیٹلائٹ استعمال کرنے کے لیے اپنے درست مقام کی اجازت دیں۔ یہ اسی فون پر رہتا ہے۔ |
 | satellitesOff | Location is off on this phone. Tap to turn it on. | اس فون پر مقام بند ہے۔ آن کرنے کے لیے ٹیپ کریں۔ |
 | satellitesUnavailable | This phone cannot receive satellites. The place you chose is used. | یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔ |
-| nextStep | Next | اگلا |
-| again | Again | دوبارہ |
 | skip | Skip | چھوڑیں |
 | close | Close | بند کریں |
-| narrated | Narrated | روایت سے ثابت |
 | untilNext | until {prayer} | {prayer} تک |
-| wholeDay | See the whole day | پورا دن دیکھیں |
 | clockFormat | Time format | وقت کا فارمیٹ |
 | use12Hour | 12-hour clock (AM/PM) | 12 گھنٹے کی گھڑی (AM/PM) |
 | editAlarm | Edit alarm | الارم میں ترمیم |
@@ -2168,7 +2186,6 @@ run `flutter gen-l10n`.
 | done | Done | ہو گیا |
 | on | On | آن |
 | onTime | On time | عین وقت پر |
-| more | More | مزید |
 | chooseDays | Choose days | دن منتخب کریں |
 | wholeMonth | Whole month | پورا مہینہ |
 | firstTenDays | First 10 days | پہلے 10 دن |
@@ -2182,11 +2199,6 @@ run `flutter gen-l10n`.
 | compassOffBy | Only approximate: it can be off by {degrees}°. | سمت اندازاً ہے: {degrees}° تک غلط ہو سکتی ہے۔ |
 | qiblaAhead | The Qibla is roughly ahead. | قبلہ تقریباً آپ کے سامنے ہے۔ |
 | magnetNearby | Something magnetic may be close. Move away from metal and speakers, and take off a magnetic case. Then move the phone in a figure of eight. | شاید قریب کوئی مقناطیسی چیز ہے۔ دھات اور اسپیکر سے دور ہوں اور مقناطیسی کور اتاریں۔ پھر فون کو انگریزی آٹھ کی شکل میں گھمائیں۔ |
-| arrangeHome | Arrange home | ہوم ترتیب دیں |
-| arrangeHomeHint | Hold a card on home to move it to another place. | ہوم کے کسی کارڈ کو دبائے رکھ کر دوسری جگہ لے جائیں۔ |
-| hideCard | Hide {name} | {name} چھپائیں |
-| halfWidth | Half width | آدھی چوڑائی |
-| hiddenCards | Hidden cards | چھپے ہوئے کارڈ |
 | addFont | Add a font | فونٹ شامل کریں |
 | addFontHint | A TTF or OTF file from this phone. | اس فون سے TTF یا OTF فائل۔ |
 | fontFailed | This font could not be added. Choose a TTF or OTF file. | یہ فونٹ شامل نہیں ہو سکا۔ کوئی TTF یا OTF فائل چنیں۔ |
@@ -2196,3 +2208,15 @@ run `flutter gen-l10n`.
 | importHint | Replaces your settings and alarms on this phone. | اس فون کی ترتیبات اور الارم بدل دیتا ہے۔ |
 | resetConfirm | Your time corrections, iqama times, reminders, the look of the app and all other settings go back to their defaults. Your location, language and alarms stay. | اوقات کی درستیاں، اقامت کے اوقات، یاد دہانیاں، ایپ کی شکل اور باقی تمام ترتیبات ابتدائی حالت پر واپس چلی جائیں گی۔ آپ کا مقام، زبان اور الارم باقی رہیں گے۔ |
 | remindersOnHint | For prayers and other times. | نماز اور دیگر اوقات کے لیے۔ |
+| otherTimesHint | Sunrise, Duha, midnight and the last third of the night, among the prayers on home. | طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے درمیان۔ |
+| adjustTime | Adjust this time | اس وقت میں کمی بیشی |
+| iqamaFixedHint | On days when this is outside the time of the prayer, it is not used. | جن دنوں یہ نماز کے وقت سے باہر ہو، استعمال نہیں ہوتا۔ |
+| afterAdhan | After the adhan | اذان کے بعد |
+| minutesAfterAdhan | {minutes} after the adhan | اذان کے {minutes} بعد |
+| atIqama | At the iqama | اقامت کے ساتھ |
+| beforeIqama | Reminder before the iqama | اقامت سے پہلے یاد دہانی |
+| beforeIqamaOf | {offset} before the iqama of {prayer} | {prayer} کی اقامت سے {offset} پہلے |
+| untilIqama | Until the iqama | اقامت تک |
+| untilSermon | Until the sermon | خطبے تک |
+| sermon | Sermon | خطبہ |
+| voluntaryUntil | Voluntary prayers allowed until {time} | {time} تک نفل نماز جائز ہے |

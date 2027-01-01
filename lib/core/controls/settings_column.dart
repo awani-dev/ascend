@@ -7,7 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Column used by every section. Each [SettingsHeading] and [SettingsBreak]
-/// starts a new card, and plain texts are shown as hints.
+/// starts a new card, with a line between its rows. Plain texts are shown as
+/// hints, which belong to the row above them. So does a button in an [Align].
 class SettingsColumn extends StatelessWidget {
   const new({required this.children, super.key});
   final List<Widget> children;
@@ -19,6 +20,7 @@ class SettingsColumn extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
     final groups = <(Widget?, List<Widget>)>[];
+    bool belongsAbove(Widget child) => child is Padding || child is Align;
     for (final child in children) {
       if (child is SettingsHeading || child is SettingsBreak) {
         groups.add((child, []));
@@ -51,7 +53,13 @@ class SettingsColumn extends StatelessWidget {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: items,
+                  children: [
+                    for (final (index, item) in items.indexed) ...[
+                      if (index > 0 && !belongsAbove(item))
+                        const Divider(height: 1),
+                      item,
+                    ],
+                  ],
                 ),
               ),
             ),

@@ -193,14 +193,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monthTable => 'পুরো মাস দেখুন';
 
   @override
-  String get wholeDay => 'পুরো দিন দেখুন';
-
-  @override
   String get onlyPrayers => 'শুধু নামাজগুলো';
 
   @override
   String get otherTimesHint =>
-      'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, পুরো দিনের পৃষ্ঠায়।';
+      'সূর্যোদয়, চাশত, মধ্যরাত ও রাতের শেষ তৃতীয়াংশ, হোম পেজে নামাজগুলোর মধ্যে।';
 
   @override
   String get remindersStay => 'এগুলোর রিমাইন্ডার আসতে থাকবে';
@@ -501,11 +498,46 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adjustments => 'সময় সমন্বয় (মিনিট)';
 
   @override
+  String get adjustTime => 'এই সময় সমন্বয়';
+
+  @override
   String get iqama => 'ইকামত';
 
   @override
   String get iqamaHint =>
-      'হোম পেজে প্রতিটি নামাজের নিচে আপনার মসজিদের ইকামত দেখায়, আজান থেকে গুনে। এটি মনে করিয়ে দেয় না।';
+      'আপনার মসজিদে জামাত কখন শুরু হয়। হোম পেজে এটি দেখায়, আর আজানের পর এর দিকে সময় গোনে।';
+
+  @override
+  String get iqamaFixedHint =>
+      'যেদিন এটি নামাজের ওয়াক্তের বাইরে পড়ে, সেদিন ব্যবহার হয় না।';
+
+  @override
+  String get afterAdhan => 'আজানের পর';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return 'আজানের $minutes পর';
+  }
+
+  @override
+  String get atIqama => 'ইকামতের সময়';
+
+  @override
+  String get beforeIqama => 'ইকামতের আগে রিমাইন্ডার';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$prayer-এর ইকামতের $offset আগে';
+  }
+
+  @override
+  String get untilIqama => 'ইকামত পর্যন্ত';
+
+  @override
+  String get untilSermon => 'খুতবা পর্যন্ত';
+
+  @override
+  String get sermon => 'খুতবা';
 
   @override
   String sermonAt(String time) {
@@ -520,21 +552,11 @@ class AppLocalizationsBn extends AppLocalizations {
       'শুক্রবার যোহরের জায়গায় জুমা থাকে, নিজের রিমাইন্ডারসহ। ঘরে যোহর পড়লে এটি বন্ধ করুন।';
 
   @override
-  String get sermonFixed => 'খুতবা নির্দিষ্ট সময়ে';
-
-  @override
-  String get dhuhrFixed => 'যোহরের ইকামত নির্দিষ্ট সময়ে';
-
-  @override
   String get fixedTime => 'নির্দিষ্ট সময়';
 
   @override
   String get fixedTimeHint =>
       'আগের ও পরের রিমাইন্ডার এখান থেকে গোনা হয়। নামাজের সময়ের রিমাইন্ডার যোহর শুরু হলেই আসে।';
-
-  @override
-  String get dhuhrFixedHint =>
-      'যেদিন যোহর এর পরে শুরু হয়, সেদিন এটি ব্যবহার হয় না।';
 
   @override
   String get off => 'বন্ধ';
@@ -972,9 +994,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'দিন ও রাত';
-
-  @override
   String get remindersOff =>
       'নোটিফিকেশন সেটিংসে রিমাইন্ডার বন্ধ, তাই এগুলো আসবে না।';
 
@@ -1225,9 +1244,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get monochrome => 'একরঙা';
 
   @override
-  String get goal => 'আমার লক্ষ্য';
-
-  @override
   String get moon => 'চাঁদ';
 
   @override
@@ -1419,9 +1435,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get readings => 'পাঠসমূহ';
-
-  @override
   String get continueLabel => 'চালিয়ে যান';
 
   @override
@@ -1518,9 +1531,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get share => 'শেয়ার করুন';
 
   @override
-  String get textColor => 'লেখার রং';
-
-  @override
   String get fileFailed => 'কাজটি হয়নি। ফোনের জায়গা হয়তো পূর্ণ।';
 
   @override
@@ -1546,11 +1556,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String inTime(String time) {
     return '$time পর';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return 'শুরু $time';
   }
 
   @override
@@ -1712,13 +1717,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return '$prayer-এর পর $time পর্যন্ত নফল নেই';
+  String voluntaryUntil(String time) {
+    return '$time পর্যন্ত নফল নামাজ জায়েজ';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'এটি নফল নামাজের জন্য। অধিকাংশ আলেমের মতে দেরি হওয়া ফরজ নামাজ তখনও পড়া হয়। কারণযুক্ত নামাজ, যেমন তাহিয়্যাতুল মসজিদ, নিয়ে তাঁদের মতভেদ আছে।';
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer-এর পর $time পর্যন্ত নফল নেই';
+  }
 
   @override
   String get forbiddenMinutesHint =>
@@ -2189,19 +2195,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই ফোন স্যাটেলাইট ধরতে পারে না। আপনার বেছে নেওয়া স্থান ব্যবহৃত হচ্ছে।';
 
   @override
-  String get nextStep => 'পরবর্তী';
-
-  @override
-  String get again => 'আবার';
-
-  @override
   String get skip => 'এড়িয়ে যান';
 
   @override
   String get close => 'বন্ধ করুন';
-
-  @override
-  String get narrated => 'বর্ণিত';
 
   @override
   String get editAlarm => 'অ্যালার্ম সম্পাদনা';
@@ -2226,9 +2223,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onTime => 'ঠিক সময়ে';
 
   @override
-  String get more => 'আরও';
-
-  @override
   String get chooseDays => 'দিন বাছুন';
 
   @override
@@ -2249,21 +2243,4 @@ class AppLocalizationsBn extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month মাসের শেষ 10 দিন';
   }
-
-  @override
-  String get arrangeHome => 'হোম সাজান';
-
-  @override
-  String get arrangeHomeHint => 'হোমের কোনো কার্ড চেপে ধরে অন্য জায়গায় সরান।';
-
-  @override
-  String hideCard(String name) {
-    return '$name লুকান';
-  }
-
-  @override
-  String get halfWidth => 'অর্ধেক প্রস্থ';
-
-  @override
-  String get hiddenCards => 'লুকানো কার্ড';
 }

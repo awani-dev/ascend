@@ -1,6 +1,6 @@
 ---
 name: Ascend
-description: What comes next, then what to do now, on calm flat pages
+description: What comes next, then the whole day, on calm flat pages
 colors:
   primary: "#006b5e"
   on-primary: "#ffffff"
@@ -115,12 +115,13 @@ Recorded from the code on 25 December 2026. px means Flutter's logical pixels (d
 
 **Creative North Star: "What comes next"**
 
-Home answers two questions at a glance, also for the oldest user: when is the next prayer, and what is there to do now. The next prayer is always the first and the largest thing, every button has a word, and nothing has to be learned first.
+Home answers two questions at a glance, also for the oldest user: when is the next prayer, and when are the others. The next prayer is always the first and the largest thing, every button has a word, and nothing has to be learned first.
 
 Everything else stays calm. Pages are flat, standard Material components on soft tonal cards, with one main action. The app's own voice is small and repeated: bold titles, the eight-pointed star, and thin outlined icons.
 
 **Key Characteristics:**
-- The next prayer first, then what to do now
+- The next prayer first, then the whole day
+- One setting is one row, and its choice is in a sheet
 - Depth from tone, never from shadow
 - One font for the whole app: Inter, Cairo for Arabic and Urdu, or one the user adds
 - Outlined icons only, and those that name a thing have its colour
@@ -137,8 +138,8 @@ The tokens above are the default accent (seed `#2c6e63`). `ColorScheme.fromSeed`
 - **Primary Container** (`#9ff2e1`): the current row, such as the next prayer in the whole day.
 
 ### Neutral
-- **Surface** (`#f4fbf8`, dark `#0e1513`): page, app bar and navigation bar.
-- **Surface Container** (`#e9efec`, dark `#1b211f`): cards.
+- **Surface** (`#f4fbf8`, dark `#0e1513`): page and app bar.
+- **Surface Container** (`#e9efec`, dark `#1b211f`): cards and the navigation bar.
 - **On Surface Variant** (`#3f4946`): help lines and secondary text.
 
 ### Pictures
@@ -205,21 +206,28 @@ Wide, calm and unmistakable. A primary card, at least 64px high, with an icon, a
 ### Buttons
 Material's own: `FilledButton` for the main choice, `FilledButton.tonal` for a softer one, `TextButton` for the rest. Shapes and states are Material's defaults. All are at least 48px high. Buttons that fill the width are 56px for the main action and 48px beside it (`ButtonSize`).
 
-### Rows that open a choice
-Two small arrows (`choiceIcon`) at the end, for a sheet, a clock or a list. A row that opens another page has a chevron. A row with neither cannot be tapped. Rows of settings say below their name what is chosen now, never examples of what is inside (`SettingsLink`).
+### Rows of settings
+One setting is one row (`SettingRow`): the name at the start, what is chosen now at the end, or below where it does not fit. Two small arrows (`choiceIcon`) open a sheet, a chevron opens a page, and a switch changes at once. A row with none of these cannot be tapped. A row says what is chosen, never examples of what is inside. Rows that belong together share a card, with a line between them (`SettingsColumn`).
+
+A control that needs room never stands on the page itself: sliders (`SliderTile`), numbers (`NumberTiles`), choices (`ChoiceTile`), sounds and fonts are in the sheet of their row.
+
+### Sheets
+`showSheet` with a `PartSheet`: a title, one line that explains it, the choice, and "Done" over the whole width. A change counts at once, so "Done" only closes it. A sheet holds one part of a page. What has several parts is a page.
 
 ### Cards
 Flat, 24px corners, no margin of their own, on `surfaceContainer`.
 
 ### Home
-At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: its name, the time left, how much of the wait has passed, and the city, which can be changed there. Its last line says when the prayer begins, or in a forbidden time until when there are no voluntary prayers. The card has the same height either way. These two always stand first. Then come the cards, in this order:
+At the top today in both calendars, which opens the calendar, and the Qibla. Below stands the card of the next prayer (`NextPrayerCard`) in the primary colour: what it counts to and when, the city, which can be changed there, the name, the time left and how much of the wait has passed. Between the adhan and the iqama it counts to the iqama. Its last line (`ForbiddenTimesLine`) is the only place on home that speaks of the forbidden times, and leads to their explanation.
 
-- the five prayers in rows at least 48 high, each with its bell, and the next one marked. A tap opens `/day`
-- the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night
+Then comes the day (`DayTimes`), with arrows to the one before and after: every time in a row at least 48 high with its symbol, its iqama and its bell, the next one marked. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. The times that are no prayer can be hidden below the list. Under the card are the month and sharing.
 
-The last one is at least 56 high (`HomeRow`). Where the screen has more room than home needs, everything on it grows by the same share, up to 1.6 times (`RoomyColumn`), so nothing stays empty below. The times are 18px. Only the next prayer has a coloured card.
+Last is the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds. A ring fills until it ends, amber around a sun by day and violet around a moon by night.
 
-Holding a card lifts it (`ArrangedCards`). The user can then move and hide the cards until "Done". Meanwhile each card shows only its name and its buttons, within a primary outline, and an empty outlined place shows where the lifted one will go. The other cards glide aside.
+Only the next prayer has a coloured card. On a phone 831 high it and the five prayers are in view without scrolling.
+
+### The page of a prayer
+On top, as in the alarm editor, when it is next, in large digits, with the day, the time left and the iqama. Below are cards with rows: reminders, then iqama and silence, then the correction of its time. What is the same for all prayers says so, and the last row goes back to it.
 
 A button never says the same as another one beside it.
 
@@ -232,17 +240,17 @@ On top, and always in view unless the text is very large, is what comes out of i
 The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
 
 ### Icons
-An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): prayers teal, alarms orange, settings violet, reminders amber. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
+An icon that names a thing has the colour of that thing on every page (`lib/core/hues.dart`): prayers teal, alarms orange, settings violet, reminders amber. Each moves a little towards the accent. The times of the day go from blue at Fajr over amber to violet at Isha (`DayMoment`). An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral, so that colour always means "this is what it is about". What is wrong is still red. Black and white as the accent leaves the icons black and white too. A test checks that each colour stands out at 3 to 1 with every accent.
 
 ### Badges
-- **IconBadge:** a 40px square with a 24px icon, at the start of rows; 48px on the wide cards of home. Its colour is a `Hue`: a strong ink on a soft ground of the same colour.
+- **IconBadge:** a 40px square with a 24px icon, at the start of rows. Its colour is a `Hue`: a strong ink on a soft ground of the same colour.
 - **ValuePill:** a short value, such as a count. A number alone needs its word.
 
 ### Text fields
 Outlined with 16px corners. Search is flat on `surfaceContainerHigh`.
 
 ### Navigation
-Outlined icons with labels. Each has its own `Hue`, and the marker behind the icon of the open page has its ground. Icons never switch to filled ones.
+Outlined icons with labels. The bar has Material's own colours. Each destination has its own `Hue`, and the marker behind the icon of the open page has its ground. Icons never switch to filled ones.
 
 ### Empty pages
 `EmptyState`: an 88px circle in a `Hue` with a 40px icon, one sentence, and a button if there is something to do. `EmptyState.place` where a place is needed first, `EmptyState.search` after a search that found nothing.

@@ -202,14 +202,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthTable => 'Весь месяц';
 
   @override
-  String get wholeDay => 'Весь день';
-
-  @override
   String get onlyPrayers => 'Только намазы';
 
   @override
   String get otherTimesHint =>
-      'Восход, Духа, полночь и последняя треть ночи на странице всего дня.';
+      'Восход, Духа, полночь и последняя треть ночи среди молитв на главной.';
 
   @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';
@@ -513,11 +510,46 @@ class AppLocalizationsRu extends AppLocalizations {
   String get adjustments => 'Поправка времени (минуты)';
 
   @override
+  String get adjustTime => 'Поправка времени';
+
+  @override
   String get iqama => 'Икамат';
 
   @override
   String get iqamaHint =>
-      'Показывает икамат вашей мечети под каждым намазом на главной, считая от азана. Не напоминает.';
+      'Когда молитва начинается в вашей мечети. Главная показывает это время и после азана отсчитывает, сколько осталось.';
+
+  @override
+  String get iqamaFixedHint =>
+      'Не действует в дни, когда оно выходит за время молитвы.';
+
+  @override
+  String get afterAdhan => 'После азана';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return 'Через $minutes после азана';
+  }
+
+  @override
+  String get atIqama => 'С икамата';
+
+  @override
+  String get beforeIqama => 'Напоминание до икамата';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$prayer: за $offset до икамата';
+  }
+
+  @override
+  String get untilIqama => 'До икамата';
+
+  @override
+  String get untilSermon => 'До хутбы';
+
+  @override
+  String get sermon => 'Хутба';
 
   @override
   String sermonAt(String time) {
@@ -532,21 +564,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'По пятницам вместо зухра стоит джума со своими напоминаниями. Выключите, если читаете зухр дома.';
 
   @override
-  String get sermonFixed => 'Хутба в постоянное время';
-
-  @override
-  String get dhuhrFixed => 'Икамат зухра в постоянное время';
-
-  @override
   String get fixedTime => 'Постоянное время';
 
   @override
   String get fixedTimeHint =>
       'Напоминания до и после считаются от него. Напоминание ко времени намаза по-прежнему приходит с началом зухра.';
-
-  @override
-  String get dhuhrFixedHint =>
-      'Не действует в дни, когда зухр начинается позже.';
 
   @override
   String get off => 'Выкл.';
@@ -986,9 +1008,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'День и ночь';
-
-  @override
   String get remindersOff =>
       'Напоминания выключены в настройках уведомлений, поэтому эти не придут.';
 
@@ -1249,9 +1268,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monochrome => 'Монохромный';
 
   @override
-  String get goal => 'Моя цель';
-
-  @override
   String get moon => 'Луна';
 
   @override
@@ -1443,9 +1459,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get readings => 'Чтения';
-
-  @override
   String get continueLabel => 'Далее';
 
   @override
@@ -1545,9 +1558,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get share => 'Поделиться';
 
   @override
-  String get textColor => 'Цвет текста';
-
-  @override
   String get fileFailed =>
       'Не получилось. Возможно, память телефона заполнена.';
 
@@ -1575,11 +1585,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String inTime(String time) {
     return 'через $time';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return 'Начало в $time';
   }
 
   @override
@@ -1743,13 +1748,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return 'После $prayer: без добровольных молитв до $time';
+  String voluntaryUntil(String time) {
+    return 'Добровольные молитвы разрешены до $time';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'Это касается добровольных молитв. По мнению большинства учёных, опоздавшую обязательную молитву совершают и тогда. О молитвах с причиной, например приветствии мечети, мнения расходятся.';
+  String noVoluntaryAfter(String prayer, String time) {
+    return 'После $prayer: без добровольных молитв до $time';
+  }
 
   @override
   String get forbiddenMinutesHint =>
@@ -2228,19 +2234,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот телефон не принимает спутники. Используется выбранное вами место.';
 
   @override
-  String get nextStep => 'Далее';
-
-  @override
-  String get again => 'Ещё раз';
-
-  @override
   String get skip => 'Пропустить';
 
   @override
   String get close => 'Закрыть';
-
-  @override
-  String get narrated => 'Из преданий';
 
   @override
   String get editAlarm => 'Изменить будильник';
@@ -2266,9 +2263,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onTime => 'В это время';
 
   @override
-  String get more => 'Ещё';
-
-  @override
   String get chooseDays => 'Выбрать дни';
 
   @override
@@ -2289,22 +2283,4 @@ class AppLocalizationsRu extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return 'Последние 10 дней месяца $month';
   }
-
-  @override
-  String get arrangeHome => 'Настроить главную';
-
-  @override
-  String get arrangeHomeHint =>
-      'Удерживайте карточку на главной, чтобы переместить её.';
-
-  @override
-  String hideCard(String name) {
-    return 'Скрыть: $name';
-  }
-
-  @override
-  String get halfWidth => 'Половина ширины';
-
-  @override
-  String get hiddenCards => 'Скрытые карточки';
 }

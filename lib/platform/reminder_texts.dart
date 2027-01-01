@@ -14,7 +14,7 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
       subject.isJumuah ? l10n.jumuah : format.prayer(subject.prayer);
   String at(PrayerSubject subject) {
     final time = format.time(subject.prayerAt, zone);
-    return !subject.isFixed
+    return !subject.isAtMosque
         ? time
         : subject.isJumuah
         ? l10n.sermonAt(time)
@@ -24,6 +24,10 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
   return switch (subject) {
     PrayerSubject(trigger: BeforePrayer(:final offset)) => (
       l10n.beforeTime(format.timeLeft(offset.value), name(subject)),
+      at(subject),
+    ),
+    PrayerSubject(trigger: BeforeIqama(:final offset)) => (
+      l10n.beforeIqamaOf(format.timeLeft(offset.value), name(subject)),
       at(subject),
     ),
     PrayerSubject(trigger: AtPrayer()) => (
@@ -36,10 +40,9 @@ import 'package:ascend/features/prayer_times/domain/prayer.dart';
     ),
     ExtraTimeSubject(:final time, :final trigger, :final timeAt) => (
       switch (trigger) {
-        BeforePrayer(:final offset) => l10n.beforeTime(
-          format.timeLeft(offset.value),
-          format.extra(time),
-        ),
+        // These have no iqama.
+        BeforePrayer(:final offset) || BeforeIqama(:final offset) =>
+          l10n.beforeTime(format.timeLeft(offset.value), format.extra(time)),
         AtPrayer() => format.extra(time),
         AfterPrayer(:final offset) => l10n.afterTime(
           format.timeLeft(offset.value),

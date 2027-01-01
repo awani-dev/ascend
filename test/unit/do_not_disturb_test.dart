@@ -131,6 +131,46 @@ void main() {
       expect(night.end.difference(night.start).inMinutes, 90);
     });
 
+    test('own times can start with the iqama, wherever that is', () {
+      const settings = DoNotDisturbSettings(
+        enabled: true,
+        prayers: {Prayer.asr},
+        own: {Prayer.asr: (start: null, length: 5)},
+      );
+      expect(
+        windows(
+          settings,
+          thursday,
+          mosque: const NotificationSettings(iqamaOffsets: {Prayer.asr: 25}),
+        ).single.start,
+        local(_zone, 2026, 3, 12, 16, 10),
+      );
+      // Without an iqama it starts as all others do.
+      expect(
+        windows(settings, thursday).single.start,
+        local(_zone, 2026, 3, 12, 15, 55),
+      );
+    });
+
+    test('one prayer turns it on for itself, and the last one off', () {
+      const off = DoNotDisturbSettings();
+      final asr = off.withSilence(Prayer.asr, isOn: true);
+      expect(asr.enabled, isTrue);
+      expect(asr.prayers, {Prayer.asr});
+      expect(asr.silencesJumuah, isFalse);
+      final friday = asr.withSilence(Prayer.dhuhr, isOn: true, isJumuah: true);
+      expect(friday.silences(Prayer.dhuhr, isJumuah: true), isTrue);
+      expect(friday.silences(Prayer.dhuhr), isFalse);
+      final none = friday
+          .withSilence(Prayer.asr, isOn: false)
+          .withSilence(Prayer.dhuhr, isOn: false, isJumuah: true);
+      expect(none.enabled, isFalse);
+      // Turned on for all, it must silence something.
+      final all = none.withEnabled(isOn: true);
+      expect(all.prayers, {...Prayer.obligatory});
+      expect(all.silencesJumuah, isTrue);
+    });
+
     test("settings from before Jumu'ah was apart go on as they were", () {
       for (final prayers in [
         {Prayer.dhuhr},
@@ -153,7 +193,10 @@ void main() {
         prayers: {Prayer.isha},
         startAfter: 3,
         length: 35,
-        own: {Prayer.fajr: (start: 15, length: 10)},
+        own: {
+          Prayer.fajr: (start: 15, length: 10),
+          Prayer.isha: (start: null, length: 40),
+        },
         silencesJumuah: false,
         fridayStart: 5,
         fridayLength: 70,

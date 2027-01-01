@@ -194,14 +194,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get monthTable => 'پورا مہینہ دیکھیں';
 
   @override
-  String get wholeDay => 'پورا دن دیکھیں';
-
-  @override
   String get onlyPrayers => 'صرف نمازیں';
 
   @override
   String get otherTimesHint =>
-      'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، پورے دن کے صفحے پر۔';
+      'طلوع آفتاب، چاشت، آدھی رات اور رات کا آخری تہائی حصہ، ہوم پیج پر نمازوں کے درمیان۔';
 
   @override
   String get remindersStay => 'ان کی یاد دہانیاں آتی رہیں گی';
@@ -504,11 +501,46 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adjustments => 'اوقات میں کمی بیشی (منٹ)';
 
   @override
+  String get adjustTime => 'اس وقت میں کمی بیشی';
+
+  @override
   String get iqama => 'اقامت';
 
   @override
   String get iqamaHint =>
-      'ہوم پیج پر ہر نماز کے نیچے آپ کی مسجد کی اقامت دکھاتا ہے، اذان سے گن کر۔ یہ یاد نہیں دلاتا۔';
+      'آپ کی مسجد میں جماعت کب کھڑی ہوتی ہے۔ ہوم پیج اسے دکھاتا ہے اور اذان کے بعد اس تک کا وقت گنتا ہے۔';
+
+  @override
+  String get iqamaFixedHint =>
+      'جن دنوں یہ نماز کے وقت سے باہر ہو، استعمال نہیں ہوتا۔';
+
+  @override
+  String get afterAdhan => 'اذان کے بعد';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return 'اذان کے $minutes بعد';
+  }
+
+  @override
+  String get atIqama => 'اقامت کے ساتھ';
+
+  @override
+  String get beforeIqama => 'اقامت سے پہلے یاد دہانی';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$prayer کی اقامت سے $offset پہلے';
+  }
+
+  @override
+  String get untilIqama => 'اقامت تک';
+
+  @override
+  String get untilSermon => 'خطبے تک';
+
+  @override
+  String get sermon => 'خطبہ';
 
   @override
   String sermonAt(String time) {
@@ -523,21 +555,11 @@ class AppLocalizationsUr extends AppLocalizations {
       'جمعہ کے دن ظہر کی جگہ جمعہ ہوتا ہے، اپنی یاد دہانیوں کے ساتھ۔ گھر پر ظہر پڑھتے ہوں تو اسے بند کریں۔';
 
   @override
-  String get sermonFixed => 'خطبہ مقررہ وقت پر';
-
-  @override
-  String get dhuhrFixed => 'ظہر کی اقامت مقررہ وقت پر';
-
-  @override
   String get fixedTime => 'مقررہ وقت';
 
   @override
   String get fixedTimeHint =>
       'پہلے اور بعد کی یاد دہانیاں اسی سے گنی جاتی ہیں۔ نماز کے وقت والی ظہر شروع ہونے پر ہی آتی ہے۔';
-
-  @override
-  String get dhuhrFixedHint =>
-      'جن دنوں ظہر اس کے بعد شروع ہو، یہ استعمال نہیں ہوتا۔';
 
   @override
   String get off => 'بند';
@@ -976,9 +998,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'دن اور رات';
-
-  @override
   String get remindersOff =>
       'اطلاعات کی ترتیبات میں یاد دہانیاں بند ہیں، اس لیے یہ نہیں آئیں گی۔';
 
@@ -1232,9 +1251,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get monochrome => 'یک رنگ';
 
   @override
-  String get goal => 'میرا ہدف';
-
-  @override
   String get moon => 'چاند';
 
   @override
@@ -1426,9 +1442,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get readings => 'تلاوتیں';
-
-  @override
   String get continueLabel => 'جاری رکھیں';
 
   @override
@@ -1525,9 +1538,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get share => 'شیئر کریں';
 
   @override
-  String get textColor => 'متن کا رنگ';
-
-  @override
   String get fileFailed => 'یہ نہیں ہو سکا۔ شاید فون بھرا ہوا ہے۔';
 
   @override
@@ -1553,11 +1563,6 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String inTime(String time) {
     return '$time میں';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return '$time پر شروع';
   }
 
   @override
@@ -1719,13 +1724,14 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return '$prayer کے بعد $time تک نفل نہیں';
+  String voluntaryUntil(String time) {
+    return '$time تک نفل نماز جائز ہے';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'یہ نفل نمازوں کے بارے میں ہے۔ اکثر علماء کے نزدیک رہ جانے والی فرض نماز تب بھی پڑھی جاتی ہے۔ سبب والی نمازوں میں، جیسے تحیۃ المسجد، ان کا اختلاف ہے۔';
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer کے بعد $time تک نفل نہیں';
+  }
 
   @override
   String get forbiddenMinutesHint => 'طلوع، زوال اور غروب کے منٹ اندازاً ہیں۔';
@@ -2199,19 +2205,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ فون سیٹلائٹ وصول نہیں کر سکتا۔ آپ کا منتخب مقام استعمال ہوتا ہے۔';
 
   @override
-  String get nextStep => 'اگلا';
-
-  @override
-  String get again => 'دوبارہ';
-
-  @override
   String get skip => 'چھوڑیں';
 
   @override
   String get close => 'بند کریں';
-
-  @override
-  String get narrated => 'روایت سے ثابت';
 
   @override
   String get editAlarm => 'الارم میں ترمیم';
@@ -2236,9 +2233,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onTime => 'عین وقت پر';
 
   @override
-  String get more => 'مزید';
-
-  @override
   String get chooseDays => 'دن منتخب کریں';
 
   @override
@@ -2259,22 +2253,4 @@ class AppLocalizationsUr extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month کے آخری 10 دن';
   }
-
-  @override
-  String get arrangeHome => 'ہوم ترتیب دیں';
-
-  @override
-  String get arrangeHomeHint =>
-      'ہوم کے کسی کارڈ کو دبائے رکھ کر دوسری جگہ لے جائیں۔';
-
-  @override
-  String hideCard(String name) {
-    return '$name چھپائیں';
-  }
-
-  @override
-  String get halfWidth => 'آدھی چوڑائی';
-
-  @override
-  String get hiddenCards => 'چھپے ہوئے کارڈ';
 }

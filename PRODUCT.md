@@ -18,7 +18,7 @@ The jobs that matter most:
 
 ## Product Purpose
 
-Ascend is an offline prayer companion: prayer times, reminders and alarms tied to prayers, Qibla, and the Hijri calendar with the days of fasts. The Quran, athkar, dhikr counter and memorizing were removed on purpose, see 228 in `PLAN.md`.
+Ascend is an offline prayer companion: prayer times with the iqama of the user's mosque, reminders and alarms tied to prayers, Qibla, and the Hijri calendar with the days of fasts. The Quran, athkar, dhikr counter and memorizing were removed on purpose, see 228 in `PLAN.md`.
 
 It succeeds when the times are right, the alarms ring, and the next thing to do is clear at a glance.
 

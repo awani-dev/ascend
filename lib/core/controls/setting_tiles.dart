@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/time.dart';
-import 'package:ascend/core/tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,59 +114,37 @@ class ChoiceTile<T extends Object> extends StatelessWidget {
     required this.options,
     required this.onChanged,
     this.hint,
+    this.note,
     super.key,
   });
 
   final String label;
 
-  /// What it does, below the choice.
+  /// What it does, above the choices.
   final String? hint;
+
+  /// What the choice made here means, below it.
+  final String? note;
   final T value;
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(label),
-    subtitle: ChoiceSubtitle(options[value] ?? '', hint: hint),
-    trailing: choiceIcon,
+  Widget build(BuildContext context) => SettingRow(
+    label: label,
+    value: options[value] ?? '',
+    hint: note,
     onTap: () async {
       final picked = await showChoices(
         context,
         title: label,
+        hint: hint,
         value: value,
         options: options,
       );
       if (picked != null) onChanged(picked);
     },
   );
-}
-
-/// The choice made in a row, and what it does. The choice stands out only
-/// beside an explanation, where the two could be taken for one sentence.
-class ChoiceSubtitle extends StatelessWidget {
-  const new(this.choice, {this.hint, super.key});
-
-  final String choice;
-  final String? hint;
-
-  @override
-  Widget build(BuildContext context) {
-    final hint = this.hint;
-    if (hint == null) return Text(choice);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          choice,
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-        ),
-        const SizedBox(height: 2),
-        Text(hint),
-      ],
-    );
-  }
 }
 
 /// A sheet with one choice per row. It opens at the current one, since some
@@ -175,17 +154,22 @@ Future<T?> showChoices<T extends Object>(
   required String title,
   required T value,
   required Map<T, String> options,
-}) => showModalBottomSheet<T>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  builder: (_) => _Choices(title: title, value: value, options: options),
+  String? hint,
+}) => showSheet<T>(
+  context,
+  (_) => _Choices(title: title, hint: hint, value: value, options: options),
 );
 
 class _Choices<T extends Object> extends StatefulWidget {
-  const new({required this.title, required this.value, required this.options});
+  const new({
+    required this.title,
+    required this.hint,
+    required this.value,
+    required this.options,
+  });
 
   final String title;
+  final String? hint;
   final T value;
   final Map<T, String> options;
 
@@ -215,6 +199,11 @@ class _ChoicesState<T extends Object> extends State<_Choices<T>> {
         widget.title,
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
       ),
+      if (widget.hint case final hint?)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+          child: HintText(hint),
+        ),
       Flexible(
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
@@ -258,14 +247,9 @@ class TimeTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.formatter(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(label),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: Space.sm,
-        children: [Text(format.minuteOfDay(value)), choiceIcon],
-      ),
+    return SettingRow(
+      label: label,
+      value: format.minuteOfDay(value),
       onTap: () async {
         final picked = await pickTime(context, format, value);
         if (picked != null) onChanged(picked);

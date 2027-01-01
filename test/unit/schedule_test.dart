@@ -289,25 +289,54 @@ void main() {
       ];
       const settings = NotificationSettings(
         jumuahRule: ReminderRule(before: {45}),
-        dhuhrAt: MinuteOfDay(12 * 60),
         jumuahAt: MinuteOfDay(13 * 60),
       );
       // The adhan comes when the time begins, at 12:30.
       expect(dhuhr(settings, 13), ['b45 12:15', 'at 12:30']);
-      // Dhuhr has not begun at noon, so its fixed iqama does not count.
       expect(dhuhr(settings, 12), ['b15 12:15', 'at 12:30']);
-      expect(
-        dhuhr(
-          settings.copyWith(dhuhrAt: () => const MinuteOfDay(13 * 60 + 30)),
-          12,
-        ),
-        ['at 12:30', 'b15 13:15'],
-      );
       // At home it is Dhuhr as on any day.
       expect(dhuhr(settings.copyWith(hasJumuah: false), 13), [
         'b15 12:15',
         'at 12:30',
       ]);
+    });
+
+    test('a reminder before the iqama needs one, and not on Friday', () {
+      List<String> dhuhr(NotificationSettings settings, int day) => [
+        for (final reminder in plan(settings))
+          if (reminder.id.startsWith('2026-03-$day|dhuhr|i'))
+            '${zones.wallClock(reminder.at, algiers.zoneId)}'.substring(11, 16),
+      ];
+      const settings = NotificationSettings(
+        overrides: {
+          Prayer.dhuhr: ReminderRule(beforeIqama: {10}),
+        },
+        jumuahAt: MinuteOfDay(13 * 60),
+      );
+      expect(dhuhr(settings, 12), isEmpty);
+      final offset = settings.withIqama(Prayer.dhuhr, offset: 30);
+      expect(dhuhr(offset, 12), ['12:50']);
+      expect(dhuhr(offset, 13), isEmpty);
+      final byClock = offset.withIqama(
+        Prayer.dhuhr,
+        time: const MinuteOfDay(13 * 60 + 15),
+      );
+      expect(byClock.iqamaOffsets, isEmpty);
+      expect(dhuhr(byClock, 12), ['13:05']);
+    });
+
+    test('an iqama by the clock counts only while the prayer lasts', () {
+      final day = fixed.day(CivilDate(2026, 3, 12)).valueOrNull!;
+      DateTime? iqama(Prayer prayer, int minute) => const NotificationSettings()
+          .withIqama(prayer, time: MinuteOfDay(minute))
+          .congregation(prayer, day, fixed);
+      // Dhuhr begins at 12:30 and ends at 15:45.
+      expect(iqama(Prayer.dhuhr, 12 * 60), isNull);
+      expect(iqama(Prayer.dhuhr, 13 * 60), local(_zone, 2026, 3, 12, 13));
+      expect(iqama(Prayer.dhuhr, 16 * 60), isNull);
+      // Isha can begin late, and its iqama after midnight.
+      expect(iqama(Prayer.isha, 10), local(_zone, 2026, 3, 13, 0, 10));
+      expect(iqama(Prayer.isha, 19 * 60), isNull);
     });
 
     test('a bell covers one prayer on one day', () {

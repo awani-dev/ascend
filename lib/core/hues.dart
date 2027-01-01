@@ -1,7 +1,9 @@
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The colours of icons. Each thing keeps its own everywhere, so that it is
-/// found by its colour before its name is read.
+/// found by its colour before its name is read. They lean a little towards the
+/// colour of the app, as Material asks of colours beside its own.
 enum Hue {
   green((0xFF0B7A5B, 0xFFD0F0E2), (0xFF7FDDB8, 0xFF163D30)),
   teal((0xFF00707C, 0xFFCBEFF3), (0xFF7EDBE6, 0xFF0E3B41)),
@@ -26,6 +28,9 @@ enum Hue {
     final (ink, ground) = colors.brightness == Brightness.light
         ? _light
         : _dark;
-    return (ink: Color(ink), ground: Color(ground));
+    return (
+      ink: Color(ink).harmonizeWith(colors.primary),
+      ground: Color(ground).harmonizeWith(colors.primary),
+    );
   }
 }

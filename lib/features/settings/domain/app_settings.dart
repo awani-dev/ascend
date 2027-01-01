@@ -8,7 +8,6 @@ import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:ascend/features/settings/domain/settings_migration.dart';
@@ -26,7 +25,6 @@ final class AppSettings {
     this.notifications = const NotificationSettings(),
     this.alarmDefaults = const AlarmDefaults(),
     this.alarmOrder = const AlarmOrder(),
-    this.home = const HomeLayout(),
     this.hijri = const HijriSettings(),
     this.widget = const HomeWidgetSettings(),
     this.doNotDisturb = const DoNotDisturbSettings(),
@@ -101,12 +99,6 @@ final class AppSettings {
         'alarmOrder',
         AlarmOrder.fromJson,
         const AlarmOrder(),
-        isNew: true,
-      ),
-      home: section(
-        'home',
-        HomeLayout.fromJson,
-        const HomeLayout(),
         isNew: true,
       ),
       widget: section(
@@ -199,7 +191,6 @@ final class AppSettings {
   final NotificationSettings notifications;
   final AlarmDefaults alarmDefaults;
   final AlarmOrder alarmOrder;
-  final HomeLayout home;
   final HijriSettings hijri;
   final HomeWidgetSettings widget;
   final DoNotDisturbSettings doNotDisturb;
@@ -230,7 +221,6 @@ final class AppSettings {
     NotificationSettings? notifications,
     AlarmDefaults? alarmDefaults,
     AlarmOrder? alarmOrder,
-    HomeLayout? home,
     HijriSettings? hijri,
     HomeWidgetSettings? widget,
     DoNotDisturbSettings? doNotDisturb,
@@ -247,7 +237,6 @@ final class AppSettings {
     notifications: notifications ?? this.notifications,
     alarmDefaults: alarmDefaults ?? this.alarmDefaults,
     alarmOrder: alarmOrder ?? this.alarmOrder,
-    home: home ?? this.home,
     hijri: hijri ?? this.hijri,
     widget: widget ?? this.widget,
     doNotDisturb: doNotDisturb ?? this.doNotDisturb,
@@ -267,7 +256,6 @@ final class AppSettings {
     'notifications': notifications.toJson(),
     'alarmDefaults': alarmDefaults.toJson(),
     'alarmOrder': alarmOrder.toJson(),
-    'home': home.toJson(),
     'hijri': hijri.toJson(),
     'widget': widget.toJson(),
     'doNotDisturb': doNotDisturb.toJson(),

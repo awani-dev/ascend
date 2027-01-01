@@ -417,12 +417,6 @@ abstract class AppLocalizations {
   /// **'See the whole month'**
   String get monthTable;
 
-  /// No description provided for @wholeDay.
-  ///
-  /// In en, this message translates to:
-  /// **'See the whole day'**
-  String get wholeDay;
-
   /// No description provided for @onlyPrayers.
   ///
   /// In en, this message translates to:
@@ -432,7 +426,7 @@ abstract class AppLocalizations {
   /// No description provided for @otherTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'Sunrise, Duha, midnight and the last third of the night, on the page of the whole day.'**
+  /// **'Sunrise, Duha, midnight and the last third of the night, among the prayers on home.'**
   String get otherTimesHint;
 
   /// No description provided for @remindersStay.
@@ -981,6 +975,12 @@ abstract class AppLocalizations {
   /// **'Adjust times (minutes)'**
   String get adjustments;
 
+  /// No description provided for @adjustTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust this time'**
+  String get adjustTime;
+
   /// No description provided for @iqama.
   ///
   /// In en, this message translates to:
@@ -990,8 +990,62 @@ abstract class AppLocalizations {
   /// No description provided for @iqamaHint.
   ///
   /// In en, this message translates to:
-  /// **'Shows the iqama of your mosque below each prayer on home, counted from the adhan. It does not remind you.'**
+  /// **'When the prayer begins in your mosque. Home shows it and counts down to it after the adhan.'**
   String get iqamaHint;
+
+  /// No description provided for @iqamaFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On days when this is outside the time of the prayer, it is not used.'**
+  String get iqamaFixedHint;
+
+  /// No description provided for @afterAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'After the adhan'**
+  String get afterAdhan;
+
+  /// No description provided for @minutesAfterAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} after the adhan'**
+  String minutesAfterAdhan(String minutes);
+
+  /// No description provided for @atIqama.
+  ///
+  /// In en, this message translates to:
+  /// **'At the iqama'**
+  String get atIqama;
+
+  /// No description provided for @beforeIqama.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder before the iqama'**
+  String get beforeIqama;
+
+  /// No description provided for @beforeIqamaOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{offset} before the iqama of {prayer}'**
+  String beforeIqamaOf(String offset, String prayer);
+
+  /// No description provided for @untilIqama.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the iqama'**
+  String get untilIqama;
+
+  /// No description provided for @untilSermon.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the sermon'**
+  String get untilSermon;
+
+  /// No description provided for @sermon.
+  ///
+  /// In en, this message translates to:
+  /// **'Sermon'**
+  String get sermon;
 
   /// No description provided for @sermonAt.
   ///
@@ -1011,18 +1065,6 @@ abstract class AppLocalizations {
   /// **'On Fridays, Jumu’ah takes the place of Dhuhr, with its own reminders. Turn it off if you pray Dhuhr at home.'**
   String get hasJumuahHint;
 
-  /// No description provided for @sermonFixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Sermon at a fixed time'**
-  String get sermonFixed;
-
-  /// No description provided for @dhuhrFixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Iqama of Dhuhr at a fixed time'**
-  String get dhuhrFixed;
-
   /// No description provided for @fixedTime.
   ///
   /// In en, this message translates to:
@@ -1034,12 +1076,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders before and after count from it. The one at prayer time still comes when Dhuhr begins.'**
   String get fixedTimeHint;
-
-  /// No description provided for @dhuhrFixedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On days when Dhuhr begins later than this, it is not used.'**
-  String get dhuhrFixedHint;
 
   /// No description provided for @off.
   ///
@@ -1833,12 +1869,6 @@ abstract class AppLocalizations {
   /// **'Night ends in {time}'**
   String nightEndsIn(String time);
 
-  /// No description provided for @dayAndNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Day and night'**
-  String get dayAndNight;
-
   /// No description provided for @remindersOff.
   ///
   /// In en, this message translates to:
@@ -2241,12 +2271,6 @@ abstract class AppLocalizations {
   /// **'Monochrome'**
   String get monochrome;
 
-  /// No description provided for @goal.
-  ///
-  /// In en, this message translates to:
-  /// **'My goal'**
-  String get goal;
-
   /// No description provided for @moon.
   ///
   /// In en, this message translates to:
@@ -2577,12 +2601,6 @@ abstract class AppLocalizations {
   /// **'{count} s'**
   String secondsShort(int count);
 
-  /// No description provided for @readings.
-  ///
-  /// In en, this message translates to:
-  /// **'Readings'**
-  String get readings;
-
   /// No description provided for @continueLabel.
   ///
   /// In en, this message translates to:
@@ -2745,12 +2763,6 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get share;
 
-  /// No description provided for @textColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Text color'**
-  String get textColor;
-
   /// No description provided for @fileFailed.
   ///
   /// In en, this message translates to:
@@ -2798,12 +2810,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'in {time}'**
   String inTime(String time);
-
-  /// No description provided for @beginsAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Begins at {time}'**
-  String beginsAt(String time);
 
   /// No description provided for @widgetNextHint.
   ///
@@ -3099,17 +3105,17 @@ abstract class AppLocalizations {
   /// **'No voluntary prayers until {time}'**
   String noVoluntaryUntil(String time);
 
+  /// No description provided for @voluntaryUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary prayers allowed until {time}'**
+  String voluntaryUntil(String time);
+
   /// No description provided for @noVoluntaryAfter.
   ///
   /// In en, this message translates to:
   /// **'After {prayer}: no voluntary prayers until {time}'**
   String noVoluntaryAfter(String prayer, String time);
-
-  /// No description provided for @forbiddenTimesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'This is about voluntary prayers. Most scholars hold that a late obligatory prayer is still prayed then. They differ on prayers with a reason, such as greeting the mosque.'**
-  String get forbiddenTimesHint;
 
   /// No description provided for @forbiddenMinutesHint.
   ///
@@ -3897,18 +3903,6 @@ abstract class AppLocalizations {
   /// **'This phone cannot receive satellites. The place you chose is used.'**
   String get satellitesUnavailable;
 
-  /// No description provided for @nextStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get nextStep;
-
-  /// No description provided for @again.
-  ///
-  /// In en, this message translates to:
-  /// **'Again'**
-  String get again;
-
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
@@ -3920,12 +3914,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
-
-  /// No description provided for @narrated.
-  ///
-  /// In en, this message translates to:
-  /// **'Narrated'**
-  String get narrated;
 
   /// No description provided for @editAlarm.
   ///
@@ -3969,12 +3957,6 @@ abstract class AppLocalizations {
   /// **'On time'**
   String get onTime;
 
-  /// No description provided for @more.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get more;
-
   /// No description provided for @chooseDays.
   ///
   /// In en, this message translates to:
@@ -4010,36 +3992,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 10 days of {month}'**
   String lastTenDaysOf(String month);
-
-  /// No description provided for @arrangeHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Arrange home'**
-  String get arrangeHome;
-
-  /// No description provided for @arrangeHomeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Hold a card on home to move it to another place.'**
-  String get arrangeHomeHint;
-
-  /// No description provided for @hideCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide {name}'**
-  String hideCard(String name);
-
-  /// No description provided for @halfWidth.
-  ///
-  /// In en, this message translates to:
-  /// **'Half width'**
-  String get halfWidth;
-
-  /// No description provided for @hiddenCards.
-  ///
-  /// In en, this message translates to:
-  /// **'Hidden cards'**
-  String get hiddenCards;
 }
 
 class _AppLocalizationsDelegate

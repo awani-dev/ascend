@@ -11,12 +11,14 @@ import 'package:ascend/features/settings/presentation/calculation_settings_view.
 import 'package:ascend/features/settings/presentation/data_settings_view.dart';
 import 'package:ascend/features/settings/presentation/display_settings_view.dart';
 import 'package:ascend/features/settings/presentation/hijri_settings_view.dart';
+import 'package:ascend/features/settings/presentation/iqama_settings_view.dart';
 import 'package:ascend/features/support/presentation/support_view.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum SettingsSection {
   calculation,
+  iqama,
   display,
   appearance,
   notifications,
@@ -37,6 +39,7 @@ enum SettingsSection {
 
   String title(AppLocalizations l) => switch (this) {
     calculation => l.calculation,
+    iqama => '${l.iqama} · ${l.jumuah}',
     display => l.display,
     appearance => l.appearance,
     notifications => l.notifications,
@@ -55,6 +58,7 @@ enum SettingsSection {
 
   Widget get _view => switch (this) {
     calculation => const CalculationSettingsView(),
+    iqama => const IqamaSettingsView(),
     display => const DisplaySettingsView(),
     appearance => const AppearanceSettingsView(),
     notifications => const NotificationSettingsView(),

@@ -8,6 +8,7 @@ import 'package:ascend/features/notifications/domain/planned_reminder.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/presentation/notification_previews.dart';
 import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +20,8 @@ class OtherTimesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SettingsColumn(
     children: [
-      for (final time in ExtraTime.values) ReminderRuleTile('at-${time.name}'),
+      for (final time in ExtraTime.values)
+        ReminderRuleTile(extraSubjectName(time)),
       Text(context.l10n.duhaHint),
     ],
   );
@@ -83,6 +85,7 @@ class CountdownSettingsView extends ConsumerWidget {
     void set(NotificationSettings value) =>
         ref.change((s) => s.copyWith(notifications: value));
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
+    final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     final persistent = settings.persistent;
     void setPersistent(PersistentSettings value) =>
         set(settings.copyWith(persistent: value));
@@ -95,7 +98,11 @@ class CountdownSettingsView extends ConsumerWidget {
           onChanged: (v) => setPersistent(persistent.copyWith(enabled: v)),
         ),
         if (isAndroid && persistent.enabled) ...[
-          const CountdownPreview(),
+          if (hasTimes) ...const [
+            SettingsBreak(),
+            CountdownPreview(),
+            SettingsBreak(),
+          ],
           SettingSwitch(
             title: l10n.showCountdown,
             subtitle: l10n.timeLeftHint,
@@ -156,18 +163,23 @@ class ReminderLookView extends ConsumerWidget {
         ref.change((s) => s.copyWith(notifications: value));
     final format = ref.formatter(context);
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
+    final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
     final look = settings.look;
     void setLook(ReminderLook value) => set(settings.copyWith(look: value));
     return SettingsColumn(
       children: [
-        if (isAndroid) const ReminderPreview(),
-        if (isAndroid)
+        if (isAndroid) ...[
+          if (hasTimes) ...const [
+            Column(children: [ReminderPreview(), _TryButton()]),
+            SettingsBreak(),
+          ],
           SettingSwitch(
             title: l10n.showCountdown,
             subtitle: l10n.reminderCountdownHint,
             value: look.countdown,
             onChanged: (v) => setLook(look.copyWith(countdown: v)),
           ),
+        ],
         SettingSwitch(
           title: l10n.showHijriDate,
           value: look.showHijri,
@@ -224,7 +236,6 @@ class ReminderLookView extends ConsumerWidget {
             onChanged: (v) => set(settings.copyWith(color: v)),
           ),
           Text(l10n.notificationTextHint),
-          const _TryButton(),
         ],
       ],
     );

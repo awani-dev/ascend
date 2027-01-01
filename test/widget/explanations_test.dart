@@ -45,14 +45,14 @@ void main() {
       tester,
     ) async {
       await openRule(tester, base);
-      expect(
-        find.textContaining('add your own recording under Sound'),
-        findsOneWidget,
-      );
       expect(find.text('Silence the adhan'), findsNothing);
       expect(find.text('Volume of your own sounds'), findsNothing);
       await tester.tap(find.text('How it alerts'));
       await tester.load();
+      expect(
+        find.textContaining('add your own recording under Sound'),
+        findsOneWidget,
+      );
       expect(find.text('Vibrate only'), findsWidgets);
       expect(find.text('Full adhan'), findsNothing);
       await tester.leave(3);
@@ -156,9 +156,10 @@ void main() {
     );
     await tester.openAll(app, '/section/calculation');
     expect(find.text('Own angles'), findsOneWidget);
-    await tester.tap(find.byTooltip('Increase Fajr angle'));
-    await tester.load();
+    await tester.tapOn(find.text('Fajr angle'));
+    await tester.tapOn(find.byTooltip('Increase Fajr angle'));
     expect(app.store.value.calculation.fajrAngle, 18.5);
+    await tester.tapOn(find.text('Done'));
     expect(find.text('18.5°'), findsOneWidget);
     await tester.tap(find.text('Use the usual method for my country'));
     await tester.load();
@@ -225,35 +226,22 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.openAll(TestApp(now: now), '/section/alarms');
     // A slider, a list of choices and a switch.
-    final slider = tester
-        .getSemantics(
-          find.descendant(
-            of: find
-                .ancestor(
-                  of: find.text('Start quietly'),
-                  matching: find.byType(Column),
-                )
-                .first,
-            matching: find.byType(Slider),
-          ),
-        )
-        .getSemanticsData();
+    await tester.tapOn(find.text('Start quietly'));
+    final slider = tester.getSemantics(find.byType(Slider)).getSemanticsData();
     expect(slider.label, 'Start quietly');
-    expect(slider.hint, contains('gets louder'));
     expect(slider.value, isNotEmpty);
     expect(slider.hasAction(SemanticsAction.increase), isTrue);
-    // Said once, with the slider, and not again on its own.
-    expect(find.bySemanticsLabel(RegExp('gets louder')), findsNothing);
+    // Said once, above the slider, and not again with it.
+    expect(slider.hint, isEmpty);
+    expect(find.bySemanticsLabel(RegExp('gets louder')), findsOneWidget);
     await tester.leave(3);
 
     await tester.openAll(TestApp(now: now), '/section/calculation');
-    expect(
-      find.bySemanticsLabel(RegExp(r'Asr time[\s\S]*schools differ')),
-      findsOneWidget,
-    );
+    await tester.tapOn(find.text('Asr time'));
+    expect(find.bySemanticsLabel(RegExp('schools differ')), findsOneWidget);
     await tester.leave(3);
 
-    await tester.openAll(TestApp(now: now), '/day');
+    await tester.openAll(TestApp(now: now), '/');
     final bell = tester.getSemantics(find.byTooltip(RegExp('^Asr · Sound')));
     expect(bell.hint, 'Change to Vibrate only');
     expect(bell.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);

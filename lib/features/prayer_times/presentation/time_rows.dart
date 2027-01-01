@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_moment.dart';
 import 'package:ascend/features/prayer_times/presentation/time_bells.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PrayerRow extends ConsumerWidget {
@@ -43,13 +47,19 @@ class PrayerRow extends ConsumerWidget {
       final at? => format.time(at, schedule.place.zoneId),
       null => null,
     };
+    final isJumuah = notifications.isJumuah(prayer, day.date);
     return _TimeRow(
+      subject: prayer == Prayer.sunrise
+          ? extraSubjectName(ExtraTime.sunrise)
+          : isJumuah
+          ? jumuahName
+          : prayer.name,
       moment: DayMoment.ofPrayer(prayer),
       name: format.prayer(prayer, weekday: day.date.weekday),
       at: day[prayer],
       note: atMosque == null
           ? null
-          : notifications.isJumuah(prayer, day.date)
+          : isJumuah
           ? l10n.sermonAt(atMosque)
           : l10n.iqamaAt(atMosque),
       isCurrent: isCurrent,
@@ -64,9 +74,10 @@ class PrayerRow extends ConsumerWidget {
   }
 }
 
-/// One stop on the line of the day.
+/// One stop on the line of the day, which leads to the page of this time.
 class _TimeRow extends ConsumerWidget {
   const new({
+    required this.subject,
     required this.moment,
     required this.name,
     required this.at,
@@ -79,6 +90,8 @@ class _TimeRow extends ConsumerWidget {
     this.isLast = false,
   });
 
+  /// Its name in the address of its page.
+  final String subject;
   final DayMoment moment;
   final String name;
   final DateTime at;
@@ -99,7 +112,7 @@ class _TimeRow extends ConsumerWidget {
   final bool isFirst;
   final bool isLast;
 
-  static const _start = 10.0;
+  static const _start = Space.sm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -140,44 +153,57 @@ class _TimeRow extends ConsumerWidget {
       child: AnimatedContainer(
         duration: Motion.of(context, Motion.long),
         curve: Motion.curve,
-        constraints: BoxConstraints(minHeight: isMain ? 60 : 54),
-        padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
+        constraints: BoxConstraints(minHeight: isMain ? 52 : 48),
         decoration: BoxDecoration(
           color: colors.primaryContainer.withValues(alpha: isNext ? 1 : 0),
           borderRadius: Corners.inner,
         ),
-        child: Row(
-          children: [
-            _Symbol(moment),
-            const SizedBox(width: 12),
-            Expanded(
-              child: NameAndTime(
-                // One thing to a screen reader.
-                name: Text(
-                  name,
-                  semanticsLabel: [name, time, ?note].join(', '),
-                  style: style,
-                ),
-                time: ExcludeSemantics(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        time,
-                        style: style?.copyWith(fontFeatures: tabularFigures),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: Corners.inner,
+            onTap: () => unawaited(context.push('/prayer/$subject')),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: _start, end: 4),
+              child: Row(
+                children: [
+                  _Symbol(moment),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: NameAndTime(
+                      // One thing to a screen reader.
+                      name: Text(
+                        name,
+                        semanticsLabel: [name, time, ?note].join(', '),
+                        style: style,
                       ),
-                      if (note != null)
-                        Text(
-                          note!,
-                          style: text.bodySmall?.copyWith(color: foreground),
+                      time: ExcludeSemantics(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              time,
+                              style: style?.copyWith(
+                                fontFeatures: tabularFigures,
+                              ),
+                            ),
+                            if (note != null)
+                              Text(
+                                note!,
+                                style: text.bodySmall?.copyWith(
+                                  color: foreground,
+                                ),
+                              ),
+                          ],
                         ),
-                    ],
+                      ),
+                    ),
                   ),
-                ),
+                  bell(foreground),
+                ],
               ),
             ),
-            bell(foreground),
-          ],
+          ),
         ),
       ),
     );
@@ -188,7 +214,7 @@ class _TimeRow extends ConsumerWidget {
 class _Symbol extends StatelessWidget {
   const new(this.moment);
 
-  static const size = 40.0;
+  static const size = 36.0;
 
   final DayMoment moment;
 
@@ -199,7 +225,7 @@ class _Symbol extends StatelessWidget {
       radius: size / 2,
       backgroundColor: ground,
       child: IconTheme.merge(
-        data: IconThemeData(size: 24, color: ink),
+        data: IconThemeData(size: 22, color: ink),
         child: moment.icon,
       ),
     );
@@ -260,6 +286,7 @@ class ExtraTimeRow extends ConsumerWidget {
     final format = ref.formatter(context);
     final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
     return _TimeRow(
+      subject: extraSubjectName(time),
       moment: DayMoment.ofExtra(time),
       name: format.extra(time),
       at: at,
@@ -284,7 +311,7 @@ class NameAndTime extends StatelessWidget {
     child: Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 12,
+      spacing: Space.sm,
       children: [name, time],
     ),
   );

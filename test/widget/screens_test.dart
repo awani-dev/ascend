@@ -1,3 +1,4 @@
+import 'package:ascend/core/controls/choice_grid.dart';
 import 'package:ascend/core/drawn_icons.dart';
 import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/time.dart';
@@ -7,14 +8,13 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_time_editor.dart';
-import 'package:ascend/features/alarms/presentation/choice_grid.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
-import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/settings/domain/app_icon.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
@@ -65,11 +65,9 @@ void main() {
       await tester.start(a);
       expect(find.text('Algiers'), findsOneWidget);
       expect(find.text('in 2 h 45 min'), findsOneWidget);
-      await tester.openWholeDay();
       for (final time in ['05:00', '12:30', '18:10', '19:40']) {
         expect(find.textContaining(time), findsWidgets, reason: time);
       }
-      await tester.goBack();
       a.clock.now = a.clock.now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('in 2 h 44 min'), findsOneWidget);
@@ -114,7 +112,6 @@ void main() {
     ]) {
       router.go(path);
       await tester.settle();
-      if (path == '/') await tester.openWholeDay();
       final page = find.byType(Scrollable).hitTestable().first;
       await tester.drag(page, const Offset(0, -200));
       await tester.settle();
@@ -197,7 +194,6 @@ void main() {
   ) async {
     final a = app();
     await tester.start(a);
-    await tester.openWholeDay();
     // Fajr and Dhuhr have passed at 13:00; sunrise has no reminder.
     expect(
       find.byWidgetPredicate((w) => w is DrawnIcon && w.glyph == Glyph.bell),
@@ -424,7 +420,6 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.start(app());
-    await tester.openWholeDay();
     await tester.ensureVisible(find.byTooltip('Next day'));
     await tester.settle();
     await tester.tap(find.byTooltip('Next day'));
@@ -432,7 +427,7 @@ void main() {
     await tester.pump();
     // During a slide both days would be on screen.
     expect(
-      find.descendant(of: find.byType(DayScreen), matching: find.text('Fajr')),
+      find.descendant(of: find.byType(DayTimes), matching: find.text('Fajr')),
       findsOneWidget,
     );
     await tester.leave();
@@ -676,9 +671,6 @@ void main() {
           expect(tester.takeException(), isNull, reason: step);
         }
 
-        await tapIn(find.byType(UpcomingTimes), 'day');
-        expect(find.byType(DayScreen), findsOneWidget);
-        await tester.goBack();
         // The date stands first on the page.
         await tapIn(
           find.byIcon(Icons.chevron_right_outlined).first,
@@ -696,7 +688,7 @@ void main() {
           '/reliability',
           for (final section in SettingsSection.values)
             if (section != SettingsSection.about) '/section/${section.name}',
-          '/reminder/jumuah',
+          for (final name in reminderSubjectNames) '/prayer/$name',
         ]) {
           router.go(path);
           await tester.settle();
@@ -767,7 +759,6 @@ void main() {
       calculator: const AdhanDartCalculator(),
     );
     await tester.start(a);
-    await tester.openWholeDay();
     for (final name in ['Sunrise', 'Duha']) {
       final bell = find.byTooltip('$name · Off · Every day');
       await tester.ensureVisible(bell);
@@ -788,12 +779,12 @@ void main() {
     expect(a.store.value.notifications.hasReminder(ExtraTime.duha), isTrue);
     // It stays that way, and the settings have it too.
     await tester.go('/section/display');
-    await tester.go('/day');
+    await tester.go('/');
     expect(find.text('Isha'), findsOne);
     expect(find.text('Midnight'), findsNothing);
     await tester.go('/section/display');
     await tester.tapOn(find.widgetWithText(SwitchListTile, 'Other times'));
-    await tester.go('/day');
+    await tester.go('/');
     expect(find.text('Midnight'), findsOne);
     expect(find.byTooltip('Sunrise · Sound · Every day'), findsOne);
     await tester.leave(6);

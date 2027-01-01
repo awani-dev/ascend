@@ -5,32 +5,72 @@ import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/core/tokens.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What home counts down to. Once a prayer has begun, that is its iqama or the
+/// sermon, where the user has set one, and then the next prayer.
+typedef _Goal = ({PrayerInstant prayer, DateTime? begins, DateTime at});
+
+final _goalProvider = Provider.autoDispose<_Goal?>((ref) {
+  final position = ref.watch(prayerPositionProvider);
+  final schedule = ref.watch(prayerScheduleProvider);
+  if (position == null || schedule == null) return null;
+  final now = ref.watch(nowProvider);
+  final (:current, :next) = position;
+  final day = current == null ? null : schedule.day(current.day).valueOrNull;
+  if (current != null && day != null && current.prayer.isObligatory) {
+    final atMosque = ref.watch(
+      settingsProvider.select(
+        (s) => s.notifications.congregation(current.prayer, day, schedule),
+      ),
+    );
+    if (atMosque != null && atMosque.isAfter(now)) {
+      return (prayer: current, begins: current.at, at: atMosque);
+    }
+  }
+  return (prayer: next, begins: current?.at, at: next.at);
+});
+
 /// The first thing on home: the next prayer, how long until then, and the city
-/// this is for.
+/// this is for. Between the adhan and the iqama it counts to the iqama.
 class NextPrayerCard extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final position = ref.watch(prayerPositionProvider);
+    final goal = ref.watch(_goalProvider);
     final schedule = ref.watch(prayerScheduleProvider);
-    if (position == null || schedule == null) return const SizedBox.shrink();
+    if (goal == null || schedule == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.formatter(context);
     final text = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     final ink = colors.onPrimary;
-    final next = position.next;
-    final remaining = next.at.difference(ref.watch(nowProvider));
-    final name = format.prayer(next.prayer, weekday: next.day.weekday);
-    final time = format.time(next.at, schedule.place.zoneId);
-    final left = l10n.inTime(format.shortDuration(remaining.startedMinutes));
+    final (:prayer, :day, at: _) = goal.prayer;
+    final now = ref.watch(nowProvider);
+    final remaining = goal.at.difference(now);
+    final name = format.prayer(prayer, weekday: day.weekday);
+    final time = format.time(goal.at, schedule.place.zoneId);
+    final isJumuah = ref.watch(
+      settingsProvider.select((s) => s.notifications.isJumuah(prayer, day)),
+    );
+    final isNext = goal.at == goal.prayer.at;
+    final label = isNext
+        ? l10n.iconPrayer
+        : isJumuah
+        ? l10n.untilSermon
+        : l10n.untilIqama;
+    final subject = prayer == Prayer.sunrise
+        ? extraSubjectName(ExtraTime.sunrise)
+        : isJumuah
+        ? jumuahName
+        : prayer.name;
 
     return Card(
       color: colors.primary,
@@ -38,7 +78,6 @@ class NextPrayerCard extends ConsumerWidget {
       child: DefaultTextStyle.merge(
         style: TextStyle(color: ink),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
@@ -51,12 +90,22 @@ class NextPrayerCard extends ConsumerWidget {
                 spacing: Space.sm,
                 children: [
                   Flexible(
-                    child: Text(
-                      l10n.iconPrayer,
-                      style: text.labelLarge?.copyWith(color: ink),
+                    flex: 3,
+                    // Part of what is read out below.
+                    child: ExcludeSemantics(
+                      child: _Fitted(
+                        Text(
+                          '$label · $time',
+                          style: text.labelLarge?.copyWith(
+                            color: ink,
+                            fontFeatures: tabularFigures,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   Flexible(
+                    flex: 2,
                     child: TextButton.icon(
                       style: TextButton.styleFrom(foregroundColor: ink),
                       onPressed: () => unawaited(context.push('/location')),
@@ -71,69 +120,69 @@ class NextPrayerCard extends ConsumerWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.xl),
-              child: Semantics(
-                container: true,
-                excludeSemantics: true,
-                label: format.digits(
-                  l10n.nextPrayerSpoken(
-                    name,
-                    format.spokenDuration(remaining),
-                    time,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: Space.sm,
-                  children: [
-                    _NameAndTimeLeft(
-                      name: Text(
+            Semantics(
+              button: true,
+              excludeSemantics: true,
+              onTap: () => unawaited(context.push('/prayer/$subject')),
+              label: isNext
+                  ? format.digits(
+                      l10n.nextPrayerSpoken(
                         name,
-                        style: titleStyle(text.headlineLarge)
-                            ?.copyWith(color: ink),
+                        format.spokenDuration(remaining),
+                        time,
                       ),
-                      left: Text(
-                        left,
-                        style: text.titleLarge?.copyWith(
-                          color: ink,
-                          fontWeight: FontWeight.w600,
-                          fontFeatures: tabularFigures,
+                    )
+                  : [
+                      name,
+                      '$label: ${format.spokenDuration(remaining)}',
+                      time,
+                    ].join(', '),
+              child: InkWell(
+                onTap: () => unawaited(context.push('/prayer/$subject')),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.xl,
+                    vertical: Space.sm,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Space.sm,
+                    children: [
+                      _NameAndTimeLeft(
+                        name: Text(
+                          name,
+                          style: titleStyle(text.headlineLarge)
+                              ?.copyWith(color: ink),
+                        ),
+                        left: Text(
+                          l10n.inTime(
+                            format.shortDuration(remaining.startedMinutes),
+                          ),
+                          style: text.titleLarge?.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: tabularFigures,
+                          ),
                         ),
                       ),
-                    ),
-                    LinearProgressIndicator(
-                      value: _passed(position, remaining),
-                      minHeight: 6,
-                      color: ink,
-                      backgroundColor: ink.withValues(alpha: 0.28),
-                      borderRadius: Corners.bar,
-                    ),
-                  ],
+                      LinearProgressIndicator(
+                        value: switch (goal.begins) {
+                          final begins? =>
+                            now.difference(begins).inSeconds /
+                                goal.at.difference(begins).inSeconds,
+                          null => 0,
+                        },
+                        minHeight: 6,
+                        color: ink,
+                        backgroundColor: ink.withValues(alpha: 0.28),
+                        borderRadius: Corners.bar,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            // One height, whichever of the two it is.
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: ref.watch(forbiddenNowProvider) != null
-                  ? const ForbiddenTimeNotice()
-                  : ExcludeSemantics(
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        heightFactor: 1,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Space.xl,
-                          ),
-                          child: Text(
-                            l10n.beginsAt(time),
-                            style: text.bodyMedium?.copyWith(color: ink),
-                          ),
-                        ),
-                      ),
-                    ),
-            ),
+            const ForbiddenTimesLine(),
           ],
         ),
       ),
@@ -141,16 +190,7 @@ class NextPrayerCard extends ConsumerWidget {
   }
 }
 
-/// How much of the time between the last prayer and the next has passed.
-double _passed(PrayerPosition position, Duration remaining) {
-  final current = position.current;
-  if (current == null) return 0;
-  final whole = position.next.at.difference(current.at);
-  return 1 - remaining.inSeconds / whole.inSeconds;
-}
-
-/// Side by side, or below each other with large text. Long words get smaller
-/// rather than going on in a second line.
+/// Side by side, or below each other with large text.
 class _NameAndTimeLeft extends StatelessWidget {
   const new({required this.name, required this.left});
 
@@ -158,26 +198,33 @@ class _NameAndTimeLeft extends StatelessWidget {
   final Widget left;
 
   @override
-  Widget build(BuildContext context) {
-    Widget fitted(Widget child) => FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: child,
-    );
-    return context.hasLargeText
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [fitted(name), fitted(left)],
-          )
-        : Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: Space.md,
-            children: [
-              Flexible(flex: 4, child: fitted(name)),
-              Flexible(flex: 5, child: fitted(left)),
-            ],
-          );
-  }
+  Widget build(BuildContext context) => context.hasLargeText
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [_Fitted(name), _Fitted(left)],
+        )
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          spacing: Space.md,
+          children: [
+            Flexible(flex: 4, child: _Fitted(name)),
+            Flexible(flex: 5, child: _Fitted(left)),
+          ],
+        );
+}
+
+/// Long words get smaller rather than going on in a second line.
+class _Fitted extends StatelessWidget {
+  const new(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: child,
+  );
 }

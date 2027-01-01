@@ -3,15 +3,17 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
 import 'package:ascend/features/location/domain/location.dart';
 import 'package:ascend/features/location/presentation/location_screen.dart';
+import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
 import 'package:ascend/features/prayer_times/data/adhan_dart_calculator.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/prayer_day.dart';
 import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
-import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
+import 'package:ascend/features/prayer_times/presentation/forbidden_times_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/upcoming_times.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -36,6 +38,7 @@ void main() {
       'Africa/Algiers',
     ),
     CalculationSettings calculation = const CalculationSettings(),
+    NotificationSettings notifications = const NotificationSettings(),
     // The test font is wider than a real one. From 600 on, tabs move aside.
     Size size = const Size(599, 900),
   }) async {
@@ -46,6 +49,7 @@ void main() {
         onboarded: true,
         place: hasPlace ? algiers : null,
         calculation: calculation,
+        notifications: notifications,
       ),
     );
     app.device
@@ -55,24 +59,18 @@ void main() {
     return app;
   }
 
-  Finder onHome(String text) => find.descendant(
-    of: find.byType(UpcomingTimes),
-    matching: find.text(text),
-  );
-
   Finder inCard(String text) => find.descendant(
     of: find.byType(NextPrayerCard),
     matching: find.text(text),
   );
 
   Finder inDay(String text) =>
-      find.descendant(of: find.byType(DayScreen), matching: find.text(text));
+      find.descendant(of: find.byType(DayTimes), matching: find.text(text));
 
-  testWidgets('the whole day has every time, in order, with its bell', (
+  testWidgets('home has every time of the day, in order, with its bell', (
     tester,
   ) async {
     await start(tester);
-    await tester.openWholeDay();
     var above = 0.0;
     for (final name in [
       ...['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
@@ -98,13 +96,22 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await tester.openWholeDay();
     expect(inDay('Today'), findsOneWidget);
     await tester.tapOn(find.byTooltip('Next day'));
     expect(inDay('Tomorrow'), findsOneWidget);
     await tester.tapOn(find.byTooltip('Next day'));
     expect(inDay('Thursday, March 12, 2026'), findsOneWidget);
     await tester.tapOn(inDay('Thursday, March 12, 2026'));
+    expect(inDay('Today'), findsOneWidget);
+    // Home stays open, so it must not show another day tomorrow.
+    await tester.tapOn(find.byTooltip('Next day'));
+    [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ].forEach(tester.binding.handleAppLifecycleStateChanged);
+    await tester.settle();
     expect(inDay('Today'), findsOneWidget);
     await tester.leave();
   });
@@ -120,56 +127,51 @@ void main() {
       await start(tester, hour: hour, minute: minute);
       expect(inCard(shown), findsOneWidget);
       expect(inCard('Maghrib'), findsOneWidget);
-      expect(inCard('Begins at 18:10'), findsOneWidget);
+      expect(inCard('Next prayer · 18:10'), findsOneWidget);
       await tester.leave();
     }
   });
 
-  testWidgets('home lists the five prayers, and the rest is on a page', (
+  testWidgets('after the adhan it counts to the iqama, then to the next', (
+    tester,
+  ) async {
+    const mosque = NotificationSettings(iqamaOffsets: {Prayer.dhuhr: 20});
+    // Dhuhr is at 12:30.
+    for (final (minute, name, label, left) in [
+      (29, 'Dhuhr', 'Next prayer · 12:30', 'in 1 min'),
+      (35, 'Dhuhr', 'Until the iqama · 12:50', 'in 15 min'),
+      (50, 'Asr', 'Next prayer · 15:45', 'in 2 h 55 min'),
+    ]) {
+      await start(tester, hour: 12, minute: minute, notifications: mosque);
+      expect(inCard(name), findsOneWidget);
+      expect(inCard(label), findsOneWidget);
+      expect(inCard(left), findsOneWidget);
+      expect(inDay('Iqama 12:50'), findsOneWidget);
+      await tester.leave();
+    }
+  });
+
+  testWidgets('the next prayer is marked, and the other times can be hidden', (
     tester,
   ) async {
     const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    void showsList() {
-      var above = 0.0;
-      for (final name in prayers) {
-        final y = tester.getCenter(onHome(name)).dy;
-        expect(y, greaterThan(above), reason: name);
-        above = y;
-      }
-      expect(onHome('Sunrise'), findsNothing);
-    }
-
     bool isMarked(String name) =>
-        tester.widget<Text>(onHome(name)).style!.fontWeight == FontWeight.w700;
+        tester.widget<Text>(inDay(name)).style!.fontWeight == FontWeight.w700;
 
-    await start(tester);
-    showsList();
+    final app = await start(tester);
     expect(prayers.where(isMarked), ['Asr']);
-    await tester.openWholeDay();
-    for (final name in [...prayers, 'Sunrise']) {
+    await tester.tapOn(find.text('Only the prayers'));
+    expect(inDay('Sunrise'), findsNothing);
+    for (final name in prayers) {
       expect(inDay(name), findsOneWidget, reason: name);
     }
-    await tester.tapOn(find.byTooltip('Next day'));
-    await tester.goBack();
-    expect(find.byType(DayScreen), findsNothing);
-    // It opens on the day of the next prayer again.
-    await tester.openWholeDay();
-    expect(inDay('Today'), findsOneWidget);
+    expect(app.store.value.display.showsOtherTimes, isFalse);
+    await tester.tapOn(find.text('Other times'));
+    expect(inDay('Sunrise'), findsOneWidget);
     await tester.leave();
     // After the last prayer of a day comes the first of the next.
     await start(tester, hour: 21);
-    showsList();
     expect(prayers.where(isMarked), ['Fajr']);
-    await tester.leave();
-  });
-
-  testWidgets('each prayer on home has its bell', (tester) async {
-    await start(tester);
-    await tester.tapOn(find.byTooltip('Asr · Sound · Today'));
-    expect(find.byTooltip('Asr · Vibrate only · Today'), findsOneWidget);
-    expect(find.byType(DayScreen), findsNothing);
-    // What has passed today is for tomorrow.
-    expect(find.byTooltip('Fajr · Sound · Tomorrow'), findsOneWidget);
     await tester.leave();
   });
 
@@ -246,14 +248,9 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('home fits a phone, and its first card keeps its size', (
+  testWidgets('a phone shows the five prayers without scrolling', (
     tester,
   ) async {
-    double overflow() => tester
-        .state<ScrollableState>(find.byType(Scrollable).first)
-        .position
-        .maxScrollExtent;
-    double card() => tester.getSize(find.byType(NextPrayerCard)).height;
     // With the bars of the phone.
     tester.view.padding = tester.view.viewPadding = const FakeViewPadding(
       top: 36,
@@ -261,7 +258,7 @@ void main() {
     );
     addTearDown(tester.view.reset);
     for (final size in const [Size(377, 831), Size(412, 915)]) {
-      // With the day and the forbidden time at once.
+      // With Duha, and while a forbidden time lasts.
       await start(
         tester,
         hour: 17,
@@ -270,37 +267,22 @@ void main() {
         scale: 0.7,
         calculator: const AdhanDartCalculator(),
       );
-      expect(find.byType(DayPartCard), findsOneWidget);
+      expect(inDay('Duha'), findsOneWidget);
       expect(
-        find.text('After Asr: no voluntary prayers until 18:50'),
-        findsOneWidget,
-      );
-      expect(overflow(), 0, reason: '$size');
-      expect(
-        tester.getRect(find.byType(DayPartCard)).bottom,
+        tester.getRect(inDay('Isha')).bottom,
         lessThanOrEqualTo(size.height - 100),
         reason: '$size',
       );
-      final before = card();
-      await tester.leave();
-      // Without a forbidden time.
-      await start(tester, size: size, scale: 0.7);
-      // The wide letters of the test font shrink by a hair.
-      expect(card(), closeTo(before, 2));
       await tester.leave();
     }
-    // Nothing is cut off with large text.
-    await start(tester, size: const Size(360, 740), scale: 2);
-    expect(overflow(), greaterThan(0));
-    await tester.leave();
   });
 
   testWidgets('times are written as on the phone', (tester) async {
     await start(tester);
-    expect(onHome('18:10'), findsOneWidget);
+    expect(inDay('18:10'), findsOneWidget);
     await tester.leave();
     final app = await start(tester, has24Hours: false);
-    expect(onHome('6:10 PM'), findsOneWidget);
+    expect(inDay('6:10 PM'), findsOneWidget);
     // Changed in the settings of the phone meanwhile.
     app.device.has24Hours = true;
     [
@@ -310,58 +292,47 @@ void main() {
       AppLifecycleState.resumed,
     ].forEach(tester.binding.handleAppLifecycleStateChanged);
     await tester.settle(10);
-    expect(onHome('18:10'), findsOneWidget);
+    expect(inDay('18:10'), findsOneWidget);
     await tester.leave();
   });
 
-  testWidgets('the forbidden times are listed, and announced while they last', (
+  testWidgets('one line tells about the forbidden times, and explains them', (
     tester,
   ) async {
     // Algiers, with the real sun: it is highest at 12:58 that day.
-    await start(tester, calculator: const AdhanDartCalculator());
-    await tester.openWholeDay();
-    expect(find.text('Forbidden prayer times'), findsOneWidget);
-    expect(find.text('12:48 – 12:59'), findsOneWidget);
-    expect(find.textContaining('oluntary prayers until'), findsNothing);
-    await tester.leave();
-    await start(
-      tester,
-      hour: 12,
-      minute: 50,
-      calculator: const AdhanDartCalculator(),
-    );
-    expect(find.text('No voluntary prayers until 12:59'), findsOneWidget);
-    // It leads to what is allowed, and who says so.
-    await tester.tap(find.text('No voluntary prayers until 12:59'));
-    await tester.settle();
-    expect(find.text('Forbidden prayer times'), findsWidgets);
-    await tester.scrollUntilVisible(
-      find.text('A missed obligatory prayer'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.text('Hanafi school'), findsOneWidget);
-    await tester.leave();
-    // From Asr on, not only while the sun sinks.
-    for (final (hour, minute) in [(16, 30), (18, 40)]) {
+    for (final (hour, minute, line) in [
+      (11, 0, 'Voluntary prayers allowed until 12:48'),
+      (12, 50, 'No voluntary prayers until 12:59'),
+      // From Asr on, not only while the sun sinks.
+      (16, 30, 'After Asr: no voluntary prayers until 18:50'),
+      (18, 40, 'No voluntary prayers until 18:50'),
+    ]) {
       await start(
         tester,
         hour: hour,
         minute: minute,
         calculator: const AdhanDartCalculator(),
       );
+      expect(inCard(line), findsOneWidget);
       expect(
-        find.text(
-          hour == 16
-              ? 'After Asr: no voluntary prayers until 18:50'
-              : 'No voluntary prayers until 18:50',
-        ),
+        find.textContaining(RegExp('oluntary|orbidden')),
         findsOneWidget,
+        reason: 'the only place on home',
       );
+      await tester.tapOn(find.text(line));
+      expect(find.byType(ForbiddenTimesScreen), findsOneWidget);
+      expect(find.text('12:48 – 12:59'), findsOneWidget);
       await tester.leave();
     }
-    await start(tester, hour: 19, calculator: const AdhanDartCalculator());
-    expect(find.textContaining('oluntary prayers until'), findsNothing);
+    // What is allowed, and who says so.
+    await start(tester, calculator: const AdhanDartCalculator());
+    await tester.go('/forbidden-times');
+    await tester.scrollUntilVisible(
+      find.text('A missed obligatory prayer'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Hanafi school'), findsOneWidget);
     await tester.leave();
   });
 
@@ -375,7 +346,6 @@ void main() {
 
   testWidgets('after Isha it shows tomorrow', (tester) async {
     await start(tester, hour: 21);
-    await tester.openWholeDay();
     expect(inDay('Tomorrow'), findsOneWidget);
     expect(inDay('Wednesday, March 11, 2026'), findsOneWidget);
     await tester.leave();
@@ -405,7 +375,7 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
     // Nobody knows the Hijri day yet, but the calendar can be opened.
     expect(find.byTooltip('Calendar'), findsOneWidget);
-    expect(find.byType(UpcomingTimes), findsNothing);
+    expect(find.byType(NextPrayerCard), findsNothing);
     await tester.leave();
   });
 
@@ -418,7 +388,7 @@ void main() {
     // No other rule finds more days than the automatic one.
     expect(find.widgetWithText(FilledButton, 'Choose location'), findsOne);
     expect(find.textContaining('high latitudes'), findsNothing);
-    expect(find.byType(UpcomingTimes), findsNothing);
+    expect(find.byType(NextPrayerCard), findsNothing);
     await tester.leave();
     await start(
       tester,

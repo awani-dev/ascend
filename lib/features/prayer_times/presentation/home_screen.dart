@@ -1,15 +1,14 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/core/roomy_column.dart';
 import 'package:ascend/core/theme.dart';
 import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/delivery_warning.dart';
-import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/compass_providers.dart';
+import 'package:ascend/features/prayer_times/presentation/day_part_card.dart';
+import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/prayer_times/presentation/home_cards.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
 import 'package:ascend/features/support/presentation/support_view.dart';
@@ -17,7 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The next prayer, all prayers of the day, and what there is to do now.
+/// The next prayer, all times of the day, and how much of it is left.
 class HomeScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -25,60 +24,36 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hasPlace = ref.watch(prayerScheduleProvider.select((s) => s != null));
     final hasTimes = ref.watch(prayerPositionProvider.select((p) => p != null));
-    final isArranging = ref.watch(isArrangingHomeProvider);
-    final stopArranging = ref.read(isArrangingHomeProvider.notifier).stop;
-    return PopScope(
-      canPop: !isArranging,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) stopArranging();
-      },
-      child: PageFrame(
-        floatingActionButton: isArranging
-            ? FloatingActionButton.extended(
-                onPressed: stopArranging,
-                icon: const Icon(Icons.check_outlined),
-                label: Text(context.l10n.done),
-              )
-            : null,
-        body: LayoutBuilder(
-          builder: (context, window) => SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              Space.lg,
-              MediaQuery.paddingOf(context).top,
-              Space.lg,
-              Space.sm,
-            ),
-            child: ReadableWidth(
-              child: ConstrainedBox(
-                // As high as the window, so that no part of it stays empty.
-                constraints: BoxConstraints(
-                  minHeight: math.max(
-                    0,
-                    window.maxHeight -
-                        MediaQuery.paddingOf(context).top -
-                        Space.sm,
-                  ),
-                ),
-                child: RoomyColumn(
-                  // Cards must not change under the finger that moves them.
-                  keepsScale: isArranging,
-                  children: [
-                    const _Header(),
-                    const SizedBox(height: Space.sm),
-                    if (hasTimes)
-                      const NextPrayerCard()
-                    else if (hasPlace)
-                      const NoTimesMessage()
-                    else
-                      const NoLocationMessage(),
-                    const SizedBox(height: Space.sm),
-                    const DeliveryWarning(),
-                    ArrangedCards(hasTimes: hasTimes),
-                    if (hasTimes && !isArranging) const SupportCard(),
-                  ],
-                ),
-              ),
-            ),
+    return PageFrame(
+      body: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          Space.lg,
+          MediaQuery.paddingOf(context).top,
+          Space.lg,
+          Space.lg,
+        ),
+        child: ReadableWidth(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _Header(),
+              const SizedBox(height: Space.sm),
+              if (hasTimes)
+                const NextPrayerCard()
+              else if (hasPlace)
+                const NoTimesMessage()
+              else
+                const NoLocationMessage(),
+              const SizedBox(height: Space.sm),
+              const DeliveryWarning(),
+              if (hasTimes) ...[
+                const DayTimes(),
+                const SizedBox(height: Space.sm),
+                const DayPartCard(),
+                const SizedBox(height: Space.sm),
+                const SupportCard(),
+              ],
+            ],
           ),
         ),
       ),

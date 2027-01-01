@@ -14,16 +14,17 @@ final class PrayerSubject extends ReminderSubject {
     this.trigger,
     this.prayerAt, {
     this.isJumuah = false,
-    this.isFixed = false,
+    this.isAtMosque = false,
   });
   final Prayer prayer;
   final ReminderTrigger trigger;
 
-  /// The beginning of its time, or of the prayer in the mosque if [isFixed].
+  /// The beginning of its time, or of the sermon or the iqama in the mosque if
+  /// [isAtMosque].
   final DateTime prayerAt;
 
   final bool isJumuah;
-  final bool isFixed;
+  final bool isAtMosque;
 }
 
 /// Sunrise, Duha, midnight or the last third of the night.

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
@@ -50,10 +51,10 @@ class AlertTiles extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (overruled)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.delivery),
-            subtitle: Text(l10n.deliveryVibrate),
+          SettingRow(
+            label: l10n.delivery,
+            value: l10n.deliveryVibrate,
+            onTap: null,
           )
         else
           ChoiceTile<ReminderDelivery>(
@@ -65,11 +66,13 @@ class AlertTiles extends ConsumerWidget {
                 l10n.soundHint,
                 if (hasAdhan && !offersAdhan) l10n.addAdhanHint,
               ].join(' '),
-              ReminderDelivery.adhan =>
-                custom.containsKey(soundId)
-                    ? l10n.adhanHint
-                    : l10n.adhanPlaceholderHint,
+              ReminderDelivery.adhan => l10n.adhanHint,
             },
+            note:
+                delivery == ReminderDelivery.adhan &&
+                    !custom.containsKey(soundId)
+                ? l10n.adhanPlaceholderHint
+                : null,
             value: delivery,
             options: {
               ReminderDelivery.silent: l10n.deliverySilent,
@@ -80,7 +83,8 @@ class AlertTiles extends ConsumerWidget {
             },
             onChanged: onDelivery,
           ),
-        if (canChoose && delivery != ReminderDelivery.silent)
+        if (canChoose && delivery != ReminderDelivery.silent) ...[
+          const Divider(height: 1),
           ChoiceTile<ReminderVibration>(
             label: l10n.vibration,
             value: onlyVibrates ? vibration.orNormal : vibration,
@@ -97,10 +101,13 @@ class AlertTiles extends ConsumerWidget {
               unawaited(device.previewVibration(v));
             },
           ),
+        ],
         if (!overruled &&
             (delivery == ReminderDelivery.standard ||
-                delivery == ReminderDelivery.adhan))
+                delivery == ReminderDelivery.adhan)) ...[
+          const Divider(height: 1),
           SoundTile(soundId: soundId, onChanged: onSound),
+        ],
       ],
     );
   }

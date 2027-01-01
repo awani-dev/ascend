@@ -4,7 +4,6 @@ import 'package:ascend/core/time.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
-import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
@@ -96,6 +95,27 @@ void main() {
     expect(s.customSounds, {'custom_1.mp3': 'My adhan'});
   });
 
+  test('the one fixed iqama of before goes on as that of Dhuhr', () {
+    final old = _saved();
+    final notifications = old['notifications']! as Map<String, Object?>
+      ..remove('iqamaAt')
+      ..['dhuhrAt'] = 13 * 60 + 15;
+    (notifications['overrides']! as Map<String, Object?>).remove('dhuhr');
+    final defaults = notifications['defaults']! as Map<String, Object?>
+      ..remove('beforeIqama')
+      ..['before'] = [20];
+    expect(defaults, isNotEmpty);
+    final (:settings, :lost) = AppSettings.recover(old);
+    expect(lost, isEmpty);
+    final read = settings.notifications;
+    expect(read.iqamaTimes, {Prayer.dhuhr: const MinuteOfDay(13 * 60 + 15)});
+    // Its reminder in advance was counted to that time, and still is.
+    expect(read.ruleFor(Prayer.dhuhr).beforeIqama, {20});
+    expect(read.ruleFor(Prayer.dhuhr).before, isEmpty);
+    expect(read.ruleFor(Prayer.asr).before, {20});
+    expect(read.jumuahRule?.before, {20});
+  });
+
   test('what was saved about fasting is left out, and the rest is kept', () {
     final old = _saved()
       ..['fasting'] = {'askDaily': true, 'suhoor': 45}
@@ -108,8 +128,7 @@ void main() {
     expect(lost, isEmpty);
     expect(settings.place?.name, 'Algiers');
     expect(settings.toJson(), isNot(contains('fasting')));
-    expect(settings.home.order, [HomeCard.day, HomeCard.times]);
-    expect(settings.home.hidden, isEmpty);
+    expect(settings.toJson(), isNot(contains('home')));
   });
 
   test('what was saved about the Quran and athkar does no harm', () {

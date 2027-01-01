@@ -68,9 +68,6 @@ extension AppTester on WidgetTester {
     await load();
   }
 
-  /// Home shows the five prayers. This opens the page with the whole day.
-  Future<void> openWholeDay() => tapOn(find.byTooltip('See the whole day'));
-
   /// From a page that was opened from home, back to it.
   Future<void> goBack() => tapOn(find.byType(BackButton).hitTestable());
 

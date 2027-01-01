@@ -32,12 +32,18 @@ final class ReminderPlanner {
       for (final prayer in Prayer.obligatory) {
         final rule = notifications.ruleOn(day.date, prayer);
         final bell = notifications.changedBell(day.date, prayer);
-        final fixed = notifications.fixedTime(prayer, day, schedule);
+        final isJumuah = notifications.isJumuah(prayer, day.date);
+        final atMosque = notifications.congregation(prayer, day, schedule);
         for (final trigger in rule.triggers) {
-          // The adhan is called when the time begins. The way to the mosque is
-          // counted to when it begins there.
-          final isFixed = fixed != null && trigger is! AtPrayer;
-          final prayerAt = isFixed ? fixed : day[prayer];
+          final counted = switch (trigger) {
+            // The adhan is called when the time begins.
+            AtPrayer() => null,
+            BeforeIqama() => isJumuah ? null : atMosque,
+            // On Friday the way to the mosque is counted to the sermon.
+            BeforePrayer() || AfterPrayer() => isJumuah ? atMosque : null,
+          };
+          if (counted == null && trigger is BeforeIqama) continue;
+          final prayerAt = counted ?? day[prayer];
           final at = trigger.resolve(prayerAt);
           add(
             PlannedReminder(
@@ -47,8 +53,8 @@ final class ReminderPlanner {
                 prayer,
                 trigger,
                 prayerAt,
-                isJumuah: notifications.isJumuah(prayer, day.date),
-                isFixed: isFixed,
+                isJumuah: isJumuah,
+                isAtMosque: counted != null,
               ),
               delivery: _delivery(
                 trigger is AtPrayer

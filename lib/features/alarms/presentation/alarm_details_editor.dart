@@ -1,11 +1,10 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
-import 'package:ascend/core/tokens.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/alarms/presentation/challenge_tile.dart';
@@ -29,26 +28,14 @@ void _open(
     showSheet<void>(
       context,
       (_) => StatefulBuilder(
-        builder: (context, setState) => SheetBody(
+        builder: (_, setState) => PartSheet(
           hasTextField: hasTextField,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              part(draft, (value) {
-                setState(() => draft = value);
-                onChanged(value);
-              }),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(context.l10n.done),
-              ),
-            ],
-          ),
+          child: part(draft, (value) {
+            setState(() => draft = value);
+            onChanged(value);
+          }),
         ),
       ),
-      isOverTabs: true,
     ),
   );
 }
@@ -61,7 +48,7 @@ class AlarmRepeatRow extends ConsumerWidget {
   final ValueChanged<Alarm> onChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => _Row(
+  Widget build(BuildContext context, WidgetRef ref) => SettingRow(
     label: context.l10n.repeat,
     value: ref.formatter(context).repeat(alarm.repeat),
     onTap: () => _open(
@@ -86,20 +73,15 @@ class AlarmDetailsEditor extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.formatter(context);
-    final custom = ref.watch(settingsProvider.select((s) => s.customSounds));
     final isAndroid = ref.watch(servicesProvider).device.isAndroid;
     return Column(
       children: [
-        _Row(
-          label: l10n.sound,
-          value: soundName(context, custom, alarm.soundId),
-          onTap: () async {
-            final id = await pickAlarmSound(context, ref, alarm.soundId);
-            if (id != null) onChanged(alarm.copyWith(soundId: id));
-          },
+        SoundTile(
+          soundId: alarm.soundId,
+          onChanged: (id) => onChanged(alarm.copyWith(soundId: id)),
         ),
         const Divider(height: 1),
-        _Row(
+        SettingRow(
           label: l10n.label,
           value: alarm.label.trim(),
           onTap: () => _open(
@@ -114,7 +96,7 @@ class AlarmDetailsEditor extends ConsumerWidget {
           ),
         ),
         const Divider(height: 1),
-        _Row(
+        SettingRow(
           label: l10n.snooze,
           value: alarm.maxSnoozes == 0
               ? l10n.off
@@ -138,7 +120,7 @@ class AlarmDetailsEditor extends ConsumerWidget {
           onChanged: (on) => onChanged(alarm.copyWith(vibrate: on)),
         ),
         const Divider(height: 1),
-        _Row(
+        SettingRow(
           label: l10n.challenge,
           value: challengeNames(l10n)[alarm.challenge]!,
           hint: challengeHint(l10n, alarm.challenge, isAndroid: isAndroid),
@@ -192,56 +174,4 @@ class _NameFieldState extends State<_NameField> {
     onChanged: widget.onChanged,
     onSubmitted: (_) => Navigator.of(context).pop(),
   );
-}
-
-/// What it is at the start, and what it is set to at the end. Large text puts
-/// one below the other.
-class _Row extends StatelessWidget {
-  const new({
-    required this.label,
-    required this.value,
-    required this.onTap,
-    this.hint,
-  });
-
-  final String label;
-  final String value;
-  final String? hint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    if (context.hasLargeText) {
-      return ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(label),
-        subtitle: value.isEmpty ? null : ChoiceSubtitle(value, hint: hint),
-        trailing: choiceIcon,
-        onTap: onTap,
-      );
-    }
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      // The value moves below a label that needs the room.
-      title: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: Space.lg,
-        children: [
-          Text(label),
-          Text(value, style: style),
-        ],
-      ),
-      subtitle: switch (hint) {
-        final hint? => Text(hint),
-        null => null,
-      },
-      trailing: choiceIcon,
-      onTap: onTap,
-    );
-  }
 }

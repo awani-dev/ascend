@@ -86,7 +86,11 @@ class _PermissionListState extends ConsumerState<PermissionList> {
       granted: status.doNotDisturb,
       onFix: () => device.openSettings(.doNotDisturb),
     );
-    if (widget.onlyDoNotDisturb) return doNotDisturb;
+    if (widget.onlyDoNotDisturb) {
+      return widget.onlyProblems && status.doNotDisturb
+          ? const SizedBox.shrink()
+          : doNotDisturb;
+    }
     final tiles = [
       _PermissionTile(
         title: l10n.permissionNotifications,

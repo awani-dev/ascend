@@ -38,7 +38,6 @@ void main() {
 
   testWidgets('a day can be shared', (tester) async {
     await start(tester);
-    await tester.openWholeDay();
     await tester.tapOn(find.text('Share'));
     expect(shared.last, startsWith('Prayer times · Algiers\n'));
     expect(shared.last, contains('Asr: 15:45'));

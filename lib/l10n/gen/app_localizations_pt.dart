@@ -196,14 +196,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monthTable => 'Ver o mês inteiro';
 
   @override
-  String get wholeDay => 'Ver o dia inteiro';
-
-  @override
   String get onlyPrayers => 'Só as orações';
 
   @override
   String get otherTimesHint =>
-      'Nascer do sol, Duha, meia-noite e o último terço da noite, na página do dia inteiro.';
+      'Nascer do sol, Duha, meia-noite e o último terço da noite, entre as orações da tela inicial.';
 
   @override
   String get remindersStay => 'Os lembretes deles continuam a chegar';
@@ -507,11 +504,46 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adjustments => 'Ajustar horários (minutos)';
 
   @override
+  String get adjustTime => 'Ajustar este horário';
+
+  @override
   String get iqama => 'Iqama';
 
   @override
   String get iqamaHint =>
-      'Mostra a iqama da sua mesquita abaixo de cada oração na tela inicial, contada a partir do adhan. Não envia lembrete.';
+      'Quando a oração começa na sua mesquita. A tela inicial mostra o horário e, após o adhan, conta o tempo que falta.';
+
+  @override
+  String get iqamaFixedHint =>
+      'Não é usado nos dias em que cai fora do tempo da oração.';
+
+  @override
+  String get afterAdhan => 'Após o adhan';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return '$minutes após o adhan';
+  }
+
+  @override
+  String get atIqama => 'Na iqama';
+
+  @override
+  String get beforeIqama => 'Lembrete antes da iqama';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$offset antes da iqama de $prayer';
+  }
+
+  @override
+  String get untilIqama => 'Até a iqama';
+
+  @override
+  String get untilSermon => 'Até o sermão';
+
+  @override
+  String get sermon => 'Sermão';
 
   @override
   String sermonAt(String time) {
@@ -526,21 +558,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Às sextas, Jumu’ah toma o lugar de Dhuhr, com lembretes próprios. Desative se você reza Dhuhr em casa.';
 
   @override
-  String get sermonFixed => 'Sermão em horário fixo';
-
-  @override
-  String get dhuhrFixed => 'Iqama de Dhuhr em horário fixo';
-
-  @override
   String get fixedTime => 'Horário fixo';
 
   @override
   String get fixedTimeHint =>
       'Os lembretes de antes e depois contam a partir dele. O da hora da oração continua vindo quando Dhuhr começa.';
-
-  @override
-  String get dhuhrFixedHint =>
-      'Não é usado nos dias em que Dhuhr começa mais tarde.';
 
   @override
   String get off => 'Desligado';
@@ -980,9 +1002,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'Dia e noite';
-
-  @override
   String get remindersOff =>
       'Os lembretes estão desligados nas configurações de notificação, então estes não chegarão.';
 
@@ -1235,9 +1254,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get monochrome => 'Monocromático';
 
   @override
-  String get goal => 'Minha meta';
-
-  @override
   String get moon => 'Lua';
 
   @override
@@ -1429,9 +1445,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get readings => 'Leituras';
-
-  @override
   String get continueLabel => 'Continuar';
 
   @override
@@ -1529,9 +1542,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get share => 'Compartilhar';
 
   @override
-  String get textColor => 'Cor do texto';
-
-  @override
   String get fileFailed => 'Não deu certo. O telefone pode estar cheio.';
 
   @override
@@ -1558,11 +1568,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String inTime(String time) {
     return 'em $time';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return 'Começa às $time';
   }
 
   @override
@@ -1725,13 +1730,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return 'Após $prayer: sem oração voluntária até $time';
+  String voluntaryUntil(String time) {
+    return 'Orações voluntárias permitidas até $time';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'Refere-se às orações voluntárias. Para a maioria dos sábios, uma oração obrigatória atrasada é feita mesmo assim. Eles divergem sobre as orações com um motivo, como a saudação à mesquita.';
+  String noVoluntaryAfter(String prayer, String time) {
+    return 'Após $prayer: sem oração voluntária até $time';
+  }
 
   @override
   String get forbiddenMinutesHint =>
@@ -2208,19 +2214,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Este telefone não recebe satélites. É usado o lugar que você escolheu.';
 
   @override
-  String get nextStep => 'Avançar';
-
-  @override
-  String get again => 'De novo';
-
-  @override
   String get skip => 'Pular';
 
   @override
   String get close => 'Fechar';
-
-  @override
-  String get narrated => 'Narrado';
 
   @override
   String get editAlarm => 'Editar alarme';
@@ -2245,9 +2242,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onTime => 'Na hora';
 
   @override
-  String get more => 'Mais';
-
-  @override
   String get chooseDays => 'Escolher dias';
 
   @override
@@ -2268,22 +2262,4 @@ class AppLocalizationsPt extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return 'Últimos 10 dias de $month';
   }
-
-  @override
-  String get arrangeHome => 'Organizar o início';
-
-  @override
-  String get arrangeHomeHint =>
-      'Mantenha pressionado um cartão do início para movê-lo para outro lugar.';
-
-  @override
-  String hideCard(String name) {
-    return 'Ocultar $name';
-  }
-
-  @override
-  String get halfWidth => 'Meia largura';
-
-  @override
-  String get hiddenCards => 'Cartões ocultos';
 }

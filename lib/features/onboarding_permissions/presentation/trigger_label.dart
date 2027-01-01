@@ -37,6 +37,7 @@ String triggerLabel(
     if (label != null) {
       return switch ((key[0], int.tryParse(key.substring(1)))) {
         ('b', final m?) => l10n.beforeTime(format.minutes(m), label),
+        ('i', final m?) => l10n.beforeIqamaOf(format.minutes(m), label),
         ('a', final m?) => l10n.afterTime(format.minutes(m), label),
         _ => label,
       };

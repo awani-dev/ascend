@@ -37,7 +37,7 @@ void main() {
   testWidgets('a page that needs a place leads to where it is chosen', (
     tester,
   ) async {
-    for (final path in ['/day', '/month', '/qibla']) {
+    for (final path in ['/', '/month', '/qibla']) {
       await open(tester, path, settings: const AppSettings(onboarded: true));
       await tester.tap(find.text('Choose location'));
       await tester.settle();
@@ -77,17 +77,6 @@ void main() {
     await open(tester, '/reliability', size: size, scale: 2);
     expect(height(), greaterThan(single * 2));
     expect(tester.takeException(), isNull);
-    await tester.leave();
-  });
-
-  testWidgets('home fills the screen of a common phone', (tester) async {
-    await open(tester, '/', size: const Size(376, 830), hour: 17);
-    final last = find.ancestor(
-      of: find.textContaining('Day ends in 1 h 10 min'),
-      matching: find.byType(Card),
-    );
-    final bar = tester.getRect(find.byType(NavigationBar));
-    expect(tester.getRect(last).bottom, closeTo(bar.top - 8, 1));
     await tester.leave();
   });
 

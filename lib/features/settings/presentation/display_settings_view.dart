@@ -27,7 +27,7 @@ class DisplaySettingsView extends ConsumerWidget {
         ),
         ChoiceTile<ClockFormat>(
           label: l10n.clockFormat,
-          hint: l10n.showsTime(
+          note: l10n.showsTime(
             format.minuteOfDay(const MinuteOfDay(15 * 60 + 30)),
           ),
           value: display.clock,

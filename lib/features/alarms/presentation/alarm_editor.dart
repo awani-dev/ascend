@@ -34,8 +34,6 @@ Future<void> showAlarmEditor(
     context,
     (_) =>
         _AlarmEditor(alarm, edited: draft, onChanged: (value) => draft = value),
-    // The tabs only distract from it here.
-    isOverTabs: true,
   );
   if (!context.mounted) return;
   final messenger = ScaffoldMessenger.of(context);

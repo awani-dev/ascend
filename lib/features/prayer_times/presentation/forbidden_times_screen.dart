@@ -30,7 +30,7 @@ class ForbiddenTimesScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
             if (day != null && day.forbidden.isNotEmpty)
-              ForbiddenTimesCard(day, leadsToRulings: false),
+              ForbiddenTimesCard(day),
             SettingsHeading(l10n.whichPrayersAllowed),
             _Ruling(
               title: l10n.todaysAsr,

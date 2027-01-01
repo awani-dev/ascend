@@ -34,7 +34,7 @@ class ChallengeTile extends ConsumerWidget {
     final l10n = context.l10n;
     return ChoiceTile<DismissChallenge>(
       label: l10n.challenge,
-      hint: challengeHint(
+      note: challengeHint(
         l10n,
         value,
         isAndroid: ref.watch(servicesProvider).device.isAndroid,

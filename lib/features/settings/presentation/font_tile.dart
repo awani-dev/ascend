@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:ascend/core/confirm.dart';
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/fonts.dart';
 import 'package:ascend/core/messages.dart';
 import 'package:ascend/core/page_layout.dart';
@@ -29,21 +29,9 @@ class FontTile extends ConsumerWidget {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
     final added = settings.customFonts[settings.appearance.font];
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(l10n.font),
-      subtitle: Text(added ?? appFonts(settings.display.language).first),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ResetButton(
-            label: l10n.font,
-            isDefault: added == null,
-            onReset: () => ref._choose(null),
-          ),
-          choiceIcon,
-        ],
-      ),
+    return SettingRow(
+      label: l10n.font,
+      value: added ?? appFonts(settings.display.language).first,
       onTap: () async {
         // Each name in the list is written in its own font.
         final files = ref.read(servicesProvider).files;

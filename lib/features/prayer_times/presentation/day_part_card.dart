@@ -1,4 +1,3 @@
-import 'package:ascend/core/home_tile.dart';
 import 'package:ascend/core/hues.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
@@ -55,40 +54,45 @@ class DayPartCard extends ConsumerWidget {
       semanticsLabel: words(format.timeLeft(left.startedMinutes)),
       style: const TextStyle(fontFeatures: tabularFigures),
     );
-    return HomeRow(
-      icon: SizedBox.square(
-        dimension: 48,
-        child: Stack(
-          alignment: Alignment.center,
-          fit: StackFit.expand,
-          children: [
-            // The words beside it say the same.
-            ExcludeSemantics(
-              child: CircularProgressIndicator(
-                value:
-                    now.difference(part.start).inSeconds /
-                    part.end.difference(part.start).inSeconds,
-                strokeWidth: 5,
-                strokeCap: StrokeCap.round,
-                color: ink,
-                backgroundColor: ground,
+    return Card(
+      child: ListTile(
+        leading: SizedBox.square(
+          dimension: 48,
+          child: Stack(
+            alignment: Alignment.center,
+            fit: StackFit.expand,
+            children: [
+              // The words beside it say the same.
+              ExcludeSemantics(
+                child: CircularProgressIndicator(
+                  value:
+                      now.difference(part.start).inSeconds /
+                      part.end.difference(part.start).inSeconds,
+                  strokeWidth: 5,
+                  strokeCap: StrokeCap.round,
+                  color: ink,
+                  backgroundColor: ground,
+                ),
               ),
-            ),
-            Icon(
-              isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-              color: ink,
-              size: 22,
-            ),
-          ],
+              Icon(
+                isDay ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                color: ink,
+                size: 22,
+              ),
+            ],
+          ),
+        ),
+        title: context.hasLargeText
+            ? title
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: title,
+              ),
+        subtitle: Text(
+          '${format.prayer(part.endsWith)} · ${format.time(part.end, zone)}',
         ),
       ),
-      title: context.hasLargeText
-          ? title
-          : FittedBox(fit: BoxFit.scaleDown, child: title),
-      detail: Text(
-        '${format.prayer(part.endsWith)} · ${format.time(part.end, zone)}',
-      ),
-      onTap: null,
     );
   }
 }

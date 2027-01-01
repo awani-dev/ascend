@@ -10,6 +10,7 @@ import 'package:ascend/features/hijri/domain/hijri.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/alarm_problem.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
@@ -47,17 +48,23 @@ List<_Entry> _entries(
     icon: const Icon(Icons.calculate_outlined),
     hue: Hue.blue,
     title: l.calculation,
-    contents: [
-      l.method,
-      l.madhab,
-      l.highLatitude,
-      l.adjustments,
-      l.jumuah,
-      l.sermonFixed,
-      l.iqama,
-      l.dhuhrFixed,
-    ],
+    contents: [l.method, l.madhab, l.highLatitude, l.adjustments],
     path: SettingsSection.calculation.path,
+  ),
+  (
+    group: 0,
+    icon: const Icon(Icons.mosque_outlined),
+    hue: Hue.green,
+    title: SettingsSection.iqama.title(l),
+    contents: [
+      l.iqama,
+      l.afterAdhan,
+      l.fixedTime,
+      l.beforeIqama,
+      l.jumuah,
+      l.sermon,
+    ],
+    path: SettingsSection.iqama.path,
   ),
   (
     group: 1,
@@ -231,6 +238,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       SettingsSection.calculation.path: format.method(
         settings.calculation.method,
       ),
+      SettingsSection.iqama.path: switch ([
+        for (final prayer in Prayer.obligatory)
+          if (settings.notifications.hasIqama(prayer)) format.prayer(prayer),
+      ]) {
+        [] => l10n.off,
+        final prayers => prayers.join(format.listSeparator),
+      },
       SettingsSection.display.path: settings.display.language.nativeName,
       SettingsSection.appearance.path: switch (settings.appearance.themeMode) {
         AppThemeMode.system => l10n.themeSystem,

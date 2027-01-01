@@ -11,8 +11,9 @@ enum DoNotDisturbExceptions {
 /// A stretch of time in which the phone does not disturb.
 typedef DoNotDisturbWindow = ({DateTime start, DateTime end});
 
-/// Minutes from the adhan, and how many of them.
-typedef SilenceTimes = ({int start, int length});
+/// Minutes from the adhan, or null to begin with the iqama, and how many of
+/// them.
+typedef SilenceTimes = ({int? start, int length});
 
 /// Silences the phone during prayer. Android only: iOS lets no app do this.
 final class DoNotDisturbSettings {
@@ -48,9 +49,9 @@ final class DoNotDisturbSettings {
     own: {
       for (final MapEntry(:key, :value)
           in (json['own'] as Map<String, Object?>? ?? const {}).entries)
-        if (value case [final int start, final int length])
+        if (value case [final int? start, final int length])
           Prayer.values.byName(key): (
-            start: start.clamp(0, maxStart),
+            start: start?.clamp(0, maxStart),
             length: length.clamp(minLength, maxLength),
           ),
     },
@@ -79,7 +80,7 @@ final class DoNotDisturbSettings {
   final int startAfter;
   final int length;
 
-  /// Prayers with times of their own, which go before the iqama too.
+  /// Prayers with times of their own.
   final Map<Prayer, SilenceTimes> own;
 
   final bool silencesJumuah;
@@ -94,6 +95,41 @@ final class DoNotDisturbSettings {
   final int tarawihLength;
   final DoNotDisturbExceptions exceptions;
 
+  /// Whether [prayer], or the sermon on Friday, silences the phone.
+  bool silences(Prayer prayer, {bool isJumuah = false}) =>
+      enabled && (isJumuah ? silencesJumuah : prayers.contains(prayer));
+
+  /// Turns it on or off for one prayer. While all of them are off, it begins
+  /// with this one alone.
+  DoNotDisturbSettings withSilence(
+    Prayer prayer, {
+    required bool isOn,
+    bool isJumuah = false,
+  }) {
+    final others = enabled ? prayers : const <Prayer>{};
+    final chosen = isJumuah
+        ? others
+        : isOn
+        ? {...others, prayer}
+        : others.difference({prayer});
+    final friday = isJumuah ? isOn : enabled && silencesJumuah;
+    return copyWith(
+      enabled: chosen.isNotEmpty || friday,
+      prayers: chosen,
+      silencesJumuah: friday,
+    );
+  }
+
+  /// Turns it on or off for all. None chosen would silence nothing.
+  DoNotDisturbSettings withEnabled({required bool isOn}) {
+    final hasNone = prayers.isEmpty && !silencesJumuah;
+    return copyWith(
+      enabled: isOn,
+      prayers: isOn && hasNone ? {...Prayer.obligatory} : null,
+      silencesJumuah: isOn && hasNone ? true : null,
+    );
+  }
+
   /// The windows of one day. [congregation] says when the mosque begins, where
   /// that is known.
   Iterable<DoNotDisturbWindow> windows(
@@ -107,7 +143,7 @@ final class DoNotDisturbSettings {
       final isJumuah = hasJumuah && prayer.isJumuahOn(day.date.weekday);
       if (!(isJumuah ? silencesJumuah : prayers.contains(prayer))) continue;
       final own = isJumuah ? null : this.own[prayer];
-      final atMosque = own == null ? congregation(prayer) : null;
+      final atMosque = own?.start == null ? congregation(prayer) : null;
       final start =
           atMosque ??
           day[prayer].add(

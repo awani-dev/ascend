@@ -1,11 +1,9 @@
-import 'package:ascend/core/controls/setting_tiles.dart';
+import 'package:ascend/core/controls/number_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
-import 'package:ascend/core/motion.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
-import 'package:ascend/features/alarms/presentation/choice_grid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,7 +24,7 @@ class SnoozeEditor extends ConsumerWidget {
       children: [
         SectionHeading(l10n.snooze),
         const SizedBox(height: 16),
-        _Tiles(
+        NumberTiles(
           label: l10n.snoozeLength,
           values: const [5, 9, 10, 15, 30],
           value: snooze,
@@ -39,7 +37,7 @@ class SnoozeEditor extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         if (ref.watch(servicesProvider).device.isAndroid) ...[
-          _Tiles(
+          NumberTiles(
             label: l10n.snoozeLimit,
             values: const [0, 1, 3, 5, 10],
             value: alarm.maxSnoozes,
@@ -66,73 +64,4 @@ class SnoozeEditor extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// The usual numbers as tiles, and "Custom" for any other.
-class _Tiles extends StatefulWidget {
-  const new({
-    required this.label,
-    required this.values,
-    required this.value,
-    required this.min,
-    required this.max,
-    required this.text,
-    required this.onChanged,
-    this.short,
-  });
-
-  final String label;
-  final List<int> values;
-  final int value;
-  final int min;
-  final int max;
-  final String Function(int value) text;
-
-  /// What stands on the tile, where [text] is too long.
-  final String Function(int value)? short;
-  final ValueChanged<int> onChanged;
-
-  @override
-  State<_Tiles> createState() => _TilesState();
-}
-
-class _TilesState extends State<_Tiles> {
-  static const _custom = -1;
-  late bool _isCustom = !widget.values.contains(widget.value);
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      HintText(widget.label),
-      const SizedBox(height: 4),
-      ChoiceGrid(
-        values: [...widget.values, _custom],
-        chosen: {if (_isCustom) _custom else widget.value},
-        columns: 3,
-        label: (value) => value == _custom
-            ? context.l10n.custom
-            : (widget.short ?? widget.text)(value),
-        name: (value) =>
-            value == _custom ? context.l10n.custom : widget.text(value),
-        onTap: (value) {
-          setState(() => _isCustom = value == _custom);
-          if (value != _custom) widget.onChanged(value);
-        },
-      ),
-      EaseSize(
-        alignment: Alignment.topCenter,
-        child: _isCustom
-            ? StepperTile(
-                label: context.l10n.custom,
-                value: widget.value,
-                text: widget.text(widget.value),
-                min: widget.min,
-                max: widget.max,
-                onChanged: widget.onChanged,
-              )
-            : const SizedBox(width: double.infinity),
-      ),
-    ],
-  );
 }

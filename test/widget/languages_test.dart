@@ -1,8 +1,12 @@
 import 'package:ascend/app.dart';
+import 'package:ascend/core/time.dart';
 import 'package:ascend/features/alarms/domain/alarm.dart';
 import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/location/domain/location.dart';
+import 'package:ascend/features/notifications/domain/do_not_disturb.dart';
+import 'package:ascend/features/notifications/domain/notification_settings.dart';
 import 'package:ascend/features/prayer_times/domain/compass.dart';
+import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/satellites.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
 import 'package:ascend/features/settings/domain/display_settings.dart';
@@ -16,15 +20,7 @@ import '../support/fakes.dart';
 import '../support/tester.dart';
 
 final _pages = [
-  ...[
-    '/',
-    '/alarms',
-    '/settings',
-    '/calendar',
-    '/day',
-    '/month',
-    '/forbidden-times',
-  ],
+  ...['/', '/alarms', '/settings', '/calendar', '/month', '/forbidden-times'],
   ...['/moon', '/qibla'],
   ...['/location', '/reliability'],
 ];
@@ -117,7 +113,12 @@ void main() {
           onboarded: true,
           place: algiers,
           display: DisplaySettings(language: language, clock: .twelveHours),
-          // Shows everything about the full adhan.
+          // Shows everything about the iqama, the silence and the full adhan.
+          notifications: const NotificationSettings(
+            iqamaOffsets: {Prayer.dhuhr: 20},
+            jumuahAt: MinuteOfDay(13 * 60),
+          ),
+          doNotDisturb: const DoNotDisturbSettings(enabled: true),
           customSounds: const {'mine.mp3': 'Adhan'},
         ),
       );
@@ -156,9 +157,24 @@ void main() {
         check('$path, further down');
       }
       for (final name in ['all', 'jumuah', 'at-duha']) {
-        router.go('/reminder/$name');
+        router.go('/prayer/$name');
         await settle();
-        check('the reminders of $name');
+        check('the page of $name');
+      }
+      // Each sheet that a row of a prayer's page opens.
+      for (final name in ['dhuhr', 'jumuah']) {
+        router.go('/prayer/$name');
+        await settle();
+        final rows = find.byIcon(Icons.unfold_more_outlined);
+        for (var i = 0; i < rows.evaluate().length; i++) {
+          await tester.ensureVisible(rows.at(i));
+          await settle();
+          await tester.tap(rows.at(i));
+          await settle();
+          check('sheet $i of $name');
+          Navigator.pop(tester.element(find.byType(BottomSheet)));
+          await settle();
+        }
       }
       router.go('/alarms');
       await settle();

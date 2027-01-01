@@ -3,14 +3,12 @@ import 'package:ascend/core/controls/setting_tiles.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
 import 'package:ascend/core/providers.dart';
-import 'package:ascend/features/prayer_times/presentation/arranged_cards.dart';
 import 'package:ascend/features/settings/domain/appearance_settings.dart';
 import 'package:ascend/features/settings/presentation/accent_picker.dart';
 import 'package:ascend/features/settings/presentation/app_icon_picker.dart';
 import 'package:ascend/features/settings/presentation/font_tile.dart';
 import 'package:ascend/features/settings/presentation/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppearanceSettingsView extends ConsumerWidget {
@@ -53,25 +51,17 @@ class AppearanceSettingsView extends ConsumerWidget {
             onChanged: (v) => set(appearance.copyWith(dynamicColor: v)),
           ),
         SettingsHeading(l10n.accentColor),
-        const SizedBox(height: 8),
         AccentPicker(
           appearance: appearance,
           shown: showsAccent ? appearance.seedColor : null,
           onPicked: (seed) =>
               set(appearance.copyWith(seedColor: seed, dynamicColor: false)),
         ),
-        const AppIconPicker(),
-        const SettingsBreak(),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.arrangeHome),
-          subtitle: Text(l10n.arrangeHomeHint),
-          trailing: const Icon(Icons.chevron_right_outlined),
-          onTap: () {
-            ref.read(isArrangingHomeProvider.notifier).start();
-            context.go('/');
-          },
-        ),
+        if (ref.watch(appIconProvider).value != null) ...[
+          SettingsHeading(l10n.appIcon),
+          const AppIconPicker(),
+          Text(l10n.appIconHint),
+        ],
         const SettingsBreak(),
         const FontTile(),
         SliderTile(

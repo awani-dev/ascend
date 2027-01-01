@@ -193,14 +193,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get monthTable => 'Lihat sebulan penuh';
 
   @override
-  String get wholeDay => 'Lihat sehari penuh';
-
-  @override
   String get onlyPrayers => 'Hanya salat';
 
   @override
   String get otherTimesHint =>
-      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di halaman sehari penuh.';
+      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di antara salat di beranda.';
 
   @override
   String get remindersStay => 'Pengingatnya tetap datang';
@@ -503,11 +500,46 @@ class AppLocalizationsId extends AppLocalizations {
   String get adjustments => 'Sesuaikan waktu (menit)';
 
   @override
+  String get adjustTime => 'Sesuaikan waktu ini';
+
+  @override
   String get iqama => 'Ikamah';
 
   @override
   String get iqamaHint =>
-      'Menampilkan ikamah masjid Anda di bawah tiap salat di beranda, dihitung dari azan. Tanpa pengingat.';
+      'Saat salat dimulai di masjid Anda. Beranda menampilkannya dan menghitung mundur setelah azan.';
+
+  @override
+  String get iqamaFixedHint =>
+      'Tidak dipakai pada hari ketika jam ini di luar waktu salat.';
+
+  @override
+  String get afterAdhan => 'Setelah azan';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return '$minutes setelah azan';
+  }
+
+  @override
+  String get atIqama => 'Saat ikamah';
+
+  @override
+  String get beforeIqama => 'Pengingat sebelum ikamah';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$offset sebelum ikamah $prayer';
+  }
+
+  @override
+  String get untilIqama => 'Menuju ikamah';
+
+  @override
+  String get untilSermon => 'Menuju khotbah';
+
+  @override
+  String get sermon => 'Khotbah';
 
   @override
   String sermonAt(String time) {
@@ -522,21 +554,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Pada hari Jumat, salat Jumat menggantikan Zuhur, dengan pengingatnya sendiri. Matikan jika Anda salat Zuhur di rumah.';
 
   @override
-  String get sermonFixed => 'Khotbah pada jam tetap';
-
-  @override
-  String get dhuhrFixed => 'Ikamah Zuhur pada jam tetap';
-
-  @override
   String get fixedTime => 'Jam tetap';
 
   @override
   String get fixedTimeHint =>
       'Pengingat sebelum dan sesudahnya dihitung dari jam ini. Pengingat saat waktu salat tetap datang ketika Zuhur masuk.';
-
-  @override
-  String get dhuhrFixedHint =>
-      'Tidak dipakai pada hari ketika Zuhur masuk lebih lambat.';
 
   @override
   String get off => 'Nonaktif';
@@ -976,9 +998,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'Siang dan malam';
-
-  @override
   String get remindersOff =>
       'Pengingat nonaktif di setelan notifikasi, jadi pengingat ini tidak akan datang.';
 
@@ -1230,9 +1249,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get monochrome => 'Monokrom';
 
   @override
-  String get goal => 'Target saya';
-
-  @override
   String get moon => 'Bulan';
 
   @override
@@ -1425,9 +1441,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get readings => 'Bacaan';
-
-  @override
   String get continueLabel => 'Lanjut';
 
   @override
@@ -1524,9 +1537,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get share => 'Bagikan';
 
   @override
-  String get textColor => 'Warna teks';
-
-  @override
   String get fileFailed => 'Gagal. Mungkin penyimpanan ponsel penuh.';
 
   @override
@@ -1553,11 +1563,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String inTime(String time) {
     return 'dalam $time';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return 'Mulai pukul $time';
   }
 
   @override
@@ -1720,13 +1725,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return 'Setelah $prayer: tanpa salat sunah sampai $time';
+  String voluntaryUntil(String time) {
+    return 'Salat sunah boleh sampai $time';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'Ini tentang salat sunah. Menurut kebanyakan ulama, salat wajib yang terlambat tetap dikerjakan pada waktu itu. Mereka berbeda pendapat tentang salat yang memiliki sebab, seperti tahiyatul masjid.';
+  String noVoluntaryAfter(String prayer, String time) {
+    return 'Setelah $prayer: tanpa salat sunah sampai $time';
+  }
 
   @override
   String get forbiddenMinutesHint =>
@@ -2206,19 +2212,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ponsel ini tidak dapat menerima satelit. Tempat yang Anda pilih dipakai.';
 
   @override
-  String get nextStep => 'Lanjut';
-
-  @override
-  String get again => 'Ulangi';
-
-  @override
   String get skip => 'Lewati';
 
   @override
   String get close => 'Tutup';
-
-  @override
-  String get narrated => 'Diriwayatkan';
 
   @override
   String get editAlarm => 'Ubah alarm';
@@ -2243,9 +2240,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get onTime => 'Tepat waktu';
 
   @override
-  String get more => 'Lainnya';
-
-  @override
   String get chooseDays => 'Pilih hari';
 
   @override
@@ -2266,22 +2260,4 @@ class AppLocalizationsId extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '10 hari terakhir $month';
   }
-
-  @override
-  String get arrangeHome => 'Atur beranda';
-
-  @override
-  String get arrangeHomeHint =>
-      'Tekan lama sebuah kartu di beranda untuk memindahkannya.';
-
-  @override
-  String hideCard(String name) {
-    return 'Sembunyikan $name';
-  }
-
-  @override
-  String get halfWidth => 'Setengah lebar';
-
-  @override
-  String get hiddenCards => 'Kartu tersembunyi';
 }

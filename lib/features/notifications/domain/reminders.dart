@@ -48,6 +48,18 @@ final class AfterPrayer extends ReminderTrigger {
   DateTime resolve(DateTime prayerTime) => prayerTime.add(offset.duration);
 }
 
+/// Before the prayer begins in the mosque, where its iqama is known.
+final class BeforeIqama extends ReminderTrigger {
+  const new(this.offset);
+  final Minutes offset;
+
+  @override
+  String get key => 'i${offset.value}';
+
+  @override
+  DateTime resolve(DateTime prayerTime) => prayerTime.subtract(offset.duration);
+}
+
 enum ReminderDelivery { silent, vibrate, standard, adhan }
 
 /// What the bell beside a time is set to.
@@ -82,6 +94,7 @@ final class ReminderRule {
     this.before = const {15},
     this.atTime = true,
     this.after = const {},
+    this.beforeIqama = const {},
     this.delivery = ReminderDelivery.standard,
     this.vibration = ReminderVibration.normal,
     this.soundId = 'chime',
@@ -92,6 +105,8 @@ final class ReminderRule {
     before: _offsets(json['before']),
     atTime: json['atTime']! as bool,
     after: _offsets(json['after']),
+    // Missing in settings saved by earlier versions.
+    beforeIqama: _offsets(json['beforeIqama'] ?? const <Object?>[]),
     delivery: ReminderDelivery.values.byName(json['delivery']! as String),
     // Missing in settings saved by earlier versions.
     vibration: ReminderVibration.values.byName(
@@ -114,6 +129,9 @@ final class ReminderRule {
   final Set<int> before;
   final bool atTime;
   final Set<int> after;
+
+  /// Minutes before the iqama, for prayers that have one.
+  final Set<int> beforeIqama;
   final ReminderDelivery delivery;
   final ReminderVibration vibration;
   final String soundId;
@@ -123,6 +141,7 @@ final class ReminderRule {
       for (final m in before) BeforePrayer(Minutes(m)),
       if (atTime) const AtPrayer(),
       for (final m in after) AfterPrayer(Minutes(m)),
+      for (final m in beforeIqama) BeforeIqama(Minutes(m)),
     ],
   ];
 
@@ -131,6 +150,7 @@ final class ReminderRule {
     Set<int>? before,
     bool? atTime,
     Set<int>? after,
+    Set<int>? beforeIqama,
     ReminderDelivery? delivery,
     ReminderVibration? vibration,
     String? soundId,
@@ -139,6 +159,7 @@ final class ReminderRule {
     before: before ?? this.before,
     atTime: atTime ?? this.atTime,
     after: after ?? this.after,
+    beforeIqama: beforeIqama ?? this.beforeIqama,
     delivery: delivery ?? this.delivery,
     vibration: vibration ?? this.vibration,
     soundId: soundId ?? this.soundId,
@@ -149,6 +170,7 @@ final class ReminderRule {
     'before': before.toList()..sort(),
     'atTime': atTime,
     'after': after.toList()..sort(),
+    'beforeIqama': beforeIqama.toList()..sort(),
     'delivery': delivery.name,
     'vibration': vibration.name,
     'sound': soundId,

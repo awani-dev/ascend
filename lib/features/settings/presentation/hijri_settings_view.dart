@@ -23,7 +23,6 @@ class HijriSettingsView extends ConsumerWidget {
             format.hijri(today),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-        const SizedBox(height: 8),
         Text(l10n.maghribRule),
         ChoiceTile<HijriSystem>(
           label: l10n.calendarSystem,

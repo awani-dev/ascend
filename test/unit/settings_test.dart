@@ -16,7 +16,6 @@ import 'package:ascend/features/notifications/domain/notification_settings.dart'
 import 'package:ascend/features/notifications/domain/reminder_look.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/prayer_times/domain/calculation.dart';
-import 'package:ascend/features/prayer_times/domain/home_layout.dart';
 import 'package:ascend/features/prayer_times/domain/prayer.dart';
 import 'package:ascend/features/prayer_times/domain/qibla.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
@@ -33,9 +32,6 @@ final _custom = AppSettings(
   place: algiers,
   autoUpdateLocation: true,
   alarmOrder: const AlarmOrder(by: AlarmSort.name, descending: true),
-  home: const HomeLayout()
-      .move(HomeCard.day, HomeCard.times)
-      .withHidden(HomeCard.times, isHidden: true),
   calculation: const CalculationSettings(
     method: PrayerMethod.algerian,
     madhab: AsrMadhab.hanafi,
@@ -76,6 +72,7 @@ final _custom = AppSettings(
       before: {5, 15},
       atTime: false,
       after: {10},
+      beforeIqama: {5},
       delivery: ReminderDelivery.adhan,
       vibration: ReminderVibration.pulsing,
       soundId: 'soft',
@@ -90,8 +87,8 @@ final _custom = AppSettings(
     bells: {'2026-03-10|asr': BellMode.vibrate},
     iqamaOffsets: {Prayer.dhuhr: 15},
     hasJumuah: false,
-    jumuahRule: ReminderRule(before: {30}, atTime: false),
-    dhuhrAt: MinuteOfDay(810),
+    jumuahRule: ReminderRule(before: {30}, atTime: false, beforeIqama: {5}),
+    iqamaTimes: {Prayer.isha: MinuteOfDay(1230)},
     jumuahAt: MinuteOfDay(780),
     icon: NotificationIcon.prayer,
     color: NotificationColor.neutral,

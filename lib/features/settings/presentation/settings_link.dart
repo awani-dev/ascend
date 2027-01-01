@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/features/settings/presentation/settings_sections.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,11 +19,10 @@ class SettingsLink extends StatelessWidget {
   final SettingsSection section;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(title),
-    subtitle: value == null ? null : Text(value!),
-    trailing: const Icon(Icons.chevron_right_outlined),
+  Widget build(BuildContext context) => SettingRow(
+    label: title,
+    value: value ?? '',
+    opensPage: true,
     onTap: () => unawaited(context.push(section.path)),
   );
 }

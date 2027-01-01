@@ -193,14 +193,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthTable => 'Tüm ayı gör';
 
   @override
-  String get wholeDay => 'Tüm günü gör';
-
-  @override
   String get onlyPrayers => 'Yalnızca namazlar';
 
   @override
   String get otherTimesHint =>
-      'Bütün günün sayfasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
+      'Ana sayfadaki namazların arasında güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
 
   @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';
@@ -504,11 +501,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adjustments => 'Vakitleri ayarla (dakika)';
 
   @override
+  String get adjustTime => 'Bu vakti ayarla';
+
+  @override
   String get iqama => 'Kamet';
 
   @override
   String get iqamaHint =>
-      'Caminizin kametini ana sayfada her namazın altında, ezandan itibaren gösterir. Hatırlatma yapmaz.';
+      'Caminizde namazın başladığı vakit. Ana sayfa bunu gösterir ve ezandan sonra geri sayar.';
+
+  @override
+  String get iqamaFixedHint =>
+      'Namaz vaktinin dışında kaldığı günlerde kullanılmaz.';
+
+  @override
+  String get afterAdhan => 'Ezandan sonra';
+
+  @override
+  String minutesAfterAdhan(String minutes) {
+    return 'Ezandan $minutes sonra';
+  }
+
+  @override
+  String get atIqama => 'Kametle';
+
+  @override
+  String get beforeIqama => 'Kametten önce hatırlatma';
+
+  @override
+  String beforeIqamaOf(String offset, String prayer) {
+    return '$prayer kametinden $offset önce';
+  }
+
+  @override
+  String get untilIqama => 'Kamete kadar';
+
+  @override
+  String get untilSermon => 'Hutbeye kadar';
+
+  @override
+  String get sermon => 'Hutbe';
 
   @override
   String sermonAt(String time) {
@@ -523,21 +555,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Cuma günleri öğlenin yerini Cuma alır ve kendi hatırlatmaları olur. Öğleyi evde kılıyorsanız kapatın.';
 
   @override
-  String get sermonFixed => 'Hutbe sabit saatte';
-
-  @override
-  String get dhuhrFixed => 'Öğle kameti sabit saatte';
-
-  @override
   String get fixedTime => 'Sabit saat';
 
   @override
   String get fixedTimeHint =>
       'Öncesi ve sonrası için hatırlatmalar buna göre sayılır. Namaz vaktindeki hatırlatma yine öğle girince gelir.';
-
-  @override
-  String get dhuhrFixedHint =>
-      'Öğlenin bundan sonra girdiği günlerde kullanılmaz.';
 
   @override
   String get off => 'Kapalı';
@@ -977,9 +999,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get dayAndNight => 'Gündüz ve gece';
-
-  @override
   String get remindersOff =>
       'Hatırlatmalar bildirim ayarlarında kapalı olduğundan bunlar gelmez.';
 
@@ -1231,9 +1250,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monochrome => 'Tek renk';
 
   @override
-  String get goal => 'Hedefim';
-
-  @override
   String get moon => 'Ay';
 
   @override
@@ -1426,9 +1442,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get readings => 'Okumalar';
-
-  @override
   String get continueLabel => 'Devam';
 
   @override
@@ -1525,9 +1538,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get share => 'Paylaş';
 
   @override
-  String get textColor => 'Metin rengi';
-
-  @override
   String get fileFailed => 'Olmadı. Telefon dolu olabilir.';
 
   @override
@@ -1554,11 +1564,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String inTime(String time) {
     return '$time sonra';
-  }
-
-  @override
-  String beginsAt(String time) {
-    return 'Başlangıç: $time';
   }
 
   @override
@@ -1720,13 +1725,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String noVoluntaryAfter(String prayer, String time) {
-    return '$prayer sonrası $time olana kadar nafile yok';
+  String voluntaryUntil(String time) {
+    return 'Saat $time olana kadar nafile namaz kılınabilir';
   }
 
   @override
-  String get forbiddenTimesHint =>
-      'Bu, nafile namazlar içindir. Âlimlerin çoğuna göre geciken farz namaz bu vakitlerde de kılınır. Tahiyyetü’l-mescid gibi sebebe bağlı namazlarda görüş ayrılığı vardır.';
+  String noVoluntaryAfter(String prayer, String time) {
+    return '$prayer sonrası $time olana kadar nafile yok';
+  }
 
   @override
   String get forbiddenMinutesHint =>
@@ -2200,19 +2206,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu telefon uydu sinyali alamıyor. Seçtiğiniz yer kullanılıyor.';
 
   @override
-  String get nextStep => 'İleri';
-
-  @override
-  String get again => 'Tekrar';
-
-  @override
   String get skip => 'Atla';
 
   @override
   String get close => 'Kapat';
-
-  @override
-  String get narrated => 'Rivayet edilmiş';
 
   @override
   String get editAlarm => 'Alarmı düzenle';
@@ -2238,9 +2235,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onTime => 'Tam vaktinde';
 
   @override
-  String get more => 'Daha fazla';
-
-  @override
   String get chooseDays => 'Gün seç';
 
   @override
@@ -2261,22 +2255,4 @@ class AppLocalizationsTr extends AppLocalizations {
   String lastTenDaysOf(String month) {
     return '$month ayının son 10 günü';
   }
-
-  @override
-  String get arrangeHome => 'Ana sayfayı düzenle';
-
-  @override
-  String get arrangeHomeHint =>
-      'Ana sayfadaki bir kartı taşımak için basılı tutun.';
-
-  @override
-  String hideCard(String name) {
-    return 'Gizle: $name';
-  }
-
-  @override
-  String get halfWidth => 'Yarım genişlik';
-
-  @override
-  String get hiddenCards => 'Gizli kartlar';
 }

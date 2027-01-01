@@ -8,10 +8,10 @@ import 'package:ascend/features/location/presentation/location_screen.dart';
 import 'package:ascend/features/moon/presentation/moon_screen.dart';
 import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/presentation/home_widget_settings_view.dart';
-import 'package:ascend/features/notifications/presentation/reminder_rule_tile.dart';
+import 'package:ascend/features/notifications/presentation/prayer_screen.dart';
+import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/onboarding_screen.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/reliability_screen.dart';
-import 'package:ascend/features/prayer_times/presentation/day_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/home_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/month_screen.dart';
@@ -66,7 +66,6 @@ GoRouter createRouter({required bool Function() onboarded}) {
       ),
       GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),
       GoRoute(path: '/moon', builder: (_, _) => const MoonScreen()),
-      GoRoute(path: '/day', builder: (_, _) => const DayScreen()),
       GoRoute(path: '/month', builder: (_, _) => const MonthScreen()),
       GoRoute(
         path: '/forbidden-times',
@@ -83,13 +82,12 @@ GoRouter createRouter({required bool Function() onboarded}) {
         builder: (_, state) => SettingsSectionScreen(section: _section(state)!),
       ),
       GoRoute(
-        path: '/reminder/:name',
+        path: '/prayer/:name',
         redirect: (_, state) =>
-            reminderRuleNames.contains(state.pathParameters['name'])
+            reminderSubjectNames.contains(state.pathParameters['name'])
             ? null
             : SettingsSection.notifications.path,
-        builder: (_, state) =>
-            ReminderRuleScreen(state.pathParameters['name']!),
+        builder: (_, state) => PrayerScreen(state.pathParameters['name']!),
       ),
     ],
   );

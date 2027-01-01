@@ -45,7 +45,8 @@ test/support/              fakes, a phone, and AppTester for whole pages
 
 | For | Use |
 |---|---|
-| A sheet from the bottom | `showSheet` with `SheetBody` |
+| A sheet from the bottom | `showSheet` with `PartSheet`, which has a title and "Done". `SheetBody` for anything else |
+| One setting | `SettingRow` with a sheet or a page, or a ready one: `ChoiceTile`, `SliderTile`, `TimeTile`, `SettingSwitch` |
 | A short message, also with an undo | `ScaffoldMessenger.of(context).say(...)` |
 | A question before something is lost | `confirm` |
 | A page that scrolls | `ScrollPage` with `pageList` |

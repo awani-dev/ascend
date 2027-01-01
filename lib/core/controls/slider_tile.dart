@@ -1,7 +1,10 @@
 import 'dart:async';
 
-import 'package:ascend/core/controls/settings_column.dart';
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/sheet.dart';
+import 'package:ascend/core/theme.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/platform/device_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,7 +51,7 @@ class ResetButton extends StatelessWidget {
   );
 }
 
-/// A slider with its value, a button for each single step, and a reset.
+/// A number in one row. A tap opens the slider for it.
 class SliderTile extends StatelessWidget {
   const new({
     required this.label,
@@ -60,12 +63,13 @@ class SliderTile extends StatelessWidget {
     required this.onChanged,
     this.step = 1,
     this.hint,
+    this.below,
     super.key,
   });
 
   final String label;
 
-  /// What it does, between the label and the slider.
+  /// What it does, above the slider.
   final String? hint;
   final double value;
   final String Function(double value) format;
@@ -75,92 +79,128 @@ class SliderTile extends StatelessWidget {
   final double defaultValue;
   final ValueChanged<double> onChanged;
 
+  /// What else belongs to it, below the slider.
+  final Widget? below;
+
+  @override
+  Widget build(BuildContext context) => SettingRow(
+    label: label,
+    value: format(value),
+    onTap: () {
+      var shown = value;
+      unawaited(
+        showSheet<void>(
+          context,
+          (_) => PartSheet(
+            title: label,
+            hint: hint,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                StatefulBuilder(
+                  builder: (_, setState) => _SliderEditor(
+                    tile: this,
+                    value: shown,
+                    onChanged: (value) {
+                      setState(() => shown = value);
+                      onChanged(value);
+                    },
+                  ),
+                ),
+                ?below,
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// The slider of [tile] with its value, a button for each single step, and a
+/// reset.
+class _SliderEditor extends StatelessWidget {
+  const new({required this.tile, required this.value, required this.onChanged});
+
+  final SliderTile tile;
+  final double value;
+  final ValueChanged<double> onChanged;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final SliderTile(:label, :format, :min, :max, :step) = tile;
     void move(int direction) =>
         onChanged(nextStep(value, direction, step: step, min: min, max: max));
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // The value moves below the label when large text needs the room.
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(label, style: theme.textTheme.bodyLarge),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ResetButton(
-                    label: label,
-                    isDefault: value == defaultValue,
-                    onReset: () => onChanged(defaultValue),
+    return Column(
+      children: [
+        // The reset stands beside the value without moving it from the middle.
+        Row(
+          children: [
+            const SizedBox(width: kMinInteractiveDimension),
+            Expanded(
+              // The slider reads the value out.
+              child: ExcludeSemantics(
+                child: Text(
+                  format(value),
+                  textAlign: TextAlign.center,
+                  style: titleStyle(theme.textTheme.headlineMedium)?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontFeatures: tabularFigures,
                   ),
-                  Flexible(
-                    // The slider reads the value out.
-                    child: ExcludeSemantics(
-                      child: Text(
-                        format(value),
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ],
-          ),
-          // The slider reads it out.
-          if (hint case final hint?) ExcludeSemantics(child: HintText(hint)),
-          Row(
-            children: [
-              IconButton(
-                tooltip: l10n.decrease(label),
-                onPressed: value <= min ? null : () => move(-1),
-                icon: const Icon(Icons.remove_outlined),
-              ),
-              Expanded(
-                // One stop for screen readers: name, value and explanation.
-                child: MergeSemantics(
-                  child: Semantics(
-                    label: label,
-                    hint: hint,
-                    child: SliderTheme(
-                      data: SliderTheme.of(
-                        context,
-                      ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
-                      child: Slider(
-                        min: min,
-                        max: max,
-                        divisions: ((max - min) / step).round(),
-                        value: value.clamp(min, max),
-                        semanticFormatterCallback: format,
-                        onChanged: onChanged,
-                      ),
+            ),
+            ResetButton(
+              label: label,
+              isDefault: value == tile.defaultValue,
+              onReset: () => onChanged(tile.defaultValue),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            IconButton(
+              tooltip: l10n.decrease(label),
+              onPressed: value <= min ? null : () => move(-1),
+              icon: const Icon(Icons.remove_outlined),
+            ),
+            Expanded(
+              // One stop for screen readers: name and value.
+              child: MergeSemantics(
+                child: Semantics(
+                  label: label,
+                  child: SliderTheme(
+                    data: SliderTheme.of(
+                      context,
+                    ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
+                    child: Slider(
+                      min: min,
+                      max: max,
+                      divisions: ((max - min) / step).round(),
+                      value: value.clamp(min, max),
+                      semanticFormatterCallback: format,
+                      onChanged: onChanged,
                     ),
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: l10n.increase(label),
-                onPressed: value >= max ? null : () => move(1),
-                icon: const Icon(Icons.add_outlined),
-              ),
-            ],
-          ),
-        ],
-      ),
+            ),
+            IconButton(
+              tooltip: l10n.increase(label),
+              onPressed: value >= max ? null : () => move(1),
+              icon: const Icon(Icons.add_outlined),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
 /// A volume, with a button to hear it.
-class VolumeTile extends ConsumerStatefulWidget {
+class VolumeTile extends ConsumerWidget {
   const new({
     required this.label,
     required this.value,
@@ -179,10 +219,40 @@ class VolumeTile extends ConsumerStatefulWidget {
   final ValueChanged<int> onChanged;
 
   @override
-  ConsumerState<VolumeTile> createState() => _VolumeTileState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = ref.formatter(context);
+    // What the slider was last set to, as the row below the sheet knows the
+    // value of when it was opened.
+    var shown = value;
+    return SliderTile(
+      label: label,
+      hint: hint,
+      value: value.toDouble(),
+      format: (v) => format.percent(v / 100),
+      min: min.toDouble(),
+      max: 100,
+      step: 5,
+      defaultValue: 100,
+      onChanged: (v) {
+        shown = v.round();
+        onChanged(shown);
+      },
+      below: _ListenButton(soundId: soundId, volume: () => shown),
+    );
+  }
 }
 
-class _VolumeTileState extends ConsumerState<VolumeTile> {
+class _ListenButton extends ConsumerStatefulWidget {
+  const new({required this.soundId, required this.volume});
+
+  final String soundId;
+  final int Function() volume;
+
+  @override
+  ConsumerState<_ListenButton> createState() => _ListenButtonState();
+}
+
+class _ListenButtonState extends ConsumerState<_ListenButton> {
   // Kept, as ref cannot be used while disposing.
   late final DevicePlatform _device;
 
@@ -207,37 +277,18 @@ class _VolumeTileState extends ConsumerState<VolumeTile> {
         customPath: isCustom
             ? ref.read(servicesProvider).files.sounds.path(id)
             : null,
-        volume: widget.value,
+        volume: widget.volume(),
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
-    final format = ref.formatter(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SliderTile(
-          label: widget.label,
-          hint: widget.hint,
-          value: widget.value.toDouble(),
-          format: (v) => format.percent(v / 100),
-          min: widget.min.toDouble(),
-          max: 100,
-          step: 5,
-          defaultValue: 100,
-          onChanged: (v) => widget.onChanged(v.round()),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            onPressed: _listen,
-            icon: const Icon(Icons.volume_up_outlined),
-            label: Text(context.l10n.listen),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: Space.sm),
+    child: OutlinedButton.icon(
+      onPressed: _listen,
+      icon: const Icon(Icons.volume_up_outlined),
+      label: Text(context.l10n.listen),
+    ),
+  );
 }

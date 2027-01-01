@@ -85,9 +85,9 @@ final class NotificationSettings {
     this.vibrateOnly = false,
     this.bells = const {},
     this.iqamaOffsets = const {},
+    this.iqamaTimes = const {},
     this.hasJumuah = true,
     this.jumuahRule,
-    this.dhuhrAt,
     this.jumuahAt,
     this.icon = NotificationIcon.moon,
     this.color = NotificationColor.amber,
@@ -95,7 +95,24 @@ final class NotificationSettings {
     this.adhanVolume = 100,
   });
 
-  factory fromJson(Map<String, Object?> json) => NotificationSettings(
+  factory fromJson(Map<String, Object?> json) {
+    final settings = NotificationSettings._read(json);
+    final dhuhrAt = _minute(json['dhuhrAt']);
+    if (dhuhrAt == null) return settings;
+    // Only Dhuhr could have a fixed iqama once, and its reminders in advance
+    // were counted to it. Those of Friday were not.
+    final rule = settings.ruleFor(Prayer.dhuhr);
+    return settings.copyWith(
+      iqamaTimes: {Prayer.dhuhr: dhuhrAt},
+      overrides: {
+        ...settings.overrides,
+        Prayer.dhuhr: rule.copyWith(before: const {}, beforeIqama: rule.before),
+      },
+      jumuahRule: () => settings.jumuahRule ?? rule,
+    );
+  }
+
+  factory _read(Map<String, Object?> json) => NotificationSettings(
     enabled: json['enabled']! as bool,
     persistent: PersistentSettings.fromJson(
       json['persistent']! as Map<String, Object?>,
@@ -142,12 +159,17 @@ final class NotificationSettings {
         Prayer.values.byName(key): value! as int,
     },
     // Missing in settings saved by earlier versions.
+    iqamaTimes: {
+      for (final MapEntry(:key, :value)
+          in (json['iqamaAt'] as Map<String, Object?>? ?? const {}).entries)
+        Prayer.values.byName(key): ?_minute(value),
+    },
+    // Missing in settings saved by earlier versions.
     hasJumuah: json['hasJumuah'] as bool? ?? true,
     jumuahRule: switch (json['jumuah']) {
       final Map<String, Object?> rule => ReminderRule.fromJson(rule),
       _ => null,
     },
-    dhuhrAt: _minute(json['dhuhrAt']),
     jumuahAt: _minute(json['jumuahAt']),
     icon: switch (json['icon']) {
       // Its name when the app icon was an arch.
@@ -186,8 +208,10 @@ final class NotificationSettings {
   /// Bells that were changed for one day, by `yyyy-MM-dd|prayer`.
   final Map<String, BellMode> bells;
 
-  /// Minutes from adhan to iqama, by prayer. Missing means not shown.
+  /// When the prayer begins in the user's mosque: minutes from the adhan, or a
+  /// time of the clock. Missing in both means that it is not known.
   final Map<Prayer, int> iqamaOffsets;
+  final Map<Prayer, MinuteOfDay> iqamaTimes;
 
   /// Whether Dhuhr is Jumu'ah on Fridays. Off for whoever prays at home.
   final bool hasJumuah;
@@ -195,9 +219,7 @@ final class NotificationSettings {
   /// Null while Jumu'ah has the reminders of Dhuhr.
   final ReminderRule? jumuahRule;
 
-  /// The iqama of Dhuhr and the sermon on Friday, where the mosque keeps to
-  /// the clock and not to the sun.
-  final MinuteOfDay? dhuhrAt;
+  /// The sermon on Friday.
   final MinuteOfDay? jumuahAt;
 
   /// Both for every notification. Android only.
@@ -211,31 +233,66 @@ final class NotificationSettings {
   bool isJumuah(Prayer prayer, CivilDate day) =>
       hasJumuah && prayer.isJumuahOn(day.weekday);
 
-  /// The time of the clock at which the mosque begins, if it has one.
-  DateTime? fixedTime(Prayer prayer, PrayerDay day, PrayerSchedule schedule) {
-    if (prayer != Prayer.dhuhr) return null;
-    final isFriday = isJumuah(prayer, day.date);
-    final minute = isFriday ? jumuahAt : dhuhrAt;
-    if (minute == null) return null;
-    final at = schedule.instantAt(day.date, minute);
-    // Some mosques begin the sermon before midday, but nobody can pray Dhuhr
-    // before its time.
-    return isFriday || !at.isBefore(day[prayer]) ? at : null;
-  }
+  bool hasIqama(Prayer prayer) =>
+      iqamaOffsets.containsKey(prayer) || iqamaTimes.containsKey(prayer);
 
-  /// The sermon on Friday, else the iqama. Null where neither is known.
+  /// Sets when [prayer] begins in the mosque. Null in both forgets it.
+  NotificationSettings withIqama(
+    Prayer prayer, {
+    int? offset,
+    MinuteOfDay? time,
+  }) => copyWith(
+    iqamaOffsets: {
+      ...{...iqamaOffsets}..remove(prayer),
+      prayer: ?offset,
+    },
+    iqamaTimes: {
+      ...{...iqamaTimes}..remove(prayer),
+      prayer: ?time,
+    },
+  );
+
+  /// When [prayer] begins in the mosque: the sermon on Friday, else the iqama.
+  /// Null where it is not known.
   DateTime? congregation(
     Prayer prayer,
     PrayerDay day,
     PrayerSchedule schedule,
-  ) =>
-      fixedTime(prayer, day, schedule) ??
-      switch (iqamaOffsets[prayer]) {
-        final minutes? when !isJumuah(prayer, day.date) => day[prayer].add(
-          Duration(minutes: minutes),
-        ),
-        _ => null,
+  ) {
+    if (isJumuah(prayer, day.date)) {
+      // Some mosques begin the sermon before midday.
+      return switch (jumuahAt) {
+        final minute? => schedule.instantAt(day.date, minute),
+        null => null,
       };
+    }
+    return _iqamaByClock(prayer, day, schedule) ??
+        switch (iqamaOffsets[prayer]) {
+          final minutes? => day[prayer].add(Duration(minutes: minutes)),
+          null => null,
+        };
+  }
+
+  /// A fixed time counts only while the time of [prayer] lasts. The sun moves
+  /// away from it over the year.
+  DateTime? _iqamaByClock(
+    Prayer prayer,
+    PrayerDay day,
+    PrayerSchedule schedule,
+  ) {
+    final minute = iqamaTimes[prayer];
+    if (minute == null) return null;
+    final start = day[prayer];
+    final end = prayer == Prayer.isha
+        ? start.add(const Duration(hours: 6))
+        : day[Prayer.values[prayer.index + 1]];
+    // Isha can begin before midnight and its iqama after it.
+    for (final date in [day.date, day.date.addDays(1)]) {
+      final at = schedule.instantAt(date, minute);
+      if (!at.isBefore(start) && at.isBefore(end)) return at;
+    }
+    return null;
+  }
 
   ReminderRule ruleFor(Prayer prayer) => overrides[prayer] ?? defaults;
 
@@ -286,7 +343,7 @@ final class NotificationSettings {
 
   BellMode _usualBell(CivilDate date, Prayer prayer) {
     final rule = usualRule(date, prayer);
-    return rule.triggers.isEmpty ? BellMode.silent : _bellModeOf(rule);
+    return _reminds(rule, date, prayer) ? _bellModeOf(rule) : BellMode.silent;
   }
 
   /// Sets the bell on [date] and forgets changes from before [today].
@@ -317,8 +374,17 @@ final class NotificationSettings {
     if (mode == BellMode.silent) return changed;
     // A bell that is turned on must bring a reminder.
     final on = changed.copyWith(enabled: true);
-    return on.triggers.isEmpty ? on.copyWith(atTime: true) : on;
+    return _reminds(on, date, prayer) ? on : on.copyWith(atTime: true);
   }
+
+  /// Whether [rule] brings any reminder for [prayer] on [date]. Those before
+  /// the iqama need one, and Friday has the sermon in its place.
+  bool _reminds(ReminderRule rule, CivilDate date, Prayer prayer) =>
+      rule.triggers.any(
+        (trigger) =>
+            trigger is! BeforeIqama ||
+            hasIqama(prayer) && !isJumuah(prayer, date),
+      );
 
   BellMode _bellModeOf(ReminderRule rule) =>
       BellMode.of(applied(rule.delivery));
@@ -355,9 +421,9 @@ final class NotificationSettings {
     bool? vibrateOnly,
     Map<String, BellMode>? bells,
     Map<Prayer, int>? iqamaOffsets,
+    Map<Prayer, MinuteOfDay>? iqamaTimes,
     bool? hasJumuah,
     ReminderRule? Function()? jumuahRule,
-    MinuteOfDay? Function()? dhuhrAt,
     MinuteOfDay? Function()? jumuahAt,
     NotificationIcon? icon,
     NotificationColor? color,
@@ -374,9 +440,9 @@ final class NotificationSettings {
     vibrateOnly: vibrateOnly ?? this.vibrateOnly,
     bells: bells ?? this.bells,
     iqamaOffsets: iqamaOffsets ?? this.iqamaOffsets,
+    iqamaTimes: iqamaTimes ?? this.iqamaTimes,
     hasJumuah: hasJumuah ?? this.hasJumuah,
     jumuahRule: jumuahRule == null ? this.jumuahRule : jumuahRule(),
-    dhuhrAt: dhuhrAt == null ? this.dhuhrAt : dhuhrAt(),
     jumuahAt: jumuahAt == null ? this.jumuahAt : jumuahAt(),
     icon: icon ?? this.icon,
     color: color ?? this.color,
@@ -409,9 +475,12 @@ final class NotificationSettings {
       for (final MapEntry(:key, :value) in iqamaOffsets.entries)
         key.name: value,
     },
+    'iqamaAt': {
+      for (final MapEntry(:key, :value) in iqamaTimes.entries)
+        key.name: value.value,
+    },
     'hasJumuah': hasJumuah,
     'jumuah': jumuahRule?.toJson(),
-    'dhuhrAt': dhuhrAt?.value,
     'jumuahAt': jumuahAt?.value,
     'icon': icon.name,
     'color': color.name,
