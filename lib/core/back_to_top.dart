@@ -42,7 +42,8 @@ class BackToTopButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   spacing: 8,
                   children: [
-                    ?beside,
+                    // A long word in large text takes a second line.
+                    if (beside case final beside?) Flexible(child: beside),
                     FloatingActionButton.small(
                       // Several pages may show one at the same time.
                       heroTag: null,

@@ -60,7 +60,11 @@ class _CalendarSheetState extends ConsumerState<_CalendarSheet> {
     return span;
   }();
 
-  late final int _year = widget.month.first.year;
+  /// A Hijri month may begin in the year before.
+  late final int _year = switch (ref.read(todayProvider)) {
+    final today when widget.month.contains(today) => today.year,
+    _ => widget.month.first.year,
+  };
 
   MonthSpan get _span => switch (_period) {
     .month => widget.month,
@@ -213,7 +217,9 @@ class _CalendarSheetState extends ConsumerState<_CalendarSheet> {
                 final day? when widget.isHijri => format.hijriMonthYear(day),
                 _ => format.month(month.first),
               },
-              if (_ramadan case final ramadan?)
+              // Not twice, when it is the month on show.
+              if (_ramadan case final ramadan?
+                  when !widget.isHijri || ramadan.first != month.first)
                 _Period.ramadan: format.hijriMonthYear(_hijri(ramadan.first)!),
               _Period.year: format.digits(_year),
               _Period.own: l10n.ownPeriod,

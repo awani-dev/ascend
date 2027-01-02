@@ -51,6 +51,9 @@ void main() {
     final router = await start(tester);
     router.go('/month');
     await tester.load();
+    // It opens at today, below the buttons.
+    await tester.tap(find.byTooltip('Back to top'));
+    await tester.load();
     Future<String> save(String period, String kind, String file) async {
       await tester.tap(find.byTooltip('Download prayer times'));
       await tester.load();
@@ -65,20 +68,20 @@ void main() {
       return latin1.decode(app.files.saved[file]!);
     }
 
-    final march = await save(
-      'March 2026',
+    final month = await save(
+      'Ramadan 1447',
       'PDF to print',
-      'ascend-2026-03-01_2026-03-31.pdf',
+      'ascend-2026-02-18_2026-03-19.pdf',
     );
-    expect(march, startsWith('%PDF'));
-    expect(march, contains('/Count 1 '));
+    expect(month, startsWith('%PDF'));
+    expect(month, contains('/Count 1 '));
     final year = await save(
       '2026',
       'PDF to print',
       'ascend-2026-01-01_2026-12-31.pdf',
     );
     expect(year, contains('/Count 12 '));
-    // It is Ramadan already.
+    // It is Ramadan already, which is the month on show.
     final ramadan = await save(
       'Ramadan 1447',
       'Calendar app',

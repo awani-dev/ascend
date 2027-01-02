@@ -25,17 +25,17 @@ void main() {
     )..addFont(inter.then(ByteData.sublistView))).load();
   });
 
-  // March 2026 lies in two Hijri months, so its table names the columns twice.
-  // The list names them on each of its 31 days.
+  // Ramadan 1447 lies in two Gregorian months, so its table names the columns
+  // twice. The list names them on each of its 30 days.
   for (final (width, scale, names) in [
     (360.0, 1.0, 2),
-    (360.0, 1.15, 31),
-    (360.0, 2.0, 31),
+    (360.0, 1.15, 30),
+    (360.0, 2.0, 30),
     (412.0, 1.0, 2),
     (412.0, 1.15, 2),
     (412.0, 1.3, 2),
-    (412.0, 1.5, 31),
-    (412.0, 2.0, 31),
+    (412.0, 1.5, 30),
+    (412.0, 2.0, 30),
     (800.0, 2.0, 2),
   ]) {
     testWidgets('the month $width wide with text times $scale', (tester) async {
@@ -48,8 +48,8 @@ void main() {
         textScale: scale,
       );
       expect(find.text('Isha'), findsNWidgets(names));
-      expect(find.text('19:40'), findsNWidgets(31));
-      if (names == 31) {
+      expect(find.text('19:40'), findsNWidgets(30));
+      if (names == 30) {
         for (final time in find.text('19:40').evaluate()) {
           final box = tester.getRect(find.byWidget(time.widget));
           expect(box.right, lessThanOrEqualTo(width));
@@ -128,35 +128,59 @@ void main() {
     await tester.leave();
   });
 
-  testWidgets('today and the top are one tap away', (tester) async {
-    final app = TestApp(now: local('Africa/Algiers', 2026, 3, 28, 13));
+  testWidgets('the Hijri month opens at today, which stays one tap away', (
+    tester,
+  ) async {
+    // 24 Shawwal, in the second half of the page.
+    final app = TestApp(now: local('Africa/Algiers', 2026, 4, 12, 13));
     await tester.open(app, '/month', size: const Size(412, 800));
-    final today = find.byWidgetPredicate(
-      (w) => w is Semantics && (w.properties.selected ?? false),
+    final row = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          (w.properties.selected ?? false) &&
+          (w.properties.label ?? '').contains('April 12'),
     );
-    final row = find.ancestor(of: find.text('28'), matching: today);
-    double middle() => tester.getCenter(row).dy;
     final arrow = find.byTooltip('Back to top');
-    expect(arrow, findsNothing);
+    Future<void> expectToday() async {
+      await tester.load();
+      expect(tester.getCenter(row).dy, inInclusiveRange(100, 700));
+    }
 
-    await tester.tap(find.text('Today'));
-    await tester.load();
-    expect(middle(), inInclusiveRange(100, 700));
-
+    await expectToday();
     await tester.tap(arrow);
     await tester.load();
     expect(arrow, findsNothing);
-    expect(find.text('March 2026').hitTestable(), findsWidgets);
+    final hijri = tester.getCenter(find.text('Hijri'));
+    expect(hijri.dx, lessThan(tester.getCenter(find.text('Gregorian')).dx));
+    expect(find.textContaining('Shawwal 1447').hitTestable(), findsWidgets);
+
+    await tester.tap(find.text('Today').hitTestable());
+    await expectToday();
 
     // Also from another month.
+    await tester.tap(arrow);
+    await tester.load();
     await tester.tap(find.byTooltip('Next month'));
     await tester.load();
     expect(row, findsNothing);
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
     await tester.load();
     await tester.tap(find.text('Today').hitTestable());
+    await expectToday();
+    await tester.leave();
+  });
+
+  testWidgets('a Hijri month that began last year offers this year', (
+    tester,
+  ) async {
+    final app = TestApp(now: local('Africa/Algiers', 2027, 1, 2, 13));
+    await tester.open(app, '/month', size: const Size(412, 800));
+    await tester.tap(find.byTooltip('Back to top'));
     await tester.load();
-    expect(middle(), inInclusiveRange(100, 700));
+    await tester.tap(find.byTooltip('Download prayer times'));
+    await tester.load();
+    expect(find.text('2027'), findsOneWidget);
+    expect(find.text('2026'), findsNothing);
     await tester.leave();
   });
 }

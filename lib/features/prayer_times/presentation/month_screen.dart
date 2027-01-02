@@ -23,7 +23,7 @@ class MonthScreen extends ConsumerStatefulWidget {
 }
 
 class _MonthScreenState extends ConsumerState<MonthScreen> {
-  bool _isHijri = false;
+  bool _isHijri = true;
   bool _forward = true;
 
   /// A day of the month shown, or null for today's.
@@ -32,6 +32,12 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
   /// A new one for each month, because the old one is still there while it
   /// leaves.
   var _todayKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToToday());
+  }
 
   MonthSpan? _span(CivilDate date) => _isHijri
       ? MonthSpan.hijri(date, (day) => ref.read(hijriOfDayProvider(day)))
@@ -140,7 +146,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
           children: [
             ConnectedButtons(
-              options: [(false, l10n.gregorian), (true, l10n.hijri)],
+              options: [(true, l10n.hijri), (false, l10n.gregorian)],
               value: _isHijri,
               onChanged: (isHijri) => setState(() {
                 // Stays near the days on screen.
