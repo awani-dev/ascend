@@ -273,6 +273,31 @@ void main() {
     expect(look.seedColor, 0xFF5C6470);
   });
 
+  test('version 6 settings begin the week on Friday, unless it was chosen', () {
+    DisplaySettings read(int firstWeekday, {required int schema}) {
+      final json = jsonDecode(
+        jsonEncode(
+          AppSettings(
+            display: DisplaySettings(
+              firstWeekday: firstWeekday,
+              showsOtherTimes: false,
+            ),
+          ).toJson(),
+        ),
+      ) as Map<String, Object?>;
+      json['schema'] = schema;
+      return AppSettings.tryParse(json).valueOrNull!.display;
+    }
+
+    expect(read(DateTime.saturday, schema: 6).firstWeekday, DateTime.friday);
+    expect(read(DateTime.monday, schema: 6).firstWeekday, DateTime.monday);
+    expect(read(DateTime.monday, schema: 6).showsOtherTimes, isTrue);
+    // What is chosen from now on stays.
+    final chosen = read(DateTime.saturday, schema: 7);
+    expect(chosen.firstWeekday, DateTime.saturday);
+    expect(chosen.showsOtherTimes, isFalse);
+  });
+
   test('a choice that is gone does no harm to the others', () {
     final json = jsonDecode(
       jsonEncode(

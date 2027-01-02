@@ -30,7 +30,7 @@ final class DisplaySettings {
     this.language = AppLanguage.english,
     this.clock = ClockFormat.system,
     this.arabicDigits = false,
-    this.firstWeekday = DateTime.saturday,
+    this.firstWeekday = DateTime.friday,
     this.showsOtherTimes = true,
   });
 
@@ -48,8 +48,7 @@ final class DisplaySettings {
   final bool arabicDigits;
   final int firstWeekday;
 
-  /// Whether the page of the day has sunrise, Duha, midnight and the last
-  /// third.
+  /// Whether home has sunrise, Duha, midnight and the last third.
   final bool showsOtherTimes;
 
   /// The seven days in the order of the user's week.

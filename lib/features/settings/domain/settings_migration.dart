@@ -2,15 +2,35 @@
 /// every choice the user made is kept. Throws on malformed input.
 Map<String, Object?> migrateSettings(Map<String, Object?> json) =>
     switch (json['schema']) {
-      1 => _toVersion6(
-        _toVersion5(_toVersion4(_toVersion3(_toVersion2(json)))),
+      1 => _toVersion7(
+        _toVersion6(_toVersion5(_toVersion4(_toVersion3(_toVersion2(json))))),
       ),
-      2 => _toVersion6(_toVersion5(_toVersion4(_toVersion3(json)))),
-      3 => _toVersion6(_toVersion5(_toVersion4(json))),
-      4 => _toVersion6(_toVersion5(json)),
-      5 => _toVersion6(json),
+      2 => _toVersion7(
+        _toVersion6(_toVersion5(_toVersion4(_toVersion3(json)))),
+      ),
+      3 => _toVersion7(_toVersion6(_toVersion5(_toVersion4(json)))),
+      4 => _toVersion7(_toVersion6(_toVersion5(json))),
+      5 => _toVersion7(_toVersion6(json)),
+      6 => _toVersion7(json),
       _ => json,
     };
+
+/// Version 7 begins the week on Friday. Saturday was the default before and was
+/// saved for everyone. The other times show again, because the button that hid
+/// them is gone.
+Map<String, Object?> _toVersion7(Map<String, Object?> json) {
+  final display = {...json['display']! as Map<String, Object?>};
+  return {
+    ...json,
+    'schema': 7,
+    'display': {
+      ...display,
+      if (display['firstWeekday'] == DateTime.saturday)
+        'firstWeekday': DateTime.friday,
+      'showsOtherTimes': true,
+    },
+  };
+}
 
 /// Version 6 had one more choice of the accent, which is gone again. Settings
 /// that still name it are read without it.

@@ -139,7 +139,7 @@ final class AppSettings {
     );
   }
 
-  static const schemaVersion = 6;
+  static const schemaVersion = 7;
 
   /// The place in the saved settings. Without it nothing can be planned.
   static const placePart = 'place';
