@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fails if app code or the release manifest could reach the network.
 #
-#   bash tool/check_offline.sh [merged-release-AndroidManifest.xml]
+#   bash tool/check_offline.sh [merged-release-AndroidManifest.xml ...]
 #
 # Pass the merged manifest from a release build to check what really ships,
 # including permissions added by dependencies.
@@ -41,7 +41,7 @@ manifests=(android/app/src/main/AndroidManifest.xml
   packages/ascend_native/android/src/main/AndroidManifest.xml)
 [ -f android/app/src/release/AndroidManifest.xml ] &&
   manifests+=(android/app/src/release/AndroidManifest.xml)
-[ $# -gt 0 ] && manifests+=("$1")
+manifests+=("$@")
 for manifest in "${manifests[@]}"; do
   if [ ! -f "$manifest" ]; then
     report "manifest missing" "$manifest"

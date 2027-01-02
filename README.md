@@ -52,7 +52,7 @@ Files that are made, and tools:
 | `bash tool/pictures.sh home alarms` | A picture of these pages, in `build/pictures.png` |
 | `bash tool/ship.sh <message file>` | Checks a copy of what is staged, and commits it if all is clean |
 | `bash tool/phone.sh` | Builds a release and installs it on the connected phone, on Windows |
-| `bash tool/release.sh <notes file>` | Builds and checks the APK of `main`, and makes a draft of a release on GitHub, on Windows. Needs `gh`, signed in |
+| `bash tool/release.sh <notes file>` | Builds and checks the APKs of `main`, one for all phones and a smaller one for each type of processor, and makes a draft of a release on GitHub, on Windows. Say in the notes which file is for whom. Needs `gh`, signed in |
 | `dart run pigeon --input pigeons/messages.dart` in `packages/ascend_native` | The Dart, Kotlin and Swift bridge |
 
 Measuring speed, with a phone connected and left unlocked for about three minutes:
@@ -138,7 +138,7 @@ Each of these needs a declaration in Play Console, and Google decides on it:
 
 `flutter build appbundle` makes the bundle for Play, in `build/app/outputs/bundle/release/`. It is signed with the upload key, whose file and passwords are named in `android/key.properties`, as in [Flutter's signing guide](https://docs.flutter.dev/deployment/android#sign-the-app). Without that file it does not build. Keep the key and the file out of the repository, and a copy of both somewhere safe.
 
-`flutter build apk --release -P publish=true` makes the APK for a release on GitHub, for all phones, with the same key. Any other APK is signed with the debug key and is for testing only. Google Play signs the app again with a key of its own. So these three cannot replace each other on a phone: export a backup, uninstall, and install the other.
+`flutter build apk --release -P publish=true` makes the APK for a release on GitHub, for all phones, with the same key. Add `--split-per-abi -P force-version-code-ignoring-abi=true` for a smaller one for each type of processor. `--target-platform` alone is not enough: such an APK installs on other processors too, and does not start there. Any other APK is signed with the debug key and is for testing only. Google Play signs the app again with a key of its own. So these three cannot replace each other on a phone: export a backup, uninstall, and install the other.
 
 The path of the project folder ends up in the app. If it holds a name, build from a drive letter of its own: `subst R: <the folder above ascend>`, then build in `R:\ascend`, for an APK also with `-P kotlin.incremental=false`.
 

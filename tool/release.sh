@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the app and makes a draft of its release on GitHub, on Windows. Nobody
+# Builds the app, for all phones and a smaller one for each type of processor,
+# and makes a draft of its release on GitHub, on Windows. Nobody
 # sees the draft until you publish it there, which also sets the tag.
 #
 #   bash tool/release.sh <file with the release notes>
@@ -31,8 +32,15 @@ if [ -n "$last" ]; then
   [ "$build" -gt "$before" ] || stop "raise the build number above $before, which $last has."
 fi
 
-build_apk -P publish=true
 mkdir -p build/release
-cp "$apk" "build/release/ascend-$version.apk"
-gh release create "v$version" "build/release/ascend-$version.apk" \
+files=("build/release/ascend-$version.apk")
+(build_apk -P publish=true)
+cp "$apk" "${files[0]}"
+# With the same build number, so that any of the files can replace another.
+(build_apk -P publish=true --split-per-abi -P force-version-code-ignoring-abi=true)
+for abi in arm64-v8a armeabi-v7a x86_64; do
+  files+=("build/release/ascend-$version-$abi.apk")
+  cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "${files[-1]}"
+done
+gh release create "v$version" "${files[@]}" \
   --draft --target "$commit" --title "Ascend: Prayer Times $version" --notes-file "$notes"
