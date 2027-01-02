@@ -19,6 +19,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navAlarms => 'Alarmlar';
 
   @override
+  String get alarmSettings => 'Alarm ayarları';
+
+  @override
   String get navSettings => 'Ayarlar';
 
   @override
@@ -193,11 +196,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nextMonth => 'Sonraki ay';
 
   @override
-  String get monthTable => 'Tüm ayı gör';
-
-  @override
   String get otherTimesHint =>
-      'Ana sayfada namazların altındaki kartta güneş, kuşluk, gece yarısı ve gecenin son üçte biri.';
+      'Güneş, kuşluk, gece yarısı ve gecenin son üçte biri, ana sayfada.';
 
   @override
   String get remindersStay => 'Hatırlatmaları gelmeye devam eder';
@@ -314,10 +314,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get snoozeLength => 'Erteleme süresi';
 
   @override
-  String get snoozeLimit => 'Erteleme hakkı';
+  String get snoozeLimit => 'Erteleme sınırı';
 
   @override
-  String get challenge => 'Hedef görevi';
+  String get challenge => 'Kapatma yöntemi';
 
   @override
   String get challengeNone => 'Düğmeye dokun';
@@ -480,7 +480,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get madhabHanafi => 'Hanefi (daha geç)';
 
   @override
-  String get highLatitude => 'Kısa gecelerde imsak ve yatsı';
+  String get highLatitude => 'Kısa geceler';
 
   @override
   String get automatic => 'Otomatik (önerilen)';
@@ -495,13 +495,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get twilightAngle => 'Yöntemin açısına göre';
 
   @override
-  String get useSuggested => 'Ülkemde yaygın olan yöntemi kullan';
+  String get useSuggested => 'Ülkemin yöntemini kullan';
 
   @override
-  String get adjustments => 'Vakitleri ayarla (dakika)';
+  String get adjustments => 'Vakitleri ayarla';
 
   @override
-  String get adjustTime => 'Bu vakti ayarla';
+  String get adjustTime => 'Vakti ayarla';
 
   @override
   String get iqama => 'Kamet';
@@ -592,7 +592,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
-  String get themeSystem => 'Telefonla aynı';
+  String get themeSystem => 'Sistem';
 
   @override
   String get themeLight => 'Açık';
@@ -641,9 +641,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get showLiveActivity => 'Canlı Etkinlik göster';
 
   @override
-  String get showAllPrayers => 'Genişletince tüm vakitleri göster';
-
-  @override
   String get showOnLockScreen => 'Kilit ekranında göster';
 
   @override
@@ -669,7 +666,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get atTime => 'Namaz vaktinde';
 
   @override
-  String get delivery => 'Uyarma şekli';
+  String get delivery => 'Uyarı';
 
   @override
   String get deliverySilent => 'Sessiz';
@@ -750,7 +747,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yaşadığınız yerde ay başka bir günde başladıysa kullanın. Ramazan, eyyâm-ı bîd ve hicri alarmlar da kayar.';
 
   @override
-  String get reliability => 'Alarmların çalmasını sağla';
+  String get reliability => 'Güvenilir alarmlar';
 
   @override
   String get reliabilityAndroid =>
@@ -905,10 +902,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notificationColor => 'Bildirim rengi';
 
   @override
-  String get showMoon => 'Tarihin yanında ay';
+  String get showMoon => 'Ay evresi';
 
   @override
-  String get reminderLook => 'Hatırlatmalar ne göstersin';
+  String get reminderLook => 'Hatırlatma stili';
 
   @override
   String get reminderCountdownHint =>
@@ -925,7 +922,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get removeAfter => 'Şu süre sonra kaldır';
 
   @override
-  String get keepUntilDismissed => 'Kapatılana kadar';
+  String get keepUntilDismissed => 'Hiçbir zaman';
 
   @override
   String get colorAmber => 'Kehribar';
@@ -948,16 +945,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Telefonunuz da her bildirim türünü sessize alabilir veya gizleyebilir.';
 
   @override
-  String get shownDetails => 'Araç takımlarının gösterdikleri';
+  String get shownDetails => 'İçerik';
 
   @override
   String get showHijriDate => 'Hicri tarih';
 
   @override
   String get showCity => 'Şehir';
-
-  @override
-  String get showSunrise => 'Listeye güneşi ekle';
 
   @override
   String get showCountdown => 'Kalan süre';
@@ -970,7 +964,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yaklaşık 4 sütunluk geniş bir araç takımı gerekir.';
 
   @override
-  String get homeWidget => 'Ana ekran araç takımı';
+  String get homeWidget => 'Araç takımları';
 
   @override
   String get addWidget => 'Ana ekrana ekle';
@@ -983,7 +977,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get background => 'Arka plan';
 
   @override
-  String get opacity => 'Arka plan opaklığı';
+  String get opacity => 'Opaklık';
 
   @override
   String get fastWhiteDays => 'Eyyâm-ı bîd';
@@ -1035,7 +1029,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Size ait her şeyi tek dosyaya kaydeder: ayarlar, konum, alarmlar, eklediğiniz sesler ve yazı tipleri ve uygulama simgesi.';
+      'Ayarlar, konum, alarmlar, kendi sesleriniz ve yazı tipleriniz ve uygulama simgesi, tek dosyada.';
 
   @override
   String get exported => 'Yedek kaydedildi';
@@ -1061,7 +1055,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get about => 'Hakkında';
 
   @override
-  String get support => 'Geliştirmeyi destekle';
+  String get support => 'Ascend’i destekle';
 
   @override
   String get supportHint => 'Gönüllü katkı · patreon.com açılır';
@@ -1342,9 +1336,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dnd => 'Namazda sessizlik';
-
-  @override
-  String get dndSwitch => 'Namaz sırasında telefonu sustur';
 
   @override
   String get dndHint =>
@@ -1640,7 +1631,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancelTest => 'Denemeyi iptal et';
 
   @override
-  String get alarmProblems => 'Alarmı engelleyebilecekler';
+  String get alarmProblems => 'Olası sorunlar';
 
   @override
   String get noAlarmProblems => 'Alarmı engelleyecek bir şey bulunamadı.';
@@ -2070,7 +2061,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shortNightsHint =>
-      'Ekvatordan uzak yerlerde önemlidir; yazın hava tam kararmayabilir.';
+      'Ekvatordan uzakta imsak ve yatsı için; oralarda yazın hava tam kararmayabilir.';
 
   @override
   String get adjustmentsHint =>
@@ -2122,9 +2113,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => 'Hicri takvim ayarlarınıza uyar.';
-
-  @override
-  String get widgetLook => 'Her iki araç takımının görünümü';
 
   @override
   String opacityHint(String percent) {

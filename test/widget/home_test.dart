@@ -457,7 +457,7 @@ void main() {
     );
     await tester.tap(find.text('Open the prayer time method'));
     await tester.settle(10);
-    expect(find.text('Fajr and Isha on short nights'), findsOneWidget);
+    expect(find.text('Short nights'), findsOneWidget);
     await tester.leave();
   });
 }

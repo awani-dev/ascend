@@ -47,7 +47,7 @@ void main() {
       await openRule(tester, base);
       expect(find.text('Silence the adhan'), findsNothing);
       expect(find.text('Volume of your own sounds'), findsNothing);
-      await tester.tap(find.text('How it alerts'));
+      await tester.tap(find.text('Alert'));
       await tester.load();
       expect(
         find.textContaining('add your own recording under Sound'),
@@ -63,7 +63,7 @@ void main() {
         tester,
         base.copyWith(customSounds: {'custom_1.mp3': 'Mine'}),
       );
-      await tester.tap(find.text('How it alerts'));
+      await tester.tap(find.text('Alert'));
       await tester.load();
       expect(find.text('Full adhan'), findsOneWidget);
       await tester.tap(find.text('Full adhan'));
@@ -93,7 +93,7 @@ void main() {
       'Other times',
       'Quiet hours',
       'Countdown notification',
-      'What reminders show',
+      'Reminder style',
     ].map(tester.top).toList();
     expect(order, [...order]..sort());
     // What is less often needed has its own page, and says how it is set.
@@ -135,7 +135,7 @@ void main() {
       settings: base.copyWith(calculation: mine),
     );
     await tester.openAll(app, '/section/calculation');
-    await tester.tap(find.text('Use the usual method for my country'));
+    await tester.tap(find.text('Use my country’s method'));
     await tester.load();
     final changed = app.store.value.calculation;
     expect(changed.method, CalculationSettings.suggestedFor('DZ').method);
@@ -161,7 +161,7 @@ void main() {
     expect(app.store.value.calculation.fajrAngle, 18.5);
     await tester.tapOn(find.text('Done'));
     expect(find.text('18.5°'), findsOneWidget);
-    await tester.tap(find.text('Use the usual method for my country'));
+    await tester.tap(find.text('Use my country’s method'));
     await tester.load();
     expect(find.text('Fajr angle'), findsNothing);
     expect(app.store.value.calculation.fajrAngle, 18.5);
@@ -184,7 +184,7 @@ void main() {
     await tester.tap(find.text('Snooze').last);
     await tester.load();
     expect(find.text('Snooze length'), findsOneWidget);
-    expect(find.text('Snoozes allowed'), findsNothing);
+    expect(find.text('Snooze limit'), findsNothing);
     final snooze = find.widgetWithText(SwitchListTile, 'Snooze');
     expect(tester.widget<SwitchListTile>(snooze).value, isTrue);
     await tester.ensureVisible(snooze);

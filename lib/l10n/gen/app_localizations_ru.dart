@@ -19,6 +19,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navAlarms => 'Будильники';
 
   @override
+  String get alarmSettings => 'Настройки будильников';
+
+  @override
   String get navSettings => 'Настройки';
 
   @override
@@ -202,11 +205,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nextMonth => 'Следующий месяц';
 
   @override
-  String get monthTable => 'Весь месяц';
-
-  @override
   String get otherTimesHint =>
-      'Восход, Духа, полночь и последняя треть ночи в карточке под молитвами на главной.';
+      'Восход, Духа, полночь и последняя треть ночи на главной.';
 
   @override
   String get remindersStay => 'Напоминания о них приходят по-прежнему';
@@ -322,10 +322,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get snoozeLength => 'Отложить на';
 
   @override
-  String get snoozeLimit => 'Сколько раз отложить';
+  String get snoozeLimit => 'Лимит откладываний';
 
   @override
-  String get challenge => 'Испытание';
+  String get challenge => 'Как выключить';
 
   @override
   String get challengeNone => 'Нажать кнопку';
@@ -489,7 +489,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get madhabHanafi => 'Ханафитское (позже)';
 
   @override
-  String get highLatitude => 'Фаджр и иша в короткие ночи';
+  String get highLatitude => 'Короткие ночи';
 
   @override
   String get automatic => 'Автоматически (рекомендуется)';
@@ -504,10 +504,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get twilightAngle => 'По углу метода';
 
   @override
-  String get useSuggested => 'Использовать обычный метод моей страны';
+  String get useSuggested => 'Использовать метод моей страны';
 
   @override
-  String get adjustments => 'Поправка времени (минуты)';
+  String get adjustments => 'Поправка времени';
 
   @override
   String get adjustTime => 'Поправка времени';
@@ -601,7 +601,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get theme => 'Тема';
 
   @override
-  String get themeSystem => 'Как в телефоне';
+  String get themeSystem => 'Система';
 
   @override
   String get themeLight => 'Светлая';
@@ -650,9 +650,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showLiveActivity => 'Показывать «Эфир активности»';
 
   @override
-  String get showAllPrayers => 'Все намазы в развёрнутом виде';
-
-  @override
   String get showOnLockScreen => 'Показывать на экране блокировки';
 
   @override
@@ -678,7 +675,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get atTime => 'Во время намаза';
 
   @override
-  String get delivery => 'Как оповещает';
+  String get delivery => 'Оповещение';
 
   @override
   String get deliverySilent => 'Без звука';
@@ -760,7 +757,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Если у вас месяц начался в другой день. Рамадан, Белые дни и будильники по хиджре тоже сдвигаются.';
 
   @override
-  String get reliability => 'Чтобы будильники звонили';
+  String get reliability => 'Надёжные будильники';
 
   @override
   String get reliabilityAndroid =>
@@ -915,10 +912,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationColor => 'Цвет уведомления';
 
   @override
-  String get showMoon => 'Луна рядом с датой';
+  String get showMoon => 'Фаза луны';
 
   @override
-  String get reminderLook => 'Что показывать в напоминаниях';
+  String get reminderLook => 'Вид напоминаний';
 
   @override
   String get reminderCountdownHint =>
@@ -935,7 +932,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get removeAfter => 'Убирать через';
 
   @override
-  String get keepUntilDismissed => 'Пока не закрыто';
+  String get keepUntilDismissed => 'Никогда';
 
   @override
   String get colorAmber => 'Янтарный';
@@ -958,16 +955,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Телефон тоже может отключить звук или скрыть отдельные виды уведомлений.';
 
   @override
-  String get shownDetails => 'Что показывают виджеты';
+  String get shownDetails => 'Содержимое';
 
   @override
   String get showHijriDate => 'Дата по хиджре';
 
   @override
   String get showCity => 'Город';
-
-  @override
-  String get showSunrise => 'Восход в списке';
 
   @override
   String get showCountdown => 'Оставшееся время';
@@ -979,7 +973,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showPrayerListHint => 'Нужен широкий виджет, около 4 столбцов.';
 
   @override
-  String get homeWidget => 'Виджет главного экрана';
+  String get homeWidget => 'Виджеты';
 
   @override
   String get addWidget => 'Добавить на главный экран';
@@ -992,7 +986,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get background => 'Фон';
 
   @override
-  String get opacity => 'Непрозрачность фона';
+  String get opacity => 'Непрозрачность';
 
   @override
   String get fastWhiteDays => 'Белые дни';
@@ -1046,7 +1040,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Сохраняет всё ваше в один файл: настройки, место, будильники, добавленные звуки и шрифты и значок приложения.';
+      'Настройки, место, будильники, свои звуки и шрифты и значок приложения в одном файле.';
 
   @override
   String get exported => 'Копия сохранена';
@@ -1072,7 +1066,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get about => 'О приложении';
 
   @override
-  String get support => 'Поддержать разработку';
+  String get support => 'Поддержать Ascend';
 
   @override
   String get supportHint => 'Добровольный взнос · откроется patreon.com';
@@ -1360,9 +1354,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dnd => 'Тишина во время намаза';
-
-  @override
-  String get dndSwitch => 'Отключать звук телефона на время намаза';
 
   @override
   String get dndHint =>
@@ -1661,7 +1652,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancelTest => 'Отменить проверку';
 
   @override
-  String get alarmProblems => 'Что может помешать будильнику';
+  String get alarmProblems => 'Возможные проблемы';
 
   @override
   String get noAlarmProblems =>
@@ -2096,7 +2087,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shortNightsHint =>
-      'Важно вдали от экватора, где летом может не темнеть полностью.';
+      'Для фаджра и иша вдали от экватора, где летом может не темнеть полностью.';
 
   @override
   String get adjustmentsHint =>
@@ -2149,9 +2140,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => 'Следует вашим настройкам календаря хиджры.';
-
-  @override
-  String get widgetLook => 'Оформление обоих виджетов';
 
   @override
   String opacityHint(String percent) {

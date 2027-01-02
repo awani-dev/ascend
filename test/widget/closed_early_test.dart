@@ -79,7 +79,7 @@ void main() {
   });
 
   for (final (page, button) in [
-    ('/section/reminderLook', 'Try a notification'),
+    ('/section/reminderLook', 'Test notification'),
     ('/section/alarms', 'Start test'),
     ('/reliability', 'Allow'),
   ]) {

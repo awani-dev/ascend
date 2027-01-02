@@ -135,6 +135,12 @@ abstract class AppLocalizations {
   /// **'Alarms'**
   String get navAlarms;
 
+  /// No description provided for @alarmSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm settings'**
+  String get alarmSettings;
+
   /// No description provided for @navSettings.
   ///
   /// In en, this message translates to:
@@ -417,16 +423,10 @@ abstract class AppLocalizations {
   /// **'Next month'**
   String get nextMonth;
 
-  /// No description provided for @monthTable.
-  ///
-  /// In en, this message translates to:
-  /// **'See the whole month'**
-  String get monthTable;
-
   /// No description provided for @otherTimesHint.
   ///
   /// In en, this message translates to:
-  /// **'Sunrise, Duha, midnight and the last third of the night, in a card below the prayers on home.'**
+  /// **'Sunrise, Duha, midnight and the last third of the night, on home.'**
   String get otherTimesHint;
 
   /// No description provided for @remindersStay.
@@ -630,13 +630,13 @@ abstract class AppLocalizations {
   /// No description provided for @snoozeLimit.
   ///
   /// In en, this message translates to:
-  /// **'Snoozes allowed'**
+  /// **'Snooze limit'**
   String get snoozeLimit;
 
   /// No description provided for @challenge.
   ///
   /// In en, this message translates to:
-  /// **'Challenge'**
+  /// **'Dismiss by'**
   String get challenge;
 
   /// No description provided for @challengeNone.
@@ -936,7 +936,7 @@ abstract class AppLocalizations {
   /// No description provided for @highLatitude.
   ///
   /// In en, this message translates to:
-  /// **'Fajr and Isha on short nights'**
+  /// **'Short nights'**
   String get highLatitude;
 
   /// No description provided for @automatic.
@@ -966,19 +966,19 @@ abstract class AppLocalizations {
   /// No description provided for @useSuggested.
   ///
   /// In en, this message translates to:
-  /// **'Use the usual method for my country'**
+  /// **'Use my country’s method'**
   String get useSuggested;
 
   /// No description provided for @adjustments.
   ///
   /// In en, this message translates to:
-  /// **'Adjust times (minutes)'**
+  /// **'Adjust times'**
   String get adjustments;
 
   /// No description provided for @adjustTime.
   ///
   /// In en, this message translates to:
-  /// **'Adjust this time'**
+  /// **'Adjust time'**
   String get adjustTime;
 
   /// No description provided for @iqama.
@@ -1140,7 +1140,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeSystem.
   ///
   /// In en, this message translates to:
-  /// **'Same as phone'**
+  /// **'System'**
   String get themeSystem;
 
   /// No description provided for @themeLight.
@@ -1227,12 +1227,6 @@ abstract class AppLocalizations {
   /// **'Show a Live Activity'**
   String get showLiveActivity;
 
-  /// No description provided for @showAllPrayers.
-  ///
-  /// In en, this message translates to:
-  /// **'List all prayers when expanded'**
-  String get showAllPrayers;
-
   /// No description provided for @showOnLockScreen.
   ///
   /// In en, this message translates to:
@@ -1278,7 +1272,7 @@ abstract class AppLocalizations {
   /// No description provided for @delivery.
   ///
   /// In en, this message translates to:
-  /// **'How it alerts'**
+  /// **'Alert'**
   String get delivery;
 
   /// No description provided for @deliverySilent.
@@ -1416,7 +1410,7 @@ abstract class AppLocalizations {
   /// No description provided for @dayAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Adjust by days'**
+  /// **'Adjust days'**
   String get dayAdjustment;
 
   /// No description provided for @dayAdjustmentHint.
@@ -1428,7 +1422,7 @@ abstract class AppLocalizations {
   /// No description provided for @reliability.
   ///
   /// In en, this message translates to:
-  /// **'Make sure alarms ring'**
+  /// **'Reliable alarms'**
   String get reliability;
 
   /// No description provided for @reliabilityAndroid.
@@ -1704,13 +1698,13 @@ abstract class AppLocalizations {
   /// No description provided for @showMoon.
   ///
   /// In en, this message translates to:
-  /// **'Moon beside the date'**
+  /// **'Moon phase'**
   String get showMoon;
 
   /// No description provided for @reminderLook.
   ///
   /// In en, this message translates to:
-  /// **'What reminders show'**
+  /// **'Reminder style'**
   String get reminderLook;
 
   /// No description provided for @reminderCountdownHint.
@@ -1740,7 +1734,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepUntilDismissed.
   ///
   /// In en, this message translates to:
-  /// **'Until dismissed'**
+  /// **'Never'**
   String get keepUntilDismissed;
 
   /// No description provided for @colorAmber.
@@ -1758,7 +1752,7 @@ abstract class AppLocalizations {
   /// No description provided for @tryNotification.
   ///
   /// In en, this message translates to:
-  /// **'Try a notification'**
+  /// **'Test notification'**
   String get tryNotification;
 
   /// No description provided for @notificationsBlocked.
@@ -1782,7 +1776,7 @@ abstract class AppLocalizations {
   /// No description provided for @shownDetails.
   ///
   /// In en, this message translates to:
-  /// **'What the widgets show'**
+  /// **'Content'**
   String get shownDetails;
 
   /// No description provided for @showHijriDate.
@@ -1796,12 +1790,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'City'**
   String get showCity;
-
-  /// No description provided for @showSunrise.
-  ///
-  /// In en, this message translates to:
-  /// **'Include sunrise in the list'**
-  String get showSunrise;
 
   /// No description provided for @showCountdown.
   ///
@@ -1824,7 +1812,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeWidget.
   ///
   /// In en, this message translates to:
-  /// **'Home screen widget'**
+  /// **'Widgets'**
   String get homeWidget;
 
   /// No description provided for @addWidget.
@@ -1848,7 +1836,7 @@ abstract class AppLocalizations {
   /// No description provided for @opacity.
   ///
   /// In en, this message translates to:
-  /// **'Background opacity'**
+  /// **'Opacity'**
   String get opacity;
 
   /// No description provided for @fastWhiteDays.
@@ -1920,7 +1908,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportHint.
   ///
   /// In en, this message translates to:
-  /// **'Saves everything of yours in one file: settings, location, alarms, the sounds and fonts you added and the app icon.'**
+  /// **'Settings, location, alarms, your own sounds and fonts, and the app icon, in one file.'**
   String get exportHint;
 
   /// No description provided for @exported.
@@ -1968,7 +1956,7 @@ abstract class AppLocalizations {
   /// No description provided for @support.
   ///
   /// In en, this message translates to:
-  /// **'Support development'**
+  /// **'Support Ascend'**
   String get support;
 
   /// No description provided for @supportHint.
@@ -2444,12 +2432,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Silence during prayer'**
   String get dnd;
-
-  /// No description provided for @dndSwitch.
-  ///
-  /// In en, this message translates to:
-  /// **'Silence the phone during prayer'**
-  String get dndSwitch;
 
   /// No description provided for @dndHint.
   ///
@@ -2958,7 +2940,7 @@ abstract class AppLocalizations {
   /// No description provided for @alarmProblems.
   ///
   /// In en, this message translates to:
-  /// **'What could stop an alarm'**
+  /// **'Possible problems'**
   String get alarmProblems;
 
   /// No description provided for @noAlarmProblems.
@@ -3690,7 +3672,7 @@ abstract class AppLocalizations {
   /// No description provided for @shortNightsHint.
   ///
   /// In en, this message translates to:
-  /// **'Matters far from the equator, where it may not get fully dark in summer.'**
+  /// **'For Fajr and Isha far from the equator, where it may not get fully dark in summer.'**
   String get shortNightsHint;
 
   /// No description provided for @adjustmentsHint.
@@ -3776,12 +3758,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follows your Hijri calendar settings.'**
   String get hijriMonthsHint;
-
-  /// No description provided for @widgetLook.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance of both widgets'**
-  String get widgetLook;
 
   /// No description provided for @opacityHint.
   ///

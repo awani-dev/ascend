@@ -108,7 +108,7 @@ void main() {
     await start(tester);
     for (final (page, title) in [
       ('qibla', 'Qibla'),
-      ('widget/day', 'Home screen widget'),
+      ('widget/day', 'Widgets'),
     ]) {
       await tester.binding.handlePushRoute('ascend://open/$page');
       await tester.load();

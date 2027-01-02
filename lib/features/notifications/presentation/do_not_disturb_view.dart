@@ -26,7 +26,7 @@ class DoNotDisturbView extends ConsumerWidget {
     return SettingsColumn(
       children: [
         SettingSwitch(
-          title: l10n.dndSwitch,
+          title: l10n.dnd,
           value: dnd.enabled,
           onChanged: (v) => set(dnd.withEnabled(isOn: v)),
         ),

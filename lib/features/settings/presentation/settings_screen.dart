@@ -119,7 +119,7 @@ List<_Entry> _entries(
   (
     group: 2,
     icon: const Icon(Icons.alarm_outlined),
-    title: l.navAlarms,
+    title: l.alarmSettings,
     contents: [
       l.sound,
       l.snoozeLength,
@@ -134,13 +134,7 @@ List<_Entry> _entries(
       group: 2,
       icon: const Icon(Icons.do_not_disturb_on_outlined),
       title: l.dnd,
-      contents: [
-        l.dndSwitch,
-        l.dndPrayers,
-        l.jumuah,
-        l.dndTarawih,
-        l.dndAllows,
-      ],
+      contents: [l.dndPrayers, l.jumuah, l.dndTarawih, l.dndAllows],
       path: SettingsSection.doNotDisturb.path,
     ),
   // iOS draws its widgets in its own style.
@@ -254,12 +248,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       SettingsSection.doNotDisturb.path: onOff(
         isOn: settings.doNotDisturb.enabled,
       ),
-      SettingsSection.widget.path: switch (settings.widget.theme) {
-        HomeWidgetTheme.system => l10n.themeSystem,
-        HomeWidgetTheme.dark => l10n.themeDark,
-        HomeWidgetTheme.light => l10n.themeLight,
-        HomeWidgetTheme.accent => l10n.accentColor,
-      },
+      SettingsSection.widget.path: [
+        l10n.background,
+        switch (settings.widget.theme) {
+          HomeWidgetTheme.system => l10n.themeSystem,
+          HomeWidgetTheme.dark => l10n.themeDark,
+          HomeWidgetTheme.light => l10n.themeLight,
+          HomeWidgetTheme.accent => l10n.accentColor,
+        },
+      ].join(' · '),
       '/reliability': ?(status == null
           ? null
           : alarmProblem(l10n, status, isAndroid: isAndroid)?.title ??

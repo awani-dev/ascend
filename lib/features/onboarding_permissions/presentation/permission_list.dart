@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:ascend/core/unread.dart';
 import 'package:ascend/features/onboarding_permissions/presentation/device_status.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
@@ -270,11 +271,13 @@ class _PermissionTile extends StatelessWidget {
       leading: Icon(
         granted ? Icons.check_circle_outlined : Icons.error_outline_outlined,
         color: granted ? colors.primary : colors.error,
+        // The button says the rest.
+        semanticLabel: granted ? context.l10n.allowed : null,
       ),
       title: title,
       reason: reason,
       fix: granted
-          ? Text(context.l10n.allowed)
+          ? null
           : FilledButton.tonal(
               onPressed: () => unawaited(onFix()),
               child: Text(action ?? context.l10n.allow),
@@ -297,7 +300,7 @@ class _FixTile extends StatelessWidget {
   final Widget leading;
   final String title;
   final String reason;
-  final Widget fix;
+  final Widget? fix;
 
   /// Whether [fix] says more than one word.
   final bool isWide;
@@ -313,7 +316,8 @@ class _FixTile extends StatelessWidget {
       subtitle: isBelow
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text(reason), const SizedBox(height: 8), fix],
+              spacing: Space.sm,
+              children: [Text(reason), ?fix],
             )
           : Text(reason),
       trailing: isBelow ? null : fix,

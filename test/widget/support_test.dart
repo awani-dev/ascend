@@ -83,7 +83,7 @@ void main() {
     await tester.go('/settings');
     await tester.enterText(find.byType(TextField), 'support');
     await tester.load();
-    expect(find.text('Support development'), findsNothing);
+    expect(find.text('Support Ascend'), findsNothing);
     await tester.leave();
   });
 
@@ -103,7 +103,7 @@ void main() {
   testWidgets('the settings always lead there', (tester) async {
     final a = app(const SupportAsk(isAnswered: true));
     await tester.open(a, '/settings', size: const Size(412, 2400));
-    await tester.tapOn(find.text('Support development'));
+    await tester.tapOn(find.text('Support Ascend'));
     expect(find.textContaining('unlocks nothing in the app'), findsOneWidget);
     await tester.tapOn(find.text('Open Patreon'));
     expect(a.device.links, hasLength(1));

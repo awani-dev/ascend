@@ -100,7 +100,9 @@ void main() {
     final a = app(const NotificationSettings(iqamaOffsets: {Prayer.asr: 20}));
     await tester.open(a, '/prayer/asr', size: tall);
     await tester.tapOn(find.text('Silence during prayer'));
-    await tester.tapOn(find.text('Silence the phone during prayer'));
+    await tester.tapOn(
+      find.widgetWithText(SwitchListTile, 'Silence during prayer'),
+    );
     final dnd = a.store.value.doNotDisturb;
     expect(dnd.enabled, isTrue);
     expect(dnd.prayers, {Prayer.asr});
@@ -115,8 +117,8 @@ void main() {
     final a = app();
     await tester.open(a, '/prayer/asr', size: tall);
     expect(find.text('Same as “All prayers”'), findsOneWidget);
-    await tester.tapOn(find.text('Adjust this time'));
-    await tester.tapOn(find.byTooltip('Increase Adjust this time'));
+    await tester.tapOn(find.text('Adjust time'));
+    await tester.tapOn(find.byTooltip('Increase Adjust time'));
     await tester.tapOn(find.text('Done'));
     expect(a.store.value.calculation.adjustments, {Prayer.asr: 1});
     await tester.tapOn(find.byType(Switch).first);

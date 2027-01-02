@@ -19,6 +19,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navAlarms => 'अलार्म';
 
   @override
+  String get alarmSettings => 'अलार्म सेटिंग';
+
+  @override
   String get navSettings => 'सेटिंग';
 
   @override
@@ -194,11 +197,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nextMonth => 'अगला महीना';
 
   @override
-  String get monthTable => 'पूरा महीना देखें';
-
-  @override
   String get otherTimesHint =>
-      'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर नमाज़ों के नीचे एक कार्ड में।';
+      'सूर्योदय, चाश्त, आधी रात और रात का आख़िरी तिहाई हिस्सा, होम पेज पर।';
 
   @override
   String get remindersStay => 'इनके रिमाइंडर आते रहेंगे';
@@ -313,10 +313,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get snoozeLength => 'स्नूज़ की अवधि';
 
   @override
-  String get snoozeLimit => 'कितनी बार स्नूज़';
+  String get snoozeLimit => 'स्नूज़ की सीमा';
 
   @override
-  String get challenge => 'चुनौती';
+  String get challenge => 'बंद करने का तरीका';
 
   @override
   String get challengeNone => 'बटन दबाएँ';
@@ -478,7 +478,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get madhabHanafi => 'हनफ़ी (देर से)';
 
   @override
-  String get highLatitude => 'छोटी रातों में फ़ज्र और इशा';
+  String get highLatitude => 'छोटी रातें';
 
   @override
   String get automatic => 'अपने आप (सुझाया गया)';
@@ -493,13 +493,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get twilightAngle => 'विधि के कोण के हिसाब से';
 
   @override
-  String get useSuggested => 'मेरे देश की आम विधि इस्तेमाल करें';
+  String get useSuggested => 'मेरे देश की विधि इस्तेमाल करें';
 
   @override
-  String get adjustments => 'समय में बदलाव (मिनट)';
+  String get adjustments => 'समय में बदलाव';
 
   @override
-  String get adjustTime => 'इस समय में बदलाव';
+  String get adjustTime => 'समय में बदलाव';
 
   @override
   String get iqama => 'इक़ामत';
@@ -590,7 +590,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get theme => 'थीम';
 
   @override
-  String get themeSystem => 'फ़ोन जैसी';
+  String get themeSystem => 'सिस्टम';
 
   @override
   String get themeLight => 'हल्की';
@@ -639,9 +639,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get showLiveActivity => 'लाइव ऐक्टिविटी दिखाएँ';
 
   @override
-  String get showAllPrayers => 'फैलाने पर सभी नमाज़ें दिखाएँ';
-
-  @override
   String get showOnLockScreen => 'लॉक स्क्रीन पर दिखाएँ';
 
   @override
@@ -667,7 +664,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get atTime => 'नमाज़ के समय';
 
   @override
-  String get delivery => 'सूचना देने का तरीका';
+  String get delivery => 'सूचना';
 
   @override
   String get deliverySilent => 'मौन';
@@ -749,7 +746,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'अगर आपके यहाँ महीना किसी और दिन शुरू हुआ हो तो इस्तेमाल करें। रमज़ान, अय्याम-ए-बीज़ और हिजरी अलार्म भी साथ बदलते हैं।';
 
   @override
-  String get reliability => 'अलार्म बजना पक्का करें';
+  String get reliability => 'भरोसेमंद अलार्म';
 
   @override
   String get reliabilityAndroid =>
@@ -903,10 +900,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notificationColor => 'सूचना का रंग';
 
   @override
-  String get showMoon => 'तारीख़ के साथ चाँद';
+  String get showMoon => 'चाँद की कला';
 
   @override
-  String get reminderLook => 'रिमाइंडर में क्या दिखे';
+  String get reminderLook => 'रिमाइंडर की शैली';
 
   @override
   String get reminderCountdownHint =>
@@ -923,7 +920,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get removeAfter => 'इतने समय बाद हटाएँ';
 
   @override
-  String get keepUntilDismissed => 'हटाए जाने तक';
+  String get keepUntilDismissed => 'कभी नहीं';
 
   @override
   String get colorAmber => 'अंबर';
@@ -946,16 +943,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपका फ़ोन भी हर तरह की सूचना को मौन कर या छिपा सकता है।';
 
   @override
-  String get shownDetails => 'विजेट क्या दिखाते हैं';
+  String get shownDetails => 'सामग्री';
 
   @override
   String get showHijriDate => 'हिजरी तारीख़';
 
   @override
   String get showCity => 'शहर';
-
-  @override
-  String get showSunrise => 'सूची में सूर्योदय शामिल करें';
 
   @override
   String get showCountdown => 'बचा हुआ समय';
@@ -967,7 +961,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get showPrayerListHint => 'चौड़ा विजेट चाहिए, लगभग 4 कॉलम।';
 
   @override
-  String get homeWidget => 'होम स्क्रीन विजेट';
+  String get homeWidget => 'विजेट';
 
   @override
   String get addWidget => 'होम स्क्रीन पर जोड़ें';
@@ -980,7 +974,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get background => 'पृष्ठभूमि';
 
   @override
-  String get opacity => 'पृष्ठभूमि की अपारदर्शिता';
+  String get opacity => 'अपारदर्शिता';
 
   @override
   String get fastWhiteDays => 'अय्याम-ए-बीज़';
@@ -1032,7 +1026,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'आपका सब कुछ एक फ़ाइल में सेव करता है: सेटिंग, जगह, अलार्म, आपकी जोड़ी आवाज़ें और फ़ॉन्ट और ऐप आइकन।';
+      'सेटिंग, जगह, अलार्म, आपकी अपनी आवाज़ें और फ़ॉन्ट, और ऐप आइकन, एक फ़ाइल में।';
 
   @override
   String get exported => 'बैकअप सेव हुआ';
@@ -1058,7 +1052,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get about => 'परिचय';
 
   @override
-  String get support => 'विकास में सहयोग करें';
+  String get support => 'Ascend को सहयोग दें';
 
   @override
   String get supportHint => 'स्वैच्छिक योगदान · patreon.com खुलता है';
@@ -1341,9 +1335,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dnd => 'नमाज़ के दौरान ख़ामोशी';
-
-  @override
-  String get dndSwitch => 'नमाज़ के समय फ़ोन मौन करें';
 
   @override
   String get dndHint =>
@@ -1638,7 +1629,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancelTest => 'जाँच रद्द करें';
 
   @override
-  String get alarmProblems => 'अलार्म को क्या रोक सकता है';
+  String get alarmProblems => 'संभावित समस्याएँ';
 
   @override
   String get noAlarmProblems => 'अलार्म को रोकने वाली कोई चीज़ नहीं मिली।';
@@ -2068,7 +2059,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get shortNightsHint =>
-      'भूमध्य रेखा से दूर की जगहों के लिए ज़रूरी, जहाँ गर्मियों में शायद पूरा अँधेरा न हो।';
+      'भूमध्य रेखा से दूर फ़ज्र और इशा के लिए, जहाँ गर्मियों में शायद पूरा अँधेरा न हो।';
 
   @override
   String get adjustmentsHint =>
@@ -2121,9 +2112,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => 'आपकी हिजरी कैलेंडर सेटिंग के अनुसार चलता है।';
-
-  @override
-  String get widgetLook => 'दोनों विजेट का रूप-रंग';
 
   @override
   String opacityHint(String percent) {

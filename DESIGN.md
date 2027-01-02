@@ -228,6 +228,8 @@ A control that needs room never stands on the page itself: sliders (`SliderTile`
 
 ### Progress
 
+A number to change in steps is one connected group over the whole width (`StepButtons`): minus and plus round at the ends, sharper under the finger, and the number between them moves the way it changes. Where a slider shows a range, the same buttons stand at its ends.
+
 `WavyLine` and `WavyRing` are the wavy indicators of Expressive. The wave moves on by its own length each second. It is flat in the first tenth and the last twentieth, and stands still with reduced motion. They are always next to words that say the same.
 
 ### Cards
@@ -236,9 +238,9 @@ Flat, 16px corners, no margin of their own, on `surface`.
 ### Home
 At the top stands today in both calendars, in a tonal card with a calendar icon that opens the calendar, and the Qibla beside it. Below is the card of the next prayer (`NextPrayerCard`) on the sky of this minute: what it counts to and when, the city, which can be changed there, the name, the time left and how much of the wait has passed. Between the adhan and the iqama it counts to the iqama. Under the words is a narrow strip of open sky, which the sun crosses from its rise to its setting. The last line (`ForbiddenTimesLine`), on the hills, is the only place on home that speaks of the forbidden times, and leads to their explanation.
 
-Then comes the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`), with seconds and a ring that fills.
+Then comes the time left of the day, from Fajr to Maghrib, or of the night (`DayPartCard`): a ring that fills, how long is left with seconds, and at the end when that is, like the rows below it. It is as high as a row of two lines.
 
-Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one group of rows, and sunrise, Duha, midnight and the last third of the night in a second one, which can be turned off in the settings. Every time is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. Under the cards are the month and sharing.
+Last is one day (`DayTimes`). Arrows and a swipe lead to the one before and after. The five prayers are in one group of rows. Below the month and sharing are sunrise, Duha, midnight and the last third of the night as tiles, two in a row and one with large text (`OtherTimes`), which can be turned off in the settings. Every prayer is a row at least 48 high with its symbol, its iqama and its bell, and the next prayer is marked by its ground and by the scalloped shape of its symbol. A tap on a row opens the page of that prayer, a tap on the bell changes the bell. The tile of a time that comes before the next prayer is marked in the same way.
 
 On a phone 831 high everything up to Isha is in view without scrolling.
 

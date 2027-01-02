@@ -19,6 +19,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navAlarms => 'Alarmas';
 
   @override
+  String get alarmSettings => 'Ajustes de alarmas';
+
+  @override
   String get navSettings => 'Ajustes';
 
   @override
@@ -196,11 +199,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nextMonth => 'Mes siguiente';
 
   @override
-  String get monthTable => 'Ver todo el mes';
-
-  @override
   String get otherTimesHint =>
-      'Amanecer, Duha, medianoche y el último tercio de la noche, en una tarjeta debajo de las oraciones de la pantalla de inicio.';
+      'Amanecer, Duha, medianoche y el último tercio de la noche, en la pantalla de inicio.';
 
   @override
   String get remindersStay => 'Sus recordatorios siguen llegando';
@@ -317,10 +317,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get snoozeLength => 'Duración de la pausa';
 
   @override
-  String get snoozeLimit => 'Pausas permitidas';
+  String get snoozeLimit => 'Límite de pausas';
 
   @override
-  String get challenge => 'Reto';
+  String get challenge => 'Para descartar';
 
   @override
   String get challengeNone => 'Tocar un botón';
@@ -483,7 +483,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get madhabHanafi => 'Hanafí (más tarde)';
 
   @override
-  String get highLatitude => 'Fajr e Isha en noches cortas';
+  String get highLatitude => 'Noches cortas';
 
   @override
   String get automatic => 'Automático (recomendado)';
@@ -498,13 +498,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get twilightAngle => 'Según el ángulo del método';
 
   @override
-  String get useSuggested => 'Usar el método habitual de mi país';
+  String get useSuggested => 'Usar el método de mi país';
 
   @override
-  String get adjustments => 'Ajustar horarios (minutos)';
+  String get adjustments => 'Ajustar horarios';
 
   @override
-  String get adjustTime => 'Ajustar esta hora';
+  String get adjustTime => 'Ajustar hora';
 
   @override
   String get iqama => 'Iqama';
@@ -595,7 +595,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
-  String get themeSystem => 'Como el teléfono';
+  String get themeSystem => 'Sistema';
 
   @override
   String get themeLight => 'Claro';
@@ -644,9 +644,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showLiveActivity => 'Mostrar una actividad en directo';
 
   @override
-  String get showAllPrayers => 'Mostrar todas las oraciones al desplegar';
-
-  @override
   String get showOnLockScreen => 'Mostrar en la pantalla de bloqueo';
 
   @override
@@ -672,7 +669,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get atTime => 'A la hora de la oración';
 
   @override
-  String get delivery => 'Cómo avisa';
+  String get delivery => 'Aviso';
 
   @override
   String get deliverySilent => 'Silencioso';
@@ -748,14 +745,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabular => 'Patrón fijo';
 
   @override
-  String get dayAdjustment => 'Ajustar por días';
+  String get dayAdjustment => 'Ajustar días';
 
   @override
   String get dayAdjustmentHint =>
       'Úsalo si el mes empezó otro día donde vives. Ramadán, los Días Blancos y las alarmas hijri también se mueven.';
 
   @override
-  String get reliability => 'Asegurar que suenen las alarmas';
+  String get reliability => 'Alarmas fiables';
 
   @override
   String get reliabilityAndroid =>
@@ -910,10 +907,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationColor => 'Color de notificación';
 
   @override
-  String get showMoon => 'Luna junto a la fecha';
+  String get showMoon => 'Fase lunar';
 
   @override
-  String get reminderLook => 'Qué muestran los recordatorios';
+  String get reminderLook => 'Estilo de recordatorios';
 
   @override
   String get reminderCountdownHint =>
@@ -930,7 +927,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get removeAfter => 'Quitar después de';
 
   @override
-  String get keepUntilDismissed => 'Hasta descartarla';
+  String get keepUntilDismissed => 'Nunca';
 
   @override
   String get colorAmber => 'Ámbar';
@@ -939,7 +936,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get colorNeutral => 'Neutro';
 
   @override
-  String get tryNotification => 'Probar una notificación';
+  String get tryNotification => 'Probar notificación';
 
   @override
   String get notificationsBlocked =>
@@ -954,16 +951,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tu teléfono también puede silenciar u ocultar cada tipo de notificación.';
 
   @override
-  String get shownDetails => 'Lo que muestran los widgets';
+  String get shownDetails => 'Contenido';
 
   @override
   String get showHijriDate => 'Fecha hiyri';
 
   @override
   String get showCity => 'Ciudad';
-
-  @override
-  String get showSunrise => 'Incluir el amanecer en la lista';
 
   @override
   String get showCountdown => 'Tiempo restante';
@@ -976,7 +970,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Necesita un widget ancho, de unas 4 columnas.';
 
   @override
-  String get homeWidget => 'Widget de inicio';
+  String get homeWidget => 'Widgets';
 
   @override
   String get addWidget => 'Añadir a la pantalla de inicio';
@@ -989,7 +983,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get background => 'Fondo';
 
   @override
-  String get opacity => 'Opacidad del fondo';
+  String get opacity => 'Opacidad';
 
   @override
   String get fastWhiteDays => 'Días Blancos';
@@ -1041,7 +1035,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Guarda todo lo tuyo en un archivo: ajustes, ubicación, alarmas, los sonidos y fuentes que añadiste y el icono de la app.';
+      'Ajustes, ubicación, alarmas, tus sonidos y fuentes y el icono de la app, en un archivo.';
 
   @override
   String get exported => 'Copia guardada';
@@ -1067,7 +1061,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get about => 'Acerca de';
 
   @override
-  String get support => 'Apoyar el desarrollo';
+  String get support => 'Apoyar a Ascend';
 
   @override
   String get supportHint => 'Aportación voluntaria · abre patreon.com';
@@ -1350,9 +1344,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dnd => 'Silencio durante la oración';
-
-  @override
-  String get dndSwitch => 'Silenciar el teléfono durante la oración';
 
   @override
   String get dndHint =>
@@ -1649,7 +1640,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancelTest => 'Cancelar prueba';
 
   @override
-  String get alarmProblems => 'Qué podría impedir una alarma';
+  String get alarmProblems => 'Posibles problemas';
 
   @override
   String get noAlarmProblems => 'No se encontró nada que impida una alarma.';
@@ -2085,7 +2076,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shortNightsHint =>
-      'Importa lejos del ecuador, donde en verano puede no oscurecer del todo.';
+      'Para Fajr e Isha lejos del ecuador, donde en verano puede no oscurecer del todo.';
 
   @override
   String get adjustmentsHint =>
@@ -2137,9 +2128,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => 'Sigue tus ajustes del calendario hijri.';
-
-  @override
-  String get widgetLook => 'Apariencia de ambos widgets';
 
   @override
   String opacityHint(String percent) {

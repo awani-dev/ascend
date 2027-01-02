@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/open_link.dart';
 import 'package:ascend/core/providers.dart';
@@ -45,15 +46,13 @@ class AboutSettingsView extends ConsumerWidget {
             title: Text(name),
             subtitle: Text(detail),
           ),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton(
-            onPressed: () => showLicensePage(
-              context: context,
-              applicationName: l10n.appTitle,
-              applicationVersion: version,
-            ),
-            child: Text(l10n.licenses),
+        SettingRow(
+          label: l10n.licenses,
+          opensPage: true,
+          onTap: () => showLicensePage(
+            context: context,
+            applicationName: l10n.appTitle,
+            applicationVersion: version,
           ),
         ),
       ],

@@ -19,6 +19,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navAlarms => '闹钟';
 
   @override
+  String get alarmSettings => '闹钟设置';
+
+  @override
   String get navSettings => '设置';
 
   @override
@@ -193,10 +196,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nextMonth => '下个月';
 
   @override
-  String get monthTable => '查看整月';
-
-  @override
-  String get otherTimesHint => '日出、上午拜、午夜和夜晚最后三分之一，显示在首页礼拜下方的卡片中。';
+  String get otherTimesHint => '日出、上午拜、午夜和夜晚最后三分之一，显示在首页。';
 
   @override
   String get remindersStay => '其提醒仍会照常发送';
@@ -308,10 +308,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get snoozeLength => '稍后提醒时长';
 
   @override
-  String get snoozeLimit => '可稍后提醒次数';
+  String get snoozeLimit => '稍后提醒次数';
 
   @override
-  String get challenge => '挑战';
+  String get challenge => '关闭方式';
 
   @override
   String get challengeNone => '点按按钮';
@@ -465,7 +465,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get madhabHanafi => '哈乃斐（较晚）';
 
   @override
-  String get highLatitude => '短夜时的晨礼和宵礼';
+  String get highLatitude => '短夜';
 
   @override
   String get automatic => '自动（推荐）';
@@ -480,13 +480,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get twilightAngle => '按所选方法的角度';
 
   @override
-  String get useSuggested => '使用我所在国家的常用方法';
+  String get useSuggested => '使用我所在国家的方法';
 
   @override
-  String get adjustments => '调整时间（分钟）';
+  String get adjustments => '调整时间';
 
   @override
-  String get adjustTime => '调整此时间';
+  String get adjustTime => '调整时间';
 
   @override
   String get iqama => '成拜';
@@ -573,7 +573,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme => '主题';
 
   @override
-  String get themeSystem => '跟随手机';
+  String get themeSystem => '系统';
 
   @override
   String get themeLight => '浅色';
@@ -617,9 +617,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get showLiveActivity => '显示实时活动';
-
-  @override
-  String get showAllPrayers => '展开时显示全部礼拜';
 
   @override
   String get showOnLockScreen => '在锁定屏幕上显示';
@@ -722,7 +719,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dayAdjustmentHint => '如果您所在地的月份从另一天开始，请使用此项。斋月、白日斋和伊斯兰历闹钟也会随之调整。';
 
   @override
-  String get reliability => '确保闹钟响起';
+  String get reliability => '闹钟可靠性';
 
   @override
   String get reliabilityAndroid => '有些手机会为了省电而延迟提醒和闹钟。请允许此处的所有项目，让它们准时送达。';
@@ -868,10 +865,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationColor => '通知颜色';
 
   @override
-  String get showMoon => '日期旁的月亮';
+  String get showMoon => '月相';
 
   @override
-  String get reminderLook => '提醒显示的内容';
+  String get reminderLook => '提醒样式';
 
   @override
   String get reminderCountdownHint => '提前提醒中，距礼拜的剩余时间。';
@@ -886,7 +883,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get removeAfter => '多久后移除';
 
   @override
-  String get keepUntilDismissed => '直到划掉';
+  String get keepUntilDismissed => '永不';
 
   @override
   String get colorAmber => '琥珀色';
@@ -895,7 +892,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get colorNeutral => '中性色';
 
   @override
-  String get tryNotification => '试发一条通知';
+  String get tryNotification => '测试通知';
 
   @override
   String get notificationsBlocked => 'Ascend 的通知已关闭。请在手机设置中开启。';
@@ -907,16 +904,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get phoneNotificationSettingsHint => '手机也可以分别静音或隐藏每类通知。';
 
   @override
-  String get shownDetails => '小组件显示的内容';
+  String get shownDetails => '内容';
 
   @override
   String get showHijriDate => '伊斯兰历日期';
 
   @override
   String get showCity => '城市';
-
-  @override
-  String get showSunrise => '列表中包含日出';
 
   @override
   String get showCountdown => '剩余时间';
@@ -928,7 +922,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showPrayerListHint => '需要较宽的小组件，约 4 列。';
 
   @override
-  String get homeWidget => '主屏幕小组件';
+  String get homeWidget => '小组件';
 
   @override
   String get addWidget => '添加到主屏幕';
@@ -940,7 +934,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get background => '背景';
 
   @override
-  String get opacity => '背景不透明度';
+  String get opacity => '不透明度';
 
   @override
   String get fastWhiteDays => '白日斋';
@@ -989,7 +983,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportSettings => '备份';
 
   @override
-  String get exportHint => '将您的全部内容保存为一个文件：设置、位置、闹钟、您添加的声音和字体以及应用图标。';
+  String get exportHint => '设置、位置、闹钟、您添加的声音和字体以及应用图标，保存在一个文件中。';
 
   @override
   String get exported => '备份已保存';
@@ -1013,7 +1007,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get about => '关于';
 
   @override
-  String get support => '支持开发';
+  String get support => '支持 Ascend';
 
   @override
   String get supportHint => '自愿支持 · 打开 patreon.com';
@@ -1284,9 +1278,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dnd => '礼拜时静音';
-
-  @override
-  String get dndSwitch => '礼拜时让手机静音';
 
   @override
   String get dndHint => '每次礼拜时开启勿扰，之后关闭。如果是您自己开启的，则保持开启。';
@@ -1570,7 +1561,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cancelTest => '取消测试';
 
   @override
-  String get alarmProblems => '可能妨碍闹钟的因素';
+  String get alarmProblems => '可能的问题';
 
   @override
   String get noAlarmProblems => '未发现会妨碍闹钟的因素。';
@@ -1967,7 +1958,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get madhabHint => '各教法学派对晡礼开始时间看法不同。哈乃斐派较晚。';
 
   @override
-  String get shortNightsHint => '适用于远离赤道的地区，那里夏天可能不会完全天黑。';
+  String get shortNightsHint => '用于远离赤道地区的晨礼和宵礼，那里夏天可能不会完全天黑。';
 
   @override
   String get adjustmentsHint => '适用于总是早几分钟或晚几分钟的清真寺。提醒和闹钟也会随之调整。';
@@ -2012,9 +2003,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => '依照您的伊斯兰历设置。';
-
-  @override
-  String get widgetLook => '两个小组件的外观';
 
   @override
   String opacityHint(String percent) {

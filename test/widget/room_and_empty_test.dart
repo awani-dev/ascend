@@ -67,15 +67,15 @@ void main() {
         .getSize(
           find.descendant(
             of: find.byType(PageTitleBar),
-            matching: find.text('Make sure alarms ring'),
+            matching: find.text('Silence during prayer'),
           ),
         )
         .height;
     const size = Size(340, 640);
-    await open(tester, '/reliability', size: size);
+    await open(tester, '/section/doNotDisturb', size: size);
     final single = height();
     await tester.leave();
-    await open(tester, '/reliability', size: size, scale: 2);
+    await open(tester, '/section/doNotDisturb', size: size, scale: 2);
     expect(height(), greaterThan(single * 2));
     expect(tester.takeException(), isNull);
     await tester.leave();

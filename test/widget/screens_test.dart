@@ -408,9 +408,9 @@ void main() {
     await tester.settle();
     expect(a.store.value.notifications.look.popUp, isFalse);
 
-    await tester.ensureVisible(find.text('Try a notification'));
+    await tester.ensureVisible(find.text('Test notification'));
     await tester.settle();
-    await tester.tap(find.text('Try a notification'));
+    await tester.tap(find.text('Test notification'));
     await tester.settle();
     expect(a.scheduler.shown, hasLength(1));
     await tester.leave();

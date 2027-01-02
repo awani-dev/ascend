@@ -34,7 +34,7 @@ enum SettingsSection {
     reminderLook => l.reminderLook,
     doNotDisturb => l.dnd,
     widget => l.homeWidget,
-    alarms => l.navAlarms,
+    alarms => l.alarmSettings,
     hijri => l.hijriCalendar,
     data => l.data,
     support => l.support,

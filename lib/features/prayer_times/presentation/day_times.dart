@@ -135,7 +135,7 @@ class _DayTimesState extends ConsumerState<DayTimes> {
                       TextButton.icon(
                         onPressed: () => unawaited(context.push('/month')),
                         icon: const Icon(Icons.table_rows_outlined),
-                        label: Text(l10n.monthTable),
+                        label: Text(l10n.monthTitle),
                       ),
                       if (day != null)
                         TextButton.icon(

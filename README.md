@@ -204,7 +204,7 @@ On both platforms:
 - [ ] Android: compare the countdown notification with a clock after an hour with the screen off.
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
 - [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
-- [ ] Android: turn off **Pop up on screen** and tap **Try a notification**. It arrives in the panel without appearing over the app.
+- [ ] Android: turn off **Pop up on screen** and tap **Test notification**. It arrives in the panel without appearing over the app.
 - [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
 - [ ] Android, with a 12-hour clock: "Today's prayers" over the whole width and one row high shows all five prayers with their times.
@@ -212,7 +212,7 @@ On both platforms:
 - [ ] iOS: the same, with and without permission for system alarms.
 - [ ] Android: turn the alarm volume all the way down, or Do Not Disturb on without alarms. The Alarms settings name it, and the button opens the right page.
 - [ ] Android: hold a widget and choose its settings. The widget page of the app opens on that widget, and a change shows on the home screen.
-- [ ] Android: with the background "Same as phone", switch the phone between light and dark. The widgets follow.
+- [ ] Android: with the background "System", switch the phone between light and dark. The widgets follow.
 - [ ] Open home before a prayer, after Asr and at night. The next prayer, the time left and the marked row agree, and the five prayers are in view without scrolling on a usual phone.
 - [ ] Set an alarm at a clock time and one with a different time for each day. Each rings at its own time.
 - [ ] Look at the sky on home in the morning, at noon, near Maghrib and at night. The sun moves across it, and every word is easy to read.
@@ -234,7 +234,7 @@ On both platforms:
 - [ ] Set an iqama a few minutes after the next prayer, with a reminder 5 minutes before it. Home counts to the prayer, then to the iqama, then to the next prayer, and the reminder arrives.
 - [ ] Android: turn on the silence for one prayer on its page, with an iqama. The phone is silent from the iqama on, for as long as chosen, and only during that prayer.
 - [ ] On home, tap the city to choose another one, and **Qibla** for the compass. Tap the Hijri date. The calendar opens, and its first card leads to the moon.
-- [ ] With **Time format** on "Same as phone", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
+- [ ] With **Time format** on "System", change the 24-hour clock in the settings of the phone. Home, the countdown notification and the widgets change with it.
 - [ ] Under **Font** in Appearance, add a font file of your own. Every page and title changes, also after a restart. Delete it: Inter or Cairo is back. A file that is no font is refused.
 - [ ] Switch to Arabic and to Urdu. Every page is in Cairo, and nothing is cut off above or below the letters.
 - [ ] Android: update a phone that used the Quran, athkar or Memorize. The app opens, and the alarms, settings, sounds and city are as before.

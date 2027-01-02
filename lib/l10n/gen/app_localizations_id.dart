@@ -19,6 +19,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get navAlarms => 'Alarm';
 
   @override
+  String get alarmSettings => 'Setelan alarm';
+
+  @override
   String get navSettings => 'Setelan';
 
   @override
@@ -193,11 +196,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get nextMonth => 'Bulan berikutnya';
 
   @override
-  String get monthTable => 'Lihat sebulan penuh';
-
-  @override
   String get otherTimesHint =>
-      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, dalam kartu di bawah salat di beranda.';
+      'Terbit, Duha, tengah malam, dan sepertiga malam terakhir, di beranda.';
 
   @override
   String get remindersStay => 'Pengingatnya tetap datang';
@@ -316,7 +316,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get snoozeLimit => 'Batas tunda';
 
   @override
-  String get challenge => 'Tantangan';
+  String get challenge => 'Cara mematikan';
 
   @override
   String get challengeNone => 'Ketuk tombol';
@@ -479,7 +479,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get madhabHanafi => 'Hanafi (lebih lambat)';
 
   @override
-  String get highLatitude => 'Subuh dan Isya pada malam yang pendek';
+  String get highLatitude => 'Malam pendek';
 
   @override
   String get automatic => 'Otomatis (disarankan)';
@@ -494,13 +494,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get twilightAngle => 'Menurut sudut metode';
 
   @override
-  String get useSuggested => 'Gunakan metode yang lazim di negara saya';
+  String get useSuggested => 'Gunakan metode negara saya';
 
   @override
-  String get adjustments => 'Sesuaikan waktu (menit)';
+  String get adjustments => 'Sesuaikan waktu';
 
   @override
-  String get adjustTime => 'Sesuaikan waktu ini';
+  String get adjustTime => 'Sesuaikan waktu';
 
   @override
   String get iqama => 'Ikamah';
@@ -591,7 +591,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
-  String get themeSystem => 'Sama dengan ponsel';
+  String get themeSystem => 'Sistem';
 
   @override
   String get themeLight => 'Terang';
@@ -640,9 +640,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get showLiveActivity => 'Tampilkan Aktivitas Langsung';
 
   @override
-  String get showAllPrayers => 'Tampilkan semua salat saat dibentangkan';
-
-  @override
   String get showOnLockScreen => 'Tampilkan di layar kunci';
 
   @override
@@ -668,7 +665,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get atTime => 'Pada waktu salat';
 
   @override
-  String get delivery => 'Cara memberi tahu';
+  String get delivery => 'Pemberitahuan';
 
   @override
   String get deliverySilent => 'Senyap';
@@ -750,7 +747,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Gunakan ini jika bulan dimulai pada hari lain di tempat Anda. Ramadan, Ayyamul Bidh, dan alarm Hijriah ikut bergeser.';
 
   @override
-  String get reliability => 'Pastikan alarm berbunyi';
+  String get reliability => 'Alarm andal';
 
   @override
   String get reliabilityAndroid =>
@@ -905,10 +902,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get notificationColor => 'Warna notifikasi';
 
   @override
-  String get showMoon => 'Bulan di samping tanggal';
+  String get showMoon => 'Fase bulan';
 
   @override
-  String get reminderLook => 'Isi pengingat';
+  String get reminderLook => 'Gaya pengingat';
 
   @override
   String get reminderCountdownHint =>
@@ -925,7 +922,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get removeAfter => 'Hapus setelah';
 
   @override
-  String get keepUntilDismissed => 'Sampai ditutup';
+  String get keepUntilDismissed => 'Tidak pernah';
 
   @override
   String get colorAmber => 'Kuning sawo';
@@ -948,16 +945,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Ponsel Anda juga dapat membisukan atau menyembunyikan tiap jenis notifikasi.';
 
   @override
-  String get shownDetails => 'Yang ditampilkan widget';
+  String get shownDetails => 'Isi';
 
   @override
   String get showHijriDate => 'Tanggal Hijriah';
 
   @override
   String get showCity => 'Kota';
-
-  @override
-  String get showSunrise => 'Sertakan waktu terbit dalam daftar';
 
   @override
   String get showCountdown => 'Sisa waktu';
@@ -969,7 +963,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get showPrayerListHint => 'Perlu widget lebar, sekitar 4 kolom.';
 
   @override
-  String get homeWidget => 'Widget layar utama';
+  String get homeWidget => 'Widget';
 
   @override
   String get addWidget => 'Tambahkan ke layar utama';
@@ -982,7 +976,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get background => 'Latar';
 
   @override
-  String get opacity => 'Opasitas latar';
+  String get opacity => 'Opasitas';
 
   @override
   String get fastWhiteDays => 'Ayyamul Bidh';
@@ -1034,7 +1028,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get exportHint =>
-      'Menyimpan semua milik Anda dalam satu berkas: setelan, lokasi, alarm, suara dan fon yang Anda tambahkan, dan ikon aplikasi.';
+      'Setelan, lokasi, alarm, suara dan fon Anda sendiri, serta ikon aplikasi, dalam satu berkas.';
 
   @override
   String get exported => 'Cadangan disimpan';
@@ -1060,7 +1054,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get about => 'Tentang';
 
   @override
-  String get support => 'Dukung pengembangan';
+  String get support => 'Dukung Ascend';
 
   @override
   String get supportHint => 'Kontribusi sukarela · membuka patreon.com';
@@ -1341,9 +1335,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dnd => 'Senyap saat salat';
-
-  @override
-  String get dndSwitch => 'Senyapkan ponsel selama salat';
 
   @override
   String get dndHint =>
@@ -1639,7 +1630,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancelTest => 'Batalkan uji';
 
   @override
-  String get alarmProblems => 'Yang dapat menghalangi alarm';
+  String get alarmProblems => 'Kemungkinan masalah';
 
   @override
   String get noAlarmProblems => 'Tidak ditemukan hal yang menghalangi alarm.';
@@ -2074,7 +2065,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shortNightsHint =>
-      'Penting di tempat jauh dari khatulistiwa, yang mungkin tidak benar-benar gelap di musim panas.';
+      'Untuk Subuh dan Isya jauh dari khatulistiwa, yang mungkin tidak benar-benar gelap di musim panas.';
 
   @override
   String get adjustmentsHint =>
@@ -2127,9 +2118,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hijriMonthsHint => 'Mengikuti setelan kalender Hijriah Anda.';
-
-  @override
-  String get widgetLook => 'Tampilan kedua widget';
 
   @override
   String opacityHint(String percent) {

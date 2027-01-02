@@ -104,7 +104,7 @@ class _SilenceSheet extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SettingSwitch(
-            title: l10n.dndSwitch,
+            title: l10n.dnd,
             value: dnd.silences(prayer, isJumuah: isJumuah),
             onChanged: (isOn) =>
                 set(dnd.withSilence(prayer, isJumuah: isJumuah, isOn: isOn)),

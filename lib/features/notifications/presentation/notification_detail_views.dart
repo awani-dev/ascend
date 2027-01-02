@@ -40,7 +40,6 @@ class QuietHoursView extends ConsumerWidget {
         ref.change((s) => s.copyWith(notifications: value));
     return SettingsColumn(
       children: [
-        Text(l10n.quietHoursHint),
         SettingSwitch(
           title: l10n.quietHours,
           value: settings.quietHours != null,
@@ -55,6 +54,7 @@ class QuietHoursView extends ConsumerWidget {
             ),
           ),
         ),
+        Text(l10n.quietHoursHint),
         if (settings.quietHours case (:final start, :final end)) ...[
           TimeTile(
             label: l10n.from,
@@ -92,12 +92,12 @@ class CountdownSettingsView extends ConsumerWidget {
         set(settings.copyWith(persistent: value));
     return SettingsColumn(
       children: [
-        Text(isAndroid ? l10n.persistentAndroidHint : l10n.persistentIosHint),
         SettingSwitch(
           title: isAndroid ? l10n.showPersistent : l10n.showLiveActivity,
           value: persistent.enabled,
           onChanged: (v) => setPersistent(persistent.copyWith(enabled: v)),
         ),
+        Text(isAndroid ? l10n.persistentAndroidHint : l10n.persistentIosHint),
         if (isAndroid && persistent.enabled) ...[
           if (hasTimes) ...const [
             SettingsBreak(),
@@ -128,14 +128,14 @@ class CountdownSettingsView extends ConsumerWidget {
             onChanged: (v) => setPersistent(persistent.copyWith(showPlace: v)),
           ),
           SettingSwitch(
-            title: l10n.showAllPrayers,
+            title: l10n.showPrayerList,
             subtitle: l10n.expandHint,
             value: persistent.expanded,
             onChanged: (v) => setPersistent(persistent.copyWith(expanded: v)),
           ),
           if (persistent.expanded)
             SettingSwitch(
-              title: l10n.showSunrise,
+              title: l10n.sunrise,
               value: persistent.showSunrise,
               onChanged: (v) =>
                   setPersistent(persistent.copyWith(showSunrise: v)),

@@ -175,13 +175,16 @@ class _NextTime extends ConsumerWidget {
             ),
             Text(
               [
-                if (daysAway <= 1)
-                  l10n.inDays(daysAway)
-                else
+                // Nobody counts 95 hours.
+                if (daysAway > 1) ...[
                   format.shortDate(date),
-                l10n.inTime(
-                  format.shortDuration(at.difference(now).startedMinutes),
-                ),
+                  format.digits(l10n.inDays(daysAway)),
+                ] else ...[
+                  l10n.inDays(daysAway),
+                  l10n.inTime(
+                    format.shortDuration(at.difference(now).startedMinutes),
+                  ),
+                ],
               ].join(' · '),
               style: quiet,
               textAlign: TextAlign.center,

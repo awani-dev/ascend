@@ -63,9 +63,10 @@ class _HomeWidgetSettingsViewState
               icon: const Icon(Icons.add_to_home_screen_outlined),
               label: Text(l10n.addWidget),
             ),
+            const SizedBox(height: Space.xs),
           ],
         ),
-        SettingsHeading(l10n.widgetLook),
+        SettingsHeading(l10n.appearance),
         ChoiceTile<HomeWidgetTheme>(
           label: l10n.background,
           value: look.theme,
