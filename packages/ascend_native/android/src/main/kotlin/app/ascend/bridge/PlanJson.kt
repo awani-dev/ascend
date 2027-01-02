@@ -130,6 +130,7 @@ internal object PlanJson {
         .put("moon", s.showMoon).put("icon", s.icon.name).put("southern", s.isSouthern)
         .put("accentLight", s.accentLight).put("accentDark", s.accentDark)
         .put("hijri", s.showHijri).put("place", s.showPlace).put("sunrise", s.showSunrise)
+        .put("wNextStyle", s.widgetNextStyle.name).put("wDayStyle", s.widgetDayStyle.name)
         .put("wTheme", s.widgetTheme.name).put("wWallpaper", s.usesWallpaper)
         .put("wLight", encodePalette(s.widgetInLight))
         .put("wDark", encodePalette(s.widgetInDark))
@@ -153,6 +154,8 @@ internal object PlanJson {
         showHijri = o.optBoolean("hijri", true),
         showPlace = o.optBoolean("place", true),
         showSunrise = o.optBoolean("sunrise", true),
+        widgetNextStyle = decodeWidgetStyle(o.optString("wNextStyle")),
+        widgetDayStyle = decodeWidgetStyle(o.optString("wDayStyle")),
         widgetTheme = NativeWidgetTheme.entries
             .firstOrNull { it.name == o.optString("wTheme") } ?: NativeWidgetTheme.DARK,
         widgetInLight = decodePalette(o.optJSONObject("wLight") ?: JSONObject()),
@@ -169,16 +172,29 @@ internal object PlanJson {
         reminderMinutes = o.optLong("rMinutes", 0),
     )
 
+    private fun decodeWidgetStyle(name: String) =
+        NativeWidgetStyle.entries.firstOrNull { it.name == name } ?: NativeWidgetStyle.TILES
+
     private fun encodePalette(p: NativePalette) = JSONObject()
         .put("background", p.background).put("text", p.text)
-        .put("accent", p.accent).put("muted", p.muted)
+        .put("accent", p.accent).put("muted", p.muted).put("onAccent", p.onAccent)
+        .put("container", p.container).put("onContainer", p.onContainer)
 
-    private fun decodePalette(o: JSONObject) = NativePalette(
-        background = o.optLong("background", DefaultColors.palette.background),
-        text = o.optLong("text", DefaultColors.palette.text),
-        accent = o.optLong("accent", DefaultColors.palette.accent),
-        muted = o.optLong("muted", DefaultColors.palette.muted),
-    )
+    private fun decodePalette(o: JSONObject): NativePalette {
+        val background = o.optLong("background", DefaultColors.palette.background)
+        val accent = o.optLong("accent", DefaultColors.palette.accent)
+        return NativePalette(
+            background = background,
+            text = o.optLong("text", DefaultColors.palette.text),
+            accent = accent,
+            muted = o.optLong("muted", DefaultColors.palette.muted),
+            // Missing in plans stored before an update, where these two are
+            // the ones that can be read on each other.
+            onAccent = o.optLong("onAccent", background),
+            container = o.optLong("container", accent),
+            onContainer = o.optLong("onContainer", background),
+        )
+    }
 
     private fun encodeStrings(s: NativeStrings) = JSONObject()
         .put("next", s.next).put("snooze", s.snooze).put("dismiss", s.dismiss)

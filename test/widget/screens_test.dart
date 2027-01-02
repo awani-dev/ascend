@@ -10,6 +10,7 @@ import 'package:ascend/features/alarms/domain/alarm_repeat.dart';
 import 'package:ascend/features/alarms/presentation/alarm_details_editor.dart';
 import 'package:ascend/features/alarms/presentation/alarm_repeat_editor.dart';
 import 'package:ascend/features/hijri/presentation/calendar_screen.dart';
+import 'package:ascend/features/notifications/domain/home_widget_settings.dart';
 import 'package:ascend/features/notifications/domain/reminders.dart';
 import 'package:ascend/features/notifications/presentation/notification_settings_view.dart';
 import 'package:ascend/features/notifications/presentation/reminder_subject.dart';
@@ -371,6 +372,15 @@ void main() {
     await tester.settle();
     expect(find.textContaining('AH · Algiers'), findsOneWidget);
     expect(find.text('Isha'), findsOneWidget);
+    // Each widget has a style of its own. The shape has no room for the date.
+    await tester.tap(find.text('Style'));
+    await tester.settle();
+    await tester.tap(find.text('Shape'));
+    await tester.settle();
+    expect(find.textContaining('AH · Algiers'), findsNothing);
+    expect(find.text('Isha'), findsOneWidget);
+    expect(a.store.value.widget.dayStyle, HomeWidgetStyle.shape);
+    expect(a.store.value.widget.nextStyle, HomeWidgetStyle.tiles);
     expect(find.text('All prayer times'), findsNothing);
     await tester.tap(find.text('Next prayer'));
     await tester.settle();

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="ascend_widget_corner">24dp</dimen>
+    <!-- Where two tiles meet. -->
+    <dimen name="ascend_widget_joint">6dp</dimen>
 </resources>

@@ -934,6 +934,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get background => '背景';
 
   @override
+  String get widgetStyle => '样式';
+
+  @override
+  String get styleTiles => '磁贴';
+
+  @override
+  String get styleShape => '形状';
+
+  @override
   String get opacity => '不透明度';
 
   @override

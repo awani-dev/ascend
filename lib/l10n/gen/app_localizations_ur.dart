@@ -976,6 +976,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get background => 'پس منظر';
 
   @override
+  String get widgetStyle => 'انداز';
+
+  @override
+  String get styleTiles => 'ٹائلیں';
+
+  @override
+  String get styleShape => 'شکل';
+
+  @override
   String get opacity => 'دھندلاہٹ';
 
   @override

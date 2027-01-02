@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Its rows take most of the room that is left. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ascend_prayers"
     android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_weight="1"
+    android:layout_height="wrap_content"
+    android:layout_weight="5"
+    android:divider="@drawable/ascend_widget_gap"
+    android:showDividers="middle"
     android:orientation="vertical" />

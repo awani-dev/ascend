@@ -115,6 +115,8 @@ final _custom = AppSettings(
   ),
   hijri: const HijriSettings(system: HijriSystem.tabular, dayAdjustment: -1),
   widget: const HomeWidgetSettings(
+    nextStyle: HomeWidgetStyle.shape,
+    dayStyle: HomeWidgetStyle.shape,
     theme: HomeWidgetTheme.accent,
     opacity: 40,
     textSize: 21,

@@ -18,8 +18,16 @@ NativeStyle nativeStyle(AppSettings settings) {
       text: colors.text.toARGB32(),
       accent: colors.accent.toARGB32(),
       muted: colors.muted.toARGB32(),
+      onAccent: colors.onAccent.toARGB32(),
+      container: colors.container.toARGB32(),
+      onContainer: colors.onContainer.toARGB32(),
     );
   }
+
+  NativeWidgetStyle style(HomeWidgetStyle style) => switch (style) {
+    HomeWidgetStyle.tiles => NativeWidgetStyle.tiles,
+    HomeWidgetStyle.shape => NativeWidgetStyle.shape,
+  };
 
   int accent(Brightness brightness) => notificationAccent(
     notifications.color,
@@ -49,6 +57,8 @@ NativeStyle nativeStyle(AppSettings settings) {
     showHijri: notifications.persistent.showHijri,
     showPlace: notifications.persistent.showPlace,
     showSunrise: notifications.persistent.showSunrise,
+    widgetNextStyle: style(widget.nextStyle),
+    widgetDayStyle: style(widget.dayStyle),
     widgetTheme: switch (widget.theme) {
       HomeWidgetTheme.system => NativeWidgetTheme.system,
       HomeWidgetTheme.dark => NativeWidgetTheme.dark,

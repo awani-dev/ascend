@@ -988,6 +988,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get background => 'Arrière-plan';
 
   @override
+  String get widgetStyle => 'Style';
+
+  @override
+  String get styleTiles => 'Tuiles';
+
+  @override
+  String get styleShape => 'Forme';
+
+  @override
   String get opacity => 'Opacité';
 
   @override

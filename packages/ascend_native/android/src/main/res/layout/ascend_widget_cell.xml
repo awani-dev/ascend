@@ -2,21 +2,20 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ascend_cell"
     android:layout_width="0dp"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:layout_weight="1">
 
     <ImageView
-        android:id="@+id/ascend_highlight"
+        android:id="@+id/ascend_ground"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/ascend_widget_pill"
-        android:visibility="invisible" />
+        android:scaleType="fitXY" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingVertical="8dp">
@@ -35,7 +34,7 @@
 
         <TextView
             android:id="@+id/ascend_cell_time"
-            style="@style/AscendWidgetText"
+            style="@style/AscendWidgetTitle"
             android:layout_width="wrap_content"
             android:layout_marginTop="2dp" />
     </LinearLayout>

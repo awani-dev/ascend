@@ -183,6 +183,9 @@ enum NativeNotificationIcon { moon, prayer, app }
 
 enum NativeWidgetKind { next, day }
 
+/// Tiles with small gaps, or one big shape with the next prayer inside.
+enum NativeWidgetStyle { tiles, shape }
+
 enum NativeWidgetTheme { system, dark, light, accent }
 
 /// The colours of a widget, as ARGB.
@@ -192,11 +195,17 @@ class NativePalette {
     required this.text,
     required this.accent,
     required this.muted,
+    required this.onAccent,
+    required this.container,
+    required this.onContainer,
   });
   int background;
   int text;
   int accent;
   int muted;
+  int onAccent;
+  int container;
+  int onContainer;
 }
 
 /// How the notifications and the home screen widgets look. Sizes are in
@@ -214,6 +223,8 @@ class NativeStyle {
     required this.showHijri,
     required this.showPlace,
     required this.showSunrise,
+    required this.widgetNextStyle,
+    required this.widgetDayStyle,
     required this.widgetTheme,
     required this.widgetInLight,
     required this.widgetInDark,
@@ -251,6 +262,8 @@ class NativeStyle {
   bool showHijri;
   bool showPlace;
   bool showSunrise;
+  NativeWidgetStyle widgetNextStyle;
+  NativeWidgetStyle widgetDayStyle;
   NativeWidgetTheme widgetTheme;
 
   /// While the phone is in light and in dark mode. The same twice, unless the

@@ -43,16 +43,12 @@ void main() {
             phone,
             AppearanceSettings(seedColor: seed, dynamicColor: false),
           );
-          // The next prayer lies on a faint layer of the accent colour.
-          final highlight = Color.alphaBlend(
-            colors.accent.withAlpha(41),
-            colors.background,
-          );
           for (final (name, front, back) in [
             ('text', colors.text, colors.background),
             ('muted', colors.muted, colors.background),
             ('accent', colors.accent, colors.background),
-            ('accent on the highlight', colors.accent, highlight),
+            ('next prayer', colors.onAccent, colors.accent),
+            ('container', colors.onContainer, colors.container),
           ]) {
             expect(
               contrast(front, back),

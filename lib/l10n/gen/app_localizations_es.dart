@@ -983,6 +983,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get background => 'Fondo';
 
   @override
+  String get widgetStyle => 'Estilo';
+
+  @override
+  String get styleTiles => 'Mosaicos';
+
+  @override
+  String get styleShape => 'Forma';
+
+  @override
   String get opacity => 'Opacidad';
 
   @override

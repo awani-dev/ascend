@@ -67,6 +67,18 @@ class _HomeWidgetSettingsViewState
           ],
         ),
         SettingsHeading(l10n.appearance),
+        ChoiceTile<HomeWidgetStyle>(
+          label: l10n.widgetStyle,
+          value: look.styleOf(_kind),
+          options: {
+            HomeWidgetStyle.tiles: l10n.styleTiles,
+            HomeWidgetStyle.shape: l10n.styleShape,
+          },
+          onChanged: (v) => set(switch (_kind) {
+            HomeWidget.next => look.copyWith(nextStyle: v),
+            HomeWidget.day => look.copyWith(dayStyle: v),
+          }),
+        ),
         ChoiceTile<HomeWidgetTheme>(
           label: l10n.background,
           value: look.theme,

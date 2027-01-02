@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White, for the widget to colour. Round where the widget ends. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFFFFF" />
+    <corners
+        android:topLeftRadius="@dimen/ascend_widget_corner"
+        android:topRightRadius="@dimen/ascend_widget_joint"
+        android:bottomLeftRadius="@dimen/ascend_widget_corner"
+        android:bottomRightRadius="@dimen/ascend_widget_joint" />
+</shape>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The time left, in a tile of its own. -->
+<Chronometer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ascend_countdown"
+    style="@style/AscendWidgetTitle"
+    android:textAlignment="center" />

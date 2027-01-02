@@ -2,41 +2,42 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ascend_cell"
     android:layout_width="match_parent"
-    android:layout_height="0dp"
+    android:layout_height="wrap_content"
     android:layout_weight="1">
 
     <ImageView
-        android:id="@+id/ascend_highlight"
+        android:id="@+id/ascend_ground"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/ascend_widget_pill"
-        android:visibility="invisible" />
+        android:scaleType="fitXY" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="3dp">
 
         <ImageView
             android:id="@+id/ascend_cell_icon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="8dp"
             android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/ascend_cell_name"
             style="@style/AscendWidgetText"
             android:layout_width="0dp"
-            android:layout_marginHorizontal="12dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1" />
 
         <TextView
             android:id="@+id/ascend_cell_time"
-            style="@style/AscendWidgetText"
+            style="@style/AscendWidgetTitle"
             android:layout_width="wrap_content" />
     </LinearLayout>
 </FrameLayout>

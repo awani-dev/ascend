@@ -3,4 +3,7 @@
     android:id="@+id/ascend_prayers"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:divider="@drawable/ascend_widget_gap"
+    android:showDividers="middle"
     android:orientation="horizontal" />

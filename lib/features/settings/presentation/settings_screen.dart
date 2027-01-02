@@ -143,7 +143,13 @@ List<_Entry> _entries(
       group: 2,
       icon: const Icon(Icons.widgets_outlined),
       title: l.homeWidget,
-      contents: [l.background, l.opacity, l.textSize, l.addWidget],
+      contents: [
+        l.widgetStyle,
+        l.background,
+        l.opacity,
+        l.textSize,
+        l.addWidget,
+      ],
       path: SettingsSection.widget.path,
     ),
   (

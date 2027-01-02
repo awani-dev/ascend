@@ -77,6 +77,7 @@ void main() {
     // The preset became the size it stood for.
     expect(s.widget.textSize, 14);
     expect(s.widget.opacity, 40);
+    expect(s.widget.nextStyle, HomeWidgetStyle.tiles);
 
     expect(s.place?.name, 'Algiers');
     expect(s.calculation.adjustmentFor(Prayer.dhuhr), 7);

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The next prayer inside a big shape, which is as large as its room. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1">
+
+    <ImageView
+        android:id="@+id/ascend_shape"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ascend_widget_shape" />
+
+    <LinearLayout
+        android:id="@+id/ascend_inside"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/ascend_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginBottom="2dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/ascend_name"
+            style="@style/AscendWidgetTitle"
+            android:layout_width="wrap_content" />
+
+        <TextView
+            android:id="@+id/ascend_time"
+            style="@style/AscendWidgetText"
+            android:layout_width="wrap_content" />
+
+        <Chronometer
+            android:id="@+id/ascend_countdown"
+            style="@style/AscendWidgetTitle"
+            android:layout_width="wrap_content" />
+    </LinearLayout>
+</FrameLayout>

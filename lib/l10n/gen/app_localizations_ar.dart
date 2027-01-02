@@ -982,6 +982,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get background => 'الخلفية';
 
   @override
+  String get widgetStyle => 'النمط';
+
+  @override
+  String get styleTiles => 'مربّعات';
+
+  @override
+  String get styleShape => 'شكل';
+
+  @override
   String get opacity => 'العتامة';
 
   @override

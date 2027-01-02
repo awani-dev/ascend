@@ -986,6 +986,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get background => 'Фон';
 
   @override
+  String get widgetStyle => 'Стиль';
+
+  @override
+  String get styleTiles => 'Плитки';
+
+  @override
+  String get styleShape => 'Фигура';
+
+  @override
   String get opacity => 'Непрозрачность';
 
   @override

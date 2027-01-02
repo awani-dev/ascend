@@ -6,19 +6,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- A separate image, so its colour and opacity can be chosen. -->
-    <ImageView
-        android:id="@+id/ascend_background"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/ascend_widget_background" />
-
     <LinearLayout
         android:id="@+id/ascend_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_vertical"
+        android:divider="@drawable/ascend_widget_gap"
+        android:showDividers="middle"
         android:orientation="vertical" />
 </FrameLayout>

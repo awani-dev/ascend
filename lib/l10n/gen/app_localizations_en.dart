@@ -978,6 +978,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get background => 'Background';
 
   @override
+  String get widgetStyle => 'Style';
+
+  @override
+  String get styleTiles => 'Tiles';
+
+  @override
+  String get styleShape => 'Shape';
+
+  @override
   String get opacity => 'Opacity';
 
   @override

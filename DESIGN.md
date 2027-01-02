@@ -263,6 +263,9 @@ On top, and always in view unless the text is very large, is what comes out of i
 
 The common choices are chips and the rare ones wait behind a chip called "More". Numbers to choose from, such as minutes and days of a month, are a `ChoiceGrid` in rows of seven. Switching between kinds and back brings back what was chosen before.
 
+### Widgets
+Each has a style of its own. **Tiles** are like the rows of home: 2px gaps, 6px corners where tiles meet, and the corners of the phone's widgets outside. The next prayer is a tile in `primary`, round on every side, and its symbol lies in the scalloped shape. The time left is on `primaryContainer`. **Shape** is one cookie with 12 sides in `primaryContainer` with the next prayer inside, alone or beside the day. The opacity the user chose applies to the grounds, never to the tile of the next prayer or to what is on `primaryContainer` inside a widget. `home_widget_preview.dart` and `WidgetViews.kt` draw the same and change together.
+
 ### Icons
 Icons take their colour from the accent, by what they do and not by what they are about. At the start of a row or on an empty page they stand on `secondaryContainer`, the next prayer's symbol on `primary`. A bell that sounds or vibrates is `primary`, and one that is silent is grey. An icon that does something, such as an arrow, close, share or undo in a bar, stays neutral. Red is only for what is wrong. A test checks that they stand out at 3 to 1 with every accent.
 

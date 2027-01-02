@@ -1833,6 +1833,24 @@ abstract class AppLocalizations {
   /// **'Background'**
   String get background;
 
+  /// No description provided for @widgetStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get widgetStyle;
+
+  /// No description provided for @styleTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles'**
+  String get styleTiles;
+
+  /// No description provided for @styleShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get styleShape;
+
   /// No description provided for @opacity.
   ///
   /// In en, this message translates to:

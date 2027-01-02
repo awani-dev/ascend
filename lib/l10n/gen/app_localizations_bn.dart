@@ -972,6 +972,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get background => 'পটভূমি';
 
   @override
+  String get widgetStyle => 'ধরন';
+
+  @override
+  String get styleTiles => 'টাইল';
+
+  @override
+  String get styleShape => 'আকৃতি';
+
+  @override
   String get opacity => 'অস্বচ্ছতা';
 
   @override

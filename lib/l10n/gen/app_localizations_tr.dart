@@ -977,6 +977,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get background => 'Arka plan';
 
   @override
+  String get widgetStyle => 'Stil';
+
+  @override
+  String get styleTiles => 'Kutucuklar';
+
+  @override
+  String get styleShape => 'Şekil';
+
+  @override
   String get opacity => 'Opaklık';
 
   @override

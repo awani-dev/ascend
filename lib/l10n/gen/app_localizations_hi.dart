@@ -974,6 +974,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get background => 'पृष्ठभूमि';
 
   @override
+  String get widgetStyle => 'शैली';
+
+  @override
+  String get styleTiles => 'टाइलें';
+
+  @override
+  String get styleShape => 'आकृति';
+
+  @override
   String get opacity => 'अपारदर्शिता';
 
   @override

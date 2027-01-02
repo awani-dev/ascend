@@ -205,7 +205,7 @@ On both platforms:
 - [ ] Android: read the countdown, a reminder and an alarm notification, closed and expanded, in light and dark. The date and city are on one line.
 - [ ] Android: try each **Notification icon**. The moon matches the one on the home screen.
 - [ ] Android: turn off **Pop up on screen** and tap **Test notification**. It arrives in the panel without appearing over the app.
-- [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the background, opacity, text size and contents. They match the preview.
+- [ ] Android: add both widgets from settings and from the launcher's own list, where each shows a picture of itself. Change the style, background, opacity, text size and contents. They match the preview.
 - [ ] Android: make each widget as small and as large as it goes. Nothing is cut off. A tap opens the prayer times.
 - [ ] Android, with a 12-hour clock: "Today's prayers" over the whole width and one row high shows all five prayers with their times.
 - [ ] Settings, Alarms, Test alarm: start one, lock the phone, and check the sound, vibration and lock screen. Snooze it, then cancel it.

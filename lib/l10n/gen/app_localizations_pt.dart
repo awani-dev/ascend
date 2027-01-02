@@ -980,6 +980,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get background => 'Fundo';
 
   @override
+  String get widgetStyle => 'Estilo';
+
+  @override
+  String get styleTiles => 'Blocos';
+
+  @override
+  String get styleShape => 'Forma';
+
+  @override
   String get opacity => 'Opacidade';
 
   @override

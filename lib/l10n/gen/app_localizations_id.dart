@@ -976,6 +976,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get background => 'Latar';
 
   @override
+  String get widgetStyle => 'Gaya';
+
+  @override
+  String get styleTiles => 'Ubin';
+
+  @override
+  String get styleShape => 'Bentuk';
+
+  @override
   String get opacity => 'Opasitas';
 
   @override

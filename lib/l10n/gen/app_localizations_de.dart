@@ -982,6 +982,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get background => 'Hintergrund';
 
   @override
+  String get widgetStyle => 'Stil';
+
+  @override
+  String get styleTiles => 'Kacheln';
+
+  @override
+  String get styleShape => 'Form';
+
+  @override
   String get opacity => 'Deckkraft';
 
   @override

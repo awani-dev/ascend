@@ -12,5 +12,8 @@ internal object DefaultColors {
         text = 0xFFFFFFFF,
         accent = 0xFF9FD8C8,
         muted = 0xFFB8C4BF,
+        onAccent = 0xFF0B0F0E,
+        container = 0xFF9FD8C8,
+        onContainer = 0xFF0B0F0E,
     )
 }
