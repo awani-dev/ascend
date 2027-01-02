@@ -1,7 +1,7 @@
 name: ascend
 description: Offline prayer times, Qibla, Hijri calendar and prayer-relative alarms.
 publish_to: none
-version: 1.1.0+7
+version: 1.2.0+8
 
 environment:
   sdk: ^3.14.0
