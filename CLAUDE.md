@@ -4,7 +4,7 @@ A Flutter app for prayer times, alarms, Qibla and the Hijri calendar, for Androi
 
 - [PLAN.md](PLAN.md): numbered decisions and their reasons. Read the ones on your topic before changing behaviour, and add one for each new decision.
 - [DESIGN.md](DESIGN.md): colours, spacing, motion. [PRODUCT.md](PRODUCT.md): what the app is for.
-- [README.md](README.md): setup, commands, permissions, and what to check on a phone.
+- [README.md](README.md): for users. [DEVELOPMENT.md](DEVELOPMENT.md): setup, commands, permissions, and what to check on a phone.
 - `docs/`: old plans and reviews. History only.
 
 ## Checks

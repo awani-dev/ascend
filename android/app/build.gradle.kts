@@ -6,7 +6,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The key for what is published. It is not in the repository, see the README.
+// The key for what is published. It is not in the repository, see DEVELOPMENT.md.
 val uploadKey = rootProject.file("key.properties").takeIf { it.exists() }?.let { file ->
     Properties().apply { file.inputStream().use { load(it) } }
 }

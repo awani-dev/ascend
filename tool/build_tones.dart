@@ -22,7 +22,7 @@ void main() {
         for (final (i, hz) in [392.0, 493.9, 587.3, 784.0].indexed)
           (at: bar * 2.4 + i * 0.32, hz: hz, length: 1.5, gain: 0.45),
     ],
-    // Stands in for a licensed adhan recording. See README.md.
+    // Stands in for a licensed adhan recording. See DEVELOPMENT.md.
     'ascend_adhan_placeholder': [
       for (var phrase = 0; phrase < 5; phrase++)
         for (final (i, hz) in [293.7, 349.2, 392.0, 349.2, 293.7].indexed)
