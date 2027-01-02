@@ -31,9 +31,13 @@ class RowGroup extends StatelessWidget {
     spacing: 2,
     children: [
       for (final (index, child) in children.indexed)
-        _Segment(
-          isFirst: index == 0,
-          isLast: index == children.length - 1,
+        Segment(
+          closed: BorderRadius.vertical(
+            top: index == 0 ? Corners.card.topLeft : Corners.joint,
+            bottom: index == children.length - 1
+                ? Corners.card.topLeft
+                : Corners.joint,
+          ),
           isSelected: index == selected,
           child: Padding(padding: padding, child: child),
         ),
@@ -41,24 +45,25 @@ class RowGroup extends StatelessWidget {
   );
 }
 
-class _Segment extends StatefulWidget {
+/// One part of a group, such as a row of a [RowGroup].
+class Segment extends StatefulWidget {
   const new({
-    required this.isFirst,
-    required this.isLast,
+    required this.closed,
     required this.isSelected,
     required this.child,
+    super.key,
   });
 
-  final bool isFirst;
-  final bool isLast;
+  /// Its corners while it is neither pressed nor selected.
+  final BorderRadiusGeometry closed;
   final bool isSelected;
   final Widget child;
 
   @override
-  State<_Segment> createState() => _SegmentState();
+  State<Segment> createState() => _SegmentState();
 }
 
-class _SegmentState extends State<_Segment> {
+class _SegmentState extends State<Segment> {
   /// Runs while a touch may still become a scroll.
   Timer? _press;
   Offset _start = Offset.zero;
@@ -79,7 +84,6 @@ class _SegmentState extends State<_Segment> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isOpen = _isPressed || widget.isSelected;
-    final outer = Corners.card.topLeft;
     return Listener(
       onPointerDown: (event) {
         _start = event.position;
@@ -97,10 +101,9 @@ class _SegmentState extends State<_Segment> {
             color: widget.isSelected
                 ? theme.colorScheme.secondaryContainer
                 : theme.cardTheme.color,
-            borderRadius: BorderRadius.vertical(
-              top: widget.isFirst || isOpen ? outer : Corners.joint,
-              bottom: widget.isLast || isOpen ? outer : Corners.joint,
-            ),
+            borderRadius: isOpen
+                ? Corners.card
+                : widget.closed.resolve(Directionality.of(context)),
           ),
         ),
         duration: Motion.of(context, Motion.long),

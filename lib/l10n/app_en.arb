@@ -21,6 +21,7 @@
   "@hours": {"placeholders": {"count": {"type": "int"}}},
   "seconds": "{count, plural, =1{1 second} other{{count} seconds}}",
   "@seconds": {"placeholders": {"count": {"type": "int"}}},
+  "nextTime": "Next",
   "nextLabel": "Next:",
   "nextPrayerSpoken": "{prayer} in {duration}, at {time}",
   "@nextPrayerSpoken": {"placeholders": {"prayer": {"type": "String"}, "duration": {"type": "String"}, "time": {"type": "String"}}},

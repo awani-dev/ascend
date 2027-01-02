@@ -16,7 +16,9 @@ import 'package:ascend/features/prayer_times/presentation/day_times.dart';
 import 'package:ascend/features/prayer_times/presentation/forbidden_times_screen.dart';
 import 'package:ascend/features/prayer_times/presentation/next_prayer_card.dart';
 import 'package:ascend/features/prayer_times/presentation/qibla_screen.dart';
+import 'package:ascend/features/prayer_times/presentation/time_rows.dart';
 import 'package:ascend/features/settings/domain/app_settings.dart';
+import 'package:ascend/features/settings/domain/display_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,7 +79,7 @@ void main() {
     for (final name in [
       ...['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
       // In a card of their own.
-      ...['Other times', 'Sunrise', 'Midnight', 'Last third of the night'],
+      ...['Other times', 'Sunrise', 'Last third of the night'],
     ]) {
       final y = tester.getCenter(inDay(name)).dy;
       expect(y, greaterThan(above), reason: name);
@@ -138,6 +140,38 @@ void main() {
       expect(inCard(shown), findsOneWidget);
       expect(inCard('Maghrib'), findsOneWidget);
       expect(inCard('Next prayer · 18:10'), findsOneWidget);
+      await tester.leave();
+    }
+  });
+
+  testWidgets('it also counts to the other times, unless they are hidden', (
+    tester,
+  ) async {
+    Finder marked() => find.byWidgetPredicate(
+      (widget) => widget is MomentSymbol && widget.isMarked,
+    );
+    // How many are marked: the next prayer, and the time that is before it.
+    for (final (shows, hour, name, marks) in [
+      (true, 22, 'Midnight', 2),
+      // That night began yesterday.
+      (true, 1, 'Last third of the night', 2),
+      (true, 4, 'Fajr', 1),
+      (true, 6, 'Sunrise', 1),
+      (false, 22, 'Fajr', 1),
+      (false, 1, 'Fajr', 1),
+      (false, 6, 'Sunrise', 0),
+    ]) {
+      final app = TestApp(
+        now: local('Africa/Algiers', 2026, 3, 10, hour),
+        settings: AppSettings(
+          onboarded: true,
+          place: algiers,
+          display: DisplaySettings(showsOtherTimes: shows),
+        ),
+      );
+      await tester.start(app);
+      expect(inCard(name), findsOneWidget, reason: '$hour, $shows');
+      expect(marked(), findsNWidgets(marks), reason: '$hour, $shows');
       await tester.leave();
     }
   });
@@ -230,12 +264,13 @@ void main() {
   ) async {
     // Fajr is at 5:00 and Maghrib at 18:10.
     for (final (hour, words, share) in [
-      (3, 'Night ends in 2 h 0 min 0 s', 0.8),
-      (13, 'Day ends in 5 h 10 min 0 s', 0.6),
-      (21, 'Night ends in ', 0.25),
+      (3, 'Night ends in', 0.8),
+      (13, 'Day ends in', 0.6),
+      (21, 'Night ends in', 0.25),
     ]) {
       await start(tester, hour: hour);
-      expect(find.textContaining(words), findsOneWidget);
+      expect(find.text(words), findsOneWidget);
+      if (hour == 13) expect(find.text('5 h 10 min 0 s'), findsOneWidget);
       final ring = tester.widget<WavyRing>(
         find.descendant(
           of: find.byType(DayPartCard),

@@ -39,7 +39,7 @@ void main() {
   });
 
   testWidgets('pictures', (tester) async {
-    const size = Size(377, 831);
+    final size = Size(377, double.parse(words('HEIGHT').single));
     final pictures = <ui.Image>[];
     final [theme, scale, hour] = words('LOOK');
     final languages = words('LANGS');

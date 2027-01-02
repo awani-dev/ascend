@@ -40,18 +40,30 @@ class PickerDot extends StatelessWidget {
             curve: Motion.fastSpring,
             width: size,
             height: size,
-            alignment: Alignment.center,
-            decoration: ShapeDecoration(
-              color: color,
-              gradient: gradient,
-              // Black and white would be lost on a card of their own colour.
-              shape: (isChosen ? _chosen : _circle).copyWith(
-                side: BorderSide(
-                  color: Theme.of(context).colorScheme.outlineVariant,
+            // Only the shape changes by itself. The colours of the app fade
+            // when an accent is picked, and a decoration that takes part would
+            // begin anew with each frame, which blurs the fields of a gradient
+            // for good.
+            child: TweenAnimationBuilder(
+              tween: ShapeBorderTween(end: isChosen ? _chosen : _circle),
+              duration: Motion.of(context, Motion.long),
+              curve: Motion.fastSpring,
+              builder: (context, shape, child) => DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: color,
+                  gradient: gradient,
+                  // Black and white would be lost on a card of their own
+                  // colour.
+                  shape: (shape! as OutlinedBorder).copyWith(
+                    side: BorderSide(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                  ),
                 ),
+                child: child,
               ),
+              child: Center(child: child),
             ),
-            child: child,
           ),
         ),
       ),

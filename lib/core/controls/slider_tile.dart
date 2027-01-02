@@ -145,7 +145,7 @@ class _SliderEditor extends StatelessWidget {
                 child: Text(
                   format(value),
                   textAlign: TextAlign.center,
-                  style: titleStyle(theme.textTheme.headlineMedium)?.copyWith(
+                  style: titleStyle(theme.textTheme.displaySmall)?.copyWith(
                     color: theme.colorScheme.primary,
                     fontFeatures: tabularFigures,
                   ),
@@ -161,7 +161,7 @@ class _SliderEditor extends StatelessWidget {
         ),
         Row(
           children: [
-            IconButton(
+            IconButton.filledTonal(
               tooltip: l10n.decrease(label),
               onPressed: value <= min ? null : () => move(-1),
               icon: const Icon(Icons.remove_outlined),
@@ -187,7 +187,7 @@ class _SliderEditor extends StatelessWidget {
                 ),
               ),
             ),
-            IconButton(
+            IconButton.filledTonal(
               tooltip: l10n.increase(label),
               onPressed: value >= max ? null : () => move(1),
               icon: const Icon(Icons.add_outlined),

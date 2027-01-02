@@ -18,6 +18,7 @@
   "minutes": "{count, plural, other{{count} 分钟}}",
   "hours": "{count, plural, other{{count} 小时}}",
   "seconds": "{count, plural, other{{count} 秒}}",
+  "nextTime": "接下来",
   "nextLabel": "接下来：",
   "nextPrayerSpoken": "{prayer}还有{duration}，时间 {time}",
   "atTimeOf": "{name}时",

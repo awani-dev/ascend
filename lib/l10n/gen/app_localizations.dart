@@ -225,6 +225,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
   String seconds(int count);
 
+  /// No description provided for @nextTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextTime;
+
   /// No description provided for @nextLabel.
   ///
   /// In en, this message translates to:

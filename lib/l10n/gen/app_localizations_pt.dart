@@ -88,6 +88,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'A seguir';
+
+  @override
   String get nextLabel => 'Próxima:';
 
   @override

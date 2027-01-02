@@ -86,6 +86,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'इसके बाद';
+
+  @override
   String get nextLabel => 'अगली:';
 
   @override

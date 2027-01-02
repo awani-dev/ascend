@@ -18,6 +18,7 @@
   "minutes": "{count, plural, =1{{count} Minute} other{{count} Minuten}}",
   "hours": "{count, plural, =1{{count} Stunde} other{{count} Stunden}}",
   "seconds": "{count, plural, =1{{count} Sekunde} other{{count} Sekunden}}",
+  "nextTime": "Als Nächstes",
   "nextLabel": "Als Nächstes:",
   "nextPrayerSpoken": "{prayer} um {time}, noch {duration}",
   "atTimeOf": "Zum Zeitpunkt: {name}",

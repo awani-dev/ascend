@@ -88,6 +88,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'Als Nächstes';
+
+  @override
   String get nextLabel => 'Als Nächstes:';
 
   @override

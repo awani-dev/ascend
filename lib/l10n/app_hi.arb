@@ -18,6 +18,7 @@
   "minutes": "{count, plural, other{{count} मिनट}}",
   "hours": "{count, plural, one{{count} घंटा} other{{count} घंटे}}",
   "seconds": "{count, plural, other{{count} सेकंड}}",
+  "nextTime": "इसके बाद",
   "nextLabel": "अगली:",
   "nextPrayerSpoken": "{prayer} {duration} में, {time} बजे",
   "atTimeOf": "{name} के समय",

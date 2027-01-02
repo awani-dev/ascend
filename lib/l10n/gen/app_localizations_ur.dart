@@ -86,6 +86,9 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'اس کے بعد';
+
+  @override
   String get nextLabel => 'اگلی:';
 
   @override

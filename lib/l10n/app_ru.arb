@@ -18,6 +18,7 @@
   "minutes": "{count, plural, one{{count} минута} few{{count} минуты} many{{count} минут} other{{count} минуты}}",
   "hours": "{count, plural, one{{count} час} few{{count} часа} many{{count} часов} other{{count} часа}}",
   "seconds": "{count, plural, one{{count} секунда} few{{count} секунды} many{{count} секунд} other{{count} секунды}}",
+  "nextTime": "Далее",
   "nextLabel": "Далее:",
   "nextPrayerSpoken": "{prayer} через {duration}, в {time}",
   "atTimeOf": "{name}: в это время",

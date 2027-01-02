@@ -85,6 +85,9 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'এরপর';
+
+  @override
   String get nextLabel => 'পরবর্তী:';
 
   @override

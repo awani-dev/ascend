@@ -100,6 +100,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'التالي';
+
+  @override
   String get nextLabel => 'التالية:';
 
   @override

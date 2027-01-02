@@ -18,6 +18,7 @@
   "minutes": "{count, plural, other{{count} menit}}",
   "hours": "{count, plural, other{{count} jam}}",
   "seconds": "{count, plural, other{{count} detik}}",
+  "nextTime": "Berikutnya",
   "nextLabel": "Berikutnya:",
   "nextPrayerSpoken": "{prayer} dalam {duration}, pukul {time}",
   "atTimeOf": "Saat {name}",

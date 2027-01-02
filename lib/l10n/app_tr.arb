@@ -18,6 +18,7 @@
   "minutes": "{count, plural, other{{count} dakika}}",
   "hours": "{count, plural, other{{count} saat}}",
   "seconds": "{count, plural, other{{count} saniye}}",
+  "nextTime": "Sırada",
   "nextLabel": "Sıradaki:",
   "nextPrayerSpoken": "{prayer}, {duration} sonra, saat {time}",
   "atTimeOf": "{name} vaktinde",

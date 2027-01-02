@@ -85,6 +85,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'Berikutnya';
+
+  @override
   String get nextLabel => 'Berikutnya:';
 
   @override

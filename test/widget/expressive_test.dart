@@ -1,6 +1,7 @@
 import 'package:ascend/core/controls/connected_buttons.dart';
 import 'package:ascend/core/row_group.dart';
 import 'package:ascend/core/wavy_progress.dart';
+import 'package:ascend/features/settings/presentation/picker_dot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -112,5 +113,48 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(corner(), const Radius.circular(4));
     await touch.up();
+  });
+
+  testWidgets('a colour to pick keeps its fields while the theme changes', (
+    tester,
+  ) async {
+    // A new one each time, as where it is used.
+    Gradient fields() => SweepGradient(
+      colors: [
+        for (final c in [Colors.red, Colors.blue]) ...[c, c],
+      ],
+      stops: const [0, 0.5, 0.5, 1],
+    );
+    for (final line in [Colors.black, Colors.grey, Colors.white]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          themeAnimationDuration: Duration.zero,
+          theme: ThemeData(
+            colorScheme: const ColorScheme.light().copyWith(
+              outlineVariant: line,
+            ),
+          ),
+          home: Material(
+            child: PickerDot(
+              isChosen: line == Colors.white,
+              onTap: () {},
+              gradient: fields(),
+              child: null,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      final drawn = tester
+          .widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(PickerDot),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
+          .map((box) => box.decoration)
+          .whereType<ShapeDecoration>();
+      expect(drawn.single.gradient, fields());
+    }
   });
 }

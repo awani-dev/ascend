@@ -91,6 +91,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'Ensuite';
+
+  @override
   String get nextLabel => 'Prochaine :';
 
   @override

@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// One of the five prayers of [day].
 class PrayerRow extends ConsumerWidget {
   const new({required this.day, required this.prayer, super.key});
 
@@ -38,11 +39,7 @@ class PrayerRow extends ConsumerWidget {
     };
     final isJumuah = notifications.isJumuah(prayer, day.date);
     return _TimeRow(
-      subject: prayer == Prayer.sunrise
-          ? extraSubjectName(ExtraTime.sunrise)
-          : isJumuah
-          ? jumuahName
-          : prayer.name,
+      subject: isJumuah ? jumuahName : prayer.name,
       moment: DayMoment.ofPrayer(prayer),
       name: format.prayer(prayer, weekday: day.date.weekday),
       at: day[prayer],
@@ -52,10 +49,7 @@ class PrayerRow extends ConsumerWidget {
           ? l10n.sermonAt(atMosque)
           : l10n.iqamaAt(atMosque),
       isNext: isNext,
-      isMain: prayer.isObligatory,
-      bell: (color) => prayer == Prayer.sunrise
-          ? ExtraTimeBell(time: ExtraTime.sunrise, color: color)
-          : PrayerBell(prayer: prayer, day: day, color: color),
+      bell: (color) => PrayerBell(prayer: prayer, day: day, color: color),
     );
   }
 }
@@ -68,9 +62,8 @@ class _TimeRow extends ConsumerWidget {
     required this.name,
     required this.at,
     required this.bell,
+    required this.isNext,
     this.note,
-    this.isNext = false,
-    this.isMain = false,
   });
 
   /// Its name in the address of its page.
@@ -86,9 +79,6 @@ class _TimeRow extends ConsumerWidget {
   /// The next prayer is the marked one, as in the sky and the widgets.
   final bool isNext;
 
-  /// Whether this is one of the five prayers.
-  final bool isMain;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
@@ -99,11 +89,10 @@ class _TimeRow extends ConsumerWidget {
     final hasPassed = !ref.watch(nowProvider.select((now) => now.isBefore(at)));
     final foreground = isNext
         ? colors.onSecondaryContainer
-        : isMain && !hasPassed
+        : !hasPassed
         ? colors.onSurface
         : colors.onSurfaceVariant;
-    final style =
-        (isMain ? text.bodyLargeEmphasized : text.bodyLarge) ?? text.bodyLarge;
+    final style = text.bodyLargeEmphasized ?? text.bodyLarge;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Material(
@@ -188,31 +177,6 @@ class MomentSymbol extends StatelessWidget {
         ),
         child: moment.icon,
       ),
-    );
-  }
-}
-
-/// A time that is not one of the five prayers.
-class ExtraTimeRow extends ConsumerWidget {
-  const new({required this.time, required this.at, this.until, super.key});
-
-  final ExtraTime time;
-  final DateTime at;
-  final DateTime? until;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final format = ref.formatter(context);
-    final zone = ref.watch(prayerScheduleProvider)!.place.zoneId;
-    return _TimeRow(
-      subject: extraSubjectName(time),
-      moment: DayMoment.ofExtra(time),
-      name: format.extra(time),
-      at: at,
-      note: until == null
-          ? null
-          : context.l10n.untilTime(format.time(until!, zone)),
-      bell: (color) => ExtraTimeBell(time: time, color: color),
     );
   }
 }

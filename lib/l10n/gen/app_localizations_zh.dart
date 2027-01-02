@@ -85,6 +85,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get nextTime => '接下来';
+
+  @override
   String get nextLabel => '接下来：';
 
   @override

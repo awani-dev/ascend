@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:ascend/core/controls/setting_row.dart';
 import 'package:ascend/core/controls/settings_column.dart';
 import 'package:ascend/core/controls/slider_tile.dart';
+import 'package:ascend/core/controls/step_buttons.dart';
 import 'package:ascend/core/format.dart';
 import 'package:ascend/core/page_layout.dart';
 import 'package:ascend/core/providers.dart';
 import 'package:ascend/core/sheet.dart';
 import 'package:ascend/core/time.dart';
+import 'package:ascend/core/tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,48 +60,36 @@ class StepperTile extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The buttons move below the label when large text needs the room.
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
+        Row(
           children: [
-            // Read as one: what it is and what it does.
-            Semantics(
-              label: hint == null ? null : '$label. $hint',
-              excludeSemantics: hint != null,
-              child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
+            Expanded(
+              // Read as one: what it is and what it does.
+              child: Semantics(
+                label: hint == null ? null : '$label. $hint',
+                excludeSemantics: hint != null,
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ),
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // At the start, so that the last button meets the edge while
-                // there is nothing to reset.
-                if (defaultValue case final normal?)
-                  ResetButton(
-                    label: label,
-                    isDefault: value == normal,
-                    onReset: () => onChanged(normal),
-                  ),
-                IconButton(
-                  tooltip: context.l10n.decrease(label),
-                  onPressed: value <= min ? null : () => _move(-1),
-                  icon: const Icon(Icons.remove_outlined),
-                ),
-                Flexible(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minWidth: 64),
-                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(text)),
-                  ),
-                ),
-                IconButton(
-                  tooltip: context.l10n.increase(label),
-                  onPressed: value >= max ? null : () => _move(1),
-                  icon: const Icon(Icons.add_outlined),
-                ),
-              ],
-            ),
+            if (defaultValue case final normal?)
+              ResetButton(
+                label: label,
+                isDefault: value == normal,
+                onReset: () => onChanged(normal),
+              ),
           ],
         ),
+        const SizedBox(height: Space.sm),
+        StepButtons(
+          label: label,
+          value: value,
+          text: text,
+          onLess: value <= min ? null : () => _move(-1),
+          onMore: value >= max ? null : () => _move(1),
+        ),
+        const SizedBox(height: Space.sm),
         if (hint case final hint?) ExcludeSemantics(child: HintText(hint)),
       ],
     ),

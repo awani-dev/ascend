@@ -94,6 +94,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'Далее';
+
+  @override
   String get nextLabel => 'Далее:';
 
   @override

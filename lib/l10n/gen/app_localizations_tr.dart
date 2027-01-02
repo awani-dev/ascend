@@ -85,6 +85,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get nextTime => 'Sırada';
+
+  @override
   String get nextLabel => 'Sıradaki:';
 
   @override

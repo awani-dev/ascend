@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Light, dark or as the phone, each as a small picture of home in the colours
 /// it would have.
-class ThemePicker extends StatelessWidget {
+class ThemePicker extends StatefulWidget {
   const new({
     required this.appearance,
     required this.followsWallpaper,
@@ -23,11 +23,34 @@ class ThemePicker extends StatelessWidget {
   final ValueChanged<AppThemeMode> onPicked;
 
   @override
+  State<ThemePicker> createState() => _ThemePickerState();
+}
+
+class _ThemePickerState extends State<ThemePicker> {
+  /// Kept, as they take a while to work out, and the page is built again for
+  /// each frame in which the colours of the app change.
+  ({
+    AppearanceSettings of,
+    ColorScheme? wallpaper,
+    ThemeData light,
+    ThemeData dark,
+  })?
+  _themes;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final ThemePicker(:appearance, :followsWallpaper, :onPicked) = widget;
     final wallpaper = followsWallpaper ? Theme.of(context).colorScheme : null;
-    final light = AscendTheme.light(appearance, dynamic: wallpaper);
-    final dark = AscendTheme.dark(appearance, dynamic: wallpaper);
+    if (_themes?.of != appearance || _themes?.wallpaper != wallpaper) {
+      _themes = (
+        of: appearance,
+        wallpaper: wallpaper,
+        light: AscendTheme.light(appearance, dynamic: wallpaper),
+        dark: AscendTheme.dark(appearance, dynamic: wallpaper),
+      );
+    }
+    final (of: _, wallpaper: _, :light, :dark) = _themes!;
     return Semantics(
       container: true,
       explicitChildNodes: true,
